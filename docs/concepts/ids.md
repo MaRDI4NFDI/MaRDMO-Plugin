@@ -131,11 +131,12 @@ links: imports, snapshot rollbacks and MaRDMO's own writes do not, and "Use
 this item" and the export change the IDs themselves (see below).
 
 Publications are no templates: a publication is selected by its identifier
-(#158).  The dropdown offers a new publication as the DOI itself, the option
-`new:doi:<DOI>` with the text `doi:<DOI>`; saving it gives the page a
-`user:` ID (`ids.assign_id`) and keeps the text, and the DOI travels on the
-saved value to the publication handler (`value.mardmo_doi`), which stores it
-as the page's hidden reference.  Saving the ID of a publication page clears
+(#158, #219).  The dropdown offers a new publication as the identifier
+itself, the option `new:<scheme>:<identifier>` (`new:doi:…`, `new:arxiv:…`,
+`new:zbmath:…`) with the text `<scheme>:<identifier>`; saving it gives the
+page a `user:` ID (`ids.assign_id`) and keeps the text, and the identifier
+travels on the saved value to the publication handler
+(`value.mardmo_identifier`), which stores it as the page's hidden reference.  Saving the ID of a publication page clears
 the data of the previous one.
 
 ## Deleting a page

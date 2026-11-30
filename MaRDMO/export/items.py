@@ -7,9 +7,8 @@ portal ID.
 '''
 from rdmo.projects.models import Value
 
-from ..core.config import get_options
+from ..components.publication.worker import IDENTIFIER_PROPERTIES, exported_identifiers
 from ..core.ids import is_own_item, is_user_id, item_text
-from ..core.properties import find_reference
 from ..project.writes import internal_write
 
 
@@ -101,25 +100,29 @@ def unique_items(data, title = None):
                 if isinstance(value, dict):
                     search(value, PART_KINDS.get(key, kind))
     search(data)
-    _add_publication_dois(data, items, seen_items)
+    _add_publication_identifiers(data, items, seen_items)
     return items, dependency
 
 
-def _add_publication_dois(data, items, seen_items):
-    '''Give the items of the publication pages of *data* their DOI (``doi``), if they have one (#158).
+def _add_publication_identifiers(data, items, seen_items):
+    '''Give the items of the publication pages of *data* their identifiers, if they have any (#158, #219).
 
-    The duplicate check finds publications on the MaRDI Portal by it
+    ``identifiers``: ``[(property name, value)]`` as the export writes them
+    (DOI, arXiv ID, zbMATH numbers); ``doi``: the DOI.  The duplicate check
+    finds publications on the MaRDI Portal by them
     (:func:`~MaRDMO.export.duplicates.look_up`).
     '''
-    option = get_options()['DOI']
     for page in (data.get('publication') or {}).values():
         if not isinstance(page, dict) or not page.get('ID'):
             continue
-        doi = find_reference(page.get('reference'), option)
         key = seen_items.get((*item_key(page['ID'], page.get('Name', ''), page.get('Description', '')),
                               page.get('orcid', ''), page.get('zbmath', ''), page.get('issn', ''), None))
-        if doi and doi[1] and key:
-            items[key].setdefault('doi', doi[1])
+        identifiers = exported_identifiers(page.get('reference'))
+        if identifiers and key:
+            items[key].setdefault('identifiers', [(IDENTIFIER_PROPERTIES[option], value)
+                                                  for option, value in identifiers.items()])
+            if identifiers.get('DOI'):
+                items[key].setdefault('doi', identifiers['DOI'])
 
 
 def compare_items(old, new, wikidata_qid_prop=None):

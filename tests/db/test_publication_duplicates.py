@@ -135,8 +135,37 @@ def test_a_portal_item_with_that_description_is_the_publication(model, client, f
 
 
 def items(*publications):
-    return [('not found', {'ID': f'user:{index}', 'Name': name, 'Description': 'article', 'doi': doi})
+    return [('not found', {'ID': f'user:{index}', 'Name': name, 'Description': 'article', 'doi': doi,
+                           'identifiers': [('DOI', doi)]})
             for index, (name, doi) in enumerate(publications)]
+
+
+@pytest.mark.parametrize('identifiers, named', [
+    # The arXiv preprint (Q7284325) and the journal article (Q1755889) of one paper (#219)
+    ([('DOI', '10.48550/arXiv.1803.07149'), ('arXiv ID', '1803.07149')], ('arXiv ID', '1803.07149', 'Q7284325')),
+    ([('zbMATH DE Number', '7000289')], ('zbMATH number', '7000289', 'Q1755889')),
+    ([('zbMATH Open document ID', '1406.35106')], ('zbMATH number', '1406.35106', 'Q1755889')),
+    # A zbMATH document the portal has without label (imported without title)
+    ([('zbMATH DE Number', '3351793')], ('zbMATH number', '3351793', 'Q5626857')),
+])
+def test_the_export_stops_at_a_publication_with_an_arxiv_id_or_zbmath_number_of_the_portal(found, identifiers, named):
+    payload = GeneratePayload('https://portal.mardi4nfdi.de', user_items={})
+    item = {'ID': 'user:0', 'Name': '', 'Description': '', 'identifiers': identifiers}
+    with pytest.raises(DocumentationProblem) as problem:
+        payload._find_on_portal([('not found', None, 'Item0', item)])
+    name, value, qid = named
+    typed = 'arxiv:1803.07149' if name == 'arXiv ID' else f'zbmath:{value}'
+    assert [str(message) for message in problem.value.args] == [
+        f"'{typed}' has the {name} {value}, which the MaRDI Portal has as {qid}: it is "
+        f"this publication. Use the portal item (in the preview), or correct the {name}."]
+
+
+def test_another_publication_without_doi_is_created_with_its_zbmath_number_in_the_description(found):
+    payload = GeneratePayload('https://portal.mardi4nfdi.de', user_items={})
+    item = {'ID': 'user:0', 'Name': DIJKSTRA[0], 'Description': DIJKSTRA[1],
+            'identifiers': [('zbMATH DE Number', '9999999')]}
+    payload._find_on_portal([('not found', None, 'Item0', item)])
+    assert item['create_as'] == f'{DIJKSTRA[1]} (zbMATH DE number 9999999)'
 
 
 def test_the_export_stops_at_a_publication_on_the_portal(found):
@@ -154,7 +183,7 @@ def test_the_export_stops_at_a_publication_on_the_portal(found):
 def unreachable(monkeypatch):
     def fail(*args, **kwargs):
         raise requests.exceptions.ConnectionError('down')
-    monkeypatch.setattr('MaRDMO.export.duplicates.find_publications_by_doi', fail)
+    monkeypatch.setattr('MaRDMO.export.duplicates.find_publications_by_identifiers', fail)
     monkeypatch.setattr('MaRDMO.export.duplicates.find_portal_items', lambda **kwargs: PortalItems())
 
 

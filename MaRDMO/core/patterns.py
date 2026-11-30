@@ -23,6 +23,16 @@ DOI patterns
   (:mod:`~MaRDMO.workflow.checks`).  Requires the complete
   ``10.NNNN/suffix`` form.
 
+Publication identifier patterns (#219)
+--------------------------------------
+- :data:`ARXIV_ID_RE`  — an arXiv ID, new style (``2301.01234``) or old
+  style (``math/0601001``), as :func:`~MaRDMO.core.ids.clean_arxiv_id` gives it.
+- :data:`ZBL_RE`       — a Zbl number (``1406.35106``) or JFM number (``31.0068.03``).
+- :data:`ZBMATH_DE_RE` — a zbMATH DE number (``7000289``).
+
+They check a complete identifier only: a publication is selected from a
+dropdown, never typed into a field that is checked while typing.
+
 Single-line text pattern
 ------------------------
 - :data:`LINE_BREAK_RE` — line breaks, which the MaRDI Portal rejects in
@@ -80,6 +90,19 @@ Requires the canonical ``10.NNNN/suffix`` form: the fixed prefix ``10.``,
 at least four registrant digits (optionally sub-divided, ``10.1000.10``), a
 ``/`` separator, and one or more non-whitespace suffix characters.
 '''
+
+# ---------------------------------------------------------------------------
+# Publication identifier patterns
+# ---------------------------------------------------------------------------
+
+ARXIV_ID_RE = re.compile(r'^(\d{4}\.\d{4,5}|[a-z]+(-[a-z]+)?/\d{7})$')
+'''An arXiv ID: ``YYMM.NNNN`` (2007 to 2014) or ``YYMM.NNNNN`` (since 2015), or ``archive/YYMMNNN`` before 2007.'''
+
+ZBL_RE = re.compile(r'^(\d{4}\.\d{5}|\d{2}\.\d{4}\.\d{2})$')
+'''A Zbl number (``1406.35106``) or the number of a document of the Jahrbuch (JFM, ``31.0068.03``).'''
+
+ZBMATH_DE_RE = re.compile(r'^[1-9]\d{0,8}$')
+'''A zbMATH DE number, the number of every zbMATH document (``7000289``; up to nine digits).'''
 
 # ---------------------------------------------------------------------------
 # Single-line text pattern

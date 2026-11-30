@@ -10719,6 +10719,18 @@
         }
        }
       ],
+      "P21": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P21"
+        },
+        "value": {
+         "content": "2003.02573",
+         "type": "value"
+        }
+       }
+      ],
       "P27": [
        {
         "property": {
@@ -10811,6 +10823,12 @@
      "P27",
      "external-id",
      "10.48550/ARXIV.2003.02573",
+     []
+    ],
+    [
+     "P21",
+     "external-id",
+     "2003.02573",
      []
     ],
     [

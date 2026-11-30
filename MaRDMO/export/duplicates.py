@@ -3,8 +3,8 @@
 The export creates the user's own items and the Wikidata items it uses.  One
 of them is a duplicate if the portal has an item with exactly its label and
 description (the portal's own rule), a Wikidata item also if a portal item
-has its Wikidata QID (P12), a publication also if a portal item has its DOI
-(#158); also an own item with the label and description of a Wikidata item
+has its Wikidata QID (P12), a publication also if a portal item has its DOI,
+arXiv ID or zbMATH number (#158, #219); also an own item with the label and description of a Wikidata item
 of the same documentation (the portal takes only one).
 :func:`look_up` finds them; the export stops at them
 (:meth:`~MaRDMO.export.payload.GeneratePayload.process_items`), the preview lists
@@ -22,11 +22,11 @@ take:
   new name would not change its Wikidata QID, so the user chooses another
   item or makes it a new one.
 - ``unknown``: the portal item's markers could not be looked up.
-A publication with the DOI of a portal item is that item: the user uses it,
-or corrects the DOI.  A publication with the label and description of a
-portal publication with another DOI is another publication: the export
-creates it with its DOI in the description (#183), as authors and journals
-with their identifier; the user cannot change a publication's name and
+A publication with an identifier of a portal item is that item: the user
+uses it, or corrects the identifier.  A publication with the label and
+description of a portal publication with other identifiers is another
+publication: the export creates it with its identifier in the description
+(#183), as authors and journals with theirs; the user cannot change a publication's name and
 description, they are its citation's.
 
 Authors and journals of publications are not shown: MaRDMO takes them from
@@ -47,9 +47,16 @@ from rdmo.questions.models import Question
 from ..core.config import get_items, get_questions
 from .items import unique_items
 from ..project.identity import id_attributes
-from ..core.ids import is_own_item, item_text
+from ..core.ids import identifier_text, is_own_item, item_text
+from ..components.validators import IDENTIFIER_NAMES
 from ..core.markers import PUBLICATION_MARKERS, SECTION_MARKERS, class_families, contradictions
-from ..sources.portal import find_portal_items, find_publications_by_doi, portal_dois, portal_labels
+from ..sources.portal import (
+    find_portal_items,
+    find_publications_by_identifiers,
+    portal_identifiers,
+    portal_labels,
+    publication_identifier_form,
+)
 from ..core.constants import BASE_URI
 from ..components.publication.constants import AUTHORS, CITATIONINFOS, JOURNALS, LANGUAGES
 
@@ -88,7 +95,8 @@ class Duplicate:
     """An item the export would create that exists on the portal as *qid*.
 
     *rule*: ``wikidata`` (same Wikidata QID), ``doi`` (a publication with
-    the same DOI), ``label`` (same label and description), or
+    the same identifier, *identifier* ``(property name, value)``: a DOI, an
+    arXiv ID or a zbMATH number), ``label`` (same label and description), or
     ``documentation`` (same label and description as the item *other* of
     the same documentation; *qid* is empty).
     """
@@ -97,6 +105,7 @@ class Duplicate:
     qid: str
     rule: str
     other: dict | None = None
+    identifier: tuple | None = None
 
 
 # The identifiers of authors and journals, in the order they name the item in a description
@@ -135,25 +144,27 @@ def look_up(items, waits, deadline):
     """
     created = [(source, item) for source, item in items if source in CREATED]
     documented = [(source, item) for source, item in created if not item.get('kind')]
-    by_doi, doi_failed = _by_doi(documented, waits, deadline)
+    by_identifier, doi_failed = _by_identifier(documented, waits, deadline)
     found = find_portal_items(
         pairs=[(item['Name'], item['Description']) for _, item in created],
         wikidata_qids=[item['ID'] for source, item in created if source == 'wikidata'],
         marker_qids=[item['ID'] for source, item in items if source == 'mardi']
-                    + [f'mardi:{qid}' for qid, _, _ in by_doi.values()],
+                    + [f'mardi:{qid}' for qid, _, _ in by_identifier.values()],
         waits=waits,
         deadline=deadline,
     )
-    found.by_doi, found.doi_failed = by_doi, doi_failed
+    found.by_identifier, found.doi_failed = by_identifier, doi_failed
     duplicates = []
     for source, item in documented:
         twin = found.by_wikidata.get(item['ID'].split(':', 1)[-1]) if source == 'wikidata' else None
-        same_doi = by_doi.get((item.get('doi') or '').upper())
+        same_identifier = next(((identifier, by_identifier[key]) for identifier in item.get('identifiers', [])
+                                if (key := (identifier[0], publication_identifier_form(*identifier))) in by_identifier),
+                               None)
         same = found.by_label.get((item['Name'], item['Description']))
         if twin:
             duplicates.append(Duplicate(item, source, twin, 'wikidata'))
-        elif same_doi:
-            duplicates.append(Duplicate(item, source, same_doi[0], 'doi'))
+        elif same_identifier:
+            duplicates.append(Duplicate(item, source, same_identifier[1][0], 'doi', identifier=same_identifier[0]))
         elif same:
             duplicates.append(Duplicate(item, source, same, 'label'))
     if not doi_failed:
@@ -163,42 +174,79 @@ def look_up(items, waits, deadline):
     return found, duplicates
 
 
-def _by_doi(documented, waits, deadline):
-    """``({DOI: (QID, label, description)}, failed)``: the portal publications with the DOIs of *documented* (#158)."""
-    dois = {item['doi'] for _, item in documented if item.get('doi')}
-    if not dois:
+def _by_identifier(documented, waits, deadline):
+    """``({(name, value): (QID, label, description)}, failed)``: the portal publications with the identifiers of *documented*.
+
+    DOIs, arXiv IDs and zbMATH numbers (#158, #219), see
+    :func:`~MaRDMO.sources.portal.find_publications_by_identifiers`.
+    """
+    identifiers = {identifier for _, item in documented for identifier in item.get('identifiers', [])}
+    if not identifiers:
         return {}, False
     try:
-        return find_publications_by_doi(dois, waits, deadline), False
+        return find_publications_by_identifiers(identifiers, waits, deadline), False
     except (requests.exceptions.RequestException, ValueError) as error:
-        logger.warning("Could not look up publications on the MaRDI Portal by DOI: %s", error)
+        logger.warning("Could not look up publications on the MaRDI Portal by their identifiers: %s", error)
         return {}, True
+
+
+# How an identifier names a publication in its description (#183)
+IDENTIFIER_LABELS = {'DOI': 'DOI', 'arXiv ID': 'arXiv ID', 'zbMATH DE Number': 'zbMATH DE number',
+                     'zbMATH Open document ID': 'Zbl'}
+
+
+def identifier_label(identifier):
+    """``"DOI 10.1000/x"``: the identifier ``(property name, value)`` as the description of a publication names it."""
+    return f'{IDENTIFIER_LABELS[identifier[0]]} {identifier[1]}'
+
+
+# The scheme of each identifier, by the name of its property
+_SCHEMES = {'DOI': 'doi', 'arXiv ID': 'arxiv', 'zbMATH DE Number': 'zbmath', 'zbMATH Open document ID': 'zbmath'}
+
+
+def identifier_name(identifier):
+    """The name of the identifier ``(property name, value)`` in messages: "DOI", "arXiv ID", "zbMATH number"; ``''`` for none."""
+    return _(IDENTIFIER_NAMES[_SCHEMES[identifier[0]]]) if identifier else ''
+
+
+def typed_name(item):
+    """The name of a publication *item* without citation: its identifier as the user typed it (``arxiv:…``)."""
+    identifiers = item.get('identifiers') or []
+    if not identifiers:
+        return ''
+    name, value = identifiers[0]
+    if name == 'DOI' and len(identifiers) > 1 and identifiers[1][0] == 'arXiv ID':
+        name, value = identifiers[1]
+    return identifier_text(_SCHEMES[name], value)
 
 
 def _other_publications(duplicates, found, waits, deadline):
     """*duplicates* without the publications that are other publications than their namesake on the portal (#183).
 
-    A publication with a DOI whose namesake on the portal has a DOI too (not
-    its own, else the DOI had found it) is another publication.  It is
-    created with its DOI in the description (``create_as``, as authors and
-    journals with their identifier): unless the portal has exactly that
-    label and description, then it is a duplicate of that item.  A lookup
-    that fails sets ``doi_failed`` (the DOIs) or ``label_failed`` of *found*.
+    A publication with an identifier whose namesake on the portal has one too
+    (not its own, else the identifier had found it) is another publication.
+    It is created with its first identifier in the description
+    (``create_as``, e.g. "(DOI 10.1000/x)", as authors and journals with
+    theirs): unless the portal has exactly that label and description, then
+    it is a duplicate of that item.  A lookup that fails sets ``doi_failed``
+    (the identifiers) or ``label_failed`` of *found*.
     """
-    candidates = [duplicate for duplicate in duplicates if duplicate.rule == 'label' and duplicate.item.get('doi')]
+    candidates = [duplicate for duplicate in duplicates
+                  if duplicate.rule == 'label' and duplicate.item.get('identifiers')]
     if not candidates:
         return duplicates
     try:
-        dois = portal_dois({duplicate.qid for duplicate in candidates}, waits, deadline)
+        identifiers = portal_identifiers({duplicate.qid for duplicate in candidates}, waits, deadline)
     except (requests.exceptions.RequestException, ValueError) as error:
-        logger.warning("Could not look up the DOIs of portal publications: %s", error)
+        logger.warning("Could not look up the identifiers of portal publications: %s", error)
         found.doi_failed = True
         return duplicates
-    others = [duplicate for duplicate in candidates if dois.get(duplicate.qid)]
+    others = [duplicate for duplicate in candidates if identifiers.get(duplicate.qid)]
     if not others:
         return duplicates
     for duplicate in others:
-        duplicate.item['create_as'] = f"{duplicate.item['Description']} (DOI {duplicate.item['doi']})"
+        duplicate.item['create_as'] = (f"{duplicate.item['Description']} "
+                                       f"({identifier_label(duplicate.item['identifiers'][0])})")
     again = find_portal_items(pairs=[(duplicate.item['Name'], duplicate.item['create_as']) for duplicate in others],
                               waits=waits, deadline=deadline)
     found.markers.update(again.markers)
@@ -286,8 +334,10 @@ class Row:
     '''An item of the preview's "Items already on the MaRDI Portal" (in "Before you export").'''
     duplicate: Duplicate
     action: str
-    # The item's name; a publication without citation is named by its DOI (#158)
+    # The item's name; a publication without citation is named by its identifier (#158)
     name: str = ''
+    # The identifier a publication has as the portal item (rule "doi"): "DOI", "arXiv ID", ...
+    identifier: str = ''
     portal_label: str = ''
     portal_description: str = ''
     # {'class': [names], 'community': [...], 'profile': [...]} of the portal item
@@ -390,15 +440,17 @@ def preview_duplicates(project, answers, prepare):
     places = locations(project, [identifier for duplicate in duplicates for identifier in item_ids(duplicate.item)])
     for duplicate in duplicates:
         action, reasons = decide(duplicate, found, sections, prepare.catalog)
-        by_doi = found.by_doi.get((duplicate.item.get('doi') or '').upper()) if duplicate.rule == 'doi' else None
-        label, description = labels.get(duplicate.qid) or (by_doi[1:] if by_doi else None) or (
+        by_identifier = found.by_identifier.get(
+            (duplicate.identifier[0], publication_identifier_form(*duplicate.identifier))) if duplicate.identifier else None
+        label, description = labels.get(duplicate.qid) or (by_identifier[1:] if by_identifier else None) or (
             (duplicate.item['Name'], duplicate.item.get('create_as') or duplicate.item['Description'])
             if duplicate.rule == 'label' else ('', ''))
         portal = found.markers.get(duplicate.qid) or {}
         report.rows.append(Row(
             duplicate=duplicate,
             action=action,
-            name=duplicate.item['Name'] or (f"doi:{duplicate.item['doi']}" if duplicate.item.get('doi') else ''),
+            name=duplicate.item['Name'] or typed_name(duplicate.item),
+            identifier=identifier_name(duplicate.identifier),
             portal_label=label,
             portal_description=description,
             portal_markers={kind: _names(qids) for kind, qids in portal.items()},

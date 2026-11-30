@@ -13,11 +13,13 @@ from types import SimpleNamespace
 import pytest
 
 from MaRDMO.sources import citations
+from MaRDMO.core.config import get_options
 from MaRDMO.components.publication.models import Author, Publication
 
 ATTENTION = '10.48550/arXiv.1706.03762'      # a preprint: DataCite, no journal
 DIJKSTRA = '10.1007/BF01386390'              # zbMATH, with journal and year
 SEG1D = '10.21105/joss.02404'                # a JOSS article: doi.org, ORCID
+SIGMA_DE, SIGMA_ZBL = '7000289', '1406.35106'  # zbMATH by number: an article with DOI and arXiv link (#219)
 
 
 def response(body):
@@ -34,7 +36,15 @@ def answers(portal):
         'zbmath': citations.get_zbmath_data(DIJKSTRA).json(),
         'doi': citations.get_doi_data(SEG1D).json(),
         'orcid': citations.get_orcids(SEG1D).json(),
+        'zbmath_de': citations.get_zbmath_document(SIGMA_DE).json(),
+        'zbmath_zbl': citations.get_zbmath_document(SIGMA_ZBL).json(),
     }
+
+
+def identifiers(publication):
+    '''The identifiers of *publication*: ``[(option key, text)]``.'''
+    keys = {uri: key for key, uri in get_options().items()}
+    return [(keys[option], text) for option, text in publication.reference.values()]
 
 
 def test_datacite(answers):
@@ -114,3 +124,48 @@ def test_an_empty_answer_has_no_title(answers, source):
     except (KeyError, IndexError, TypeError, AttributeError):
         return                       # caught by the lookup, which goes on with the next source
     assert not publication.label
+
+
+def test_datacite_gives_an_arxiv_paper_its_arxiv_id(answers):
+    publication = Publication.from_datacite(response(answers['datacite']))
+    assert identifiers(publication) == [('DOI', '10.48550/arxiv.1706.03762'), ('ARXIV', '1706.03762')]
+
+
+def test_datacite_gives_another_publication_no_arxiv_id(answers):
+    body = copy.deepcopy(answers['datacite'])
+    body['data']['attributes']['doi'] = '10.5281/zenodo.1'
+    assert identifiers(Publication.from_datacite(response(body))) == [('DOI', '10.5281/zenodo.1')]
+
+
+@pytest.mark.parametrize('kind', ['zbmath_de', 'zbmath_zbl'])
+def test_zbmath_by_number_gives_its_doi_and_numbers_not_the_preprint(answers, kind):
+    publication = Publication.from_zbmath(response(answers[kind]))
+    assert publication.title.startswith('Fundamental solutions')
+    # zbMATH knows the arXiv preprint (1803.07149) too: another publication
+    assert identifiers(publication) == [('DOI', '10.3842/SIGMA.2018.136'), ('ZBMATH_DE', SIGMA_DE),
+                                        ('ZBMATH_ZBL', SIGMA_ZBL)]
+
+
+def test_zbmath_by_doi_gives_the_numbers_too(answers):
+    assert [key for key, _ in identifiers(Publication.from_zbmath(response(answers['zbmath'])))] == [
+        'DOI', 'ZBMATH_DE', 'ZBMATH_ZBL']
+
+
+def test_a_zbmath_document_without_doi_and_zbl_number_has_its_de_number_in_its_description(answers):
+    body = copy.deepcopy(answers['zbmath_de'])
+    body['result']['links'] = [link for link in body['result']['links'] if link['type'] != 'doi']
+    body['result']['identifier'] = None
+    publication = Publication.from_zbmath(response(body))
+    assert identifiers(publication) == [('ZBMATH_DE', SIGMA_DE)]
+    assert publication.description == f'scientific article (zbMATH DE number {SIGMA_DE})'
+
+
+def test_datacite_without_issued_date_gives_an_arxiv_paper_its_first_version_s_date(answers):
+    body = copy.deepcopy(answers['datacite'])
+    attributes = body['data']['attributes']
+    attributes['dates'] = [{'date': '2026-11-25T18:18:53Z', 'dateType': 'Submitted', 'dateInformation': 'v1'},
+                           {'date': '2026-11', 'dateType': 'Available'}]
+    assert Publication.from_datacite(response(body)).date == '2026-11-25T00:00:00Z'
+    attributes['dates'] = []
+    attributes['publicationYear'] = 2026
+    assert Publication.from_datacite(response(body)).date == '2026-00-00T00:00:00Z'

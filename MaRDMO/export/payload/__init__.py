@@ -29,7 +29,7 @@ from typing import Optional
 
 from django.utils.translation import gettext as _
 
-from ..duplicates import item_source, look_up
+from ..duplicates import identifier_name, item_source, look_up, typed_name
 from ..items import item_key
 from ...core.markers import MARKER_PROPERTIES, PUBLICATION_MARKERS
 from ..ordering import cycle_groups
@@ -727,9 +727,11 @@ class GeneratePayload:
 
                 statements.setdefault(pid, []).append(statement)
             # Build payload
+            # A publication whose citation has no title gets no label (#219), as
+            # the zbMATH importer does: its description has its identifier
             payload = {
                 "item": {
-                    "labels": {"en": label},
+                    "labels": {"en": label} if label else {},
                     "statements": statements
                 }
             }
@@ -934,13 +936,13 @@ class GeneratePayload:
         New and Wikidata items are duplicates if the portal holds an item with
         exactly their label and description (the portal's own rule), Wikidata
         items also if a portal item has their Wikidata QID (P12), publications
-        also if one has their DOI (#158), see
+        also if one has their DOI, arXiv ID or zbMATH number (#158, #219), see
         :func:`~MaRDMO.export.duplicates.look_up` (the preview lists the same).  The
         markers of the existing items are kept for :meth:`subject_markers`.
 
         Raises:
             DocumentationProblem: All duplicates, one line each.
-            PortalUnavailable: If the Wikidata QIDs or DOIs could not be looked up; a
+            PortalUnavailable: If the Wikidata QIDs or identifiers could not be looked up; a
                 failed label lookup is only logged (the portal rejects exact
                 duplicates itself, and the export links those).
         """
@@ -954,8 +956,8 @@ class GeneratePayload:
             ))
         if found.doi_failed:
             raise PortalUnavailable(_(
-                "Could not check which publications already exist on the MaRDI Portal by their DOI "
-                "(the portal did not answer). Nothing was exported; please try again later."
+                "Could not check which publications already exist on the MaRDI Portal by their DOI, arXiv ID or "
+                "zbMATH number (the portal did not answer). Nothing was exported; please try again later."
             ))
         if found.label_failed:
             _logger.warning("Duplicate check by label and description failed; the portal rejects exact duplicates.")
@@ -972,11 +974,12 @@ class GeneratePayload:
                     "or select the Wikidata item."
                 ).format(name=name, description=description, qid=duplicate.other['ID'].split(':', 1)[-1]))
             elif duplicate.rule == 'doi':
+                identifier = identifier_name(duplicate.identifier)
                 messages.append(_(
-                    "'{name}' has the DOI {doi}, which the MaRDI Portal has as {portal_qid}: it is this "
-                    "publication. Use the portal item (in the preview), or correct the DOI."
-                ).format(name=name or f"doi:{duplicate.item['doi']}", doi=duplicate.item['doi'],
-                         portal_qid=duplicate.qid))
+                    "'{name}' has the {identifier} {value}, which the MaRDI Portal has as {portal_qid}: it is this "
+                    "publication. Use the portal item (in the preview), or correct the {identifier}."
+                ).format(name=name or typed_name(duplicate.item), identifier=identifier,
+                         value=duplicate.identifier[1], portal_qid=duplicate.qid))
             elif duplicate.rule == 'wikidata':
                 messages.append(_(
                     "'{name}' ({description}) is the Wikidata item {qid}, which exists on the MaRDI Portal as "

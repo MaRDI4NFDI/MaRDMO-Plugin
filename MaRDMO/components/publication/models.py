@@ -17,7 +17,70 @@ from typing import Optional, ClassVar
 
 from ...core.config import get_items, get_options
 from ...core.values import date_format, split_value
-from ...core.ids import part_id
+from ...core.ids import arxiv_id_of_doi, clean_arxiv_id, part_id
+from ...core.patterns import ZBL_RE
+
+
+def _references(options, identifiers):
+    '''The reference answers ``{index: [option, text]}`` of the identifiers ``[(option key, text)]`` that are given.'''
+    given = [(options[key], str(text)) for key, text in identifiers if text]
+    return dict(enumerate([list(entry) for entry in given]))
+
+
+def _datacite_arxiv_id(data):
+    '''The arXiv ID of the DataCite record *data* of an arXiv paper (its DOI is an arXiv DOI), else ``None``.
+
+    DataCite has it as identifier of type "arXiv"; the record of another
+    publication is never given one, even if it lists a preprint (#219).
+    '''
+    derived = arxiv_id_of_doi(data.get('doi'))
+    if not derived:
+        return None
+    listed = next((entry.get('identifier') for entry in data.get('identifiers') or []
+                   if entry.get('identifierType') == 'arXiv' and entry.get('identifier')), None)
+    return clean_arxiv_id(listed) if listed else derived
+
+
+# What zbMATH gives instead of a text it may not show (title, authors, journal, DOI)
+ZBMATH_PLACEHOLDER = 'zbMATH Open Web Interface contents unavailable due to conflicting licenses'
+
+
+def _without_placeholders(data):
+    '''*data* of zbMATH with every text that is :data:`ZBMATH_PLACEHOLDER` (or contains it) as ``None``.'''
+    if isinstance(data, dict):
+        return {key: _without_placeholders(value) for key, value in data.items()}
+    if isinstance(data, list):
+        return [_without_placeholders(value) for value in data]
+    if isinstance(data, str) and ZBMATH_PLACEHOLDER in data:
+        return None
+    return data
+
+
+def _datacite_date(data):
+    '''The date of the DataCite record *data*: "Issued", else the first "Submitted" (arXiv), "Available", the year.
+
+    DataCite has newer arXiv papers without "Issued"; the date of a preprint
+    is its first version's, as the arXiv importer has it.
+    '''
+    dates = data.get('dates') or []
+    for kind in ('Issued', 'Submitted', 'Available'):
+        found = next((part['date'] for part in dates if part.get('dateType') == kind and part.get('date')), None)
+        if found:
+            # A range ("2019/2020") counts from its start; a time is not part of the date
+            return date_format(found.split('/')[0].split('T')[0].split('-'))
+    return date_format([str(data['publicationYear'])]) if data.get('publicationYear') else None
+
+
+def _zbmath_numbers(data):
+    '''``(DE number, Zbl number)`` of the zbMATH document *data*; the Zbl number ``None`` if it has none.
+
+    zbMATH gives a document without Zbl number ``None``, an arXiv preprint
+    sometimes ``arXiv:…`` as its identifier: neither is a Zbl number.
+    '''
+    de_number = data.get('id')
+    zbl = data.get('identifier')
+    return (str(de_number) if de_number else None,
+            zbl if isinstance(zbl, str) and ZBL_RE.match(zbl) else None)
 
 
 def _first(values):
@@ -795,16 +858,7 @@ class Publication:
             # Get Title
             'title': (data.get('titles') or [{}])[0].get('title'),
             # Get Date
-            'date': 
-                next(
-                    (
-                        # A range ("2019/2020") counts from its start
-                        date_format(date_part['date'].split('/')[0].split('-'))
-                        for date_part in data.get('dates', [])
-                        if date_part.get('dateType') == 'Issued' and date_part.get('date')
-                    ),
-                    None,
-                ),
+            'date': _datacite_date(data),
             # Get Volume
             'volume': (data.get('relatedItems') or [{}])[0].get('volume'),
             # Get Issue
@@ -816,12 +870,8 @@ class Publication:
                     f"{data['relatedItems'][0].get('lastPage', '')}"
                 )
                 if data.get('relatedItems') else None,
-            # Get Reference
-            'reference': {
-                idx: [options['DOI'], data[prop]]
-                for idx, prop in enumerate(['doi'])
-                if data.get(prop, {})
-            },
+            # Get Reference: the DOI, the arXiv ID of an arXiv paper (#219)
+            'reference': _references(options, [('DOI', data.get('doi')), ('ARXIV', _datacite_arxiv_id(data))]),
             # Get Journal
             'journal': 
                 [
@@ -939,7 +989,8 @@ class Publication:
         '''Build a Publication instance from a zbMath API response.
 
         Args:
-            raw_data: Response object whose ``.json()['result'][0]`` contains
+            raw_data: Response object whose ``.json()['result']`` (a document,
+                      or a list of them: the first) contains
                       zbMath metadata fields such as ``title``, ``year``,
                       ``document_type``, ``language``, ``source``, ``links``,
                       and ``contributors``.
@@ -950,7 +1001,7 @@ class Publication:
         options = cls.get_options()
         items = get_items()
 
-        data = _first(raw_data.json().get('result')) or {}
+        data = _without_placeholders(_first(raw_data.json().get('result')) or {})
 
         publication = {
             # Get ID
@@ -968,7 +1019,9 @@ class Publication:
                     ),
                     None,
                 ))
-                else "scientific article"
+                # Without DOI its DE number tells it from namesakes (#219)
+                else f"scientific article (zbMATH DE number {_zbmath_numbers(data)[0]})"
+                if _zbmath_numbers(data)[0] else "scientific article"
             ),
             # Get Entrytype
             'entrytype': (
@@ -986,7 +1039,7 @@ class Publication:
                     )
                 ]
                 if any(
-                    code.lower() in {"en", "eng", "english"}
+                    (code or "").lower() in {"en", "eng", "english"}
                     for code in (data.get("language", {}).get("languages") or [""])
                 )
                 else []
@@ -1001,21 +1054,14 @@ class Publication:
             'issue': (_first((data.get('source') or {}).get('series')) or {}).get('issue'),
             # Get Page
             'page': data.get('source', {}).get('page'),
-            # Get Reference
-            'reference': (
-                {0: [options['DOI'], doi]}
-                if (
-                    doi := next(
-                    (
-                        link.get('identifier')
-                        for link in data.get('links', [])
-                        if link.get('type') == 'doi'
-                    ),
-                    None
-                    )
-                )
-                else {}
-            ),
+            # Get Reference: the DOI and the zbMATH numbers (#219); not the arXiv
+            # link zbMATH knows, that is the preprint, another publication
+            'reference': _references(options, [
+                ('DOI', next((link.get('identifier') for link in data.get('links', []) if link.get('type') == 'doi'),
+                             None)),
+                ('ZBMATH_DE', _zbmath_numbers(data)[0]),
+                ('ZBMATH_ZBL', _zbmath_numbers(data)[1]),
+            ]),
             # Get Journal
             'journal': 
                 [

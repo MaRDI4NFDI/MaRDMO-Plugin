@@ -7,9 +7,11 @@ from ...core.patterns import QUANTITY_AMOUNT_RE
 from ...components.validators import (
     REPOSITORY_URL_SCHEMES,
     WEB_URL_SCHEMES,
+    arxiv_problem,
     doi_problem,
     swmath_problem,
     url_problem,
+    zbmath_problem,
 )
 from .bodies import ITEM_KEY_RE
 
@@ -17,10 +19,11 @@ TIME_RE = re.compile(r'^\+?(-?\d+)-(\d{2})-(\d{2})(T.*)$')
 
 
 def invalid_values(dictionary, properties):
-    '''Malformed URLs, DOIs, swMATH IDs, dates and amounts of the payload *dictionary*, one message each.
+    '''Malformed URLs, DOIs, arXiv IDs, zbMATH numbers, swMATH IDs, dates and amounts of the payload *dictionary*.
 
-    Applies the strict rules from :mod:`~MaRDMO.components.validators` to every URL
-    statement and qualifier and to every "DOI" and "swMath work ID" value,
+    One message each.  Applies the strict rules from
+    :mod:`~MaRDMO.components.validators` to every URL statement and qualifier
+    and to every "DOI", "arXiv ID", zbMATH number and "swMath work ID" value,
     checks that every time value is a ``+YYYY-MM-DDThh:mm:ssZ`` string and
     every quantity amount a Wikibase decimal (``+8``, ``+1.5``).  Only what
     is written: RELATION entries the portal has already are left out (#167).
@@ -33,6 +36,8 @@ def invalid_values(dictionary, properties):
     repository_pid = properties.get('source code repository URL')
     doi_pid = properties.get('DOI')
     swmath_pid = properties.get('swMath work ID')
+    arxiv_pid = properties.get('arXiv ID')
+    zbmath_pids = {properties.get('zbMATH DE Number'), properties.get('zbMATH Open document ID')} - {None}
     errors = []
 
     def check(item_name, prop_id, data_type, value):
@@ -55,6 +60,10 @@ def invalid_values(dictionary, properties):
             problem = doi_problem(text)
         elif prop_id == swmath_pid:
             problem = swmath_problem(text)
+        elif prop_id == arxiv_pid:
+            problem = arxiv_problem(text)
+        elif prop_id in zbmath_pids:
+            problem = zbmath_problem(text)
         else:
             schemes = REPOSITORY_URL_SCHEMES if prop_id == repository_pid else WEB_URL_SCHEMES
             problem = url_problem(text, schemes)
@@ -63,7 +72,7 @@ def invalid_values(dictionary, properties):
             errors.append(f'"{item_name}", {pid_to_name.get(prop_id, prop_id)}: {problem} ("{shown}")')
 
     def relevant(prop_id, data_type):
-        return data_type in ('url', 'URL', 'time', 'quantity') or prop_id in (doi_pid, swmath_pid)
+        return data_type in ('url', 'URL', 'time', 'quantity') or prop_id in (doi_pid, swmath_pid, arxiv_pid, *zbmath_pids)
 
     def check_statement(item_name, prop_id, data_type, value, qualifiers):
         if relevant(prop_id, data_type):

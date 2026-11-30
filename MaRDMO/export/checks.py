@@ -28,8 +28,11 @@ from ..core.ids import NOT_FOUND, is_own_item
 from ..project.pages import add_tab_names, page_ref
 from ..core.patterns import LINE_BREAK_RE
 from .problems import Problem
+from ..components.publication.worker import identifiers_of, lookup_identifier
 from ..components.validators import (
+    IDENTIFIER_NAMES,
     doi_problem,
+    identifier_problem,
     short_description_problem,
     swmath_problem,
     url_problem,
@@ -38,6 +41,9 @@ from ..components.validators import (
 from .payload import PortalUnavailable
 from .payload.claims import fetch_claims
 from ..sources.http import check_deadline
+
+# The scheme of each identifier of a publication (its option key, #219)
+PUBLICATION_SCHEMES_OF = {'DOI': 'doi', 'ARXIV': 'arxiv', 'ZBMATH_DE': 'zbmath', 'ZBMATH_ZBL': 'zbmath'}
 
 # An item without a real ID: the project was made before MaRDMO 0.8.0, which
 # gives every item one (see ids.py); such projects are not supported
@@ -554,9 +560,9 @@ class ChecksBase:
     def publication(self, project, data, catalog):
         '''Check Publication documentation completeness.
 
-        Flags new publications without DOI, with an invalid one, or without
-        citation (none found for the DOI); on the ID answer, where the DOI is
-        given (#158).  In
+        Flags new publications without identifier, with an invalid one, or
+        without citation (none found for the identifier); on the ID answer,
+        where the identifier is given (#158, #219).  In
         algorithm mode, at least one Algorithm or Benchmark/Software link is
         required; in model mode, a Mathematical Model Entity link is mandatory.
 
@@ -567,28 +573,39 @@ class ChecksBase:
         '''
         for ikey, ivalue in data.get('publication', {}).items():
             page_name = self._page('publication', ikey, ivalue)
-            # The DOI is the publication's ID answer (doi:10.…, #158), where it is marked
-            doi = find_reference(ivalue.get('reference'), get_options()['DOI'])
-            if is_own_item(ivalue.get('ID')) and not doi:
+            # The identifier is the publication's ID answer (doi:10.…, arxiv:…, zbmath:…;
+            # #158, #219), where it is marked; the sources may have added others
+            identifiers = identifiers_of(ivalue.get('reference'))
+            if is_own_item(ivalue.get('ID')) and not identifiers:
                 self.err.append(
                     self._error(
                         section = N_('Publication'),
                         page    = page_name,
-                        message = _('Missing Publication DOI'),
+                        message = _('Missing Publication Identifier (DOI, arXiv ID or zbMATH number)'),
                         field   = 'ID'
                     )
                 )
-            if doi and doi_problem(doi[1]):
-                self._invalid(N_('Publication'), page_name,
-                              _('Invalid Publication DOI: {problem}').format(problem=doi_problem(doi[1])),
-                              'ID', [doi[1]])
-            elif doi and is_own_item(ivalue.get('ID')) and not ivalue.get('Name'):
+            invalid = False
+            for key, text in identifiers.items():
+                scheme = PUBLICATION_SCHEMES_OF[key]
+                problem = identifier_problem(scheme, text)
+                if problem:
+                    invalid = True
+                    self._invalid(N_('Publication'), page_name,
+                                  _('Invalid Publication {identifier}: {problem}').format(
+                                      identifier=_(IDENTIFIER_NAMES[scheme]), problem=problem),
+                                  'ID', [text])
+            looked_up = lookup_identifier(ivalue.get('reference'))
+            # A citation without title has a description (#219): no name is fine then
+            if (looked_up and not invalid and is_own_item(ivalue.get('ID')) and not ivalue.get('Name')
+                    and not ivalue.get('Description')):
+                name = _(IDENTIFIER_NAMES[looked_up[0]])
                 self.err.append(
                     self._error(
                         section = N_('Publication'),
                         page    = page_name,
-                        message = _('No citation found for the DOI {doi}: check the DOI, '
-                                    'or open the preview again later').format(doi=doi[1]),
+                        message = _('No citation found for the {identifier} {value}: check the {identifier}, '
+                                    'or open the preview again later').format(identifier=name, value=looked_up[1]),
                         field   = 'ID'
                     )
                 )

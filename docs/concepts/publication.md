@@ -1,6 +1,19 @@
 # Publication Retrieval
 
-A publication is selected by its identifier (#158), for now its **DOI** typed as `doi:10.…`.  The dropdown (`components.dropdowns.publication_options`) searches the MaRDI Portal and Wikidata for it at once (`haswbstatement`, which ignores the case of a DOI) and offers the portal publication if the portal has it, else the Wikidata publication, else the DOI itself as a new publication (`new:doi:<DOI>`, tagged *new*).  An invalid DOI is offered too, without a search: the pre-save validator (`validate_publication_id`) refuses it with the reason.  A new publication's citation is looked up in the background after it is saved (see [Handlers](handlers.md)), and by the preview if it is still missing.  This page describes the DOI lookup and how authors and journals are resolved.
+A publication is selected by its identifier (#158, #219): its **DOI** (`doi:10.…`), its **arXiv ID** (`arxiv:2301.01234`) or its **zbMATH number** (`zbmath:1406.35106`, a Zbl or JFM number, or `zbmath:7000289`, a DE number).  `core.ids.publication_identifier` cleans up what is typed after the prefix as the MaRDI Portal has the identifier (links, `arXiv:`, versions, the subject class of an old arXiv ID, `Zbl`, the leading zeros of a DE number); an arXiv DOI is the arXiv ID.  The dropdown (`components.dropdowns.publication_options`) searches the MaRDI Portal and Wikidata for it at once (`haswbstatement`, which ignores the case; `publication_statements`) and offers the portal publication if the portal has it, else the Wikidata publication, else the identifier itself as a new publication (`new:doi:…`, `new:arxiv:…`, `new:zbmath:…`, tagged *new*).  An invalid identifier is offered too, without a search: the pre-save validator (`validate_publication_id`) refuses it with the reason.  A new publication's citation is looked up in the background after it is saved (see [Handlers](handlers.md)), and by the preview if it is still missing.  This page describes the lookup and how authors and journals are resolved.
+
+## Identifiers
+
+| Typed | Portal (searched by) | Wikidata | Looked up at |
+|---|---|---|---|
+| `doi:10.…` | DOI (P27), both forms of a percent-encoded DOI | DOI (P356) | the DOI sources below |
+| `arxiv:<ID>` | arXiv ID (P21) or its DOI `10.48550/ARXIV.<ID>` | arXiv ID (P818) | DataCite, by the arXiv DOI (it gives the arXiv ID too) |
+| `zbmath:<Zbl number>` | zbMATH Open document ID (P225); if none has it, the DE number zbMATH gives for it | zbMATH Open document ID (P894) | zbMATH Open (`an:<number>`), then its DOI |
+| `zbmath:<DE number>` | zbMATH DE Number (P1451) | (none) | zbMATH Open (`/v1/document/<DE>`), then its DOI |
+
+A number with a dot is a Zbl number (`1406.35106`, JFM `31.0068.03`), one of digits only a DE number: every zbMATH document has one, a Zbl number only once it is reviewed (zbMATH shows the others as "Zbl 0…", the DE number with zeros).  The portal has every zbMATH document by its DE number, newer ones often without the Zbl number zbMATH gave them later.  Several portal items with one identifier (two zbMATH documents of one paper) are offered lowest QID first, the one the duplicate check takes.
+
+The identifiers are the publication's hidden reference answers (options *DOI*, *arXiv ID*, *zbMATH DE number*, *zbMATH Zbl number*; `components.publication.worker`): a new one gets the one it was selected by (an arXiv ID with its DOI), and the lookup adds those its sources know of the publication itself, the most trusted source first (`merged_identifiers`).  A preprint and its journal article are two publications: the journal DOI arXiv knows is not added to the preprint, nor the arXiv link zbMATH knows to the article.  The export writes every identifier, an arXiv paper always its bare arXiv ID (other scripts on the portal find preprints by it), and the duplicate check finds a publication on the portal by any of them (see [Export](export.md)).
 
 ## Source Cascade
 
@@ -19,7 +32,7 @@ CrossRef, DataCite, zbMath, and the DOI metadata service are queried simultaneou
 | zbMath | `https://api.zbmath.org/v1/document/_structured_search?DOI={doi}` |
 | DOI metadata | `https://citation.doi.org/metadata?doi={doi}` |
 
-The first source in that order that returns a valid response with a title wins.
+The first source in that order that returns a valid response with a title wins.  If none has a title, the first that knows the publication is used (#219): the export creates it without label, as the zbMATH importer does, and its description has its identifier ("scientific article (doi: …)", "scientific article (zbMATH DE number …)").  zbMATH's placeholder for texts it may not show ("zbMATH Open Web Interface contents unavailable due to conflicting licenses") counts as no text.  DataCite has newer arXiv papers without an "Issued" date: their date is that of the first version ("Submitted"), else the month ("Available"), else the year.
 
 Once the primary metadata has been retrieved, the **ORCiD public API** is queried to find researchers associated with the DOI:
 

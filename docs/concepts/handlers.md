@@ -134,13 +134,15 @@ hold it for minutes:
 - The same rule (`sources.http.request_with_retry()`) retries the portal's TeX check
   once; the checks before an export retry twice (see [Export](export.md)).
 
-A new publication (selected by its DOI, #158) is saved at once: its handler
-(`publication.handlers.new_publication`) stores the DOI as the page's hidden
-reference and starts the citation lookup in a background thread once the
-answer is committed (`transaction.on_commit`), so the interview does not
-wait for the citation services.  The thread (`lookup_publication`) writes the
-citation into the page's hidden answers only if the page still has this
-publication and DOI, logs a failure, and closes its database connection.
+A new publication (selected by its identifier, #158, #219) is saved at once:
+its handler (`publication.handlers.new_publication`) stores the identifier as
+the page's hidden reference (an arXiv ID with its DOI) and starts the
+citation lookup in a background thread once the answer is committed
+(`transaction.on_commit`), so the interview does not wait for the citation
+services.  The thread (`lookup_publication`) writes the citation and the
+identifiers its sources know (e.g. the DOI of a zbMATH document) into the
+page's hidden answers only if the page still has this publication and
+identifier, logs a failure, and closes its database connection.
 What it does not find, the preview looks up again
 (`PublicationRetriever.get_information`).
 

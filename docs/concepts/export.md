@@ -25,12 +25,14 @@ answers dict, and `prepare.preview()` pre-processes the data into display-ready
 structures for the template (e.g. paired algorithm–software entries, model–task
 pairs).
 
-Publications taken from Wikidata or new ones (selected by their DOI) that have no
-citation yet (no title) are looked up by their DOI (MaRDI Portal, Wikidata,
-Crossref, DataCite, zbMATH, doi.org, ORCID); a new publication usually has its
-citation already, from the lookup in the background when it was selected (#158).
-The preview changes no ID: a publication on the portal is offered in the box
-"Items already on the MaRDI Portal" (by its DOI) instead.  Up to three
+Publications taken from Wikidata or new ones (selected by their identifier) that
+have no citation yet (no title) are looked up by their DOI, else their arXiv ID or
+zbMATH number (MaRDI Portal, Wikidata, Crossref, DataCite, zbMATH, doi.org, ORCID);
+a new publication usually has its citation already, from the lookup in the
+background when it was selected (#158, #219), and gets the identifiers the sources
+know with it.  The preview changes no ID: a publication on the portal is offered in
+the box "Items already on the MaRDI Portal" (by its DOI, arXiv ID or zbMATH number)
+instead.  Up to three
 publications are looked up at the same time, and the result for a DOI is kept in
 Django's cache for an hour, so clicking the preview again does not repeat the
 lookups.  A result is only kept if the MaRDI Portal and Wikidata answered and some
@@ -191,7 +193,10 @@ it, and nothing is exported.
 and a dependency graph.  Every DOI goes to the portal in uppercase, as a statement
 or a qualifier (`GeneratePayload._portal_form`), whatever the user typed or a source
 returned; the answers in the project keep their text, and a DOI the portal has in
-lowercase is left as it is.
+lowercase is left as it is.  A new publication gets every identifier it has (#219):
+its DOI, its arXiv ID (an arXiv paper always, bare: no version, no prefix) and its
+zbMATH numbers (DE number P1451, Zbl number P225).  One whose citation has no title
+gets no label, only its description with its identifier.
 
 - **`unique_items()`** deduplicates all entities referenced across the questionnaire.
 - **`process_items()`** assigns each unique item to one of two tracks:

@@ -155,6 +155,11 @@ def pages_by_id(data):
     return pages
 
 
+# The identifiers of a publication, as its description names them (#183, #219)
+_PUBLICATION_IDENTIFIER_LABELS = (('DOI', 'DOI'), ('ARXIV', 'arXiv ID'), ('ZBMATH_DE', 'zbMATH DE number'),
+                                  ('ZBMATH_ZBL', 'Zbl'))
+
+
 def distinguish_publications(data):
     '''Give publications with the name and description of another publication of *data* their own (#183).
 
@@ -163,10 +168,11 @@ def distinguish_publications(data):
     title, a description such as "scientific article published in 2020").
     The export would make them one item, and the MaRDI Portal takes only one
     item per name and description.  So every one but the first of a name
-    and description gets its DOI in the description ("… (DOI 10.…)"), a
-    Wikidata publication without DOI its Wikidata QID.  Pages with the same
-    DOI (or ID) are one publication and keep theirs (the checks report
-    them); publications of the MaRDI Portal are not changed.  Runs before
+    and description gets its first identifier in the description ("… (DOI
+    10.…)"; without DOI its arXiv ID or zbMATH number, #219), a Wikidata
+    publication without any its Wikidata QID.  Pages with the same
+    identifier (or ID) are one publication and keep theirs (the checks
+    report them); publications of the MaRDI Portal are not changed.  Runs before
     :func:`link_to_pages`, so the relations to them follow.
 
     Args:
@@ -176,7 +182,7 @@ def distinguish_publications(data):
     Returns:
         *data*.
     '''
-    option = get_options()['DOI']
+    options = get_options()
     groups = {}
     for index in sorted(data.get('publication') or {}):
         page = data['publication'][index]
@@ -185,13 +191,10 @@ def distinguish_publications(data):
     for (_, description), pages in groups.items():
         first = None
         for page in pages:
-            doi = find_reference(page.get('reference'), option)
-            if doi and doi[1]:
-                identifier = ('DOI', doi[1])
-            elif page['ID'].startswith('wikidata:'):
+            identifier = next(((label, entry[1]) for key, label in _PUBLICATION_IDENTIFIER_LABELS
+                               if (entry := find_reference(page.get('reference'), options[key])) and entry[1]), None)
+            if identifier is None and page['ID'].startswith('wikidata:'):
                 identifier = ('Wikidata QID', page['ID'].split(':', 1)[1])
-            else:
-                identifier = None
             same = identifier[1].upper() if identifier else page['ID']
             if first is None or same == first:
                 first = same if first is None else first

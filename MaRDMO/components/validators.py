@@ -30,6 +30,9 @@ all three always agree:
 - :func:`url_problem`               — what is wrong with a complete URL
 - :func:`url_typing_problem`        — progressive URL check while typing (pre-save)
 - :func:`doi_problem`               — what is wrong with a complete DOI
+- :func:`arxiv_problem`             — what is wrong with an arXiv ID
+- :func:`zbmath_problem`            — what is wrong with a zbMATH number
+- :func:`identifier_problem`        — what is wrong with a publication's identifier
 - :func:`swmath_problem`            — what is wrong with a swMATH work ID
 - :func:`archive_year_problem`      — what is wrong with a complete archival year
 - :func:`count_problem`             — what is wrong with a count (whole number ≥ 1)
@@ -44,8 +47,11 @@ from django.utils.translation import gettext, gettext_lazy as _, gettext_noop as
 from rest_framework.exceptions import ValidationError
 
 from ..core.config import get_options
-from ..core.ids import is_own_item, publication_doi
+from ..core.ids import is_own_item, publication_identifier, zbmath_kind
 from ..core.patterns import (
+    ARXIV_ID_RE,
+    ZBL_RE,
+    ZBMATH_DE_RE,
     DOI_RE,
     DOI_STRICT_RE,
     LINE_BREAK_RE,
@@ -206,6 +212,47 @@ def doi_problem(doi):
     if not DOI_STRICT_RE.match(doi):
         return gettext('DOI must have the form 10.XXXX/suffix (e.g. 10.1000/xyz123)')
     return None
+
+
+def arxiv_problem(arxiv_id):
+    '''Return what is wrong with an arXiv ID (as :func:`~MaRDMO.core.ids.clean_arxiv_id` gives it), or ``None``.'''
+    arxiv_id = (arxiv_id or '').strip()
+    if not arxiv_id or ARXIV_ID_RE.match(arxiv_id):
+        return None
+    if _looks_like_link(arxiv_id):
+        return gettext('Enter only the arXiv ID (e.g. 2301.01234), not the link')
+    return gettext('arXiv ID must have the form YYMM.NNNNN (e.g. 2301.01234) or archive/YYMMNNN '
+                   '(e.g. math/0601001)')
+
+
+def zbmath_problem(number):
+    '''Return what is wrong with a zbMATH number (Zbl or DE number), or ``None`` if it is valid.'''
+    number = (number or '').strip()
+    if not number or (ZBL_RE if zbmath_kind(number) == 'zbl' else ZBMATH_DE_RE).match(number):
+        return None
+    if _looks_like_link(number):
+        return gettext('Enter only the zbMATH number (e.g. 1406.35106), not the link')
+    return gettext('zbMATH number must be a Zbl number (e.g. 1406.35106) or a zbMATH DE number (e.g. 7000289)')
+
+
+# What is wrong with each identifier of a publication, and its name in messages
+_IDENTIFIER_PROBLEMS = {'doi': doi_problem, 'arxiv': arxiv_problem, 'zbmath': zbmath_problem}
+IDENTIFIER_NAMES = {'doi': N_('DOI'), 'arxiv': N_('arXiv ID'), 'zbmath': N_('zbMATH number')}
+_IDENTIFIER_FORMS = {
+    'doi': N_('DOI must have the form 10.XXXX/suffix (e.g. 10.1000/xyz123)'),
+    'arxiv': N_('arXiv ID must have the form YYMM.NNNNN (e.g. 2301.01234) or archive/YYMMNNN (e.g. math/0601001)'),
+    'zbmath': N_('zbMATH number must be a Zbl number (e.g. 1406.35106) or a zbMATH DE number (e.g. 7000289)'),
+}
+
+
+def identifier_problem(scheme, identifier):
+    '''Return what is wrong with the identifier of a publication (*scheme* ``doi``, ``arxiv``, ``zbmath``), or ``None``.
+
+    Missing is wrong too: the form it must have.
+    '''
+    if not (identifier or '').strip():
+        return gettext(_IDENTIFIER_FORMS[scheme])
+    return _IDENTIFIER_PROBLEMS[scheme](identifier)
 
 
 def swmath_problem(swmath_id):
@@ -438,23 +485,25 @@ def validate_doi(instance):
 
 
 def validate_publication_id(instance):
-    '''Reject a publication typed by an identifier that is not valid (#158).
+    '''Reject a publication typed by an identifier that is not valid (#158, #219).
 
-    A publication is selected by its identifier with its prefix; the
-    dropdown offers an invalid one too, so that saving it gives the reason.
-    Publications of the MaRDI Portal and Wikidata (their label as text) are
-    not checked.
+    A publication is selected by its identifier with its prefix (``doi:``,
+    ``arxiv:``, ``zbmath:``); the dropdown offers an invalid one too, so
+    that saving it gives the reason.  Publications of the MaRDI Portal and
+    Wikidata (their label as text) are not checked.
 
     Raises:
-        ValidationError: when the text is a ``doi:`` identifier with a DOI
-            that is missing or not complete and valid.
+        ValidationError: when the text is an identifier with a prefix that
+            is missing or not complete and valid.
     '''
-    doi = publication_doi(instance.text)
-    if doi is None:
+    identifier = publication_identifier(instance.text)
+    if identifier is None:
         return
-    problem = doi_problem(doi) if doi else gettext('DOI must have the form 10.XXXX/suffix (e.g. 10.1000/xyz123)')
+    scheme, value = identifier
+    problem = identifier_problem(scheme, value)
     if problem:
-        raise ValidationError({'text': [gettext('Invalid DOI: {problem}').format(problem=problem)]})
+        raise ValidationError({'text': [gettext('Invalid {identifier}: {problem}').format(
+            identifier=gettext(IDENTIFIER_NAMES[scheme]), problem=problem)]})
 
 
 def validate_url(instance):

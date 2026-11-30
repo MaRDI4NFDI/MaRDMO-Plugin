@@ -1,11 +1,15 @@
-'''The citation of a publication: looked up by its DOI and written into the questionnaire.
+'''The citation of a publication: looked up by its identifier and written into the questionnaire.
 
 Provides:
 
-- :class:`PublicationRetriever` — fetches citation metadata for a DOI and
-  writes the results into the questionnaire via the adders module
+- :class:`PublicationRetriever` — fetches citation metadata for a DOI, arXiv
+  ID or zbMATH number and writes the results into the questionnaire via the
+  adders module
 - :func:`best_citation`, :func:`write_citation` — the citation of the most
   trusted source, written into the publication page
+- :func:`typed_identifiers`, :func:`merged_identifiers`,
+  :func:`lookup_identifier`, :func:`write_identifiers` — the identifiers of
+  a publication (#219): its hidden reference answers
 
 The export of publications: :class:`MaRDMO.export.worker.CatalogExport`.
 '''
@@ -13,14 +17,18 @@ The export of publications: :class:`MaRDMO.export.worker.CatalogExport`.
 import html
 import re
 from multiprocessing.pool import ThreadPool
+from types import SimpleNamespace
 
 from .constants import ITEMINFOS, CITATIONINFOS, JOURNALS, AUTHORS, LANGUAGES
-from .utils import clean_background_data, get_citation
+from .utils import citation_of, clean_background_data
+
+from rdmo.projects.models import Value
 
 from ...core.constants import BASE_URI
-from ...core.config import get_questions
+from ...core.config import get_options, get_questions
 from ...project.writes import commit_writes, value_editor
-from ...core.ids import is_user_id
+from ...core.ids import arxiv_doi, arxiv_id_of_doi, clean_arxiv_id, is_user_id, zbmath_kind
+from ..fill.adders import add_references
 
 # Publications whose citation data is looked up at the same time
 CITATION_LOOKUPS_IN_PARALLEL = 3
@@ -59,6 +67,93 @@ def best_citation(citations):
         citations: The result of :func:`~.utils.get_citation` (``{source: Publication or None}``).
     '''
     return next((citations[source] for source in CITATION_SOURCES if citations.get(source)), None)
+
+
+# The identifiers of a publication, as option keys of its reference answers, in
+# the order they are stored and exported (#219)
+PUBLICATION_IDENTIFIERS = ('DOI', 'ARXIV', 'ZBMATH_DE', 'ZBMATH_ZBL')
+
+
+# The portal property of each identifier
+IDENTIFIER_PROPERTIES = {'DOI': 'DOI', 'ARXIV': 'arXiv ID', 'ZBMATH_DE': 'zbMATH DE Number',
+                         'ZBMATH_ZBL': 'zbMATH Open document ID'}
+
+
+def exported_identifiers(references):
+    '''``{option key: text}`` of the identifiers the export writes for a new publication with *references* (#219).
+
+    Every identifier it has; an arXiv paper always its arXiv ID, bare (no
+    version, no prefix): other scripts on the MaRDI Portal find preprints by it.
+    '''
+    identifiers = {key: text.strip() for key, text in identifiers_of(references).items() if text.strip()}
+    arxiv_id = identifiers.get('ARXIV') or arxiv_id_of_doi(identifiers.get('DOI'))
+    if arxiv_id:
+        identifiers['ARXIV'] = clean_arxiv_id(arxiv_id)
+    return {key: identifiers[key] for key in PUBLICATION_IDENTIFIERS if identifiers.get(key)}
+
+
+def identifiers_of(references):
+    '''``{option key: text}`` of the identifiers among the reference answers *references* ``{index: [option, text]}``.'''
+    options = get_options()
+    keys = {options[key]: key for key in PUBLICATION_IDENTIFIERS}
+    found = {}
+    for option, text in (references or {}).values():
+        if option in keys and text:
+            found.setdefault(keys[option], text)
+    return found
+
+
+def typed_identifiers(scheme, identifier):
+    '''``{option key: text}`` of the identifier the user selected a new publication by.
+
+    An arXiv paper has its DOI too (``10.48550/arXiv.<ID>``).
+    '''
+    if scheme == 'arxiv':
+        return {'DOI': arxiv_doi(identifier), 'ARXIV': identifier}
+    if scheme == 'zbmath':
+        return {'ZBMATH_ZBL' if zbmath_kind(identifier) == 'zbl' else 'ZBMATH_DE': identifier}
+    return {'DOI': identifier}
+
+
+def merged_identifiers(known, citations):
+    '''*known* ``{option key: text}`` with the identifiers the *citations* add, the most trusted source first.
+
+    The known ones stay as they are.  Every source has only the
+    publication's own (the arXiv ID of an arXiv paper, the zbMATH numbers
+    of a zbMATH document; not those of its preprint or journal version).
+    '''
+    merged = dict(known)
+    for source in CITATION_SOURCES:
+        if citations.get(source):
+            for key, text in identifiers_of(citations[source].reference).items():
+                merged.setdefault(key, text)
+    return {key: merged[key] for key in PUBLICATION_IDENTIFIERS if merged.get(key)}
+
+
+def lookup_identifier(references):
+    '''``(scheme, identifier)`` to look up the publication with the reference answers *references* by, or ``None``.
+
+    Its DOI (an arXiv DOI: its arXiv ID), else its arXiv ID, else its zbMATH
+    number (DE number first).
+    '''
+    identifiers = identifiers_of(references)
+    if identifiers.get('DOI'):
+        arxiv_id = arxiv_id_of_doi(identifiers['DOI'])
+        return ('arxiv', arxiv_id) if arxiv_id else ('doi', identifiers['DOI'])
+    if identifiers.get('ARXIV'):
+        return 'arxiv', identifiers['ARXIV']
+    number = identifiers.get('ZBMATH_DE') or identifiers.get('ZBMATH_ZBL')
+    return ('zbmath', number) if number else None
+
+
+def write_identifiers(project, set_index, identifiers):
+    '''Make *identifiers* ``{option key: text}`` the reference answers of publication *set_index* (hidden).'''
+    publication = get_questions('publication')["Publication"]
+    reference = f'{BASE_URI}{publication["Reference"]["uri"]}'
+    Value.objects.filter(project=project, snapshot=None, attribute__uri=reference, set_index=set_index).delete()
+    options = get_options()
+    add_references(project=project, uri=reference, set_index=set_index, data=SimpleNamespace(reference={
+        index: [options[key], identifiers[key]] for index, key in enumerate(identifiers)}))
 
 
 def write_citation(project, set_index, data):
@@ -120,11 +215,18 @@ class PublicationRetriever:
                 set_index = key
             )
             write_citation(project, key, data)
+            publication = answers['publication'][key]
+            if is_user_id(publication.get('ID')) and snapshot is None:
+                # A new publication gets the identifiers the sources know (#219)
+                known = identifiers_of(publication.get('reference'))
+                merged = merged_identifiers(known, citations)
+                if merged != known:
+                    write_identifiers(project, key, merged)
         return answers
 
     @staticmethod
     def _lookup_citations(answers):
-        '''Look up the citations of the new and Wikidata publications with a DOI and no citation yet, in parallel.
+        '''Look up the citations of the new and Wikidata publications with an identifier and no citation yet, in parallel.
 
         Without citation means without title (a Wikidata publication has its
         name and description already).
@@ -133,16 +235,16 @@ class PublicationRetriever:
             Dict mapping the publication's set index to the result of
             :func:`~.utils.get_citation`.
         '''
-        dois = {
-            key: publication['reference'][0][1].upper()
+        identifiers = {
+            key: identifier
             for key, publication in answers.get('publication', {}).items()
             if (is_user_id(publication.get('ID')) or (publication.get('ID') or '').startswith('wikidata:'))
             and not publication.get('title')
-            and publication.get('reference', {}).get(0, ['', ''])[1]
+            and (identifier := lookup_identifier(publication.get('reference')))
         }
-        if not dois:
+        if not identifiers:
             return {}
         commit_writes()
-        with ThreadPool(min(CITATION_LOOKUPS_IN_PARALLEL, len(dois))) as pool:
-            results = pool.map(get_citation, dois.values())
-        return dict(zip(dois, results))
+        with ThreadPool(min(CITATION_LOOKUPS_IN_PARALLEL, len(identifiers))) as pool:
+            results = pool.starmap(citation_of, identifiers.values())
+        return dict(zip(identifiers, results))

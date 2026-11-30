@@ -132,7 +132,8 @@ def publication_twins(publications, visited=()):
     for qid, doi in dois.items():
         if doi.upper() in found:
             twin, label, description = found[doi.upper()]
-            twins[f'wikidata:{qid}'] = Relatant(f'mardi:{twin}', label, description)
+            # A portal publication without label is named by its QID, as in the dropdowns
+            twins[f'wikidata:{qid}'] = Relatant(f'mardi:{twin}', label or twin, description)
     return [twins.get(pub.id, pub) if pub.id not in visited else pub for pub in publications]
 
 

@@ -171,19 +171,39 @@ tabs MaRDMO added for it would stay.
 ## Publications
 
 A publication is selected by its identifier, not by its title: type it with
-its prefix, for now `doi:` and the DOI (`doi:10.1007/BF01386390`; a pasted
-`https://doi.org/…` link after `doi:` works too).  The dropdown offers
+its prefix,
 
-- the publication of the MaRDI Portal, if the portal has the DOI;
+- `doi:` and the DOI (`doi:10.1007/BF01386390`),
+- `arxiv:` and the arXiv ID (`arxiv:2301.01234`, old style `arxiv:math/0601001`),
+- `zbmath:` and its Zbl number (`zbmath:1406.35106`) or its zbMATH DE number
+  (`zbmath:7000289`).
+
+A pasted link after the prefix works too (`https://doi.org/…`,
+`https://arxiv.org/abs/…`, `https://zbmath.org/…`), and so do `arXiv:`, a
+version (`v2`) or `Zbl` in front of the number: MaRDMO keeps the identifier
+only.  An arXiv DOI (`doi:10.48550/arXiv.…`) is the arXiv ID.  The dropdown
+offers
+
+- the publication of the MaRDI Portal, if the portal has the identifier;
 - otherwise the publication of Wikidata, if Wikidata has it;
-- otherwise the DOI itself, marked **new**: a publication the export creates.
+- otherwise the identifier itself, marked **new**: a publication the export
+  creates.
 
-An invalid DOI is offered as well, so that saving it says what is wrong with
-it; it is not saved.  For a new publication the field keeps `doi:…`, and
-MaRDMO looks up its citation (title, authors, journal, …) in the background
-from the MaRDI Portal, Wikidata, Crossref, DataCite, zbMATH and doi.org; you
-can go on with the interview meanwhile.  If none of them knows the DOI, the
-preview says so: check the DOI, or open the preview again later.  The
+A preprint and its journal article are two publications: the arXiv ID
+selects the preprint, the DOI of the journal or the zbMATH number the
+article.  An invalid identifier is offered as well, so that saving it says
+what is wrong with it; it is not saved.  For a new publication the field
+keeps what you selected (`doi:…`, `arxiv:…`, `zbmath:…`), and MaRDMO looks
+up its citation (title, authors, journal, …) in the background from the
+MaRDI Portal, Wikidata, Crossref, DataCite, zbMATH and doi.org; you can go
+on with the interview meanwhile.  The export gives the new publication every
+identifier the sources know of it: its DOI, its arXiv ID, its zbMATH
+numbers.  If none of the sources knows the identifier, the preview says so:
+check the identifier, or open the preview again later.  A publication whose
+citation has no title (zbMATH has some) is named by its identifier in the
+preview; the export creates it without name, with its identifier in the
+short description ("scientific article (zbMATH DE number …)"), as the
+MaRDI Portal has such publications already.  The
 preview shows what the export creates.  Authors and journals that are not
 on the MaRDI Portal are created by the export; an author is created only
 with an ORCID iD or a zbMATH author ID.
@@ -221,17 +241,19 @@ does):
   MaRDI Portal takes only one): rename yours, or select the Wikidata item.
   Then open the preview again.
 
-A publication with the DOI of a portal publication is that publication: it
-can only become the portal item (**Use this item**; its tab then shows the
-portal item, without the citation looked up before).  If its DOI is wrong,
-correct it on its tab.  A publication with the name and short description of
-a portal publication with another DOI is another publication: the portal
-takes only one item per name and description, so the export creates it with
-its DOI in the short description ("… (DOI 10.…)"), and the preview says so
-at the publication.  The same holds for two publications of your
-documentation with the same name and short description: every one but the
-first gets its DOI in it (a Wikidata publication without DOI its Wikidata
-QID).  Two tabs with the same DOI are one publication: delete one of them.
+A publication with an identifier of a portal publication (its DOI, arXiv ID
+or zbMATH number) is that publication: it can only become the portal item
+(**Use this item**; its tab then shows the portal item, without the citation
+looked up before).  If its identifier is wrong, correct it on its tab.  A
+publication with the name and short description of a portal publication
+with other identifiers is another publication: the portal takes only one
+item per name and description, so the export creates it with its identifier
+in the short description ("… (DOI 10.…)", without DOI "… (arXiv ID …)" or
+"… (zbMATH DE number …)"), and the preview says so at the publication.  The
+same holds for two publications of your documentation with the same name
+and short description: every one but the first gets its identifier in it (a
+Wikidata publication without any its Wikidata QID).  Two tabs with the same
+identifier are one publication: delete one of them.
 
 Authors and journals of publications are not listed: MaRDMO takes them from
 the citation and decides for them itself.

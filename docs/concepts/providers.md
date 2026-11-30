@@ -21,7 +21,7 @@ Providers are organised into three tiers of increasing capability.
 
 ### Tier 1 — Pure search
 
-The provider of publications is different (`Search.by_identifier`, #158): it searches by the identifier the user types with its prefix (`doi:10.…`), not by a title, and offers one publication: the portal's, else Wikidata's, else the DOI itself as a new one (see [Publications](publication.md)).  A text without prefix offers nothing.
+The provider of publications is different (`Search.by_identifier`, #158): it searches by the identifier the user types with its prefix (`doi:10.…`, `arxiv:…`, `zbmath:…`; #219), not by a title, and offers one publication: the portal's, else Wikidata's, else the identifier itself as a new one (see [Publications](publication.md)).  A text without prefix offers nothing.
 
 The simplest providers query the **MaRDI Portal**, or the **MaRDI Portal and Wikidata**, and return the matching items of the kind the question asks for (see below).  A "new item" option is included in the ID dropdowns of pages, so the user can add an own item when no appropriate one exists.
 

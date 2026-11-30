@@ -32,7 +32,7 @@ msgstr "Programmiersprache"
 msgid "Missing Reference"
 msgstr "Referenz fehlt"
 
-#: MaRDMO/algorithm/checks.py:169 MaRDMO/algorithm/checks.py:177 MaRDMO/algorithm/checks.py:182 MaRDMO/core/constants.py:47 MaRDMO/export/checks.py:575 MaRDMO/export/checks.py:582 MaRDMO/export/checks.py:588 MaRDMO/export/success.py:31 MaRDMO/model/checks.py:516 MaRDMO/workflow/checks.py:387 MaRDMO/workflow/checks.py:395 MaRDMO/workflow/checks.py:403 MaRDMO/workflow/checks.py:408 MaRDMO/workflow/constants.py:27
+#: MaRDMO/algorithm/checks.py:169 MaRDMO/algorithm/checks.py:177 MaRDMO/algorithm/checks.py:182 MaRDMO/core/constants.py:47 MaRDMO/export/checks.py:582 MaRDMO/export/checks.py:594 MaRDMO/export/checks.py:603 MaRDMO/export/success.py:31 MaRDMO/model/checks.py:516 MaRDMO/workflow/checks.py:387 MaRDMO/workflow/checks.py:395 MaRDMO/workflow/checks.py:403 MaRDMO/workflow/checks.py:408 MaRDMO/workflow/constants.py:27
 msgid "Publication"
 msgstr "Publikation"
 
@@ -54,135 +54,163 @@ msgstr[1] "{environments} werden nicht unterstützt; unterstützte Umgebungen si
 msgid "the check fails on {commands} in a subscript; \\text{{…}} avoids that"
 msgstr "die Prüfung scheitert an {commands} in einem Index; \\text{{…}} vermeidet das"
 
-#: MaRDMO/components/validators.py:116
+#: MaRDMO/components/validators.py:122
 msgid "URL must start with http:// or https://"
 msgstr "Die URL muss mit http:// oder https:// beginnen"
 
-#: MaRDMO/components/validators.py:117
+#: MaRDMO/components/validators.py:123
 msgid "URL must start with http://, https://, git://, ssh://, svn://, cvs://, bzr:// or ftp://"
 msgstr "Die URL muss mit http://, https://, git://, ssh://, svn://, cvs://, bzr:// oder ftp:// beginnen"
 
-#: MaRDMO/components/validators.py:123
+#: MaRDMO/components/validators.py:129
 msgid "URL must not be longer than {length} characters"
 msgstr "Die URL darf nicht länger als {length} Zeichen sein"
 
-#: MaRDMO/components/validators.py:125
+#: MaRDMO/components/validators.py:131
 msgid "URL must not contain spaces"
 msgstr "Die URL darf keine Leerzeichen enthalten"
 
-#: MaRDMO/components/validators.py:127
+#: MaRDMO/components/validators.py:133
 msgid "URL contains characters that are not allowed (< > \" { } | \\ ^ `)"
 msgstr "Die URL enthält Zeichen, die nicht erlaubt sind (< > \" { } | \\ ^ `)"
 
-#: MaRDMO/components/validators.py:156
+#: MaRDMO/components/validators.py:162
 msgid "URL contains an invalid port"
 msgstr "Die URL enthält einen ungültigen Port"
 
-#: MaRDMO/components/validators.py:161
+#: MaRDMO/components/validators.py:167
 msgid "URL needs a domain such as example.org"
 msgstr "Die URL braucht eine Domain wie example.org"
 
-#: MaRDMO/components/validators.py:205
+#: MaRDMO/components/validators.py:211
 msgid "Enter only the DOI (e.g. 10.1000/xyz123), not the link"
 msgstr "Geben Sie nur die DOI ein (z. B. 10.1000/xyz123), nicht den Link"
 
-#: MaRDMO/components/validators.py:207 MaRDMO/components/validators.py:455
+#: MaRDMO/components/validators.py:213 MaRDMO/components/validators.py:242
 msgid "DOI must have the form 10.XXXX/suffix (e.g. 10.1000/xyz123)"
 msgstr "Die DOI muss die Form 10.XXXX/Suffix haben (z. B. 10.1000/xyz123)"
 
-#: MaRDMO/components/validators.py:222
+#: MaRDMO/components/validators.py:223
+msgid "Enter only the arXiv ID (e.g. 2301.01234), not the link"
+msgstr "Geben Sie nur die arXiv-ID ein (z. B. 2301.01234), nicht den Link"
+
+#: MaRDMO/components/validators.py:224 MaRDMO/components/validators.py:243
+msgid "arXiv ID must have the form YYMM.NNNNN (e.g. 2301.01234) or archive/YYMMNNN (e.g. math/0601001)"
+msgstr "Die arXiv-ID muss die Form YYMM.NNNNN (z. B. 2301.01234) oder Archiv/YYMMNNN (z. B. math/0601001) haben"
+
+#: MaRDMO/components/validators.py:234
+msgid "Enter only the zbMATH number (e.g. 1406.35106), not the link"
+msgstr "Geben Sie nur die zbMATH-Nummer ein (z. B. 1406.35106), nicht den Link"
+
+#: MaRDMO/components/validators.py:235 MaRDMO/components/validators.py:244
+msgid "zbMATH number must be a Zbl number (e.g. 1406.35106) or a zbMATH DE number (e.g. 7000289)"
+msgstr "Die zbMATH-Nummer muss eine Zbl-Nummer (z. B. 1406.35106) oder eine zbMATH-DE-Nummer (z. B. 7000289) sein"
+
+#: MaRDMO/components/validators.py:240
+msgid "DOI"
+msgstr "DOI"
+
+#: MaRDMO/components/validators.py:240
+msgid "arXiv ID"
+msgstr "arXiv-ID"
+
+#: MaRDMO/components/validators.py:240
+msgid "zbMATH number"
+msgstr "zbMATH-Nummer"
+
+#: MaRDMO/components/validators.py:269
 msgid "Enter only the swMATH number (e.g. 7554), not the link"
 msgstr "Geben Sie nur die swMATH-Nummer ein (z. B. 7554), nicht den Link"
 
-#: MaRDMO/components/validators.py:224
+#: MaRDMO/components/validators.py:271
 msgid "swMATH ID must be a number (e.g. 7554)"
 msgstr "Die swMATH-ID muss eine Zahl sein (z. B. 7554)"
 
-#: MaRDMO/components/validators.py:238
+#: MaRDMO/components/validators.py:285
 msgid "Archival year must be a 4-digit year (e.g. 2030)"
 msgstr "Das Archivierungsjahr muss eine vierstellige Jahreszahl sein (z. B. 2030)"
 
-#: MaRDMO/components/validators.py:261
+#: MaRDMO/components/validators.py:308
 msgid "stands for several quantities (in MaRDMO a symbol stands for exactly one quantity; properties belong to the quantity)"
 msgstr "steht für mehrere Quantitäten (in MaRDMO steht ein Symbol für genau eine Quantität; Eigenschaften gehören zur Quantität)"
 
-#: MaRDMO/components/validators.py:263
+#: MaRDMO/components/validators.py:310
 msgid "appears twice with the same quantity"
 msgstr "kommt zweimal mit derselben Quantität vor"
 
-#: MaRDMO/components/validators.py:329
+#: MaRDMO/components/validators.py:376
 msgid "contains a % comment, which would hide the rest of the formula (use \\% for a percent sign)"
 msgstr "enthält einen %-Kommentar, der den Rest der Formel verbergen würde (verwenden Sie \\% für ein Prozentzeichen)"
 
-#: MaRDMO/components/validators.py:349
+#: MaRDMO/components/validators.py:396
 msgid "Line breaks are not allowed here: the MaRDI Portal stores this answer as single-line text."
 msgstr "Zeilenumbrüche sind hier nicht erlaubt: Das MaRDI Portal speichert diese Antwort als einzeiligen Text."
 
-#: MaRDMO/components/validators.py:368
+#: MaRDMO/components/validators.py:415
 msgid "Short description must not exceed {max_length} characters."
 msgstr "Die Kurzbeschreibung darf höchstens {max_length} Zeichen lang sein."
 
-#: MaRDMO/components/validators.py:399
+#: MaRDMO/components/validators.py:446
 msgid "Invalid QUDT ID. Must start with an uppercase letter and contain only letters, underscores, or hyphens (e.g. SpeedOfLight)."
 msgstr "Ungültige QUDT-ID. Sie muss mit einem Großbuchstaben beginnen und darf nur Buchstaben, Unterstriche oder Bindestriche enthalten (z. B. SpeedOfLight)."
 
-#: MaRDMO/components/validators.py:432
+#: MaRDMO/components/validators.py:479
 msgid "Enter only the DOI (e.g. 10.1000/xyz123), not the link."
 msgstr "Geben Sie nur die DOI ein (z. B. 10.1000/xyz123), nicht den Link."
 
-#: MaRDMO/components/validators.py:436
+#: MaRDMO/components/validators.py:483
 msgid "Invalid DOI. Expected format: 10.XXXX/suffix (e.g. 10.1000/xyz123)."
 msgstr "Ungültige DOI. Erwartetes Format: 10.XXXX/Suffix (z. B. 10.1000/xyz123)."
 
-#: MaRDMO/components/validators.py:457
-msgid "Invalid DOI: {problem}"
-msgstr "Ungültige DOI: {problem}"
+#: MaRDMO/components/validators.py:505
+msgid "Invalid {identifier}: {problem}"
+msgstr "Ungültige {identifier}: {problem}"
 
-#: MaRDMO/components/validators.py:514
+#: MaRDMO/components/validators.py:563
 msgid "must be a whole number (e.g. 4)"
 msgstr "muss eine ganze Zahl sein (z. B. 4)"
 
-#: MaRDMO/components/validators.py:516
+#: MaRDMO/components/validators.py:565
 msgid "must be at least 1"
 msgstr "muss mindestens 1 sein"
 
-#: MaRDMO/components/validators.py:518
+#: MaRDMO/components/validators.py:567
 msgid "must not start with 0 (e.g. 8 instead of 08)"
 msgstr "darf nicht mit 0 beginnen (z. B. 8 statt 08)"
 
-#: MaRDMO/components/validators.py:535
+#: MaRDMO/components/validators.py:584
 msgid "use a dot as decimal separator (e.g. 1.5)"
 msgstr "verwenden Sie einen Punkt als Dezimaltrennzeichen (z. B. 1.5)"
 
-#: MaRDMO/components/validators.py:538
+#: MaRDMO/components/validators.py:587
 msgid "must not start with 0 (e.g. 7.5 instead of 07.5)"
 msgstr "darf nicht mit 0 beginnen (z. B. 7.5 statt 07.5)"
 
-#: MaRDMO/components/validators.py:539
+#: MaRDMO/components/validators.py:588
 msgid "must be a number (e.g. 12 or 1.5)"
 msgstr "muss eine Zahl sein (z. B. 12 oder 1.5)"
 
-#: MaRDMO/components/validators.py:541
+#: MaRDMO/components/validators.py:590
 msgid "must be greater than 0"
 msgstr "muss größer als 0 sein"
 
-#: MaRDMO/components/validators.py:557
+#: MaRDMO/components/validators.py:606
 msgid "Enter a whole number of at least 1 without leading zeros (e.g. 4)."
 msgstr "Geben Sie eine ganze Zahl von mindestens 1 ohne führende Nullen ein (z. B. 4)."
 
-#: MaRDMO/components/validators.py:579
+#: MaRDMO/components/validators.py:628
 msgid "Enter the number of items as a whole number of at least 1 (e.g. 250)."
 msgstr "Geben Sie die Anzahl der Einträge als ganze Zahl von mindestens 1 ein (z. B. 250)."
 
-#: MaRDMO/components/validators.py:583
+#: MaRDMO/components/validators.py:632
 msgid "Use a dot as decimal separator (e.g. 1.5)."
 msgstr "Verwenden Sie einen Punkt als Dezimaltrennzeichen (z. B. 1.5)."
 
-#: MaRDMO/components/validators.py:585
+#: MaRDMO/components/validators.py:634
 msgid "Enter the size as a number (e.g. 12 or 1.5)."
 msgstr "Geben Sie die Größe als Zahl ein (z. B. 12 oder 1.5)."
 
-#: MaRDMO/components/validators.py:606
+#: MaRDMO/components/validators.py:655
 msgid "Archival year must be a 4-digit year (e.g. 2030)."
 msgstr "Das Archivierungsjahr muss eine vierstellige Jahreszahl sein (z. B. 2030)."
 
@@ -206,163 +234,163 @@ msgstr "Quantität [-sart]"
 msgid "Academic Discipline"
 msgstr "Akademische Disziplin"
 
-#: MaRDMO/export/checks.py:44
+#: MaRDMO/export/checks.py:50
 msgid "Made with MaRDMO before 0.8.0, not supported (enter it in a new project)"
 msgstr "Mit MaRDMO vor 0.8.0 erstellt, nicht unterstützt (bitte in einem neuen Projekt erfassen)"
 
-#: MaRDMO/export/checks.py:72 MaRDMO/templates/MaRDMO/preview_algorithm.html:63 MaRDMO/templates/MaRDMO/preview_workflow.html:126
+#: MaRDMO/export/checks.py:78 MaRDMO/templates/MaRDMO/preview_algorithm.html:63 MaRDMO/templates/MaRDMO/preview_workflow.html:126
 msgid "swMATH ID"
 msgstr "swMATH-ID"
 
-#: MaRDMO/export/checks.py:73 MaRDMO/export/checks.py:79
+#: MaRDMO/export/checks.py:79 MaRDMO/export/checks.py:85
 msgid "Description URL"
 msgstr "Beschreibungs-URL"
 
-#: MaRDMO/export/checks.py:74 MaRDMO/export/checks.py:80
+#: MaRDMO/export/checks.py:80 MaRDMO/export/checks.py:86
 msgid "Repository URL"
 msgstr "Repository-URL"
 
-#: MaRDMO/export/checks.py:78 MaRDMO/templates/MaRDMO/preview_algorithm.html:92
+#: MaRDMO/export/checks.py:84 MaRDMO/templates/MaRDMO/preview_algorithm.html:92
 msgid "MORwiki ID"
 msgstr "MORwiki-ID"
 
-#: MaRDMO/export/checks.py:226 MaRDMO/export/checks.py:380 MaRDMO/workflow/checks.py:76
+#: MaRDMO/export/checks.py:232 MaRDMO/export/checks.py:386 MaRDMO/workflow/checks.py:76
 msgid "Missing {item}"
 msgstr "{item} fehlt"
 
-#: MaRDMO/export/checks.py:232 MaRDMO/export/checks.py:254 MaRDMO/export/checks.py:407
+#: MaRDMO/export/checks.py:238 MaRDMO/export/checks.py:260 MaRDMO/export/checks.py:413
 msgid "Selected {item} not found in {item} Section"
 msgstr "{item}: ausgewählter Eintrag nicht im Abschnitt {item} gefunden"
 
-#: MaRDMO/export/checks.py:278
+#: MaRDMO/export/checks.py:284
 msgid "(unnamed)"
 msgstr "(ohne Namen)"
 
-#: MaRDMO/export/checks.py:282
+#: MaRDMO/export/checks.py:288
 msgid "Missing {item} Name ({label})"
 msgstr "{item}: Name fehlt ({label})"
 
-#: MaRDMO/export/checks.py:288
+#: MaRDMO/export/checks.py:294
 msgid "Missing {item} Short Description"
 msgstr "{item}: Kurzbeschreibung fehlt"
 
-#: MaRDMO/export/checks.py:289
+#: MaRDMO/export/checks.py:295
 msgid "{item} Short Description Too Long"
 msgstr "{item}: Kurzbeschreibung zu lang"
 
-#: MaRDMO/export/checks.py:290
+#: MaRDMO/export/checks.py:296
 msgid "Equal {item} Name and Short Description Forbidden"
 msgstr "{item}: Name und Kurzbeschreibung dürfen nicht gleich sein"
 
-#: MaRDMO/export/checks.py:314
+#: MaRDMO/export/checks.py:320
 msgid "{label} selected, but no {noun} provided!"
 msgstr "{label} ausgewählt, aber keine {noun} angegeben!"
 
-#: MaRDMO/export/checks.py:326
+#: MaRDMO/export/checks.py:332
 msgid "Invalid {label}: {problem}"
 msgstr "Ungültige Angabe {label}: {problem}"
 
-#: MaRDMO/export/checks.py:346
+#: MaRDMO/export/checks.py:352
 msgid "Value"
 msgstr "Wert"
 
-#: MaRDMO/export/checks.py:347 MaRDMO/export/checks.py:350 MaRDMO/export/checks.py:354 MaRDMO/export/success.py:29 MaRDMO/workflow/checks.py:52 MaRDMO/workflow/checks.py:96 MaRDMO/workflow/checks.py:103 MaRDMO/workflow/checks.py:107 MaRDMO/workflow/checks.py:112 MaRDMO/workflow/checks.py:120 MaRDMO/workflow/checks.py:123 MaRDMO/workflow/checks.py:128 MaRDMO/workflow/checks.py:132 MaRDMO/workflow/checks.py:137 MaRDMO/workflow/checks.py:141 MaRDMO/workflow/checks.py:146 MaRDMO/workflow/checks.py:157 MaRDMO/workflow/checks.py:164 MaRDMO/workflow/checks.py:170 MaRDMO/workflow/checks.py:172 MaRDMO/workflow/checks.py:174 MaRDMO/workflow/constants.py:22 MaRDMO/templates/MaRDMO/preview_workflow.html:56
+#: MaRDMO/export/checks.py:353 MaRDMO/export/checks.py:356 MaRDMO/export/checks.py:360 MaRDMO/export/success.py:29 MaRDMO/workflow/checks.py:52 MaRDMO/workflow/checks.py:96 MaRDMO/workflow/checks.py:103 MaRDMO/workflow/checks.py:107 MaRDMO/workflow/checks.py:112 MaRDMO/workflow/checks.py:120 MaRDMO/workflow/checks.py:123 MaRDMO/workflow/checks.py:128 MaRDMO/workflow/checks.py:132 MaRDMO/workflow/checks.py:137 MaRDMO/workflow/checks.py:141 MaRDMO/workflow/checks.py:146 MaRDMO/workflow/checks.py:157 MaRDMO/workflow/checks.py:164 MaRDMO/workflow/checks.py:170 MaRDMO/workflow/checks.py:172 MaRDMO/workflow/checks.py:174 MaRDMO/workflow/constants.py:22 MaRDMO/templates/MaRDMO/preview_workflow.html:56
 msgid "Process Step"
 msgstr "Prozessschritt"
 
-#: MaRDMO/export/checks.py:348
+#: MaRDMO/export/checks.py:354
 msgid "Missing {item} {label}"
 msgstr "{item}: {label} fehlt"
 
-#: MaRDMO/export/checks.py:351
+#: MaRDMO/export/checks.py:357
 msgid "Invalid {item} URL: {problem}"
 msgstr "{item}: ungültige URL: {problem}"
 
-#: MaRDMO/export/checks.py:355
+#: MaRDMO/export/checks.py:361
 msgid "Invalid {item} DOI: {problem}"
 msgstr "{item}: ungültige DOI: {problem}"
 
-#: MaRDMO/export/checks.py:387
+#: MaRDMO/export/checks.py:393
 msgid "Missing Relation Type ({item})"
 msgstr "Beziehungstyp fehlt ({item})"
 
-#: MaRDMO/export/checks.py:397
+#: MaRDMO/export/checks.py:403
 msgid "Missing Object Item ({item})"
 msgstr "Objekt der Beziehung fehlt ({item})"
 
-#: MaRDMO/export/checks.py:440
+#: MaRDMO/export/checks.py:446
 msgid "Same Item as Page {tab} (delete one of them)"
 msgstr "Dasselbe Item wie Seite {tab} (löschen Sie eine der beiden)"
 
-#: MaRDMO/export/checks.py:453
+#: MaRDMO/export/checks.py:459
 msgid "Same Publication as Page {tab} (delete one of them)"
 msgstr "Dieselbe Publikation wie Seite {tab} (löschen Sie eine der beiden)"
 
-#: MaRDMO/export/checks.py:462
+#: MaRDMO/export/checks.py:468
 msgid "Same Name and Short Description as Page {tab}"
 msgstr "Gleicher Name und gleiche Kurzbeschreibung wie Seite {tab}"
 
-#: MaRDMO/export/checks.py:471
+#: MaRDMO/export/checks.py:477
 msgid "Missing ID"
 msgstr "ID fehlt"
 
-#: MaRDMO/export/checks.py:491
+#: MaRDMO/export/checks.py:497
 msgid "Missing Name"
 msgstr "Name fehlt"
 
-#: MaRDMO/export/checks.py:495
+#: MaRDMO/export/checks.py:501
 msgid "Missing Short Description"
 msgstr "Kurzbeschreibung fehlt"
 
-#: MaRDMO/export/checks.py:496
+#: MaRDMO/export/checks.py:502
 msgid "Short Description Too Long"
 msgstr "Kurzbeschreibung zu lang"
 
-#: MaRDMO/export/checks.py:497
+#: MaRDMO/export/checks.py:503
 msgid "Equal Name and Short Description Forbidden"
 msgstr "Name und Kurzbeschreibung dürfen nicht gleich sein"
 
-#: MaRDMO/export/checks.py:518 MaRDMO/templates/MaRDMO/partials/_detailed_description.html:3
+#: MaRDMO/export/checks.py:524 MaRDMO/templates/MaRDMO/partials/_detailed_description.html:3
 msgid "Detailed Description"
 msgstr "Detaillierte Beschreibung"
 
-#: MaRDMO/export/checks.py:521 MaRDMO/templates/MaRDMO/partials/_doc_entries.html:5 MaRDMO/templates/MaRDMO/preview_model_basics.html:79
+#: MaRDMO/export/checks.py:527 MaRDMO/templates/MaRDMO/partials/_doc_entries.html:5 MaRDMO/templates/MaRDMO/preview_model_basics.html:79
 msgid "Reference"
 msgstr "Referenz"
 
-#: MaRDMO/export/checks.py:532
+#: MaRDMO/export/checks.py:538
 msgid "Line Breaks Not Allowed in {field}"
 msgstr "Zeilenumbrüche sind in {field} nicht erlaubt"
 
-#: MaRDMO/export/checks.py:577
-msgid "Missing Publication DOI"
-msgstr "DOI der Publikation fehlt"
+#: MaRDMO/export/checks.py:584
+msgid "Missing Publication Identifier (DOI, arXiv ID or zbMATH number)"
+msgstr "Identifikator der Publikation fehlt (DOI, arXiv-ID oder zbMATH-Nummer)"
 
-#: MaRDMO/export/checks.py:583 MaRDMO/workflow/checks.py:333
-msgid "Invalid Publication DOI: {problem}"
-msgstr "Ungültige DOI der Publikation: {problem}"
+#: MaRDMO/export/checks.py:595
+msgid "Invalid Publication {identifier}: {problem}"
+msgstr "Ungültige {identifier} der Publikation: {problem}"
 
-#: MaRDMO/export/checks.py:590
-msgid "No citation found for the DOI {doi}: check the DOI, or open the preview again later"
-msgstr "Keine Zitation zur DOI {doi} gefunden: prüfen Sie die DOI, oder öffnen Sie die Vorschau später erneut"
+#: MaRDMO/export/checks.py:605
+msgid "No citation found for the {identifier} {value}: check the {identifier}, or open the preview again later"
+msgstr "Keine Zitation zur {identifier} {value} gefunden: prüfen Sie die {identifier}, oder öffnen Sie die Vorschau später erneut"
 
-#: MaRDMO/export/duplicates.py:328
+#: MaRDMO/export/duplicates.py:378
 msgid "Its class on the MaRDI Portal is {portal}; MaRDMO would give it the class {ours}."
 msgstr "Seine Klasse auf dem MaRDI Portal ist {portal}; MaRDMO würde ihm die Klasse {ours} geben."
 
-#: MaRDMO/export/duplicates.py:331
+#: MaRDMO/export/duplicates.py:381
 msgid "It belongs to {portal}; MaRDMO would add {ours}."
 msgstr "Es gehört zu {portal}; MaRDMO würde {ours} hinzufügen."
 
-#: MaRDMO/export/duplicates.py:334
+#: MaRDMO/export/duplicates.py:384
 msgid "Its profile type is {portal}; MaRDMO would add {ours}."
 msgstr "Sein Profiltyp ist {portal}; MaRDMO würde {ours} hinzufügen."
 
-#: MaRDMO/export/duplicates.py:346
+#: MaRDMO/export/duplicates.py:396
 msgid "The Wikidata item {qid} of this documentation has the same label and description, and the MaRDI Portal takes only one item per label and description. Rename yours, or select the Wikidata item."
 msgstr "Das Wikidata-Item {qid} dieser Dokumentation hat dasselbe Label und dieselbe Beschreibung, und das MaRDI Portal nimmt nur ein Item pro Label und Beschreibung an. Benennen Sie Ihres um oder wählen Sie das Wikidata-Item."
 
-#: MaRDMO/export/duplicates.py:351
+#: MaRDMO/export/duplicates.py:401
 msgid "The markers of the portal item could not be looked up."
 msgstr "Die Kennzeichen des Portal-Items konnten nicht abgefragt werden."
 
@@ -394,27 +422,27 @@ msgstr "Item in der Aussage fehlt!"
 msgid "All Items need to have a 'Name' and 'Description'!"
 msgstr "Alle Items brauchen einen 'Namen' und eine 'Beschreibung'!"
 
-#: MaRDMO/export/payload/__init__.py:954
+#: MaRDMO/export/payload/__init__.py:952
 msgid "Could not check which Wikidata items already exist on the MaRDI Portal (the portal did not answer). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Wikidata-Items es auf dem MaRDI Portal schon gibt (das Portal hat nicht geantwortet). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/__init__.py:959
-msgid "Could not check which publications already exist on the MaRDI Portal by their DOI (the portal did not answer). Nothing was exported; please try again later."
-msgstr "Es konnte nicht über ihre DOI geprüft werden, welche Publikationen es auf dem MaRDI Portal schon gibt (das Portal hat nicht geantwortet). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
+#: MaRDMO/export/payload/__init__.py:957
+msgid "Could not check which publications already exist on the MaRDI Portal by their DOI, arXiv ID or zbMATH number (the portal did not answer). Nothing was exported; please try again later."
+msgstr "Es konnte nicht über ihre DOI, arXiv-ID oder zbMATH-Nummer geprüft werden, welche Publikationen es auf dem MaRDI Portal schon gibt (das Portal hat nicht geantwortet). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/__init__.py:972
+#: MaRDMO/export/payload/__init__.py:970
 msgid "'{name}' ({description}) has the label and description of the Wikidata item {qid} of this documentation; the MaRDI Portal takes only one item per label and description. Rename yours, or select the Wikidata item."
 msgstr "'{name}' ({description}) hat das Label und die Beschreibung des Wikidata-Items {qid} dieser Dokumentation; das MaRDI Portal nimmt nur ein Item pro Label und Beschreibung an. Benennen Sie Ihres um oder wählen Sie das Wikidata-Item."
 
-#: MaRDMO/export/payload/__init__.py:978
-msgid "'{name}' has the DOI {doi}, which the MaRDI Portal has as {portal_qid}: it is this publication. Use the portal item (in the preview), or correct the DOI."
-msgstr "'{name}' hat die DOI {doi}, die das MaRDI Portal als {portal_qid} hat: Es ist diese Publikation. Verwenden Sie das Portal-Item (in der Vorschau), oder korrigieren Sie die DOI."
+#: MaRDMO/export/payload/__init__.py:977
+msgid "'{name}' has the {identifier} {value}, which the MaRDI Portal has as {portal_qid}: it is this publication. Use the portal item (in the preview), or correct the {identifier}."
+msgstr "'{name}' hat die {identifier} {value}, die das MaRDI Portal als {portal_qid} hat: Es ist diese Publikation. Verwenden Sie das Portal-Item (in der Vorschau), oder korrigieren Sie die {identifier}."
 
-#: MaRDMO/export/payload/__init__.py:984
+#: MaRDMO/export/payload/__init__.py:983
 msgid "'{name}' ({description}) is the Wikidata item {qid}, which exists on the MaRDI Portal as {portal_qid}. Use the portal item, or choose another item or make it a new item."
 msgstr "'{name}' ({description}) ist das Wikidata-Item {qid}, das es auf dem MaRDI Portal als {portal_qid} gibt. Verwenden Sie das Portal-Item, oder wählen Sie ein anderes Item oder machen Sie es zu einem neuen Item."
 
-#: MaRDMO/export/payload/__init__.py:990
+#: MaRDMO/export/payload/__init__.py:989
 msgid "An item ({qid}) with the label '{name}' and description '{description}' already exists on the MaRDI Portal. Use the portal item, or rename yours."
 msgstr "Ein Item ({qid}) mit dem Label '{name}' und der Beschreibung '{description}' gibt es auf dem MaRDI Portal schon. Verwenden Sie das Portal-Item oder benennen Sie Ihres um."
 
@@ -430,15 +458,15 @@ msgstr "Es konnte nicht geprüft werden, welche Formeln es auf dem MaRDI Portal 
 msgid "\"{label}\" ({qid}): on the MaRDI Portal the symbol {symbol} already stands for {other}. MaRDMO cannot change this: use that quantity for the symbol, or correct it on the MaRDI Portal."
 msgstr "\"{label}\" ({qid}): Auf dem MaRDI Portal steht das Symbol {symbol} schon für {other}. MaRDMO kann das nicht ändern: Verwenden Sie diese Quantität für das Symbol oder korrigieren Sie es auf dem MaRDI Portal."
 
-#: MaRDMO/export/payload/validation.py:42
+#: MaRDMO/export/payload/validation.py:47
 msgid "\"{item}\", {property}: invalid number (\"{value}\")"
 msgstr "\"{item}\", {property}: ungültige Zahl (\"{value}\")"
 
-#: MaRDMO/export/payload/validation.py:48
+#: MaRDMO/export/payload/validation.py:53
 msgid "\"{item}\", {property}: invalid date (\"{value}\")"
 msgstr "\"{item}\", {property}: ungültiges Datum (\"{value}\")"
 
-#: MaRDMO/export/payload/validation.py:121
+#: MaRDMO/export/payload/validation.py:130
 msgid "\"{owner}\": refers to an item that is not part of the export ({key}); nothing was exported, please report this to the MaRDMO developers"
 msgstr "\"{owner}\": verweist auf ein Item, das nicht Teil des Exports ist ({key}); es wurde nichts exportiert, bitte melden Sie das den MaRDMO-Entwicklern"
 
@@ -462,7 +490,7 @@ msgstr "Die neuen Items konnten nicht in eine Reihenfolge zum Anlegen gebracht w
 msgid "author"
 msgstr "Autor/in"
 
-#: MaRDMO/export/portal_errors.py:43 MaRDMO/templatetags/mardmo_tags.py:286
+#: MaRDMO/export/portal_errors.py:43 MaRDMO/templatetags/mardmo_tags.py:287
 msgid "journal"
 msgstr "Zeitschrift"
 
@@ -843,11 +871,11 @@ msgstr "die TeX-Prüfung des MaRDI Portals ist an dieser Formel gescheitert; sie
 msgid "not verified by the MaRDI Portal"
 msgstr "nicht vom MaRDI Portal geprüft"
 
-#: MaRDMO/templatetags/mardmo_tags.py:284
+#: MaRDMO/templatetags/mardmo_tags.py:285
 msgid "publication"
 msgstr "Publikation"
 
-#: MaRDMO/templatetags/mardmo_tags.py:289
+#: MaRDMO/templatetags/mardmo_tags.py:290
 msgid "{count} author"
 msgid_plural "{count} authors"
 msgstr[0] "{count} Autor/in"
@@ -1121,6 +1149,10 @@ msgstr "Ungültige Größe des Datensatzes: {problem}"
 msgid "Missing Data Set Publication Statement"
 msgstr "Angabe zur Veröffentlichung des Datensatzes fehlt"
 
+#: MaRDMO/workflow/checks.py:333
+msgid "Invalid Publication DOI: {problem}"
+msgstr "Ungültige DOI der Publikation: {problem}"
+
 #: MaRDMO/workflow/checks.py:338
 msgid "Missing Data Set Archival Statement"
 msgstr "Angabe zur Archivierung des Datensatzes fehlt"
@@ -1272,8 +1304,8 @@ msgid "Use this item"
 msgstr "Dieses Item verwenden"
 
 #: MaRDMO/templates/MaRDMO/partials/_before_export.html:90
-msgid "Redefine: go back to the interview and check the DOI of the publication."
-msgstr "Neu definieren: Prüfen Sie im Interview die DOI der Publikation."
+msgid "Redefine: go back to the interview and check the identifier of the publication."
+msgstr "Neu definieren: Prüfen Sie im Interview den Identifikator der Publikation."
 
 #: MaRDMO/templates/MaRDMO/partials/_before_export.html:90
 msgid "Redefine: go back to the interview and choose another item, or make it a new item."
@@ -1296,8 +1328,8 @@ msgid "Why can this item not be used?"
 msgstr "Warum lässt sich dieses Item nicht verwenden?"
 
 #: MaRDMO/templates/MaRDMO/partials/_before_export.html:101
-msgid "The name and description of a publication are those of its citation. Check its DOI on its page."
-msgstr "Name und Beschreibung einer Publikation sind die ihrer Zitation. Prüfen Sie ihre DOI auf ihrer Seite."
+msgid "The name and description of a publication are those of its citation. Check its identifier on its page."
+msgstr "Name und Beschreibung einer Publikation sind die ihrer Zitation. Prüfen Sie ihren Identifikator auf ihrer Seite."
 
 #: MaRDMO/templates/MaRDMO/partials/_before_export.html:103
 msgid "Give your item a new label and description on its page, or select the Wikidata item there."
@@ -1325,8 +1357,8 @@ msgstr "Zum Interview"
 
 #: MaRDMO/templates/MaRDMO/partials/_before_export.html:130
 #, python-format
-msgid "The MaRDI Portal has this DOI as %(qid)s: it is this publication. If the DOI is wrong, correct it on the publication's page."
-msgstr "Das MaRDI Portal hat diese DOI als %(qid)s: Es ist diese Publikation. Ist die DOI falsch, korrigieren Sie sie auf der Seite der Publikation."
+msgid "The MaRDI Portal has this %(identifier)s as %(qid)s: it is this publication. If the %(identifier)s is wrong, correct it on the publication's page."
+msgstr "Das MaRDI Portal hat diese %(identifier)s als %(qid)s: Es ist diese Publikation. Ist die %(identifier)s falsch, korrigieren Sie sie auf der Seite der Publikation."
 
 #: MaRDMO/templates/MaRDMO/partials/_before_export.html:147
 msgid "Errors, inconsistencies and incomplete documentation"

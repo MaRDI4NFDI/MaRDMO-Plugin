@@ -162,6 +162,9 @@ def wikidata_matches(items, roots=None, noise=None, deadline=None):
 
 # Wikidata's DOI property (the portal's is "DOI" in properties.json)
 WIKIDATA_DOI = 'P356'
+# Wikidata's arXiv ID and zbMATH Open document ID (the Zbl number; Wikidata has no DE number)
+WIKIDATA_ARXIV = 'P818'
+WIKIDATA_ZBL = 'P894'
 
 
 def wikidata_dois(qids):
