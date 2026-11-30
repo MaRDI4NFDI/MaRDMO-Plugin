@@ -4,8 +4,9 @@
   twins and markers of items on the portal (SPARQL, #141);
 - :func:`query_api_per_class`, :func:`query_api_per_profile` — the portal's
   search for the items of classes or MaRDI profiles (#170);
-- :func:`find_publications_by_doi`, :func:`portal_dois` — publications on
-  the portal by their DOI (#158).
+- :func:`find_publications_by_identifiers`, :func:`find_publications_by_doi`,
+  :func:`portal_identifiers` — publications on the portal by their DOI,
+  arXiv ID or zbMATH number (#158, #219).
 '''
 import hashlib
 import json
@@ -17,7 +18,7 @@ from django.core.cache import cache
 
 from ..core.constants import TEX_CHECK_URL
 from ..core.config import get_properties, get_url
-from ..core.ids import item_text
+from ..core.ids import clean_arxiv_id, item_text
 from .http import SEARCH_RETRY_WAIT, SEARCH_TIMEOUT, request_with_retry, search_deadline
 from .sparql import query_sparql
 from .wikibase import USER_AGENT, TWIN_TIMEOUT, claim_values, entities_of, entity_classes, get_entities
@@ -51,8 +52,9 @@ class PortalItems:
     label_failed: bool = False
     wikidata_failed: bool = False
     markers_failed: bool = False
-    # Publications by their DOI (#158, duplicates.look_up): {DOI in upper case: (QID, label, description)}
-    by_doi: dict = field(default_factory=dict)
+    # Publications by their identifiers (#158, #219, duplicates.look_up):
+    # {(property name, value in upper case): (QID, label, description)}
+    by_identifier: dict = field(default_factory=dict)
     doi_failed: bool = False
 
 
@@ -225,27 +227,48 @@ def _by_qid(qids):
     return sorted(qids, key=lambda qid: int(qid[1:]))
 
 
-def find_publications_by_doi(dois, waits=(SEARCH_RETRY_WAIT,), deadline=None):
-    '''``{DOI in upper case: (QID, label, description)}`` of the MaRDI Portal's publications with *dois*.
+# The identifiers of a publication on the portal, by the names of their properties (#219)
+PUBLICATION_IDENTIFIERS = ('DOI', 'arXiv ID', 'zbMATH DE Number', 'zbMATH Open document ID')
 
-    One search (``haswbstatement`` with alternatives, which ignores the case
-    of a DOI; both forms of :func:`portal_doi_forms`) per
-    :data:`DOIS_PER_SEARCH` DOIs, then the items found, whose
-    DOIs say which DOI each one has.  Of several items with a DOI the one
-    with the lowest QID; items without English label are left out.
+
+def publication_identifier_form(name, value):
+    '''The identifier *value* of the property *name* as two publications that have it compare: upper case.
+
+    A DOI also decoded (:func:`portal_doi_forms`), an arXiv ID without
+    version and prefix (the portal has some with ``v1``, one with ``ARXIV:``).
+    '''
+    if name == 'DOI':
+        return _portal_doi(value)
+    if name == 'arXiv ID':
+        return clean_arxiv_id(value).upper()
+    return value.strip().upper()
+
+
+def find_publications_by_identifiers(identifiers, waits=(SEARCH_RETRY_WAIT,), deadline=None):
+    '''``{(name, value): (QID, label, description)}`` of the MaRDI Portal's publications with *identifiers* (#219).
+
+    *identifiers* are ``(property name, value)`` pairs of
+    :data:`PUBLICATION_IDENTIFIERS`; the keys have the value as
+    :func:`publication_identifier_form` gives it.  One search
+    (``haswbstatement`` with alternatives, which ignores the case; a DOI in
+    both forms of :func:`portal_doi_forms`) per :data:`DOIS_PER_SEARCH`
+    identifiers, then the items found, whose identifiers say which each one
+    has.  Of several items with an identifier the one with the lowest QID;
+    an item without English label has the label ``''`` (zbMATH documents
+    imported without title).
 
     Raises:
         requests.exceptions.RequestException, ValueError: if the portal did
             not answer (the duplicate check must know).
     '''
-    dois = sorted({doi.upper() for doi in dois if doi})
-    if not dois:
+    wanted = sorted({(name, publication_identifier_form(name, value)) for name, value in identifiers if value})
+    if not wanted:
         return {}
-    prop = get_properties()['DOI']
+    properties = get_properties()
     qids = set()
-    for start in range(0, len(dois), DOIS_PER_SEARCH):
-        statements = '|'.join(f'{prop}={form}' for doi in dois[start:start + DOIS_PER_SEARCH]
-                              for form in portal_doi_forms(doi))
+    for start in range(0, len(wanted), DOIS_PER_SEARCH):
+        statements = '|'.join(f'{properties[name]}={form}' for name, value in wanted[start:start + DOIS_PER_SEARCH]
+                              for form in (portal_doi_forms(value) if name == 'DOI' else [value]))
         response = request_with_retry(
             'get', get_url('mardi', 'api'), waits=waits, deadline=deadline, timeout=TWIN_TIMEOUT,
             headers={'User-Agent': 'MaRDMO (https://zib.de; reidelbach@zib.de)'},
@@ -254,17 +277,31 @@ def find_publications_by_doi(dois, waits=(SEARCH_RETRY_WAIT,), deadline=None):
         response.raise_for_status()
         qids |= {hit['title'].rsplit(':', 1)[-1] for hit in response.json().get('query', {}).get('search', [])}
     entities = entities_of('mardi', _by_qid(qids), 'claims|labels|descriptions', waits, deadline) if qids else {}
-    wanted, found = set(dois), {}
+    names = {name for name, _ in wanted}
+    found = {}
     for qid in _by_qid(entities):
         entity = entities[qid]
-        label = entity.get('labels', {}).get('en', {}).get('value')
-        if not label:
-            continue
+        label = entity.get('labels', {}).get('en', {}).get('value') or ''
         description = entity.get('descriptions', {}).get('en', {}).get('value', 'No Description Provided!')
-        for doi in claim_values(entity, prop):
-            if _portal_doi(doi) in wanted:
-                found.setdefault(_portal_doi(doi), (qid, label, description))
+        for name in names:
+            for value in claim_values(entity, properties[name]):
+                key = (name, publication_identifier_form(name, value))
+                if key in wanted:
+                    found.setdefault(key, (qid, label, description))
     return found
+
+
+def find_publications_by_doi(dois, waits=(SEARCH_RETRY_WAIT,), deadline=None):
+    '''``{DOI in upper case: (QID, label, description)}`` of the MaRDI Portal's publications with *dois*.
+
+    :func:`find_publications_by_identifiers` with DOIs only.
+
+    Raises:
+        requests.exceptions.RequestException, ValueError: if the portal did
+            not answer (the duplicate check must know).
+    '''
+    found = find_publications_by_identifiers([('DOI', doi) for doi in dois], waits, deadline)
+    return {value: item for (_, value), item in found.items()}
 
 
 def portal_publications_by_doi(dois):
@@ -276,14 +313,19 @@ def portal_publications_by_doi(dois):
         return {}
 
 
-def portal_dois(qids, waits=(SEARCH_RETRY_WAIT,), deadline=None):
-    '''``{QID: {DOIs in upper case}}`` of the MaRDI Portal items *qids*; raises if the portal did not answer.'''
+def portal_identifiers(qids, waits=(SEARCH_RETRY_WAIT,), deadline=None):
+    '''``{QID: {(name, value)}}`` of the identifiers of the MaRDI Portal items *qids* (:data:`PUBLICATION_IDENTIFIERS`).
+
+    The values as :func:`publication_identifier_form` gives them; raises if
+    the portal did not answer.
+    '''
     qids = _by_qid(set(qids))
     if not qids:
         return {}
-    prop = get_properties()['DOI']
+    properties = get_properties()
     entities = entities_of('mardi', qids, 'claims', waits, deadline)
-    return {qid: {_portal_doi(doi) for doi in claim_values(entities.get(qid, {}), prop)} for qid in qids}
+    return {qid: {(name, publication_identifier_form(name, value)) for name in PUBLICATION_IDENTIFIERS
+                  for value in claim_values(entities.get(qid, {}), properties[name])} for qid in qids}
 
 
 def query_api_per_class(search_term: str, item_class, raise_errors: bool = False) -> list[dict]:

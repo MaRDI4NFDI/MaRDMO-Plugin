@@ -32,8 +32,8 @@ from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _, gettext_noop as N_, ngettext
 
 from ..core.config import get_options
-from ..core.properties import find_reference
-from ..core.ids import DOI_PREFIX, is_own_item
+from ..core.ids import identifier_text, is_own_item
+from ..components.publication.worker import lookup_identifier
 from ..project.pages import PageRef
 from ..components.validators import formula_comment_problem
 from ..components.tex_check import FAILED, NOT_VERIFIED, failure_hint
@@ -220,15 +220,16 @@ def _portal_status(identifier, creatable=True):
 
 @register.simple_tag
 def publication_name(values):
-    '''The name of a publication page: that of its citation, else its DOI (``doi:10.…``, #158).
+    '''The name of a publication page: that of its citation, else its identifier (``doi:10.…``, #158, #219).
 
     Usage: ``{% publication_name values as name %}``.  A new publication
-    has no name until its citation is found.
+    has no name until its citation is found; it is named as the user
+    selected it (an arXiv paper ``arxiv:…``, also by its DOI).
     '''
     if values.get('Name'):
         return values['Name']
-    doi = find_reference(values.get('reference'), get_options()['DOI'])
-    return f'{DOI_PREFIX}{doi[1]}' if doi else ''
+    identifier = lookup_identifier(values.get('reference'))
+    return identifier_text(*identifier) if identifier else ''
 
 
 @register.simple_tag

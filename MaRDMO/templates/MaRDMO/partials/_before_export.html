@@ -87,7 +87,7 @@
                                 {# A publication with the DOI of a portal item is that item: there is nothing to redefine (#158) #}
                                 {% if row.duplicate.rule != 'doi' %}
                                 <input type="radio" name="decision-{{ number }}" id="redefine-{{ number }}" value="redefine" class="mardmo-decision__redefine">
-                                <label for="redefine-{{ number }}" title="{% if row.duplicate.item.doi %}{% translate 'Redefine: go back to the interview and check the DOI of the publication.' %}{% elif row.action == 'replace' %}{% translate 'Redefine: go back to the interview and choose another item, or make it a new item.' %}{% elif row.duplicate.rule == 'documentation' %}{% translate 'Redefine: go back to the interview and give your item a new label and description, or select the Wikidata item there.' %}{% else %}{% translate 'Redefine: go back to the interview and give your item a new label and description.' %}{% endif %}">{% translate "Redefine" %}</label>
+                                <label for="redefine-{{ number }}" title="{% if row.duplicate.item.identifiers %}{% translate 'Redefine: go back to the interview and check the identifier of the publication.' %}{% elif row.action == 'replace' %}{% translate 'Redefine: go back to the interview and choose another item, or make it a new item.' %}{% elif row.duplicate.rule == 'documentation' %}{% translate 'Redefine: go back to the interview and give your item a new label and description, or select the Wikidata item there.' %}{% else %}{% translate 'Redefine: go back to the interview and give your item a new label and description.' %}{% endif %}">{% translate "Redefine" %}</label>
                                 {% endif %}
                             </span>
                             {% if row.action != 'reuse' %}
@@ -97,8 +97,8 @@
                                 <div class="mardmo-why__text">
                                     {% for reason in row.reasons %}<p>{{ reason }}</p>{% endfor %}
                                     <p>
-                                    {% if row.duplicate.item.doi %}
-                                        {% translate "The name and description of a publication are those of its citation. Check its DOI on its page." %}
+                                    {% if row.duplicate.item.identifiers %}
+                                        {% translate "The name and description of a publication are those of its citation. Check its identifier on its page." %}
                                     {% elif row.action == 'rename' and row.duplicate.rule == 'documentation' %}
                                         {% translate "Give your item a new label and description on its page, or select the Wikidata item there." %}
                                     {% elif row.action == 'replace' %}
@@ -127,8 +127,8 @@
                     </fieldset>
                     {% if row.duplicate.rule == 'doi' %}
                     <p class="mardmo-note">
-                        {% blocktranslate trimmed with qid=row.duplicate.qid %}
-                        The MaRDI Portal has this DOI as {{ qid }}: it is this publication. If the DOI is wrong, correct it on the publication's page.
+                        {% blocktranslate trimmed with qid=row.duplicate.qid identifier=row.identifier %}
+                        The MaRDI Portal has this {{ identifier }} as {{ qid }}: it is this publication. If the {{ identifier }} is wrong, correct it on the publication's page.
                         {% endblocktranslate %}
                         <a href="{% if row.locations %}{{ row.locations.0.url }}{% else %}{% url 'project_interview' project.pk %}{% endif %}" target="_blank" rel="noopener">{% translate "To interview" %}</a>
                     </p>

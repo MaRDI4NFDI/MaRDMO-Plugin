@@ -6,6 +6,7 @@ authors and journals, algorithms and software (algorithm and workflow
 catalogs) and the plain items (:data:`PLAIN_ITEMS`).  The catalogs' workers
 (``model/worker.py`` etc.) subclass it.
 '''
+from ..components.publication.worker import IDENTIFIER_PROPERTIES, exported_identifiers
 from ..core.constants import SOFTWARE_REFERENCES
 from ..core.config import get_items, get_options, get_properties
 from ..core.ids import is_user_id
@@ -362,19 +363,16 @@ class CatalogExport:
             )
             payload.set_class('Publication')
 
-            # Only add class, profile, and DOI for non-MaRDI items
+            # Only add class, profile, and identifiers for non-MaRDI items
             if "mardi" not in entry["ID"]:
 
                 self._add_common_metadata(payload, self._publication_section(entry))
 
-                # Add DOI
-                if entry.get("reference", {}).get(0):
+                # Add DOI, arXiv ID and zbMATH numbers (#219)
+                for key, text in exported_identifiers(entry.get("reference")).items():
                     payload.add_answer(
-                        verb = self.properties["DOI"],
-                        object_and_type = [
-                            entry["reference"][0][1],
-                            "external-id"
-                        ],
+                        verb = self.properties[IDENTIFIER_PROPERTIES[key]],
+                        object_and_type = [text, "external-id"],
                     )
 
                 # bibliographic data

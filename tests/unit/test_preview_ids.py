@@ -31,13 +31,13 @@ def checked(answers, *checks, catalog=CATALOG_MODEL):
     return attach(answers, runner.err)
 
 
-def test_own_publication_without_doi_is_marked():
+def test_own_publication_without_identifier_is_marked():
     answers = checked({'publication': {0: {'ID': OWN, 'Name': 'p', 'Description': 'a paper'}}}, 'publication')
-    # At the ID, where the DOI is given (#158)
+    # At the ID, where the identifier is given (#158, #219)
     html = render_to_string('MaRDMO/partials/_id.html', {'values': answers['publication'][0],
                                                          'id': answers['publication'][0]['ID']})
-    assert 'Missing Publication DOI' in html
-    assert 'Missing Publication DOI' not in render_to_string('MaRDMO/partials/_publication.html', {
+    assert 'Missing Publication Identifier' in html
+    assert 'Missing Publication Identifier' not in render_to_string('MaRDMO/partials/_publication.html', {
         'values': answers['publication'][0], 'option': {}})
 
 
