@@ -2172,5 +2172,231 @@
       "doi": "10.1016/j.simpat.2026.103341",
       "group": "crossref recent"
     }
+  ],
+  "publication_dois": [
+    {
+      "typed": "doi:10.1007/bf01389853",
+      "group": "portal",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi:10.1016/0045-7825(79)90016-1",
+      "group": "portal",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi:10.1016/j.jcp.2007.03.033",
+      "group": "portal",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi:10.1137/s0036142994264092",
+      "group": "portal",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi:10.1006/bulm.2000.0221",
+      "group": "portal",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi:10.1016/j.jcp.2009.09.031",
+      "group": "portal",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi:10.1137/0722053",
+      "group": "portal",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi:10.1002/nme.5240",
+      "group": "portal",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi:10.1007/BF01386390",
+      "group": "portal, mixed case",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi:10.1007/bf01386390",
+      "group": "portal, typed lower",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi:10.1016/j.jcp.2004.08.004",
+      "group": "portal stores upper",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi:10.6028/jres.049.044",
+      "group": "portal twice",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi:10.48550/arXiv.2611.17256",
+      "group": "portal, arXiv",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi:10.1086/260062",
+      "group": "portal, with P12",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi:10.1038/207245a0",
+      "group": "wikidata",
+      "expect": "wikidata"
+    },
+    {
+      "typed": "doi:10.1371/journal.pone.0009198",
+      "group": "wikidata",
+      "expect": "wikidata"
+    },
+    {
+      "typed": "doi:10.1371/journal.pone.0088329",
+      "group": "wikidata",
+      "expect": "wikidata"
+    },
+    {
+      "typed": "doi:10.1371/journal.pone.0026358",
+      "group": "wikidata",
+      "expect": "wikidata"
+    },
+    {
+      "typed": "doi:10.21105/joss.02404",
+      "group": "wikidata",
+      "expect": "wikidata"
+    },
+    {
+      "typed": "doi:10.1093/oxfordjournals.epirev.a036186",
+      "group": "wikidata",
+      "expect": "wikidata"
+    },
+    {
+      "typed": "doi:10.56021/9781421407944",
+      "group": "wikidata, leading \"/\""
+    },
+    {
+      "typed": "doi:10.25587/2222-5404-2026-23-3-38-49",
+      "group": "crossref"
+    },
+    {
+      "typed": "doi:10.1038/s42005-026-02813-2",
+      "group": "crossref"
+    },
+    {
+      "typed": "doi:10.4081/dr.2026.11101",
+      "group": "crossref, title with |"
+    },
+    {
+      "typed": "doi:10.1108/mip-06-2025-0454",
+      "group": "crossref, &amp;"
+    },
+    {
+      "typed": "doi:10.3390/math14214077",
+      "group": "crossref recent"
+    },
+    {
+      "typed": "doi:10.21105/joss.08200",
+      "group": "crossref, JOSS 2025"
+    },
+    {
+      "typed": "doi:10.21105/joss.11112",
+      "group": "crossref, JOSS (KIM)"
+    },
+    {
+      "typed": "doi:10.48550/arXiv.1706.03762",
+      "group": "datacite"
+    },
+    {
+      "typed": "doi:10.48550/arXiv.math/0211159",
+      "group": "datacite, / in suffix"
+    },
+    {
+      "typed": "doi:10.5281/zenodo.10983460",
+      "group": "datacite, Zenodo"
+    },
+    {
+      "typed": "doi:10.26434/chemrxiv.15003962/v2",
+      "group": "preprint"
+    },
+    {
+      "typed": "doi:10.48550/arxiv.2610.15586",
+      "group": "preprint"
+    },
+    {
+      "typed": "doi:10.1007/978-1-4757-3613-7_30",
+      "group": "book chapter"
+    },
+    {
+      "typed": "doi:10.1142/9789811236761_0002",
+      "group": "book"
+    },
+    {
+      "typed": "doi:10.1051/978-2-7598-2939-2.c011",
+      "group": "book"
+    },
+    {
+      "typed": "doi:10.1145/3677404.3677419",
+      "group": "proceedings"
+    },
+    {
+      "typed": "doi:10.1038/s41586-020-2405-7",
+      "group": "many authors"
+    },
+    {
+      "typed": "doi:10.1175/1520-0469(1963)020<0130:DNF>2.0.CO;2",
+      "group": "special: <>;()"
+    },
+    {
+      "typed": "doi:10.1002/(SICI)1097-0207(19990130)44:3<351::AID-NME594>3.0.CO;2-E",
+      "group": "special: SICI"
+    },
+    {
+      "typed": "doi:10.1016/S0362-546X(98)00126-6",
+      "group": "special: () and X"
+    },
+    {
+      "typed": "doi:10.9999/mardmo.tests.nowhere",
+      "group": "nowhere",
+      "expect": "new"
+    },
+    {
+      "typed": "doi:https://doi.org/10.1007/BF01386390",
+      "group": "typed: link after doi:",
+      "expect": "mardi"
+    },
+    {
+      "typed": "  DOI: 10.1007/BF01386390 ",
+      "group": "typed: spaces, DOI:",
+      "expect": "mardi"
+    },
+    {
+      "typed": "doi: http://dx.doi.org/10.21105/joss.02404",
+      "group": "typed: dx link",
+      "expect": "wikidata"
+    },
+    {
+      "typed": "doi:11.1000/x",
+      "group": "typed: invalid",
+      "expect": "new",
+      "invalid": true
+    },
+    {
+      "typed": "doi:10.1000",
+      "group": "typed: incomplete",
+      "expect": "new",
+      "invalid": true
+    },
+    {
+      "typed": "10.1007/BF01386390",
+      "group": "typed: no prefix"
+    },
+    {
+      "typed": "A note on two problems in connexion with graphs",
+      "group": "typed: title"
+    }
   ]
 }

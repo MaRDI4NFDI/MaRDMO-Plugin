@@ -1,0 +1,91 @@
+diff --git a/MaRDMO/providers.py b/MaRDMO/providers.py
+index c0e0ccb..af0b3f0 100644
+--- a/MaRDMO/providers.py
++++ b/MaRDMO/providers.py
+@@ -5,10 +5,13 @@ it (see :mod:`MaRDMO.optionsets`).  Up to 0.6, every key had a class of its
+ own (``MaRDMO.model.providers.MathematicalModel`` and so on); settings that
+ still list those must be replaced by :data:`MaRDMO.optionsets.OPTIONSET_PROVIDERS`.
+ '''
++import html
++
+ from rdmo.options.providers import Provider
+ 
+ from .getters import get_items
+-from .helpers import define_setup
++from .helpers import define_setup, extract_parts
++from .ids import NEW_ITEM, NOT_FOUND
+ from .optionsets import PROVIDERS
+ from .queries import query_sources, query_sources_with_user_additions
+ 
+@@ -40,7 +43,7 @@ class MaRDMOProvider(Provider):
+         item_class = ([items[name] for name in config.item_class] if isinstance(config.item_class, list)
+                       else items[config.item_class])
+         if config.with_answers:
+-            return query_sources_with_user_additions(
++            return [_layout(option) for option in query_sources_with_user_additions(
+                 search = search,
+                 project = project,
+                 setup = define_setup(
+@@ -50,11 +53,37 @@ class MaRDMOProvider(Provider):
+                     item_class = item_class,
+                     answer_class = config.answer_class,
+                 ),
+-            )
+-        return query_sources(
++            )]
++        return [_layout(option) for option in query_sources(
+             search = search,
+             item_class = item_class,
+             sources = config.sources,
+             not_found = config.not_found,
+-        )
++        )]
++
++
++
++# SPIKE (option layout): the source as a coloured badge, label on the first
++# line, description in grey italics below.  The plain text travels along in
++# data-text; the pre-save router stores only that (router.plain_option_text).
++_BADGES = {'mardi': ('mardi', '#dbe9ff', '#1a3d7c'), 'wikidata': ('wikidata', '#dcf3e3', '#1e5e33'),
++           'user': ('project', '#fff1cc', '#7a5a00'), 'new': ('new', '#ece3fb', '#4b2c83')}
++
+ 
++def _layout(option):
++    if option['id'] == NOT_FOUND and option['text'] == NEW_ITEM:
++        return option
++    if option['id'] == NOT_FOUND:
++        source, label, description = 'new', option['text'], ''
++    else:
++        source = option['id'].split(':', 1)[0]
++        label, description, _ = extract_parts(option['text'])
++    word, background, colour = _BADGES.get(source, (source, '#eeeeee', '#333333'))
++    badge = (f'<span style="display:inline-block;background:{background};color:{colour};border-radius:3px;'
++             f'padding:0 5px;margin-right:6px;font-size:80%;vertical-align:1px">{word}</span>')
++    text = (f'<span class="mardmo-option" data-text="{html.escape(option["text"])}">{badge}'
++            f'<span style="font-weight:600">{html.escape(label)}</span>')
++    if description:
++        text += (f'<br><span style="color:#6c757d;font-style:italic;font-size:90%;margin-left:2px">'
++                 f'{html.escape(description)}</span>')
++    return {**option, 'text': text + '</span>', 'help': ''}
+diff --git a/MaRDMO/router.py b/MaRDMO/router.py
+index 2723b06..924d32b 100644
+--- a/MaRDMO/router.py
++++ b/MaRDMO/router.py
+@@ -42,6 +42,7 @@ Provides:
+ - ``mardmo_router_pre_save``    — receiver wired to Django's ``pre_save`` on ``Value``
+ '''
+ 
++import html
+ from contextvars import ContextVar
+ 
+ from django.core.signals import request_finished, request_started
+@@ -253,6 +254,9 @@ def mardmo_router_pre_save(sender, instance=None, **kwargs):  # pylint: disable=
+     if not attr_uri:
+         return
+ 
++    # SPIKE (option layout): store the plain text of a laid-out option
++    if instance.text and instance.text.startswith('<span class="mardmo-option" data-text="'):
++        instance.text = html.unescape(instance.text.split('data-text="', 1)[1].split('"', 1)[0])
+     assign_id(instance)
+ 
+     # MaRDMO's own writes are not validated (see below)
