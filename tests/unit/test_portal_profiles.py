@@ -90,7 +90,8 @@ def test_the_profile_search_finds_the_items_of_the_profile_pages_in_their_order(
         '5': {'title': 'Lme4', 'index': 1, 'pageprops': {'wikibase_item': 'Q1'}},
         '9': {'title': 'A page without item', 'index': 3}}, {'Q1': entity('lme4'), 'Q2': entity('lme4qtl')})
     options = portal_api.query_api_per_profile('lme4', [items['MaRDI software profile'], items['MaRDI algorithm profile']])
-    assert options == [{'id': 'mardi:Q1', 'text': 'lme4 (lme4 item)'}, {'id': 'mardi:Q2', 'text': 'lme4qtl (lme4qtl item)'}]
+    assert options == [{'id': 'mardi:Q1', 'text': 'lme4 (lme4 item) [mardi]'},
+                       {'id': 'mardi:Q2', 'text': 'lme4qtl (lme4qtl item) [mardi]'}]
     search, titles, labels = portal.params
     # The page without item property is looked up by its title: no item has it
     assert titles['titles'] == 'A page without item' and titles['sites'] == 'mardi'

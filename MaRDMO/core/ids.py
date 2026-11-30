@@ -228,13 +228,45 @@ def without_tag(text):
     return text[:found.start()].rstrip() if found else text
 
 
-def item_text(name, description):
-    '''Return the text of an answer that refers to an item, as the dropdowns show it.
+def source_tag(identifier):
+    '''The source tag of the item *identifier* (``mardi``, ``wikidata``, ``project``), or ``None`` (#226).'''
+    return SOURCE_TAGS.get((identifier or '').split(':', 1)[0]) if ':' in (identifier or '') else None
 
-    ``"Label (Description)"``, ``"Label"`` without description.  The source
-    is not part of it (#103): the dropdowns show it in the option's help
-    (:func:`~MaRDMO.components.dropdowns.option_help`), the preview by the ID.
+
+def item_text(name, description, identifier=None):
+    '''Return the text of an answer that refers to the item *identifier*, as the dropdowns show it.
+
+    ``"Label (Description) [source]"`` (#226): the source tag of the ID
+    (:func:`source_tag`), from which the interview draws the layout of a
+    filled dropdown; without description ``"Label [source]"``, or
+    ``"Label () [source]"`` where the label ends with a bracket itself, so
+    that the text says what is label
+    (:func:`~MaRDMO.core.values.extract_parts`).  Without *identifier* (a
+    text that is not stored) no tag.
     '''
-    return f'{name} ({description})' if description else name
+    tag = source_tag(identifier)
+    if not tag:
+        return f'{name} ({description})' if description else name
+    if description:
+        return f'{name} ({description}) [{tag}]'
+    return f'{name} () [{tag}]' if (name or '').endswith(')') else f'{name} [{tag}]'
+
+
+def retag(text, identifier):
+    '''*text* of an item answer with the tag of the item *identifier*, when the answer's ID changes (#226).
+
+    A tagged text keeps its label and description; a text without tag is a
+    new item's label as typed (#129) or an answer saved before the tag.
+    Without a tag for *identifier* (no item ID) the text stays.
+    '''
+    tag = source_tag(identifier)
+    if not tag or not text:
+        return text
+    found = TAG_RE.search(text)
+    if found:
+        return f'{text[:found.start()]} [{tag}]'
+    if is_user_id(identifier):
+        return item_text(text, '', identifier)
+    return f'{text} [{tag}]'
 
 

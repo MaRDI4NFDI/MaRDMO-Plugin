@@ -68,7 +68,7 @@ def test_a_new_publication_is_saved_with_its_doi(interview, started):
     response = post('publication/id', f'doi:{DOI}', f'new:doi:{DOI}')
     assert response.status_code == 201
     saved = response.json()
-    assert is_user_id(saved['external_id']) and saved['text'] == f'doi:{DOI}'
+    assert is_user_id(saved['external_id']) and saved['text'] == f'doi:{DOI} [project]'
     # The DOI is the publication's reference (hidden): checks and export read it
     assert answers(documentation, 'publication/reference') == [DOI]
     assert started == [(documentation.pk, 0, saved['external_id'], ('doi', DOI))]
@@ -131,7 +131,7 @@ def test_the_lookup_writes_the_citation(interview, started, lookup):
     assert answers(documentation, 'publication/journal/name') == ['Journal of Open Source Software']
     assert answers(documentation, 'publication/author/orcid') == ['0000-0002-1825-0097']
     # Neither the ID answer nor the DOI changed
-    assert documentation.values.get(pk=saved['id']).text == f'doi:{DOI}'
+    assert documentation.values.get(pk=saved['id']).text == f'doi:{DOI} [project]'
     assert answers(documentation, 'publication/reference') == [DOI]
 
 

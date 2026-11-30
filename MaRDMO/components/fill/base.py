@@ -371,7 +371,7 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
                 spec.visited.add(relatant.id)
 
                 source = relatant.id.split(':')[0]
-                text   = item_text(relatant.label, relatant.description)
+                text   = item_text(relatant.label, relatant.description, relatant.id)
 
                 # Re-read the free index every iteration: a preceding
                 # fill_method / batch_fill_method call may have created pages
@@ -454,7 +454,7 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
                         continue
                     spec.visited.add(ext_id)
                     source = ext_id.split(':')[0]
-                    text   = item_text(item["label"], item["description"])
+                    text   = item_text(item["label"], item["description"], ext_id)
 
                     # Re-read every iteration — see _hydrate_relatants / _next_set_index.
                     next_idx = _next_set_index(project, spec.question_set_uri)
@@ -510,7 +510,7 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
                 continue
             visited.add(pub.id)
 
-            text   = item_text(pub.label, pub.description)
+            text   = item_text(pub.label, pub.description, pub.id)
             value_editor(project=project, uri=pub_set_uri,
                          info={'text': f'P{next_idx + 1}', 'set_index': next_idx})
             value_editor(project=project, uri=pub_id_uri,

@@ -517,7 +517,7 @@ def _portal_options(qids, raise_errors=False, exclude=None):
                                                                         'No Description Provided!')
         results.append({
             'id':   f'mardi:{qid}',
-            'text': item_text(label, description),
+            'text': item_text(label, description, f'mardi:{qid}'),
         })
 
     return results

@@ -79,7 +79,7 @@ def write_defining_formula(project, page, data, set_index):
             # stays empty, so the checks and the preview ask the user for it
             continue
         value_editor(project=project, uri=f'{BASE_URI}{page["Element Quantity"]["uri"]}',
-                     info={'text': item_text(qty.label, qty.description),
+                     info={'text': item_text(qty.label, qty.description, qty.id),
                            'external_id': qty.id, 'set_index': idx, 'set_prefix': f'{set_index}|0|0'})
 
 

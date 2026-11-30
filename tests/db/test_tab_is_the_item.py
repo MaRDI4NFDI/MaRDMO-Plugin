@@ -16,8 +16,8 @@ from tests.db.conftest import answer, save
 
 API = '/api/v1/projects/projects/{}/values/'
 MASS = ('user:mass', 'new item')
-PORTAL_MASS = ('mardi:Q5', 'mass (property of matter)')
-WIKIDATA_MASS = ('wikidata:Q11423', 'mass (property of physical bodies)')
+PORTAL_MASS = ('mardi:Q5', 'mass (property of matter) [mardi]')
+WIKIDATA_MASS = ('wikidata:Q11423', 'mass (property of physical bodies) [wikidata]')
 
 
 def uri(path):
@@ -40,10 +40,10 @@ def doc(project, client, django_user_model, monkeypatch):
          answer('quantity/description', 'physical quantity', set_prefix='0'),
          answer('task', 'T1', set_index=0),
          answer('task/id', 'new item', external_id='user:task', set_index=0),
-         answer('task/quantity-relatant', 'mass (physical quantity)', external_id=MASS[0], set_prefix='0|0'),
+         answer('task/quantity-relatant', 'mass (physical quantity) [project]', external_id=MASS[0], set_prefix='0|0'),
          answer('formulation', 'F1', set_index=0),
          answer('formulation/id', "Newton's second law (formula)", external_id='mardi:Q9', set_index=0),
-         answer('formulation/element/quantity', 'mass (physical quantity)', external_id=MASS[0], set_prefix='0'))
+         answer('formulation/element/quantity', 'mass (physical quantity) [project]', external_id=MASS[0], set_prefix='0'))
     return documentation
 
 
@@ -82,13 +82,13 @@ def test_a_portal_or_wikidata_item_made_a_new_item_takes_its_links_along(doc, cl
     choose(client, doc, item)
     new = choose(client, doc, ('not found', 'new item'))['external_id']
     assert is_user_id(new) and new != MASS[0]
-    # A new item keeps the name and description of the tab: the texts stay
-    assert set(links(doc).values()) == {(new, item[1])}
+    # A new item keeps the name and description of the tab: the texts stay, with its tag (#226)
+    assert set(links(doc).values()) == {(new, item[1].rsplit(' [', 1)[0] + ' [project]')}
 
 
 def test_choosing_new_item_again_keeps_the_item_and_its_links(doc, client):
     assert choose(client, doc, ('not found', 'new item'))['external_id'] == MASS[0]
-    assert set(links(doc).values()) == {('user:mass', 'mass (physical quantity)')}
+    assert set(links(doc).values()) == {('user:mass', 'mass (physical quantity) [project]')}
 
 
 def two_tabs(doc, item):
@@ -100,7 +100,7 @@ def test_of_two_tabs_with_one_item_the_first_takes_the_links_along(doc, client):
     choose(client, doc, PORTAL_MASS)
     two_tabs(doc, PORTAL_MASS)
     new = choose(client, doc, ('not found', 'new item'))['external_id']
-    assert set(links(doc).values()) == {(new, PORTAL_MASS[1])}
+    assert set(links(doc).values()) == {(new, 'mass (property of matter) [project]')}
     # The second tab is still the portal item, without the links
     assert doc.values.get(attribute__uri=uri('quantity/id'), set_index=1).external_id == PORTAL_MASS[0]
 
@@ -130,7 +130,7 @@ def test_switching_to_an_item_of_another_tab_merges_them(doc, client):
 def test_a_tab_never_takes_another_own_id(doc, client):
     '''The interview may send a copied tab's old ID again: the tab keeps its own.'''
     assert choose(client, doc, ('user:other', 'new item'))['external_id'] == MASS[0]
-    assert set(links(doc).values()) == {('user:mass', 'mass (physical quantity)')}
+    assert set(links(doc).values()) == {('user:mass', 'mass (physical quantity) [project]')}
 
 
 def test_saves_outside_the_interview_move_nothing(doc):
@@ -138,13 +138,13 @@ def test_saves_outside_the_interview_move_nothing(doc):
     value = doc.values.get(attribute__uri=uri('quantity/id'), set_index=0)
     value.external_id, value.text = PORTAL_MASS
     value.save()
-    assert set(links(doc).values()) == {('user:mass', 'mass (physical quantity)')}
+    assert set(links(doc).values()) == {('user:mass', 'mass (physical quantity) [project]')}
 
 
 # --- Clearing a tab's item (the links stay with the tab) -----------------------------------------
 
 CLEARED = ('', '')
-PARKED = ('tab:quantity:0', 'mass (physical quantity)')
+PARKED = ('tab:quantity:0', 'mass (physical quantity) [project]')
 
 
 def test_a_cleared_tab_keeps_its_links(doc, client):

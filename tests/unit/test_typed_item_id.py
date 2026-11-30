@@ -53,7 +53,7 @@ def test_a_portal_item_of_the_class_or_with_the_profile_fits(portal):
     portal({'Q1': entity('Q1', 'LAPACK', classes=[software]), 'Q2': entity('Q2', 'lme4', profiles=[profile]),
             'Q3': entity('Q3', 'pendulum', classes=[items['research problem']])})
     fits = [dropdowns.item_by_id('mardi', qid, classes=[software], profiles=[profile]) for qid in ('Q1', 'Q2', 'Q3')]
-    assert fits[0] == [{'id': 'mardi:Q1', 'text': 'LAPACK (LAPACK item)', 'help': fits[0][0]['help']}]
+    assert fits[0] == [{'id': 'mardi:Q1', 'text': 'LAPACK (LAPACK item) [mardi]', 'help': fits[0][0]['help']}]
     assert fits[1][0]['id'] == 'mardi:Q2' and fits[2] == []
 
 

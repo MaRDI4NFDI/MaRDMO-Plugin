@@ -50,7 +50,7 @@ from .bodies import (
     text_of,
 )
 from .errors import DocumentationProblem, PortalUnavailable
-from .validation import dangling_references, invalid_values
+from .validation import dangling_references, invalid_values, tagged_texts
 
 __all__ = ['DocumentationProblem', 'GeneratePayload', 'PayloadState', 'PortalUnavailable']
 
@@ -289,12 +289,13 @@ class GeneratePayload:
 
         Raises:
             DocumentationProblem: One argument per invalid value, naming item and property.
-            ValueError: One argument per placeholder without item (an internal error).
+            ValueError: One argument per placeholder without item, or per new item whose label or
+                description ends with a source tag (internal errors; :func:`~MaRDMO.export.payload.validation.tagged_texts`).
         '''
         errors = invalid_values(self.state.dictionary, self.wikibase['properties'])
         if errors:
             raise DocumentationProblem(*errors)
-        dangling = dangling_references(self.state.dictionary)
+        dangling = dangling_references(self.state.dictionary) + tagged_texts(self.state.dictionary)
         if dangling:
             # an internal error, not the user's: a plain ValueError
             raise ValueError(*dangling)

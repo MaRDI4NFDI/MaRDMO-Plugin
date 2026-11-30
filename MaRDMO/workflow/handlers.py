@@ -186,7 +186,7 @@ class Information(BaseInformation):
                 uri = f'{self.base}{self.questions["Workflow"]["Task"]["uri"]}',
                 info = {
                     'external_id': identifier,
-                    'text': item_text(label, description),
+                    'text': item_text(label, description, identifier),
                     'collection_index': idx,
                     'set_prefix': instance.set_prefix,
                     'set_index': instance.set_index
@@ -296,14 +296,14 @@ class Information(BaseInformation):
                 value_editor(
                     project=project,
                     uri=f'{self.base}{workflow_q["Model"]["uri"]}',
-                    info={'text': item_text(model_label, model_desc),
+                    info={'text': item_text(model_label, model_desc, model_id),
                           'external_id': model_id,
                           'set_prefix': f"{set_index}|0", 'set_index': model_idx})
                 for task_idx, (task_id, task_label, task_desc) in enumerate(model_tasks[model_id]):
                     value_editor(
                         project=project,
                         uri=f'{self.base}{workflow_q["Task"]["uri"]}',
-                        info={'text': item_text(task_label, task_desc),
+                        info={'text': item_text(task_label, task_desc, task_id),
                               'external_id': task_id,
                               'set_prefix': f"{set_index}|0", 'set_index': model_idx,
                               'collection_index': task_idx})
@@ -313,7 +313,7 @@ class Information(BaseInformation):
                     value_editor(
                         project=project,
                         uri=f'{self.base}{workflow_q["PSRelatant"]["uri"]}',
-                        info={'text': item_text(ps.label, ps.description),
+                        info={'text': item_text(ps.label, ps.description, ps.id),
                               'external_id': ps.id,
                               'set_prefix': set_index, 'collection_index': i})
 
@@ -411,7 +411,7 @@ class Information(BaseInformation):
                 cpu_value, _ = value_editor(
                     project=project,
                     uri=f'{self.base}{hardware["CPU"]["uri"]}',
-                    info={'text': item_text(cpu.label, cpu.description),
+                    info={'text': item_text(cpu.label, cpu.description, cpu.id),
                           'external_id': cpu.id,
                           'set_prefix': f"{set_index}|0", 'set_index': i})
                 if cpu.count:

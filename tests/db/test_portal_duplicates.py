@@ -118,8 +118,8 @@ def test_use_portal_item_rewrites_every_answer_and_the_page(model, client, porta
     portal(by_label={('mass', 'physical quantity'): 'Q5'}, markers={'Q5': markers()})
     response = reuse(client, model)
     assert response.status_code == 302 and response.url == f'/projects/{model.pk}/export/wikibase/#before-export'
-    assert stored(model, 'quantity/id') == ('mardi:Q5', 'mass (physical quantity)')
-    assert stored(model, 'task/quantity-relatant') == ('mardi:Q5', 'mass (physical quantity)')
+    assert stored(model, 'quantity/id') == ('mardi:Q5', 'mass (physical quantity) [mardi]')
+    assert stored(model, 'task/quantity-relatant') == ('mardi:Q5', 'mass (physical quantity) [mardi]')
     assert stored(model, 'quantity/name')[1] == 'mass'
     assert stored(model, 'task/id')[0] == 'user:task'
 
@@ -127,7 +127,7 @@ def test_use_portal_item_rewrites_every_answer_and_the_page(model, client, porta
 def test_use_portal_item_takes_the_label_of_a_wikidata_twin(model, client, portal):
     portal(by_wikidata={'Q7150': 'Q60093'}, markers={'Q60093': markers()})
     assert reuse(client, model, 'wikidata:Q7150', 'Q60093').status_code == 302
-    assert stored(model, 'field/id') == ('mardi:Q60093', 'ecology (branch of biology)')
+    assert stored(model, 'field/id') == ('mardi:Q60093', 'ecology (branch of biology) [mardi]')
     assert stored(model, 'field/description')[1] == 'branch of biology'
 
 

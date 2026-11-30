@@ -518,7 +518,7 @@ def reuse(project, duplicate, label, description):
                                       attribute__uri__in=id_attributes(), attribute__uri__endswith='/id')
                  .select_related('attribute'))
     changed = Value.objects.filter(project=project, snapshot=None, external_id__in=identifiers).update(
-        external_id=f'mardi:{duplicate.qid}', text=item_text(label, description))
+        external_id=f'mardi:{duplicate.qid}', text=item_text(label, description, f'mardi:{duplicate.qid}'))
     for page in pages:
         section = page.attribute.uri.rsplit('/', 1)[0]
         if section.endswith('/publication'):

@@ -15,7 +15,10 @@ from django.db.models import Q
 from rdmo.projects.models import Value
 from rdmo.questions.models import Question, QuestionSet
 
-from ..core.ids import NOT_FOUND, new_publication, is_item_id, is_portal_item, is_user_id, item_text, new_user_id, tab_placeholder
+from ..core.ids import (
+    NEW_ITEM, NOT_FOUND, new_publication, is_item_id, is_portal_item, is_user_id, item_text, new_user_id, retag,
+    tab_placeholder,
+)
 from ..core.searches import PROVIDERS
 
 
@@ -54,6 +57,8 @@ def assign_id(value):
     item switched to "new item" is the template of a new one.  A relation
     only refers to an item: choosing "new" again is another new item.
 
+    Its text gets the tag ``[project]`` (:func:`~MaRDMO.core.ids.retag`, #226).
+
     The ID answer of a tab remembers its previous ID (``mardmo_old_id``):
     when the interview changes it, the answers that referred to the old
     item follow the tab (:func:`follow_tab`, #186).  It never takes another
@@ -83,6 +88,10 @@ def assign_id(value):
             value.external_id = old
             return
     value.external_id = new_user_id()
+    # The typed label of a relation, a new publication's identifier: with its source (#226).
+    # "new item" on a page's ID is no item's text (the page has its name)
+    if value.text != NEW_ITEM:
+        value.text = retag(value.text, value.external_id)
 
 
 def tab_id_attributes():
@@ -142,7 +151,11 @@ def follow_tab(value):
         attribute__uri__in=id_attributes())
     if is_portal_item(new) and value.text:
         return links.update(external_id=new, text=value.text)
-    return links.update(external_id=new)
+    # A new item keeps the texts, with its source (#226); a placeholder has no tag
+    changed = 0
+    for text in set(links.values_list('text', flat=True)):
+        changed += links.filter(text=text).update(external_id=new, text=retag(text, new))
+    return changed
 
 
 def give_copies_their_ids(project_id):
@@ -283,4 +296,4 @@ def sync_text(value):
     texts = {uri: text for uri, (_, text) in page.items()}
     Value.objects.filter(project=value.project_id, snapshot=None, external_id=identifier).exclude(
         attribute__uri__in=id_attributes()
-    ).update(text=item_text(name, texts.get(f'{section}/description')))
+    ).update(text=item_text(name, texts.get(f'{section}/description'), identifier))

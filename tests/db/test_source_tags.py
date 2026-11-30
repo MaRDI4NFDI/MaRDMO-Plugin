@@ -1,4 +1,8 @@
-'''The source of an option is shown in its help (a badge, #103, #142), not part of the text.'''
+'''The source of an option: a badge in its help (#142), and a tag at the end of its text (#226).
+
+The tag is the ID's; the interview draws the badge of a filled dropdown from
+it.  Names and descriptions of pages never have one.
+'''
 from types import SimpleNamespace
 
 import pytest
@@ -18,7 +22,7 @@ def tag(identifier, text):
     return option_help(identifier, text)
 
 
-MARDI = [{'id': 'mardi:Q1', 'text': 'alpha (first)'}]
+MARDI = [{'id': 'mardi:Q1', 'text': 'alpha (first) [mardi]'}]
 WIKIDATA = [{'id': 'Q2', 'display': {'label': {'value': 'alpha'}, 'description': {'value': 'second'}}}]
 
 
@@ -30,16 +34,17 @@ def portal(monkeypatch):
     return found
 
 
-def test_portal_and_wikidata_options_carry_their_source_in_the_help(portal):
+def test_portal_and_wikidata_options_carry_their_source_in_text_and_help(portal):
     assert dropdowns.query_sources('alpha', 'Q1') == [
         {'id': 'not found', 'text': 'new item'},
-        {'id': 'mardi:Q1', 'text': 'alpha (first)', 'help': tag('mardi:Q1', 'alpha (first)')},
-        {'id': 'wikidata:Q2', 'text': 'alpha (second)', 'help': tag('wikidata:Q2', 'alpha (second)')}]
+        {'id': 'mardi:Q1', 'text': 'alpha (first) [mardi]', 'help': tag('mardi:Q1', 'alpha (first) [mardi]')},
+        {'id': 'wikidata:Q2', 'text': 'alpha (second) [wikidata]',
+         'help': tag('wikidata:Q2', 'alpha (second) [wikidata]')}]
 
 
 def test_the_cached_search_results_stay_as_they_are(portal):
     dropdowns.query_sources('alpha', 'Q1')
-    assert MARDI == [{'id': 'mardi:Q1', 'text': 'alpha (first)'}]
+    assert MARDI == [{'id': 'mardi:Q1', 'text': 'alpha (first) [mardi]'}]
 
 
 @pytest.fixture
@@ -60,10 +65,15 @@ def options(project, key, search, monkeypatch):
 
 
 def test_the_projects_items_are_offered_with_their_own_id_and_source(model, monkeypatch):
-    '''The Wikidata item keeps its ID without a tag in its text; both items are offered.'''
+    '''Both items are offered, each with its own ID and tag (also for a text saved without tag).'''
     assert options(model, 'RelatedQuantityWithoutCreation', 'alpha', monkeypatch) == [
-        {'id': 'user:a', 'text': 'alpha (second)', 'help': tag('user:a', 'alpha (second)')},
-        {'id': 'wikidata:Q2', 'text': 'alpha (second)', 'help': tag('wikidata:Q2', 'alpha (second)')}]
+        {'id': 'user:a', 'text': 'alpha (second) [project]', 'help': tag('user:a', 'alpha (second) [project]')},
+        {'id': 'wikidata:Q2', 'text': 'alpha (second) [wikidata]',
+         'help': tag('wikidata:Q2', 'alpha (second) [wikidata]')}]
+
+
+def test_typing_the_tag_does_not_find_every_item_of_the_project(model, monkeypatch):
+    assert options(model, 'RelatedQuantityWithoutCreation', 'proj', monkeypatch) == []
 
 
 def test_a_new_item_in_a_relation_is_tagged_new(model, monkeypatch):
@@ -71,11 +81,12 @@ def test_a_new_item_in_a_relation_is_tagged_new(model, monkeypatch):
         {'id': 'not found', 'text': 'gamma', 'help': tag('not found', 'gamma')}]
 
 
-def test_a_page_made_for_a_portal_item_has_no_tag(project):
+def test_a_page_made_for_a_portal_item_has_the_tag_in_its_id(project):
+    '''Its name and description are written from that text without the tag (add_basics, extract_parts).'''
     model = project('mardmo-model-catalog')
     add_entities(model, f'{BASE_URI}domain/quantity', [Relatant.from_triple('mardi:Q1', 'alpha', 'first')],
                  'QQK')
-    assert model.values.get(attribute__uri=f'{BASE_URI}domain/quantity/id').text == 'alpha (first)'
+    assert model.values.get(attribute__uri=f'{BASE_URI}domain/quantity/id').text == 'alpha (first) [mardi]'
 
 
 def test_a_relation_is_the_same_by_its_id_only():

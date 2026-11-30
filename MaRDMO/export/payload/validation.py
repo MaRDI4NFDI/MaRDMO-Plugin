@@ -13,6 +13,7 @@ from ...components.validators import (
     url_problem,
     zbmath_problem,
 )
+from ...core.ids import TAG_RE
 from .bodies import ITEM_KEY_RE
 
 TIME_RE = re.compile(r'^\+?(-?\d+)-(\d{2})-(\d{2})(T.*)$')
@@ -140,3 +141,25 @@ def dangling_references(dictionary):
             owner = dictionary.get(item_key, {}).get('label') or item_key
             walk([item_key, entry.get('payload', {})], owner)
     return list(dict.fromkeys(found))
+
+
+def tagged_texts(dictionary):
+    '''Messages for new items of the payload *dictionary* whose label or description ends with a source tag (#226).
+
+    The text of an item answer ends with the item's source ("[mardi]"); the
+    label and description of an item come from its page or are split off
+    that text, never with the tag.  One that has it is MaRDMO's error, and
+    must not reach the portal.
+    '''
+    found = []
+    for key, entry in dictionary.items():
+        if not key.startswith('Item') or entry.get('id'):
+            continue
+        for field, message in (
+                ('label', _('"{item}": its label ends with a source tag ("{text}"); nothing was exported, '
+                            'please report this to the MaRDMO developers')),
+                ('description', _('"{item}": its description ends with a source tag ("{text}"); nothing was '
+                                  'exported, please report this to the MaRDMO developers'))):
+            if TAG_RE.search(entry.get(field) or ''):
+                found.append(message.format(item=entry.get('label') or key, text=entry[field]))
+    return found

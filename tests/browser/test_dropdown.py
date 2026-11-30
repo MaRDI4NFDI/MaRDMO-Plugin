@@ -17,7 +17,7 @@ from MaRDMO.core.constants import BASE_URI
 from tests.browser.conftest import screenshot
 from tests.db.conftest import answer, save
 
-PORTAL = [{'id': 'mardi:Q5', 'text': 'mass (property of matter)'}]
+PORTAL = [{'id': 'mardi:Q5', 'text': 'mass (property of matter) [mardi]'}]
 # The portal is searched by class or by profile (quantities: by profile, #170)
 FOUND = {'mardi': PORTAL, 'mardi-profiles': PORTAL,
          'wikidata': [{'id': 'Q11423', 'display': {'label': {'value': 'mass'},
@@ -64,8 +64,9 @@ def test_the_options_show_badge_label_and_description(interview, interview_as):
         options.nth(2).click()
     assert saved.value.ok
     page.wait_for_function(
-        "document.querySelector('.react-select__single-value')?.innerText === 'mass (property of physical bodies)'",
+        "document.querySelector('.react-select__single-value')?.innerText === 'mass (property of physical bodies) [wikidata]'",
         timeout=30000)
     stored = documentation.values.get(attribute__uri=f'{BASE_URI}domain/quantity/id', set_index=0)
-    assert (stored.external_id, stored.text) == ('wikidata:Q11423', 'mass (property of physical bodies)')
+    # Stored with its source (#226)
+    assert (stored.external_id, stored.text) == ('wikidata:Q11423', 'mass (property of physical bodies) [wikidata]')
     screenshot(page.locator('.react-select').first, 'dropdown-filled')

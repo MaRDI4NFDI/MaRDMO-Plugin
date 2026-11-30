@@ -55,6 +55,7 @@ from ..core.ids import (
     item_text,
     new_publication_id,
     publication_identifier,
+    without_tag,
     zbmath_kind,
 )
 from .validators import identifier_problem
@@ -141,7 +142,7 @@ def _items_with_statement(source, statement):
     return [{'id': f'{source}:{qid}',
              'text': item_text(entities.get(qid, {}).get('labels', {}).get('en', {}).get('value', qid),
                                entities.get(qid, {}).get('descriptions', {}).get('en', {}).get(
-                                   'value', 'No Description Provided!'))}
+                                   'value', 'No Description Provided!'), f'{source}:{qid}')}
             for qid in qids]
 
 
@@ -343,8 +344,9 @@ def query_sources(search, item_class=None, sources=None, not_found=True, roots=N
             raw = [
                 {
                     'id':   f"wikidata:{r['id']}",
-                    'text': (f"{r[display_key].get('label', {}).get('value', 'No Label Provided!')}"
-                             f" ({r[display_key].get('description', {}).get('value', 'No Description Provided!')})"),
+                    'text': item_text(r[display_key].get('label', {}).get('value', 'No Label Provided!'),
+                                      r[display_key].get('description', {}).get('value', 'No Description Provided!'),
+                                      f"wikidata:{r['id']}"),
                 }
                 for r in raw
                 if display_key in r
@@ -432,7 +434,8 @@ def query_sources_with_user_additions(search, project, setup):
             options_user = []
 
         # Filter and merge options
-        options = [option for option in options_user if search.lower() in option['text'].lower()] + options
+        # Matched without the source tag: "proj" does not find every item of the project (#226)
+        options = [option for option in options_user if search.lower() in without_tag(option['text']).lower()] + options
 
     # Add creation option if needed
     if setup['creation']:
@@ -501,8 +504,8 @@ def query_user_entries(project, setup):
         item_id = entry['id'].external_id
         # Only the sources the dropdown does not search
         if item_id.split(':', 1)[0] not in setup['sources']:
-            options.append({'id': item_id, 'text': item_text(label, description),
-                            'help': option_help(item_id, item_text(label, description))})
+            text = item_text(label, description, item_id)
+            options.append({'id': item_id, 'text': text, 'help': option_help(item_id, text)})
     return options
 
 
@@ -565,7 +568,8 @@ def item_by_id(source, qid, classes=None, profiles=None, exclude=None, roots=Non
 
     label = entity.get('labels', {}).get('en', {}).get('value', target)
     description = entity.get('descriptions', {}).get('en', {}).get('value', 'No Description Provided!')
-    item_id, text = f'{source}:{target}', item_text(label, description)
+    item_id = f'{source}:{target}'
+    text = item_text(label, description, item_id)
     return [{'id': item_id, 'text': text, 'help': option_help(item_id, text)}]
 
 
