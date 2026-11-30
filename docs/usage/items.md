@@ -77,6 +77,11 @@ coloured tag in the open list shows where each entry comes from:
 | **[project]** | an item of this documentation (it has a tab) |
 | **[new]** | what you typed: a new item |
 
+A filled field shows the same tag, name and description as the open list.
+RDMO's own answer overview and exports show the stored text, e.g. "Euler
+method (numerical method) [mardi]"; answers saved before MaRDMO 0.8.0 show
+their text without tag until they change.
+
 Selecting **[new]** creates the item: what you typed is its name, as typed
 (it is not split into name and description).  MaRDMO adds a tab for it;
 enter its short description there.  Choosing [new] again always creates

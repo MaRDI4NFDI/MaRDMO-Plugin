@@ -170,7 +170,8 @@ below their fields while it is typed (`MaRDMO/js/math-preview.js`, with
 MaRDMO's MathJax; #190).  The questionnaire marks these questions by an
 empty `<span class="mardmo-math">` in their help.  MaRDMO's middleware
 (`MaRDMO.middleware.InterviewMathPreview`, named in the settings) adds the
-script to RDMO's interview page before its `</body>`, as the Django Debug
+script, with the layout of filled dropdowns (`MaRDMO/js/selected-layout.js`,
+#226; see [Providers](providers.md)), to RDMO's interview page before its `</body>`, as the Django Debug
 Toolbar adds its own, and leaves every other response as it is.  MaRDMO
 replaces no template of RDMO: it does not depend on the order of
 `INSTALLED_APPS`, and another plugin may replace the interview's template.
