@@ -1,0 +1,488 @@
+{
+ "arxiv": [
+  {
+   "typed": "arxiv:gr-qc/0003063",
+   "group": "old: portal",
+   "period": "old"
+  },
+  {
+   "typed": "arxiv:gr-qc/0005117",
+   "group": "old: portal",
+   "period": "old"
+  },
+  {
+   "typed": "arxiv:gr-qc/0008024",
+   "group": "old: portal",
+   "period": "old"
+  },
+  {
+   "typed": "arxiv:hep-th/9109008",
+   "group": "old: hep-th",
+   "period": "old"
+  },
+  {
+   "typed": "arxiv:hep-th/9306096",
+   "group": "old: math.AG",
+   "period": "old"
+  },
+  {
+   "typed": "arxiv:https://arxiv.org/abs/cond-mat/9702012v2",
+   "group": "old: typed with version and link",
+   "period": "old"
+  },
+  {
+   "typed": "arxiv:nucl-th/9504027",
+   "group": "old: quant-ph",
+   "period": "old"
+  },
+  {
+   "typed": "arxiv:math/9809111",
+   "group": "old: math.NA",
+   "period": "old"
+  },
+  {
+   "typed": "arxiv:chao-dyn/9501009",
+   "group": "old: nlin.CD",
+   "period": "old"
+  },
+  {
+   "typed": "arxiv:astro-ph/9305003",
+   "group": "old: astro-ph",
+   "period": "old"
+  },
+  {
+   "typed": "arxiv:1001.1945",
+   "group": "middle: portal",
+   "period": "middle"
+  },
+  {
+   "typed": "arxiv:1001.1948",
+   "group": "middle: portal",
+   "period": "middle"
+  },
+  {
+   "typed": "arxiv:1001.1949",
+   "group": "middle: portal",
+   "period": "middle"
+  },
+  {
+   "typed": "arxiv:0806.1160",
+   "group": "middle: math.OC",
+   "period": "middle"
+  },
+  {
+   "typed": "arxiv:https://arxiv.org/abs/0808.1771v2",
+   "group": "middle: typed with version and link",
+   "period": "middle"
+  },
+  {
+   "typed": "arxiv:0709.0368",
+   "group": "middle: physics.flu-dyn",
+   "period": "middle"
+  },
+  {
+   "typed": "arxiv:0711.3834",
+   "group": "middle: stat.ME",
+   "period": "middle"
+  },
+  {
+   "typed": "arxiv:0807.0087",
+   "group": "middle: q-bio.PE",
+   "period": "middle"
+  },
+  {
+   "typed": "arxiv:0704.3468",
+   "group": "middle: math.AP",
+   "period": "middle"
+  },
+  {
+   "typed": "arxiv:https://arxiv.org/abs/0704.3094v1",
+   "group": "middle: typed with version and link",
+   "period": "middle"
+  },
+  {
+   "typed": "arxiv:1901.09554",
+   "group": "new: portal",
+   "period": "new"
+  },
+  {
+   "typed": "arxiv:1901.09555",
+   "group": "new: portal",
+   "period": "new"
+  },
+  {
+   "typed": "arxiv:1901.09568",
+   "group": "new: portal",
+   "period": "new"
+  },
+  {
+   "typed": "arxiv:1502.07617",
+   "group": "new: cs.LG",
+   "period": "new"
+  },
+  {
+   "typed": "arxiv:1502.04371",
+   "group": "new: math.NA",
+   "period": "new"
+  },
+  {
+   "typed": "arxiv:1709.08460",
+   "group": "new: eess.SP",
+   "period": "new"
+  },
+  {
+   "typed": "arxiv:1501.00459",
+   "group": "new: astro-ph.CO",
+   "period": "new"
+  },
+  {
+   "typed": "arxiv:1803.05861",
+   "group": "new: econ.EM",
+   "period": "new"
+  },
+  {
+   "typed": "arxiv:1505.02546",
+   "group": "new: q-fin.MF",
+   "period": "new"
+  },
+  {
+   "typed": "arxiv:1502.02045",
+   "group": "new: math.CO",
+   "period": "new"
+  }
+ ],
+ "zbmath": [
+  {
+   "typed": "zbmath:6112940",
+   "group": "old: portal",
+   "period": "old"
+  },
+  {
+   "typed": "zbmath:1264.35296",
+   "group": "old: portal",
+   "period": "old"
+  },
+  {
+   "typed": "zbmath:1263.81257",
+   "group": "old: portal",
+   "period": "old"
+  },
+  {
+   "typed": "zbmath:2577256",
+   "group": "old: dt:a without DOI",
+   "period": "old"
+  },
+  {
+   "typed": "zbmath:2625239",
+   "group": "old: dt:j with DOI",
+   "period": "old"
+  },
+  {
+   "typed": "zbmath:30.0509.03",
+   "group": "old: dt:j with DOI",
+   "period": "old"
+  },
+  {
+   "typed": "zbmath:2549845",
+   "group": "old: dt:b without DOI",
+   "period": "old"
+  },
+  {
+   "typed": "zbmath:1154.94303",
+   "group": "old: dt:j with DOI",
+   "period": "old"
+  },
+  {
+   "typed": "zbmath:3163447",
+   "group": "old: dt:a without DOI",
+   "period": "old"
+  },
+  {
+   "typed": "zbmath:26.0002.01",
+   "group": "old: dt:b without DOI",
+   "period": "old"
+  },
+  {
+   "typed": "zbmath:5202941",
+   "group": "middle: portal",
+   "period": "middle"
+  },
+  {
+   "typed": "zbmath:1127.68116",
+   "group": "middle: portal",
+   "period": "middle"
+  },
+  {
+   "typed": "zbmath:1128.58003",
+   "group": "middle: portal",
+   "period": "middle"
+  },
+  {
+   "typed": "zbmath:4104910",
+   "group": "middle: dt:a without DOI",
+   "period": "middle"
+  },
+  {
+   "typed": "zbmath:0258.65069",
+   "group": "middle: dt:b without DOI",
+   "period": "middle"
+  },
+  {
+   "typed": "zbmath:3321941",
+   "group": "middle: dt:a without DOI",
+   "period": "middle"
+  },
+  {
+   "typed": "zbmath:1324223",
+   "group": "middle: dt:b without DOI",
+   "period": "middle"
+  },
+  {
+   "typed": "zbmath:3956222",
+   "group": "middle: dt:j with DOI",
+   "period": "middle"
+  },
+  {
+   "typed": "zbmath:1619660",
+   "group": "middle: dt:j without DOI",
+   "period": "middle"
+  },
+  {
+   "typed": "zbmath:3255658",
+   "group": "middle: dt:j with DOI",
+   "period": "middle"
+  },
+  {
+   "typed": "zbmath:1015.26031",
+   "group": "new: portal",
+   "period": "new"
+  },
+  {
+   "typed": "zbmath:1008.62631",
+   "group": "new: portal",
+   "period": "new"
+  },
+  {
+   "typed": "zbmath:1321952",
+   "group": "new: portal",
+   "period": "new"
+  },
+  {
+   "typed": "zbmath:8153235",
+   "group": "new: dt:a without Zbl number",
+   "period": "new"
+  },
+  {
+   "typed": "zbmath:6904951",
+   "group": "new: dt:j with DOI",
+   "period": "new"
+  },
+  {
+   "typed": "zbmath:1554.81010",
+   "group": "new: dt:a with DOI",
+   "period": "new"
+  },
+  {
+   "typed": "zbmath:1405.91752",
+   "group": "new: dt:j with DOI",
+   "period": "new"
+  },
+  {
+   "typed": "zbmath:1103.46310",
+   "group": "new: dt:a without DOI",
+   "period": "new"
+  },
+  {
+   "typed": "zbmath:7826892",
+   "group": "new: dt:b with DOI",
+   "period": "new"
+  },
+  {
+   "typed": "zbmath:1287.46037",
+   "group": "new: dt:b with DOI",
+   "period": "new"
+  }
+ ],
+ "doi": [
+  {
+   "typed": "doi:10.1007/BF01386380",
+   "group": "old: portal",
+   "period": "old"
+  },
+  {
+   "typed": "doi:10.1007/BF01386321",
+   "group": "old: portal",
+   "period": "old"
+  },
+  {
+   "typed": "doi:10.1007/BF01386038",
+   "group": "old: portal",
+   "period": "old"
+  },
+  {
+   "typed": "doi:10.1002/asna.19282331607",
+   "group": "old: Crossref 10.1002",
+   "period": "old"
+  },
+  {
+   "typed": "doi:10.1090/s0002-9947-1905-1500704-9",
+   "group": "old: Crossref 10.1090",
+   "period": "old"
+  },
+  {
+   "typed": "doi:10.1017/s0305741000046099",
+   "group": "old: Crossref 10.1017",
+   "period": "old"
+  },
+  {
+   "typed": "doi:10.1007/bf00839600",
+   "group": "old: Crossref 10.1007",
+   "period": "old"
+  },
+  {
+   "typed": "doi:10.1515/ijmr-1988-790110",
+   "group": "old: Crossref 10.1515",
+   "period": "old"
+  },
+  {
+   "typed": "doi:10.1016/s0031-9422(00)81147-4",
+   "group": "old: Crossref 10.1016",
+   "period": "old"
+  },
+  {
+   "typed": "doi:10.1080/10671315.1978.10615566",
+   "group": "old: Crossref 10.1080",
+   "period": "old"
+  },
+  {
+   "typed": "doi:10.1007/978-3-322-96777-0_8",
+   "group": "old: book chapter",
+   "period": "old"
+  },
+  {
+   "typed": "doi:10.1016/b978-0-7236-0897-4.50015-x",
+   "group": "old: book chapter",
+   "period": "old"
+  },
+  {
+   "typed": "doi:10.1006/JDEQ.1996.3171",
+   "group": "middle: portal",
+   "period": "middle"
+  },
+  {
+   "typed": "doi:10.1006/JDEQ.1996.3226",
+   "group": "middle: portal",
+   "period": "middle"
+  },
+  {
+   "typed": "doi:10.1006/JMAA.1997.5173",
+   "group": "middle: portal",
+   "period": "middle"
+  },
+  {
+   "typed": "doi:10.1137/0912059",
+   "group": "middle: Crossref 10.1137",
+   "period": "middle"
+  },
+  {
+   "typed": "doi:10.1016/s0294-1449(16)30231-1",
+   "group": "middle: Crossref 10.4171",
+   "period": "middle"
+  },
+  {
+   "typed": "doi:10.1088/0957-0233/19/6/060101",
+   "group": "middle: Crossref 10.1088",
+   "period": "middle"
+  },
+  {
+   "typed": "doi:10.1080/02650487.1990.11107154",
+   "group": "middle: Crossref 10.1080",
+   "period": "middle"
+  },
+  {
+   "typed": "doi:10.1016/j.bmc.2004.01.012",
+   "group": "middle: Crossref 10.1016",
+   "period": "middle"
+  },
+  {
+   "typed": "doi:10.1002/chin.199642195",
+   "group": "middle: Crossref 10.1002",
+   "period": "middle"
+  },
+  {
+   "typed": "doi:10.1017/s0003055401422015",
+   "group": "middle: Crossref 10.1017",
+   "period": "middle"
+  },
+  {
+   "typed": "doi:10.1007/978-90-313-9249-0_3",
+   "group": "middle: book chapter",
+   "period": "middle"
+  },
+  {
+   "typed": "doi:10.1016/b978-0-12-374748-8.00004-4",
+   "group": "middle: book chapter",
+   "period": "middle"
+  },
+  {
+   "typed": "doi:10.1080/07350015.2023.2191672",
+   "group": "new: portal",
+   "period": "new"
+  },
+  {
+   "typed": "doi:10.1080/10618600.2023.2204136",
+   "group": "new: portal",
+   "period": "new"
+  },
+  {
+   "typed": "doi:10.24433/co.3483263.v1",
+   "group": "new: DataCite software",
+   "period": "new"
+  },
+  {
+   "typed": "doi:10.5281/zenodo.8088019",
+   "group": "new: DataCite, Zenodo text",
+   "period": "new"
+  },
+  {
+   "typed": "doi:10.21203/rs.3.rs-8390384/v1",
+   "group": "new: preprint 10.21203",
+   "period": "new"
+  },
+  {
+   "typed": "doi:10.21105/joss.05789",
+   "group": "new: JOSS",
+   "period": "new"
+  },
+  {
+   "typed": "doi:10.1016/j.rbre.2014.08.015",
+   "group": "new: Crossref 10.1016",
+   "period": "new"
+  },
+  {
+   "typed": "doi:10.1137/18m1193128",
+   "group": "new: Crossref 10.1137",
+   "period": "new"
+  },
+  {
+   "typed": "doi:10.1088/2753-3751/ae87a5",
+   "group": "new: Crossref 10.1088",
+   "period": "new"
+  },
+  {
+   "typed": "doi:10.1080/08941920.2010.512359",
+   "group": "new: Crossref 10.1080",
+   "period": "new"
+  },
+  {
+   "typed": "doi:10.1007/978-3-030-92270-2_21",
+   "group": "new: book chapter",
+   "period": "new"
+  },
+  {
+   "typed": "doi:10.1016/b978-0-12-811445-2.00021-0",
+   "group": "new: book chapter",
+   "period": "new"
+  }
+ ]
+}
