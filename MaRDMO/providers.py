@@ -8,6 +8,7 @@ still list those must be replaced by :data:`MaRDMO.optionsets.OPTIONSET_PROVIDER
 from rdmo.options.providers import Provider
 
 from .core.config import get_items
+from .core.ids import without_tag
 
 from .core.searches import PROVIDERS
 from .components.dropdowns import (
@@ -36,6 +37,8 @@ class MaRDMOProvider(Provider):
             site:    Current site (unused).
         '''
         config = self.config
+        # Opening a filled dropdown searches its stored text: without its source tag (#226)
+        search = without_tag(search)
         if not search or len(search) < config.min_search:
             return []
         if config.by_identifier:

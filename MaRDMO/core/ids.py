@@ -19,6 +19,11 @@ NOT_FOUND = 'not found'
 # Text of the option NOT_FOUND in the ID dropdown of a page
 NEW_ITEM = 'new item'
 SOURCES = ('user', 'mardi', 'wikidata')
+# The text of an item answer ends with the source of its item (#226): "Euler method
+# (numerical method) [mardi]", "reaction rate [project]".  The tag is the ID's (user: is
+# shown as "project"); the interview draws a filled dropdown's layout from it.
+SOURCE_TAGS = {'mardi': 'mardi', 'wikidata': 'wikidata', 'user': 'project'}
+TAG_RE = re.compile(r' \[(mardi|wikidata|project)\]$')
 
 # A publication is selected by its identifier with a prefix (#158, #219): a DOI, an
 # arXiv ID or a zbMATH number (Zbl or DE number).  The option of a new publication
@@ -109,8 +114,10 @@ def publication_identifier(text):
     an arXiv DOI is the arXiv ID (``doi:10.48550/arXiv.2301.01234`` is
     ``arxiv:2301.01234``, the same publication).  The identifier itself is
     not checked: :func:`~MaRDMO.components.validators.identifier_problem` does.
+    The source tag of a stored text (``"doi:10.1/x [project]"``, #226) is
+    not part of it.
     '''
-    prefix, separator, rest = (text or '').strip().partition(':')
+    prefix, separator, rest = without_tag((text or '').strip()).partition(':')
     scheme = prefix.strip().lower()
     if not separator or scheme not in PUBLICATION_SCHEMES:
         return None
@@ -209,6 +216,16 @@ def new_publication(external_id):
         return None
     scheme, separator, identifier = external_id[len(NEW_PUBLICATION):].partition(':')
     return (scheme, identifier) if separator and scheme in PUBLICATION_SCHEMES else None
+
+
+def without_tag(text):
+    '''*text* without the source tag at its end (#226), if it has one: ``"doi:10.1/x [project]"`` → ``"doi:10.1/x"``.
+
+    For the identifier of a publication and a dropdown's search, which need
+    the text only; the parts of an item's text: :func:`~MaRDMO.core.values.extract_parts`.
+    '''
+    found = TAG_RE.search(text or '')
+    return text[:found.start()].rstrip() if found else text
 
 
 def item_text(name, description):

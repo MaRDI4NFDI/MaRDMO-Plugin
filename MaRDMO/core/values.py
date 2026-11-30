@@ -9,7 +9,7 @@ import re
 
 from typing import Any, Callable, Optional
 
-from .ids import is_own_item
+from .ids import TAG_RE, is_own_item
 
 
 def date_format(parts: list) -> str | None:
@@ -92,8 +92,9 @@ def basic_dict(value):
 
     Extracts the label and description from the human-readable text of a
     relation answer and returns them together with the external ID.  The
-    text of a portal item is ``"Label (Description)"``; the text of
-    an own item is its label as typed (#129): an item with a page gets its
+    text of an item is ``"Label (Description) [source]"`` (:func:`extract_parts`);
+    an own item's text saved before the tag (#226) is its label as typed
+    (#129).  An own item with a page gets its
     page's name and description (:func:`~MaRDMO.project.pages.link_to_pages`), one without a
     generic description (:func:`~MaRDMO.project.pages.describe_items_without_page`).
 
@@ -103,10 +104,10 @@ def basic_dict(value):
     Returns:
         Dict with keys ``ID``, ``Name``, and ``Description``.
     '''
-    if is_own_item(value.external_id):
+    label, description, source = extract_parts(value.text)
+    if is_own_item(value.external_id) and not source:
+        # Saved before the tag (#226): its label as typed (#129), brackets and all
         label, description = value.text, ''
-    else:
-        label, description, _ = extract_parts(value.text)
     # Return Basic Dict
     return {
         'ID': value.external_id,
@@ -146,49 +147,56 @@ def nested_set(data, path, entry):
 
 
 def extract_parts(string):
-    '''Extract the label, description, and source tag from an ID question text string.
+    '''Return ``(label, description, source)`` of the text of an item answer.
 
-    Expected format: ``"Label (Description)"``; answers saved before 0.8.0
-    may end with a source tag (``"Euler method (algorithm) [mardi]"``), which
-    is stripped (#103).  Falls back gracefully when the format is incomplete.
-    The source of an item is its ID's, not the text's.
+    The text is ``"Label (Description) [source]"`` (:func:`~MaRDMO.core.ids.item_text`;
+    the tag since #226).  The tag is taken from the end, then the description
+    from the end of the rest (:func:`_split_description`): the bracket that
+    closes the text and the one that opens it, after a space.  The label may
+    hold any brackets.  An empty description is written as ``()`` where the
+    label ends with a bracket itself, so the text says what is label::
 
-    Args:
-        string: Text of an answer that refers to an item.
+        "Euler method (numerical method) [mardi]"      → Euler method | numerical method | mardi
+        "Navier-Stokes (incompressible) () [project]"  → Navier-Stokes (incompressible) | | project
+        "reaction rate (rate (fast) [project]"         → reaction rate (rate | fast | project
+        "doi:10.1/x [project]"                         → doi:10.1/x | | project
 
-    Returns:
-        Tuple ``(label, description, source)`` of extracted string components.
-        *source* defaults to ``"user"`` when the bracket suffix is absent but
-        the string ends with ``)``.  A string without description (e.g. the
-        label of a new item, ``"reaction rate"``) is all label:
-        ``("reaction rate", "", "")``.
+    A text without tag (saved before #226) has the source ``""``; answers
+    saved before #103 have a tag of another form after the description
+    (``"… (algorithm) [user]"``), which is stripped.  Never raises.
     '''
-    # Step 1: Split the string at the last occurrence of ') [' to isolate source
+    string = (string or '').strip()
+    found = TAG_RE.search(string)
+    if found:
+        return (*_split_description(string[:found.start()].rstrip()), found.group(1))
+    # A tag before #103: any word, right after the description
     parts = string.rsplit(') [', 1)
-    if len(parts) == 2:
-        main_part, c = parts[0].strip(), parts[1].rstrip(']')
-    else:
-        main_part = parts[0].strip()
-        if main_part.endswith(')'):
-            main_part, c = main_part.rstrip(')'), "user"
-        else:
-            return main_part, "", ""
-    # Step 2: Find the last whitespace outside brackets to split
+    if len(parts) == 2 and parts[1].endswith(']'):
+        return (*_split_description(parts[0] + ')'), parts[1][:-1])
+    return (*_split_description(string), '')
+
+
+def _split_description(text):
+    '''``(label, description)`` of ``"Label (Description)"``, read from the end.
+
+    The description is between the closing bracket at the end and the
+    bracket that opens it, which follows a space; only the description's
+    own brackets are counted, so the label may hold any.  A text that does
+    not end so is all label (``"f(x)"``, ``"Euler method"``).
+    '''
+    if not text.endswith(')'):
+        return text, ''
     depth = 0
-    split_index = -1
-    for i, char in enumerate(main_part):
-        if char in ('(', '['):
+    for index in range(len(text) - 1, -1, -1):
+        if text[index] == ')':
             depth += 1
-        elif char in (')', ']'):
+        elif text[index] == '(':
             depth -= 1
-        elif char == ' ' and depth == 0:
-            split_index = i  # Update split_index to last whitespace outside brackets
-    if split_index != -1:
-        a = main_part[:split_index].strip()
-        b = main_part[split_index+1:].strip().lstrip('(')  # Strip any leading '('
-    else:
-        a, b = main_part, ""
-    return a, b, c
+            if depth == 0:
+                if index > 0 and text[index - 1] == ' ' and text[:index - 1].strip():
+                    return text[:index - 1].rstrip(), text[index + 1:-1].strip()
+                return text, ''
+    return text, ''
 
 
 def process_qualifier(value):

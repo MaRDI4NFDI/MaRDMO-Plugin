@@ -3,8 +3,8 @@ import pytest
 
 from MaRDMO.export.items import unique_items
 from MaRDMO.export.relations import collect_items_without_section
-from MaRDMO.core.values import extract_parts
-from MaRDMO.core.ids import is_item_id, is_own_item, is_portal_item
+from MaRDMO.core.values import basic_dict, extract_parts
+from MaRDMO.core.ids import is_item_id, is_own_item, is_portal_item, publication_identifier, without_tag
 from MaRDMO.export.items import item_key
 
 
@@ -45,10 +45,60 @@ def test_portal_items_are_mardi_and_wikidata_ids():
 
 
 @pytest.mark.parametrize('text, parts', [
+    # With the source tag (#226): the description is read from the end
     ('Euler method (numerical method) [mardi]', ('Euler method', 'numerical method', 'mardi')),
-    ('reaction rate (rate of a reaction)', ('reaction rate', 'rate of a reaction', 'user')),
+    ('Heat equation (No Description Provided!) [wikidata]', ('Heat equation', 'No Description Provided!', 'wikidata')),
+    ('Euler method [mardi]', ('Euler method', '', 'mardi')),
+    ('Navier–Stokes (incompressible) (PDE) [mardi]', ('Navier–Stokes (incompressible)', 'PDE', 'mardi')),
+    ('SIR (model (epidemics)) [wikidata]', ('SIR', 'model (epidemics)', 'wikidata')),
+    ('quantity (measured in ampere (A)) [mardi]', ('quantity', 'measured in ampere (A)', 'mardi')),
+    ('f(x) [mardi]', ('f(x)', '', 'mardi')),
+    # An item of the project: its page's name and description (#101), or the label as typed (#129)
+    ('abc (my description) [project]', ('abc', 'my description', 'project')),
+    ('reaction rate [project]', ('reaction rate', '', 'project')),
+    # () where the label ends with a bracket itself and has no description
+    ('Navier-Stokes (incompressible) () [project]', ('Navier-Stokes (incompressible)', '', 'project')),
+    # Any brackets in the label: only the description's are counted
+    ('reaction rate (rate (fast) [project]', ('reaction rate (rate', 'fast', 'project')),
+    ('doi:10.1175/1520-0469(1963)020<0130:DNF>2.0.CO;2 [project]',
+     ('doi:10.1175/1520-0469(1963)020<0130:DNF>2.0.CO;2', '', 'project')),
+    ('doi:10.1002/(SICI)1097-4636(199907) () [project]', ('doi:10.1002/(SICI)1097-4636(199907)', '', 'project')),
+    ('Array [1] (data structure) [mardi]', ('Array [1]', 'data structure', 'mardi')),
+    # Without tag (saved before #226)
+    ('reaction rate (rate of a reaction)', ('reaction rate', 'rate of a reaction', '')),
     ('reaction rate', ('reaction rate', '', '')),     # label of a new item
+    ('f(x)', ('f(x)', '', '')),
+    ('(x)', ('(x)', '', '')),
     ('not found', ('not found', '', '')),
+    ('', ('', '', '')),
+    # A tag of another form, saved before #103
+    ('Euler method (algorithm) [user]', ('Euler method', 'algorithm', 'user')),
 ])
 def test_text_parts(text, parts):
     assert extract_parts(text) == parts
+
+
+@pytest.mark.parametrize('text, rest', [
+    ('doi:10.1/x [project]', 'doi:10.1/x'), ('Euler method (numerical method) [mardi]', 'Euler method (numerical method)'),
+    ('reaction rate', 'reaction rate'), ('Array [1]', 'Array [1]'), ('x [user]', 'x [user]'), ('', ''),
+])
+def test_without_tag(text, rest):
+    assert without_tag(text) == rest
+
+
+def test_the_identifier_of_a_new_publication_is_read_without_its_tag():
+    assert publication_identifier('doi:10.1000/x [project]') == ('doi', '10.1000/x')
+    assert publication_identifier('zbmath:1406.35106 [project]') == ('zbmath', '1406.35106')
+
+
+@pytest.mark.parametrize('external_id, text, parts', [
+    ('mardi:Q1', 'Euler method (numerical method) [mardi]', ('Euler method', 'numerical method')),
+    ('user:1', 'abc (my description) [project]', ('abc', 'my description')),
+    ('user:1', 'Navier-Stokes (incompressible) () [project]', ('Navier-Stokes (incompressible)', '')),
+    ('user:1', 'rate (fast)', ('rate (fast)', '')),      # saved before #226: the label as typed (#129)
+    ('mardi:Q1', 'Euler method (numerical method)', ('Euler method', 'numerical method')),
+])
+def test_the_basic_entry_of_an_item_answer(external_id, text, parts):
+    from types import SimpleNamespace  # noqa: PLC0415
+    entry = basic_dict(SimpleNamespace(external_id=external_id, text=text))
+    assert (entry['Name'], entry['Description']) == parts and entry['ID'] == external_id
