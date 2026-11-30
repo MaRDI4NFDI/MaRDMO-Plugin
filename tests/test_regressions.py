@@ -38,7 +38,7 @@ def search_results(monkeypatch):
             {'id': 'Q102', 'display': {'label': {'value': 'Heat Equation'}}},
         ],
     }
-    monkeypatch.setattr(dropdowns, '_cached_search', lambda source, search, item_class, func: results[source])
+    monkeypatch.setattr(dropdowns, '_cached_search', lambda source, search, item_class, func, failed=None: results[source])
 
 
 def test_wikidata_duplicate_of_a_mardi_item_is_left_out(search_results):
