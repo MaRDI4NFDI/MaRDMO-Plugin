@@ -63,14 +63,14 @@ def search():
 def test_a_connection_error_is_retried(monkeypatch, search):
     portal = Portal(monkeypatch, requests.exceptions.ConnectionError(), Response(body=SEARCH),
                     Response(body=ENTITIES))
-    assert search() == [{'id': 'mardi:Q1', 'text': 'alpha (first)'}]
+    assert search() == [{'id': 'mardi:Q1', 'text': 'alpha (first) [mardi]'}]
     assert portal.requests == ['query', 'query', 'wbgetentities']
 
 
 @pytest.mark.parametrize('status', [429, 502, 503, 504])
 def test_an_overloaded_portal_is_asked_again(monkeypatch, search, status):
     portal = Portal(monkeypatch, Response(body=SEARCH), Response(status), Response(body=ENTITIES))
-    assert search() == [{'id': 'mardi:Q1', 'text': 'alpha (first)'}]
+    assert search() == [{'id': 'mardi:Q1', 'text': 'alpha (first) [mardi]'}]
     assert portal.requests == ['query', 'wbgetentities', 'wbgetentities']
 
 
@@ -95,14 +95,15 @@ def test_a_second_failure_shows_no_results_and_is_not_cached(monkeypatch):
     portal = Portal(monkeypatch, Response(503), Response(503), Response(body=SEARCH), Response(body=ENTITIES))
     assert dropdowns.query_sources('alpha', get_items()['quantity'], sources=['mardi'], not_found=False) == []
     assert dropdowns.query_sources('alpha', get_items()['quantity'], sources=['mardi'], not_found=False) == [
-        {'id': 'mardi:Q1', 'text': 'alpha (first)', 'help': option_help('mardi:Q1', 'alpha (first)')}]
+        {'id': 'mardi:Q1', 'text': 'alpha (first) [mardi]', 'help': option_help('mardi:Q1', 'alpha (first) [mardi]')}]
     assert portal.requests == ['query', 'query', 'query', 'wbgetentities']
 
 
 def test_the_wikidata_search_is_retried_too(monkeypatch):
     portal = Portal(monkeypatch, requests.exceptions.ConnectionError(), Response(body=WIKIDATA))
     assert dropdowns.query_sources('alpha', [], sources=['wikidata'], not_found=False) == [
-        {'id': 'wikidata:Q2', 'text': 'alpha (second)', 'help': option_help('wikidata:Q2', 'alpha (second)')}]
+        {'id': 'wikidata:Q2', 'text': 'alpha (second) [wikidata]',
+         'help': option_help('wikidata:Q2', 'alpha (second) [wikidata]')}]
     assert portal.requests == ['wbsearchentities', 'wbsearchentities']
 
 

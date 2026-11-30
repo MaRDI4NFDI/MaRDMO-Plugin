@@ -1,10 +1,17 @@
-'''MaRDMO's rendering of LaTeX comes into RDMO's interview by a middleware; every other response stays as it is.'''
+'''MaRDMO's scripts come into RDMO's interview by a middleware; every other response stays as it is.
+
+The rendering of LaTeX (#190) and the layout of filled dropdowns (#226).
+'''
+import html
+import json
+import re
 from types import SimpleNamespace
 
 import pytest
 from django.http import HttpResponse, HttpResponseRedirect, JsonResponse, StreamingHttpResponse
 from django.test import override_settings
 
+from MaRDMO.components.dropdowns import BADGES
 from MaRDMO.middleware import PATH, InterviewMathPreview, check_middleware
 
 PAGE = b'<html><head></head><body><div id="interview"></div></body></html>'
@@ -25,6 +32,13 @@ def test_the_scripts_come_before_the_end_of_the_interview_page(rf):
     assert page.startswith(PAGE[:-len(b'</body></html>')]) and page.endswith(b'</body></html>')
     assert b'data-csrf="' in page and b'data-tex-check="/services/tex-check/"' in page
     assert response['Content-Length'] == str(len(page))
+
+
+def test_the_layout_of_filled_dropdowns_gets_the_colours_of_the_badges(rf):
+    page = respond(rf, HttpResponse(PAGE)).content.decode()
+    assert page.count('selected-layout.js') == 1 and page.index('selected-layout.js') < page.index('</body>')
+    badges = re.search(r'selected-layout\.js[^"]*" data-badges="([^"]*)"', page).group(1)
+    assert {tag: list(colours) for tag, colours in BADGES.items()} == json.loads(html.unescape(badges))
 
 
 @pytest.mark.parametrize('response, url_name, method', [

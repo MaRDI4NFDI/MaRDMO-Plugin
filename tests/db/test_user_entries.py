@@ -45,22 +45,22 @@ def quantities(project):
 
 def test_quantity_relations_offer_quantities_and_those_without_class(quantities, options):
     assert options(quantities, 'RelatedQuantityWithoutCreation', 'alpha') == [
-        'alpha quantity (d)', 'alpha unclassified (d)']
+        'alpha quantity (d) [project]', 'alpha unclassified (d) [project]']
 
 
 def test_quantity_kind_relations_offer_quantity_kinds_and_those_without_class(quantities, options):
     assert options(quantities, 'RelatedQuantityKindWithoutCreation', 'alpha') == [
-        'alpha kind (d)', 'alpha unclassified (d)', 'alpha wikidata kind (d)']
+        'alpha kind (d) [project]', 'alpha unclassified (d) [project]', 'alpha wikidata kind (d) [wikidata]']
 
 
 def test_quantity_elements_offer_every_class_and_creation(quantities, options):
     '''Formula elements may be quantities or kinds; Wikidata items come from the Wikidata search.'''
     assert options(quantities, 'RelatedQuantityOrQuantityKindWithCreation', 'alpha') == [
-        'alpha', 'alpha quantity (d)', 'alpha kind (d)', 'alpha unclassified (d)']
+        'alpha', 'alpha quantity (d) [project]', 'alpha kind (d) [project]', 'alpha unclassified (d) [project]']
 
 
 def test_user_entry_without_name_and_description(project, options):
     model = project('mardmo-model-catalog')
     save(model, answer('quantity/id', 'not found', external_id='user:0', set_index=0))
     assert options(model, 'RelatedQuantityWithoutCreation', 'provided') == [
-        'No Label Provided! (No Description Provided!)']
+        'No Label Provided! (No Description Provided!) [project]']

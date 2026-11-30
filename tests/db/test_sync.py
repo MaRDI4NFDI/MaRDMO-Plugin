@@ -42,26 +42,26 @@ def text(model, path):
 def test_relations_get_the_new_name(interview):
     model, edit = interview()
     edit('quantity/name', 'reaction rate', set_prefix='0')
-    assert text(model, 'task/quantity-relatant') == 'reaction rate (first)'
+    assert text(model, 'task/quantity-relatant') == 'reaction rate (first) [project]'
 
 
 def test_relations_get_the_new_description(interview):
     model, edit = interview()
     edit('quantity/description', 'rate of a reaction', set_prefix='0')
-    assert text(model, 'task/quantity-relatant') == 'alpha (rate of a reaction)'
+    assert text(model, 'task/quantity-relatant') == 'alpha (rate of a reaction) [project]'
 
 
 def test_a_cleared_description_leaves_the_label(interview):
     model, edit = interview()
     edit('quantity/description', '', set_prefix='0')
-    assert text(model, 'task/quantity-relatant') == 'alpha'
+    assert text(model, 'task/quantity-relatant') == 'alpha [project]'
 
 
-def test_a_portal_item_loses_its_old_tag(interview):
-    '''The source is shown by the dropdown and the preview, not in the text (#103).'''
+def test_a_portal_item_keeps_its_tag(interview):
+    '''The tag is the ID's (#226): a new name keeps it.'''
     model, edit = interview('mardi:Q1', 'alpha (first) [mardi]')
     edit('quantity/name', 'Alpha', set_prefix='0')
-    assert text(model, 'task/quantity-relatant') == 'Alpha (first)'
+    assert text(model, 'task/quantity-relatant') == 'Alpha (first) [mardi]'
 
 
 def test_the_pages_own_id_keeps_its_text(interview):
@@ -104,7 +104,7 @@ def test_a_publication_on_its_own_tab(interview):
          answer('task/quantity-relatant', 'A paper (scientific article)', external_id='user:paper',
                 set_prefix='1'))
     edit('publication/name', 'The paper', set_index=0, set_prefix='')
-    assert model.values.get(external_id='user:paper', set_prefix='1').text == 'The paper (scientific article)'
+    assert model.values.get(external_id='user:paper', set_prefix='1').text == 'The paper (scientific article) [project]'
 
 
 def test_the_sync_is_one_read_and_one_write(project, django_assert_num_queries):
@@ -121,4 +121,4 @@ def test_the_sync_is_one_read_and_one_write(project, django_assert_num_queries):
     with django_assert_num_queries(2):
         sync_text(name)
     assert set(model.values.filter(attribute__uri=f'{BASE_URI}domain/task/quantity-relatant')
-               .values_list('text', flat=True)) == {'reaction rate'}
+               .values_list('text', flat=True)) == {'reaction rate [project]'}

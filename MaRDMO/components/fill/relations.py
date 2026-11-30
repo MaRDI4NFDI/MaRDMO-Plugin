@@ -59,8 +59,10 @@ class Information:  # pylint: disable=too-few-public-methods
             return
 
         source = instance.external_id.split(':', 1)[0]
-        # A new item's text is its label as typed (#129)
-        label, description, _ = (instance.text, '', '') if source == 'user' else extract_parts(instance.text)
+        label, description, tag = extract_parts(instance.text)
+        if source == 'user' and not tag:
+            # A new item's text without tag is its label as typed (#129)
+            label, description = instance.text, ''
         config = registration.relation_targets()[instance.attribute.uri]
         datas  = [Relatant.from_triple(instance.external_id, label, description)]
 

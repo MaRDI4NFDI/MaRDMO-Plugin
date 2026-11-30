@@ -58,3 +58,18 @@ def test_settings_can_import_the_list_before_django_starts():
                             cwd=Path(__file__).parents[2])
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == str(len(GOLDEN))
+
+
+@pytest.mark.parametrize('stored, searched', [
+    ('doi:10.1000/x [project]', 'doi:10.1000/x'),
+    ('Euler method (numerical method) [mardi]', 'Euler method (numerical method)'),
+    ('doi:10.1000/x', 'doi:10.1000/x'),
+])
+def test_a_filled_dropdown_searches_its_text_without_the_source_tag(monkeypatch, stored, searched):
+    '''RDMO searches the stored text when a filled dropdown is opened (#226).'''
+    import MaRDMO.providers as providers  # noqa: PLC0415
+    seen = []
+    monkeypatch.setattr(providers, 'publication_options', lambda search: seen.append(search) or [])
+    key = next(key for key, search in PROVIDERS.items() if search.by_identifier)
+    providers.MaRDMOProvider(key, key, 'MaRDMO.providers.MaRDMOProvider').get_options(None, search=stored)
+    assert seen == [searched]

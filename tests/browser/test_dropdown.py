@@ -17,7 +17,7 @@ from MaRDMO.core.constants import BASE_URI
 from tests.browser.conftest import screenshot
 from tests.db.conftest import answer, save
 
-PORTAL = [{'id': 'mardi:Q5', 'text': 'mass (property of matter)'}]
+PORTAL = [{'id': 'mardi:Q5', 'text': 'mass (property of matter) [mardi]'}]
 # The portal is searched by class or by profile (quantities: by profile, #170)
 FOUND = {'mardi': PORTAL, 'mardi-profiles': PORTAL,
          'wikidata': [{'id': 'Q11423', 'display': {'label': {'value': 'mass'},
@@ -63,9 +63,47 @@ def test_the_options_show_badge_label_and_description(interview, interview_as):
                               and response.request.method in ('POST', 'PUT'), timeout=30000) as saved:
         options.nth(2).click()
     assert saved.value.ok
-    page.wait_for_function(
-        "document.querySelector('.react-select__single-value')?.innerText === 'mass (property of physical bodies)'",
-        timeout=30000)
+    # ... with the layout of the option (#226)
+    assert shown_value(page) == ['wikidata', 'mass', 'property of physical bodies']
     stored = documentation.values.get(attribute__uri=f'{BASE_URI}domain/quantity/id', set_index=0)
-    assert (stored.external_id, stored.text) == ('wikidata:Q11423', 'mass (property of physical bodies)')
+    # Stored with its source
+    assert (stored.external_id, stored.text) == ('wikidata:Q11423', 'mass (property of physical bodies) [wikidata]')
     screenshot(page.locator('.react-select').first, 'dropdown-filled')
+
+
+# --- A filled dropdown: the layout of its option, drawn from the source tag of its text (#226) -------
+
+def shown_value(page):
+    '''What a filled dropdown shows: the parts of its layout; the stored text stays for screen readers.'''
+    value = page.locator('.react-select__single-value').first
+    value.locator('.mardmo-selected').wait_for(timeout=30000)
+    hidden = value.locator('.mardmo-selected-text')
+    assert hidden.count() == 1 and hidden.inner_text().endswith(']')
+    assert value.locator('.mardmo-selected').get_attribute('aria-hidden') == 'true'
+    return value.locator('.mardmo-selected > span').all_inner_texts()
+
+
+@pytest.mark.parametrize('stored, parts', [
+    (('mardi:Q5', 'mass (property of matter) [mardi]'), ['mardi', 'mass', 'property of matter']),
+    (('wikidata:Q11423', 'mass (No Description Provided!) [wikidata]'), ['wikidata', 'mass']),
+    (('user:mass', 'Navier-Stokes (incompressible) () [project]'), ['project', 'Navier-Stokes (incompressible)']),
+    (('user:mass', 'reaction rate (rate (fast) [project]'), ['project', 'reaction rate (rate', 'fast']),
+])
+def test_a_filled_dropdown_shows_the_layout_of_its_option(interview, interview_as, stored, parts):
+    documentation, user, url = interview
+    save(documentation, answer('quantity/id', stored[1], external_id=stored[0], set_index=0))
+    page = interview_as(user)
+    page.goto(url)
+    assert shown_value(page) == parts
+
+
+def test_a_text_without_source_tag_stays_as_it_is(interview, interview_as):
+    '''An answer saved before the tag: shown as RDMO shows it.'''
+    documentation, user, url = interview
+    save(documentation, answer('quantity/id', 'mass (property of matter)', external_id='mardi:Q5', set_index=0))
+    page = interview_as(user)
+    page.goto(url)
+    value = page.locator('.react-select__single-value').first
+    value.wait_for(timeout=30000)
+    page.wait_for_timeout(500)
+    assert value.inner_text() == 'mass (property of matter)' and value.locator('.mardmo-selected').count() == 0

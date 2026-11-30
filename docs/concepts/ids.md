@@ -75,11 +75,8 @@ their section and number ("F4").  Two tabs may have the same name.
 ## When the name or description of a page changes
 
 Saving the name or short description of a page in the interview gives every
-answer that refers to its item the new text (`MaRDMO.project.identity.sync_text`):
-"Label (Description)", "Label" without description, as the dropdowns
-show it.  The source is not part of a text: the dropdowns show it as a grey
-tag (**[mardi]**, **[wikidata]**, **[project]**, **[new]**), the preview by
-the ID; a text with a tag from an older project is read without it.  The answers are written with `update()`: they keep their
+answer that refers to its item the new text (`MaRDMO.project.identity.sync_text`),
+as described in [The text of an item answer](#the-text-of-an-item-answer).  The answers are written with `update()`: they keep their
 `updated` time, so an interview open on another page can still save them;
 it shows the new text when the page is opened again.
 
@@ -91,6 +88,35 @@ Not synced: the page's own ID answer (for an own item it says "new item"),
 a page without name, and saves outside the interview (hydration and imports
 bring their texts along).  Preview, checks and export use the page's name
 and description anyway.
+
+## The text of an item answer
+
+An answer that refers to an item stores its ID and a text (RDMO keeps one text
+per answer): **"Label (Description) [source]"** (`MaRDMO.core.ids.item_text`,
+#226), e.g. "Euler method (numerical method) [mardi]".  The tag at the end is
+the ID's source: **[mardi]**, **[wikidata]**, or **[project]** for a `user:` ID.
+Without description the text is "Label [source]"; where the label ends with a
+bracket itself, "Label () [source]" ("Navier-Stokes (incompressible) ()
+[project]"), so the text says what is label.  The tag follows the ID: a new
+item or publication gets [project] when it is saved
+(`MaRDMO.project.identity.assign_id`), the export and **Use this item** give
+[mardi] (`MaRDMO.core.ids.retag`).  "new item" on a page's own ID stays as it
+is.
+
+The text is read from the end (`MaRDMO.core.values.extract_parts`): the tag,
+then the description between the closing bracket and the bracket that opens
+it after a space.  Only the description's brackets are counted, so a label
+may hold any.  That is exact for every text MaRDMO writes, unless a
+description from the MaRDI Portal or Wikidata has an unbalanced bracket.  An
+own item's text without tag (saved before) is its label as typed (#129);
+other texts without tag are read as "Label (Description)".  An answer gets
+its tag the next time it is written.  A label or description that is
+exported never has a tag: the export stops if one has
+(`MaRDMO.export.payload.validation.tagged_texts`).
+
+The interview draws a filled dropdown from that text as the open dropdown
+shows its option (see [Providers](providers.md)); preview, checks and export
+take an item's source from its ID.
 
 ## When the ID of a page changes
 
@@ -189,7 +215,7 @@ The user's own items with the same name and description are one item: the
 same new programming language on two software pages is created once.  The
 export item keeps the `user:` IDs it stands for (`user_ids`, not sent to the
 portal); afterwards every answer with one of them gets the new `mardi:` ID
-and the text "Label (Description)" (`MaRDMO.export.items.replace_ids`).
+and the text "Label (Description) [mardi]" (`MaRDMO.export.items.replace_ids`).
 Answers with the ID of an exported Wikidata item get its new `mardi:` ID too.
 
 ## Using a portal item instead
@@ -199,7 +225,7 @@ same label and description, or for a Wikidata item the same Wikidata QID).
 The preview lists these; **Use this item** (`MaRDMO.export.duplicates.reuse`) makes
 the item the portal item: every answer with one of its IDs (all `user:` IDs
 the export would merge, or its `wikidata:` ID) gets `mardi:<QID>` and the
-text "Label (Description)" of the portal item, and its page the portal item's
+text "Label (Description) [mardi]" of the portal item, and its page the portal item's
 name and description.  Like `replace_ids`, it writes with `update()`, without
 MaRDMO's handlers.  Items without a page of their own (e.g. a programming
 language) change only in the answers that refer to them.

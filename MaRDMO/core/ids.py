@@ -19,6 +19,11 @@ NOT_FOUND = 'not found'
 # Text of the option NOT_FOUND in the ID dropdown of a page
 NEW_ITEM = 'new item'
 SOURCES = ('user', 'mardi', 'wikidata')
+# The text of an item answer ends with the source of its item (#226): "Euler method
+# (numerical method) [mardi]", "reaction rate [project]".  The tag is the ID's (user: is
+# shown as "project"); the interview draws a filled dropdown's layout from it.
+SOURCE_TAGS = {'mardi': 'mardi', 'wikidata': 'wikidata', 'user': 'project'}
+TAG_RE = re.compile(r' \[(mardi|wikidata|project)\]$')
 
 # A publication is selected by its identifier with a prefix (#158, #219): a DOI, an
 # arXiv ID or a zbMATH number (Zbl or DE number).  The option of a new publication
@@ -109,8 +114,10 @@ def publication_identifier(text):
     an arXiv DOI is the arXiv ID (``doi:10.48550/arXiv.2301.01234`` is
     ``arxiv:2301.01234``, the same publication).  The identifier itself is
     not checked: :func:`~MaRDMO.components.validators.identifier_problem` does.
+    The source tag of a stored text (``"doi:10.1/x [project]"``, #226) is
+    not part of it.
     '''
-    prefix, separator, rest = (text or '').strip().partition(':')
+    prefix, separator, rest = without_tag((text or '').strip()).partition(':')
     scheme = prefix.strip().lower()
     if not separator or scheme not in PUBLICATION_SCHEMES:
         return None
@@ -211,13 +218,55 @@ def new_publication(external_id):
     return (scheme, identifier) if separator and scheme in PUBLICATION_SCHEMES else None
 
 
-def item_text(name, description):
-    '''Return the text of an answer that refers to an item, as the dropdowns show it.
+def without_tag(text):
+    '''*text* without the source tag at its end (#226), if it has one: ``"doi:10.1/x [project]"`` → ``"doi:10.1/x"``.
 
-    ``"Label (Description)"``, ``"Label"`` without description.  The source
-    is not part of it (#103): the dropdowns show it in the option's help
-    (:func:`~MaRDMO.components.dropdowns.option_help`), the preview by the ID.
+    For the identifier of a publication and a dropdown's search, which need
+    the text only; the parts of an item's text: :func:`~MaRDMO.core.values.extract_parts`.
     '''
-    return f'{name} ({description})' if description else name
+    found = TAG_RE.search(text or '')
+    return text[:found.start()].rstrip() if found else text
+
+
+def source_tag(identifier):
+    '''The source tag of the item *identifier* (``mardi``, ``wikidata``, ``project``), or ``None`` (#226).'''
+    return SOURCE_TAGS.get((identifier or '').split(':', 1)[0]) if ':' in (identifier or '') else None
+
+
+def item_text(name, description, identifier=None):
+    '''Return the text of an answer that refers to the item *identifier*, as the dropdowns show it.
+
+    ``"Label (Description) [source]"`` (#226): the source tag of the ID
+    (:func:`source_tag`), from which the interview draws the layout of a
+    filled dropdown; without description ``"Label [source]"``, or
+    ``"Label () [source]"`` where the label ends with a bracket itself, so
+    that the text says what is label
+    (:func:`~MaRDMO.core.values.extract_parts`).  Without *identifier* (a
+    text that is not stored) no tag.
+    '''
+    tag = source_tag(identifier)
+    if not tag:
+        return f'{name} ({description})' if description else name
+    if description:
+        return f'{name} ({description}) [{tag}]'
+    return f'{name} () [{tag}]' if (name or '').endswith(')') else f'{name} [{tag}]'
+
+
+def retag(text, identifier):
+    '''*text* of an item answer with the tag of the item *identifier*, when the answer's ID changes (#226).
+
+    A tagged text keeps its label and description; a text without tag is a
+    new item's label as typed (#129) or an answer saved before the tag.
+    Without a tag for *identifier* (no item ID) the text stays.
+    '''
+    tag = source_tag(identifier)
+    if not tag or not text:
+        return text
+    found = TAG_RE.search(text)
+    if found:
+        return f'{text[:found.start()]} [{tag}]'
+    if is_user_id(identifier):
+        return item_text(text, '', identifier)
+    return f'{text} [{tag}]'
 
 

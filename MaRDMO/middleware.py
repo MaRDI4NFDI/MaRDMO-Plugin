@@ -1,7 +1,9 @@
-'''MaRDMO's rendering of LaTeX in RDMO's interview, added to RDMO's page by a middleware.
+'''MaRDMO's scripts in RDMO's interview, added to RDMO's page by a middleware.
 
 The formula and symbol questions show the TeX typed rendered below their
-field (MaRDMO/js/math-preview.js, #190).  The script comes into RDMO's
+field (MaRDMO/js/math-preview.js, #190); a filled dropdown of MaRDMO shows the
+layout of its option, badge, label and description, as the open dropdown does
+(MaRDMO/js/selected-layout.js, #226).  The scripts come into RDMO's
 interview page here, before its ``</body>``, as the Django Debug Toolbar adds
 its own: MaRDMO replaces no template of RDMO, so it does not depend on the
 order of ``INSTALLED_APPS``, and another plugin may replace the interview's
@@ -11,19 +13,23 @@ template.  Every other response stays as it is.  The settings name it::
 
 Without that line ``manage.py check`` warns (:func:`check_middleware`).
 '''
+import json
+
 from django.conf import settings
 from django.core.checks import Warning as CheckWarning
 from django.template.loader import render_to_string
 
+from .components.dropdowns import BADGES
+
 PATH = 'MaRDMO.middleware.InterviewMathPreview'
 # RDMO's interview page (rdmo.projects.urls)
 INTERVIEW = 'project_interview'
-SCRIPTS = 'MaRDMO/partials/_math_preview.html'
+SCRIPTS = 'MaRDMO/partials/_interview_scripts.html'
 _BODY_END = b'</body>'
 
 
 class InterviewMathPreview:
-    '''Add MaRDMO's rendering of LaTeX to RDMO's interview page (see the module).'''
+    '''Add MaRDMO's scripts to RDMO's interview page (see the module); the name is the settings'.'''
 
     def __init__(self, get_response):
         self.get_response = get_response
@@ -32,7 +38,7 @@ class InterviewMathPreview:
         response = self.get_response(request)
         if self.applies(request, response):
             position = response.content.rfind(_BODY_END)
-            scripts = render_to_string(SCRIPTS, request=request).encode(response.charset)
+            scripts = render_to_string(SCRIPTS, {'badges': json.dumps(BADGES)}, request=request).encode(response.charset)
             response.content = response.content[:position] + scripts + response.content[position:]
             if response.has_header('Content-Length'):
                 response['Content-Length'] = str(len(response.content))
@@ -54,7 +60,8 @@ def check_middleware(app_configs=None, **kwargs):
     if PATH in getattr(settings, 'MIDDLEWARE', []):
         return []
     return [CheckWarning(
-        'MaRDMO\'s middleware is not in MIDDLEWARE: the LaTeX of formulas and symbols is not rendered '
+        'MaRDMO\'s middleware is not in MIDDLEWARE: the LaTeX of formulas and symbols is not rendered, and '
+        'a filled dropdown shows its text without layout '
         'in the interview.',
         hint=f"Add MIDDLEWARE += ['{PATH}'] to the settings (config/settings/local.py).",
         id='MaRDMO.W001',

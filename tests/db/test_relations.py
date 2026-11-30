@@ -67,6 +67,9 @@ def test_the_typed_text_is_the_label(interview, typed):
     response = post('model/problem-relatant', typed, 'not found')
     assert response.status_code == 201
     assert page(model, 'problem', response.json()['external_id']) == (typed, '')
+    # Stored with its source (#226); "()" where the label ends with a bracket, so it stays the label
+    assert response.json()['text'] == {'Navier-Stokes (incompressible)': 'Navier-Stokes (incompressible) () [project]',
+                                       'reaction rate (rate': 'reaction rate (rate [project]'}[typed]
 
 
 def test_new_again_is_another_item(interview):
@@ -115,8 +118,8 @@ def test_dropdown_offers_own_items_with_the_id_of_their_page(project, monkeypatc
          answer('problem/description', 'rate of a reaction', set_prefix='0'))
     provider = MaRDMOProvider('RelatedResearchProblemWithCreation', '', 'MaRDMO.providers.MaRDMOProvider')
     options = provider.get_options(model, search='reaction')
-    assert {'id': 'user:1', 'text': 'reaction rate (rate of a reaction)',
-            'help': option_help('user:1', 'reaction rate (rate of a reaction)')} in options
+    assert {'id': 'user:1', 'text': 'reaction rate (rate of a reaction) [project]',
+            'help': option_help('user:1', 'reaction rate (rate of a reaction) [project]')} in options
 
 
 def test_relation_without_id_is_reported_as_made_before_0_8_0(project, monkeypatch):

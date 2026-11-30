@@ -241,13 +241,13 @@
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
   },
   "Item0000000011": {
-   "description": "base quantity of the International System of Quantities (ISQ), measured in ampere (A",
+   "description": "base quantity of the International System of Quantities (ISQ), measured in ampere (A)",
    "id": "Q6673710",
    "label": "electric current",
    "payload": {
     "item": {
      "descriptions": {
-      "en": "base quantity of the International System of Quantities (ISQ), measured in ampere (A"
+      "en": "base quantity of the International System of Quantities (ISQ), measured in ampere (A)"
      },
      "labels": {
       "en": "electric current"

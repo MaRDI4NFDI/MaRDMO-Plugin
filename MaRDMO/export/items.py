@@ -202,7 +202,8 @@ def replace_ids(project, created):
 
     # Wikidata items: one bulk query per export, matched by QID
     wikidata_map = {
-        info['old_id']: (f"mardi:{info['new_qid']}", item_text(info['label'], info['description']))
+        info['old_id']: (f"mardi:{info['new_qid']}",
+                         item_text(info['label'], info['description'], f"mardi:{info['new_qid']}"))
         for info in created.values()
         if info['old_id'].startswith('wikidata:')
     }
@@ -222,5 +223,5 @@ def replace_ids(project, created):
                 project=project, snapshot=None, external_id__in=info['user_ids']
             ).update(
                 external_id=f"mardi:{info['new_qid']}",
-                text=item_text(info['label'], info['description']),
+                text=item_text(info['label'], info['description'], f"mardi:{info['new_qid']}"),
             )

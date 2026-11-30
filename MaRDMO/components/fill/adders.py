@@ -119,7 +119,7 @@ def add_entities(project, question_set, datas, prefix):
                 project = project,
                 uri = question['id'],
                 info = {
-                    'text': item_text(data.label, data.description),
+                    'text': item_text(data.label, data.description, data.id),
                     'external_id': f"{data.id}",
                     'set_index': idx
                 }
@@ -278,7 +278,7 @@ def add_relations_static(project, data, props, index, statement):
                         project = project,
                         uri = statement['platform'],
                         info = {
-                            'text': item_text(value.qualifier_label, value.qualifier_description),
+                            'text': item_text(value.qualifier_label, value.qualifier_description, value.qualifier),
                             'external_id': value.qualifier,
                             'collection_index': 0,
                             'set_index': assumption_index,
@@ -291,7 +291,7 @@ def add_relations_static(project, data, props, index, statement):
                         project = project,
                         uri = statement['hardware'],
                         info = {
-                            'text': item_text(value.hardware_label, value.hardware_description),
+                            'text': item_text(value.hardware_label, value.hardware_description, value.hardware),
                             'external_id': value.hardware,
                             'collection_index': 0,
                             'set_index': assumption_index,
@@ -334,7 +334,7 @@ def add_relations_static(project, data, props, index, statement):
                 project = project,
                 uri = statement['relatant'],
                 info = {
-                    'text': item_text(value.label, value.description),
+                    'text': item_text(value.label, value.description, value.id),
                     'external_id': value.id,
                     'collection_index': inner_idx if assumption_index is not None else index['idx'],
                     'set_index': assumption_index or 0,
@@ -441,7 +441,8 @@ def add_relations_flexible(project, data, props, index, statement):
                         project = project,
                         uri = statement['assumption'],
                         info = {
-                            'text': item_text(assumption_value['label'], assumption_value['description']),
+                            'text': item_text(assumption_value['label'], assumption_value['description'],
+                                          assumption_value['id']),
                             'external_id': assumption_value['id'],
                             'collection_index': assumption_key,
                             'set_index': assumption_index,
@@ -466,7 +467,7 @@ def add_relations_flexible(project, data, props, index, statement):
                 project = project,
                 uri = statement['relatant'],
                 info = {
-                    'text': item_text(value.label, value.description),
+                    'text': item_text(value.label, value.description, value.id),
                     'external_id': value.id,
                     'collection_index': inner_idx,
                     'set_index': index['idx'] if assumption_index is None else assumption_index,

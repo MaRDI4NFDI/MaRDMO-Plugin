@@ -10,7 +10,7 @@ translations are in `MaRDMO/locale/de/LC_MESSAGES/django.po` (compiled to
 | Translated | Stays English |
 |---|---|
 | The preview: headings, labels, the notes, *Before you export* | What goes to the MaRDI Portal: labels, descriptions, the generic descriptions of own items without page |
-| The problems of the checks (list and red marks), the error pages of the export | Option texts stored in answers (*new item*) and the source tags (`[mardi]`, `[wikidata]`) |
+| The problems of the checks (list and red marks), the error pages of the export | Option texts stored in answers (*new item*) and the source tags (`[mardi]`, `[wikidata]`, `[project]`) |
 | The validators' messages in the interview | The logs |
 | The progress page and the result page of the export | Messages of the MaRDI Portal, passed on unchanged |
 
