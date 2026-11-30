@@ -35,6 +35,8 @@ def record(class_path, key, monkeypatch):
                     bound.apply_defaults()
                     arguments = dict(bound.arguments)
                     arguments.pop('project', None)
+                    # where the failed sources are collected for the notice (#223), not part of the query
+                    arguments.pop('failed', None)
                     seen.append({'function': _name, **arguments})
                     return []
 

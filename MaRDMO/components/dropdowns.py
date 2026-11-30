@@ -22,6 +22,7 @@ from multiprocessing.pool import ThreadPool
 
 import requests
 from django.core.cache import cache
+from django.utils.translation import gettext_lazy
 from rdmo.domain.models import Attribute
 
 from ..core.constants import BASE_URI
@@ -65,14 +66,15 @@ SEARCH_CACHE_TIMEOUT = 5 * 60
 WIKIDATA_FILTERED_HITS = 50
 
 
-def _cached_search(source, search, item_class, func):
+def _cached_search(source, search, item_class, func, failed=None):
     '''Return ``func(search)`` for *source*, reusing results from the last five minutes.
 
     Repeated searches — while typing, or for the same entity type on another
     page — then do not query the portal again.  The results do not depend on
     the project, so they cannot become outdated by the user's own answers.
     *func* must raise on request errors; a failed search returns no options
-    and is not cached, so the next search tries again.
+    and is not cached, so the next search tries again.  It adds *source* to
+    the list *failed*, for the notice of the dropdown (:func:`with_notice`).
     '''
     classes = [item_class] if isinstance(item_class, str) else list(item_class or [])
     key = 'mardmo_search_' + hashlib.sha1(
@@ -82,10 +84,44 @@ def _cached_search(source, search, item_class, func):
     if results is None:
         try:
             results = func(search)
-        except (requests.exceptions.RequestException, ValueError):
+        except (requests.exceptions.RequestException, ValueError) as error:
+            logger.warning('Search of %s for %r failed: %s', source, search, error)
+            if failed is not None:
+                failed.append(source)
             return []
         cache.set(key, results, SEARCH_CACHE_TIMEOUT)
     return results
+
+
+# The notice of a dropdown whose search of a source failed (#223), by the sources that failed
+_NOTICES = {
+    ('mardi',): gettext_lazy('The MaRDI Portal did not answer in time, so items may be missing here. '
+                             'Try again in a moment.'),
+    ('wikidata',): gettext_lazy('Wikidata did not answer in time, so items may be missing here. Try again in a moment.'),
+    ('mardi', 'wikidata'): gettext_lazy('The MaRDI Portal and Wikidata did not answer in time, so items may be '
+                                        'missing here. Try again in a moment.'),
+}
+
+
+def with_notice(options, failed):
+    '''*options* with a notice in the help of the first one if the search of a source in *failed* failed (#223).
+
+    A source that does not answer finds nothing, so the dropdown may lack an
+    item it has, and offer it as new.  The options stay as they are (the
+    user may still create a new item, as on the portal itself); the notice
+    tells why one may be missing.  It is in the help, which RDMO shows in
+    the open dropdown only, never stored.  The searches of the portal by
+    class and by profile are one source.  Without options there is no place
+    for it.
+    '''
+    sources = tuple(source for source in ('mardi', 'wikidata')
+                    if source in {name.split('-', 1)[0] for name in failed or []})
+    if not sources or not options:
+        return options
+    notice = (f'<br><span class="mardmo-notice" style="color:#8a5300;font-size:90%">'
+              f'{html.escape(str(_NOTICES[sources]))}</span>')
+    first = options[0]
+    return [{**first, 'help': (first.get('help') or '') + notice}] + options[1:]
 
 
 def _items_with_statement(source, statement):
@@ -130,12 +166,12 @@ def publication_statements(scheme, identifier):
             'wikidata': f'{WIKIDATA_DOI}={identifier.upper()}'}
 
 
-def find_publications(scheme, identifier):
+def find_publications(scheme, identifier, failed=None):
     '''The publications with *identifier*: ``(on the MaRDI Portal, on Wikidata)``, each a list of options.
 
     Both are searched at once (:func:`publication_statements`); results are
     reused for five minutes (:func:`_cached_search`).  A source that does not
-    answer finds nothing.  A Zbl number the portal does not have is searched
+    answer finds nothing, and is added to the list *failed*.  A Zbl number the portal does not have is searched
     again by the document's DE number (zbMATH gives newer documents their Zbl
     number after the portal has them).  Several portal items come lowest QID
     first, the one the duplicate check before the export takes.
@@ -146,11 +182,12 @@ def find_publications(scheme, identifier):
     with ThreadPool(processes=len(sources)) as pool:
         found = dict(zip(sources, pool.map(
             lambda source: _cached_search(source, text, scheme,
-                                          lambda _: _items_with_statement(source, statements[source])),
+                                          lambda _: _items_with_statement(source, statements[source]), failed),
             sources)))
     mardi = found.get('mardi', [])
-    if not mardi and scheme == 'zbmath' and zbmath_kind(identifier) == 'zbl':
-        mardi = _cached_search('mardi', f'{text} (DE number)', scheme, lambda _: _items_by_de_number(identifier))
+    if not mardi and scheme == 'zbmath' and zbmath_kind(identifier) == 'zbl' and 'mardi' not in (failed or []):
+        mardi = _cached_search('mardi', f'{text} (DE number)', scheme, lambda _: _items_by_de_number(identifier),
+                               failed)
     return sorted(mardi, key=lambda option: int(option['id'].rsplit(':Q', 1)[-1])), found.get('wikidata', [])
 
 
@@ -173,7 +210,8 @@ def publication_options(search):
     ``new:<scheme>:…``, tagged "new").  An identifier that is not valid is
     offered too, without asking anyone: saving it is refused with the reason
     (the pre-save validator), which the user would not learn from an empty
-    dropdown.
+    dropdown.  If the portal or Wikidata did not answer, the first option
+    says so (:func:`with_notice`, #223).
     '''
     identifier = publication_identifier(search)
     if not identifier or not identifier[1]:
@@ -184,9 +222,11 @@ def publication_options(search):
     new = [{'id': new_id, 'text': text, 'help': option_help(new_id, text)}]
     if identifier_problem(scheme, value):
         return new
-    mardi, wikidata = find_publications(scheme, value)
+    failed = []
+    mardi, wikidata = find_publications(scheme, value, failed)
     found = mardi or wikidata
-    return [{**option, 'help': option_help(option['id'], option['text'])} for option in found] if found else new
+    options = [{**option, 'help': option_help(option['id'], option['text'])} for option in found] if found else new
+    return with_notice(options, failed)
 
 
 def _label_description(option):
@@ -219,7 +259,7 @@ def wikidata_hits(hits, roots, noise=None):
 
 
 def query_sources(search, item_class=None, sources=None, not_found=True, roots=None, noise=None, profiles=None,
-                  exclude=None):
+                  exclude=None, failed=None):
     '''Query one or more knowledge-graph sources for items matching *search*.
 
     Queries the requested sources in parallel (results are cached for five
@@ -247,11 +287,17 @@ def query_sources(search, item_class=None, sources=None, not_found=True, roots=N
                     portal (:func:`query_api_per_profile`), in parallel with
                     the class search of *item_class* if there is one.
         exclude:    QIDs of classes whose items the profile search leaves out.
+        failed:     A list the sources whose search failed are added to; the
+                    caller then adds the notice (:func:`with_notice`).  Without
+                    it, the options get the notice here.
 
     Returns:
         List of ``{"id": …, "text": "Label (Description)", "help": source tag}``
-        option dicts, sorted by relevance; "new item" has no help.
+        option dicts, sorted by relevance; "new item" has no help (but the
+        notice, if it is the first option and a search failed).
     '''
+    notice = failed is None
+    failed = [] if failed is None else failed
     if sources is None:
         sources = ['mardi', 'wikidata']
 
@@ -259,20 +305,21 @@ def query_sources(search, item_class=None, sources=None, not_found=True, roots=N
     if 'mardi' in sources:
         if item_class or not profiles:
             source_functions['mardi'] = lambda s: _cached_search(
-                'mardi', s, item_class, lambda t: query_api_per_class(t, item_class, raise_errors=True))
+                'mardi', s, item_class, lambda t: query_api_per_class(t, item_class, raise_errors=True), failed)
         if profiles:
             # The items with a profile (most have no class), in parallel (#170);
             # the cached results depend on the classes left out, too
             scope = list(profiles) + [f'not:{qid}' for qid in exclude or []]
             source_functions['mardi-profiles'] = lambda s: _cached_search(
-                'mardi-profiles', s, scope, lambda t: query_api_per_profile(t, profiles, exclude, raise_errors=True))
+                'mardi-profiles', s, scope, lambda t: query_api_per_profile(t, profiles, exclude, raise_errors=True),
+                failed)
     if 'wikidata' in sources:
         # One search for all dropdowns (its first hits are those of a shorter
         # one); each filters them by its classes, in parallel with the portal
         source_functions['wikidata'] = lambda s: wikidata_hits(_cached_search(
             'wikidata', s, None, lambda t: query_api(get_url('wikidata', 'api'), t, raise_errors=True,
                                                      waits=(SEARCH_RETRY_WAIT,), deadline=search_deadline(),
-                                                     limit=WIKIDATA_FILTERED_HITS)), roots, noise)
+                                                     limit=WIKIDATA_FILTERED_HITS), failed), roots, noise)
 
     # Runs on every autocomplete search; close the pool so threads do not pile up
     with ThreadPool(processes=len(source_functions)) as pool:
@@ -318,7 +365,7 @@ def query_sources(search, item_class=None, sources=None, not_found=True, roots=N
     if not_found:
         options = [{'id': NOT_FOUND, 'text': NEW_ITEM}] + options
 
-    return options
+    return with_notice(options, failed) if notice else options
 
 
 def query_sources_with_user_additions(search, project, setup):
@@ -352,12 +399,14 @@ def query_sources_with_user_additions(search, project, setup):
                    portal search finds too, classes whose items it leaves out
 
     Returns:
-        List of ``{"id": …, "text": …}`` option dicts.
+        List of ``{"id": …, "text": …}`` option dicts; if the search of a
+        source failed, the first one says so (:func:`with_notice`, #223).
     '''
     if setup['sources'] is None:
         setup['sources'] = ['mardi', 'wikidata']
 
     # Query external sources
+    failed = []
     try:
         options = query_sources(
             search=search,
@@ -368,10 +417,12 @@ def query_sources_with_user_additions(search, project, setup):
             noise=setup.get('noise'),
             profiles=setup.get('profiles'),
             exclude=setup.get('exclude'),
+            failed=failed,
         )
     except (requests.exceptions.RequestException, KeyError, ValueError, TypeError) as e:
         logger.error("Query sources failed: %s", e)
         options = []
+        failed += setup['sources']
 
     if setup.get('query_attributes'):
         try:
@@ -388,7 +439,7 @@ def query_sources_with_user_additions(search, project, setup):
         if not any(option['id'] == NOT_FOUND and option['text'] == search for option in options):
             options.insert(0, {'id': NOT_FOUND, 'text': search, 'help': option_help(NOT_FOUND, search)})
 
-    return options
+    return with_notice(options, failed)
 
 
 def query_user_entries(project, setup):

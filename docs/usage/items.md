@@ -215,7 +215,9 @@ you cannot change them.
 
 The dropdowns offer only MaRDI Portal items of the kind a question asks for.
 An item may exist on the portal anyway: with another class and profile or
-none (e.g. imported from Wikidata), or not among the results.  The export would create
+none (e.g. imported from Wikidata), or not among the results, e.g. because the
+portal did not answer in time (the dropdown then says so in its first option;
+type again in a moment to search again).  The export would create
 it a second time, so the preview lists such items at the top, in the box
 **Before you export** under **Items already on the MaRDI Portal**, and
 the export button stays disabled until none is left.  Each item shows its

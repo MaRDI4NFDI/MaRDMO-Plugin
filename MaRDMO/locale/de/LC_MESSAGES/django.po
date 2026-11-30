@@ -32,7 +32,7 @@ msgstr "Programmiersprache"
 msgid "Missing Reference"
 msgstr "Referenz fehlt"
 
-#: MaRDMO/algorithm/checks.py:169 MaRDMO/algorithm/checks.py:177 MaRDMO/algorithm/checks.py:182 MaRDMO/core/constants.py:47 MaRDMO/export/checks.py:582 MaRDMO/export/checks.py:594 MaRDMO/export/checks.py:603 MaRDMO/export/success.py:31 MaRDMO/model/checks.py:516 MaRDMO/workflow/checks.py:387 MaRDMO/workflow/checks.py:395 MaRDMO/workflow/checks.py:403 MaRDMO/workflow/checks.py:408 MaRDMO/workflow/constants.py:27
+#: MaRDMO/algorithm/checks.py:169 MaRDMO/algorithm/checks.py:177 MaRDMO/algorithm/checks.py:182 MaRDMO/core/constants.py:47 MaRDMO/export/checks.py:582 MaRDMO/export/checks.py:594 MaRDMO/export/checks.py:605 MaRDMO/export/success.py:31 MaRDMO/model/checks.py:516 MaRDMO/workflow/checks.py:387 MaRDMO/workflow/checks.py:395 MaRDMO/workflow/checks.py:403 MaRDMO/workflow/checks.py:408 MaRDMO/workflow/constants.py:27
 msgid "Publication"
 msgstr "Publikation"
 
@@ -43,6 +43,18 @@ msgstr "Benchmark/Software"
 #: MaRDMO/algorithm/checks.py:182
 msgid "Missing Algorithm, Benchmark, or Software"
 msgstr "Algorithmus, Benchmark oder Software fehlt"
+
+#: MaRDMO/components/dropdowns.py:98
+msgid "The MaRDI Portal did not answer in time, so items may be missing here. Try again in a moment."
+msgstr "Das MaRDI Portal hat nicht rechtzeitig geantwortet, daher fehlen hier vielleicht Einträge. Versuchen Sie es gleich noch einmal."
+
+#: MaRDMO/components/dropdowns.py:100
+msgid "Wikidata did not answer in time, so items may be missing here. Try again in a moment."
+msgstr "Wikidata hat nicht rechtzeitig geantwortet, daher fehlen hier vielleicht Einträge. Versuchen Sie es gleich noch einmal."
+
+#: MaRDMO/components/dropdowns.py:101
+msgid "The MaRDI Portal and Wikidata did not answer in time, so items may be missing here. Try again in a moment."
+msgstr "Das MaRDI Portal und Wikidata haben nicht rechtzeitig geantwortet, daher fehlen hier vielleicht Einträge. Versuchen Sie es gleich noch einmal."
 
 #: MaRDMO/components/tex_check.py:84
 msgid "{environments} is not supported; supported environments are {supported}"
@@ -370,7 +382,7 @@ msgstr "Identifikator der Publikation fehlt (DOI, arXiv-ID oder zbMATH-Nummer)"
 msgid "Invalid Publication {identifier}: {problem}"
 msgstr "Ungültige {identifier} der Publikation: {problem}"
 
-#: MaRDMO/export/checks.py:605
+#: MaRDMO/export/checks.py:607
 msgid "No citation found for the {identifier} {value}: check the {identifier}, or open the preview again later"
 msgstr "Keine Zitation zur {identifier} {value} gefunden: prüfen Sie die {identifier}, oder öffnen Sie die Vorschau später erneut"
 
@@ -422,27 +434,27 @@ msgstr "Item in der Aussage fehlt!"
 msgid "All Items need to have a 'Name' and 'Description'!"
 msgstr "Alle Items brauchen einen 'Namen' und eine 'Beschreibung'!"
 
-#: MaRDMO/export/payload/__init__.py:952
+#: MaRDMO/export/payload/__init__.py:954
 msgid "Could not check which Wikidata items already exist on the MaRDI Portal (the portal did not answer). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Wikidata-Items es auf dem MaRDI Portal schon gibt (das Portal hat nicht geantwortet). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/__init__.py:957
+#: MaRDMO/export/payload/__init__.py:959
 msgid "Could not check which publications already exist on the MaRDI Portal by their DOI, arXiv ID or zbMATH number (the portal did not answer). Nothing was exported; please try again later."
 msgstr "Es konnte nicht über ihre DOI, arXiv-ID oder zbMATH-Nummer geprüft werden, welche Publikationen es auf dem MaRDI Portal schon gibt (das Portal hat nicht geantwortet). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/__init__.py:970
+#: MaRDMO/export/payload/__init__.py:972
 msgid "'{name}' ({description}) has the label and description of the Wikidata item {qid} of this documentation; the MaRDI Portal takes only one item per label and description. Rename yours, or select the Wikidata item."
 msgstr "'{name}' ({description}) hat das Label und die Beschreibung des Wikidata-Items {qid} dieser Dokumentation; das MaRDI Portal nimmt nur ein Item pro Label und Beschreibung an. Benennen Sie Ihres um oder wählen Sie das Wikidata-Item."
 
-#: MaRDMO/export/payload/__init__.py:977
+#: MaRDMO/export/payload/__init__.py:979
 msgid "'{name}' has the {identifier} {value}, which the MaRDI Portal has as {portal_qid}: it is this publication. Use the portal item (in the preview), or correct the {identifier}."
 msgstr "'{name}' hat die {identifier} {value}, die das MaRDI Portal als {portal_qid} hat: Es ist diese Publikation. Verwenden Sie das Portal-Item (in der Vorschau), oder korrigieren Sie die {identifier}."
 
-#: MaRDMO/export/payload/__init__.py:983
+#: MaRDMO/export/payload/__init__.py:985
 msgid "'{name}' ({description}) is the Wikidata item {qid}, which exists on the MaRDI Portal as {portal_qid}. Use the portal item, or choose another item or make it a new item."
 msgstr "'{name}' ({description}) ist das Wikidata-Item {qid}, das es auf dem MaRDI Portal als {portal_qid} gibt. Verwenden Sie das Portal-Item, oder wählen Sie ein anderes Item oder machen Sie es zu einem neuen Item."
 
-#: MaRDMO/export/payload/__init__.py:989
+#: MaRDMO/export/payload/__init__.py:991
 msgid "An item ({qid}) with the label '{name}' and description '{description}' already exists on the MaRDI Portal. Use the portal item, or rename yours."
 msgstr "Ein Item ({qid}) mit dem Label '{name}' und der Beschreibung '{description}' gibt es auf dem MaRDI Portal schon. Verwenden Sie das Portal-Item oder benennen Sie Ihres um."
 
