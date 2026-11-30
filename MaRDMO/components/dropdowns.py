@@ -610,7 +610,7 @@ def rank_by_search_term(option, term):
 # the badge's background and text colours (light, with the word: colour alone is not
 # accessible)
 _SOURCE_TAGS = {'mardi': 'mardi', 'wikidata': 'wikidata', 'user': 'project', 'new': 'new', NOT_FOUND: 'new'}
-_BADGES = {'mardi': ('#dbe9ff', '#1a3d7c'), 'wikidata': ('#dcf3e3', '#1e5e33'),
+BADGES = {'mardi': ('#dbe9ff', '#1a3d7c'), 'wikidata': ('#dcf3e3', '#1e5e33'),
            'project': ('#fff1cc', '#7a5a00'), 'new': ('#ece3fb', '#4b2c83')}
 # Hides the plain text of a laid-out option (RDMO shows the text, then the help); a browser
 # without :has() shows both, the text stays readable
@@ -634,7 +634,7 @@ def option_help(identifier, text):
     tag = _SOURCE_TAGS.get((identifier or '').split(':', 1)[0])
     if not tag or (identifier == NOT_FOUND and text == NEW_ITEM):
         return ''
-    background, colour = _BADGES[tag]
+    background, colour = BADGES[tag]
     label, description, _ = extract_parts(text or '')
     layout = (f'<span class="mardmo-option"><span style="display:inline-block;background:{background};'
               f'color:{colour};border-radius:3px;padding:0 5px;margin-right:6px;font-size:80%;'

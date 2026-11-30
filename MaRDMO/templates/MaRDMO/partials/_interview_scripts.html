@@ -1,0 +1,11 @@
+{% load static %}
+{% comment %}
+MaRDMO's scripts in RDMO's interview, added to the page by
+MaRDMO.middleware.InterviewMathPreview:
+- the preview of LaTeX below the formula and symbol questions (#190);
+- the layout of a filled dropdown, from the source tag at the end of its
+  text (MaRDMO/js/selected-layout.js, #226), with the colours of the badges
+  of the open dropdown (MaRDMO.components.dropdowns.BADGES).
+{% endcomment %}
+{% include "MaRDMO/partials/_math_preview.html" %}
+<script src="{% static 'MaRDMO/js/selected-layout.js' %}" data-badges="{{ badges }}" defer></script>
