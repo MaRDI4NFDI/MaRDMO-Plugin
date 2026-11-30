@@ -11,6 +11,7 @@ These are the rules only, without the database: what keeps the IDs right
 while a project is answered is in :mod:`MaRDMO.project.identity`, the items
 of an export in :mod:`MaRDMO.export.items`.
 '''
+import re
 import uuid
 from urllib.parse import unquote
 
@@ -19,13 +20,31 @@ NOT_FOUND = 'not found'
 NEW_ITEM = 'new item'
 SOURCES = ('user', 'mardi', 'wikidata')
 
-# A publication is selected by its identifier with a prefix (#158); for now the DOI.
-# The option of a new publication has the ID NEW_DOI + DOI, which the router turns
-# into a user: ID (assign_id)
+# A publication is selected by its identifier with a prefix (#158, #219): a DOI, an
+# arXiv ID or a zbMATH number (Zbl or DE number).  The option of a new publication
+# has the ID NEW_PUBLICATION + scheme + ":" + identifier (new_publication_id), which
+# the router turns into a user: ID (assign_id)
+PUBLICATION_SCHEMES = ('doi', 'arxiv', 'zbmath')
 DOI_PREFIX = 'doi:'
-NEW_DOI = 'new:doi:'
+ARXIV_PREFIX = 'arxiv:'
+ZBMATH_PREFIX = 'zbmath:'
+NEW_PUBLICATION = 'new:'
+NEW_DOI = f'{NEW_PUBLICATION}doi:'
 # Links to a DOI that are dropped when pasted after the prefix
 _DOI_LINKS = ('https://doi.org/', 'http://doi.org/', 'https://dx.doi.org/', 'http://dx.doi.org/', 'doi.org/')
+# Every arXiv paper has the DOI 10.48550/arXiv.<arXiv ID> (DataCite)
+ARXIV_DOI_PREFIX = '10.48550/arXiv.'
+# Pasted after the prefix: links, "arXiv:", the version, the subject class of an
+# old identifier (math.GT/0309136 is math/0309136; the class is not part of it)
+_ARXIV_LINK_RE = re.compile(r'^(?:https?://)?(?:www\.|export\.)?arxiv\.org/(?:abs|pdf)/', re.IGNORECASE)
+_ARXIV_PDF_RE = re.compile(r'\.pdf$', re.IGNORECASE)
+_ARXIV_INNER_PREFIX_RE = re.compile(r'^arxiv:\s*', re.IGNORECASE)
+_ARXIV_VERSION_RE = re.compile(r'v\d+$', re.IGNORECASE)
+_ARXIV_SUBJECT_CLASS_RE = re.compile(r'^([a-z]+(?:-[a-z]+)?)\.[a-z]{2}/')
+# Pasted after the prefix: links (zbmath.org/1406.35106, zbmath.org/?q=an:1406.35106)
+# and the "Zbl", "JFM" or "an:" before a number
+_ZBMATH_LINK_RE = re.compile(r'^(?:https?://)?(?:www\.)?zbmath\.org/(?:\?q=an(?::|%3A))?', re.IGNORECASE)
+_ZBMATH_INNER_PREFIX_RE = re.compile(r'^(?:zbl|jfm|an:)\s*', re.IGNORECASE)
 
 
 def new_user_id():
@@ -80,24 +99,116 @@ def tab_placeholder(section, set_index):
     return f'{PLACEHOLDER_PREFIX}{section}:{set_index}'
 
 
+def publication_identifier(text):
+    '''The identifier of the text *text* typed for a publication: ``(scheme, identifier)``, or ``None``.
+
+    The scheme is the prefix (:data:`PUBLICATION_SCHEMES`, case does not
+    matter): ``doi:10.1000/x``, ``arxiv:2301.01234``, ``zbmath:1406.35106``.
+    Spaces around and what is pasted after the prefix are dropped
+    (:func:`clean_doi`, :func:`clean_arxiv_id`, :func:`clean_zbmath_number`);
+    an arXiv DOI is the arXiv ID (``doi:10.48550/arXiv.2301.01234`` is
+    ``arxiv:2301.01234``, the same publication).  The identifier itself is
+    not checked: :func:`~MaRDMO.components.validators.identifier_problem` does.
+    '''
+    prefix, separator, rest = (text or '').strip().partition(':')
+    scheme = prefix.strip().lower()
+    if not separator or scheme not in PUBLICATION_SCHEMES:
+        return None
+    if scheme == 'doi':
+        doi = clean_doi(rest)
+        arxiv_id = arxiv_id_of_doi(doi)
+        return ('arxiv', arxiv_id) if arxiv_id else ('doi', doi)
+    if scheme == 'arxiv':
+        return 'arxiv', clean_arxiv_id(rest)
+    return 'zbmath', clean_zbmath_number(rest)
+
+
 def publication_doi(text):
     '''The DOI of the identifier *text* typed for a publication (``doi:10.1000/x``), or ``None``.
 
-    The prefix is required (case does not matter); spaces around and a link
-    pasted after the prefix (``doi:https://doi.org/10.1000/x``) are dropped.
-    A link is percent-encoded (``%3C`` for ``<``, ``%23`` for ``#`` in old
-    DOIs): its DOI is decoded.  The DOI itself is not checked:
-    :func:`~MaRDMO.components.validators.doi_problem` does.
+    An arXiv DOI too (:func:`publication_identifier` takes it for the arXiv
+    ID); ``None`` for an arXiv ID or zbMATH number.
     '''
-    prefix, separator, rest = (text or '').strip().partition(':')
-    if not separator or prefix.strip().lower() != DOI_PREFIX[:-1]:
+    identifier = publication_identifier(text)
+    if identifier is None or identifier[0] == 'zbmath':
         return None
-    doi = rest.strip()
+    return arxiv_doi(identifier[1]) if identifier[0] == 'arxiv' else identifier[1]
+
+
+def clean_doi(text):
+    '''*text* without spaces around and without a link (``https://doi.org/…``); a link's DOI is decoded.
+
+    A link is percent-encoded (``%3C`` for ``<``, ``%23`` for ``#`` in old DOIs).
+    '''
+    doi = (text or '').strip()
     for link in _DOI_LINKS:
         if doi.lower().startswith(link):
-            doi = unquote(doi[len(link):].strip())
-            break
+            return unquote(doi[len(link):].strip())
     return doi
+
+
+def clean_arxiv_id(text):
+    '''The arXiv ID in *text*, as the MaRDI Portal has it: without link, ``arXiv:``, version and subject class.
+
+    ``https://arxiv.org/abs/2301.01234v2`` and ``arXiv:2301.01234`` are
+    ``2301.01234``; ``math.GT/0309136`` is ``math/0309136``.  Not checked.
+    '''
+    arxiv_id = _ARXIV_LINK_RE.sub('', (text or '').strip())
+    arxiv_id = _ARXIV_PDF_RE.sub('', _ARXIV_INNER_PREFIX_RE.sub('', arxiv_id)).strip()
+    arxiv_id = _ARXIV_VERSION_RE.sub('', arxiv_id)
+    if '/' in arxiv_id:
+        arxiv_id = _ARXIV_SUBJECT_CLASS_RE.sub(r'\1/', arxiv_id.lower())
+    return arxiv_id
+
+
+def clean_zbmath_number(text):
+    '''The zbMATH number in *text*: without link and without ``Zbl``, ``JFM`` or ``an:`` before it.
+
+    A DE number (digits only) loses its leading zeros: zbMATH shows a
+    document without Zbl number as "Zbl 08060438", its DE number with zeros.
+    Not checked.
+    '''
+    number = _ZBMATH_LINK_RE.sub('', (text or '').strip())
+    number = _ZBMATH_INNER_PREFIX_RE.sub('', number).strip()
+    if number.isdigit() and number.strip('0'):
+        number = number.lstrip('0')
+    return number
+
+
+def zbmath_kind(number):
+    '''``"zbl"`` for a Zbl number (with a dot: ``1406.35106``, JFM ``31.0068.03``), else ``"de"`` (``7000289``).'''
+    return 'zbl' if '.' in (number or '') else 'de'
+
+
+def arxiv_doi(arxiv_id):
+    '''The DOI of the arXiv paper *arxiv_id* (``10.48550/arXiv.2301.01234``).'''
+    return f'{ARXIV_DOI_PREFIX}{arxiv_id}'
+
+
+def arxiv_id_of_doi(doi):
+    '''The arXiv ID of the arXiv DOI *doi* (any case), or ``None`` for another DOI.'''
+    doi = (doi or '').strip()
+    if not doi.lower().startswith(ARXIV_DOI_PREFIX.lower()):
+        return None
+    return clean_arxiv_id(doi[len(ARXIV_DOI_PREFIX):]) or None
+
+
+def identifier_text(scheme, identifier):
+    '''The text of the identifier as the user types it and the field of a new publication shows it: ``arxiv:2301.01234``.'''
+    return f'{scheme}:{identifier}'
+
+
+def new_publication_id(scheme, identifier):
+    '''The ID of the dropdown option of a new publication with *identifier* (``new:arxiv:2301.01234``).'''
+    return f'{NEW_PUBLICATION}{scheme}:{identifier}'
+
+
+def new_publication(external_id):
+    '''``(scheme, identifier)`` of the option ID of a new publication (:func:`new_publication_id`), or ``None``.'''
+    if not (external_id or '').startswith(NEW_PUBLICATION):
+        return None
+    scheme, separator, identifier = external_id[len(NEW_PUBLICATION):].partition(':')
+    return (scheme, identifier) if separator and scheme in PUBLICATION_SCHEMES else None
 
 
 def item_text(name, description):

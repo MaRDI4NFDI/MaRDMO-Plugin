@@ -1,5 +1,6 @@
 {
     "approximated by": "P1065",
+    "arXiv ID": "P335",
     "assumes": "P892",
     "author": "P20",
     "author name string": "P21",
@@ -63,5 +64,7 @@
     "uses": "P7",
     "volume": "P24",
     "Wikidata QID": "P2",
-    "zbMATH author ID": "P369"
+    "zbMATH author ID": "P369",
+    "zbMATH DE Number": "P370",
+    "zbMATH Open document ID": "P345"
 }
