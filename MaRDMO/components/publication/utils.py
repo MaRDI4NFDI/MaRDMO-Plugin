@@ -30,7 +30,7 @@ from rdmo.domain.models import Attribute
 from .models import Author, Journal, Publication
 
 from ...core.constants import BASE_URI
-from ...core.config import get_items, get_properties, get_url
+from ...core.config import get_items, get_options, get_properties, get_url
 from ...sources.sparql import get_sparql_query
 from ...sources.citations import (
     get_crossref_data,
@@ -38,7 +38,9 @@ from ...sources.citations import (
     get_doi_data,
     get_orcids,
     get_zbmath_data,
+    get_zbmath_document,
 )
+from ...core.ids import arxiv_doi
 from ...sources.sparql import query_sparql, query_sparql_pool
 
 logger = logging.getLogger(__name__)
@@ -265,6 +267,65 @@ def extract_journals(data):
     return journals
 
 
+# The sources of a citation (worker.CITATION_SOURCES has them in the order they are trusted)
+CITATION_SOURCE_KEYS = ('mardi', 'wikidata', 'crossref', 'datacite', 'zbmath', 'doi')
+
+
+def citation_of(scheme, identifier):
+    '''The citations of the publication with the identifier *identifier* (*scheme* ``doi``, ``arxiv``, ``zbmath``, #219).
+
+    A DOI as :func:`get_citation`; an arXiv ID by its DOI (DataCite has
+    every arXiv paper, with its arXiv ID); a zbMATH number by
+    :func:`zbmath_citation`.
+    '''
+    if scheme == 'arxiv':
+        return get_citation(arxiv_doi(identifier).upper())
+    if scheme == 'zbmath':
+        return zbmath_citation(identifier)
+    return get_citation(identifier.upper())
+
+
+def zbmath_citation(number):
+    '''The citations of the zbMATH document with the zbMATH *number* (DE or Zbl number, #219).
+
+    zbMATH's citation, with its DOI and numbers; with a DOI also those of
+    the other sources (:func:`get_citation`), zbMATH's replacing the one
+    found by the DOI.  A document without title is a citation too (the
+    export gives it no label), unless another source has the title.  The
+    result is cached as that of :func:`get_citation`; ``{}`` if zbMATH did
+    not answer or has no such document (not cached).
+    '''
+    key = 'mardmo_citation_zbmath_' + hashlib.sha1(number.encode('utf-8')).hexdigest()
+    publication = cache.get(key)
+    if publication is not None:
+        return publication
+    response = get_zbmath_document(number)
+    if getattr(response, 'status_code', None) != 200:
+        return {}
+    try:
+        parsed = Publication.from_zbmath(response)
+    except Exception:  # pylint: disable=broad-exception-caught
+        logger.exception('Could not read the zbMATH document %s', number)
+        return {}
+    if not parsed.label and not parsed.reference:
+        return {}
+    options = get_options()
+    doi = next((text for option, text in parsed.reference.values() if option == options['DOI']), None)
+    if doi:
+        publication = dict(get_citation(doi.upper()))
+        if publication:
+            # zbMATH's citation replaces the one found by the DOI; without title
+            # it is used only if no other source has one (best_citation's order)
+            if parsed.label or not any(publication.get(source) for source in CITATION_SOURCE_KEYS):
+                publication['zbmath'] = parsed
+            return publication
+    publication = {source: None for source in CITATION_SOURCE_KEYS}
+    publication['zbmath'] = parsed
+    _enrich(publication)
+    cache.set(key, publication, CITATION_CACHE_TIMEOUT)
+    return publication
+
+
 def get_citation(doi):
     '''Retrieve full citation metadata for a DOI from multiple sources.
 
@@ -305,7 +366,6 @@ def _lookup_citation(doi):
         Portal and Wikidata answered and some source knows the publication.
     '''
     publication = {}
-    choice = None
 
     # Define MaRDI Portal / Wikidata / MathAlgoDB SPARQL Queries
     # The DOI as a SPARQL string: a quotation mark or backslash in it would end the string early
@@ -359,6 +419,7 @@ def _lookup_citation(doi):
                 ]
             )
 
+        untitled = {}
         for idx, source in enumerate(['crossref', 'datacite', 'zbmath', 'doi']):
             publication[source] = None
             if hasattr(results[idx], "status_code") and results[idx].status_code == 200:
@@ -369,13 +430,31 @@ def _lookup_citation(doi):
                 except Exception:  # pylint: disable=broad-exception-caught
                     logger.exception("Could not read publication %s from %s", doi, source)
                     continue
-                # Without a title the publication cannot be exported; let the
-                # next source take over instead of an empty record
+                # A source with the title is preferred; one that knows the
+                # publication without title is used only if none has it: the
+                # export then gives it no label, as the zbMATH importer does
                 if parsed.label:
                     publication[source] = parsed
+                elif parsed.reference:
+                    untitled.setdefault(source, parsed)
+        if untitled and not any(publication.get(source) for source in ('crossref', 'datacite', 'zbmath', 'doi')):
+            first = next(iter(untitled))
+            publication[first] = untitled[first]
 
+    _enrich(publication, doi)
+
+    found = any(publication.get(source) for source in CITATION_SOURCE_KEYS)
+    return publication, answered and found
+
+
+def _enrich(publication, doi=None):
+    '''Complete the citation of the most trusted source in *publication*: ORCID iDs, authors and journal on the portals.
+
+    The ORCID iDs of the researchers who list *doi* (none without DOI); the
+    authors and the journal the MaRDI Portal or Wikidata have already.
+    '''
     # Get Authors assigned to publication from ORCID
-    publication['orcid'] = _orcid_authors(doi)
+    publication['orcid'] = _orcid_authors(doi) if doi else {}
 
     # Add (missing) ORCID IDs to authors
     for choice in ['mardi', 'wikidata', 'crossref', 'datacite', 'zbmath', 'doi']:
@@ -464,10 +543,6 @@ def _lookup_citation(doi):
                 },
                 extract_journals
             )
-
-    found = any(publication.get(source)
-                for source in ('mardi', 'wikidata', 'crossref', 'datacite', 'zbmath', 'doi'))
-    return publication, answered and found
 
 
 def _try_enrichment(label, function, *args):

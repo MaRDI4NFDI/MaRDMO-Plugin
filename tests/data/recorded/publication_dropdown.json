@@ -1,5 +1,22 @@
 [
  {
+  "key": "[\"GET\", \"https://api.zbmath.org/v1/document/_search\", [[\"page\", \"0\"], [\"results_per_page\", \"1\"], [\"search_string\", \"an:1577.49029\"]], null]",
+  "url": "https://api.zbmath.org/v1/document/_search",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"result\":[{\"biographic_references\":[],\"contributors\":{\"authors\":[{\"aliases\":[],\"checked\":\"0\",\"codes\":[\"simon.leon-m\"],\"name\":\"Simon, Leon\"}],\"author_references\":[],\"editors\":[]},\"database\":\"Zbl\",\"datestamp\":\"2026-01-13T17:18:58Z\",\"document_type\":{\"code\":\"a\",\"description\":\"serial article\"},\"editorial_contributions\":[{\"language\":\"English\",\"reviewer\":{\"author_code\":null,\"reviewer_id\":null,\"name\":null,\"sign\":null},\"text\":\"zbMATH Open Web Interface contents unavailable due to conflicting licenses.\",\"contribution_type\":\"editorial\"}],\"id\":8144013,\"identifier\":\"1577.49029\",\"keywords\":[],\"language\":{\"languages\":[\"English\"],\"addition\":[null]},\"license\":[],\"links\":[{\"identifier\":\"2409.00928\",\"type\":\"arxiv\",\"url\":\"https://arxiv.org/abs/2409.00928\"}],\"msc\":[{\"code\":\"49Q05\",\"scheme\":\"msc2020\",\"text\":\"Minimal surfaces and optimization\"},{\"code\":\"35A30\",\"scheme\":\"msc2020\",\"text\":\"Geometric theory, characteristics, transformations in context of PDEs\"},{\"code\":\"53C23\",\"scheme\":\"msc2020\",\"text\":\"Global geometric and topological methods (à la Gromov); differential geometric analysis on metric spaces\"}],\"references\":[],\"source\":{\"book\":[{\"book_id\":8082977,\"isbn\":[{\"number\":\"978-1-57146-576-4\",\"type\":\"hbk\"},{\"number\":\"978-1-57146-577-1\",\"type\":\"ebook\"},{\"number\":\"978-1-57146-580-1\",\"type\":\"hbk-set\"}],\"publisher\":\"Somerville, MA: International Press\",\"year\":\"2025\"}],\"pages\":\"224-239\",\"series\":[],\"source\":\"Yau, Shing-Tung (ed.) et al., Proceedings of the international conference of basic science 2024, Beijing, China, July 14--26, 2024. Volume 1. Somerville, MA: International Press. 224-239 (2025).\"},\"states\":[[\"s\",\"item with single author\"],[\"o\",\"has open version\"]],\"title\":{\"addition\":null,\"original\":\"Stable minimal hypersurfaces in \\\\(\\\\mathbb{R}^{N+1+\\\\ell}\\\\) with singular set an arbitrary closed \\\\(K\\\\subset\\\\{0\\\\}\\\\times\\\\mathbb{R}^\\\\ell\\\\)\",\"subtitle\":null,\"title\":\"Singularities of minimal submanifolds\"},\"year\":\"2025\",\"zbmath_url\":\"https://zbmath.org/8144013\"}],\"status\":{\"execution\":\"successful request\",\"execution_bool\":true,\"internal_code\":\"ok\",\"last_id\":null,\"nr_total_results\":1,\"nr_request_results\":1,\"query_execution_time_in_seconds\":0.07195830345153809,\"status_code\":200,\"time_stamp\":\"2026-11-29T18:54:43Z\"}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "search_string": "an:1577.49029",
+    "page": 0,
+    "results_per_page": 1
+   },
+   "data": null,
+   "headers": {}
+  }
+ },
+ {
   "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"120\"], [\"srsearch\", \"P27=10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2|haswbstatement:P27=10.1175/1520-0469(1963)020<0130:DNF>2.0.CO;2\"]], null]",
   "url": "https://portal.mardi4nfdi.de/w/api.php",
   "status": 200,
@@ -22,6 +39,138 @@
   }
  },
  {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"120\"], [\"srsearch\", \"P27=10.48550/ARXIV.1803.07149|haswbstatement:P21=1803.07149\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":1},\"search\":[{\"ns\":120,\"title\":\"Item:Q7284325\",\"pageid\":31119760,\"size\":10625,\"wordcount\":30,\"snippet\":\"Fundamental Solutions and Gegenbauer Expansions of Helmholtz Operators in Riemannian Spaces of Constant Curvature\\nscholarly article\\nFundamental Solutions\",\"timestamp\":\"2026-11-24T19:29:50Z\"}]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P21=1803.07149|P27=10.48550/ARXIV.1803.07149",
+    "srnamespace": 120,
+    "srlimit": 10,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"120\"], [\"srsearch\", \"P27=10.48550/ARXIV.QUANT-PH/0108075|haswbstatement:P21=quant-ph/0108075\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":1},\"search\":[{\"ns\":120,\"title\":\"Item:Q137131\",\"pageid\":138663,\"size\":3608,\"wordcount\":20,\"snippet\":\"Evolutionarily Stable Strategies in Quantum Hawk-Dove Game\\nscientific article from arXiv\\nEvolutionarily Stable Strategies in Quantum Hawk-Dove Game\",\"timestamp\":\"2026-05-29T15:54:40Z\"}]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P21=quant-ph/0108075|P27=10.48550/ARXIV.QUANT-PH/0108075",
+    "srnamespace": 120,
+    "srlimit": 10,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"120\"], [\"srsearch\", \"haswbstatement:P1451=7000289\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":1},\"search\":[{\"ns\":120,\"title\":\"Item:Q1755889\",\"pageid\":1766631,\"size\":29902,\"wordcount\":34,\"snippet\":\"Fundamental solutions and Gegenbauer expansions of Helmholtz operators in Riemannian spaces of constant curvature\\nscientific article; zbMATH DE number\",\"timestamp\":\"2026-07-28T01:49:56Z\"}]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P1451=7000289",
+    "srnamespace": 120,
+    "srlimit": 10,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"120\"], [\"srsearch\", \"haswbstatement:P1451=8144013\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":1},\"search\":[{\"ns\":120,\"title\":\"Item:Q6875803\",\"pageid\":20751391,\"size\":4042,\"wordcount\":14,\"snippet\":\"Singularities of minimal submanifolds\\nscientific article; zbMATH DE number 8144013\\nSingularities of minimal submanifolds\",\"timestamp\":\"2026-04-18T14:01:40Z\"}]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P1451=8144013",
+    "srnamespace": 120,
+    "srlimit": 10,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"120\"], [\"srsearch\", \"haswbstatement:P225=1406.35106\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":1},\"search\":[{\"ns\":120,\"title\":\"Item:Q1755889\",\"pageid\":1766631,\"size\":29902,\"wordcount\":34,\"snippet\":\"Fundamental solutions and Gegenbauer expansions of Helmholtz operators in Riemannian spaces of constant curvature\\nscientific article; zbMATH DE number\",\"timestamp\":\"2026-07-28T01:49:56Z\"}]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P225=1406.35106",
+    "srnamespace": 120,
+    "srlimit": 10,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"120\"], [\"srsearch\", \"haswbstatement:P225=1577.49029\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":0},\"search\":[]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P225=1577.49029",
+    "srnamespace": 120,
+    "srlimit": 10,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
   "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"120\"], [\"srsearch\", \"haswbstatement:P27=10.1007/BF01386390\"]], null]",
   "url": "https://portal.mardi4nfdi.de/w/api.php",
   "status": 200,
@@ -33,6 +182,28 @@
     "action": "query",
     "list": "search",
     "srsearch": "haswbstatement:P27=10.1007/BF01386390",
+    "srnamespace": 120,
+    "srlimit": 10,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"120\"], [\"srsearch\", \"haswbstatement:P27=10.1007/BF02959473\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":2},\"search\":[{\"ns\":120,\"title\":\"Item:Q4477317\",\"pageid\":6506916,\"size\":4537,\"wordcount\":15,\"snippet\":\"Sulla formazione dello ione molecolare di elio\\nscientific article; zbMATH DE number 3000713\\nPublication:4477317\",\"timestamp\":\"2024-03-05T15:01:13Z\"},{\"ns\":120,\"title\":\"Item:Q576995\",\"pageid\":578762,\"size\":4896,\"wordcount\":15,\"snippet\":\"Sulla formazione dello ione molecolare di elio.\\nscientific article; zbMATH DE number 2559939\\nPublication:576995\",\"timestamp\":\"2025-07-04T10:43:47Z\"}]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P27=10.1007/BF02959473",
     "srnamespace": 120,
     "srlimit": 10,
     "format": "json"
@@ -110,6 +281,69 @@
   }
  },
  {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q137131\"], [\"languages\", \"en\"], [\"props\", \"descriptions|labels\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"entities\":{\"Q137131\":{\"type\":\"item\",\"id\":\"Q137131\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"Evolutionarily Stable Strategies in Quantum Hawk-Dove Game\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"scientific article from arXiv\"}}}},\"success\":1}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "wbgetentities",
+    "props": "labels|descriptions",
+    "format": "json",
+    "languages": "en",
+    "ids": "Q137131"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q1755889\"], [\"languages\", \"en\"], [\"props\", \"descriptions|labels\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"entities\":{\"Q1755889\":{\"type\":\"item\",\"id\":\"Q1755889\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"Fundamental solutions and Gegenbauer expansions of Helmholtz operators in Riemannian spaces of constant curvature\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"scientific article; zbMATH DE number 7000289\"}}}},\"success\":1}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "wbgetentities",
+    "props": "labels|descriptions",
+    "format": "json",
+    "languages": "en",
+    "ids": "Q1755889"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q4477317|Q576995\"], [\"languages\", \"en\"], [\"props\", \"descriptions|labels\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"entities\":{\"Q4477317\":{\"type\":\"item\",\"id\":\"Q4477317\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"Sulla formazione dello ione molecolare di elio\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"scientific article; zbMATH DE number 3000713\"}}},\"Q576995\":{\"type\":\"item\",\"id\":\"Q576995\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"Sulla formazione dello ione molecolare di elio.\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"scientific article; zbMATH DE number 2559939\"}}}},\"success\":1}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "wbgetentities",
+    "props": "labels|descriptions",
+    "format": "json",
+    "languages": "en",
+    "ids": "Q4477317|Q576995"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
   "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q4608560\"], [\"languages\", \"en\"], [\"props\", \"descriptions|labels\"]], null]",
   "url": "https://portal.mardi4nfdi.de/w/api.php",
   "status": 200,
@@ -123,6 +357,48 @@
     "props": "labels|descriptions",
     "languages": "en",
     "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q6875803\"], [\"languages\", \"en\"], [\"props\", \"descriptions|labels\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"entities\":{\"Q6875803\":{\"type\":\"item\",\"id\":\"Q6875803\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"Singularities of minimal submanifolds\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"scientific article; zbMATH DE number 8144013\"}}}},\"success\":1}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "wbgetentities",
+    "props": "labels|descriptions",
+    "format": "json",
+    "languages": "en",
+    "ids": "Q6875803"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q7284325\"], [\"languages\", \"en\"], [\"props\", \"descriptions|labels\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"entities\":{\"Q7284325\":{\"type\":\"item\",\"id\":\"Q7284325\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"Fundamental Solutions and Gegenbauer Expansions of Helmholtz Operators in Riemannian Spaces of Constant Curvature\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"scholarly article\"}}}},\"success\":1}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "wbgetentities",
+    "props": "labels|descriptions",
+    "format": "json",
+    "languages": "en",
+    "ids": "Q7284325"
    },
    "data": null,
    "headers": {
@@ -163,6 +439,28 @@
     "action": "query",
     "list": "search",
     "srsearch": "haswbstatement:P356=10.1007/BF01386390",
+    "srnamespace": 0,
+    "srlimit": 10,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://www.wikidata.org/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"0\"], [\"srsearch\", \"haswbstatement:P356=10.1007/BF02959473\"]], null]",
+  "url": "https://www.wikidata.org/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":0},\"search\":[]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P356=10.1007/BF02959473",
     "srnamespace": 0,
     "srlimit": 10,
     "format": "json"
@@ -240,6 +538,94 @@
   }
  },
  {
+  "key": "[\"GET\", \"https://www.wikidata.org/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"0\"], [\"srsearch\", \"haswbstatement:P818=1803.07149\"]], null]",
+  "url": "https://www.wikidata.org/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":1},\"search\":[{\"ns\":0,\"title\":\"Q128676243\",\"pageid\":122653317,\"size\":10134,\"wordcount\":16,\"snippet\":\"Fundamental Solutions and Gegenbauer Expansions of Helmholtz Operators in Riemannian Spaces of Constant Curvature\\nscholarly article\",\"timestamp\":\"2026-07-25T20:38:34Z\"}]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P818=1803.07149",
+    "srnamespace": 0,
+    "srlimit": 10,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://www.wikidata.org/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"0\"], [\"srsearch\", \"haswbstatement:P818=quant-ph/0108075\"]], null]",
+  "url": "https://www.wikidata.org/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":0},\"search\":[]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P818=quant-ph/0108075",
+    "srnamespace": 0,
+    "srlimit": 10,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://www.wikidata.org/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"0\"], [\"srsearch\", \"haswbstatement:P894=1406.35106\"]], null]",
+  "url": "https://www.wikidata.org/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":1},\"search\":[{\"ns\":0,\"title\":\"Q128676243\",\"pageid\":122653317,\"size\":10134,\"wordcount\":16,\"snippet\":\"Fundamental Solutions and Gegenbauer Expansions of Helmholtz Operators in Riemannian Spaces of Constant Curvature\\nscholarly article\",\"timestamp\":\"2026-07-25T20:38:34Z\"}]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P894=1406.35106",
+    "srnamespace": 0,
+    "srlimit": 10,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://www.wikidata.org/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"0\"], [\"srsearch\", \"haswbstatement:P894=1577.49029\"]], null]",
+  "url": "https://www.wikidata.org/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":0},\"search\":[]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P894=1577.49029",
+    "srnamespace": 0,
+    "srlimit": 10,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
   "key": "[\"GET\", \"https://www.wikidata.org/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q106245557\"], [\"languages\", \"en\"], [\"props\", \"descriptions|labels\"]], null]",
   "url": "https://www.wikidata.org/w/api.php",
   "status": 200,
@@ -253,6 +639,27 @@
     "props": "labels|descriptions",
     "languages": "en",
     "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://www.wikidata.org/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q128676243\"], [\"languages\", \"en\"], [\"props\", \"descriptions|labels\"]], null]",
+  "url": "https://www.wikidata.org/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"entities\":{\"Q128676243\":{\"type\":\"item\",\"id\":\"Q128676243\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"Fundamental Solutions and Gegenbauer Expansions of Helmholtz Operators in Riemannian Spaces of Constant Curvature\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"scholarly article\"}}}},\"success\":1}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "wbgetentities",
+    "props": "labels|descriptions",
+    "format": "json",
+    "languages": "en",
+    "ids": "Q128676243"
    },
    "data": null,
    "headers": {

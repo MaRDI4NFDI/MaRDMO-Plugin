@@ -36,7 +36,8 @@ from ..sources.wikibase import (
     query_api,
     search_by_statement,
 )
-from ..sources.wikidata import WIKIDATA_DOI, wikidata_matches
+from ..sources.citations import zbmath_de_number
+from ..sources.wikidata import WIKIDATA_ARXIV, WIKIDATA_DOI, WIKIDATA_ZBL, wikidata_matches
 from ..sources.http import (
     SEARCH_RETRY_WAIT,
     SEARCH_TIMEOUT,
@@ -44,16 +45,18 @@ from ..sources.http import (
 )
 from ..core.values import extract_parts
 from ..core.ids import (
-    DOI_PREFIX,
-    NEW_DOI,
     NEW_ITEM,
     NOT_FOUND,
+    arxiv_doi,
+    identifier_text,
     is_item_id,
     is_user_id,
     item_text,
-    publication_doi,
+    new_publication_id,
+    publication_identifier,
+    zbmath_kind,
 )
-from .validators import doi_problem
+from .validators import identifier_problem
 
 logger = logging.getLogger(__name__)
 
@@ -106,41 +109,82 @@ def _items_with_statement(source, statement):
             for qid in qids]
 
 
-def find_publications(doi):
-    '''The publications with the DOI *doi*: ``(on the MaRDI Portal, on Wikidata)``, each a list of options.
+def publication_statements(scheme, identifier):
+    '''The statements of the publications with *identifier* (*scheme* ``doi``, ``arxiv``, ``zbmath``, #219).
 
-    Both are searched at once; results are reused for five minutes
-    (:func:`_cached_search`).  A source that does not answer finds nothing.
+    ``{source: statement or None}`` for the MaRDI Portal and Wikidata, as
+    ``haswbstatement`` takes them (alternatives with ``|``): a DOI in both
+    forms the portal may have it in; an arXiv paper by its arXiv ID or its
+    DOI; a Zbl number on both, a DE number on the portal only.
     '''
-    statements = {'mardi': '|'.join(f"{get_properties()['DOI']}={form}" for form in portal_doi_forms(doi)),
-                  'wikidata': f'{WIKIDATA_DOI}={doi.upper()}'}
-    with ThreadPool(processes=2) as pool:
-        mardi, wikidata = pool.map(
-            lambda source: _cached_search(source, f'{DOI_PREFIX}{doi}', 'DOI',
+    properties = get_properties()
+    if scheme == 'arxiv':
+        return {'mardi': f"{properties['arXiv ID']}={identifier}|{properties['DOI']}={arxiv_doi(identifier).upper()}",
+                'wikidata': f'{WIKIDATA_ARXIV}={identifier}'}
+    if scheme == 'zbmath' and zbmath_kind(identifier) == 'zbl':
+        return {'mardi': f"{properties['zbMATH Open document ID']}={identifier}",
+                'wikidata': f'{WIKIDATA_ZBL}={identifier}'}
+    if scheme == 'zbmath':
+        return {'mardi': f"{properties['zbMATH DE Number']}={identifier}", 'wikidata': None}
+    return {'mardi': '|'.join(f"{properties['DOI']}={form}" for form in portal_doi_forms(identifier)),
+            'wikidata': f'{WIKIDATA_DOI}={identifier.upper()}'}
+
+
+def find_publications(scheme, identifier):
+    '''The publications with *identifier*: ``(on the MaRDI Portal, on Wikidata)``, each a list of options.
+
+    Both are searched at once (:func:`publication_statements`); results are
+    reused for five minutes (:func:`_cached_search`).  A source that does not
+    answer finds nothing.  A Zbl number the portal does not have is searched
+    again by the document's DE number (zbMATH gives newer documents their Zbl
+    number after the portal has them).  Several portal items come lowest QID
+    first, the one the duplicate check before the export takes.
+    '''
+    statements = publication_statements(scheme, identifier)
+    sources = [source for source in ('mardi', 'wikidata') if statements[source]]
+    text = identifier_text(scheme, identifier)
+    with ThreadPool(processes=len(sources)) as pool:
+        found = dict(zip(sources, pool.map(
+            lambda source: _cached_search(source, text, scheme,
                                           lambda _: _items_with_statement(source, statements[source])),
-            ['mardi', 'wikidata'])
-    return mardi, wikidata
+            sources)))
+    mardi = found.get('mardi', [])
+    if not mardi and scheme == 'zbmath' and zbmath_kind(identifier) == 'zbl':
+        mardi = _cached_search('mardi', f'{text} (DE number)', scheme, lambda _: _items_by_de_number(identifier))
+    return sorted(mardi, key=lambda option: int(option['id'].rsplit(':Q', 1)[-1])), found.get('wikidata', [])
+
+
+def _items_by_de_number(zbl):
+    '''The portal's options for the zbMATH document with the Zbl number *zbl*, found by its DE number.'''
+    de_number = zbmath_de_number(zbl)
+    if de_number is None:
+        return []
+    return _items_with_statement('mardi', publication_statements('zbmath', de_number)['mardi'])
 
 
 def publication_options(search):
-    '''The options of the publication dropdown for *search*, the identifier with its prefix (#158).
+    '''The options of the publication dropdown for *search*, the identifier with its prefix (#158, #219).
 
-    Only an identifier is searched for (``doi:10.1000/x``), no title.  A
-    publication on the MaRDI Portal is offered as the portal item only (the
-    Wikidata item would be a duplicate), one only on Wikidata as the
-    Wikidata item; one found nowhere as a new publication: the option is
-    the identifier itself (ID ``new:doi:…``, tagged "new").  An identifier
-    that is not valid is offered too, without asking anyone: saving it is
-    refused with the reason (the pre-save validator), which the user would
-    not learn from an empty dropdown.
+    Only an identifier is searched for (``doi:10.1000/x``, ``arxiv:2301.01234``,
+    ``zbmath:1406.35106``), no title.  A publication on the MaRDI Portal is
+    offered as the portal item only (the Wikidata item would be a
+    duplicate), one only on Wikidata as the Wikidata item; one found nowhere
+    as a new publication: the option is the identifier itself (ID
+    ``new:<scheme>:…``, tagged "new").  An identifier that is not valid is
+    offered too, without asking anyone: saving it is refused with the reason
+    (the pre-save validator), which the user would not learn from an empty
+    dropdown.
     '''
-    doi = publication_doi(search)
-    if not doi:
+    identifier = publication_identifier(search)
+    if not identifier or not identifier[1]:
         return []
-    new = [{'id': f'{NEW_DOI}{doi}', 'text': f'{DOI_PREFIX}{doi}', 'help': option_help(NEW_DOI, f'{DOI_PREFIX}{doi}')}]
-    if doi_problem(doi):
+    scheme, value = identifier
+    text = identifier_text(scheme, value)
+    new_id = new_publication_id(scheme, value)
+    new = [{'id': new_id, 'text': text, 'help': option_help(new_id, text)}]
+    if identifier_problem(scheme, value):
         return new
-    mardi, wikidata = find_publications(doi)
+    mardi, wikidata = find_publications(scheme, value)
     found = mardi or wikidata
     return [{**option, 'help': option_help(option['id'], option['text'])} for option in found] if found else new
 

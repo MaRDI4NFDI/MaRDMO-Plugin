@@ -4,9 +4,10 @@ Listens to RDMO model signals to keep publication-related questionnaire state
 consistent.  For example, cleans up dependent ``Value`` objects when a
 publication set entry is deleted.
 
-A publication is selected by its identifier (#158).  One of the MaRDI
-Portal or Wikidata is filled from there at once; a new one (``doi:…``) gets
-its DOI, and its citation is looked up in the background
+A publication is selected by its identifier (#158, #219).  One of the MaRDI
+Portal or Wikidata is filled from there at once; a new one (``doi:…``,
+``arxiv:…``, ``zbmath:…``) gets its identifier, and its citation is looked up
+in the background
 (:func:`lookup_publication`): Crossref, DataCite, zbMATH and doi.org take
 seconds, which the interview does not wait for.
 
@@ -18,7 +19,6 @@ Provides:
 '''
 import logging
 import threading
-from types import SimpleNamespace
 
 from django.db import connection, transaction
 from rdmo.projects.models import Project, Value
@@ -31,13 +31,12 @@ from ...core.properties import get_publication_mapping
 from ...sources.sparql import get_sparql_query
 from ...sources.sparql import query_sparql
 from ..fill.adders import add_basics, add_references, add_relations_flexible
-from ...core.config import get_options
-from ...core.ids import is_portal_item, is_user_id, publication_doi
+from ...core.ids import is_portal_item, is_user_id, publication_identifier
 
 from .constants import PROPS, routing, ITEMINFOS, CITATIONINFOS, LANGUAGES, JOURNALS, AUTHORS
-from .utils import clean_background_data, get_citation
+from .utils import citation_of, clean_background_data
 from .models import Publication
-from .worker import best_citation, write_citation
+from .worker import best_citation, merged_identifiers, typed_identifiers, write_citation, write_identifiers
 
 logger = logging.getLogger(__name__)
 
@@ -94,16 +93,16 @@ class Information:
         '''Handle a Publication ID-field save: populate citation metadata.
 
         A publication of the MaRDI Portal or Wikidata is filled from there
-        (:meth:`fill_citation`); a new one selected by its DOI (``doi:…``,
-        #158) gets its DOI and a lookup in the background
-        (:meth:`new_publication`).
+        (:meth:`fill_citation`); a new one selected by its identifier
+        (``doi:…``, ``arxiv:…``, ``zbmath:…``; #158, #219) gets it and a
+        lookup in the background (:meth:`new_publication`).
 
         Args:
             instance: RDMO :class:`~rdmo.projects.models.Value` that was just saved.
         '''
-        doi = getattr(instance, 'mardmo_doi', None) or publication_doi(instance.text)
-        if doi and is_user_id(instance.external_id) and instance.snapshot is None:
-            self.new_publication(instance.project, instance.set_index, instance.external_id, doi)
+        identifier = getattr(instance, 'mardmo_identifier', None) or publication_identifier(instance.text)
+        if identifier and identifier[1] and is_user_id(instance.external_id) and instance.snapshot is None:
+            self.new_publication(instance.project, instance.set_index, instance.external_id, identifier)
             return
         self.fill_citation(
             project     = instance.project,
@@ -114,23 +113,22 @@ class Information:
             snapshot    = instance.snapshot,
         )
 
-    def new_publication(self, project, set_index, external_id, doi):
-        '''Give the new publication *set_index* its DOI and look up its citation in the background (#158).
+    def new_publication(self, project, set_index, external_id, identifier):
+        '''Give the new publication *set_index* its identifier and look up its citation in the background (#158).
 
-        The answers of a publication the page had before are removed; the DOI
-        is kept as the publication's reference (hidden, read by the checks and
-        the export).  The lookup starts once these answers are committed, so
-        it finds them (:func:`lookup_publication`).
+        *identifier* is ``(scheme, identifier)``, e.g. ``('arxiv', '2301.01234')``.
+        The answers of a publication the page had before are removed; the
+        identifier (an arXiv ID with its DOI) is kept as the publication's
+        reference (hidden, read by the checks and the export).  The lookup
+        starts once these answers are committed, so it finds them
+        (:func:`lookup_publication`).
         '''
         publication = self.questions["Publication"]
         clean_background_data(key_dict=BACKGROUND_DATA, questions=publication, project=project,
                               snapshot=None, set_index=set_index)
-        reference = f'{BASE_URI}{publication["Reference"]["uri"]}'
-        Value.objects.filter(project=project, snapshot=None, attribute__uri=reference, set_index=set_index).delete()
-        add_references(project=project, data=SimpleNamespace(reference={0: [get_options()['DOI'], doi]}),
-                       uri=reference, set_index=set_index)
+        write_identifiers(project, set_index, typed_identifiers(*identifier))
         project_id = project.pk
-        transaction.on_commit(lambda: start_lookup(project_id, set_index, external_id, doi))
+        transaction.on_commit(lambda: start_lookup(project_id, set_index, external_id, identifier))
 
     def fill_citation(self, project, text, external_id, set_index, catalog='', snapshot=None):
         '''Populate publication citation metadata from the MaRDI Portal or Wikidata.
@@ -255,29 +253,32 @@ class Information:
         )
 
 
-def start_lookup(project_id, set_index, external_id, doi):
+def start_lookup(project_id, set_index, external_id, identifier):
     '''Start :func:`lookup_publication` in a thread of its own (the interview does not wait for it).'''
-    threading.Thread(target=lookup_publication, args=(project_id, set_index, external_id, doi),
+    threading.Thread(target=lookup_publication, args=(project_id, set_index, external_id, identifier),
                      daemon=True).start()
 
 
-def lookup_publication(project_id, set_index, external_id, doi):
-    '''Look up the citation of the new publication *set_index* by its DOI and write it (#158).
+def lookup_publication(project_id, set_index, external_id, identifier):
+    '''Look up the citation of the new publication *set_index* by its identifier and write it (#158, #219).
 
-    Asks every source (:func:`~.utils.get_citation`: the MaRDI Portal,
-    Wikidata, Crossref, DataCite, zbMATH, doi.org, ORCID for the authors),
-    then writes the citation of the most trusted one into the publication's
-    hidden answers (:func:`~.worker.write_citation`), not its ID nor any
+    *identifier* is ``(scheme, identifier)``.  Asks every source
+    (:func:`~.utils.citation_of`: the MaRDI Portal, Wikidata, Crossref,
+    DataCite, zbMATH, doi.org, ORCID for the authors), then writes the
+    citation of the most trusted one into the publication's hidden answers
+    (:func:`~.worker.write_citation`) and the identifiers the sources know
+    (a zbMATH document's DOI, an arXiv paper's arXiv ID), not its ID nor any
     relation.  Nothing is written if no source knows the publication, or if
     the page has another publication by now (changed or deleted while the
     lookup ran); the preview fills a missing citation later.  Runs in a
     thread of its own: it closes its database connection at the end.
     '''
+    scheme, typed = identifier
     try:
-        citations = get_citation(doi.upper())
+        citations = citation_of(scheme, typed)
         data = best_citation(citations) if citations else None
         if data is None:
-            logger.info('No source knows the publication %s', doi)
+            logger.info('No source knows the publication %s:%s', scheme, typed)
             return
         project = Project.objects.filter(pk=project_id).first()
         publication = get_questions('publication')["Publication"]
@@ -286,15 +287,16 @@ def lookup_publication(project_id, set_index, external_id, doi):
             set_prefix='', set_index=set_index, external_id=external_id,
         ).exists() and Value.objects.filter(
             project=project, snapshot=None, attribute__uri=f'{BASE_URI}{publication["Reference"]["uri"]}',
-            set_index=set_index, text=doi,
+            set_index=set_index, text=typed,
         ).exists()
         if not unchanged:
             return
         clean_background_data(key_dict=BACKGROUND_DATA, questions=publication, project=project,
                               snapshot=None, set_index=set_index)
         write_citation(project, set_index, data)
+        write_identifiers(project, set_index, merged_identifiers(typed_identifiers(scheme, typed), citations))
     except Exception:  # pylint: disable=broad-exception-caught
         # A thread of its own: nobody would see the error otherwise
-        logger.exception('Could not look up the publication %s', doi)
+        logger.exception('Could not look up the publication %s:%s', scheme, typed)
     finally:
         connection.close()

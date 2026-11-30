@@ -24,14 +24,14 @@ SEG1D = Publication(id='wikidata:Q106245557', label='seg1d', description='scient
 
 @pytest.fixture
 def looked_up(monkeypatch):
-    '''The DOIs looked up; every source but Wikidata knows nothing.'''
-    dois = []
+    '''The identifiers looked up ``(scheme, identifier)``; every source but Wikidata knows nothing.'''
+    identifiers = []
 
-    def get_citation(doi):
-        dois.append(doi)
+    def citation_of(scheme, identifier):
+        identifiers.append((scheme, identifier))
         return {'wikidata': SEG1D}
-    monkeypatch.setattr(worker, 'get_citation', get_citation)
-    return dois
+    monkeypatch.setattr(worker, 'citation_of', citation_of)
+    return identifiers
 
 
 def page(project, set_index, external_id, text, doi=None, name=None, title=None):
@@ -65,7 +65,7 @@ def test_a_new_publication_without_citation_gets_it_and_keeps_its_id(project, lo
     documentation = project('mardmo-model-catalog')
     answers = {'publication': {0: page(documentation, 0, OWN, 'doi:10.21105/joss.02404', doi='10.21105/joss.02404')}}
     PublicationRetriever().get_information(documentation, None, answers)
-    assert looked_up == ['10.21105/JOSS.02404']
+    assert looked_up == [('doi', '10.21105/joss.02404')]
     assert answer(documentation, 'name') == ['seg1d']
     assert answer(documentation, 'title') == ['seg1d: A Python package for automated segmentation']
     # Not switched to the Wikidata item that knew the DOI
@@ -88,15 +88,34 @@ def test_a_wikidata_publication_gets_its_citation_and_a_portal_one_none(project,
         1: page(documentation, 1, 'mardi:Q78129', 'A note on two problems (scientific article)', doi='10.1007/BF01386390'),
     }}
     PublicationRetriever().get_information(documentation, None, answers)
-    assert looked_up == ['10.21105/JOSS.02404']
+    assert looked_up == [('doi', '10.21105/JOSS.02404')]
     assert answer(documentation, 'title', 0) == ['seg1d: A Python package for automated segmentation']
     # No ID changes: the Wikidata publication stays one (the preview's box offers the portal item, if any)
     assert answer(documentation, 'id', 0) == ['wikidata:Q106245557'] and answer(documentation, 'id', 1) == ['mardi:Q78129']
 
 
 def test_a_doi_no_source_knows_leaves_the_publication_without_citation(project, monkeypatch):
-    monkeypatch.setattr(worker, 'get_citation', lambda doi: {'crossref': None})
+    monkeypatch.setattr(worker, 'citation_of', lambda scheme, identifier: {'crossref': None})
     documentation = project('mardmo-model-catalog')
     answers = {'publication': {0: page(documentation, 0, OWN, 'doi:10.1000/x', doi='10.1000/x')}}
     PublicationRetriever().get_information(documentation, None, answers)
     assert answer(documentation, 'name') == [] and answer(documentation, 'id') == [OWN]
+
+
+def test_a_new_zbmath_document_gets_its_citation_and_doi(project, monkeypatch):
+    options = get_options()
+    found = Publication(label='Fundamental solutions', description='scientific article', title='Fundamental solutions',
+                        reference={0: [options['DOI'], '10.3842/SIGMA.2018.136'], 1: [options['ZBMATH_DE'], '7000289'],
+                                   2: [options['ZBMATH_ZBL'], '1406.35106']})
+    looked_up = []
+    monkeypatch.setattr(worker, 'citation_of', lambda *identifier: looked_up.append(identifier) or {'zbmath': found})
+    documentation = project('mardmo-model-catalog')
+    value_editor(project=documentation, uri=f'{BASE_URI}domain/publication', info={'text': 'P1', 'set_index': 0})
+    value_editor(project=documentation, uri=f'{BASE_URI}domain/publication/id',
+                 info={'text': 'zbmath:7000289', 'external_id': OWN, 'set_index': 0})
+    value_editor(project=documentation, uri=f'{BASE_URI}domain/publication/reference',
+                 info={'option': options['ZBMATH_DE'], 'text': '7000289', 'set_index': 0})
+    answers = {'publication': {0: {'ID': OWN, 'reference': {0: [options['ZBMATH_DE'], '7000289']}}}}
+    PublicationRetriever().get_information(documentation, None, answers)
+    assert looked_up == [('zbmath', '7000289')] and answer(documentation, 'name') == ['Fundamental solutions']
+    assert answer(documentation, 'reference') == ['10.3842/SIGMA.2018.136', '7000289', '1406.35106']

@@ -15,7 +15,7 @@ from django.db.models import Q
 from rdmo.projects.models import Value
 from rdmo.questions.models import Question, QuestionSet
 
-from ..core.ids import NEW_DOI, NOT_FOUND, is_item_id, is_portal_item, is_user_id, item_text, new_user_id, tab_placeholder
+from ..core.ids import NOT_FOUND, new_publication, is_item_id, is_portal_item, is_user_id, item_text, new_user_id, tab_placeholder
 from ..core.searches import PROVIDERS
 
 
@@ -46,8 +46,9 @@ def assign_id(value):
 
     "not found" (the option "new item", or the typed label of a relation)
     becomes a new ``user:`` ID: a new item, and so does the option of a new
-    publication (``new:doi:<DOI>``, #158), whose DOI is kept on the answer
-    (``mardmo_doi``) for the handler.  On the ID of a page
+    publication (``new:doi:<DOI>``, ``new:arxiv:<ID>``, ``new:zbmath:<number>``;
+    #158, #219), whose identifier is kept on the answer (``mardmo_identifier``)
+    for the handler.  On the ID of a page
     (:func:`id_attributes`) an answer that has a ``user:`` ID already keeps
     it, so selecting "new item" again does not make a new item; a portal
     item switched to "new item" is the template of a new one.  A relation
@@ -68,10 +69,11 @@ def assign_id(value):
         value.mardmo_old_id = old
         if is_user_id(old) and is_user_id(value.external_id) and value.external_id != old:
             value.external_id = old
-    if (value.external_id or '').startswith(NEW_DOI):
-        # A new publication by its DOI (#158): a user: ID like "new item"; the DOI
-        # goes on to the handler with the answer (publication.handlers)
-        value.mardmo_doi = value.external_id[len(NEW_DOI):]
+    if identifier := new_publication(value.external_id):
+        # A new publication by its identifier (#158, #219): a user: ID like "new
+        # item"; the identifier goes on to the handler with the answer
+        # (publication.handlers)
+        value.mardmo_identifier = identifier
         value.external_id = NOT_FOUND
     if value.external_id != NOT_FOUND:
         return
