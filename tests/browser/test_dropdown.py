@@ -80,7 +80,7 @@ def shown_value(page):
     hidden = value.locator('.mardmo-selected-text')
     assert hidden.count() == 1 and hidden.inner_text().endswith(']')
     assert value.locator('.mardmo-selected').get_attribute('aria-hidden') == 'true'
-    return value.locator('.mardmo-selected > span').all_inner_texts()
+    return value.locator('.mardmo-selected-badge, .mardmo-selected-label, .mardmo-selected-description').all_inner_texts()
 
 
 @pytest.mark.parametrize('stored, parts', [
@@ -107,3 +107,25 @@ def test_a_text_without_source_tag_stays_as_it_is(interview, interview_as):
     value.wait_for(timeout=30000)
     page.wait_for_timeout(500)
     assert value.inner_text() == 'mass (property of matter)' and value.locator('.mardmo-selected').count() == 0
+
+
+def test_the_description_is_on_a_second_line_and_long_lines_end_inside_the_field(interview, interview_as):
+    '''As in the open dropdown (#142): badge and label above, the description below; "…" where a line is too long.'''
+    documentation, user, url = interview
+    label = 'Navier–Stokes equations for an incompressible Newtonian fluid with constant density and viscosity'
+    description = ('system of partial differential equations describing the motion of a viscous fluid, derived from '
+                   'the conservation of momentum and mass, used in hydrodynamics, aerodynamics and weather prediction')
+    save(documentation, answer('quantity/id', f'{label} ({description}) [mardi]', external_id='mardi:Q5', set_index=0))
+    page = interview_as(user)
+    page.goto(url)
+    assert shown_value(page) == ['mardi', label, description]
+    value = page.locator('.react-select__single-value').first
+    screenshot(page.locator('.react-select').first, 'dropdown-filled-long')
+    label_box = value.locator('.mardmo-selected-label').bounding_box()
+    description_box = value.locator('.mardmo-selected-description').bounding_box()
+    assert description_box['y'] >= label_box['y'] + label_box['height'] - 1
+    field = page.locator('.react-select__value-container').first.bounding_box()
+    for line in value.locator('.mardmo-selected-line').all():
+        box = line.bounding_box()
+        assert box['x'] + box['width'] <= field['x'] + field['width'] + 1
+        assert line.evaluate('element => getComputedStyle(element).textOverflow') == 'ellipsis'
