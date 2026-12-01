@@ -134,9 +134,9 @@ def describe(doc):
     # no process step from Wikidata: it is not searched there (NO_WIKIDATA, #170)
 
     # --- Workflows: every answer of the reproducibility questions ----------------------------
-    workflow_a = doc.tab('workflow', 'WF1', synthetic('workflow', 'A'))
-    workflow_b = doc.tab('workflow', 'WF2', synthetic('workflow', 'B'))
-    workflow_c = doc.tab('workflow', 'WF3', synthetic('workflow', 'C'))
+    workflow_a = doc.tab('workflow', 'IW1', synthetic('workflow', 'A'))
+    workflow_b = doc.tab('workflow', 'IW2', synthetic('workflow', 'B'))
+    workflow_c = doc.tab('workflow', 'IW3', synthetic('workflow', 'C'))
     for workflow, answer in ((workflow_a, ('yes', 'Reproduced by a second run of the synthetic tests.')),
                              (workflow_b, 'no'), (workflow_c, 'not_relevant')):
         workflow.answer('objective', f'Test every question of the workflow catalog ({workflow.label}).')
@@ -153,8 +153,8 @@ def describe(doc):
     workflow_a.block('workflow-to-workflow', {'workflow-relation': 'contains', 'workflow-relatant': [workflow_b]})
     workflow_b.block('workflow-to-workflow', {'workflow-relation': 'contained-in',
                                               'workflow-relatant': [workflow_a, EGYPTIAN_OBJECTS]})
-    doc.tab('workflow', 'WF4', EGYPTIAN_OBJECTS)
-    doc.tab('workflow', 'WF5', REPRODUCIBILITY_PROTOCOL)
+    doc.tab('workflow', 'IW4', EGYPTIAN_OBJECTS)
+    doc.tab('workflow', 'IW5', REPRODUCIBILITY_PROTOCOL)
 
     # --- Publications -------------------------------------------------------------------------
     publication = doc.tab('publication', 'P1', HEROIN_EPIDEMICS)

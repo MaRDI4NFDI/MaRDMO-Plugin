@@ -45,15 +45,20 @@ def test_relations_link_to_their_page(white):
     assert targets and all(element(html, id=target) for target in targets)
 
 
-def test_a_renamed_tab_is_named_everywhere(white):
-    '''Heading, relations and checks use the tab name of the interview.'''
+def test_a_tab_keeps_its_name_also_if_it_is_renamed(white):
+    '''A tab is called by its section's prefix and its number (core.tabs): a name typed for it is not taken.
+
+    So heading, relations and checks name the page as MaRDMO and the interview do.
+    '''
     renamed = tab(white, 'formulation', 1)
     renamed.text = 'conservation'
     renamed.save()
+    renamed.refresh_from_db()
+    assert renamed.text == 'F2'
     answers, html = rendered_preview(white)
-    assert text(element(html, id='page-formulation-1')).startswith('conservation: conservation law')
-    assert 'conservation law for the opiate-using career ODE model (conservation)' in text(html)
+    assert text(element(html, id='page-formulation-1')).startswith('F2: conservation law')
+    assert 'conservation law for the opiate-using career ODE model (F2)' in text(html)
     formula = answers['formulation'][1]
     formula.pop('Description')
     messages = ModelChecks().run(project=white, data=answers, catalog=str(white.catalog))
-    assert any('(Page conservation)' in str(message) for message in messages)
+    assert any('(Page F2)' in str(message) for message in messages)
