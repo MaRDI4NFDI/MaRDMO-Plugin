@@ -3,8 +3,9 @@
 The open dropdown shows an option of MaRDMO with a badge of its source, its label in bold and its
 description in grey (the option's help, #142).  RDMO shows a filled dropdown by the stored text only,
 "Label (Description) [source]", which ends with the item's source (MaRDMO.core.ids.item_text).  This
-script draws the same layout next to that text and hides the text visually; screen readers still read
-it, the layout is aria-hidden.  The stored answer is never touched.
+script draws the same layout next to that text, badge and label on the first line and the description
+on the second, each line cut with "…" where it is too long, and hides the text visually; screen readers
+still read it, the layout is aria-hidden.  The stored answer is never touched.
 
 Only texts that end with a source tag ([mardi], [wikidata], [project]) are laid out: answers saved
 before the tag, and the fields of other plugins, stay as they are.  The text is read as
@@ -57,24 +58,40 @@ layout back where it is gone.
     return { source: found[1], label: rest[0], description: rest[1] === NO_DESCRIPTION ? '' : rest[1] }
   }
 
-  function span(text, style) {
+  function span(text, name, style) {
     var element = document.createElement('span')
     element.textContent = text
+    element.className = LAYOUT + '-' + name
     if (style) element.setAttribute('style', style)
     return element
   }
 
+  // A line of the layout: as wide as the field, cut with "…" where it is too long
+  function line() {
+    var element = document.createElement('span')
+    element.className = LAYOUT + '-line'
+    element.setAttribute('style', 'display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap')
+    return element
+  }
+
+  // As the open dropdown shows the option (#142): badge and label on the first line, the description below
   function layout(item) {
     var element = document.createElement('span')
     element.className = LAYOUT
     element.setAttribute('aria-hidden', 'true')
+    element.setAttribute('style', 'display:block;min-width:0;max-width:100%')
     element.dataset.source = item.source
     var colours = badges[item.source] || ['#eee', '#333']
-    element.appendChild(span(item.source, 'display:inline-block;background:' + colours[0] + ';color:' + colours[1] +
-      ';border-radius:3px;padding:0 5px;margin-right:6px;font-size:80%;vertical-align:1px'))
-    element.appendChild(span(item.label, 'font-weight:600'))
+    var first = line()
+    first.appendChild(span(item.source, 'badge', 'display:inline-block;background:' + colours[0] + ';color:' +
+      colours[1] + ';border-radius:3px;padding:0 5px;margin-right:6px;font-size:80%;vertical-align:1px'))
+    first.appendChild(span(item.label, 'label', 'font-weight:600'))
+    element.appendChild(first)
     if (item.description) {
-      element.appendChild(span(item.description, 'color:#6c757d;font-style:italic;font-size:90%;margin-left:6px'))
+      var second = line()
+      second.appendChild(span(item.description, 'description',
+        'color:#6c757d;font-style:italic;font-size:90%;margin-left:2px'))
+      element.appendChild(second)
     }
     return element
   }
@@ -86,7 +103,12 @@ layout back where it is gone.
     // Hidden for the eye only: screen readers read the stored text
     style.textContent =
       '.' + HIDDEN + ' { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;' +
-      ' overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }'
+      ' overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }' +
+      // RDMO wraps the value in an inline-flex span that grows with its content: kept to the
+      // field's width, so that a long line of the layout ends with "…" inside the field
+      '.react-select__value-container > span:has(.' + LAYOUT + '),' +
+      ' .react-select__value-container > span:has(.' + LAYOUT + ') .react-select__single-value' +
+      ' { max-width: 100%; min-width: 0; }'
     document.head.appendChild(style)
   }
 

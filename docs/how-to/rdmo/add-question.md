@@ -23,17 +23,17 @@ question.  The numbered fields are explained in the sections that follow.
 **English:**
 
 ```html
-<p>For all models <em>label (description)</em> is provided; the grey tag shows where it comes from. If a model is chosen, <strong>WAIT</strong> until further information are added to the interview. If no appropriate model is present in the MaRDI Portal or Wikidata, choose <em>new item</em>.</p>
+<p>In the dropdowns, each item shows its label and description, and the colour shows its source (MaRDI Portal, Wikidata, this documentation).</p>
 
-<p><strong>Note:</strong> To use an existing model as a template, first select the model, wait for the information to load, and then change the answer to <em>new item</em> to remove the external reference.</p>
+<p>To use an existing mathematical model as a template, select it and, once its information has been added, choose <em>new item</em>: the information stays, the reference to the source is removed. Then give the new mathematical model its own name and short description.</p>
 ```
 
 **German:**
 
 ```html
-<p>Für alle Modelle wird <em>Name (Beschreibung)</em> angegeben; die graue Markierung zeigt die Herkunft. Wenn ein Modell ausgewählt wird, <strong>WARTEN</strong> Sie, bis weitere Informationen zum Interview hinzugefügt werden. Falls kein passendes Modell im MaRDI Portal oder Wikidata vorhanden ist, wählen Sie <em>new item</em>.</p>
+<p>In den Auswahllisten zeigt jeder Eintrag Name und Beschreibung, die Farbe zeigt die Herkunft (MaRDI Portal, Wikidata, diese Dokumentation).</p>
 
-<p><strong>Hinweis:</strong> Um ein bestehendes Modell als Vorlage zu verwenden, wählen Sie zunächst das Modell aus, warten Sie, bis alle Informationen geladen wurden, und setzen Sie anschließend die Antwort auf <em>new item</em>, um den Bezug zur externen Quelle zu entfernen.</p>
+<p>Um ein bestehendes mathematisches Modell als Vorlage zu verwenden, wählen Sie es aus und wählen Sie, sobald seine Angaben übernommen sind, <em>new item</em>: Die Angaben bleiben, der Bezug zur Quelle wird entfernt. Geben Sie dem neuen Modell dann einen eigenen Namen und eine eigene Kurzbeschreibung.</p>
 ```
 
 **⑦ Attribute** — The attribute this question is linked to. An existing attribute can be selected or a new one created (see [How to Create a New Attribute](add-attribute.md)). Here: `https://rdmo.mardi4nfdi.de/terms/domain/model/id`
