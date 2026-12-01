@@ -20,7 +20,7 @@ The identifiers are the publication's hidden reference answers (options *DOI*, *
 When a DOI is entered MaRDMO queries multiple sources in two stages.
 
 **Stage 1 — Knowledge graphs (parallel):**
-The MaRDI Portal and Wikidata are queried simultaneously via SPARQL.  If either source returns a result, Stage 2 is skipped entirely and the found metadata is used.
+The MaRDI Portal and Wikidata are queried simultaneously via SPARQL.  If either source returns a result, Stage 2 is skipped entirely and the found metadata is used.  On Wikidata one query asks both of its graphs: the scholarly articles by federation, and the main graph, which has books, chapters and some preprints (`doi_article_wikidata.sparql`, inserted twice into `full_doi_wikidata.sparql`; #228).  The citations of publications selected from Wikidata are read the same way (`doi_from_wikidata.sparql`).
 
 **Stage 2 — External APIs (parallel, only if Stage 1 yields nothing):**
 CrossRef, DataCite, zbMath, and the DOI metadata service are queried simultaneously:

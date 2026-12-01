@@ -100,6 +100,34 @@ The merged rows have the shape of a single query's rows, so the parsing in `mode
 depend on the split.  Which part requests which column, and the rules for changing the parts, are
 listed in the [README of the split queries](https://github.com/MaRDI4NFDI/MaRDMO-Plugin/blob/main/MaRDMO/model/queries/split/README.md).
 
+## Wikidata's Query Service
+
+MaRDMO queries Wikidata's query service in its QLever version (WDQS v2, #228;
+`MaRDMO.core.constants.WIKIDATA`): `query-next.wikidata.org` for the main
+graph and `query-scholarly-next.wikidata.org` for the scholarly articles,
+which Wikidata keeps in a graph of their own.  A query of the main graph
+reaches them by federation, `SERVICE <https://query-scholarly-next.wikidata.org/sparql>`
+(the service allows only this exact address).  The old service (Blazegraph,
+`query-main`) may slow down from February 2027 and is to be switched off by
+the end of June 2027; when Wikidata moves v2 to `query.wikidata.org`, only
+the constants change.
+
+The queries are plain SPARQL 1.1:
+
+- **Labels and descriptions** are read with `rdfs:label` and
+  `schema:description` in English, else `mul` (a label without either is the
+  QID, as Wikidata's label service gives it).  The label service still works
+  on v2, but nested in an `OPTIONAL` it gave no labels and took many seconds.
+- **No query hints** (`hint:Prior …`): v2 ignores them.
+- **Numbers** may come as `"6.0"`: counts are read as whole numbers
+  (`MaRDMO.workflow.models.Cpu`).
+
+Unauthenticated, the service takes about 4 queries per second and 240 per
+minute per IP address or user agent, with a timeout of 60 seconds; a MaRDMO
+request sends at most three Wikidata queries at once (the publication lookups
+in the background).  `dev-tests/wdqs_v2.py` compares every Wikidata query of
+MaRDMO on both services.
+
 ## Database Writes and Network Requests
 
 Selecting a large item writes hundreds of values.  The router therefore runs every

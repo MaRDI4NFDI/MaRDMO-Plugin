@@ -31,9 +31,8 @@ def test_the_roots_query_walks_upwards_from_the_items_classes():
     assert 'VALUES ?item { wd:Q1 wd:Q2 }' in query and 'VALUES ?root { wd:Q7397 }' in query
     assert '{ ?item wdt:P31 ?class . } UNION { ?item wdt:P279 ?class . }' in query
     assert '?class wdt:P279* ?root .' in query and 'hint:' not in query
-    # Wikidata's endpoint is told the direction; downwards from a broad root takes many seconds
-    assert '?class wdt:P279* ?root . hint:Prior hint:gearing "forward" .' in wikidata_api.query_roots(
-        ['Q1'], ['Q7397'], wikidata=True)
+    # The same for Wikidata's query service (QLever since v2, #228: no hints)
+    assert wikidata_api.query_roots(['Q2', 'Q1'], ['Q7397'], wikidata=True) == query
 
 
 def test_the_noise_query_asks_for_instances_of_a_noise_class_or_its_subclasses():
@@ -48,7 +47,7 @@ def test_on_wikidatas_endpoint_an_item_it_does_not_know_is_noise_too():
     query = wikidata_api.query_noise(['Q1'], ['Q5'], wikidata=True)
     assert 'OPTIONAL { ?item schema:dateModified ?modified . }' in query
     assert 'FILTER(!BOUND(?modified) || BOUND(?noise))' in query
-    assert '?class wdt:P279* ?noise . hint:Prior hint:gearing "forward" .' in query
+    assert '?class wdt:P279* ?noise .' in query and 'hint:' not in query
 
 
 def test_qlever_answers_and_wikidata_is_not_asked(monkeypatch):
@@ -66,7 +65,8 @@ def test_wikidata_is_asked_if_qlever_fails(monkeypatch, caplog):
     with caplog.at_level(logging.WARNING, logger='MaRDMO.sources.wikidata'):
         assert wikidata_api.wikidata_matches(['Q1', 'Q2'], roots=['Q7397']) == {'Q1': False, 'Q2': True}
     assert endpoints.endpoints() == [WIKIDATA['qlever'], WIKIDATA['sparql']]
-    assert 'hint:gearing "forward"' in endpoints.calls[1][1]
+    # Wikidata's query service (v2, #228): with the prefixes, without hints
+    assert endpoints.calls[1][1].startswith(wikidata_api.PREFIXES) and 'hint:' not in endpoints.calls[1][1]
     assert 'QLever failed' in caplog.text
 
 

@@ -13,11 +13,12 @@ WHERE {{
 
         ?benchraw wdt:P31 wd:Q816747.
 
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?benchraw rdfs:label ?benchlraw .
-            ?benchraw schema:description ?benchdraw .
-        }}
+        OPTIONAL {{ ?benchraw rdfs:label ?benchlraw_en . FILTER(LANG(?benchlraw_en) = "en") }}
+        OPTIONAL {{ ?benchraw rdfs:label ?benchlraw_mul . FILTER(LANG(?benchlraw_mul) = "mul") }}
+        BIND(COALESCE(?benchlraw_en, ?benchlraw_mul, STRAFTER(STR(?benchraw), "http://www.wikidata.org/entity/")) AS ?benchlraw)
+        OPTIONAL {{ ?benchraw schema:description ?benchdraw_en . FILTER(LANG(?benchdraw_en) = "en") }}
+        OPTIONAL {{ ?benchraw schema:description ?benchdraw_mul . FILTER(LANG(?benchdraw_mul) = "mul") }}
+        BIND(COALESCE(?benchdraw_en, ?benchdraw_mul) AS ?benchdraw)
 
         BIND(COALESCE(?benchlraw, "No Label Provided!") AS ?benchl)
         BIND(COALESCE(?benchdraw, "No Description Provided!") AS ?benchd)

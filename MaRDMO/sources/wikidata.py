@@ -7,8 +7,10 @@ those that are not an instance of a class of a *noise* list (persons, taxa,
 articles, …).  :func:`wikidata_matches` answers this for the hits of a
 search with one SPARQL query, walking from each item's classes upwards.
 
-QLever's Wikidata endpoint (updated live) answers such queries in a fraction
-of a second; Wikidata's own endpoint is asked if QLever fails.  If both fail
+QLever's public Wikidata endpoint (all of Wikidata, updated live) answers
+such queries in a fraction of a second; Wikidata's own query service (QLever
+too since WDQS v2, #228, but without the scholarly articles in its main
+graph) is asked if it fails.  If both fail
 the caller shows the hits unfiltered, as before.  Answers are cached per item
 and set of classes, so items found again are not checked again.
 
@@ -57,15 +59,13 @@ def _values(name, qids):
 def query_roots(qids, roots, wikidata=False):
     '''The query for the *qids* that are an instance or subclass of something at or below *roots*.
 
-    The path is walked upwards from each item's classes; walked downwards from
-    a broad root (software has thousands of subclasses) it takes many seconds.
-    QLever does that by itself, Wikidata's endpoint (*wikidata*) is told to.
+    The same for both endpoints (*wikidata* is the main graph of Wikidata's
+    query service, which makes no difference here).
     '''
-    gearing = ' hint:Prior hint:gearing "forward" .' if wikidata else ''
     return (f'SELECT DISTINCT ?item WHERE {{\n'
             f'  {_values("item", qids)}\n'
             f'  {{ ?item wdt:P31 ?class . }} UNION {{ ?item wdt:P279 ?class . }}\n'
-            f'  ?class wdt:P279* ?root .{gearing}\n'
+            f'  ?class wdt:P279* ?root .\n'
             f'  {_values("root", roots)}\n'
             f'}}')
 
@@ -73,8 +73,8 @@ def query_roots(qids, roots, wikidata=False):
 def query_noise(qids, noise, wikidata=False):
     '''The query for the *qids* that are an instance of a class of *noise* or of one of its subclasses.
 
-    Wikidata's main endpoint (*wikidata*) does not have scholarly articles
-    at all: they are in a graph of their own.  There an item the endpoint
+    The main graph of Wikidata's query service (*wikidata*) does not have
+    scholarly articles at all: they are in a graph of their own.  There an item the endpoint
     does not know (it has no modification date) counts as noise too; an
     item without a class it knows does not.
     '''
@@ -89,7 +89,7 @@ def query_noise(qids, noise, wikidata=False):
             f'  {_values("item", qids)}\n'
             f'  OPTIONAL {{ ?item schema:dateModified ?modified . }}\n'
             f'  OPTIONAL {{ ?item wdt:P31 ?class .\n'
-            f'             ?class wdt:P279* ?noise . hint:Prior hint:gearing "forward" .\n'
+            f'             ?class wdt:P279* ?noise .\n'
             f'             {_values("noise", noise)} }}\n'
             f'  FILTER(!BOUND(?modified) || BOUND(?noise))\n'
             f'}}')
@@ -101,7 +101,7 @@ def _found(qids, build, deadline):
                                 waits=(), deadline=time.monotonic() + QLEVER_TIMEOUT)
     if rows is None:
         logger.warning('Class check: QLever failed; asking Wikidata.')
-        rows = sparql.query_sparql(build(qids, wikidata=True), WIKIDATA['sparql'], strict=True, waits=(),
+        rows = sparql.query_sparql(PREFIXES + build(qids, wikidata=True), WIKIDATA['sparql'], strict=True, waits=(),
                                     deadline=deadline)
     if rows is None:
         logger.warning('Class check: QLever and Wikidata failed; the hits are not filtered.')

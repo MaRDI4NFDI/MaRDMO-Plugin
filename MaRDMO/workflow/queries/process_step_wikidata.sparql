@@ -30,11 +30,12 @@ WHERE {{
         FILTER NOT EXISTS {{ ?statement_method pq:P400 ?sw. ?sw wdt:P31 wd:Q7397 }}
         BIND(replace(xsd:string(?methodraw),'http://www.wikidata.org/entity/','wikidata:') as ?method)
 
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?methodraw rdfs:label ?methodlraw .
-            ?methodraw schema:description ?methoddraw .
-        }}
+        OPTIONAL {{ ?methodraw rdfs:label ?methodlraw_en . FILTER(LANG(?methodlraw_en) = "en") }}
+        OPTIONAL {{ ?methodraw rdfs:label ?methodlraw_mul . FILTER(LANG(?methodlraw_mul) = "mul") }}
+        BIND(COALESCE(?methodlraw_en, ?methodlraw_mul, STRAFTER(STR(?methodraw), "http://www.wikidata.org/entity/")) AS ?methodlraw)
+        OPTIONAL {{ ?methodraw schema:description ?methoddraw_en . FILTER(LANG(?methoddraw_en) = "en") }}
+        OPTIONAL {{ ?methodraw schema:description ?methoddraw_mul . FILTER(LANG(?methoddraw_mul) = "mul") }}
+        BIND(COALESCE(?methoddraw_en, ?methoddraw_mul) AS ?methoddraw)
 
         BIND(COALESCE(?methodlraw, "No Label Provided!") AS ?methodl)
         BIND(COALESCE(?methoddraw, "No Description Provided!") AS ?methodd)
@@ -44,11 +45,12 @@ WHERE {{
             FILTER NOT EXISTS {{ ?instrumentraw wdt:P31 wd:Q17110744 }}
             BIND(replace(xsd:string(?instrumentraw),'http://www.wikidata.org/entity/','wikidata:') as ?instrument)
 
-            SERVICE wikibase:label {{
-                bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-                ?instrumentraw rdfs:label ?instrumentlraw .
-                ?instrumentraw schema:description ?instrumentdraw .
-            }}
+            OPTIONAL {{ ?instrumentraw rdfs:label ?instrumentlraw_en . FILTER(LANG(?instrumentlraw_en) = "en") }}
+            OPTIONAL {{ ?instrumentraw rdfs:label ?instrumentlraw_mul . FILTER(LANG(?instrumentlraw_mul) = "mul") }}
+            BIND(COALESCE(?instrumentlraw_en, ?instrumentlraw_mul, STRAFTER(STR(?instrumentraw), "http://www.wikidata.org/entity/")) AS ?instrumentlraw)
+            OPTIONAL {{ ?instrumentraw schema:description ?instrumentdraw_en . FILTER(LANG(?instrumentdraw_en) = "en") }}
+            OPTIONAL {{ ?instrumentraw schema:description ?instrumentdraw_mul . FILTER(LANG(?instrumentdraw_mul) = "mul") }}
+            BIND(COALESCE(?instrumentdraw_en, ?instrumentdraw_mul) AS ?instrumentdraw)
 
             BIND(COALESCE(?instrumentlraw, "No Label Provided!") AS ?instrumentl)
             BIND(COALESCE(?instrumentdraw, "No Description Provided!") AS ?instrumentd)
@@ -59,11 +61,12 @@ WHERE {{
             ?hw_methraw wdt:P31 wd:Q17110744.
             BIND(replace(xsd:string(?hw_methraw),'http://www.wikidata.org/entity/','wikidata:') as ?hardware_meth)
 
-            SERVICE wikibase:label {{
-                bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-                ?hw_methraw rdfs:label ?hw_methlraw .
-                ?hw_methraw schema:description ?hw_methdraw .
-            }}
+            OPTIONAL {{ ?hw_methraw rdfs:label ?hw_methlraw_en . FILTER(LANG(?hw_methlraw_en) = "en") }}
+            OPTIONAL {{ ?hw_methraw rdfs:label ?hw_methlraw_mul . FILTER(LANG(?hw_methlraw_mul) = "mul") }}
+            BIND(COALESCE(?hw_methlraw_en, ?hw_methlraw_mul, STRAFTER(STR(?hw_methraw), "http://www.wikidata.org/entity/")) AS ?hw_methlraw)
+            OPTIONAL {{ ?hw_methraw schema:description ?hw_methdraw_en . FILTER(LANG(?hw_methdraw_en) = "en") }}
+            OPTIONAL {{ ?hw_methraw schema:description ?hw_methdraw_mul . FILTER(LANG(?hw_methdraw_mul) = "mul") }}
+            BIND(COALESCE(?hw_methdraw_en, ?hw_methdraw_mul) AS ?hw_methdraw)
 
             BIND(COALESCE(?hw_methlraw, "No Label Provided!") AS ?hardwarel_meth)
             BIND(COALESCE(?hw_methdraw, "No Description Provided!") AS ?hardwared_meth)
@@ -104,22 +107,24 @@ WHERE {{
         ?softwareraw wdt:P31 wd:Q7397.
         BIND(replace(xsd:string(?algorithmraw),'http://www.wikidata.org/entity/','wikidata:') as ?algorithm)
 
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?algorithmraw rdfs:label ?algorithmlraw .
-            ?algorithmraw schema:description ?algorithmdraw .
-        }}
+        OPTIONAL {{ ?algorithmraw rdfs:label ?algorithmlraw_en . FILTER(LANG(?algorithmlraw_en) = "en") }}
+        OPTIONAL {{ ?algorithmraw rdfs:label ?algorithmlraw_mul . FILTER(LANG(?algorithmlraw_mul) = "mul") }}
+        BIND(COALESCE(?algorithmlraw_en, ?algorithmlraw_mul, STRAFTER(STR(?algorithmraw), "http://www.wikidata.org/entity/")) AS ?algorithmlraw)
+        OPTIONAL {{ ?algorithmraw schema:description ?algorithmdraw_en . FILTER(LANG(?algorithmdraw_en) = "en") }}
+        OPTIONAL {{ ?algorithmraw schema:description ?algorithmdraw_mul . FILTER(LANG(?algorithmdraw_mul) = "mul") }}
+        BIND(COALESCE(?algorithmdraw_en, ?algorithmdraw_mul) AS ?algorithmdraw)
 
         BIND(COALESCE(?algorithmlraw, "No Label Provided!") AS ?algorithml)
         BIND(COALESCE(?algorithmdraw, "No Description Provided!") AS ?algorithmd)
 
         BIND(replace(xsd:string(?softwareraw),'http://www.wikidata.org/entity/','wikidata:') as ?software)
 
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?softwareraw rdfs:label ?softwarelraw .
-            ?softwareraw schema:description ?softwaredraw .
-        }}
+        OPTIONAL {{ ?softwareraw rdfs:label ?softwarelraw_en . FILTER(LANG(?softwarelraw_en) = "en") }}
+        OPTIONAL {{ ?softwareraw rdfs:label ?softwarelraw_mul . FILTER(LANG(?softwarelraw_mul) = "mul") }}
+        BIND(COALESCE(?softwarelraw_en, ?softwarelraw_mul, STRAFTER(STR(?softwareraw), "http://www.wikidata.org/entity/")) AS ?softwarelraw)
+        OPTIONAL {{ ?softwareraw schema:description ?softwaredraw_en . FILTER(LANG(?softwaredraw_en) = "en") }}
+        OPTIONAL {{ ?softwareraw schema:description ?softwaredraw_mul . FILTER(LANG(?softwaredraw_mul) = "mul") }}
+        BIND(COALESCE(?softwaredraw_en, ?softwaredraw_mul) AS ?softwaredraw)
 
         BIND(COALESCE(?softwarelraw, "No Label Provided!") AS ?softwarel)
         BIND(COALESCE(?softwaredraw, "No Description Provided!") AS ?softwared)
@@ -129,11 +134,12 @@ WHERE {{
             ?hw_algraw wdt:P31 wd:Q17110744.
             BIND(replace(xsd:string(?hw_algraw),'http://www.wikidata.org/entity/','wikidata:') as ?hardware_alg)
 
-            SERVICE wikibase:label {{
-                bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-                ?hw_algraw rdfs:label ?hw_alglraw .
-                ?hw_algraw schema:description ?hw_algdraw .
-            }}
+            OPTIONAL {{ ?hw_algraw rdfs:label ?hw_alglraw_en . FILTER(LANG(?hw_alglraw_en) = "en") }}
+            OPTIONAL {{ ?hw_algraw rdfs:label ?hw_alglraw_mul . FILTER(LANG(?hw_alglraw_mul) = "mul") }}
+            BIND(COALESCE(?hw_alglraw_en, ?hw_alglraw_mul, STRAFTER(STR(?hw_algraw), "http://www.wikidata.org/entity/")) AS ?hw_alglraw)
+            OPTIONAL {{ ?hw_algraw schema:description ?hw_algdraw_en . FILTER(LANG(?hw_algdraw_en) = "en") }}
+            OPTIONAL {{ ?hw_algraw schema:description ?hw_algdraw_mul . FILTER(LANG(?hw_algdraw_mul) = "mul") }}
+            BIND(COALESCE(?hw_algdraw_en, ?hw_algdraw_mul) AS ?hw_algdraw)
 
             BIND(COALESCE(?hw_alglraw, "No Label Provided!") AS ?hardwarel_alg)
             BIND(COALESCE(?hw_algdraw, "No Description Provided!") AS ?hardwared_alg)
@@ -171,11 +177,12 @@ WHERE {{
         ?id wdt:P101 ?fieldraw.
         BIND(replace(xsd:string(?fieldraw),'http://www.wikidata.org/entity/','wikidata:') as ?field)
 
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?fieldraw rdfs:label ?fieldlraw .
-            ?fieldraw schema:description ?fielddraw .
-        }}
+        OPTIONAL {{ ?fieldraw rdfs:label ?fieldlraw_en . FILTER(LANG(?fieldlraw_en) = "en") }}
+        OPTIONAL {{ ?fieldraw rdfs:label ?fieldlraw_mul . FILTER(LANG(?fieldlraw_mul) = "mul") }}
+        BIND(COALESCE(?fieldlraw_en, ?fieldlraw_mul, STRAFTER(STR(?fieldraw), "http://www.wikidata.org/entity/")) AS ?fieldlraw)
+        OPTIONAL {{ ?fieldraw schema:description ?fielddraw_en . FILTER(LANG(?fielddraw_en) = "en") }}
+        OPTIONAL {{ ?fieldraw schema:description ?fielddraw_mul . FILTER(LANG(?fielddraw_mul) = "mul") }}
+        BIND(COALESCE(?fielddraw_en, ?fielddraw_mul) AS ?fielddraw)
 
         BIND(COALESCE(?fieldlraw, "No Label Provided!") AS ?fieldl)
         BIND(COALESCE(?fielddraw, "No Description Provided!") AS ?fieldd)
@@ -190,11 +197,12 @@ WHERE {{
             wd:Q1298668 wd:Q265158 wd:Q788790 wd:Q1724915
         }}
         BIND(REPLACE(STR(?pubraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?pub)
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?pubraw rdfs:label ?publraw .
-            ?pubraw schema:description ?pubdraw .
-        }}
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_en . FILTER(LANG(?publraw_en) = "en") }}
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER(LANG(?publraw_mul) = "mul") }}
+        BIND(COALESCE(?publraw_en, ?publraw_mul, STRAFTER(STR(?pubraw), "http://www.wikidata.org/entity/")) AS ?publraw)
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_en . FILTER(LANG(?pubdraw_en) = "en") }}
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_mul . FILTER(LANG(?pubdraw_mul) = "mul") }}
+        BIND(COALESCE(?pubdraw_en, ?pubdraw_mul) AS ?pubdraw)
         BIND(COALESCE(?publraw, "No Label Provided!") AS ?publ)
         BIND(COALESCE(?pubdraw, "No Description Provided!") AS ?pubd)
     }}

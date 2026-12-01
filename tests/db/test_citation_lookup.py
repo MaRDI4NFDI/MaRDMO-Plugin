@@ -15,6 +15,8 @@ DIJKSTRA = '10.1007/BF01386390'                 # on the portal and on Wikidata
 SEG1D = '10.21105/JOSS.02404'                   # on Wikidata, not on the portal
 NEW = '10.21105/JOSS.08200'                     # a JOSS article of 2025: only Crossref and doi.org
 NOWHERE = '10.9999/MARDMO.TESTS.NOWHERE'
+# A chapter on Wikidata (Q104436429), in its main graph, not in the graph of scholarly articles (#228)
+CHAPTER = '10.2973/ODP.PROC.SR.199.202.2005'
 
 
 @pytest.fixture(autouse=True)
@@ -37,6 +39,21 @@ def test_a_publication_on_wikidata():
     citations = get_citation(SEG1D)
     assert known(citations) == ['wikidata']
     assert best_citation(citations).id == 'wikidata:Q106245557'
+
+
+def test_a_publication_in_wikidatas_main_graph():
+    citations = get_citation(CHAPTER)
+    assert 'wikidata' in known(citations)
+    citation = citations['wikidata']
+    assert citation.id == 'wikidata:Q104436429' and citation.entrytype == 'chapter'
+    assert citation.label.startswith('Silicoflagellates Recovered from the Deep Sea')
+
+
+def test_wikidatas_labels_are_read_without_the_label_service():
+    '''Entry type and journal have their labels (#228: the label service gave none on v2).'''
+    citation = get_citation(SEG1D)['wikidata']
+    assert citation.entrytype == 'scholarly article'
+    assert [journal.label for journal in citation.journal] == ['Journal of Open Source Software']
 
 
 def test_a_publication_only_crossref_and_doi_org_know():

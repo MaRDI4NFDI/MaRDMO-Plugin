@@ -20,11 +20,12 @@ WHERE {{
         ?modelraw wdt:P31 wd:Q220298.
         BIND(REPLACE(STR(?modelraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?model)
 
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?modelraw rdfs:label ?modellraw .
-            ?modelraw schema:description ?modeldraw .
-        }}
+        OPTIONAL {{ ?modelraw rdfs:label ?modellraw_en . FILTER(LANG(?modellraw_en) = "en") }}
+        OPTIONAL {{ ?modelraw rdfs:label ?modellraw_mul . FILTER(LANG(?modellraw_mul) = "mul") }}
+        BIND(COALESCE(?modellraw_en, ?modellraw_mul, STRAFTER(STR(?modelraw), "http://www.wikidata.org/entity/")) AS ?modellraw)
+        OPTIONAL {{ ?modelraw schema:description ?modeldraw_en . FILTER(LANG(?modeldraw_en) = "en") }}
+        OPTIONAL {{ ?modelraw schema:description ?modeldraw_mul . FILTER(LANG(?modeldraw_mul) = "mul") }}
+        BIND(COALESCE(?modeldraw_en, ?modeldraw_mul) AS ?modeldraw)
 
         BIND(COALESCE(?modellraw, "No Label Provided!") AS ?modell)
         BIND(COALESCE(?modeldraw, "No Description Provided!") AS ?modeld)
@@ -33,11 +34,12 @@ WHERE {{
             ?stmt_model pq:P1535 ?taskraw.
             BIND(REPLACE(STR(?taskraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?task)
 
-            SERVICE wikibase:label {{
-                bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-                ?taskraw rdfs:label ?tasklraw .
-                ?taskraw schema:description ?taskdraw .
-            }}
+            OPTIONAL {{ ?taskraw rdfs:label ?tasklraw_en . FILTER(LANG(?tasklraw_en) = "en") }}
+            OPTIONAL {{ ?taskraw rdfs:label ?tasklraw_mul . FILTER(LANG(?tasklraw_mul) = "mul") }}
+            BIND(COALESCE(?tasklraw_en, ?tasklraw_mul, STRAFTER(STR(?taskraw), "http://www.wikidata.org/entity/")) AS ?tasklraw)
+            OPTIONAL {{ ?taskraw schema:description ?taskdraw_en . FILTER(LANG(?taskdraw_en) = "en") }}
+            OPTIONAL {{ ?taskraw schema:description ?taskdraw_mul . FILTER(LANG(?taskdraw_mul) = "mul") }}
+            BIND(COALESCE(?taskdraw_en, ?taskdraw_mul) AS ?taskdraw)
 
             BIND(COALESCE(?tasklraw, "No Label Provided!") AS ?taskl)
             BIND(COALESCE(?taskdraw, "No Description Provided!") AS ?taskd)
@@ -49,11 +51,12 @@ WHERE {{
         ?stmt_ps ps:P4330 ?psraw.
         BIND(REPLACE(STR(?psraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?ps)
 
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?psraw rdfs:label ?pslraw .
-            ?psraw schema:description ?psdraw .
-        }}
+        OPTIONAL {{ ?psraw rdfs:label ?pslraw_en . FILTER(LANG(?pslraw_en) = "en") }}
+        OPTIONAL {{ ?psraw rdfs:label ?pslraw_mul . FILTER(LANG(?pslraw_mul) = "mul") }}
+        BIND(COALESCE(?pslraw_en, ?pslraw_mul, STRAFTER(STR(?psraw), "http://www.wikidata.org/entity/")) AS ?pslraw)
+        OPTIONAL {{ ?psraw schema:description ?psdraw_en . FILTER(LANG(?psdraw_en) = "en") }}
+        OPTIONAL {{ ?psraw schema:description ?psdraw_mul . FILTER(LANG(?psdraw_mul) = "mul") }}
+        BIND(COALESCE(?psdraw_en, ?psdraw_mul) AS ?psdraw)
 
         BIND(COALESCE(?pslraw, "No Label Provided!") AS ?psl)
         BIND(COALESCE(?psdraw, "No Description Provided!") AS ?psd)
@@ -65,11 +68,12 @@ WHERE {{
         ?conwraw wdt:P31 wd:Q115682347.
         BIND(REPLACE(STR(?conwraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?conw)
 
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?conwraw rdfs:label ?conwlraw .
-            ?conwraw schema:description ?conwdraw .
-        }}
+        OPTIONAL {{ ?conwraw rdfs:label ?conwlraw_en . FILTER(LANG(?conwlraw_en) = "en") }}
+        OPTIONAL {{ ?conwraw rdfs:label ?conwlraw_mul . FILTER(LANG(?conwlraw_mul) = "mul") }}
+        BIND(COALESCE(?conwlraw_en, ?conwlraw_mul, STRAFTER(STR(?conwraw), "http://www.wikidata.org/entity/")) AS ?conwlraw)
+        OPTIONAL {{ ?conwraw schema:description ?conwdraw_en . FILTER(LANG(?conwdraw_en) = "en") }}
+        OPTIONAL {{ ?conwraw schema:description ?conwdraw_mul . FILTER(LANG(?conwdraw_mul) = "mul") }}
+        BIND(COALESCE(?conwdraw_en, ?conwdraw_mul) AS ?conwdraw)
 
         BIND(COALESCE(?conwlraw, "No Label Provided!") AS ?conwl)
         BIND(COALESCE(?conwdraw, "No Description Provided!") AS ?conwd)
@@ -81,11 +85,12 @@ WHERE {{
         ?coniwraw wdt:P31 wd:Q115682347.
         BIND(REPLACE(STR(?coniwraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?coniw)
 
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?coniwraw rdfs:label ?coniwlraw .
-            ?coniwraw schema:description ?coniwdraw .
-        }}
+        OPTIONAL {{ ?coniwraw rdfs:label ?coniwlraw_en . FILTER(LANG(?coniwlraw_en) = "en") }}
+        OPTIONAL {{ ?coniwraw rdfs:label ?coniwlraw_mul . FILTER(LANG(?coniwlraw_mul) = "mul") }}
+        BIND(COALESCE(?coniwlraw_en, ?coniwlraw_mul, STRAFTER(STR(?coniwraw), "http://www.wikidata.org/entity/")) AS ?coniwlraw)
+        OPTIONAL {{ ?coniwraw schema:description ?coniwdraw_en . FILTER(LANG(?coniwdraw_en) = "en") }}
+        OPTIONAL {{ ?coniwraw schema:description ?coniwdraw_mul . FILTER(LANG(?coniwdraw_mul) = "mul") }}
+        BIND(COALESCE(?coniwdraw_en, ?coniwdraw_mul) AS ?coniwdraw)
 
         BIND(COALESCE(?coniwlraw, "No Label Provided!") AS ?coniwl)
         BIND(COALESCE(?coniwdraw, "No Description Provided!") AS ?coniwd)
@@ -100,11 +105,12 @@ WHERE {{
             wd:Q1298668 wd:Q265158 wd:Q788790 wd:Q1724915
         }}
         BIND(REPLACE(STR(?pubraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?pub)
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?pubraw rdfs:label ?publraw .
-            ?pubraw schema:description ?pubdraw .
-        }}
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_en . FILTER(LANG(?publraw_en) = "en") }}
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER(LANG(?publraw_mul) = "mul") }}
+        BIND(COALESCE(?publraw_en, ?publraw_mul, STRAFTER(STR(?pubraw), "http://www.wikidata.org/entity/")) AS ?publraw)
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_en . FILTER(LANG(?pubdraw_en) = "en") }}
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_mul . FILTER(LANG(?pubdraw_mul) = "mul") }}
+        BIND(COALESCE(?pubdraw_en, ?pubdraw_mul) AS ?pubdraw)
         BIND(COALESCE(?publraw, "No Label Provided!") AS ?publ)
         BIND(COALESCE(?pubdraw, "No Description Provided!") AS ?pubd)
     }}

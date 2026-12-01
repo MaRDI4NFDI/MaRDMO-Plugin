@@ -11,79 +11,14 @@ WHERE {{
                     ?issue ?page ?reference
     WHERE {{
 
-      SERVICE wdsubgraph:scholarly_articles {{
-
-        ?idraw wdt:P356 {0}.
-        BIND(CONCAT("wikidata:", STRAFTER(STR(?idraw), STR(wd:))) AS ?id)
-
-        ?idraw wdt:P356 ?reference.
-
-        OPTIONAL {{
-          ?idraw rdfs:label ?labelraw_en.
-          FILTER (lang(?labelraw_en) = 'en')
-        }}
-        OPTIONAL {{
-          ?idraw rdfs:label ?labelraw_mul.
-          FILTER (lang(?labelraw_mul) = 'mul')
-        }}
-        BIND(COALESCE(?labelraw_en, ?labelraw_mul, "No Label Provided!") As ?label)
-
-        OPTIONAL {{
-          ?idraw schema:description ?descriptionraw_en.
-          FILTER (lang(?descriptionraw_en) = 'en')
-        }}
-        OPTIONAL {{
-          ?idraw schema:description ?descriptionraw_mul.
-          FILTER (lang(?descriptionraw_mul) = 'mul')
-        }}
-        BIND(COALESCE(?descriptionraw_en, ?descriptionraw_mul, "No Description Provided!") As ?description)
-        
-        OPTIONAL {{
-          ?idraw (wdt:P50 | wdt:P2093) ?authorraw.
-        }}
-        BIND(COALESCE(?authorraw, "") As ?author)
-        BIND(IF(CONTAINS(STR(?authorraw), STR(wd:)), CONCAT("wikidata:", STRAFTER(STR(?authorraw), STR(wd:))), "") AS ?author_id)
-        
-        OPTIONAL {{
-          ?idraw wdt:P31 ?entrytyperaw.
-        }}
-        BIND(COALESCE(?entrytyperaw, "") As ?entrytype)
-        
-        OPTIONAL {{
-          ?idraw wdt:P1433 ?journalraw.
-        }}
-        BIND(COALESCE(?journalraw, "") As ?journal)
-        BIND(CONCAT("wikidata:", STRAFTER(STR(?journalraw), STR(wd:))) AS ?journal_id)
-        
-        OPTIONAL {{
-          ?idraw wdt:P407 ?languageraw.
-        }}
-        BIND(COALESCE(?languageraw, "") As ?language)
-        
-        OPTIONAL {{
-          ?idraw wdt:P1476 ?titleraw.
-        }}
-        BIND(?titleraw As ?title)
-
-        OPTIONAL {{
-          ?idraw wdt:P577 ?dateraw.
-        }}
-        BIND(?dateraw As ?date)
-
-        OPTIONAL {{
-          ?idraw wdt:P478 ?volumeraw.
-        }}
-        BIND(?volumeraw As ?volume)
-
-        OPTIONAL {{
-          ?idraw wdt:P433 ?issueraw.
-        }}
-        BIND(?issueraw As ?issue)
-
-        OPTIONAL {{
-          ?idraw wdt:P304 ?pageraw.
-        }}
-        BIND(?pageraw As ?page)
+      # A publication is in the graph of scholarly articles or in the main graph (books,
+      # chapters, preprints of some servers; #228): both are asked
+      {{ SERVICE <{scholarly}> {{
+{article}
+      }} }}
+      UNION
+      {{
+{article}
       }}
     }}
   }}
@@ -122,39 +57,34 @@ WHERE {{
      
     BIND(CONCAT(?author_id, " <|> ", ?authorlabel, " <|> ", ?authordescription, " <|> ", ?authororcid, " <|> ", ?authorzbmathid, " <|> ", ?authorwikidataid) AS ?authorInfo)
 
-    OPTIONAL {{
-      FILTER( BOUND(?entrytype) && isIRI(?entrytype) )
-      SERVICE wikibase:label {{ 
-        bd:serviceParam wikibase:language "en,mul". 
-        ?entrytype rdfs:label ?entrytypelabelraw.
-      }}
-      BIND(COALESCE(?entrytypelabelraw, "No Label Provided!") AS ?entrytypelabel)
-    }}
+    # The labels of entry type, journal and language: only of items (an empty value has none);
+    # without a label in English or "mul" the QID, as the label service gave it
+    OPTIONAL {{ ?entrytype rdfs:label ?entrytypelabel_en . FILTER(LANG(?entrytypelabel_en) = "en") }}
+    OPTIONAL {{ ?entrytype rdfs:label ?entrytypelabel_mul . FILTER(LANG(?entrytypelabel_mul) = "mul") }}
+    BIND(IF(isIRI(?entrytype), COALESCE(?entrytypelabel_en, ?entrytypelabel_mul,
+                                        STRAFTER(STR(?entrytype), "http://www.wikidata.org/entity/")), ?none)
+         AS ?entrytypelabel)
 
-    OPTIONAL {{
-      FILTER( BOUND(?journal) && isIRI(?journal) )
-      SERVICE wikibase:label {{ 
-        bd:serviceParam wikibase:language "en,mul". 
-        ?journal rdfs:label ?journallabelraw.
-        ?journal schema:description ?journaldescriptionraw.
-      }}
-      BIND(COALESCE(?journallabelraw, "No Label Provided!") AS ?journallabel)
-      BIND(COALESCE(?journaldescriptionraw, "No Description Provided!") AS ?journaldescription)
-    }}
+    OPTIONAL {{ ?journal rdfs:label ?journallabel_en . FILTER(LANG(?journallabel_en) = "en") }}
+    OPTIONAL {{ ?journal rdfs:label ?journallabel_mul . FILTER(LANG(?journallabel_mul) = "mul") }}
+    OPTIONAL {{ ?journal schema:description ?journaldescription_en . FILTER(LANG(?journaldescription_en) = "en") }}
+    OPTIONAL {{ ?journal schema:description ?journaldescription_mul . FILTER(LANG(?journaldescription_mul) = "mul") }}
+    BIND(IF(isIRI(?journal), COALESCE(?journallabel_en, ?journallabel_mul,
+                                      STRAFTER(STR(?journal), "http://www.wikidata.org/entity/")), ?none)
+         AS ?journallabel)
+    BIND(IF(isIRI(?journal), COALESCE(?journaldescription_en, ?journaldescription_mul, "No Description Provided!"), ?none)
+         AS ?journaldescription)
 
     OPTIONAL {{
       ?journal wdt:P236 ?journalissn.
-    }}  
-  
-    BIND(concat(?journal_id, " <|> ", ?journallabel, " <|> ", ?journaldescription, " <|> ", ?journalissn) AS ?journalInfo)
-  
-  OPTIONAL {{
-      FILTER( BOUND(?language) && isIRI(?language) )
-      SERVICE wikibase:label {{ 
-        bd:serviceParam wikibase:language "en,mul". 
-        ?language rdfs:label ?languagelabelraw.
-      }}
-      BIND(COALESCE(?languagelabelraw, "No Label Provided!") AS ?languagelabel)
     }}
+
+    BIND(concat(?journal_id, " <|> ", ?journallabel, " <|> ", ?journaldescription, " <|> ", ?journalissn) AS ?journalInfo)
+
+    OPTIONAL {{ ?language rdfs:label ?languagelabel_en . FILTER(LANG(?languagelabel_en) = "en") }}
+    OPTIONAL {{ ?language rdfs:label ?languagelabel_mul . FILTER(LANG(?languagelabel_mul) = "mul") }}
+    BIND(IF(isIRI(?language), COALESCE(?languagelabel_en, ?languagelabel_mul,
+                                       STRAFTER(STR(?language), "http://www.wikidata.org/entity/")), ?none)
+         AS ?languagelabel)
 }}
 GROUP BY ?id ?label ?description ?entrytypelabel ?journalInfo ?title ?date ?volume ?issue ?page ?reference ?languagelabel
