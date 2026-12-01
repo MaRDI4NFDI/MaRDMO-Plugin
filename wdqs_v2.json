@@ -1,0 +1,931 @@
+{
+ "fill": {
+  "model/queries/model_wikidata.sparql": {
+   "kind": "mathematical model",
+   "qids": [
+    "Q8285466",
+    "Q25183773",
+    "Q50403934",
+    "Q30714747",
+    "Q30737638",
+    "Q39418761",
+    "Q8114984",
+    "Q104843743",
+    "Q8422734",
+    "Q135113712",
+    "Q7655837",
+    "Q116492338",
+    "Q113550189",
+    "Q65748653",
+    "Q8586069",
+    "Q62945029",
+    "Q115435202",
+    "Q55957653",
+    "Q25308378",
+    "Q8421257"
+   ]
+  },
+  "model/queries/model-basics_wikidata.sparql": {
+   "kind": "mathematical model",
+   "qids": [
+    "Q116965609",
+    "Q30714747",
+    "Q8421257",
+    "Q135113712",
+    "Q8285466",
+    "Q116001199",
+    "Q6281709",
+    "Q65690151",
+    "Q27975193",
+    "Q65230600",
+    "Q8577780",
+    "Q65748653",
+    "Q41799085",
+    "Q135113960",
+    "Q438833",
+    "Q25074794",
+    "Q62945029",
+    "Q15253077",
+    "Q7063162",
+    "Q30737638"
+   ]
+  },
+  "model/queries/formulation_wikidata.sparql": {
+   "kind": "formula",
+   "qids": [
+    "Q137806359",
+    "Q22441443",
+    "Q21951931",
+    "Q21939614",
+    "Q23885586",
+    "Q1798287",
+    "Q22544905",
+    "Q22668548",
+    "Q115551161",
+    "Q21373614",
+    "Q130233152",
+    "Q1754002",
+    "Q24664981",
+    "Q24662151",
+    "Q21970473",
+    "Q24663033",
+    "Q18653343",
+    "Q1376201",
+    "Q108544573",
+    "Q140187659"
+   ]
+  },
+  "model/queries/formulation-basics_wikidata.sparql": {
+   "kind": "formula",
+   "qids": [
+    "Q22441443",
+    "Q11826766",
+    "Q115551161",
+    "Q24004469",
+    "Q24664340",
+    "Q21951931",
+    "Q137706900",
+    "Q18653343",
+    "Q140187659",
+    "Q140002826",
+    "Q117209243",
+    "Q21156119",
+    "Q123024119",
+    "Q24663800",
+    "Q100271150",
+    "Q109476271",
+    "Q22668548",
+    "Q108404678",
+    "Q105697875",
+    "Q139803301"
+   ]
+  },
+  "model/queries/quantity_wikidata.sparql": {
+   "kind": "quantity",
+   "qids": [
+    "L1506268",
+    "L317655",
+    "L31101",
+    "L296429",
+    "L1357366",
+    "Q100745863",
+    "L60297",
+    "L923374",
+    "L82657",
+    "L1490460",
+    "L1348646",
+    "L1473890",
+    "L1474668",
+    "L1316894-S2",
+    "L1333799",
+    "L310542",
+    "L37082",
+    "L1552833",
+    "L254160",
+    "L321915"
+   ]
+  },
+  "model/queries/field_wikidata.sparql": {
+   "kind": "academic discipline",
+   "qids": [
+    "Q106973117",
+    "Q105767891",
+    "Q104869787",
+    "Q106660667",
+    "Q104033900",
+    "Q106972639",
+    "Q106153046",
+    "Q106086850",
+    "Q106969361",
+    "Q1029781",
+    "Q106972371",
+    "Q105570",
+    "Q106413512",
+    "Q106972150",
+    "Q104445104",
+    "Q1055771",
+    "Q104842446",
+    "Q10504412",
+    "Q101553320",
+    "Q106972378"
+   ]
+  },
+  "model/queries/task_wikidata.sparql": {
+   "kind": "algorithmic task",
+   "qids": [
+    "Q4391830",
+    "Q6865438",
+    "Q16530724",
+    "Q2152221",
+    "Q820272",
+    "Q137360967",
+    "Q25304458",
+    "Q25112459",
+    "Q3342988",
+    "Q5139803",
+    "Q67130215",
+    "Q974071",
+    "Q3343404",
+    "Q538985",
+    "Q477458",
+    "Q1936797",
+    "Q7833062",
+    "Q1361537",
+    "Q67123908",
+    "Q28038508"
+   ]
+  },
+  "model/queries/task-basics_wikidata.sparql": {
+   "kind": "algorithmic task",
+   "qids": [
+    "Q130621746",
+    "Q362172",
+    "Q92492570",
+    "Q106492980",
+    "Q25112459",
+    "Q6795886",
+    "Q6865438",
+    "Q4050885",
+    "Q5470340",
+    "Q28038508",
+    "Q106623612",
+    "Q5139803",
+    "Q1370313",
+    "Q1092835",
+    "Q1936797",
+    "Q25304458",
+    "Q43371911",
+    "Q16002310",
+    "Q117457993",
+    "Q112661351"
+   ]
+  },
+  "model/queries/problem_wikidata.sparql": {
+   "kind": "algorithmic task",
+   "qids": [
+    "Q92492570",
+    "Q106522121",
+    "Q43371911",
+    "Q138297318",
+    "Q7833062",
+    "Q820272",
+    "Q5470340",
+    "Q477458",
+    "Q1936797",
+    "Q47497571",
+    "Q106623612",
+    "Q2585642",
+    "Q25416569",
+    "Q974071",
+    "Q4050885",
+    "Q5157385",
+    "Q5358843",
+    "Q1361537",
+    "Q3738036",
+    "Q112661351"
+   ]
+  },
+  "model/queries/problem-basics_wikidata.sparql": {
+   "kind": "algorithmic task",
+   "qids": [
+    "Q1092835",
+    "Q130621746",
+    "Q622741",
+    "Q25416569",
+    "Q2152221",
+    "Q4391830",
+    "Q16002310",
+    "Q1936797",
+    "Q106623612",
+    "Q65073348",
+    "Q477458",
+    "Q5358843",
+    "Q137360967",
+    "Q1361537",
+    "Q17222386",
+    "Q6027240",
+    "Q43371911",
+    "Q5470340",
+    "Q25112459",
+    "Q117457993"
+   ]
+  },
+  "algorithm/queries/problem_wikidata.sparql": {
+   "kind": "algorithmic task",
+   "qids": [
+    "Q25416569",
+    "Q137360967",
+    "Q65073348",
+    "Q5139803",
+    "Q106492980",
+    "Q7833062",
+    "Q4820431",
+    "Q5157385",
+    "Q3343404",
+    "Q28401129",
+    "Q25112459",
+    "Q43371911",
+    "Q1361537",
+    "Q622741",
+    "Q4050885",
+    "Q106522121",
+    "Q1370313",
+    "Q1966547",
+    "Q65088751",
+    "Q130621746"
+   ]
+  },
+  "algorithm/queries/benchmark_wikidata.sparql": {
+   "kind": "benchmark",
+   "qids": [
+    "Q139618367",
+    "Q140705967",
+    "Q140706026",
+    "Q141668942",
+    "Q140620374",
+    "Q7671105",
+    "Q608140",
+    "Q140705984",
+    "Q140705959",
+    "Q64711428",
+    "Q123721276",
+    "Q124078061",
+    "Q140705976",
+    "Q130436116",
+    "Q140635430",
+    "Q683516",
+    "Q140705963",
+    "Q140705956",
+    "Q130422900",
+    "Q11187640"
+   ]
+  },
+  "components/fill/queries/algorithm_wikidata.sparql": {
+   "kind": "algorithm",
+   "qids": [
+    "Q6495249",
+    "Q135016628",
+    "Q69653744",
+    "Q30504331",
+    "Q307521",
+    "Q1819156",
+    "Q4839710",
+    "Q4918918",
+    "Q230848",
+    "Q1151499",
+    "Q3289761",
+    "Q5295939",
+    "Q134479201",
+    "Q3237218",
+    "Q105205658",
+    "Q123203844",
+    "Q128801793",
+    "Q2296113",
+    "Q141095428",
+    "Q7880465"
+   ]
+  },
+  "components/fill/queries/software_wikidata.sparql": {
+   "kind": "software",
+   "qids": [
+    "Q106384218",
+    "Q105104455",
+    "Q1052150",
+    "Q1046390",
+    "Q101251038",
+    "Q105955045",
+    "Q106596604",
+    "Q106597537",
+    "Q1065372",
+    "Q104891444",
+    "Q105760822",
+    "Q106574784",
+    "Q105280680",
+    "Q106358782",
+    "Q102315074",
+    "Q106335475",
+    "Q104803288",
+    "Q100865692",
+    "Q105477287",
+    "Q104858400"
+   ]
+  },
+  "workflow/queries/cpu_wikidata.sparql": {
+   "kind": "CPU model",
+   "qids": [
+    "Q123607143",
+    "Q1889761",
+    "Q124258755",
+    "Q86458098",
+    "Q80953877",
+    "Q111914076",
+    "Q1324028",
+    "Q41544411",
+    "Q85219006",
+    "Q9163253",
+    "Q97482625",
+    "Q124282643",
+    "Q124260627",
+    "Q86676886",
+    "Q1756751",
+    "Q124258788",
+    "Q130270723",
+    "Q66763849",
+    "Q2143305",
+    "Q767710"
+   ]
+  },
+  "workflow/queries/hardware_wikidata.sparql": {
+   "kind": "computer hardware",
+   "qids": [
+    "Q132668801",
+    "Q69958564",
+    "Q115259666",
+    "Q131390031",
+    "Q69656702",
+    "Q65951925",
+    "Q69784714",
+    "Q132935546",
+    "Q47537929",
+    "Q70091849",
+    "Q70320392",
+    "Q69618660",
+    "Q69987866",
+    "Q69635549",
+    "Q69661112",
+    "Q112679112",
+    "Q134236866",
+    "Q29167901",
+    "Q134176962",
+    "Q70106356"
+   ]
+  },
+  "workflow/queries/data_set_wikidata.sparql": {
+   "kind": "data set",
+   "qids": [
+    "Q101111715",
+    "Q105698794",
+    "Q104589611",
+    "Q106273975",
+    "Q102338611",
+    "Q105757101",
+    "Q100486345",
+    "Q105535359",
+    "Q101499695",
+    "Q105003122",
+    "Q104842974",
+    "Q106690092",
+    "Q101030126",
+    "Q104882791",
+    "Q106195427",
+    "Q100269377",
+    "Q103238238",
+    "Q102229301",
+    "Q100387618",
+    "Q103706391"
+   ]
+  },
+  "workflow/queries/process_step_wikidata.sparql": {
+   "kind": "method",
+   "qids": [
+    "Q21761670",
+    "Q123127180",
+    "Q138697965",
+    "Q1158783",
+    "Q104212926",
+    "Q21761607",
+    "Q21761523",
+    "Q21761809",
+    "Q73484497",
+    "Q21761650",
+    "Q21761865",
+    "Q21761853",
+    "Q131703388",
+    "Q126317957",
+    "Q6826456",
+    "Q247562",
+    "Q41781962",
+    "Q138682372",
+    "Q21761761",
+    "Q2145881"
+   ]
+  },
+  "workflow/queries/workflow_wikidata.sparql": {
+   "kind": "research workflow",
+   "qids": [
+    "Q115706422"
+   ]
+  }
+ },
+ "dois": [
+  {
+   "doi": "10.1080/08941920.2010.512359",
+   "qid": "Q129168418",
+   "group": "#219 doi new",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1371/journal.pone.0073436",
+   "qid": "Q34984438",
+   "group": "#219 doi",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1016/0049-3848(92)90076-m",
+   "qid": "Q67585249",
+   "group": "#219 doi middle",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1093/oxfordjournals.epirev.a036186",
+   "qid": "Q40923322",
+   "group": "#219 doi",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1371/journal.pone.0009198",
+   "qid": "Q33532620",
+   "group": "#219 doi",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.3109/03630268408991712",
+   "qid": "Q70589997",
+   "group": "#219 doi old",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.21105/joss.02404",
+   "qid": "Q106245557",
+   "group": "#219 doi",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1371/journal.pone.0005737",
+   "qid": "Q33455580",
+   "group": "#219 doi",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1002/ps.3912",
+   "qid": "Q42001571",
+   "group": "#219 doi new",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1371/journal.pone.0106008",
+   "qid": "Q34097631",
+   "group": "#219 doi",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.21105/joss.05430",
+   "qid": "Q140788564",
+   "group": "#219 doi new",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1007/s00253-009-2156-8",
+   "qid": "Q34996641",
+   "group": "#219 doi middle",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1007/s00221-020-05854-3",
+   "qid": "Q96617028",
+   "group": "#219 doi new",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1007/s10863-011-9402-3",
+   "qid": "Q82909788",
+   "group": "#219 doi new",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1086/128002",
+   "qid": "Q66617006",
+   "group": "#219 doi old",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1006/brcg.1993.1038",
+   "qid": "Q30537818",
+   "group": "#219 doi middle",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.21105/joss.05789",
+   "qid": "Q140788664",
+   "group": "#219 doi new",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1016/j.bmc.2004.01.012",
+   "qid": "Q47957809",
+   "group": "#219 doi middle",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.21105/joss.04904",
+   "qid": "Q140788642",
+   "group": "#219 doi new",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.26434/chemrxiv-2024-d4jbl",
+   "qid": "Q136988552",
+   "group": "#219 doi",
+   "citation": "crossref"
+  },
+  {
+   "doi": "10.1371/journal.pone.0026358",
+   "qid": "Q21089923",
+   "group": "#219 doi",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1071/mr04006",
+   "qid": "Q91087914",
+   "group": "#219 doi middle",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1038/207245a0",
+   "qid": "Q58974384",
+   "group": "#219 doi",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1038/211753b0",
+   "qid": "Q58997315",
+   "group": "#219 doi",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1371/journal.pone.0088329",
+   "qid": "Q15726132",
+   "group": "#219 doi",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1007/bf02646414",
+   "qid": "Q126253540",
+   "group": "#219 doi old",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1038/224600a0",
+   "qid": "Q36535159",
+   "group": "#219 doi",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1007/s00115-002-1342-z",
+   "qid": "Q52375100",
+   "group": "#219 doi middle",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1371/journal.pone.0089423",
+   "qid": "Q35107289",
+   "group": "#219 doi",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1080/000368499323229",
+   "qid": "Q77143703",
+   "group": "#219 doi middle",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1515/med-2015-0035",
+   "qid": "Q53753757",
+   "group": "#219 doi new",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1007/bf00048890",
+   "qid": "Q124969681",
+   "group": "#219 doi old",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1016/s0031-9422(00)81147-4",
+   "qid": "Q110193456",
+   "group": "#219 doi old",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1016/0090-1229(82)90119-2",
+   "qid": "Q70252722",
+   "group": "#219 doi old",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.1002/1097-0142(197612)38:6<2548::aid-cncr2820380644>3.0.co;2-y",
+   "qid": "Q66861470",
+   "group": "#219 doi old",
+   "citation": "wikidata"
+  },
+  {
+   "doi": "10.2973/ODP.PROC.SR.199.202.2005",
+   "qid": "Q104436429",
+   "group": "other publication Q1980247"
+  },
+  {
+   "doi": "10.1163/9789004202894_012",
+   "qid": "Q104455403",
+   "group": "other publication Q1980247"
+  },
+  {
+   "doi": "10.26686/WGTN.17009315",
+   "qid": "Q111966126",
+   "group": "other publication Q187685"
+  },
+  {
+   "doi": "10.26686/WGTN.16985062",
+   "qid": "Q111966123",
+   "group": "other publication Q187685"
+  },
+  {
+   "doi": "10.26686/WGTN.17009300",
+   "qid": "Q111966122",
+   "group": "other publication Q187685"
+  },
+  {
+   "doi": "10.2973/ODP.PROC.SR.162.001.1999",
+   "qid": "Q104119465",
+   "group": "other publication Q1980247"
+  },
+  {
+   "doi": "10.1163/9789004202894_013",
+   "qid": "Q104455404",
+   "group": "other publication Q1980247"
+  },
+  {
+   "doi": "10.26686/WGTN.16945555",
+   "qid": "Q111966117",
+   "group": "other publication Q187685"
+  },
+  {
+   "doi": "10.2973/ODP.PROC.SR.120.177.1992",
+   "qid": "Q104115395",
+   "group": "other publication Q1980247"
+  },
+  {
+   "doi": "10.2973/ODP.PROC.SR.145.107.1995",
+   "qid": "Q104115649",
+   "group": "other publication Q1980247"
+  },
+  {
+   "doi": "10.26021/7462",
+   "qid": "Q111964678",
+   "group": "other publication Q187685"
+  },
+  {
+   "doi": "10.26686/WGTN.17009312",
+   "qid": "Q111966124",
+   "group": "other publication Q187685"
+  },
+  {
+   "doi": "10.26686/WGTN.16958581",
+   "qid": "Q111966099",
+   "group": "other publication Q187685"
+  },
+  {
+   "doi": "10.2973/ODP.PROC.SR.123.170.1992",
+   "qid": "Q104117655",
+   "group": "other publication Q1980247"
+  },
+  {
+   "doi": "10.26686/WGTN.16922668",
+   "qid": "Q111966132",
+   "group": "other publication Q187685"
+  }
+ ],
+ "terms": {
+  "mathematical model": [
+   "Category:Water",
+   "Category:Patriciders",
+   "Fay-Herriot",
+   "Category:1956",
+   "Category:Tribune",
+   "Category:Persian",
+   "fire",
+   "alternating",
+   "Category:1863",
+   "Category:1820s"
+  ],
+  "formula": [
+   "Burstock",
+   "A-Division",
+   "Stigler's",
+   "Miss",
+   "Ditchingham",
+   "Callophrys",
+   "Hou",
+   "Centre",
+   "Alsager",
+   "Jagungal"
+  ],
+  "quantity": [
+   "migrant",
+   "candy",
+   "adenovirus",
+   "economic",
+   "observational",
+   "swimming",
+   "3315·2^1605530",
+   "hazmat",
+   "marksman",
+   "SIM"
+  ],
+  "kind of quantity": [
+   "standing",
+   "overexpression",
+   "metalworking",
+   "handsome",
+   "miniskirt",
+   "goalpost",
+   "hillcrest",
+   "co-founder",
+   "razor",
+   "position"
+  ],
+  "academic discipline": [
+   "Suriname",
+   "Some",
+   "Lithuania",
+   "homiletics",
+   "Viva!",
+   "tea",
+   "Netherlands",
+   "Yugoslavia",
+   "Poster",
+   "Stone"
+  ],
+  "computational task": [],
+  "algorithm": [
+   "IOTA",
+   "4-3-1-2",
+   "RootStock",
+   "Swin",
+   "Sardinas–Patterson",
+   "Password",
+   "Wheel",
+   "Particle-in-cell",
+   "Iterative",
+   "The"
+  ],
+  "algorithmic task": [
+   "longest",
+   "Poisson–Boltzmann",
+   "Open",
+   "AKNS",
+   "Cauchy–Riemann",
+   "Hitchin's",
+   "Estonian",
+   "Disinvestment",
+   "branch",
+   "loop-level"
+  ],
+  "benchmark": [
+   "Livermore",
+   "RPE2",
+   "EVA",
+   "Nolot",
+   "SMB",
+   "GTFS-Madrid-Bench",
+   "LINPACK",
+   "3DMark",
+   "SPaRC",
+   "Are"
+  ],
+  "software": [
+   "Cheese",
+   "Clash",
+   "Gemini:",
+   "Module:zh/data/dial-pron/乾",
+   "gprMax",
+   "Module:zh/data/dial-pron/災",
+   "Monitor",
+   "Marbles",
+   "Out",
+   "Module:zh/data/dial-syn/舅父"
+  ],
+  "programming language": [
+   "Jakarta",
+   "Systems",
+   "DIGITAL",
+   "Comet",
+   "Kogut",
+   "Extensible",
+   "Logtalk",
+   "Pythagoras",
+   "Common",
+   "GeneXus"
+  ],
+  "computer hardware": [
+   "leanXcam",
+   "UltraViolet",
+   "UNIVAC",
+   "Kedron",
+   "SP2/29",
+   "Casio",
+   "PC-DOS",
+   "G64",
+   "9076-003",
+   "Exemplar"
+  ],
+  "CPU model": [
+   "R4200",
+   "Zen",
+   "UMC",
+   "Gekko",
+   "Freescale",
+   "Texas",
+   "Itanium",
+   "Apple",
+   "Efficeon",
+   "IMP-16"
+  ],
+  "data set": [
+   "Tori",
+   "Anne",
+   "Lee",
+   "Ray",
+   "Anzen",
+   "Project",
+   "Toshiko",
+   "RDA",
+   "Hevisaurus'",
+   "Jiří"
+  ],
+  "method": [
+   "Meyer",
+   "protection",
+   "Vapor",
+   "respiration",
+   "Sequence",
+   "Hamster",
+   "Guinea",
+   "endpoint",
+   "rapid",
+   "Ruffier"
+  ],
+  "research tool": [
+   "Swedish",
+   "vibrating",
+   "Bert",
+   "Copake",
+   "POlarization",
+   "SAGE",
+   "Meteorological",
+   "Public",
+   "Night",
+   "Tamron"
+  ],
+  "research workflow": []
+ }
+}
