@@ -17,6 +17,10 @@ import requests
 from ..project.writes import commit_writes
 from .http import SPARQL_RETRY_WAIT, request_with_retry
 
+# The parts of a split query after the first that are sent at the same time: few,
+# so that a batch does not flood the portal's query service
+PARTS_IN_PARALLEL = 4
+
 logger = logging.getLogger(__name__)
 
 # A SPARQL query is given up after this many seconds (and retried once, see
@@ -183,11 +187,14 @@ def query_sparql(query, sparql_endpoint, strict=False, waits=(SPARQL_RETRY_WAIT,
 
 
 def query_sparql_parts(queries, sparql_endpoint):
-    '''Run the parts of a split query one after another and merge their rows.
+    '''Run the parts of a split query and merge their rows.
 
     The first part decides which items exist and how many rows each has,
-    exactly like the full query; every further part returns one row per item
-    with its own columns, which are added to that item's rows.
+    exactly like the full query; it runs first, and if it finds nothing the
+    other parts are not run.  The other parts each return one row per item
+    with their own columns, which are added to that item's rows; they do not
+    depend on each other, so they run at the same time, at most
+    :data:`PARTS_IN_PARALLEL` at once.
 
     Args:
         queries:         Part query strings, the deciding part first.
@@ -197,24 +204,33 @@ def query_sparql_parts(queries, sparql_endpoint):
         List of result-binding dicts shaped like those of the full query; an
         empty list if any part fails, so no item is filled half.
     '''
-    results = []
-    for number, query in enumerate(queries, 1):
-        rows = query_sparql(query, sparql_endpoint, strict=True)
+    first = query_sparql(queries[0], sparql_endpoint, strict=True)
+    if first is None:
+        logger.warning("Part 1 of %s of a split SPARQL query failed; no items are filled from it.", len(queries))
+        return []
+    if not first:
+        return []                     # no item exists, so the other parts have nothing to add
+    rest = queries[1:]
+    if not rest:
+        return first
+    # MaRDMO's pending writes are committed here, in the calling thread: the
+    # worker threads have no write batch of their own (project.writes)
+    commit_writes()
+    with ThreadPool(processes=min(PARTS_IN_PARALLEL, len(rest))) as pool:
+        answers = pool.map(lambda query: query_sparql(query, sparql_endpoint, strict=True), rest)
+    for number, rows in enumerate(answers, 2):
         if rows is None:
             logger.warning(
                 "Part %s of %s of a split SPARQL query failed; no items are filled from it.",
                 number, len(queries),
             )
             return []
-        if not rows and not results:
-            return []                 # no item exists, so the other parts have nothing to add
-        results.append(rows)
 
     columns = {}
-    for rows in results[1:]:
+    for rows in answers:
         for row in rows:
             columns.setdefault(row['id']['value'], {}).update(row)
-    return [{**columns.get(row['id']['value'], {}), **row} for row in results[0]]
+    return [{**columns.get(row['id']['value'], {}), **row} for row in first]
 
 
 def query_sparql_pool(query_input):

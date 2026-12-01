@@ -7,8 +7,8 @@ because the cost grows faster than the number of blocks and blocks with several 
 multiply each other's rows before they are grouped.
 
 The handlers still name the query by its path, e.g. `model/queries/model_mardi.sparql`;
-`get_sparql_query_parts()` finds the parts by number, `query_sparql_parts()` runs them one after
-another and merges their rows into rows shaped like those of a single query, so the parsing in
+`get_sparql_query_parts()` finds the parts by number, `query_sparql_parts()` runs the first one and
+then the others at the same time (at most four at once) and merges their rows into rows shaped like those of a single query, so the parsing in
 `model/models.py` is the same for both. The Wikidata queries are not split.
 
 ## Rules

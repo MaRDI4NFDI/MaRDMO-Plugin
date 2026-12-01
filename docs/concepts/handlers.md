@@ -31,6 +31,7 @@ The sequence when a user picks a *Mathematical Model* from the portal:
 5. `_fill_model_batch()` writes labels, descriptions, aliases, properties, and relations into the appropriate questionnaire pages via `value_editor()`.
 6. For each related sub-entity type (Research Problems, Mathematical Formulations, Computational Tasks, …), `_fill_model_batch()` calls `_hydrate_relatants()`, which in turn calls the corresponding `_fill_*_batch()` method **directly** — no signal is emitted.
 7. Each `_fill_*_batch()` call batches its SPARQL query across **all** entities of that type at once.  For example, if the selected model contains ten Mathematical Formulations, all ten are fetched in a single query and then distributed across the ten questionnaire pages.  The same applies to linked Research Problems, Computational Tasks, and so on.  Linked publications are fetched the same way, with one query per source (MaRDI Portal, Wikidata) for up to 50 publications.
+   The fill-in goes **level by level** (`components.fill.base.level_batch`): while a batch method fills its items, the pages of their relatives are made in the same order as before, but their batches are only collected, one per kind, and sent after the last item, at most 50 items each.  So the quantities of all ten formulas are fetched in one batch, not in ten.  For the free fall model (vacuum) this takes the selection from 160 requests to 71 (about 11 s to 7 s, with the same answers); the tabs of a section get their numbers level by level (the items of a level before the items they lead to).
 8. A `visited` set is passed through the entire call tree to prevent infinite loops when entities reference each other cyclically.
 
 **Wikidata chains (#166).**  Hydration ends at Wikidata relatants.  Each `_fill_*_batch`
@@ -77,7 +78,7 @@ steps, data sets, and the software and hardware of an algorithm in a process ste
 without a section stay answers of the relation: programming languages, CPU models, methods with
 their instruments, and in the workflow catalog the models and tasks of a workflow.
 
-The batching principle ensures that the number of SPARQL queries scales with the number of distinct *entity types* in the cascade, not with the number of individual entities.
+The batching principle ensures that the number of SPARQL queries scales with the number of distinct *entity types* and levels in the cascade, not with the number of individual entities.
 
 ## Split Queries
 
@@ -89,11 +90,14 @@ quantities (and their basics variants) therefore exist only as parts, in `model/
 name the query by its path (`model/queries/task_mardi.sparql`), and `_fetch_by_source()` runs its parts
 instead; every other query, including all Wikidata queries, is a single file as before.
 
-`query_sparql_parts()` runs the parts one after another and merges their rows:
+`query_sparql_parts()` runs the parts and merges their rows:
 
 - the first part contains the required patterns and decides which items exist and how many rows each
-  has; if it finds nothing, the other parts are not run;
+  has; it runs first, and if it finds nothing, the other parts are not run;
 - every further part returns one row per item with its own columns, which are added to that item's rows;
+  they do not depend on each other and run at the same time, at most four at once
+  (`MaRDMO.sources.sparql.PARTS_IN_PARALLEL`): selecting the action potential model takes about 2.5 s
+  instead of 4 to 6 s;
 - if any part fails, no item of the batch is filled.
 
 The merged rows have the shape of a single query's rows, so the parsing in `model/models.py` does not

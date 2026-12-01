@@ -17,6 +17,7 @@ from . import models
 from .constants import data_properties_check, props, qudt_reference_ids, relatant_uris, relation_uris
 
 from ..components.fill.base import (
+    level_batch,
     BaseInformation,
     _RelatantSpec,
     _fetch_by_source,
@@ -227,6 +228,7 @@ class Information(BaseInformation):
     #  Batch _fill_* methods (one SPARQL query for N entities)            #
     # ------------------------------------------------------------------ #
 
+    @level_batch
     def _fill_field_batch(self, project, items, catalog, visited):
         '''Hydrate multiple Research Field pages with a single SPARQL query per source.
 
@@ -281,6 +283,7 @@ class Information(BaseInformation):
             self._hydrate_publications(project, data.publications,
                                        catalog, visited)
 
+    @level_batch
     def _fill_problem_batch(self, project, items, catalog, visited):
         '''Hydrate multiple Research Problem pages with a single SPARQL query per source.
 
@@ -353,6 +356,7 @@ class Information(BaseInformation):
             self._hydrate_publications(project, data.publications,
                                        catalog, visited)
 
+    @level_batch
     def _fill_quantity_batch(self, project, items, catalog, visited):
         '''Hydrate multiple Quantity [Kind] pages with a single SPARQL query per source.
 
@@ -480,6 +484,7 @@ class Information(BaseInformation):
             self._hydrate_publications(project, data.publications,
                                        catalog, visited)
 
+    @level_batch
     def _fill_formulation_batch(self, project, items, catalog, visited):
         '''Hydrate multiple Mathematical Formulation pages with a single SPARQL query per source.
 
@@ -610,6 +615,7 @@ class Information(BaseInformation):
             self._hydrate_publications(project, data.publications,
                                        catalog, visited)
 
+    @level_batch
     def _fill_task_batch(self, project, items, catalog, visited):
         '''Hydrate multiple Computational Task pages with a single SPARQL query per source.
 
@@ -726,6 +732,7 @@ class Information(BaseInformation):
             self._hydrate_publications(project, data.publications,
                                        catalog, visited)
 
+    @level_batch
     def _fill_model_batch(self, project, items, catalog, visited):
         '''Hydrate multiple Mathematical Model pages with a single SPARQL query per source.
 

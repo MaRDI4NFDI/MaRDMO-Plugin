@@ -9,10 +9,15 @@ Information classes:
 
 Both handlers pass catalog through every call.  The algorithm handler
 simply uses the default catalog='' everywhere.
+
+The batch methods (``_fill_*_batch``, :func:`level_batch`) fill level by
+level: the relatives of all their items are collected and fetched together,
+one batch per kind and level instead of one per item.
 '''
 
+from contextvars import ContextVar
 from dataclasses import dataclass, replace
-from functools import partial
+from functools import partial, wraps
 from typing import Any
 
 from rdmo.domain.models import Attribute
@@ -42,6 +47,69 @@ def _get_pub_info():
     if not _PUB_INFO:
         _PUB_INFO.append(Information())
     return _PUB_INFO[0]
+
+
+# The items of the next level, collected while a batch method fills its own (level by level)
+_LEVEL = ContextVar('mardmo_fill_level', default=None)
+# Items per batch of a level: a large level does not become one huge query
+LEVEL_BATCH_SIZE = 50
+
+
+class _Level:
+    '''The batches of the next level: ``{key: (call, items)}``, in the order they were first asked for.'''
+
+    def __init__(self):
+        self.groups = {}
+
+    def add(self, key, call, items):
+        self.groups.setdefault(key, (call, []))[1].extend(items)
+
+    def dispatch(self):
+        for call, items in self.groups.values():
+            for start in range(0, len(items), LEVEL_BATCH_SIZE):
+                call(items[start:start + LEVEL_BATCH_SIZE])
+
+
+def _later(key, call, items):
+    '''Fill *items* with *call* once the current batch method has filled all its own items.
+
+    The relatives of all items of a batch, of one kind, are then fetched
+    together: the quantities of all formulas of a model in one batch, not
+    one batch per formula.  Outside a batch method *call* runs at once.
+    '''
+    level = _LEVEL.get()
+    if level is None:
+        call(items)
+    else:
+        level.add(key, call, items)
+
+
+def level_batch(method):
+    '''Make the batch method *method* collect the batches of its items' relatives and send each once.
+
+    The pages of the relatives are made while *method* fills its items, in
+    the same order as before; their batches (:meth:`BaseInformation._hydrate_relatants`,
+    ``_hydrate_qualifier_entities``, ``_hydrate_publications``) are
+    collected per kind and sent after the last item, in chunks of
+    :data:`LEVEL_BATCH_SIZE`.  So the fill-in goes level by level: all
+    quantities of a level in one batch instead of one per formula.  While
+    they are sent no collection is open: what they collect is their own.
+    '''
+    @wraps(method)
+    def collecting(self, *args, **kwargs):
+        level = _Level()
+        token = _LEVEL.set(level)
+        try:
+            result = method(self, *args, **kwargs)
+        finally:
+            _LEVEL.reset(token)
+        token = _LEVEL.set(None)
+        try:
+            level.dispatch()
+        finally:
+            _LEVEL.reset(token)
+        return result
+    return collecting
 
 
 @dataclass
@@ -347,6 +415,13 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
             ).exclude(external_id='').values_list('external_id', flat=True)
         )
 
+    @staticmethod
+    def _batch_later(project, spec, items):
+        '''Fill *items* with ``spec.batch_fill_method`` with the other items of their level (:func:`_later`).'''
+        method, catalog, visited = spec.batch_fill_method, spec.catalog, spec.visited
+        _later(('fill', method, project.pk, catalog, id(visited)),
+               lambda chunk: method(project=project, items=chunk, catalog=catalog, visited=visited), items)
+
     def _hydrate_relatants(self, project, data, prop_keys, spec):
         '''Register and hydrate all relatants found under the given property keys.
 
@@ -399,8 +474,7 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
                                      catalog=spec.catalog, visited=spec.visited)
 
         if batch_items and spec.batch_fill_method:
-            spec.batch_fill_method(project=project, items=batch_items,
-                                   catalog=spec.catalog, visited=spec.visited)
+            self._batch_later(project, spec, batch_items)
 
     def _hydrate_qualifier_entities(self, project, data, prop_keys, spec, attr='qualifier'):
         '''Register and hydrate entities embedded as qualifier values on relatants.
@@ -479,8 +553,7 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
                                          catalog=spec.catalog, visited=spec.visited)
 
         if batch_items and spec.batch_fill_method:
-            spec.batch_fill_method(project=project, items=batch_items,
-                                   catalog=spec.catalog, visited=spec.visited)
+            self._batch_later(project, spec, batch_items)
 
     def _hydrate_publications(self, project, publications, catalog, visited):
         '''Register and hydrate related publications via the publication handler.
@@ -520,9 +593,12 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
             entries.append((text, pub.id, next_idx))
             next_idx += 1
 
-        # One citation query per source for all publications
-        pub_info.fill_citations(project=project, entries=entries, catalog=catalog)
+        # One citation query per source for the publications of all items of the level
+        if entries:
+            _later(('publications', project.pk, catalog),
+                   lambda chunk: pub_info.fill_citations(project=project, entries=chunk, catalog=catalog), entries)
 
+    @level_batch
     def _fill_algorithm_batch(self, project, items, catalog='', visited=None):
         '''Hydrate multiple Algorithm pages with a single SPARQL query per source.
 
@@ -610,6 +686,7 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
 
             self._hydrate_publications(project, data.publications, catalog, visited)
 
+    @level_batch
     def _fill_software_batch(self, project, items, catalog='', visited=None):
         '''Hydrate multiple Software pages with a single SPARQL query per source.
 

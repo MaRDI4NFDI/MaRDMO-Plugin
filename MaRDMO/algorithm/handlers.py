@@ -14,6 +14,7 @@ from .constants import PROPS
 from .models import Benchmark, Problem
 
 from ..components.fill.base import (
+    level_batch,
     BaseInformation,
     _RelatantSpec,
     _fetch_by_source,
@@ -79,6 +80,7 @@ class Information(BaseInformation):
     #  Batch _fill_* methods (one SPARQL query for N entities)            #
     # ------------------------------------------------------------------ #
 
+    @level_batch
     def _fill_benchmark_batch(self, project, items, catalog='', visited=None):
         '''Hydrate multiple Benchmark pages with a single SPARQL query per source.
 
@@ -118,6 +120,7 @@ class Information(BaseInformation):
             self._hydrate_publications(project, data.publications,
                                        catalog, visited)
 
+    @level_batch
     def _fill_problem_batch(self, project, items, catalog='', visited=None):
         '''Hydrate multiple Algorithmic Problem pages with a single SPARQL query per source.
 

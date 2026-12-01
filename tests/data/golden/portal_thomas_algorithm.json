@@ -1,7 +1,7 @@
 {
  "hints": [
-  "Publication (Page P3): Invalid Publication DOI: DOI must have the form 10.XXXX/suffix (e.g. 10.1000/xyz123)",
-  "Publication (Page P4): Invalid Publication DOI: DOI must have the form 10.XXXX/suffix (e.g. 10.1000/xyz123)",
+  "Publication (Page P1): Invalid Publication DOI: DOI must have the form 10.XXXX/suffix (e.g. 10.1000/xyz123)",
+  "Publication (Page P2): Invalid Publication DOI: DOI must have the form 10.XXXX/suffix (e.g. 10.1000/xyz123)",
   "Software (Page S2): Missing Reference",
   "Software (Page S3): Missing Reference"
  ],
@@ -143,74 +143,6 @@
   },
   "Item0000000008": {
    "class": "Publication",
-   "description": "scientific article; zbMATH DE number 1546560",
-   "id": "Q1591199",
-   "label": "Numerical linear algebra algorithms and software",
-   "payload": {
-    "item": {
-     "descriptions": {
-      "en": "scientific article; zbMATH DE number 1546560"
-     },
-     "labels": {
-      "en": "Numerical linear algebra algorithms and software"
-     },
-     "statements": {}
-    }
-   },
-   "statements": [],
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
-  },
-  "Item0000000009": {
-   "description": "",
-   "id": "Q6825571",
-   "label": "ScaLAPACK - Scalable Linear Algebra PACKage",
-   "payload": {
-    "item": {
-     "labels": {
-      "en": "ScaLAPACK - Scalable Linear Algebra PACKage"
-     },
-     "statements": {}
-    }
-   },
-   "statements": [],
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
-  },
-  "Item0000000010": {
-   "class": "Publication",
-   "description": "scientific article; zbMATH DE number 1372110",
-   "id": "Q3835990",
-   "label": "LAPACK Users' Guide",
-   "payload": {
-    "item": {
-     "descriptions": {
-      "en": "scientific article; zbMATH DE number 1372110"
-     },
-     "labels": {
-      "en": "LAPACK Users' Guide"
-     },
-     "statements": {}
-    }
-   },
-   "statements": [],
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
-  },
-  "Item0000000011": {
-   "description": "",
-   "id": "Q6825373",
-   "label": "SUITESPARSE: A Suite Of Sparse Matrix Software",
-   "payload": {
-    "item": {
-     "labels": {
-      "en": "SUITESPARSE: A Suite Of Sparse Matrix Software"
-     },
-     "statements": {}
-    }
-   },
-   "statements": [],
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
-  },
-  "Item0000000012": {
-   "class": "Publication",
    "description": "academic book",
    "id": "Q6824614",
    "label": "Matrix Computations",
@@ -228,7 +160,7 @@
    "statements": [],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
   },
-  "Item0000000013": {
+  "Item0000000009": {
    "description": "Enhances BiCG by introducing a stabilization (minimal residual) step to reduce oscillatory behavior; widely used with ILU-type preconditioners.",
    "id": "Q6825326",
    "label": "BiCGSTAB (stabilized BiCG) for improved smooth convergence on nonsymmetric systems",
@@ -246,7 +178,7 @@
    "statements": [],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
   },
-  "Item0000000014": {
+  "Item0000000010": {
    "description": "For SPD matrices A=LL^T (or A=R^TR), enabling fast solves and log-determinants; numerically stable and halves the floating-point work compared to LU for SPD problems. Forms the basis of many preconditioners.",
    "id": "Q6825339",
    "label": "Cholesky (LL^T) factorization for SPD matrices",
@@ -264,7 +196,7 @@
    "statements": [],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
   },
-  "Item0000000015": {
+  "Item0000000011": {
    "description": "Stores only the populated diagonals and performs band-aware elimination with reduced fill and operation count proportional to the bandwidth. Common in PDE discretizations where the bandwidth is modest relative to n.",
    "id": "Q6825417",
    "label": "Gaussian/LU factorization specialized to band-diagonal matrices",
@@ -282,7 +214,7 @@
    "statements": [],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
   },
-  "Item0000000016": {
+  "Item0000000012": {
    "description": "Factorizes a nonsingular matrix A into PA = LU with a permutation P, unit-lower L, and upper-triangular U. Once factored, multiple right-hand sides and determinants are efficient, and the factorization is more stable than naive Gauss-Jordan.",
    "id": "Q6825507",
    "label": "LU decomposition with (partial) pivoting for solving Ax=b and computing determinants",
@@ -300,7 +232,7 @@
    "statements": [],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
   },
-  "Item0000000017": {
+  "Item0000000013": {
    "description": "Krylov subspace method minimizing the A-norm of the error; per-iteration cost is O(nnz) and convergence depends on κ(A) and preconditioning quality. Cornerstone solver for large SPD problems arising from PDEs.",
    "id": "Q6825529",
    "label": "Conjugate Gradient (CG) for sparse symmetric positive definite systems",
@@ -318,7 +250,7 @@
    "statements": [],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
   },
-  "Item0000000018": {
+  "Item0000000014": {
    "description": "Builds an orthonormal Krylov basis via Arnoldi and chooses the iterate with minimal residual over the subspace; restarted and flexible variants control memory and cost. Robust and widely applicable with suitable preconditioning.",
    "id": "Q6825578",
    "label": "Generalized Minimal Residual",
@@ -336,7 +268,7 @@
    "statements": [],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
   },
-  "Item0000000019": {
+  "Item0000000015": {
    "description": "Exploits the special structure of Vandermonde matrices to reduce work and improve numerical behavior compared to naive Gaussian elimination; useful in polynomial interpolation contexts.",
    "id": "Q6825600",
    "label": "Björck-Pereyra O(n^2) algorithm for solving Vandermonde systems",
@@ -354,7 +286,7 @@
    "statements": [],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
   },
-  "Item0000000020": {
+  "Item0000000016": {
    "description": "Forward elimination transforms A to an upper-triangular U using row operations and (usually) partial pivoting; back-substitution then solves Ux=b. This is the workhorse of dense linear algebra and forms the basis for LU factorization used by LAPACK and most libraries.",
    "id": "Q6825760",
    "label": "Classical Gaussian elimination with pivoting plus back-substitution for dense linear systems",
@@ -372,7 +304,7 @@
    "statements": [],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
   },
-  "Item0000000021": {
+  "Item0000000017": {
    "description": "Row-reduction with both forward elimination and full back-elimination to produce RREF and, optionally, A^{-1} by augmenting with the identity. Robust pivoting strategies are essential; numerical stability is generally inferior to LU with partial pivoting for solving Ax=b. This method is pedagogically transparent but rarely used in production solvers for dense systems.",
    "id": "Q6825773",
    "label": "Gauss-Jordan elimination to compute reduced row-echelon form and matrix inverses",
@@ -390,7 +322,7 @@
    "statements": [],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
   },
-  "Item0000000022": {
+  "Item0000000018": {
    "description": "Extends CG to nonsymmetric matrices by building polynomial approximations in bi-orthogonal Krylov subspaces; may suffer irregular convergence, often superseded by stabilized variants like BiCGSTAB.",
    "id": "Q6825862",
    "label": "BiConjugate Gradient (BiCG) for nonsymmetric sparse linear systems",
@@ -408,7 +340,7 @@
    "statements": [],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
   },
-  "Item0000000023": {
+  "Item0000000019": {
    "description": "Reduces a cyclic tridiagonal system to a standard tridiagonal solve plus a low-rank correction using the Sherman-Morrison formula; retains O(n) structure while handling periodic boundary conditions.",
    "id": "Q6825953",
    "label": "Cyclic tridiagonal solver via Sherman-Morrison rank-1 update",
@@ -426,7 +358,7 @@
    "statements": [],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
   },
-  "Item0000000024": {
+  "Item0000000020": {
    "class": "Publication",
    "description": "scholarly monograph",
    "id": "Q6825173",
@@ -445,7 +377,7 @@
    "statements": [],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
   },
-  "Item0000000025": {
+  "Item0000000021": {
    "description": "After solving Ax=b via a direct factorization, compute the residual r=b−Ax in higher precision, solve Ad=r, and correct x←x+d; repeat until convergence. Modern variants enable mixed-precision workflows that recover high-precision accuracy at the cost of a few refinement steps.",
    "id": "Q6825845",
    "label": "Iterative refinement (iterative improvement) to enhance solutions of direct factorizations",
@@ -456,6 +388,74 @@
      },
      "labels": {
       "en": "Iterative refinement (iterative improvement) to enhance solutions of direct factorizations"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000022": {
+   "class": "Publication",
+   "description": "scientific article; zbMATH DE number 1546560",
+   "id": "Q1591199",
+   "label": "Numerical linear algebra algorithms and software",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific article; zbMATH DE number 1546560"
+     },
+     "labels": {
+      "en": "Numerical linear algebra algorithms and software"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000023": {
+   "description": "",
+   "id": "Q6825571",
+   "label": "ScaLAPACK - Scalable Linear Algebra PACKage",
+   "payload": {
+    "item": {
+     "labels": {
+      "en": "ScaLAPACK - Scalable Linear Algebra PACKage"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000024": {
+   "class": "Publication",
+   "description": "scientific article; zbMATH DE number 1372110",
+   "id": "Q3835990",
+   "label": "LAPACK Users' Guide",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific article; zbMATH DE number 1372110"
+     },
+     "labels": {
+      "en": "LAPACK Users' Guide"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000025": {
+   "description": "",
+   "id": "Q6825373",
+   "label": "SUITESPARSE: A Suite Of Sparse Matrix Software",
+   "payload": {
+    "item": {
+     "labels": {
+      "en": "SUITESPARSE: A Suite Of Sparse Matrix Software"
      },
      "statements": {}
     }
@@ -785,7 +785,7 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q6672349",
+        "content": "Q6825292",
         "type": "value"
        }
       }
@@ -796,7 +796,7 @@
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
   },
   "RELATION25": {
    "exists": "true",
@@ -814,7 +814,7 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q6672349",
+        "content": "Q6825292",
         "type": "value"
        }
       }
@@ -825,7 +825,7 @@
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000010/statements"
   },
   "RELATION26": {
    "exists": "true",
@@ -843,13 +843,13 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q6672349",
+        "content": "Q6825292",
         "type": "value"
        }
       }
      ],
      "value": {
-      "content": "Item0000000010",
+      "content": "Item0000000008",
       "type": "value"
      }
     }
@@ -872,18 +872,18 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q6672349",
+        "content": "Q6825292",
         "type": "value"
        }
       }
      ],
      "value": {
-      "content": "Item0000000010",
+      "content": "Item0000000008",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000012/statements"
   },
   "RELATION28": {
    "exists": "true",
@@ -907,7 +907,7 @@
       }
      ],
      "value": {
-      "content": "Item0000000012",
+      "content": "Item0000000008",
       "type": "value"
      }
     }
@@ -936,7 +936,7 @@
       }
      ],
      "value": {
-      "content": "Item0000000012",
+      "content": "Item0000000008",
       "type": "value"
      }
     }
@@ -983,7 +983,7 @@
       }
      ],
      "value": {
-      "content": "Item0000000012",
+      "content": "Item0000000008",
       "type": "value"
      }
     }
@@ -1012,12 +1012,12 @@
       }
      ],
      "value": {
-      "content": "Item0000000012",
+      "content": "Item0000000008",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000000/statements"
   },
   "RELATION32": {
    "exists": "true",
@@ -1041,12 +1041,12 @@
       }
      ],
      "value": {
-      "content": "Item0000000012",
+      "content": "Item0000000008",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000017/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
   },
   "RELATION33": {
    "exists": "true",
@@ -1070,12 +1070,12 @@
       }
      ],
      "value": {
-      "content": "Item0000000012",
+      "content": "Item0000000008",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000018/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000017/statements"
   },
   "RELATION34": {
    "exists": "true",
@@ -1099,12 +1099,12 @@
       }
      ],
      "value": {
-      "content": "Item0000000012",
+      "content": "Item0000000008",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000019/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000018/statements"
   },
   "RELATION35": {
    "exists": "true",
@@ -1128,12 +1128,12 @@
       }
      ],
      "value": {
-      "content": "Item0000000012",
+      "content": "Item0000000008",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000000/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000019/statements"
   },
   "RELATION36": {
    "exists": "true",
@@ -1157,12 +1157,12 @@
       }
      ],
      "value": {
-      "content": "Item0000000012",
+      "content": "Item0000000020",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000020/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000010/statements"
   },
   "RELATION37": {
    "exists": "true",
@@ -1186,12 +1186,12 @@
       }
      ],
      "value": {
-      "content": "Item0000000012",
+      "content": "Item0000000020",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000021/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000011/statements"
   },
   "RELATION38": {
    "exists": "true",
@@ -1215,12 +1215,12 @@
       }
      ],
      "value": {
-      "content": "Item0000000012",
+      "content": "Item0000000020",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000022/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000012/statements"
   },
   "RELATION39": {
    "exists": "true",
@@ -1244,12 +1244,12 @@
       }
      ],
      "value": {
-      "content": "Item0000000012",
+      "content": "Item0000000020",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000023/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000000/statements"
   },
   "RELATION4": {
    "exists": "true",
@@ -1291,12 +1291,12 @@
       }
      ],
      "value": {
-      "content": "Item0000000024",
+      "content": "Item0000000020",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000014/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000021/statements"
   },
   "RELATION41": {
    "exists": "true",
@@ -1314,18 +1314,18 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q6825292",
+        "content": "Q6672349",
         "type": "value"
        }
       }
      ],
      "value": {
-      "content": "Item0000000024",
+      "content": "Item0000000022",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000015/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
   },
   "RELATION42": {
    "exists": "true",
@@ -1343,18 +1343,18 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q6825292",
+        "content": "Q6672349",
         "type": "value"
        }
       }
      ],
      "value": {
-      "content": "Item0000000024",
+      "content": "Item0000000022",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000023/statements"
   },
   "RELATION43": {
    "exists": "true",
@@ -1372,7 +1372,7 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q6825292",
+        "content": "Q6672349",
         "type": "value"
        }
       }
@@ -1383,7 +1383,7 @@
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000000/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000025/statements"
   },
   "RELATION44": {
    "exists": "true",
@@ -1401,7 +1401,7 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q6825292",
+        "content": "Q6672349",
         "type": "value"
        }
       }
@@ -1412,7 +1412,7 @@
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000025/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
   },
   "RELATION5": {
    "exists": "true",
