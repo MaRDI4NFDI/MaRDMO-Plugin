@@ -3,7 +3,9 @@
 The formula and symbol questions show the TeX typed rendered below their
 field (MaRDMO/js/math-preview.js, #190); a filled dropdown of MaRDMO shows the
 layout of its option, badge, label and description, as the open dropdown does
-(MaRDMO/js/selected-layout.js, #226).  The scripts come into RDMO's
+(MaRDMO/js/selected-layout.js, #226); while MaRDMO fills the documentation from
+the MaRDI Portal or Wikidata, a spinner covers the interview
+(MaRDMO/js/fill-indicator.js).  The scripts come into RDMO's
 interview page here, before its ``</body>``, as the Django Debug Toolbar adds
 its own: MaRDMO replaces no template of RDMO, so it does not depend on the
 order of ``INSTALLED_APPS``, and another plugin may replace the interview's
@@ -60,9 +62,9 @@ def check_middleware(app_configs=None, **kwargs):
     if PATH in getattr(settings, 'MIDDLEWARE', []):
         return []
     return [CheckWarning(
-        'MaRDMO\'s middleware is not in MIDDLEWARE: the LaTeX of formulas and symbols is not rendered, and '
-        'a filled dropdown shows its text without layout '
-        'in the interview.',
+        'MaRDMO\'s middleware is not in MIDDLEWARE: in the interview the LaTeX of formulas and symbols is not '
+        'rendered, a filled dropdown shows its text without layout, and no spinner shows while MaRDMO fills '
+        'pages.',
         hint=f"Add MIDDLEWARE += ['{PATH}'] to the settings (config/settings/local.py).",
         id='MaRDMO.W001',
     )]

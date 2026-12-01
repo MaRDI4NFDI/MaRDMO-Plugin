@@ -171,7 +171,10 @@ MaRDMO's MathJax; #190).  The questionnaire marks these questions by an
 empty `<span class="mardmo-math">` in their help.  MaRDMO's middleware
 (`MaRDMO.middleware.InterviewMathPreview`, named in the settings) adds the
 script, with the layout of filled dropdowns (`MaRDMO/js/selected-layout.js`,
-#226; see [Providers](providers.md)), to RDMO's interview page before its `</body>`, as the Django Debug
+#226; see [Providers](providers.md)) and a spinner while MaRDMO fills the
+documentation from the MaRDI Portal or Wikidata (`MaRDMO/js/fill-indicator.js`:
+a save of a `mardi:` or `wikidata:` item that takes longer than 400 ms covers the
+interview until the save and RDMO's reload of the page are answered), to RDMO's interview page before its `</body>`, as the Django Debug
 Toolbar adds its own, and leaves every other response as it is.  MaRDMO
 replaces no template of RDMO: it does not depend on the order of
 `INSTALLED_APPS`, and another plugin may replace the interview's template.
