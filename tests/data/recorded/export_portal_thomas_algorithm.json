@@ -9,9 +9,9 @@
    "method": "GET",
    "params": {
     "action": "wbgetentities",
-    "ids": "Q6824614",
     "props": "claims",
-    "format": "json"
+    "format": "json",
+    "ids": "Q6824614"
    },
    "data": null,
    "headers": {
@@ -29,9 +29,9 @@
    "method": "GET",
    "params": {
     "action": "wbgetentities",
-    "ids": "Q6825173",
     "props": "claims",
-    "format": "json"
+    "format": "json",
+    "ids": "Q6825173"
    },
    "data": null,
    "headers": {
@@ -49,9 +49,9 @@
    "method": "GET",
    "params": {
     "action": "wbgetentities",
-    "ids": "Q6825326|Q6825339|Q6825373|Q6825400|Q6825417|Q6825507|Q6825529|Q6825551|Q6825571|Q6825578|Q6825600|Q6825618|Q6825690|Q6825760|Q6825773|Q6825845|Q6825862|Q6825949|Q6825953|Q6825985|Q6826007",
     "props": "claims",
-    "format": "json"
+    "format": "json",
+    "ids": "Q6825326|Q6825339|Q6825373|Q6825400|Q6825417|Q6825507|Q6825529|Q6825551|Q6825571|Q6825578|Q6825600|Q6825618|Q6825690|Q6825760|Q6825773|Q6825845|Q6825862|Q6825949|Q6825953|Q6825985|Q6826007"
    },
    "data": null,
    "headers": {

@@ -10,6 +10,7 @@ from functools import partial
 from types import SimpleNamespace
 
 from ..components.fill.base import (
+    level_batch,
     BaseInformation,
     _RelatantSpec,
     _fetch_by_source,
@@ -234,6 +235,7 @@ class Information(BaseInformation):
     #  Batch _fill_* methods (one SPARQL query for N entities)            #
     # ------------------------------------------------------------------ #
 
+    @level_batch
     def _fill_workflow_batch(self, project, items, catalog='', visited=None):
         '''Hydrate multiple Workflow pages with a single SPARQL query per source.
 
@@ -370,6 +372,7 @@ class Information(BaseInformation):
                     batch_fill_method=self._fill_process_step_batch,
                 ))
 
+    @level_batch
     def _fill_hardware_batch(self, project, items, catalog='', visited=None):
         '''Hydrate multiple Hardware pages with a single SPARQL query per source.
 
@@ -424,6 +427,7 @@ class Information(BaseInformation):
 
             self._hydrate_publications(project, data.publications, catalog, visited)
 
+    @level_batch
     def _fill_data_set_batch(self, project, items, catalog='', visited=None):
         '''Hydrate multiple Data Set pages with a single SPARQL query per source.
 
@@ -498,6 +502,7 @@ class Information(BaseInformation):
 
             self._hydrate_publications(project, data.publications, catalog, visited)
 
+    @level_batch
     def _fill_process_step_batch(self, project, items, catalog='', visited=None):
         '''Hydrate multiple Process Step pages with a single SPARQL query per source.
 
