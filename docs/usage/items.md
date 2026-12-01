@@ -12,7 +12,8 @@ Every tab starts with a question for the item itself.  Type a few characters
 to search the MaRDI Portal and Wikidata:
 
 - **The item exists**: select it and **wait** until MaRDMO has filled in what
-  the MaRDI Portal knows about it.
+  the MaRDI Portal knows about it.  If that takes a moment, a spinner in the
+  MaRDI colours covers the page until it is done.
 - **The item does not exist**: select **new item**.  Then enter its **Name**
   and **Short Description** in the questions below.
 

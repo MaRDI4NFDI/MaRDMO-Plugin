@@ -41,6 +41,13 @@ def test_the_layout_of_filled_dropdowns_gets_the_colours_of_the_badges(rf):
     assert {tag: list(colours) for tag, colours in BADGES.items()} == json.loads(html.unescape(badges))
 
 
+def test_the_spinner_of_the_fill_in_gets_its_texts(rf):
+    page = respond(rf, HttpResponse(PAGE)).content.decode()
+    assert page.count('fill-indicator.js') == 1 and page.index('fill-indicator.js') < page.index('</body>')
+    assert 'data-text-mardi="MaRDMO is filling in the documentation from the MaRDI Portal…"' in page
+    assert 'data-text-wikidata="MaRDMO is filling in the documentation from Wikidata…"' in page
+
+
 @pytest.mark.parametrize('response, url_name, method', [
     pytest.param(HttpResponse(PAGE), 'project', 'get', id='another page'),
     pytest.param(HttpResponse(PAGE), None, 'get', id='no view'),
