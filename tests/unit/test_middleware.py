@@ -1,4 +1,4 @@
-'''MaRDMO's scripts come into RDMO's interview by a middleware; every other response stays as it is.
+'''MaRDMO's scripts come into RDMO's interview of a MaRDMO project by a middleware; every other response stays as it is.
 
 The rendering of LaTeX (#190) and the layout of filled dropdowns (#226).
 '''
@@ -17,9 +17,15 @@ from MaRDMO.middleware import PATH, InterviewMathPreview, check_middleware
 PAGE = b'<html><head></head><body><div id="interview"></div></body></html>'
 
 
-def respond(rf, response, url_name='project_interview', method='get'):
-    request = getattr(rf, method)('/projects/1/interview/')
-    request.resolver_match = SimpleNamespace(url_name=url_name) if url_name else None
+@pytest.fixture(autouse=True)
+def mardmo_project(monkeypatch):
+    '''Project 1 has a catalog of MaRDMO; the lookup itself: tests/db/test_middleware_projects.py.'''
+    monkeypatch.setattr('MaRDMO.middleware.mardmo_catalog', lambda pk: 'mardmo-model-catalog' if pk == 1 else None)
+
+
+def respond(rf, response, url_name='project_interview', method='get', pk=1):
+    request = getattr(rf, method)(f'/projects/{pk}/interview/')
+    request.resolver_match = SimpleNamespace(url_name=url_name, kwargs={'pk': pk}) if url_name else None
     return InterviewMathPreview(lambda request: response)(request)
 
 
@@ -60,6 +66,18 @@ def test_the_spinner_of_the_fill_in_gets_its_texts(rf):
 def test_every_other_response_stays_as_it_is(rf, response, url_name, method):
     before = response.content
     assert respond(rf, response, url_name, method).content == before
+
+
+def test_the_tab_script_is_active_only_in_catalogs_with_tab_names(rf, monkeypatch):
+    def active(page):
+        return re.search(r'tabs\.js[^"]*" data-active="(\w+)"', page).group(1)
+    assert active(respond(rf, HttpResponse(PAGE)).content.decode()) == 'true'
+    monkeypatch.setattr('MaRDMO.middleware.mardmo_catalog', lambda pk: 'mardmo-search-catalog')
+    assert active(respond(rf, HttpResponse(PAGE)).content.decode()) == 'false'
+
+
+def test_the_interview_of_a_project_without_a_catalog_of_mardmo_stays_as_it_is(rf):
+    assert respond(rf, HttpResponse(PAGE), pk=2).content == PAGE
 
 
 def test_a_compressed_or_streamed_page_stays_as_it_is(rf):

@@ -146,6 +146,13 @@ identifier.
 
 ## Copying and deleting tabs
 
+MaRDMO names every tab by its section and number: `MM1` for a mathematical
+model, `F4` for a formula, `QQK12` for a quantity, `IW2` for an
+interdisciplinary workflow.  **+** (e.g. **+ Add quantity**) and **Copy tab**
+make the tab at once, without asking for a name, and a tab keeps its name:
+there is no **Edit tab**.  To take answers from a similar tab of another
+project, use **Reuse answers** on the new tab.
+
 - **Copy tab** makes a new item from the tab: change the copy's name and
   short description (the preview and the checks report a copy whose name
   and short description are still the original's).  The relations stay

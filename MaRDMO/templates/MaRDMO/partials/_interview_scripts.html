@@ -7,10 +7,14 @@ MaRDMO.middleware.InterviewMathPreview:
   text (MaRDMO/js/selected-layout.js, #226), with the colours of the badges
   of the open dropdown (MaRDMO.components.dropdowns.BADGES);
 - a spinner while MaRDMO fills the documentation from the MaRDI Portal or
-  Wikidata after an item of theirs is selected (MaRDMO/js/fill-indicator.js).
+  Wikidata after an item of theirs is selected (MaRDMO/js/fill-indicator.js);
+- tabs made at once with MaRDMO's name, no "Edit tab" (MaRDMO/js/tabs.js),
+  in the catalogs with tab names (MaRDMO.core.tabs; tab_names).
+Only the interview of a project of a MaRDMO catalog gets them (MaRDMO.middleware).
 {% endcomment %}
 {% include "MaRDMO/partials/_math_preview.html" %}
 <script src="{% static 'MaRDMO/js/selected-layout.js' %}" data-badges="{{ badges }}" defer></script>
 <script src="{% static 'MaRDMO/js/fill-indicator.js' %}"
         data-text-mardi="{% translate 'MaRDMO is filling in the documentation from the MaRDI Portal…' %}"
         data-text-wikidata="{% translate 'MaRDMO is filling in the documentation from Wikidata…' %}" defer></script>
+<script src="{% static 'MaRDMO/js/tabs.js' %}" data-active="{{ tab_names|yesno:'true,false' }}" defer></script>

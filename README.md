@@ -57,12 +57,12 @@ PROJECT_EXPORTS += [
 # All option set providers of MaRDMO (the questionnaire's option sets name them by key)
 OPTIONSET_PROVIDERS += MARDMO_OPTIONSET_PROVIDERS
 
-# MaRDMO's scripts in the interview: rendered formulas and symbols, the layout of filled dropdowns, a spinner while filling in
+# MaRDMO's scripts in the interview of MaRDMO projects: rendered formulas, dropdown layout, spinner, tabs made at once
 MIDDLEWARE += ['MaRDMO.middleware.InterviewMathPreview']
 
 ```
 
-Without the `MIDDLEWARE` line the interview does not render formulas and symbols, and a filled dropdown shows its stored text (e.g. "Euler method (numerical method) [mardi]") instead of the layout of its option, and no spinner shows while MaRDMO fills in the documentation; `python manage.py check` then warns (MaRDMO.W001). Up to MaRDMO 0.6 the settings listed the providers one by one (`MaRDMO.model.providers.MathematicalModel` and so on); these classes no longer exist, so replace such a list by the import and the line `OPTIONSET_PROVIDERS += MARDMO_OPTIONSET_PROVIDERS` above. Providers of later MaRDMO versions then need no change of the settings.
+Without the `MIDDLEWARE` line the interview does not render formulas and symbols, and a filled dropdown shows its stored text (e.g. "Euler method (numerical method) [mardi]") instead of the layout of its option, no spinner shows while MaRDMO fills in the documentation, and RDMO asks for a name for every new tab (MaRDMO names the tab anyway); `python manage.py check` then warns (MaRDMO.W001). The middleware changes only the interview of projects of a MaRDMO catalog. Up to MaRDMO 0.6 the settings listed the providers one by one (`MaRDMO.model.providers.MathematicalModel` and so on); these classes no longer exist, so replace such a list by the import and the line `OPTIONSET_PROVIDERS += MARDMO_OPTIONSET_PROVIDERS` above. Providers of later MaRDMO versions then need no change of the settings.
 
 In addition add the following urlpattern to `config/urls.py`:
 
