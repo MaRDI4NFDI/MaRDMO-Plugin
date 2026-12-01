@@ -27,11 +27,12 @@ WHERE {{
         VALUES ?role {{ wd:Q788790 wd:Q1724915 }}
         BIND(REPLACE(STR(?pubraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?pub)
 
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?pubraw rdfs:label ?publraw .
-            ?pubraw schema:description ?pubdraw .
-        }}
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_en . FILTER(LANG(?publraw_en) = "en") }}
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER(LANG(?publraw_mul) = "mul") }}
+        BIND(COALESCE(?publraw_en, ?publraw_mul, STRAFTER(STR(?pubraw), "http://www.wikidata.org/entity/")) AS ?publraw)
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_en . FILTER(LANG(?pubdraw_en) = "en") }}
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_mul . FILTER(LANG(?pubdraw_mul) = "mul") }}
+        BIND(COALESCE(?pubdraw_en, ?pubdraw_mul) AS ?pubdraw)
 
         BIND(COALESCE(?publraw, "No Label Provided!") AS ?publ)
         BIND(COALESCE(?pubdraw, "No Description Provided!") AS ?pubd)

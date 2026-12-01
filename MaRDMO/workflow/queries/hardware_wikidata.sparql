@@ -16,11 +16,12 @@ WHERE {{
         ?statement ps:P880 ?cpuraw.
         BIND(replace( xsd:string(?cpuraw),'http://www.wikidata.org/entity/','wikidata:') as ?cpu_id)
 
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?cpuraw rdfs:label ?cpulraw .
-            ?cpuraw schema:description ?cpudraw .
-        }}
+        OPTIONAL {{ ?cpuraw rdfs:label ?cpulraw_en . FILTER(LANG(?cpulraw_en) = "en") }}
+        OPTIONAL {{ ?cpuraw rdfs:label ?cpulraw_mul . FILTER(LANG(?cpulraw_mul) = "mul") }}
+        BIND(COALESCE(?cpulraw_en, ?cpulraw_mul, STRAFTER(STR(?cpuraw), "http://www.wikidata.org/entity/")) AS ?cpulraw)
+        OPTIONAL {{ ?cpuraw schema:description ?cpudraw_en . FILTER(LANG(?cpudraw_en) = "en") }}
+        OPTIONAL {{ ?cpuraw schema:description ?cpudraw_mul . FILTER(LANG(?cpudraw_mul) = "mul") }}
+        BIND(COALESCE(?cpudraw_en, ?cpudraw_mul) AS ?cpudraw)
 
         BIND(COALESCE(?cpulraw, "No Label Provided!") AS ?cpul)
         BIND(COALESCE(?cpudraw, "No Description Provided!") AS ?cpud)
@@ -36,11 +37,12 @@ WHERE {{
         ?statement_p pq:P3831 ?role .
         VALUES ?role {{ wd:Q788790 wd:Q1724915 }}
         BIND(REPLACE(STR(?pubraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?pub)
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?pubraw rdfs:label ?publraw .
-            ?pubraw schema:description ?pubdraw .
-        }}
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_en . FILTER(LANG(?publraw_en) = "en") }}
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER(LANG(?publraw_mul) = "mul") }}
+        BIND(COALESCE(?publraw_en, ?publraw_mul, STRAFTER(STR(?pubraw), "http://www.wikidata.org/entity/")) AS ?publraw)
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_en . FILTER(LANG(?pubdraw_en) = "en") }}
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_mul . FILTER(LANG(?pubdraw_mul) = "mul") }}
+        BIND(COALESCE(?pubdraw_en, ?pubdraw_mul) AS ?pubdraw)
         BIND(COALESCE(?publraw, "No Label Provided!") AS ?publ)
         BIND(COALESCE(?pubdraw, "No Description Provided!") AS ?pubd)
     }}

@@ -25,7 +25,7 @@ from rdmo.projects.models import Project, Value
 
 from dataclasses import replace
 
-from ...core.constants import BASE_URI
+from ...core.constants import BASE_URI, WIKIDATA
 from ...core.config import get_items, get_properties, get_questions, get_url
 from ...core.properties import get_publication_mapping
 from ...sources.sparql import get_sparql_query
@@ -60,14 +60,22 @@ def _query_citations(source, external_ids):
             f'components/publication/queries/doi_from_{source}.sparql'
         ).format(
             ' '.join(f'wd:{external_id.split(":")[1]}' for external_id in chunk),
+            scholarly=WIKIDATA['scholarly'],
             **get_items(),
             **get_properties()
         )
         for row in query_sparql(query, get_url(source, 'sparql')):
-            identifier = row['publication']['value'].rsplit('/', 1)[-1]
-            # Several DOIs give several rows; the first one is used
-            rows.setdefault(f'{source}:{identifier}', row)
+            key = f"{source}:{row['publication']['value'].rsplit('/', 1)[-1]}"
+            # Several DOIs give several rows; the first one is used.  Wikidata gives a row
+            # from each of its graphs (#228): the one that has the publication counts
+            if key not in rows or (not _has_data(rows[key]) and _has_data(row)):
+                rows[key] = row
     return rows
+
+
+def _has_data(row):
+    '''Whether the citation row *row* has the publication (a DOI or a label), not just its ID.'''
+    return bool(row.get('doi')) or row.get('label', {}).get('value') not in (None, 'No Label Provided!')
 
 
 def _filter_pub_by_class(data, class_set):

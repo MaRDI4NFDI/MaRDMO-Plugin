@@ -122,6 +122,14 @@ class CpuEntry:
         )
 
 
+def _whole_number(text):
+    '''*text* of a number without a zero fraction: Wikidata's query service gives a count as "6.0" (#228).'''
+    if not text:
+        return None
+    whole, _, fraction = text.partition('.')
+    return whole if whole.lstrip('+-').isdigit() and fraction.strip('0') == '' else text
+
+
 @dataclass
 class Cpu:
     '''Number of processor cores for a CPU entity.'''
@@ -132,7 +140,7 @@ class Cpu:
         '''Parse a batch SPARQL result into {external_id: instance} dict.'''
         return {
             row['qid']['value']: cls(
-                cores=row.get('cores', {}).get('value') or None
+                cores=_whole_number(row.get('cores', {}).get('value'))
             )
             for row in raw_data
             if row.get('qid', {}).get('value')

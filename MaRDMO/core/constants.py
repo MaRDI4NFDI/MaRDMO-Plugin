@@ -15,9 +15,13 @@ WIKIDATA = {
     'uri':    'https://www.wikidata.org',
     'entity': 'https://www.wikidata.org/entity/',
     'api':    'https://www.wikidata.org/w/api.php',
-    'sparql': 'https://query-main.wikidata.org/sparql',
-    # QLever (University of Freiburg): Wikidata, updated live; it answers the
-    # class checks of the dropdowns much faster (#170)
+    # Wikidata's query service (WDQS v2, QLever; #228): the main graph, and the graph of
+    # scholarly articles, which the main graph reaches by federation with this address
+    # (exactly so).  When Wikidata moves v2 to query.wikidata.org, these change.
+    'sparql':     'https://query-next.wikidata.org/sparql',
+    'scholarly':  'https://query-scholarly-next.wikidata.org/sparql',
+    # QLever's public instance (University of Freiburg): all of Wikidata in one graph,
+    # updated live; it answers the class checks of the dropdowns fastest (#170)
     'qlever': 'https://qlever.dev/api/wikidata',
 }
 

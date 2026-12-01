@@ -29,7 +29,7 @@ from rdmo.domain.models import Attribute
 
 from .models import Author, Journal, Publication
 
-from ...core.constants import BASE_URI
+from ...core.constants import BASE_URI, WIKIDATA
 from ...core.config import get_items, get_options, get_properties, get_url
 from ...sources.sparql import get_sparql_query
 from ...sources.citations import (
@@ -377,10 +377,13 @@ def _lookup_citation(doi):
         **get_items(),
         **get_properties()
     )
+    # The publication in the main graph and in the graph of scholarly articles (#228)
+    article = get_sparql_query('components/publication/queries/doi_article_wikidata.sparql').format(doi=literal)
     wikidata_query = get_sparql_query(
         'components/publication/queries/full_doi_wikidata.sparql'
     ).format(
-        literal
+        article=article,
+        scholarly=WIKIDATA['scholarly'],
     )
 
     # Get Citation Data from MaRDI Portal / Wikidata / MathAlgoDB; a failed
