@@ -23,7 +23,7 @@ question.  The numbered fields are explained in the sections that follow.
 **English:**
 
 ```html
-<p>In the dropdowns, each item shows its label and description, and the colour shows its source (MaRDI Portal, Wikidata, this documentation).</p>
+<p>In the dropdowns, each item shows a label with its source (mardi: MaRDI Portal, wikidata: Wikidata, project: this documentation), its name in bold and its description below it.</p>
 
 <p>To use an existing mathematical model as a template, select it and, once its information has been added, choose <em>new item</em>: the information stays, the reference to the source is removed. Then give the new mathematical model its own name and short description.</p>
 ```
@@ -31,7 +31,7 @@ question.  The numbered fields are explained in the sections that follow.
 **German:**
 
 ```html
-<p>In den Auswahllisten zeigt jeder Eintrag Name und Beschreibung, die Farbe zeigt die Herkunft (MaRDI Portal, Wikidata, diese Dokumentation).</p>
+<p>In den Auswahllisten zeigt jeder Eintrag ein Kennzeichen seiner Herkunft (mardi: MaRDI Portal, wikidata: Wikidata, project: diese Dokumentation), seinen Namen fett und darunter seine Beschreibung.</p>
 
 <p>Um ein bestehendes mathematisches Modell als Vorlage zu verwenden, wählen Sie es aus und wählen Sie, sobald seine Angaben übernommen sind, <em>new item</em>: Die Angaben bleiben, der Bezug zur Quelle wird entfernt. Geben Sie dem neuen Modell dann einen eigenen Namen und eine eigene Kurzbeschreibung.</p>
 ```
