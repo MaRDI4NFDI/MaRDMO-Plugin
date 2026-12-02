@@ -37,7 +37,9 @@ from ...core.values import extract_parts
 from .constants import PROPS, routing, ITEMINFOS, CITATIONINFOS, LANGUAGES, JOURNALS, AUTHORS
 from .utils import citation_of, clean_background_data
 from .models import Publication
-from .worker import best_citation, merged_identifiers, typed_identifiers, write_citation, write_identifiers
+from .worker import (best_citation, merged_identifiers, typed_identifiers, write_citation, write_entrytype,
+                     write_identifiers)
+from .classes import publication_entrytypes, with_entrytype
 
 logger = logging.getLogger(__name__)
 
@@ -205,9 +207,14 @@ class Information:
             source = external_id.split(':')[0]
             by_source.setdefault(source, []).append((fallback, external_id, set_index))
 
+        # The class of each publication, or what it is instead (#224); one query per source
+        entrytypes = publication_entrytypes([external_id for publications in by_source.values()
+                                             for _, external_id, _ in publications])
         for source, publications in by_source.items():
             rows = _query_citations(source, [external_id for _, external_id, _ in publications])
             for fallback, external_id, set_index in publications:
+                if external_id in entrytypes:
+                    write_entrytype(project, set_index, entrytypes[external_id])
                 row = rows.get(external_id, {})
                 # Name and description once, on the publication's tab (set_prefix
                 # '') as the preview stores them for publications found by DOI
@@ -301,7 +308,7 @@ def lookup_publication(project_id, set_index, external_id, identifier):
     scheme, typed = identifier
     try:
         citations = citation_of(scheme, typed)
-        data = best_citation(citations) if citations else None
+        data = with_entrytype(best_citation(citations)) if citations else None
         if data is None:
             logger.info('No source knows the publication %s:%s', scheme, typed)
             return

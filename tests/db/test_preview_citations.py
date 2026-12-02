@@ -31,6 +31,9 @@ def looked_up(monkeypatch):
         identifiers.append((scheme, identifier))
         return {'wikidata': SEG1D}
     monkeypatch.setattr(worker, 'citation_of', citation_of)
+    # The class of the Wikidata item is not asked for here (see test_publication_entrytypes)
+    monkeypatch.setattr(worker, 'with_entrytype', lambda data: data)
+    monkeypatch.setattr(worker, 'publication_entrytypes', lambda ids: {})
     return identifiers
 
 
@@ -119,3 +122,16 @@ def test_a_new_zbmath_document_gets_its_citation_and_doi(project, monkeypatch):
     PublicationRetriever().get_information(documentation, None, answers)
     assert looked_up == [('zbmath', '7000289')] and answer(documentation, 'name') == ['Fundamental solutions']
     assert answer(documentation, 'reference') == ['10.3842/SIGMA.2018.136', '7000289', '1406.35106']
+
+
+def test_what_its_selection_found_not_to_be_a_publication_stays_so(project, looked_up):
+    """The citation the preview writes for a Wikidata publication keeps its Entrytype "not a publication" (#224)."""
+    documentation = project('mardmo-model-catalog')
+    answers = {'publication': {0: page(documentation, 0, 'wikidata:Q106245557', 'seg1d (software)',
+                                       doi='10.21105/JOSS.02404', name='seg1d')}}
+    value_editor(project=documentation, uri=f'{BASE_URI}domain/publication/entry-type',
+                 info={'text': 'not a publication: software (Wikidata)', 'set_index': 0})
+    answers['publication'][0]['entrytype'] = 'not a publication: software (Wikidata)'
+    PublicationRetriever().get_information(documentation, None, answers)
+    assert answer(documentation, 'title') == ['seg1d: A Python package for automated segmentation']
+    assert answer(documentation, 'entry-type') == ['not a publication: software (Wikidata)']

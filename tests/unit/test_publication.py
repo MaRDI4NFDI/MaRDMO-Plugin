@@ -162,14 +162,14 @@ class Response:
         return {'message': self.message}
 
 
-@pytest.mark.parametrize('crossref_type, entrytype', [
-    ('journal-article', 'scholarly article'),
-    ('posted-content', 'scholarly article'),
-    ('book', 'publication'),
+@pytest.mark.parametrize('crossref_type, entrytype, description', [
+    ('journal-article', 'scholarly article', 'scientific article (doi: 10.1000/x)'),
+    ('posted-content', 'scholarly article', 'scientific article preprint (doi: 10.1000/x)'),
+    ('book', 'book', 'academic book (doi: 10.1000/x)'),
 ])
-def test_preprints_are_scholarly_articles(crossref_type, entrytype):
+def test_preprints_are_scholarly_articles(crossref_type, entrytype, description):
     publication = Publication.from_crossref(Response({'DOI': '10.1000/x', 'title': ['T'], 'type': crossref_type}))
-    assert publication.entrytype == entrytype
+    assert (publication.entrytype, publication.description) == (entrytype, description)
 
 
 # --- export: new authors and journals are known by where they are (#118)

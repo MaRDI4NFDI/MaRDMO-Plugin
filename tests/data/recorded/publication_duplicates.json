@@ -287,5 +287,39 @@
     "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
    }
   }
+ },
+ {
+  "key": "[\"POST\", \"https://qlever.dev/api/wikidata\", [], \"PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT ?item ?class ?label WHERE { VALUES ?item { wd:Q106245557 } ?item wdt:P31 ?class . OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \\\"en\\\") } }\"]",
+  "url": "https://qlever.dev/api/wikidata",
+  "status": 200,
+  "content_type": "application/sparql-results+json",
+  "body": "{\"head\":{\"vars\":[\"item\",\"class\",\"label\"]},\"results\":{\"bindings\":[{\"item\":{\"type\":\"uri\",\"value\":\"http://www.wikidata.org/entity/Q106245557\"},\"class\":{\"type\":\"uri\",\"value\":\"http://www.wikidata.org/entity/Q13442814\"},\"label\":{\"type\":\"literal\",\"value\":\"scholarly article\",\"xml:lang\":\"en\"}}]},\"meta\":{\"query-time-ms\":8,\"result-size-total\":1,\"warnings\":[]}}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": "PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?item ?class ?label WHERE {\n  VALUES ?item { wd:Q106245557 }\n  ?item wdt:P31 ?class .\n  OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \"en\") }\n}",
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)",
+    "Content-Type": "application/sparql-query; charset=UTF-8",
+    "Accept": "application/sparql-results+json"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://qlever.dev/api/wikidata\", [], \"PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> SELECT DISTINCT ?item ?reached WHERE { VALUES ?item { wd:Q106245557 } VALUES ?reached { wd:Q1002697 wd:Q1172284 wd:Q429785 wd:Q604733 wd:Q732577 wd:Q7397 } ?item wdt:P31/wdt:P279* ?reached . }\"]",
+  "url": "https://qlever.dev/api/wikidata",
+  "status": 200,
+  "content_type": "application/sparql-results+json",
+  "body": "{\"head\":{\"vars\":[\"item\",\"reached\"]},\"results\":{\"bindings\":[{\"item\":{\"type\":\"uri\",\"value\":\"http://www.wikidata.org/entity/Q106245557\"},\"reached\":{\"type\":\"uri\",\"value\":\"http://www.wikidata.org/entity/Q732577\"}}]},\"meta\":{\"query-time-ms\":61,\"result-size-total\":1,\"warnings\":[]}}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": "PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nSELECT DISTINCT ?item ?reached WHERE {\n  VALUES ?item { wd:Q106245557 }\n  VALUES ?reached { wd:Q1002697 wd:Q1172284 wd:Q429785 wd:Q604733 wd:Q732577 wd:Q7397 }\n  ?item wdt:P31/wdt:P279* ?reached .\n}",
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)",
+    "Content-Type": "application/sparql-query; charset=UTF-8",
+    "Accept": "application/sparql-results+json"
+   }
+  }
  }
 ]

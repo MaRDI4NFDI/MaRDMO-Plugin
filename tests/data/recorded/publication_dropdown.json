@@ -259,6 +259,28 @@
   }
  },
  {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"120\"], [\"srsearch\", \"haswbstatement:P27=10.3334/CDIAC/ATG.009\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":1},\"search\":[{\"ns\":120,\"title\":\"Item:Q5978397\",\"pageid\":12566683,\"size\":3548,\"wordcount\":19,\"snippet\":\"Historical Carbon Dioxide Record from the Vostok Ice Core\\ndataset\\nHistorical Carbon Dioxide Record from the Vostok Ice Core\",\"timestamp\":\"2026-06-02T11:29:21Z\"}]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P27=10.3334/CDIAC/ATG.009",
+    "srnamespace": 120,
+    "srlimit": 10,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
   "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"120\"], [\"srsearch\", \"haswbstatement:P27=10.9999/mardmo.tests.nowhere\"]], null]",
   "url": "https://portal.mardi4nfdi.de/w/api.php",
   "status": 200,
@@ -357,6 +379,27 @@
     "props": "labels|descriptions",
     "languages": "en",
     "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q5978397\"], [\"languages\", \"en\"], [\"props\", \"descriptions|labels\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"entities\":{\"Q5978397\":{\"type\":\"item\",\"id\":\"Q5978397\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"Historical Carbon Dioxide Record from the Vostok Ice Core\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"dataset\"}}}},\"success\":1}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "wbgetentities",
+    "props": "labels|descriptions",
+    "format": "json",
+    "languages": "en",
+    "ids": "Q5978397"
    },
    "data": null,
    "headers": {
@@ -505,6 +548,28 @@
     "action": "query",
     "list": "search",
     "srsearch": "haswbstatement:P356=10.21105/JOSS.02404",
+    "srnamespace": 0,
+    "srlimit": 10,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://www.wikidata.org/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"10\"], [\"srnamespace\", \"0\"], [\"srsearch\", \"haswbstatement:P356=10.3334/CDIAC/ATG.009\"]], null]",
+  "url": "https://www.wikidata.org/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":0},\"search\":[]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P356=10.3334/CDIAC/ATG.009",
     "srnamespace": 0,
     "srlimit": 10,
     "format": "json"
@@ -706,6 +771,176 @@
    "data": null,
    "headers": {
     "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://qlever.dev/api/wikidata\", [], \"PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT ?item ?class ?label WHERE { VALUES ?item { wd:Q106245557 } ?item wdt:P31 ?class . OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \\\"en\\\") } }\"]",
+  "url": "https://qlever.dev/api/wikidata",
+  "status": 200,
+  "content_type": "application/sparql-results+json",
+  "body": "{\"head\":{\"vars\":[\"item\",\"class\",\"label\"]},\"results\":{\"bindings\":[{\"item\":{\"type\":\"uri\",\"value\":\"http://www.wikidata.org/entity/Q106245557\"},\"class\":{\"type\":\"uri\",\"value\":\"http://www.wikidata.org/entity/Q13442814\"},\"label\":{\"type\":\"literal\",\"value\":\"scholarly article\",\"xml:lang\":\"en\"}}]},\"meta\":{\"query-time-ms\":44,\"result-size-total\":1,\"warnings\":[]}}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": "PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?item ?class ?label WHERE {\n  VALUES ?item { wd:Q106245557 }\n  ?item wdt:P31 ?class .\n  OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \"en\") }\n}",
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)",
+    "Content-Type": "application/sparql-query; charset=UTF-8",
+    "Accept": "application/sparql-results+json"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://qlever.dev/api/wikidata\", [], \"PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> SELECT DISTINCT ?item ?reached WHERE { VALUES ?item { wd:Q106245557 } VALUES ?reached { wd:Q1002697 wd:Q1172284 wd:Q429785 wd:Q604733 wd:Q732577 wd:Q7397 } ?item wdt:P31/wdt:P279* ?reached . }\"]",
+  "url": "https://qlever.dev/api/wikidata",
+  "status": 200,
+  "content_type": "application/sparql-results+json",
+  "body": "{\"head\":{\"vars\":[\"item\",\"reached\"]},\"results\":{\"bindings\":[{\"item\":{\"type\":\"uri\",\"value\":\"http://www.wikidata.org/entity/Q106245557\"},\"reached\":{\"type\":\"uri\",\"value\":\"http://www.wikidata.org/entity/Q732577\"}}]},\"meta\":{\"query-time-ms\":289,\"result-size-total\":1,\"warnings\":[]}}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": "PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nSELECT DISTINCT ?item ?reached WHERE {\n  VALUES ?item { wd:Q106245557 }\n  VALUES ?reached { wd:Q1002697 wd:Q1172284 wd:Q429785 wd:Q604733 wd:Q732577 wd:Q7397 }\n  ?item wdt:P31/wdt:P279* ?reached .\n}",
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)",
+    "Content-Type": "application/sparql-query; charset=UTF-8",
+    "Accept": "application/sparql-results+json"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://query.portal.mardi4nfdi.de/sparql\", [], \"SELECT ?item ?class ?label WHERE { VALUES ?item { wd:Q137131 } # The classes of the items, with their English labels (#224) OPTIONAL { ?item wdt:P31 ?class . OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \\\"en\\\") } } }\"]",
+  "url": "https://query.portal.mardi4nfdi.de/sparql",
+  "status": 200,
+  "content_type": "application/sparql-results+json;charset=utf-8",
+  "body": "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"class\", \"label\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"class\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q56887\"\n      },\n      \"label\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"scholarly article\"\n      },\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q137131\"\n      }\n    } ]\n  }\n}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": "SELECT ?item ?class ?label WHERE {\n  VALUES ?item {wd:Q137131}\n  # The classes of the items, with their English labels (#224)\n  OPTIONAL {\n    ?item wdt:P31 ?class .\n    OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \"en\") }\n  }\n}\n",
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)",
+    "Content-Type": "application/sparql-query; charset=UTF-8",
+    "Accept": "application/sparql-results+json"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://query.portal.mardi4nfdi.de/sparql\", [], \"SELECT ?item ?class ?label WHERE { VALUES ?item { wd:Q1755889 } # The classes of the items, with their English labels (#224) OPTIONAL { ?item wdt:P31 ?class . OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \\\"en\\\") } } }\"]",
+  "url": "https://query.portal.mardi4nfdi.de/sparql",
+  "status": 200,
+  "content_type": "application/sparql-results+json;charset=utf-8",
+  "body": "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"class\", \"label\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"class\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q56887\"\n      },\n      \"label\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"scholarly article\"\n      },\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q1755889\"\n      }\n    } ]\n  }\n}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": "SELECT ?item ?class ?label WHERE {\n  VALUES ?item {wd:Q1755889}\n  # The classes of the items, with their English labels (#224)\n  OPTIONAL {\n    ?item wdt:P31 ?class .\n    OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \"en\") }\n  }\n}\n",
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)",
+    "Content-Type": "application/sparql-query; charset=UTF-8",
+    "Accept": "application/sparql-results+json"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://query.portal.mardi4nfdi.de/sparql\", [], \"SELECT ?item ?class ?label WHERE { VALUES ?item { wd:Q4477317 wd:Q576995 } # The classes of the items, with their English labels (#224) OPTIONAL { ?item wdt:P31 ?class . OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \\\"en\\\") } } }\"]",
+  "url": "https://query.portal.mardi4nfdi.de/sparql",
+  "status": 200,
+  "content_type": "application/sparql-results+json;charset=utf-8",
+  "body": "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"class\", \"label\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"class\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q56887\"\n      },\n      \"label\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"scholarly article\"\n      },\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q576995\"\n      }\n    }, {\n      \"class\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q56887\"\n      },\n      \"label\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"scholarly article\"\n      },\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q4477317\"\n      }\n    } ]\n  }\n}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": "SELECT ?item ?class ?label WHERE {\n  VALUES ?item {wd:Q4477317 wd:Q576995}\n  # The classes of the items, with their English labels (#224)\n  OPTIONAL {\n    ?item wdt:P31 ?class .\n    OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \"en\") }\n  }\n}\n",
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)",
+    "Content-Type": "application/sparql-query; charset=UTF-8",
+    "Accept": "application/sparql-results+json"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://query.portal.mardi4nfdi.de/sparql\", [], \"SELECT ?item ?class ?label WHERE { VALUES ?item { wd:Q4608560 } # The classes of the items, with their English labels (#224) OPTIONAL { ?item wdt:P31 ?class . OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \\\"en\\\") } } }\"]",
+  "url": "https://query.portal.mardi4nfdi.de/sparql",
+  "status": 200,
+  "content_type": "application/sparql-results+json;charset=utf-8",
+  "body": "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"class\", \"label\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"class\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q56887\"\n      },\n      \"label\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"scholarly article\"\n      },\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q4608560\"\n      }\n    } ]\n  }\n}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": "SELECT ?item ?class ?label WHERE {\n  VALUES ?item {wd:Q4608560}\n  # The classes of the items, with their English labels (#224)\n  OPTIONAL {\n    ?item wdt:P31 ?class .\n    OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \"en\") }\n  }\n}\n",
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)",
+    "Content-Type": "application/sparql-query; charset=UTF-8",
+    "Accept": "application/sparql-results+json"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://query.portal.mardi4nfdi.de/sparql\", [], \"SELECT ?item ?class ?label WHERE { VALUES ?item { wd:Q5978397 } # The classes of the items, with their English labels (#224) OPTIONAL { ?item wdt:P31 ?class . OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \\\"en\\\") } } }\"]",
+  "url": "https://query.portal.mardi4nfdi.de/sparql",
+  "status": 200,
+  "content_type": "application/sparql-results+json;charset=utf-8",
+  "body": "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"class\", \"label\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"class\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q56885\"\n      },\n      \"label\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"data set\"\n      },\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q5978397\"\n      }\n    } ]\n  }\n}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": "SELECT ?item ?class ?label WHERE {\n  VALUES ?item {wd:Q5978397}\n  # The classes of the items, with their English labels (#224)\n  OPTIONAL {\n    ?item wdt:P31 ?class .\n    OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \"en\") }\n  }\n}\n",
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)",
+    "Content-Type": "application/sparql-query; charset=UTF-8",
+    "Accept": "application/sparql-results+json"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://query.portal.mardi4nfdi.de/sparql\", [], \"SELECT ?item ?class ?label WHERE { VALUES ?item { wd:Q6875803 } # The classes of the items, with their English labels (#224) OPTIONAL { ?item wdt:P31 ?class . OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \\\"en\\\") } } }\"]",
+  "url": "https://query.portal.mardi4nfdi.de/sparql",
+  "status": 200,
+  "content_type": "application/sparql-results+json;charset=utf-8",
+  "body": "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"class\", \"label\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"class\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q56887\"\n      },\n      \"label\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"scholarly article\"\n      },\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q6875803\"\n      }\n    } ]\n  }\n}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": "SELECT ?item ?class ?label WHERE {\n  VALUES ?item {wd:Q6875803}\n  # The classes of the items, with their English labels (#224)\n  OPTIONAL {\n    ?item wdt:P31 ?class .\n    OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \"en\") }\n  }\n}\n",
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)",
+    "Content-Type": "application/sparql-query; charset=UTF-8",
+    "Accept": "application/sparql-results+json"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://query.portal.mardi4nfdi.de/sparql\", [], \"SELECT ?item ?class ?label WHERE { VALUES ?item { wd:Q7284325 } # The classes of the items, with their English labels (#224) OPTIONAL { ?item wdt:P31 ?class . OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \\\"en\\\") } } }\"]",
+  "url": "https://query.portal.mardi4nfdi.de/sparql",
+  "status": 200,
+  "content_type": "application/sparql-results+json;charset=utf-8",
+  "body": "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"class\", \"label\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"class\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q56887\"\n      },\n      \"label\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"scholarly article\"\n      },\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q7284325\"\n      }\n    } ]\n  }\n}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": "SELECT ?item ?class ?label WHERE {\n  VALUES ?item {wd:Q7284325}\n  # The classes of the items, with their English labels (#224)\n  OPTIONAL {\n    ?item wdt:P31 ?class .\n    OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \"en\") }\n  }\n}\n",
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)",
+    "Content-Type": "application/sparql-query; charset=UTF-8",
+    "Accept": "application/sparql-results+json"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://query.portal.mardi4nfdi.de/sparql\", [], \"SELECT ?item ?class ?label WHERE { VALUES ?item { wd:Q78129 } # The classes of the items, with their English labels (#224) OPTIONAL { ?item wdt:P31 ?class . OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \\\"en\\\") } } }\"]",
+  "url": "https://query.portal.mardi4nfdi.de/sparql",
+  "status": 200,
+  "content_type": "application/sparql-results+json;charset=utf-8",
+  "body": "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"class\", \"label\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"class\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q56887\"\n      },\n      \"label\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"scholarly article\"\n      },\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q78129\"\n      }\n    } ]\n  }\n}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": "SELECT ?item ?class ?label WHERE {\n  VALUES ?item {wd:Q78129}\n  # The classes of the items, with their English labels (#224)\n  OPTIONAL {\n    ?item wdt:P31 ?class .\n    OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \"en\") }\n  }\n}\n",
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)",
+    "Content-Type": "application/sparql-query; charset=UTF-8",
+    "Accept": "application/sparql-results+json"
    }
   }
  }

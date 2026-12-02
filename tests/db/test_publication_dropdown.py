@@ -146,3 +146,19 @@ def test_the_statements_a_publication_is_searched_by(settings):
     # Wikidata has no DE numbers
     assert publication_statements('zbmath', SIGMA_DE) == {'mardi': f'P1451={SIGMA_DE}', 'wikidata': None}
     assert publication_statements('doi', DIJKSTRA) == {'mardi': f'P27={DIJKSTRA}', 'wikidata': f'P356={DIJKSTRA}'}
+
+
+# A data set on the portal (Q5978397, the Vostok ice core record): not a publication (#224)
+VOSTOK = '10.3334/CDIAC/ATG.009'
+
+
+def test_what_is_not_a_publication_is_not_offered_but_new_with_what_it_is(options):
+    (identifier, text, help_text), = options(f'doi:{VOSTOK}')
+    assert (identifier, text) == (f'new:doi:{VOSTOK}', f'doi:{VOSTOK}')
+    assert help_text.startswith(option_help(f'new:doi:{VOSTOK}', f'doi:{VOSTOK}'))
+    assert 'The MaRDI Portal has this as &quot;data set&quot;, not as a publication' in help_text
+
+
+def test_publications_are_offered_as_before(options):
+    assert [identifier for identifier, _, _ in options(f'doi:{DIJKSTRA}')] == ['mardi:Q78129']
+    assert [identifier for identifier, _, _ in options(f'doi:{SEG1D}')] == ['wikidata:Q106245557']

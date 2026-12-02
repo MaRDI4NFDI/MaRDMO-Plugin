@@ -98,6 +98,13 @@ IRREPRODUCIBILITY = {
 }
 
 
+# The classes of a publication (names in items.json), as the MaRDI Portal has them (#224): the
+# first is the class of a publication without a more specific one
+PUBLICATION_CLASSES = (
+    'publication', 'scholarly article', 'book', 'chapter', 'monograph', 'conference paper', 'proceedings',
+    'report', 'dissertation', 'doctoral thesis', 'preprint', 'presentation', 'poster',
+)
+
 # Main class of a section (name in items.json): its other classes, and the
 # item types of its data-property classes (e.g. "linear model", see
 # get_data_properties)
@@ -123,7 +130,7 @@ FAMILIES = {
     'programming language': ((), ()),
     'human': ((), ()),
     'scientific journal': ((), ()),
-    'publication': (('scholarly article',), ()),
+    'publication': (PUBLICATION_CLASSES[1:], ()),
 }
 
 
@@ -146,13 +153,27 @@ class Markers:
                 'profile': items[self.profile] if self.profile else None}
 
 
-# Markers of the authors, journals and publications; every catalog has them
+# Markers of the authors, journals and publications; every catalog has them.  A publication's
+# section is its class (publication_section)
 PUBLICATION_MARKERS = {
     'author': Markers('human', None, 'MaRDI person profile'),
     'journal': Markers('scientific journal', None, 'MaRDI journal profile'),
-    'publication': Markers('publication', None, 'MaRDI publication profile'),
-    'scholarly article': Markers('scholarly article', None, 'MaRDI publication profile'),
+    **{name: Markers(name, None, 'MaRDI publication profile') for name in PUBLICATION_CLASSES},
 }
+
+
+def publication_section(entrytype):
+    '''The section of the markers of a publication of the class *entrytype* (#224).
+
+    Its class if it is one of :data:`PUBLICATION_CLASSES` the vocabulary has,
+    else *publication*: an unknown class, none, or a class the Wikibase does
+    not have.
+    '''
+    if entrytype in PUBLICATION_CLASSES and entrytype in get_items():
+        return entrytype
+    return 'publication'
+
+
 _SOFTWARE = {
     'software': Markers('software', None, 'MaRDI software profile'),
     # Software that implements an algorithm of the documentation

@@ -95,18 +95,86 @@ def query_noise(qids, noise, wikidata=False):
             f'}}')
 
 
-def _found(qids, build, deadline):
-    '''The *qids* the query of *build* returns: QLever first, then Wikidata's endpoint; ``None`` if both fail.'''
+def _rows(qids, build, deadline):
+    '''The rows of the query of *build* for *qids*: QLever first, then Wikidata's endpoint; ``None`` if both fail.'''
     rows = sparql.query_sparql(PREFIXES + build(qids, wikidata=False), WIKIDATA['qlever'], strict=True,
                                 waits=(), deadline=time.monotonic() + QLEVER_TIMEOUT)
     if rows is None:
         logger.warning('Class check: QLever failed; asking Wikidata.')
         rows = sparql.query_sparql(PREFIXES + build(qids, wikidata=True), WIKIDATA['sparql'], strict=True, waits=(),
                                     deadline=deadline)
+    return rows
+
+
+def _found(qids, build, deadline):
+    '''The *qids* the query of *build* returns: QLever first, then Wikidata's endpoint; ``None`` if both fail.'''
+    rows = _rows(qids, build, deadline)
     if rows is None:
         logger.warning('Class check: QLever and Wikidata failed; the hits are not filtered.')
         return None
     return {row['item']['value'].rsplit('/', 1)[-1] for row in rows}
+
+
+def query_item_classes(qids, wikidata=False):
+    '''The query for the classes of the *qids*, with their English labels (#224).'''
+    return ('PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n'
+            f'SELECT ?item ?class ?label WHERE {{\n'
+            f'  {_values("item", qids)}\n'
+            f'  ?item wdt:P31 ?class .\n'
+            f'  OPTIONAL {{ ?class rdfs:label ?label . FILTER(LANG(?label) = "en") }}\n'
+            f'}}')
+
+
+def query_reached(qids, classes, wikidata=False):
+    '''The query for which of *classes* each of the *qids* is an instance of, or of a subclass (#224).'''
+    return (f'SELECT DISTINCT ?item ?reached WHERE {{\n'
+            f'  {_values("item", qids)}\n'
+            f'  {_values("reached", classes)}\n'
+            f'  ?item wdt:P31/wdt:P279* ?reached .\n'
+            f'}}')
+
+
+def wikidata_classes(items, roots, excluded, deadline=None):
+    '''The classes of the Wikidata *items*, and whether they reach *roots* or *excluded* (#224).
+
+    ``{QID: {'classes': {class QID: label}, 'root': bool, 'excluded': bool}}``
+    (keyed by QID; *items* may be ``wikidata:`` IDs); ``None`` if QLever and
+    Wikidata's endpoint both failed.  Anything that is not a QID is not asked
+    for.  Two short queries (one with both would take seconds on QLever); the
+    main graph of Wikidata's query service does not have the scholarly
+    articles, which there are items without a class.  Each answer is cached
+    for :data:`CLASS_CHECK_TIMEOUT`.
+    '''
+    if not all(QID.fullmatch(cls) for cls in [*roots, *excluded]):
+        raise ValueError('roots and excluded must be QIDs')
+    qids = [qid for qid in dict.fromkeys(_qid(item) for item in items) if QID.fullmatch(qid)]
+    scope = hashlib.sha1(json.dumps(['publication', sorted(roots), sorted(excluded)]).encode()).hexdigest()
+    keys = {qid: f'mardmo_classes_{scope}_{qid}' for qid in qids}
+    cached = cache.get_many(list(keys.values()))
+    known = {qid: cached[key] for qid, key in keys.items() if key in cached}
+    unknown = [qid for qid in qids if qid not in known]
+    if unknown:
+        own = _rows(unknown, query_item_classes, deadline)
+        reached = None if own is None else _rows(
+            unknown, lambda q, wikidata: query_reached(q, sorted({*roots, *excluded}), wikidata), deadline)
+        if reached is None:
+            logger.warning('Publication check: QLever and Wikidata failed; the class cannot be told now.')
+            return None
+        found = {qid: {'classes': {}, 'root': False, 'excluded': False} for qid in unknown}
+        for row in own:
+            entry = found.get(row['item']['value'].rsplit('/', 1)[-1])
+            if entry is not None:
+                cls = row['class']['value'].rsplit('/', 1)[-1]
+                entry['classes'][cls] = row.get('label', {}).get('value') or entry['classes'].get(cls) or cls
+        for row in reached:
+            entry = found.get(row['item']['value'].rsplit('/', 1)[-1])
+            if entry is not None:
+                cls = row['reached']['value'].rsplit('/', 1)[-1]
+                entry['root'] |= cls in roots
+                entry['excluded'] |= cls in excluded
+        cache.set_many({keys[qid]: entry for qid, entry in found.items()}, CLASS_CHECK_TIMEOUT)
+        known.update(found)
+    return {qid: known[qid] for qid in qids}
 
 
 def wikidata_matches(items, roots=None, noise=None, deadline=None):
