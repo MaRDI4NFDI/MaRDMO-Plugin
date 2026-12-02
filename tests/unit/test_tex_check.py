@@ -128,3 +128,38 @@ def test_without_a_verdict_nothing_for_the_user(portal, answer):
 def test_nothing_to_check(portal):
     _, sent = portal
     assert tex_check.check_formula('  \n ')['state'] == tex_check.VALID and sent == []
+
+
+# --- Which TeX check: the production MaRDI Portal's, unless another is configured
+
+LOCAL = 'http://localhost:8080/w/rest.php/math/v0/check/tex'
+
+
+@pytest.fixture
+def configured(settings):
+    '''MARDMO_PROVIDER with another TeX check (e.g. that of a local Wikibase).'''
+    settings.MARDMO_PROVIDER = {'mardi': {**settings.MARDMO_PROVIDER['mardi'], 'tex_check': LOCAL}}
+
+
+def test_the_portal_s_check_without_configuration():
+    from MaRDMO.core.config import get_url
+    from MaRDMO.core.constants import TEX_CHECK_URL
+    assert get_url('mardi', 'tex_check') == TEX_CHECK_URL == 'https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex'
+
+
+def test_a_configured_check_is_asked(monkeypatch, configured):
+    asked = []
+    monkeypatch.setattr(portal_api, 'request_with_retry',
+                        lambda method, url, **kwargs: asked.append(url) or Answer(200, '{"success": true}'))
+    assert tex_check.check_formulas(['x']) == {'x': None}
+    assert asked == [LOCAL]
+
+
+def test_a_verdict_belongs_to_its_check(portal, settings):
+    answers, sent = portal
+    answers['x'] = Answer(200, '{"success": true}')
+    tex_check.check_formulas(['x'])
+    settings.MARDMO_PROVIDER = {'mardi': {**settings.MARDMO_PROVIDER['mardi'], 'tex_check': LOCAL}}
+    tex_check.check_formulas(['x'])
+    # Another check is asked again: its verdict is its own
+    assert sent == ['x', 'x']

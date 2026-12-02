@@ -31,6 +31,7 @@ import requests
 from django.core.cache import cache
 from django.utils.translation import gettext as _, ngettext
 
+from ..core.config import get_url
 from ..project.writes import commit_writes
 from ..sources.http import SPARQL_RETRY_STATUS
 from ..sources.portal import tex_check_answer
@@ -106,13 +107,18 @@ def failure_hint(tex):
         commands=', '.join(f'\\{command}' for command in commands))
 
 
+def _digest(tex):
+    '''*tex* with the configured check (:func:`~MaRDMO.core.config.get_url`), hashed: a verdict belongs to its check.'''
+    return hashlib.sha1(f"{get_url('mardi', 'tex_check')}\n{tex}".encode('utf-8')).hexdigest()
+
+
 def _cache_key(tex):
-    return _CACHE_PREFIX + hashlib.sha1(tex.encode('utf-8')).hexdigest()
+    return _CACHE_PREFIX + _digest(tex)
 
 
 def _checked_key(tex):
     '''Where the checker's form of a valid *tex* is kept (its ``checked``, #190).'''
-    return _CACHE_PREFIX + 'checked_' + hashlib.sha1(tex.encode('utf-8')).hexdigest()
+    return _CACHE_PREFIX + 'checked_' + _digest(tex)
 
 
 def _failed(tex, response):

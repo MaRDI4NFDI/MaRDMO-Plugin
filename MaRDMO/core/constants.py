@@ -34,8 +34,9 @@ ORCID_BASE_URL           = 'https://orcid.org/'
 ZBMATH_AUTHOR_BASE_URL   = 'https://zbmath.org/authors/?q=ai:'
 ISSN_BASE_URL            = 'http://www.issn.cc/'
 
-# TeX check of the production MaRDI Portal (same texvc as the export); used for
-# all instances, since the check does not depend on the target portal's data
+# The default TeX check: the production MaRDI Portal's (same texvc as the export).  The
+# check does not depend on the target portal's data; another one can be configured
+# (MARDMO_PROVIDER['mardi']['tex_check'], see core.config.get_url)
 TEX_CHECK_URL            = 'https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex'
 
 #MaRDMO Section Mapt (Base)
