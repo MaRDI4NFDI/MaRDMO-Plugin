@@ -27,7 +27,7 @@ from ...core.models import Algorithm, Relatant, Software, Usage
 from ...core.config import get_items, get_properties, get_url
 from ...sources.sparql import get_sparql_query, get_sparql_query_optional, get_sparql_query_parts
 from ...project.answers import get_id
-from ...core.values import process_qualifier
+from ...core.values import extract_parts, process_qualifier
 from ...project.writes import value_editor
 from ...core.ids import is_portal_item, item_text
 from .adders import add_basics, add_references, add_relations_flexible, add_relations_static
@@ -110,6 +110,35 @@ def level_batch(method):
             _LEVEL.reset(token)
         return result
     return collecting
+
+
+def name_pages(project, questions, items, data_by_id, item_type):
+    '''Write the name and description of the page of every item of a batch, once (#229).
+
+    From the batch query, the item's own label and description
+    (:class:`~MaRDMO.core.models.QueryBatch`); where it has none, or found
+    nothing for the item (or failed), the item's fallback: the related
+    item's data, or the text the item was selected with.
+
+    Args:
+        project:    RDMO project instance.
+        questions:  Questions dict of the catalog.
+        items:      ``(fallback, external_id, set_index)`` tuples; *fallback*
+                    is ``(label, description)``.
+        data_by_id: ``{external_id: instance}`` of the batch query.
+        item_type:  Entity type key in *questions* (e.g. ``"Research Field"``).
+    '''
+    for (fallback_label, fallback_description), external_id, set_index in items:
+        data = data_by_id.get(external_id)
+        label = getattr(data, 'item_label', None) or fallback_label
+        description = getattr(data, 'item_description', None) or fallback_description
+        add_basics(project, label, description, questions, item_type, index=(0, set_index))
+
+
+def _fallback(text):
+    '''``(label, description)`` of an item's *text*: the fallback of an item selected by its text only.'''
+    label, description, _ = extract_parts(text)
+    return label, description
 
 
 @dataclass
@@ -268,7 +297,7 @@ def _values_clause(items):
     '''Build a SPARQL VALUES list string ``"wd:Q1 wd:Q2 …"`` from item tuples.
 
     Args:
-        items: List of ``(text, external_id, set_index)`` tuples; the
+        items: List of ``(fallback, external_id, set_index)`` tuples; the
                ``external_id`` field is expected in ``"source:QID"`` format.
 
     Returns:
@@ -307,7 +336,7 @@ def _fetch_by_source(items, mardi_file, wikidata_file, model_class):
     are LRU-cached so repeated calls are free.
 
     Args:
-        items:          List of ``(text, external_id, set_index)`` tuples.
+        items:          List of ``(fallback, external_id, set_index)`` tuples.
         mardi_file:     Relative path to the MaRDI SPARQL template.
         wikidata_file:  Relative path to the Wikidata SPARQL template.
         model_class:    Dataclass with a ``from_query_batch(results)`` class
@@ -460,18 +489,20 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
                              info={'text': text, 'external_id': relatant.id,
                                    'set_index': next_idx})
 
-                # Every page has its name and description; one of Wikidata
-                # is not filled further: no Wikidata chains (#166)
-                add_basics(project=project, text=text, questions=self.questions,
-                           item_type=spec.fill_method.keywords['item_type'], index=(0, next_idx))
+                # Every page has its name and description, written once: one of
+                # Wikidata is not filled further (no Wikidata chains, #166) and
+                # gets them here, one of the portal from its batch (name_pages)
+                fallback = (relatant.label, relatant.description)
                 if source == 'wikidata':
+                    add_basics(project, *fallback, self.questions, spec.fill_method.keywords['item_type'],
+                               index=(0, next_idx))
                     continue
                 if spec.batch_fill_method and source == 'mardi':
-                    batch_items.append((text, relatant.id, next_idx))
+                    batch_items.append((fallback, relatant.id, next_idx))
                 else:
                     spec.fill_method(project=project, text=text,
                                      external_id=relatant.id, set_index=next_idx,
-                                     catalog=spec.catalog, visited=spec.visited)
+                                     catalog=spec.catalog, visited=spec.visited, fallback=fallback)
 
         if batch_items and spec.batch_fill_method:
             self._batch_later(project, spec, batch_items)
@@ -540,15 +571,16 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
                                  info={'text': text, 'external_id': ext_id,
                                        'set_index': next_idx})
 
-                    # As in _hydrate_relatants: no Wikidata chains (#166)
-                    add_basics(project=project, text=text, questions=self.questions,
-                               item_type=spec.fill_method.keywords['item_type'], index=(0, next_idx))
+                    # As in _hydrate_relatants: name and description once; no Wikidata chains (#166)
+                    fallback = (item["label"], item["description"])
                     if source == 'wikidata':
+                        add_basics(project, *fallback, self.questions, spec.fill_method.keywords['item_type'],
+                                   index=(0, next_idx))
                         continue
                     if spec.batch_fill_method and source == 'mardi':
-                        batch_items.append((text, ext_id, next_idx))
+                        batch_items.append((fallback, ext_id, next_idx))
                     else:
-                        spec.fill_method(project=project, text=text,
+                        spec.fill_method(project=project, text=text, fallback=fallback,
                                          external_id=ext_id, set_index=next_idx,
                                          catalog=spec.catalog, visited=spec.visited)
 
@@ -590,7 +622,7 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
                          info={'text': text, 'external_id': pub.id,
                                'set_index': next_idx})
 
-            entries.append((text, pub.id, next_idx))
+            entries.append(((pub.label, pub.description), pub.id, next_idx))
             next_idx += 1
 
         # One citation query per source for the publications of all items of the level
@@ -608,7 +640,7 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix (default ``""``).
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -625,17 +657,15 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
             'components/fill/queries/algorithm_wikidata.sparql',
             Algorithm,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Algorithm')
         if not data_by_id:
             return
         use_portal_twins(data_by_id.values(), twin_fields('algorithm', ALGORITHM_TWINS), visited)
 
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Algorithm', index=(0, set_index))
 
             add_relations_static(
                 project=project, data=data,
@@ -698,7 +728,7 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix (default ``""``).
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -715,17 +745,15 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
             'components/fill/queries/software_wikidata.sparql',
             Software,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Software')
         if not data_by_id:
             return
         use_portal_twins(data_by_id.values(), twin_fields('algorithm', SOFTWARE_TWINS), visited)
 
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Software', index=(0, set_index))
 
             add_references(project=project, data=data,
                            uri=f'{self.base}{software["Reference"]["uri"]}',
@@ -813,13 +841,13 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
 
     def _fill(
         self, project, text, external_id, set_index,
-        item_type, batch_fill_method, catalog='', visited=None
+        item_type, batch_fill_method, catalog='', visited=None, fallback=None
     ):
-        '''Write basic questionnaire fields and delegate SPARQL hydration.
+        '''Delegate the SPARQL hydration of one item to its batch method.
 
-        Only for items of the MaRDI Portal and Wikidata: calls
-        :func:`~MaRDMO.components.fill.adders.add_basics`, then delegates to
-        *batch_fill_method*.  An own item (its page's ID shows "new item")
+        Only for items of the MaRDI Portal and Wikidata.  The batch method
+        writes the page's name and description once, from the query
+        (:func:`name_pages`); *fallback* where it has none.  An own item (its page's ID shows "new item")
         keeps the name and description of its page: a portal page switched
         to "new item" is the template of a new item.
 
@@ -833,13 +861,15 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
             catalog:           Current project catalog string (default ``''``).
             visited:           Mutable set of already-processed external IDs
                                (default ``None``; a new set is created if omitted).
+            fallback:          ``(label, description)`` where the query has none
+                               (default ``None``: the parts of *text*).
         '''
         if not text or not is_portal_item(external_id):
             return
         if visited is None:
             visited = set()
         visited.add(external_id)
-        add_basics(project=project, text=text, questions=self.questions,
-                   item_type=item_type, index=(0, set_index))
-        batch_fill_method(project=project, items=[(text, external_id, set_index)],
+        # The page's name and description come from the batch (name_pages); the
+        # selected text, or the related item's data, only where it has none
+        batch_fill_method(project=project, items=[(fallback or _fallback(text), external_id, set_index)],
                           catalog=catalog, visited=visited)

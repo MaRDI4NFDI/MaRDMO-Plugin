@@ -14,6 +14,7 @@ from .constants import PROPS
 from .models import Benchmark, Problem
 
 from ..components.fill.base import (
+    name_pages,
     level_batch,
     BaseInformation,
     _RelatantSpec,
@@ -24,7 +25,7 @@ from ..components.fill.base import (
 from ..core.constants import BASE_URI
 from ..core.properties import get_mathalgodb
 from ..core.config import get_questions
-from ..components.fill.adders import add_basics, add_references, add_relations_flexible, add_relations_static
+from ..components.fill.adders import add_references, add_relations_flexible, add_relations_static
 
 logger = logging.getLogger(__name__)
 
@@ -86,7 +87,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix (default ``""``).
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -102,16 +103,14 @@ class Information(BaseInformation):
             'algorithm/queries/benchmark_wikidata.sparql',
             Benchmark,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Benchmark')
         if not data_by_id:
             return
 
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Benchmark', index=(0, set_index))
 
             add_references(project=project, data=data,
                            uri=f'{self.base}{benchmark["Reference"]["uri"]}',
@@ -126,7 +125,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix (default ``""``).
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -142,19 +141,17 @@ class Information(BaseInformation):
             'algorithm/queries/problem_wikidata.sparql',
             Problem,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Problem')
         if not data_by_id:
             return
         use_portal_twins(data_by_id.values(),
                          twin_fields('algorithm', {'benchmark': PROPS['P2B'], 'problem': PROPS['Problem']}),
                          visited)
 
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Problem', index=(0, set_index))
 
             add_relations_static(
                 project=project, data=data,
