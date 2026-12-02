@@ -10,7 +10,7 @@ from ..components.publication.worker import IDENTIFIER_PROPERTIES, exported_iden
 from ..core.constants import SOFTWARE_REFERENCES
 from ..core.config import get_items, get_options, get_properties
 from ..core.ids import is_user_id
-from ..core.markers import MARKER_PROPERTIES, SECTION_MARKERS, allowed
+from ..core.markers import MARKER_PROPERTIES, SECTION_MARKERS, allowed, publication_section
 from ..core.properties import find_reference
 from ..core.values import date_precision
 
@@ -250,8 +250,8 @@ class CatalogExport:
 
     @staticmethod
     def _publication_section(entry):
-        '''The section of the markers of the publication *entry*.'''
-        return 'scholarly article' if entry.get('entrytype') == 'scholarly article' else 'publication'
+        '''The section of the markers of the publication *entry*: its class (#224).'''
+        return publication_section(entry.get('entrytype'))
 
     def _add_references(self, payload, references, mapping):
         '''Add one statement per reference answer (DOI, IDs, URLs) of the current subject.
