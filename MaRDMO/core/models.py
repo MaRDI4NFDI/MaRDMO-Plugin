@@ -165,17 +165,27 @@ class RelatantWithQualifier:
 class QueryBatch:
     '''Base of the entities filled from a batch SPARQL query (one row per item).
 
-    A subclass parses one row with ``from_query_single``.
+    A subclass parses one row with ``from_query_single``.  Every instance
+    also has the item's own label and description (``item_label``,
+    ``item_description``; ``None`` if the item has none in English or
+    "mul"), from the query's columns of the same names (#229).
     '''
+
+    item_label = None
+    item_description = None
 
     @classmethod
     def from_query_batch(cls, raw_data: list) -> dict:
         '''Parse a batch SPARQL result into ``{external_id: instance}``.'''
-        return {
-            row['qid']['value']: cls.from_query_single(row)
-            for row in raw_data
-            if row.get('qid', {}).get('value')
-        }
+        found = {}
+        for row in raw_data:
+            if not row.get('qid', {}).get('value'):
+                continue
+            instance = cls.from_query_single(row)
+            instance.item_label = row.get('item_label', {}).get('value') or None
+            instance.item_description = row.get('item_description', {}).get('value') or None
+            found[row['qid']['value']] = instance
+        return found
 
 
 @dataclass
