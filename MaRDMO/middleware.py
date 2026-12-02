@@ -14,6 +14,10 @@ template.  Every other response stays as it is.  The settings name it::
     MIDDLEWARE += ['MaRDMO.middleware.InterviewMathPreview']
 
 Without that line ``manage.py check`` warns (:func:`check_middleware`).
+
+Only the interview of a project of a MaRDMO catalog gets them
+(:func:`mardmo_catalog`): the interview of every other project stays
+exactly as RDMO sends it.
 '''
 import json
 
@@ -22,6 +26,8 @@ from django.core.checks import Warning as CheckWarning
 from django.template.loader import render_to_string
 
 from .components.dropdowns import BADGES
+from .core.catalogs import catalog_of
+from .core.tabs import TAB_PREFIXES
 
 PATH = 'MaRDMO.middleware.InterviewMathPreview'
 # RDMO's interview page (rdmo.projects.urls)
@@ -38,9 +44,11 @@ class InterviewMathPreview:
 
     def __call__(self, request):
         response = self.get_response(request)
-        if self.applies(request, response):
+        catalog = mardmo_catalog(request.resolver_match.kwargs.get('pk')) if self.applies(request, response) else None
+        if catalog:
             position = response.content.rfind(_BODY_END)
-            scripts = render_to_string(SCRIPTS, {'badges': json.dumps(BADGES)}, request=request).encode(response.charset)
+            context = {'badges': json.dumps(BADGES), 'tab_names': catalog in TAB_PREFIXES}
+            scripts = render_to_string(SCRIPTS, context, request=request).encode(response.charset)
             response.content = response.content[:position] + scripts + response.content[position:]
             if response.has_header('Content-Length'):
                 response['Content-Length'] = str(len(response.content))
@@ -55,6 +63,16 @@ class InterviewMathPreview:
                 and not response.has_header('Content-Encoding')
                 and response.get('Content-Type', '').startswith('text/html')
                 and _BODY_END in response.content)
+
+
+def mardmo_catalog(pk):
+    '''The name of the MaRDMO catalog of the project *pk* (any, also the search), or ``None``: only its interview gets MaRDMO's scripts.'''
+    from rdmo.projects.models import Project  # noqa: PLC0415 (the app registry is ready only when a request comes)
+    if pk is None:
+        return None
+    uri = Project.objects.filter(pk=pk).values_list('catalog__uri', flat=True).first()
+    catalog = catalog_of(uri) if uri else None
+    return catalog.name if catalog else None
 
 
 def check_middleware(app_configs=None, **kwargs):

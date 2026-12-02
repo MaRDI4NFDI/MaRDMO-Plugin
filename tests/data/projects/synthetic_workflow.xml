@@ -8035,7 +8035,7 @@
 			<set_index>0</set_index>
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
-			<text>WF1</text>
+			<text>IW1</text>
 			<option/>
 			<file/>
 			<value_type>text</value_type>
@@ -8050,7 +8050,7 @@
 			<set_index>1</set_index>
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
-			<text>WF2</text>
+			<text>IW2</text>
 			<option/>
 			<file/>
 			<value_type>text</value_type>
@@ -8065,7 +8065,7 @@
 			<set_index>2</set_index>
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
-			<text>WF3</text>
+			<text>IW3</text>
 			<option/>
 			<file/>
 			<value_type>text</value_type>
@@ -8080,7 +8080,7 @@
 			<set_index>3</set_index>
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
-			<text>WF4</text>
+			<text>IW4</text>
 			<option/>
 			<file/>
 			<value_type>text</value_type>
@@ -8095,7 +8095,7 @@
 			<set_index>4</set_index>
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
-			<text>WF5</text>
+			<text>IW5</text>
 			<option/>
 			<file/>
 			<value_type>text</value_type>

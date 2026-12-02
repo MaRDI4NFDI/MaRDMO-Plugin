@@ -174,7 +174,9 @@ script, with the layout of filled dropdowns (`MaRDMO/js/selected-layout.js`,
 #226; see [Providers](providers.md)) and a spinner while MaRDMO fills the
 documentation from the MaRDI Portal or Wikidata (`MaRDMO/js/fill-indicator.js`:
 a save of a `mardi:` or `wikidata:` item that takes longer than 400 ms covers the
-interview until the save and RDMO's reload of the page are answered), to RDMO's interview page before its `</body>`, as the Django Debug
+interview until the save and RDMO's reload of the page are answered) and the
+tabs made at once (`MaRDMO/js/tabs.js`, see [Item IDs](ids.md)), to RDMO's interview page before its `</body>`,
+only for a project of a MaRDMO catalog, as the Django Debug
 Toolbar adds its own, and leaves every other response as it is.  MaRDMO
 replaces no template of RDMO: it does not depend on the order of
 `INSTALLED_APPS`, and another plugin may replace the interview's template.

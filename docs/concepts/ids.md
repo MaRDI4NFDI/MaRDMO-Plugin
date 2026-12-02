@@ -68,9 +68,16 @@ Preview and checks name a page by its tab, the name it has in the interview
 (`MaRDMO.project.pages.add_tab_names`): the preview heads each page with its tab and
 the name of its item ("F4: Navier-Stokes equation") and shows a relation as
 the name of its page's item, linked to the page, with the tab in brackets
-("Navier-Stokes equation (F4)", a `MaRDMO.project.pages.PageRef`).  A renamed or
-deleted tab changes nothing else; the tabs MaRDMO creates are called by
-their section and number ("F4").  Two tabs may have the same name.
+("Navier-Stokes equation (F4)", a `MaRDMO.project.pages.PageRef`).  A deleted tab
+changes nothing else.  Every tab is called by its section's prefix and its
+number, `prefix + (set index + 1)` (`MaRDMO.core.tabs.TAB_PREFIXES`: `MM`, `F`,
+`QQK`, `CT`, `RP`, `AD`, `P` in the model catalogs; `A`, `AT`, `B`, `S` in the
+algorithm catalog; `IW`, `PS`, `DS`, `HW`, `S`, `A` in the workflow catalog):
+the pre-save router gives every saved tab answer this name, whether MaRDMO,
+an import or the interview saves it, so a name typed in RDMO's form is not
+taken and tab names cannot diverge.  In the interview `MaRDMO/js/tabs.js` makes
+a new or copied tab without RDMO's form and hides **Edit tab**.  Tabs saved
+before keep their names until they are saved again.
 
 ## When the name or description of a page changes
 

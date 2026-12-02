@@ -52,6 +52,7 @@ from django.urls import Resolver404, resolve
 from rdmo.projects.models import Project, Value
 from rdmo.projects.signals import value_created, value_updated
 from .core.catalogs import catalog_of
+from .core.tabs import tab_name
 from .project.writes import batched_writes, is_internal_write
 from .project.identity import (
     assign_id,
@@ -243,7 +244,8 @@ def mardmo_router_pre_save(sender, instance=None, **kwargs):  # pylint: disable=
 
     Connected to Django's ``pre_save`` signal on ``Value``.
     Every saved answer of a MaRDMO catalog that holds an item gets a real ID
-    (:func:`~MaRDMO.project.identity.assign_id`): from the interview, imports and MaRDMO's
+    (:func:`~MaRDMO.project.identity.assign_id`), and every tab its name
+    (:func:`~MaRDMO.core.tabs.tab_name`): from the interview, imports and MaRDMO's
     own writes alike.  Only answers saved through the interview are
     validated; skips fixture loads, snapshots, non-MaRDMO catalogs,
     attributes with no registered validator, and every other save (see
@@ -274,6 +276,10 @@ def mardmo_router_pre_save(sender, instance=None, **kwargs):  # pylint: disable=
         return
 
     assign_id(instance)
+    # A tab is called by its section's prefix and its number, whoever saves it (core.tabs)
+    name = tab_name(catalog_name, attr_uri, instance.set_prefix, instance.set_index)
+    if name:
+        instance.text = name
 
     # MaRDMO's own writes are not validated (see below)
     if is_internal_write():
