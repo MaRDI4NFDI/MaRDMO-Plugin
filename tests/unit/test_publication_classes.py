@@ -71,3 +71,103 @@ def test_a_class_the_wikibase_does_not_have_is_exported_as_publication(monkeypat
 def test_publications_are_one_family(section_class, item_class, contradicts):
     items = get_items()
     assert class_contradicts(items[section_class], {items[item_class]}) is contradicts
+
+
+# --- The class and description of a new publication, from its source's type
+
+from MaRDMO.components.publication.types import (  # noqa: E402
+    ARTICLE, BOOK, CHAPTER, CONFERENCE_PAPER, DISSERTATION, MONOGRAPH, POSTER, PREPRINT, PRESENTATION,
+    PROCEEDINGS, PUBLICATION, REPORT, NotPublication, crossref_kind, datacite_kind, describe, doi_kind, entrytype,
+    not_publication,
+)
+
+
+@pytest.mark.parametrize('data, kind', [
+    ({'type': 'journal-article'}, ARTICLE),
+    ({'type': 'journal-article', 'relation': {'is-preprint-of': [{}]}}, PREPRINT),   # as the importer
+    ({'type': 'posted-content', 'subtype': 'preprint'}, PREPRINT),
+    ({'type': 'posted-content'}, PREPRINT),
+    ({'type': 'posted-content', 'subtype': 'working-paper'}, PREPRINT),
+    ({'type': 'posted-content', 'subtype': 'report'}, REPORT),
+    ({'type': 'proceedings-article'}, CONFERENCE_PAPER),
+    ({'type': 'book-chapter'}, CHAPTER), ({'type': 'book-part'}, CHAPTER),
+    ({'type': 'edited-book'}, BOOK), ({'type': 'monograph'}, MONOGRAPH),
+    ({'type': 'proceedings'}, PROCEEDINGS), ({'type': 'report-component'}, REPORT),
+    ({'type': 'dissertation'}, DISSERTATION), ({'type': 'journal-issue'}, PUBLICATION),
+])
+def test_crossref_types_give_the_class(data, kind):
+    assert crossref_kind(data) == kind
+
+
+@pytest.mark.parametrize('kind', ['dataset', 'database', 'component', 'grant', 'peer-review', 'journal', 'book-series',
+                                  'report-series', 'proceedings-series', 'standard', 'other', 'a-new-type', None])
+def test_crossref_types_that_are_not_publications(kind):
+    assert isinstance(crossref_kind({'type': kind}), NotPublication)
+
+
+def test_crossref_posted_content_of_another_subtype_is_not_a_publication():
+    assert crossref_kind({'type': 'posted-content', 'subtype': 'letter'}) == NotPublication(
+        'posted-content (letter)', 'Crossref')
+
+
+@pytest.mark.parametrize('general, specific, kind', [
+    ('JournalArticle', '', ARTICLE), ('DataPaper', '', ARTICLE), ('Preprint', '', PREPRINT),
+    ('ConferencePaper', '', CONFERENCE_PAPER), ('BookChapter', '', CHAPTER), ('Book', '', BOOK),
+    ('ConferenceProceeding', '', PROCEEDINGS), ('Report', '', REPORT), ('Dissertation', '', DISSERTATION),
+    # Zenodo's kinds of publication are Text with a resourceType
+    ('Text', 'Presentation', PRESENTATION), ('Text', 'Poster', POSTER), ('Text', 'Working paper', PREPRINT),
+    ('Text', 'Technical note', REPORT), ('Text', 'Project deliverable', REPORT), ('Text', 'Thesis', DISSERTATION),
+])
+def test_datacite_types_give_the_class(general, specific, kind):
+    assert datacite_kind({'types': {'resourceTypeGeneral': general, 'resourceType': specific}}) == kind
+
+
+@pytest.mark.parametrize('general, specific, name', [
+    ('Software', '', 'Software'), ('ComputationalNotebook', '', 'ComputationalNotebook'),
+    ('Dataset', '', 'Dataset'), ('Image', 'Photo', 'Image'), ('Audiovisual', '', 'Audiovisual'),
+    ('Journal', '', 'Journal'), ('Collection', '', 'Collection'), ('PeerReview', '', 'PeerReview'),
+    ('Other', '', 'Other'), ('Text', '', 'Text'), ('Text', 'Other', 'Text (Other)'),
+    ('Text', 'Software documentation', 'Text (Software documentation)'), (None, '', 'no type'),
+])
+def test_datacite_types_that_are_not_publications(general, specific, name):
+    # The old rule took any bibtex "article" for a scholarly article: Zenodo's presentations too
+    kind = datacite_kind({'types': {'resourceTypeGeneral': general, 'resourceType': specific, 'bibtex': 'article'}})
+    assert kind == NotPublication(name, 'DataCite')
+
+
+@pytest.mark.parametrize('kind, expected', [
+    ('article-journal', ARTICLE), ('journal-article', ARTICLE), ('article', PREPRINT), ('posted-content', PREPRINT),
+    ('paper-conference', CONFERENCE_PAPER), ('chapter', CHAPTER), ('book', BOOK), ('thesis', DISSERTATION),
+    ('report', REPORT), ('speech', PRESENTATION),
+])
+def test_csl_types_give_the_class(kind, expected):
+    assert doi_kind({'type': kind}) == expected
+
+
+@pytest.mark.parametrize('kind', ['dataset', 'software', 'graphic', 'motion_picture', 'song', 'review', 'manuscript'])
+def test_csl_types_that_are_not_publications(kind):
+    assert isinstance(doi_kind({'type': kind}), NotPublication)
+
+
+def test_descriptions_and_entrytypes():
+    assert describe(CHAPTER, 'doi: 10.1/x') == 'book chapter (doi: 10.1/x)'
+    assert describe(PREPRINT) == 'scientific article preprint'
+    assert entrytype(MONOGRAPH) == 'monograph'
+    software = NotPublication('Software', 'DataCite')
+    assert entrytype(software) == 'not a publication: Software (DataCite)'
+    assert describe(software, 'doi: 10.1/x') == 'Software (doi: 10.1/x)'
+
+
+@pytest.mark.parametrize('text, expected', [
+    ('not a publication: Software (DataCite)', ('Software', 'DataCite')),
+    ('not a publication: Text (Other) (DataCite)', ('Text (Other)', 'DataCite')),
+    ('book', None), ('', None), (None, None),
+])
+def test_what_is_not_a_publication_is_read_back(text, expected):
+    assert not_publication(text) == expected
+
+
+def test_every_kind_is_a_publication_class():
+    from MaRDMO.components.publication import types
+    kinds = {value for value in vars(types).values() if isinstance(value, types.Kind)}
+    assert {kind.cls for kind in kinds} <= set(PUBLICATION_CLASSES)

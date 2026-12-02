@@ -19,6 +19,8 @@ from ...core.config import get_items, get_options
 from ...core.values import date_format, split_value
 from ...core.ids import arxiv_id_of_doi, clean_arxiv_id, part_id
 from ...core.patterns import ZBL_RE
+from .types import ARTICLE, crossref_kind, datacite_kind, describe, doi_kind
+from .types import entrytype as entrytype_of
 
 
 def _references(options, identifiers):
@@ -745,14 +747,9 @@ class Publication:
             # Get Label
             'label': _first(data.get('title')),
             # Get Description
-            'description': 
-                f'scientific article (doi: {data["DOI"]})'
-                if data.get("DOI") else 'scientific article',
-            # Get Entrytype
-            # Preprints count as scholarly articles, as on the MaRDI Portal and Wikidata
-            'entrytype':
-                'scholarly article'
-                if data.get('type') in ('journal-article', 'posted-content') else 'publication',
+            # Class and description from Crossref's type (#224)
+            'description': describe(crossref_kind(data), f'doi: {data["DOI"]}' if data.get('DOI') else ''),
+            'entrytype': entrytype_of(crossref_kind(data)),
             # Get Language
             'language': (
                 [
@@ -832,16 +829,9 @@ class Publication:
             # Get Label
             'label': (data.get('titles') or [{}])[0].get('title'),
             # Get Description
-            'description': 
-                f'scientific article (doi: {data["doi"]})'
-                if data.get("doi") else 'scientific article',
-            # Get Entrytype
-            # Preprints count as scholarly articles, as on the MaRDI Portal and Wikidata
-            'entrytype':
-                'scholarly article'
-                if data.get('types', {}).get('bibtex') == 'article'
-                or data.get('types', {}).get('resourceTypeGeneral') == 'Preprint'
-                else 'publication',
+            # Class and description from DataCite's type (#224)
+            'description': describe(datacite_kind(data), f'doi: {data["doi"]}' if data.get('doi') else ''),
+            'entrytype': entrytype_of(datacite_kind(data)),
             # Get Language
             'language': (
                 [
@@ -919,17 +909,9 @@ class Publication:
             # Get Label
             'label': data.get('title'),
             # Get Description
-            'description': 
-                f'scientific article (doi: {data["DOI"]})'
-                if data.get("DOI") else 'scientific article',
-            # Get Entrytype
-            # Preprints count as scholarly articles, as on the MaRDI Portal and
-            # Wikidata; in CSL "article" is a preprint or working paper
-            'entrytype': (
-                'scholarly article'
-                if data.get('type') in ('journal-article', 'article-journal', 'posted-content', 'article')
-                else 'publication'
-            ),
+            # Class and description from the CSL type (#224)
+            'description': describe(doi_kind(data), f'doi: {data["DOI"]}' if data.get('DOI') else ''),
+            'entrytype': entrytype_of(doi_kind(data)),
             # Get Language
             'language': (
                 [
@@ -1009,8 +991,8 @@ class Publication:
             # Get Label
             'label': (data.get('title') or {}).get('title'),
             # Get Description
-            'description': (
-                f"scientific article (doi: {doi})"
+            'description': describe(ARTICLE, (
+                f"doi: {doi}"
                 if (doi := next(
                     (
                         link.get("identifier")
@@ -1020,15 +1002,11 @@ class Publication:
                     None,
                 ))
                 # Without DOI its DE number tells it from namesakes (#219)
-                else f"scientific article (zbMATH DE number {_zbmath_numbers(data)[0]})"
-                if _zbmath_numbers(data)[0] else "scientific article"
-            ),
-            # Get Entrytype
-            'entrytype': (
-                'scholarly article'
-                if data.get('document_type', {}).get('description') == 'journal article'
-                else 'publication'
-            ),
+                else f"zbMATH DE number {_zbmath_numbers(data)[0]}"
+                if _zbmath_numbers(data)[0] else ""
+            )),
+            # Always a scholarly article, as MaRDI's importer has zbMATH's documents (#224)
+            'entrytype': ARTICLE.cls,
             # Get Language
             'language':(
                 [
