@@ -116,8 +116,11 @@ it after a space.  Only the description's brackets are counted, so a label
 may hold any.  That is exact for every text MaRDMO writes, unless a
 description from the MaRDI Portal or Wikidata has an unbalanced bracket.  An
 own item's text without tag (saved before) is its label as typed (#129);
-other texts without tag are read as "Label (Description)".  An answer gets
-its tag the next time it is written.  A label or description that is
+other texts without tag are read as "Label (Description)".  The fill-in does
+not rely on the split: a page of an item of the MaRDI Portal or Wikidata
+gets its name and description from the item's data (#229, see
+[Handlers](handlers.md)), the text only where the data has none.  An answer
+gets its tag the next time it is written.  A label or description that is
 exported never has a tag: the export stops if one has
 (`MaRDMO.export.payload.validation.tagged_texts`).
 

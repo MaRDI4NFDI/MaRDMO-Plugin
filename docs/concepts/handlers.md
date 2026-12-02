@@ -34,6 +34,24 @@ The sequence when a user picks a *Mathematical Model* from the portal:
    The fill-in goes **level by level** (`components.fill.base.level_batch`): while a batch method fills its items, the pages of their relatives are made in the same order as before, but their batches are only collected, one per kind, and sent after the last item, at most 50 items each.  So the quantities of all ten formulas are fetched in one batch, not in ten.  For the free fall model (vacuum) this takes the selection from 160 requests to 71 (about 11 s to 7 s, with the same answers); the tabs of a section get their numbers level by level (the items of a level before the items they lead to).
 8. A `visited` set is passed through the entire call tree to prevent infinite loops when entities reference each other cyclically.
 
+**Names of the pages (#229).**  Every page gets its name and description once, right after the
+batch query of its item (`components.fill.base.name_pages`): the item's own label and description
+from the query, in English, else "mul".  Every batch query of a page selects them as
+`?item_label` and `?item_description` (a split portal query in its first part), and
+`QueryBatch.from_query_batch` hands them to the instance.  Where the query has none, has no row
+for the item or fails, the page gets the item's fallback: the label and description of the
+related item that leads to it, or the parts of the selected text.  So the item tuples of the
+batch methods are `(fallback, external_id, set_index)`, with the fallback `(label, description)`.
+A Wikidata item that is not filled further (no Wikidata chains, see below) is named with its
+related item's data.  Publications are named after their citation query, from its `label` and
+`description` (the query's "No Label Provided!" / "No Description Provided!" count as missing).
+A new batch query of a page therefore selects `?item_label` and `?item_description`, and its
+batch method calls `name_pages()` right after `_fetch_by_source()`.
+Checked against the API for 685 real items of all 36 batch queries
+(`dev-tests/labels_from_queries.py`): the written name and description equal the item's own
+for every one.  Wikidata's main graph lacks the labels of some items that its graph split put
+into the scholarly graph (e.g. NIOSH methods); those get the fallback.
+
 **Wikidata chains (#166).**  Hydration ends at Wikidata relatants.  Each `_fill_*_batch`
 first calls `components.fill.base.use_portal_twins()` on the fetched data: every Wikidata relatant of a
 relation attribute whose twin on the MaRDI Portal (same Wikidata QID, P12) fits becomes the
