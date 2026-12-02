@@ -224,6 +224,15 @@ with an ORCID iD or a zbMATH author ID.
 The name and short description of a publication are those of its citation;
 you cannot change them.
 
+A publication keeps the kind its source gives it: a journal article, a
+preprint, a book or a chapter, a conference paper, a report, a thesis, a
+presentation or a poster; the export creates it as such.  Software, data
+sets, peer reviews, journals and the like are not publications: the
+dropdown does not offer them (an identifier only they have is offered as
+new, with a note saying what it is), and if one is selected anyway, the
+preview reports "Not a publication: …" at its identifier and the export
+stops.  Document software and data sets on their own pages.
+
 ## Items that are already on the MaRDI Portal
 
 The dropdowns offer only MaRDI Portal items of the kind a question asks for.
