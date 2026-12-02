@@ -21,6 +21,8 @@ from types import SimpleNamespace
 
 from .constants import ITEMINFOS, CITATIONINFOS, JOURNALS, AUTHORS, LANGUAGES
 from .utils import citation_of, clean_background_data
+from .classes import with_entrytype
+from .types import not_publication
 
 from rdmo.projects.models import Value
 
@@ -176,6 +178,13 @@ def write_citation(project, set_index, data):
                                    'set_index': set_index})
 
 
+def write_entrytype(project, set_index, entrytype):
+    '''Write the Entrytype of publication *set_index*: its class, or what it is instead (#224).'''
+    questions = get_questions('publication')["Publication"]
+    value_editor(project=project, uri=f'{BASE_URI}{questions["Entrytype"]["uri"]}',
+                 info={'text': entrytype, 'set_index': set_index})
+
+
 class PublicationRetriever:
     '''Retrieve Metadata from MaRDI Portal, Wikidata, and other
        sources like Crossref, DataCite, zbMath, DOI, and ORCid for Workflow,
@@ -204,9 +213,13 @@ class PublicationRetriever:
             *answers*, unchanged.
         '''
         for key, citations in self._lookup_citations(answers).items():
-            data = best_citation(citations)
+            data = with_entrytype(best_citation(citations))
             if data is None:
                 continue
+            # What its selection found not to be a publication stays so (#224)
+            stored = answers['publication'][key].get('entrytype')
+            if not_publication(stored) and snapshot is None:
+                data.entrytype = stored
             clean_background_data(
                 key_dict  = ITEMINFOS | CITATIONINFOS | LANGUAGES | JOURNALS | AUTHORS,
                 questions = self.questions["Publication"],

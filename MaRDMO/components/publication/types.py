@@ -157,3 +157,21 @@ def not_publication(entrytype_text):
     rest = entrytype_text[len(prefix):]
     name, _, source = rest.rpartition(' (')
     return (name, source.rstrip(')')) if name else (rest, '')
+
+
+# The class of a Wikidata publication by its Wikidata class (as MaRDI's importer: preprints
+# are scholarly articles); a publication of another class is a "publication"
+WIKIDATA_CLASSES = {
+    'Q13442814': 'scholarly article',
+    'Q580922': 'scholarly article',     # preprint
+    'Q571': 'book',
+    'Q1980247': 'chapter',
+    'Q193495': 'monograph',
+    'Q23927052': 'conference paper',
+    'Q1143604': 'proceedings',
+    'Q10870555': 'report',
+    'Q187685': 'doctoral thesis',
+    'Q1266946': 'dissertation',         # thesis
+    'Q604733': 'presentation',
+    'Q429785': 'poster',
+}

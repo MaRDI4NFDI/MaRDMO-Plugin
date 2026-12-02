@@ -163,6 +163,22 @@ WIKIDATA_NOISE = [
     'Q13406463',   # Wikimedia list article
 ]
 
+# What is a publication on Wikidata (#224): an item that is an instance of a class at or
+# below PUBLICATION_ROOTS and of none at or below PUBLICATION_EXCLUDED; an item without a
+# class passes.  Wikidata has data sets and journals below "publication" and software below
+# "written work": measured on items with a DOI, 2491 of 2492 publications pass, 600 of 600
+# software, data sets and journals do not (dev-tests/spikes/publication_roots.py)
+PUBLICATION_ROOTS = [
+    'Q732577',     # publication
+    'Q604733',     # presentation
+    'Q429785',     # poster
+]
+PUBLICATION_EXCLUDED = [
+    'Q7397',       # software
+    'Q1172284',    # data set
+    'Q1002697',    # periodical
+]
+
 
 @dataclass(frozen=True)
 class Search:

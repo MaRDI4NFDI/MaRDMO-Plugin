@@ -105,6 +105,7 @@ def test_a_publication_is_named_once_after_its_citation_query(monkeypatch, writt
     from MaRDMO.components.publication import handlers
     monkeypatch.setattr(handlers, 'clean_background_data', lambda **kwargs: None)
     monkeypatch.setattr(handlers, '_query_citations', lambda source, ids: rows)
+    monkeypatch.setattr(handlers, 'publication_entrytypes', lambda ids: {})
     monkeypatch.setattr(handlers.Information, '_write_citation', lambda *args: None)
     information = handlers.Information.__new__(handlers.Information)
     information.questions = {'Publication': {}}

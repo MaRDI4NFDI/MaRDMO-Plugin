@@ -1,0 +1,8 @@
+SELECT ?item ?class ?label WHERE {{
+  VALUES ?item {{{0}}}
+  # The classes of the items, with their English labels (#224)
+  OPTIONAL {{
+    ?item wdt:{instance of} ?class .
+    OPTIONAL {{ ?class rdfs:label ?label . FILTER(LANG(?label) = "en") }}
+  }}
+}}
