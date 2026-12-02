@@ -29,6 +29,12 @@ def empty_cache():
     cache.clear()
 
 
+@pytest.fixture(autouse=True)
+def publications(monkeypatch):
+    '''The made-up hits are publications (#224): their classes are not asked for.'''
+    monkeypatch.setattr(dropdowns, 'publication_entrytypes', lambda ids, deadline=None: {})
+
+
 def notice(option):
     '''The notice in the help of *option*, as the open dropdown shows it; ``''`` without.'''
     found = re.search(r'<span class="mardmo-notice"[^>]*>(.*?)</span>', option.get('help') or '')

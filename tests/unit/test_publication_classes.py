@@ -201,3 +201,30 @@ def test_a_publication_is_not_marked_for_its_class(entrytype):
              'entrytype': entrytype}
     answers = checked({'publication': {0: entry}}, 'publication')
     assert 'ID' not in problems(answers['publication'][0])
+
+
+# --- The publication dropdown offers publications only
+
+from MaRDMO.components import dropdowns  # noqa: E402
+
+
+@pytest.mark.parametrize('entrytypes, kept, other', [
+    ({'mardi:Q1': 'book', 'mardi:Q2': 'not a publication: data set (MaRDI Portal)'}, ['mardi:Q1'],
+     ('data set', 'MaRDI Portal')),
+    ({'mardi:Q1': 'not a publication: software (MaRDI Portal)', 'mardi:Q2': 'publication'}, ['mardi:Q2'],
+     ('software', 'MaRDI Portal')),
+    ({}, ['mardi:Q1', 'mardi:Q2'], None),   # the class cannot be told now: kept
+])
+def test_only_publications(monkeypatch, entrytypes, kept, other):
+    monkeypatch.setattr(dropdowns, 'publication_entrytypes', lambda ids, deadline=None: entrytypes)
+    found, what = dropdowns.only_publications([{'id': 'mardi:Q1'}, {'id': 'mardi:Q2'}])
+    assert ([option['id'] for option in found], what) == (kept, other)
+
+
+def test_a_wikidata_item_that_is_not_a_publication_is_named_by_wikidata(monkeypatch):
+    monkeypatch.setattr(dropdowns, 'find_publications', lambda *args: ([], [{'id': 'wikidata:Q7', 'text': 'x'}]))
+    monkeypatch.setattr(dropdowns, 'publication_entrytypes',
+                        lambda ids, deadline=None: {'wikidata:Q7': 'not a publication: Python package (Wikidata)'})
+    (option,) = dropdowns.publication_options('doi:10.1000/x')
+    assert option['id'] == 'new:doi:10.1000/x'
+    assert 'Wikidata has this as &quot;Python package&quot;, not as a publication' in option['help']

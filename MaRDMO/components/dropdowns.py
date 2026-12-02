@@ -59,6 +59,8 @@ from ..core.ids import (
     zbmath_kind,
 )
 from .validators import identifier_problem
+from .publication.classes import publication_entrytypes
+from .publication.types import not_publication
 
 logger = logging.getLogger(__name__)
 
@@ -225,9 +227,50 @@ def publication_options(search):
         return new
     failed = []
     mardi, wikidata = find_publications(scheme, value, failed)
-    found = mardi or wikidata
-    options = [{**option, 'help': option_help(option['id'], option['text'])} for option in found] if found else new
+    found, other = only_publications(mardi or wikidata)
+    if found:
+        options = [{**option, 'help': option_help(option['id'], option['text'])} for option in found]
+    elif other:
+        # Only what is not a publication has it (#224): offered as new, with what it is
+        options = [{**new[0], 'help': new[0]['help'] + _not_publication_notice(*other)}]
+    else:
+        options = new
     return with_notice(options, failed)
+
+
+# The notice of a publication dropdown whose identifier only an item that is not a publication has (#224)
+_NOT_PUBLICATION_NOTICES = {
+    'MaRDI Portal': gettext_lazy('The MaRDI Portal has this as "{kind}", not as a publication: document software '
+                                 'and data sets on their own pages.'),
+    'Wikidata': gettext_lazy('Wikidata has this as "{kind}", not as a publication: document software and data sets '
+                             'on their own pages.'),
+}
+
+
+def _not_publication_notice(kind, source):
+    '''The notice that the item with the identifier is *kind* in *source* (as :func:`with_notice`).'''
+    text = str(_NOT_PUBLICATION_NOTICES.get(source, _NOT_PUBLICATION_NOTICES['MaRDI Portal'])).format(kind=kind)
+    return f'<br><span class="mardmo-notice" style="color:#8a5300;font-size:90%">{html.escape(text)}</span>'
+
+
+def only_publications(options):
+    '''``(the options that are publications, (kind, source) of the first that is not one, or None)`` (#224).
+
+    The classes of the portal and Wikidata items (:func:`~MaRDMO.components.publication.classes.publication_entrytypes`),
+    within a search's deadline; an item whose class cannot be told now is
+    kept, as the other dropdowns keep their hits if the class check fails.
+    '''
+    if not options:
+        return [], None
+    entrytypes = publication_entrytypes([option['id'] for option in options], deadline=search_deadline())
+    kept, other = [], None
+    for option in options:
+        what = not_publication(entrytypes.get(option['id']))
+        if what:
+            other = other or what
+        else:
+            kept.append(option)
+    return kept, other
 
 
 def _label_description(option):

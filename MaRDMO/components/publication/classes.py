@@ -48,11 +48,11 @@ def wikidata_entrytype(found):
     return NotPublication(sorted(found['classes'].values(), key=str.lower)[0], 'Wikidata').entrytype
 
 
-def _portal_classes(qids):
+def _portal_classes(qids, deadline=None):
     '''``{QID: {class QID: label}}`` of the portal items *qids*; ``None`` if the query failed.'''
     query = get_sparql_query('components/publication/queries/classes_mardi.sparql').format(
         ' '.join(f'wd:{qid}' for qid in qids), **get_items(), **get_properties())
-    rows = query_sparql(query, get_url('mardi', 'sparql'), strict=True)
+    rows = query_sparql(query, get_url('mardi', 'sparql'), strict=True, deadline=deadline)
     if rows is None:
         return None
     found = defaultdict(dict)
@@ -64,23 +64,24 @@ def _portal_classes(qids):
     return found
 
 
-def publication_entrytypes(ids):
+def publication_entrytypes(ids, deadline=None):
     '''``{ID: Entrytype}`` of the publications *ids* (``mardi:Q1``, ``wikidata:Q2``).
 
-    One query per source.  An ID whose source did not answer is left out:
-    its class cannot be told now.
+    One query per source (*deadline*: a :func:`time.monotonic` value by which
+    they must answer, as a dropdown's).  An ID whose source did not answer is
+    left out: its class cannot be told now.
     '''
     entrytypes = {}
     mardi = sorted({identifier.split(':', 1)[1] for identifier in ids if identifier.startswith('mardi:')})
     wikidata = sorted({identifier.split(':', 1)[1] for identifier in ids if identifier.startswith('wikidata:')})
     if mardi:
-        found = _portal_classes(mardi)
+        found = _portal_classes(mardi, deadline)
         if found is None:
             logger.warning('Could not get the classes of the portal publications %s', mardi)
         else:
             entrytypes.update({f'mardi:{qid}': portal_entrytype(found.get(qid, {})) for qid in mardi})
     if wikidata:
-        found = wikidata_classes(wikidata, PUBLICATION_ROOTS, PUBLICATION_EXCLUDED)
+        found = wikidata_classes(wikidata, PUBLICATION_ROOTS, PUBLICATION_EXCLUDED, deadline)
         if found is None:
             logger.warning('Could not get the classes of the Wikidata publications %s', wikidata)
         else:

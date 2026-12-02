@@ -44,17 +44,25 @@ msgstr "Benchmark/Software"
 msgid "Missing Algorithm, Benchmark, or Software"
 msgstr "Algorithmus, Benchmark oder Software fehlt"
 
-#: MaRDMO/components/dropdowns.py:99
+#: MaRDMO/components/dropdowns.py:101
 msgid "The MaRDI Portal did not answer in time, so items may be missing here. Try again in a moment."
 msgstr "Das MaRDI Portal hat nicht rechtzeitig geantwortet, daher fehlen hier vielleicht Einträge. Versuchen Sie es gleich noch einmal."
 
-#: MaRDMO/components/dropdowns.py:101
+#: MaRDMO/components/dropdowns.py:103
 msgid "Wikidata did not answer in time, so items may be missing here. Try again in a moment."
 msgstr "Wikidata hat nicht rechtzeitig geantwortet, daher fehlen hier vielleicht Einträge. Versuchen Sie es gleich noch einmal."
 
-#: MaRDMO/components/dropdowns.py:102
+#: MaRDMO/components/dropdowns.py:104
 msgid "The MaRDI Portal and Wikidata did not answer in time, so items may be missing here. Try again in a moment."
 msgstr "Das MaRDI Portal und Wikidata haben nicht rechtzeitig geantwortet, daher fehlen hier vielleicht Einträge. Versuchen Sie es gleich noch einmal."
+
+#: MaRDMO/components/dropdowns.py:243
+msgid "The MaRDI Portal has this as \"{kind}\", not as a publication: document software and data sets on their own pages."
+msgstr "Das MaRDI-Portal führt dies als „{kind}“, nicht als Publikation: Dokumentieren Sie Software und Datensätze auf eigenen Seiten."
+
+#: MaRDMO/components/dropdowns.py:245
+msgid "Wikidata has this as \"{kind}\", not as a publication: document software and data sets on their own pages."
+msgstr "Wikidata führt dies als „{kind}“, nicht als Publikation: Dokumentieren Sie Software und Datensätze auf eigenen Seiten."
 
 #: MaRDMO/components/tex_check.py:84
 msgid "{environments} is not supported; supported environments are {supported}"
