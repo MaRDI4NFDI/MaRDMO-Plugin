@@ -32,6 +32,7 @@ from ...sources.sparql import get_sparql_query
 from ...sources.sparql import query_sparql
 from ..fill.adders import add_basics, add_references, add_relations_flexible
 from ...core.ids import is_portal_item, is_user_id, publication_identifier
+from ...core.values import extract_parts
 
 from .constants import PROPS, routing, ITEMINFOS, CITATIONINFOS, LANGUAGES, JOURNALS, AUTHORS
 from .utils import citation_of, clean_background_data
@@ -71,6 +72,16 @@ def _query_citations(source, external_ids):
             if key not in rows or (not _has_data(rows[key]) and _has_data(row)):
                 rows[key] = row
     return rows
+
+
+# The placeholders of the citation query where a publication has no label or description
+_NOT_PROVIDED = {'label': 'No Label Provided!', 'description': 'No Description Provided!'}
+
+
+def _row_value(row, key):
+    '''The *key* (``label``, ``description``) of the citation query *row*; ``None`` where it has none.'''
+    value = row.get(key, {}).get('value')
+    return value if value and value != _NOT_PROVIDED[key] else None
 
 
 def _has_data(row):
@@ -145,27 +156,32 @@ class Information:
 
         Args:
             project:     RDMO project instance.
-            text:        Raw ID-field text (``"Label (Description)"``).
+            text:        Text of the ID answer (``"Label (Description) [source]"``): the
+                         page's name and description where the citation query has none.
             external_id: External ID string in ``"source:id"`` format.
             set_index:   Set-index of the publication page.
             catalog:     Active catalog URI string (used for relation dispatch).
             snapshot:    RDMO snapshot (``None`` for the current snapshot).
         '''
-        self.fill_citations(project, [(text, external_id, set_index)], catalog, snapshot)
+        fallback = extract_parts(text)[:2] if text else None
+        self.fill_citations(project, [(fallback, external_id, set_index)], catalog, snapshot)
 
     def fill_citations(self, project, entries, catalog='', snapshot=None):
         '''Populate citation metadata for several publications at once.
 
         Cleans any previously stored background data of every entry, then (for
-        publications of the MaRDI Portal and Wikidata) adds basic
-        label/description, fetches the SPARQL citation data with one query per
-        source and :data:`CITATION_BATCH` publications, stores references, and
+        publications of the MaRDI Portal and Wikidata) fetches the SPARQL
+        citation data with one query per source and :data:`CITATION_BATCH`
+        publications, writes the page's name and description once (from the
+        query, else from the entry's *fallback*, #229), stores references, and
         writes catalog-specific Publication–Entity / Publication–Algorithm /
         Publication–Benchmark/Software relations.
 
         Args:
             project:  RDMO project instance.
-            entries:  Iterable of ``(text, external_id, set_index)`` tuples.
+            entries:  Iterable of ``(fallback, external_id, set_index)`` tuples;
+                      *fallback* is ``(label, description)``, ``None`` for an
+                      answer without text.
             catalog:  Active catalog URI string (used for relation dispatch).
             snapshot: RDMO snapshot (``None`` for the current snapshot).
         '''
@@ -173,7 +189,7 @@ class Information:
         publication = self.questions["Publication"]
 
         by_source = {}
-        for text, external_id, set_index in entries:
+        for fallback, external_id, set_index in entries:
             clean_background_data(
                 key_dict  = ITEMINFOS | CITATIONINFOS | LANGUAGES | JOURNALS | AUTHORS,
                 questions = publication,
@@ -183,27 +199,28 @@ class Information:
             )
 
             # Own publications have no citation to query
-            if not text or not is_portal_item(external_id):
+            if not fallback or not is_portal_item(external_id):
                 continue
 
-            # Add basic Information, on the publication's tab (set_prefix
-            # '') as the preview stores it for publications found by DOI
-            add_basics(
-                project   = project,
-                text      = text,
-                questions = self.questions,
-                item_type = 'Publication',
-                index     = (set_index, '')
-            )
-
             source = external_id.split(':')[0]
-            by_source.setdefault(source, []).append((external_id, set_index))
+            by_source.setdefault(source, []).append((fallback, external_id, set_index))
 
         for source, publications in by_source.items():
-            rows = _query_citations(source, [external_id for external_id, _ in publications])
-            for external_id, set_index in publications:
+            rows = _query_citations(source, [external_id for _, external_id, _ in publications])
+            for fallback, external_id, set_index in publications:
+                row = rows.get(external_id, {})
+                # Name and description once, on the publication's tab (set_prefix
+                # '') as the preview stores them for publications found by DOI
+                add_basics(
+                    project     = project,
+                    label       = _row_value(row, 'label') or fallback[0],
+                    description = _row_value(row, 'description') or fallback[1],
+                    questions   = self.questions,
+                    item_type   = 'Publication',
+                    index       = (set_index, '')
+                )
                 if external_id in rows:
-                    self._write_citation(project, rows[external_id], source, set_index, catalog)
+                    self._write_citation(project, row, source, set_index, catalog)
 
     def _write_citation(self, project, row, source, set_index, catalog):
         '''Write references and relations of one publication from its query *row*.'''

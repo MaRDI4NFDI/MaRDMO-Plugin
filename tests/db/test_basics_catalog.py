@@ -46,7 +46,7 @@ def test_a_formula_brings_no_notation_in_the_basics_catalog(project, monkeypatch
     monkeypatch.setattr(models, 'fetch_formula_data', lambda qids: asked.append(('mardi', qids)) or {})
     monkeypatch.setattr(models, 'fetch_formula_data_wikidata', lambda qids: asked.append(('wikidata', qids)) or {})
     documentation = project(CATALOG_MODEL_BASICS_NAME)
-    Information()._fill_formulation_batch(documentation, [('x (y)', 'mardi:Q1', 0), ('z (w)', 'wikidata:Q2', 1)],
+    Information()._fill_formulation_batch(documentation, [(('x', 'y'), 'mardi:Q1', 0), (('z', 'w'), 'wikidata:Q2', 1)],
                                           CATALOG_MODEL_BASICS_NAME, set())
     assert asked == [('mardi', []), ('wikidata', [])]
 

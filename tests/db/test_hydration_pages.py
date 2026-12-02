@@ -48,7 +48,7 @@ def selected(project, catalog, section, item):
     identifier, label, description = item
     save(documentation, answer(section, f'{section} 1', set_index=0),
          answer(f'{section}/id', f'{label} ({description})', external_id=identifier, set_index=0))
-    return documentation, (f'{label} ({description})', identifier, 0)
+    return documentation, ((label, description), identifier, 0)
 
 
 def test_a_dependency_gets_its_page(project, monkeypatch):

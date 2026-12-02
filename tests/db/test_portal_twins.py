@@ -87,7 +87,7 @@ def test_a_wikidata_formula_brings_its_quantities_without_chain(portal, project,
     documentation = project('mardmo-model-catalog')
     save(documentation, answer('formulation', 'F1', set_index=0),
          answer('formulation/id', f"{OHMS_LAW[1]} ({OHMS_LAW[2]})", external_id=OHMS_LAW[0], set_index=0))
-    Information()._fill_formulation_batch(documentation, [(f"{OHMS_LAW[1]} ({OHMS_LAW[2]})", OHMS_LAW[0], 0)],
+    Information()._fill_formulation_batch(documentation, [((OHMS_LAW[1], OHMS_LAW[2]), OHMS_LAW[0], 0)],
                                           'mardmo-model-catalog', set())
 
     pages = dict(documentation.values.filter(snapshot=None, set_prefix='', attribute__uri=f'{BASE_URI}domain/quantity/id')

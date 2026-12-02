@@ -17,6 +17,7 @@ from . import models
 from .constants import data_properties_check, props, qudt_reference_ids, relatant_uris, relation_uris
 
 from ..components.fill.base import (
+    name_pages,
     level_batch,
     BaseInformation,
     _RelatantSpec,
@@ -30,7 +31,7 @@ from ..core.config import get_questions
 from ..core.patterns import QUDT_ID_STRICT_RE
 from ..project.writes import value_editor
 from ..core.ids import item_text
-from ..components.fill.adders import add_basics, add_references, add_relations_flexible, add_relations_static
+from ..components.fill.adders import add_references, add_relations_flexible, add_relations_static
 
 logger = logging.getLogger(__name__)
 
@@ -234,7 +235,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix.
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -248,17 +249,15 @@ class Information(BaseInformation):
             'model/queries/field_wikidata.sparql',
             models.ResearchField,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Research Field')
         if not data_by_id:
             return
         use_portal_twins(data_by_id.values(), twin_fields('model', TWINS['field']), visited)
 
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Research Field', index=(0, set_index))
 
             for idx, alias in enumerate(data.aliases):
                 value_editor(project=project, uri=f'{self.base}{field["Alias"]["uri"]}',
@@ -289,7 +288,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix.
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -303,17 +302,15 @@ class Information(BaseInformation):
             _sparql_file('model/queries/problem_wikidata.sparql', catalog),
             models.ResearchProblem,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Research Problem')
         if not data_by_id:
             return
         use_portal_twins(data_by_id.values(), twin_fields('model', TWINS['problem']), visited)
 
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Research Problem', index=(0, set_index))
 
             for idx, alias in enumerate(data.aliases):
                 value_editor(project=project, uri=f'{self.base}{problem["Alias"]["uri"]}',
@@ -362,7 +359,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix.
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -376,12 +373,7 @@ class Information(BaseInformation):
             'model/queries/quantity_wikidata.sparql',
             models.QuantityOrQuantityKind,
         )
-        # A quantity the query finds nothing for (e.g. a portal twin without MathModDB
-        # data, #166) gets the name and description its page is selected with
-        for text, external_id, set_index in items:
-            if external_id not in data_by_id:
-                add_basics(project=project, text=text, questions=self.questions,
-                           item_type='Quantity', index=(0, set_index))
+        name_pages(project, self.questions, items, data_by_id, 'Quantity')
         if not data_by_id:
             return
 
@@ -412,13 +404,10 @@ class Information(BaseInformation):
         # Portal twins instead of Wikidata items (#166)
         use_portal_twins(data_by_id.values(), twin_fields('model', TWINS['quantity']), visited)
 
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Quantity', index=(0, set_index))
 
             for idx, alias in enumerate(data.aliases):
                 value_editor(project=project, uri=f'{self.base}{quantity["Alias"]["uri"]}',
@@ -490,7 +479,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix.
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -504,6 +493,7 @@ class Information(BaseInformation):
             _sparql_file('model/queries/formulation_wikidata.sparql', catalog),
             models.MathematicalFormulation,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Mathematical Formulation')
         if not data_by_id:
             return
 
@@ -536,13 +526,10 @@ class Information(BaseInformation):
         # Portal twins instead of Wikidata items (#166)
         use_portal_twins(data_by_id.values(), twin_fields('model', TWINS['formulation']), visited)
 
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Mathematical Formulation', index=(0, set_index))
 
             for idx, alias in enumerate(data.aliases):
                 value_editor(project=project,
@@ -621,7 +608,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix.
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -635,17 +622,15 @@ class Information(BaseInformation):
             _sparql_file('model/queries/task_wikidata.sparql', catalog),
             models.Task,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Task')
         if not data_by_id:
             return
         use_portal_twins(data_by_id.values(), twin_fields('model', TWINS['task']), visited)
 
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Task', index=(0, set_index))
 
             for idx, alias in enumerate(data.aliases):
                 value_editor(project=project, uri=f'{self.base}{task["Alias"]["uri"]}',
@@ -738,7 +723,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix.
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -752,17 +737,15 @@ class Information(BaseInformation):
             _sparql_file('model/queries/model_wikidata.sparql', catalog),
             models.MathematicalModel,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Mathematical Model')
         if not data_by_id:
             return
         use_portal_twins(data_by_id.values(), twin_fields('model', TWINS['model']), visited)
 
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Mathematical Model', index=(0, set_index))
 
             for idx, alias in enumerate(data.aliases):
                 value_editor(project=project, uri=f'{self.base}{model_q["Alias"]["uri"]}',

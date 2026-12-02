@@ -10,6 +10,7 @@ from functools import partial
 from types import SimpleNamespace
 
 from ..components.fill.base import (
+    name_pages,
     level_batch,
     BaseInformation,
     _RelatantSpec,
@@ -23,7 +24,7 @@ from ..core.properties import get_mathalgodb, get_mathmoddb
 from ..sources.sparql import get_sparql_query
 from ..project.writes import value_editor
 from ..core.ids import item_text
-from ..components.fill.adders import add_basics, add_relations_flexible, add_relations_static
+from ..components.fill.adders import add_relations_flexible, add_relations_static
 from ..sources.sparql import query_sparql
 
 from .constants import PROPS
@@ -247,7 +248,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix (default ``""``).
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -261,14 +262,12 @@ class Information(BaseInformation):
             'workflow/queries/workflow_wikidata.sparql',
             Workflow,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Workflow')
         use_portal_twins(data_by_id.values(), twin_fields('workflow', TWINS['workflow']), visited)
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Workflow', index=(0, set_index))
 
             if data.research_objective:
                 value_editor(
@@ -378,7 +377,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix (default ``""``).
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -394,15 +393,13 @@ class Information(BaseInformation):
             'workflow/queries/hardware_wikidata.sparql',
             Hardware,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Hardware')
         use_portal_twins(data_by_id.values(), twin_fields('workflow', TWINS['hardware']), visited)
 
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Hardware', index=(0, set_index))
 
             if data.nodes:
                 value_editor(
@@ -436,7 +433,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix (default ``""``).
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -452,14 +449,12 @@ class Information(BaseInformation):
             'workflow/queries/data_set_wikidata.sparql',
             DataSet,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Data Set')
 
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Data Set', index=(0, set_index))
 
             if data.size:
                 value_editor(
@@ -513,7 +508,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix (default ``""``).
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -529,14 +524,12 @@ class Information(BaseInformation):
             'workflow/queries/process_step_wikidata.sparql',
             ProcessStep,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Process Step')
         use_portal_twins(data_by_id.values(), twin_fields('workflow', TWINS['processstep']), visited)
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Process Step', index=(0, set_index))
 
             add_relations_static(
                 project=project, data=data,

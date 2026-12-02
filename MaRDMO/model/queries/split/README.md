@@ -15,7 +15,8 @@ then the others at the same time (at most four at once) and merges their rows in
 
 - **Part 1 decides which items exist.** It holds the required patterns (e.g. the class UNION of
   the quantity query) and single values that are not yes/no flags (e.g. QUDT IDs), selects
-  `?qid`, and groups by `?id` plus its non-aggregated columns. Items it does not return are not
+  `?qid` and the item's own `?item_label` and `?item_description` (#229), and groups by `?id`
+  plus its non-aggregated columns. Items it does not return are not
   filled, and if it returns nothing, the other parts are not run.
 - **Every further part returns one row per item.** It selects `?id`, its yes/no flags
   (`BIND(COALESCE(...))`) and its list columns (`GROUP_CONCAT`), and groups by `?id` plus the flags.

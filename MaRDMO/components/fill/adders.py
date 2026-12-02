@@ -26,30 +26,29 @@ from rdmo.options.models import Option
 from ...core.constants import BASE_URI
 from ...core.config import get_options
 from ...project.answers import get_id
-from ...core.values import extract_parts, process_qualifier
+from ...core.values import process_qualifier
 from ...project.writes import value_editor
 from ...core.ids import NEW_ITEM, item_text
 from ...core.models import Usage
 
 
-def add_basics(project, text, questions, item_type, index = (None, None)):
-    '''Parse the ID-question text and write label/description into the questionnaire.
+def add_basics(project, label, description, questions, item_type, index = (None, None)):
+    '''Write the *label* and *description* of an item into the Name and Description answers of its page.
 
-    Splits *text* (format ``"Label (Description)"``) and stores the
-    label and description in the Name and Description answer fields of the
-    entity page identified by *item_type*.
+    The values come as data (#229): from the batch query of the page's item,
+    from the related item's data, or from a citation row; only where none of
+    these has them, from the item's text (:func:`~MaRDMO.components.fill.base.name_pages`).
 
     Args:
-        project:   RDMO project instance.
-        text:      Human-readable ID string ``"Label (Description)"``.
-        questions: Questions dict for the relevant catalog.
-        item_type: Entity type key in *questions* (e.g. ``"Research Field"``).
-        index:     ``(set_index, set_prefix)`` tuple for the target page.
-
+        project:     RDMO project instance.
+        label:       The item's label.
+        description: The item's description.
+        questions:   Questions dict for the relevant catalog.
+        item_type:   Entity type key in *questions* (e.g. ``"Research Field"``).
+        index:       ``(set_index, set_prefix)`` tuple for the target page.
     '''
-
-    # Extract Label and Description from ID Question
-    label, description, _ = extract_parts(text)
+    label = (label or '').strip()
+    description = (description or '').strip()
 
     # Add Label to Questionnaire
     value_editor(
