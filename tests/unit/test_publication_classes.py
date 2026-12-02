@@ -171,3 +171,33 @@ def test_every_kind_is_a_publication_class():
     from MaRDMO.components.publication import types
     kinds = {value for value in vars(types).values() if isinstance(value, types.Kind)}
     assert {kind.cls for kind in kinds} <= set(PUBLICATION_CLASSES)
+
+
+# --- The check: what is not a publication is an error that stops the export
+
+from tests.unit.test_preview_ids import checked, problems  # noqa: E402
+
+
+@pytest.mark.parametrize('identifier', ['user:6f1c2a3e-0000-4000-8000-000000000000', 'mardi:Q5978397',
+                                        'wikidata:Q100153452'])
+def test_what_is_not_a_publication_is_an_error_at_its_id(identifier):
+    from MaRDMO.model.catalog import CATALOG_MODEL
+    from MaRDMO.model.checks import ModelChecks
+    message = ('Not a publication: DataCite has it as "Dataset". Document software and data sets on their own '
+               'pages, or remove this publication')
+    entry = {'ID': identifier, 'Name': 'Vostok', 'Description': 'data set',
+             'entrytype': 'not a publication: Dataset (DataCite)'}
+    answers = checked({'publication': {0: dict(entry)}}, 'publication')
+    assert message in problems(answers['publication'][0])['ID']
+    # An error also on the page of a portal item: it is not a hint, it stops the export
+    runner = ModelChecks()
+    runner.publication(None, {'publication': {0: {**entry, 'Tab': 'P1', 'Anchor': 'p'}}}, CATALOG_MODEL)
+    assert [problem.hint for problem in runner.err if problem.message == message] == [False]
+
+
+@pytest.mark.parametrize('entrytype', ['book', 'scholarly article', 'review article', '', None])
+def test_a_publication_is_not_marked_for_its_class(entrytype):
+    entry = {'ID': 'mardi:Q117757', 'Name': 'Multivariate Nonparametric Methods with R', 'Description': 'book',
+             'entrytype': entrytype}
+    answers = checked({'publication': {0: entry}}, 'publication')
+    assert 'ID' not in problems(answers['publication'][0])

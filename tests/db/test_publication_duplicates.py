@@ -185,6 +185,8 @@ def unreachable(monkeypatch):
         raise requests.exceptions.ConnectionError('down')
     monkeypatch.setattr('MaRDMO.export.duplicates.find_publications_by_identifiers', fail)
     monkeypatch.setattr('MaRDMO.export.duplicates.find_portal_items', lambda **kwargs: PortalItems())
+    # Nor can the classes of the publications be told (#224)
+    monkeypatch.setattr('MaRDMO.components.publication.worker.publication_entrytypes', lambda ids: {})
 
 
 def test_a_failed_doi_lookup_is_noticed(unreachable):

@@ -29,6 +29,7 @@ from ..project.pages import add_tab_names, page_ref
 from ..core.patterns import LINE_BREAK_RE
 from .problems import Problem
 from ..components.publication.worker import identifiers_of, lookup_identifier
+from ..components.publication.types import not_publication
 from ..components.validators import (
     IDENTIFIER_NAMES,
     doi_problem,
@@ -606,6 +607,21 @@ class ChecksBase:
                         page    = page_name,
                         message = _('No citation found for the {identifier} {value}: check the {identifier}, '
                                     'or open the preview again later').format(identifier=name, value=looked_up[1]),
+                        field   = 'ID'
+                    )
+                )
+
+            # Software, data sets and the like are not publications (#224): their kind as
+            # the source has it, from the lookup or the selection
+            other = not_publication(ivalue.get('entrytype'))
+            if other:
+                self.err.append(
+                    self._error(
+                        section = N_('Publication'),
+                        page    = page_name,
+                        message = _('Not a publication: {source} has it as "{kind}". Document software and data '
+                                    'sets on their own pages, or remove this publication').format(
+                                        source=other[1], kind=other[0]),
                         field   = 'ID'
                     )
                 )

@@ -21,7 +21,8 @@ from types import SimpleNamespace
 
 from .constants import ITEMINFOS, CITATIONINFOS, JOURNALS, AUTHORS, LANGUAGES
 from .utils import citation_of, clean_background_data
-from .classes import with_entrytype
+from .classes import publication_entrytypes, with_entrytype
+from ...core.markers import PUBLICATION_CLASSES
 from .types import not_publication
 
 from rdmo.projects.models import Value
@@ -212,6 +213,8 @@ class PublicationRetriever:
         Returns:
             *answers*, unchanged.
         '''
+        if snapshot is None:
+            self._catch_up_entrytypes(project, answers)
         for key, citations in self._lookup_citations(answers).items():
             data = with_entrytype(best_citation(citations))
             if data is None:
@@ -236,6 +239,27 @@ class PublicationRetriever:
                 if merged != known:
                     write_identifiers(project, key, merged)
         return answers
+
+    @staticmethod
+    def _catch_up_entrytypes(project, answers):
+        '''Tell the Entrytype of the portal and Wikidata publications that have none yet, and store it (#224).
+
+        Publications selected before #224 have none, or the label of their
+        Wikidata class; one query per source for all of them.  One whose
+        source does not answer is asked again at the next preview.
+        '''
+        publications = answers.get('publication', {})
+        missing = {key: publication['ID'] for key, publication in publications.items()
+                   if (publication.get('ID') or '').startswith(('mardi:', 'wikidata:'))
+                   and publication.get('entrytype') not in PUBLICATION_CLASSES
+                   and not not_publication(publication.get('entrytype'))}
+        if not missing:
+            return
+        found = publication_entrytypes(list(missing.values()))
+        for key, identifier in missing.items():
+            if identifier in found:
+                write_entrytype(project, key, found[identifier])
+                publications[key]['entrytype'] = found[identifier]
 
     @staticmethod
     def _lookup_citations(answers):

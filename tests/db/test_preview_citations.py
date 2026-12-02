@@ -33,6 +33,7 @@ def looked_up(monkeypatch):
     monkeypatch.setattr(worker, 'citation_of', citation_of)
     # The class of the Wikidata item is not asked for here (see test_publication_entrytypes)
     monkeypatch.setattr(worker, 'with_entrytype', lambda data: data)
+    monkeypatch.setattr(worker, 'publication_entrytypes', lambda ids: {})
     return identifiers
 
 
