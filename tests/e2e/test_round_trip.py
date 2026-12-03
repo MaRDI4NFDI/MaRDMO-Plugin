@@ -145,6 +145,22 @@ def upload(documentation, found, headers):
     return _progress_store[job]
 
 
+@pytest.fixture(autouse=True)
+def qualifiers_shown(monkeypatch):
+    '''Diagnosis: a qualifier text process_qualifier cannot read is shown in the failure.'''
+    from MaRDMO.components.fill import adders, base
+    from MaRDMO.core import values
+    original = values.process_qualifier
+
+    def shown(value):
+        try:
+            return original(value)
+        except ValueError as error:
+            raise ValueError(f'process_qualifier({value!r}): {error}') from error
+    for module in (adders, base):
+        monkeypatch.setattr(module, 'process_qualifier', shown)
+
+
 @pytest.mark.django_db
 @pytest.mark.parametrize('name', SYNTHETIC)
 def test_export_and_export_again(name, project, recorded, headers):
