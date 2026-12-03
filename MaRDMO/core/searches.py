@@ -167,11 +167,17 @@ WIKIDATA_NOISE = [
 # below PUBLICATION_ROOTS and of none at or below PUBLICATION_EXCLUDED; an item without a
 # class passes.  Wikidata has data sets and journals below "publication" and software below
 # "written work": measured on items with a DOI, 2491 of 2492 publications pass, 600 of 600
-# software, data sets and journals do not (dev-tests/spikes/publication_roots.py)
+# software, data sets and journals do not (dev-tests/spikes/publication_roots.py).  Book
+# reviews, reviews and edited volumes are not below "publication" on Wikidata, though
+# researchers cite them (MaRDI's importer takes a book review in a journal for a scholarly
+# article): roots of their own
 PUBLICATION_ROOTS = [
     'Q732577',     # publication
     'Q604733',     # presentation
     'Q429785',     # poster
+    'Q637866',     # book review
+    'Q265158',     # review
+    'Q1711593',    # edited volume
 ]
 PUBLICATION_EXCLUDED = [
     'Q7397',       # software

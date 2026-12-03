@@ -690,6 +690,23 @@
   }
  },
  {
+  "key": "[\"POST\", \"https://query.portal.mardi4nfdi.de/sparql\", [], \"SELECT ?item ?class ?label ?wikidata WHERE { VALUES ?item { wd:Q1340492 wd:Q2209172 } # The classes of the items, with their English labels and Wikidata QIDs (#224) OPTIONAL { ?item wdt:P31 ?class . OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \\\"en\\\") } OPTIONAL { ?class wdt:P12 ?wikidata . } } }\"]",
+  "url": "https://query.portal.mardi4nfdi.de/sparql",
+  "status": 200,
+  "content_type": "application/sparql-results+json;charset=utf-8",
+  "body": "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"class\", \"label\", \"wikidata\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"class\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q56887\"\n      },\n      \"label\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"scholarly article\"\n      },\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q1340492\"\n      },\n      \"wikidata\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Q13442814\"\n      }\n    }, {\n      \"class\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q56887\"\n      },\n      \"label\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"scholarly article\"\n      },\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"https://portal.mardi4nfdi.de/entity/Q2209172\"\n      },\n      \"wikidata\" : {\n        \"type\" : \"literal\",\n        \"value\" : \"Q13442814\"\n      }\n    } ]\n  }\n}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": "SELECT ?item ?class ?label ?wikidata WHERE {\n  VALUES ?item {wd:Q1340492 wd:Q2209172}\n  # The classes of the items, with their English labels and Wikidata QIDs (#224)\n  OPTIONAL {\n    ?item wdt:P31 ?class .\n    OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \"en\") }\n    OPTIONAL { ?class wdt:P12 ?wikidata . }\n  }\n}\n",
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)",
+    "Content-Type": "application/sparql-query; charset=UTF-8",
+    "Accept": "application/sparql-results+json"
+   }
+  }
+ },
+ {
   "key": "[\"POST\", \"https://query.portal.mardi4nfdi.de/sparql\", [], \"SELECT ?item ?class ?label WHERE { VALUES ?item { wd:Q1340492 wd:Q2209172 } # The classes of the items, with their English labels (#224) OPTIONAL { ?item wdt:P31 ?class . OPTIONAL { ?class rdfs:label ?label . FILTER(LANG(?label) = \\\"en\\\") } } }\"]",
   "url": "https://query.portal.mardi4nfdi.de/sparql",
   "status": 200,

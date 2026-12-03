@@ -226,7 +226,11 @@ you cannot change them.
 
 A publication keeps the kind its source gives it: a journal article, a
 preprint, a book or a chapter, a conference paper, a report, a thesis, a
-presentation or a poster; the export creates it as such.  Software, data
+presentation or a poster; the export creates it as such.  A more specific
+kind counts as the one it belongs to (an academic journal article or a
+meta-analysis is a journal article, a master's thesis a thesis, an edited
+volume a book); editorials, errata, reviews and book reviews are
+publications without one of these kinds.  Software, data
 sets, peer reviews, journals and the like are not publications: the
 dropdown does not offer them (an identifier only they have is offered as
 new, with a note saying what it is), and if one is selected anyway, the
