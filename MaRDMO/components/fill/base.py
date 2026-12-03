@@ -27,7 +27,7 @@ from ...core.models import Algorithm, Relatant, Software, Usage
 from ...core.config import get_items, get_properties, get_url
 from ...sources.sparql import get_sparql_query, get_sparql_query_optional, get_sparql_query_parts
 from ...project.answers import get_id
-from ...core.values import extract_parts, process_qualifier
+from ...core.values import extract_parts, is_qualifier_text, process_qualifier
 from ...project.writes import value_editor
 from ...core.ids import is_portal_item, item_text
 from .adders import add_basics, add_references, add_relations_flexible, add_relations_static
@@ -550,8 +550,11 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
                         'description': getattr(relatant, f'{attr}_description', '') or '',
                         'source': source,
                     }]
-                else:
+                elif is_qualifier_text(qualifier):
                     qualifier_items = process_qualifier(qualifier).values()
+                else:
+                    # A bare ID (the role of a contained formula): no item of its own here
+                    continue
 
                 for item in qualifier_items:
                     ext_id = item['id']

@@ -26,7 +26,7 @@ from rdmo.options.models import Option
 from ...core.constants import BASE_URI
 from ...core.config import get_options
 from ...project.answers import get_id
-from ...core.values import process_qualifier
+from ...core.values import is_qualifier_text, process_qualifier
 from ...project.writes import value_editor
 from ...core.ids import NEW_ITEM, item_text
 from ...core.models import Usage
@@ -424,8 +424,8 @@ def add_relations_flexible(project, data, props, index, statement):
                 # Continue if existing
                 continue
 
-            # Add Assumption
-            if statement.get('assumption') and hasattr(value, 'qualifier') and value.qualifier:
+            # Add Assumption: from a qualifier text only, not from the role of a contained formula
+            if statement.get('assumption') and is_qualifier_text(getattr(value, 'qualifier', None)):
                 if value.qualifier not in assumption_store:
                     if used:
                         index['idx'] += 1

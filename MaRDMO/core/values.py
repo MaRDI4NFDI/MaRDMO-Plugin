@@ -199,6 +199,17 @@ def _split_description(text):
     return text, ''
 
 
+def is_qualifier_text(value):
+    '''Whether *value* is qualifier text, ``"id || label || description"`` (several joined by ``" <<||>> "``).
+
+    Not every qualifier of a relation is such a text: a formula's ``contains``
+    relations have the role of the contained formula (boundary condition,
+    constraint, ...) as their qualifier, a bare ID, which the relation's key
+    gives already.
+    '''
+    return isinstance(value, str) and ' || ' in value
+
+
 def process_qualifier(value):
     '''Parse a compound qualifier string into a structured dict.
 
