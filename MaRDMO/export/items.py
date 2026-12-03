@@ -8,6 +8,8 @@ portal ID.
 from rdmo.projects.models import Value
 
 from ..components.publication.worker import IDENTIFIER_PROPERTIES, exported_identifiers
+from ..core.config import get_questions
+from ..core.constants import BASE_URI
 from ..core.ids import is_own_item, is_user_id, item_text
 from ..project.writes import internal_write
 
@@ -191,7 +193,10 @@ def replace_ids(project, created):
       them, if the export made one item of several, see :func:`unique_items`).
 
     The text becomes the exported item's ``"Label (Description)"``
-    (:func:`~MaRDMO.core.ids.item_text`).
+    (:func:`~MaRDMO.core.ids.item_text`).  The authors and journals of
+    publications have their IDs as the text of the citation data (hidden
+    answers): that text becomes the new ID, so a second export does not
+    create them again.
 
     Args:
         project:  RDMO project instance whose Values should be updated.
@@ -225,3 +230,13 @@ def replace_ids(project, created):
                 external_id=f"mardi:{info['new_qid']}",
                 text=item_text(info['label'], info['description'], f"mardi:{info['new_qid']}"),
             )
+
+    # Authors and journals of publications: their ID is the text of the citation data
+    citation = get_questions('publication')['Publication']
+    citation_ids = [f"{BASE_URI}{citation[name]['uri']}" for name in ('Author ID', 'Journal ID')]
+    for info in created.values():
+        old = [*(info.get('user_ids') or []), *([info['old_id']] if info['old_id'].startswith('wikidata:') else [])]
+        if old:
+            Value.objects.filter(
+                project=project, snapshot=None, attribute__uri__in=citation_ids, text__in=old
+            ).update(text=f"mardi:{info['new_qid']}")

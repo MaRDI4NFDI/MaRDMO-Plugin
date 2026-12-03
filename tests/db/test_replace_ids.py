@@ -33,7 +33,11 @@ def exported(project):
          answer('quantity/description', 'other quantity', set_prefix='2'),
          # publication 0: entered twice as the same item (merged by the export)
          answer('publication/id', 'not found', external_id='user:paper', set_index=0),
-         answer('publication/id', 'not found', external_id='user:paper-again', set_index=1))
+         answer('publication/id', 'not found', external_id='user:paper-again', set_index=1),
+         # its citation data: a new author (by ORCID), an author from Wikidata, a journal not exported
+         answer('publication/author/id', 'user:author-orcid', set_index=0, collection_index=0),
+         answer('publication/author/id', 'wikidata:Q42', set_index=0, collection_index=1),
+         answer('publication/journal/id', 'user:journal-issn', set_index=0, collection_index=0))
     replace_ids(model, {
         'Item0000000001': {'label': 'alpha', 'description': 'first quantity', 'old_id': 'user', 'new_qid': 'Q1',
                            'user_ids': ['user:alpha']},
@@ -41,6 +45,10 @@ def exported(project):
                            'old_id': 'wikidata:Q3686031', 'new_qid': 'Q2'},
         'Item0000000003': {'label': 'A paper', 'description': 'scientific article', 'old_id': 'user',
                            'new_qid': 'Q3', 'user_ids': ['user:paper', 'user:paper-again']},
+        'Item0000000004': {'label': 'Ada Lovelace', 'description': 'researcher (ORCID iD 0000-0001)', 'old_id': 'user',
+                           'new_qid': 'Q4', 'user_ids': ['user:author-orcid']},
+        'Item0000000005': {'label': 'Douglas Adams', 'description': 'writer', 'old_id': 'wikidata:Q42',
+                           'new_qid': 'Q5'},
     })
     return model
 
@@ -69,3 +77,13 @@ def test_items_not_exported_stay_user_defined(exported):
     assert get(exported, 'quantity/id', set_index=2) == ('user:beta', 'not found')
     assert get(exported, 'quantity/quantity-to-quantity/relatant', set_prefix='1', set_index=1) == (
         'user:beta', 'beta (other quantity)')
+
+
+def test_authors_of_publications_get_their_portal_id_in_the_citation_data(exported):
+    '''Their ID is the text of a hidden answer: a second export does not create them again (#242).'''
+    assert get(exported, 'publication/author/id', set_index=0, collection_index=0)[1] == 'mardi:Q4'
+    assert get(exported, 'publication/author/id', set_index=0, collection_index=1)[1] == 'mardi:Q5'
+
+
+def test_a_journal_not_exported_keeps_its_id(exported):
+    assert get(exported, 'publication/journal/id', set_index=0, collection_index=0)[1] == 'user:journal-issn'
