@@ -1,5 +1,7 @@
 '''The round trip against a local MaRDI Wikibase (#242, steps 2 and 3): export, export again, select again, add.
 
+Someone else's edits of an exported item stay as they are (``tests/e2e/foreign.py``).
+
 Each synthetic documentation (every question, option and relation of its
 catalog) is exported to the local Wikibase as the export does it: the checks
 and the export's own checks (export.pipeline.run), then the upload with the
@@ -49,6 +51,7 @@ from tests.db.test_export import imported
 
 from .additions import ADDITIONS, in_order, named
 from .conftest import eventually
+from .foreign import edit_as_someone_else, unchanged
 from .portal_copies import catalog_key, copy_portal_items
 
 # The main section of each catalog: (questions key, item type)
@@ -95,6 +98,14 @@ def query_service_is_current():
     rows = query_sparql(f'SELECT ?modified WHERE {{ wd:{qid} schema:dateModified ?modified }}',
                         get_url('mardi', 'sparql'))
     return bool(rows) and rows[0]['modified']['value'] >= edited
+
+
+def first_main_item(documentation):
+    '''The QID of the documentation's first main item (e.g. model A), once exported.'''
+    qkey, _ = MAIN[catalog_key(documentation)]
+    value = documentation.values.get(attribute__uri=f'{BASE_URI}domain/{qkey}/id', set_prefix='', set_index=0)
+    assert value.external_id.startswith('mardi:'), value.external_id
+    return value.external_id.split(':', 1)[1]
 
 
 def select_again(documentation, project):
@@ -181,6 +192,10 @@ def test_export_and_export_again(name, project, recorded, headers, by_name):
     assert counts['items_created'] == counts['items_planned'] > 0, counts
     assert counts['relations_created'] == counts['relations_planned'], counts
 
+    # Someone else edits the first main item on the portal; MaRDMO must leave it as it is (step 3c)
+    main_item = first_main_item(documentation)
+    edits = edit_as_someone_else(documentation, main_item, headers)
+
     second = gate(documentation)
     assert second.clear, describe(second)
     assert to_post(second.payload) == NOTHING
@@ -206,3 +221,6 @@ def test_export_and_export_again(name, project, recorded, headers, by_name):
     last = gate(select_again(again, project))
     assert last.clear, describe(last)
     assert to_post(last.payload) == NOTHING
+
+    # Someone else's edits are still there, as they left them
+    assert unchanged(main_item, edits, headers) == []
