@@ -392,7 +392,10 @@ identifier.
 are posted **individually**, one statement per request.  Relations found existing
 in step 6 are skipped; for those that only lack qualifiers, the missing
 qualifiers are added to the existing statement (a `PATCH` of its qualifiers)
-instead of writing it again.
+instead of writing it again.  Aliases the existing item has already are
+skipped too: the check before the export reads the English aliases of these
+items (`check_existing_aliases`, one request per 50 items, only when there
+are aliases to add).
 
 #### Error Handling
 

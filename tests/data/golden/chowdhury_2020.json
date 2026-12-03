@@ -3,6 +3,7 @@
  "messages": [],
  "payload": {
   "ALIAS3": {
+   "exists": "true",
    "id": "",
    "payload": {
     "aliases": [
@@ -12,6 +13,7 @@
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000000/aliases/en"
   },
   "ALIAS4": {
+   "exists": "true",
    "id": "",
    "payload": {
     "aliases": [
