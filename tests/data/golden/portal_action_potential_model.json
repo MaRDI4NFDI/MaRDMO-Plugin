@@ -6,6 +6,7 @@
  "messages": [],
  "payload": {
   "ALIAS34": {
+   "exists": "true",
    "id": "",
    "payload": {
     "aliases": [
@@ -15,6 +16,7 @@
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/aliases/en"
   },
   "ALIAS35": {
+   "exists": "true",
    "id": "",
    "payload": {
     "aliases": [
@@ -24,6 +26,7 @@
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/aliases/en"
   },
   "ALIAS60": {
+   "exists": "true",
    "id": "",
    "payload": {
     "aliases": [

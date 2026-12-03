@@ -61,6 +61,33 @@ def fetch_claims(qids, api_url, deadline, what, cache=None):
     return claims_by_item
 
 
+def fetch_aliases(qids, api_url, deadline):
+    '''Return ``{qid: English aliases}`` of portal items, fetched with wbgetentities in chunks of 50.
+
+    Raises:
+        PortalUnavailable: If the aliases cannot be fetched.
+    '''
+    aliases_by_item = {}
+    for i in range(0, len(qids), ENTITIES_PER_REQUEST):
+        try:
+            entities = get_entities(api_url, qids[i:i + ENTITIES_PER_REQUEST], 'aliases', languages='en',
+                                    waits=check_waits(), deadline=deadline)
+        except (requests.exceptions.RequestException, ValueError) as exc:
+            _logger.warning("Aliases check via API failed: %s", exc)
+            raise PortalUnavailable(_('Could not check which aliases already exist on the MaRDI Portal '
+                                      '(API not reachable). Nothing was exported; please try again later.')) from exc
+        for qid, entity in entities.items():
+            aliases_by_item[qid] = {alias.get('value') for alias in entity.get('aliases', {}).get('en', [])}
+    return aliases_by_item
+
+
+def alias_exists(dictionary, entry, aliases_by_item):
+    '''``'true'`` if the portal item of the ALIAS *entry* has its alias already, else ``'false'``.'''
+    item = resolve_item_reference(dictionary, entry['url'].split('/')[-3])
+    wanted = entry.get('payload', {}).get('aliases', [])
+    return 'true' if wanted and set(wanted) <= aliases_by_item.get(item, set()) else 'false'
+
+
 def resolve_item_reference(dictionary, value):
     '''Replace an ``Item<n>`` placeholder of the payload *dictionary* by its QID.
 

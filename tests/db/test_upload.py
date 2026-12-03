@@ -89,8 +89,9 @@ def test_the_upload_writes_everything_in_order(name, project, portal, monkeypatc
     result = _progress_store[f'test-{name}']
     assert result['phase'] == 'done', result.get('error')
     assert len(fake.items) == len(new) == result['counts']['items_created']
+    # Aliases the portal item has already are not posted again
     assert len(fake.statements) == sum(1 for entry in relations if entry.get('exists') == 'false') + sum(
-        1 for key, entry in payload.items() if key.startswith('ALIAS'))
+        1 for key, entry in payload.items() if key.startswith('ALIAS') and entry.get('exists') != 'true')
     assert len(fake.patches) == sum(1 for entry in relations if entry.get('exists') == 'partial')
     # Every statement of a new item arrives once: in its creation or afterwards
     created = Counter(prop for item in fake.items for prop, statements in item['item']['statements'].items()

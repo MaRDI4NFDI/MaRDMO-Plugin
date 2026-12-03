@@ -3,6 +3,7 @@
  "messages": [],
  "payload": {
   "ALIAS10": {
+   "exists": "false",
    "id": "",
    "payload": {
     "aliases": [
@@ -12,6 +13,7 @@
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/aliases/en"
   },
   "ALIAS11": {
+   "exists": "false",
    "id": "",
    "payload": {
     "aliases": [
@@ -21,6 +23,7 @@
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/aliases/en"
   },
   "ALIAS12": {
+   "exists": "false",
    "id": "",
    "payload": {
     "aliases": [
@@ -30,6 +33,7 @@
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/aliases/en"
   },
   "ALIAS13": {
+   "exists": "false",
    "id": "",
    "payload": {
     "aliases": [
@@ -39,6 +43,7 @@
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/aliases/en"
   },
   "ALIAS14": {
+   "exists": "false",
    "id": "",
    "payload": {
     "aliases": [
@@ -48,6 +53,7 @@
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/aliases/en"
   },
   "ALIAS15": {
+   "exists": "true",
    "id": "",
    "payload": {
     "aliases": [
@@ -57,6 +63,7 @@
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/aliases/en"
   },
   "ALIAS3": {
+   "exists": "true",
    "id": "",
    "payload": {
     "aliases": [
@@ -66,6 +73,7 @@
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000000/aliases/en"
   },
   "ALIAS4": {
+   "exists": "true",
    "id": "",
    "payload": {
     "aliases": [

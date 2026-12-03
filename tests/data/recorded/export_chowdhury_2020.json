@@ -46,6 +46,27 @@
   }
  },
  {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q106331\"], [\"languages\", \"en\"], [\"props\", \"aliases\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"entities\":{\"Q106331\":{\"type\":\"item\",\"id\":\"Q106331\",\"aliases\":{\"en\":[{\"language\":\"en\",\"value\":\"medical\"},{\"language\":\"en\",\"value\":\"medicalism\"}]}}},\"success\":1}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "wbgetentities",
+    "props": "aliases",
+    "format": "json",
+    "languages": "en",
+    "ids": "Q106331"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
   "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q106331|Q6534304|Q6673694|Q6673699|Q6673705|Q6673803|Q6673912|Q6674045\"], [\"props\", \"claims\"]], null]",
   "url": "https://portal.mardi4nfdi.de/w/api.php",
   "status": 200,
