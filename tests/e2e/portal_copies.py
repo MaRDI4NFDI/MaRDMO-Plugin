@@ -49,17 +49,25 @@ def statements(markers):
     return result
 
 
+# The copies made in this run, by the portal's QID: the documentations share portal items, and
+# all tests share one Wikibase, so an item is copied once
+COPIES = {}
+
+
 def create(headers, label, description, claims):
-    '''A new item on the local Wikibase: its QID.  A namesake (label and description) gets the old QID in its description.'''
+    '''A new item on the local Wikibase: its QID.  A namesake of another item (label and
+    description) gets a number in its description, as two items of the portal may have the same
+    name and description in a documentation.'''
     url = items_url(get_url('mardi', 'uri'))
-    item = {'labels': {'en': label} if label else {}, 'statements': claims}
-    if description:
-        item['descriptions'] = {'en': description}
-    answer = requests.post(url, json={'item': item, 'comment': 'MaRDMO end-to-end tests'}, headers=headers,
-                           timeout=60)
-    if answer.status_code == 422 and description:
-        item['descriptions'] = {'en': f'{description} (copy)'}
-        answer = requests.post(url, json={'item': item}, headers=headers, timeout=60)
+    for number in range(10):
+        item = {'labels': {'en': label} if label else {}, 'statements': claims}
+        text = f'{description} ({number + 1})' if number else description
+        if text:
+            item['descriptions'] = {'en': text}
+        answer = requests.post(url, json={'item': item, 'comment': 'MaRDMO end-to-end tests'}, headers=headers,
+                               timeout=60)
+        if answer.status_code != 422 or 'duplicate' not in answer.text:
+            break
     assert answer.status_code == 201, f'{label!r}: {answer.status_code} {answer.text[:300]}'
     return answer.json()['id']
 
@@ -73,7 +81,9 @@ def copy_portal_items(documentation, headers):
         if description == 'No Description Provided!':
             description = ''
         claims = statements(markers[section]) if section in markers else {}
-        copies[identifier] = f'mardi:{create(headers, label, description, claims)}'
+        if identifier not in COPIES:
+            COPIES[identifier] = f'mardi:{create(headers, label, description, claims)}'
+        copies[identifier] = COPIES[identifier]
     for value in documentation.values.filter(external_id__startswith='mardi:'):
         type(value).objects.filter(pk=value.pk).update(external_id=copies[value.external_id])
     documentation.values.filter(Q(attribute__uri__endswith='/publication/author/id') |

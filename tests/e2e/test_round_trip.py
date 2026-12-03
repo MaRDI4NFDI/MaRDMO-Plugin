@@ -15,11 +15,14 @@ first export adds statements to them, as to the portal's, and creates the
 new and Wikidata items.  Wikidata and the citation services are answered
 from recordings (``e2e_<name>``, after those of the other tests).
 '''
+import copy
+
 import pytest
 from django.test import RequestFactory
 
 from MaRDMO import main
 from MaRDMO.core.catalogs import catalog_of
+from MaRDMO.core.config import get_url
 from MaRDMO.export import pipeline
 from MaRDMO.export.ordering import topological_order
 from MaRDMO.export.store import _progress_store
@@ -37,7 +40,12 @@ def gate(documentation):
     provider.project, provider.snapshot = documentation, None
     answers, _ = provider.get_post_data()
     entry = catalog_of(str(documentation.catalog))
-    return pipeline.run(documentation, answers, entry.prepare_class, entry.checks_class)
+    found = pipeline.run(documentation, answers, entry.prepare_class, entry.checks_class)
+    if found.internal:
+        # pipeline.run keeps only the message of MaRDMO's own error: the payload once more,
+        # without it, so that the test shows where it happened
+        entry.prepare_class().export(copy.deepcopy(answers), get_url('mardi', 'uri'))
+    return found
 
 
 def describe(found):
