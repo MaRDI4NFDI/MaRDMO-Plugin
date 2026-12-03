@@ -5,17 +5,20 @@ Wikibase has not.  For each, :func:`copy_portal_items` creates a minimal item on
 the local Wikibase from what the documentation knows: its label and
 description (the text of the answer), and, for an item with a page, the
 class, community and profile of its section (core.markers.SECTION_MARKERS),
-as an item MaRDMO exported would have them.  The documentation then refers to
-the copies, which stay items of the portal: the checks treat them as such
-(hints, no page needed), and the export adds statements to them.  The IDs of
-the portal's authors and journals in the hidden citation data are left out
-(the export takes them as new ones).
+as an item MaRDMO exported would have them.  A publication's copy has its
+identifiers too (DOI, arXiv ID, zbMATH numbers), as the portal item has them:
+an invalid one of the portal is a hint, not an error (#167).  The portal's
+authors and journals in the hidden citation data are copied as well (their
+name and description, the markers of authors and journals).  The
+documentation then refers to the copies, which stay items of the portal: the
+checks treat them as such (hints, no page needed), and the export adds
+statements to them.
 '''
 import requests
-from django.db.models import Q
 
-from MaRDMO.core.config import get_properties, get_url
-from MaRDMO.core.markers import MARKER_PROPERTIES, SECTION_MARKERS
+from MaRDMO.components.publication.worker import IDENTIFIER_PROPERTIES
+from MaRDMO.core.config import get_options, get_properties, get_url
+from MaRDMO.core.markers import MARKER_PROPERTIES, PUBLICATION_MARKERS, SECTION_MARKERS
 from MaRDMO.core.values import extract_parts
 from MaRDMO.export.payload.bodies import items_url
 
@@ -54,6 +57,41 @@ def statements(markers):
 COPIES = {}
 
 
+def identifiers(documentation, set_index):
+    '''The REST statements of the identifiers of the publication page *set_index* (its reference answers).'''
+    options = {uri: key for key, uri in get_options().items()}
+    properties = get_properties()
+    result = {}
+    for value in documentation.values.filter(attribute__uri__endswith='/publication/reference', set_index=set_index,
+                                             option__isnull=False).select_related('option'):
+        name = IDENTIFIER_PROPERTIES.get(options.get(value.option.uri))
+        if name and value.text:
+            prop = properties[name]
+            result.setdefault(prop, []).append({'property': {'id': prop, 'data_type': 'external-id'},
+                                                'value': {'type': 'value', 'content': value.text}})
+    return result
+
+
+def text_of(documentation, field, value):
+    '''The text of the citation answer *field* (``author/name`` ...) next to the citation answer *value*.'''
+    found = documentation.values.filter(attribute__uri__endswith=f'/publication/{field}', set_index=value.set_index,
+                                        collection_index=value.collection_index).first()
+    text = found.text if found else ''
+    return '' if text == 'No Description Provided!' else text
+
+
+def copy_citation_items(documentation, headers):
+    '''Copies of the portal's authors and journals in the hidden citation data; the data refers to them.'''
+    for kind in ('author', 'journal'):
+        for value in documentation.values.filter(attribute__uri__endswith=f'/publication/{kind}/id',
+                                                 text__startswith='mardi:'):
+            if value.text not in COPIES:
+                COPIES[value.text] = 'mardi:' + create(headers, text_of(documentation, f'{kind}/name', value),
+                                                       text_of(documentation, f'{kind}/description', value),
+                                                       statements(PUBLICATION_MARKERS[kind]))
+            type(value).objects.filter(pk=value.pk).update(text=COPIES[value.text])
+
+
 def create(headers, label, description, claims):
     '''A new item on the local Wikibase: its QID.  A namesake of another item (label and
     description) gets a number in its description, as two items of the portal may have the same
@@ -75,18 +113,20 @@ def create(headers, label, description, claims):
 def copy_portal_items(documentation, headers):
     '''Create the copies and let the documentation refer to them: ``{QID of the portal: local QID}``.'''
     markers = SECTION_MARKERS[catalog_key(documentation)]
+    pages = {value.external_id: value.set_index for value in documentation.values.filter(
+        attribute__uri__endswith='/publication/id', set_prefix='', external_id__startswith='mardi:')}
     copies = {}
     for identifier, (text, section) in portal_items(documentation).items():
         label, description, _ = extract_parts(text or '')
         if description == 'No Description Provided!':
             description = ''
         claims = statements(markers[section]) if section in markers else {}
+        if section == 'publication' and identifier in pages:
+            claims.update(identifiers(documentation, pages[identifier]))
         if identifier not in COPIES:
             COPIES[identifier] = f'mardi:{create(headers, label, description, claims)}'
         copies[identifier] = COPIES[identifier]
     for value in documentation.values.filter(external_id__startswith='mardi:'):
         type(value).objects.filter(pk=value.pk).update(external_id=copies[value.external_id])
-    documentation.values.filter(Q(attribute__uri__endswith='/publication/author/id') |
-                                Q(attribute__uri__endswith='/publication/journal/id'),
-                                text__startswith='mardi:').update(text='')
+    copy_citation_items(documentation, headers)
     return copies
