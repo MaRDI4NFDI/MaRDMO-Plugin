@@ -138,11 +138,14 @@ containing a `%` comment are therefore reported (`\%`, a percent sign, is fine).
 The portal validates formulas with its own TeX checker (texvc), which accepts
 less than LaTeX, KaTeX or MathJax.  MaRDMO sends every formula and formula
 symbol to that checker (`tex_check.py`) when the preview is rendered and when
-the documentation checks run:
+the documentation checks run.  It is the production MaRDI Portal's unless
+another is configured (`tex_check` in `MARDMO_PROVIDER['mardi']`, see the
+installation; `core.config.get_url`), e.g. that of a local Wikibase for tests:
 
 - Formulas are checked in parallel, with a timeout of 5 seconds, in the form in
   which they are exported (on one line).
-- Verdicts are cached for a week, so unchanged formulas are not sent again.
+- Verdicts are cached for a week, so unchanged formulas are not sent again;
+  a verdict belongs to the checker that gave it.
 - The checker answers *valid* (HTTP 200) or *invalid* with its message (HTTP 400).
   Any other answer is no verdict, and the preview notes it at the formula:
     - **The portal is not reachable** (no connection, timeout, HTTP 429, 502,

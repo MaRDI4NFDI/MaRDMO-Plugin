@@ -14,7 +14,7 @@ from functools import lru_cache
 from django.apps import apps
 from django.conf import settings
 
-from .constants import BASE_URI, WIKIDATA
+from .constants import BASE_URI, TEX_CHECK_URL, WIKIDATA
 
 # The MaRDMO package: the data files' paths are relative to it
 PACKAGE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -95,16 +95,21 @@ def get_url(source, url_type):
 
     Wikidata URLs are taken from the internal :data:`~MaRDMO.core.constants.WIKIDATA`
     constant.  All other sources are read from ``settings.MARDMO_PROVIDER``.
+    The TeX check (``"tex_check"``) is optional there: without it, the
+    production MaRDI Portal's (:data:`~MaRDMO.core.constants.TEX_CHECK_URL`).
 
     Args:
         source:   Provider key — ``"wikidata"`` or a key in ``MARDMO_PROVIDER``.
-        url_type: URL type key — one of ``"api"``, ``"sparql"``, or ``"uri"``.
+        url_type: URL type key — one of ``"api"``, ``"sparql"``, ``"uri"``, or
+                  ``"tex_check"``.
 
     Returns:
         URL string for the requested source and type.
     '''
     if source == 'wikidata':
         return WIKIDATA[url_type]
+    if url_type == 'tex_check':
+        return settings.MARDMO_PROVIDER[source].get('tex_check') or TEX_CHECK_URL
     return settings.MARDMO_PROVIDER[source][url_type]
 
 

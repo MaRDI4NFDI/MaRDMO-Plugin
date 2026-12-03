@@ -16,7 +16,6 @@ from dataclasses import dataclass, field
 import requests
 from django.core.cache import cache
 
-from ..core.constants import TEX_CHECK_URL
 from ..core.config import get_properties, get_url
 from ..core.ids import clean_arxiv_id, item_text
 from .http import SEARCH_RETRY_WAIT, SEARCH_TIMEOUT, request_with_retry, search_deadline
@@ -524,12 +523,13 @@ def _portal_options(qids, raise_errors=False, exclude=None):
 
 
 def tex_check_answer(tex, timeout):
-    '''The answer of the MaRDI Portal's TeX check (texvc, :data:`~MaRDMO.core.constants.TEX_CHECK_URL`) for *tex*.
+    '''The answer of the TeX check (texvc; the MaRDI Portal's unless another is configured, see
+    :func:`~MaRDMO.core.config.get_url`) for *tex*.
 
     The verdict is :mod:`MaRDMO.components.tex_check`'s.
 
     Raises:
         requests.exceptions.RequestException: If the check could not be asked.
     '''
-    return request_with_retry('post', TEX_CHECK_URL, data={'q': tex}, headers={'User-Agent': USER_AGENT},
+    return request_with_retry('post', get_url('mardi', 'tex_check'), data={'q': tex}, headers={'User-Agent': USER_AGENT},
                               timeout=timeout)

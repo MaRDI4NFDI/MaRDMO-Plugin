@@ -94,7 +94,7 @@ MARDMO_PROVIDER = {
 ``` 
 Contact the MaRDI consortium for the individual credentials. Wikidata needs no configuration; its endpoints are built into MaRDMO.
 
-Formulas entered in the questionnaires are checked with the TeX checker of the MaRDI Portal before the export, so the RDMO server needs to be able to reach the MaRDI Portal. No credentials are needed for this check.
+Formulas entered in the questionnaires are checked with the TeX checker of the MaRDI Portal before the export, so the RDMO server needs to be able to reach the MaRDI Portal. No credentials are needed for this check. Another Wikibase's TeX checker can be used instead, with its address in `MARDMO_PROVIDER['mardi']`, e.g. `'tex_check': 'https://wikibase.example.org/w/rest.php/math/v0/check/tex'`.
 <!-- --8<-- [end:connection] -->
 
 ## MaRDMO-Questionnaire        
