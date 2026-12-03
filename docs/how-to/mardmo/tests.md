@@ -328,7 +328,8 @@ the portal); `tests/static/test_local_wikibase.py` fails until then:
 python -m tools.local_wikibase.snapshot
 ```
 
-The workflow runs by hand and on pushes to its branch.  The tests are
+The workflow runs for pull requests to `main` and the integration branch, as
+`tests.yml`, and by hand ("Run workflow", from the default branch).  The tests are
 skipped without `MARDMO_E2E=1`; to run them against a Wikibase of your own
 (started as the action does):
 

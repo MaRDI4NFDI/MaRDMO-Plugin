@@ -1,13 +1,17 @@
 # End-to-end tests of MaRDMO against a local MaRDI Wikibase (#242): the action
 # .github/actions/local-wikibase starts it and makes it ready, tests/e2e runs against it.
-# Nothing is sent to the MaRDI Portal (pytest's --allow-hosts). For now started by hand and
-# on pushes to its branch; the nightly run on the integration branch comes with #242.
+# Nothing is sent to the MaRDI Portal (pytest's --allow-hosts). Pull requests to main or an
+# integration branch (as tests.yml), and by hand; the nightly run comes with #242.
 name: End-to-end tests
 
 on:
+  pull_request:
+    branches: [main, '[0-9]+.[0-9]+.[0-9]+']
   workflow_dispatch:
-  push:
-    branches: [feature/e2e-local-wikibase]
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
