@@ -328,7 +328,13 @@ query service after a few seconds, so the tests wait for them (`eventually`).
   workflows) are selected again in a new project, as in the interview: MaRDMO
   fills in their pages from the local Wikibase, and exporting that project
   posts nothing either, so what the fill-in writes is what the export finds
-  on the portal.  The documentations' MaRDI Portal items are not on the local
+  on the portal.  Then a user's additions are made to that project
+  (`tests/e2e/additions.py`: new items, relations between existing ones, an
+  alias, a publication selected by its DOI), and the export must post
+  exactly them, compared by name (labels, MaRDMO's property names); exported
+  again, and selected again once more, nothing.  New items' markers are left
+  out of the comparison: the round trip checks them.  The documentations'
+  MaRDI Portal items are not on the local
   Wikibase: the test creates minimal copies of them from what the
   documentation knows (`tests/e2e/portal_copies.py`), and the documentations
   use the items earlier ones created, as the preview's "Use this item" does.
