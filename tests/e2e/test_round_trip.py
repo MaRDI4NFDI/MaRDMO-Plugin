@@ -1,4 +1,4 @@
-'''The round trip against a local MaRDI Wikibase (#242, step 2): export, export again, nothing more.
+'''The round trip against a local MaRDI Wikibase (#242, steps 2 and 3): export, export again, select again: nothing more.
 
 Each synthetic documentation (every question, option and relation of its
 catalog) is exported to the local Wikibase as the export does it: the checks
@@ -15,13 +15,20 @@ first export adds statements to them, as to the portal's, and creates the
 new and Wikidata items.  All documentations share one Wikibase, and some of
 their items: what an earlier one created is on the portal for the next,
 which uses it, as a user does with the preview's "Use this item"
-(:func:`use_portal_items`).  Wikidata and the citation services are answered
+(:func:`use_portal_items`).
+
+Then the exported main items (models, algorithms, workflows) are selected again
+in a new project, as in the interview: MaRDMO fills in their pages from the
+local Wikibase, and exporting that project posts nothing either
+(:func:`select_again`): what the fill-in writes is what the export finds on
+the portal.  Wikidata and the citation services are answered
 from recordings (``e2e_<name>``, after those of the other tests).
 '''
 import copy
 import json
 
 import pytest
+import requests
 from django.test import RequestFactory
 
 from MaRDMO import main
@@ -32,9 +39,18 @@ from MaRDMO.export.duplicates import preview_duplicates, reuse
 from MaRDMO.export.ordering import topological_order
 from MaRDMO.export.store import _progress_store
 from MaRDMO.export.upload import Upload
+from MaRDMO.core.constants import BASE_URI
+from MaRDMO.sources.sparql import query_sparql
+from tests.db.conftest import select
 from tests.db.test_export import imported
 
-from .portal_copies import copy_portal_items
+from .conftest import eventually
+from .portal_copies import catalog_key, copy_portal_items
+
+# The main section of each catalog: (questions key, item type)
+MAIN = {'model': ('model', 'Mathematical Model'), 'algorithm': ('algorithm', 'Algorithm'),
+        'workflow': ('workflow', 'Workflow')}
+NOTHING = {'items': [], 'statements': [], 'aliases': []}
 
 SYNTHETIC = ['synthetic_model', 'synthetic_model_basics', 'synthetic_algorithm', 'synthetic_workflow']
 
@@ -62,6 +78,32 @@ def use_portal_items(documentation):
     for row in report.rows:
         reuse(documentation, row.duplicate, row.portal_label, row.portal_description)
     return len(report.rows)
+
+
+def query_service_is_current():
+    '''Whether the query service has the wiki's latest edit (the fill-in reads through it).'''
+    change = requests.get(get_url('mardi', 'api'), timeout=30, params={
+        'action': 'query', 'list': 'recentchanges', 'rclimit': 1, 'rcprop': 'title|timestamp',
+        'rcnamespace': 120, 'format': 'json'}).json()['query']['recentchanges']
+    if not change:
+        return True
+    qid, edited = change[0]['title'].split(':', 1)[-1], change[0]['timestamp']
+    rows = query_sparql(f'SELECT ?modified WHERE {{ wd:{qid} schema:dateModified ?modified }}',
+                        get_url('mardi', 'sparql'))
+    return bool(rows) and rows[0]['modified']['value'] >= edited
+
+
+def select_again(documentation, project):
+    '''A new project of the catalog with the documentation's main items selected again, as in the interview.'''
+    assert eventually(query_service_is_current, limit=180)
+    qkey, item_type = MAIN[catalog_key(documentation)]
+    again = project(documentation.catalog.uri.rsplit('/', 1)[-1])
+    mains = documentation.values.filter(attribute__uri=f'{BASE_URI}domain/{qkey}/id', set_prefix='',
+                                        external_id__startswith='mardi:').order_by('set_index')
+    for index, value in enumerate(mains):
+        select(again, qkey, item_type, value.external_id, value.text, index)
+    assert mains
+    return again
 
 
 def gate(documentation):
@@ -121,4 +163,9 @@ def test_export_and_export_again(name, project, recorded, headers):
 
     second = gate(documentation)
     assert second.clear, describe(second)
-    assert to_post(second.payload) == {'items': [], 'statements': [], 'aliases': []}
+    assert to_post(second.payload) == NOTHING
+
+    # Selected again in a new project, filled in from the local Wikibase: nothing to export
+    again = gate(select_again(documentation, project))
+    assert again.clear, describe(again)
+    assert to_post(again.payload) == NOTHING

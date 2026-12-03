@@ -19,6 +19,7 @@ import requests
 from MaRDMO.components.publication.worker import IDENTIFIER_PROPERTIES
 from MaRDMO.core.config import get_options, get_properties, get_url
 from MaRDMO.core.markers import MARKER_PROPERTIES, PUBLICATION_MARKERS, SECTION_MARKERS
+from MaRDMO.core.properties import get_mathmoddb
 from MaRDMO.core.values import extract_parts
 from MaRDMO.export.payload.bodies import items_url
 
@@ -30,11 +31,21 @@ def catalog_key(documentation):
 
 
 def portal_items(documentation):
-    '''``{QID of the portal: (text, section of its page or None)}`` of the documentation's portal items.'''
+    '''``{QID of the portal: (text, section of its page or None)}`` of the documentation's portal items.
+
+    A quantity kind's section is ``quantity kind``: its page is in the quantity
+    section, and its answer "quantity or quantity kind" tells (as the export
+    decides its markers).
+    '''
+    kind = get_mathmoddb().get(key='QuantityKind')['url']
+    kinds = set(documentation.values.filter(attribute__uri__endswith='/quantity/is-quantity-or-quantity-kind',
+                                            option__uri=kind).values_list('set_index', flat=True))
     found = {}
     for value in documentation.values.filter(external_id__startswith='mardi:').select_related('attribute'):
         path = value.attribute.uri.split('/domain/', 1)[1]
         section = path.rsplit('/', 1)[0] if path.endswith('/id') and not value.set_prefix else None
+        if section == 'quantity' and value.set_index in kinds:
+            section = 'quantity kind'
         text, known = found.get(value.external_id, (None, None))
         found[value.external_id] = (text or value.text, known or section)
     return found
