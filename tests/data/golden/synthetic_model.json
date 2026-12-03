@@ -6,6 +6,7 @@
  "messages": [],
  "payload": {
   "ALIAS60": {
+   "exists": "true",
    "id": "",
    "payload": {
     "aliases": [

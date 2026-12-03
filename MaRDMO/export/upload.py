@@ -223,8 +223,8 @@ class Upload:
         if key.startswith('Item') and item.get('id'):
             return replace_in_dict(jsons, key, item['id'])
 
-        # No Post, if relation already on Portal
-        if key.startswith('RELATION') and item.get('exists') == 'true':
+        # No Post, if relation or alias already on Portal
+        if key.startswith(('RELATION', 'ALIAS')) and item.get('exists') == 'true':
             return jsons
 
         if self.session is None:

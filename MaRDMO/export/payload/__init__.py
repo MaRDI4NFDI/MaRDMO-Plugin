@@ -250,7 +250,7 @@ class GeneratePayload:
     def final_checks(self, api_url):
         '''Check the finished payload against the portal's rules and the portal itself.
 
-        Runs :meth:`check_existing_relations` and :meth:`validate_identifiers`
+        Runs :meth:`check_existing_relations`, :meth:`check_existing_aliases` and :meth:`validate_identifiers`
         and reports the problems of both at once (#152), so the preview lists
         all of them, not only those of the first check.  The existence check
         comes first: values of statements that are on the portal already are
@@ -267,6 +267,7 @@ class GeneratePayload:
             self.check_existing_relations(api_url)
         except DocumentationProblem as problem:
             problems += problem.args
+        self.check_existing_aliases(api_url)
         try:
             self.validate_identifiers()
         except DocumentationProblem as problem:
@@ -338,6 +339,26 @@ class GeneratePayload:
         # Symbols of formulas: complete a symbol without quantity, stop if it
         # stands for another quantity
         self.check_symbols(api_url, deadline)
+
+    def check_existing_aliases(self, api_url):
+        '''Mark every ALIAS entry whose alias the portal item has already (``exists``).
+
+        Aliases of existing items are posted one by one; one the item has is
+        not posted again, as a statement on the portal is not.  One request
+        per 50 items, only with ALIAS entries.
+
+        Raises:
+            PortalUnavailable: If the aliases cannot be fetched.
+        '''
+        aliases = {key: entry for key, entry in self.state.dictionary.items() if key.startswith('ALIAS')}
+        if not aliases:
+            return
+        subjects = {claims.resolve_item_reference(self.state.dictionary, entry['url'].split('/')[-3])
+                    for entry in aliases.values()}
+        found = claims.fetch_aliases(sorted(s for s in subjects if isinstance(s, str) and claims.QID_RE.match(s)),
+                                     api_url, check_deadline())
+        for entry in aliases.values():
+            entry['exists'] = claims.alias_exists(self.state.dictionary, entry, found)
 
     def _fetch_claims(self, qids, api_url, deadline, what):
         '''Return ``{qid: claims}`` of portal items (:func:`~MaRDMO.export.payload.claims.fetch_claims`).
