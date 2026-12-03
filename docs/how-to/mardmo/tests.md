@@ -333,7 +333,12 @@ query service after a few seconds, so the tests wait for them (`eventually`).
   alias, a publication selected by its DOI), and the export must post
   exactly them, compared by name (labels, MaRDMO's property names); exported
   again, and selected again once more, nothing.  New items' markers are left
-  out of the comparison: the round trip checks them.  The documentations'
+  out of the comparison: the round trip checks them.  Between the first export
+  and the second, someone else edits the first main item
+  (`tests/e2e/foreign.py`: a statement of a property MaRDMO does not know,
+  with a qualifier and a reference; a German label and description; an
+  alias; on a model a *similar to* another model, with a reference); after
+  everything, all of it must be on the Wikibase as they left it.  The documentations'
   MaRDI Portal items are not on the local
   Wikibase: the test creates minimal copies of them from what the
   documentation knows (`tests/e2e/portal_copies.py`), and the documentations
