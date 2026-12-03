@@ -1,4 +1,4 @@
-'''The round trip against a local MaRDI Wikibase (#242, steps 2 and 3): export, export again, select again: nothing more.
+'''The round trip against a local MaRDI Wikibase (#242, steps 2 and 3): export, export again, select again, add.
 
 Each synthetic documentation (every question, option and relation of its
 catalog) is exported to the local Wikibase as the export does it: the checks
@@ -21,7 +21,10 @@ Then the exported main items (models, algorithms, workflows) are selected again
 in a new project, as in the interview: MaRDMO fills in their pages from the
 local Wikibase, and exporting that project posts nothing either
 (:func:`select_again`): what the fill-in writes is what the export finds on
-the portal.  Wikidata and the citation services are answered
+the portal.  What a user adds to it (``tests/e2e/additions.py``: new items,
+relations between existing ones, an alias, a publication by its DOI) is
+exactly what the export posts, by name; afterwards, and selected again once
+more, nothing.  Wikidata and the citation services are answered
 from recordings (``e2e_<name>``, after those of the other tests).
 '''
 import copy
@@ -44,6 +47,7 @@ from MaRDMO.sources.sparql import query_sparql
 from tests.db.conftest import select
 from tests.db.test_export import imported
 
+from .additions import ADDITIONS, in_order, named
 from .conftest import eventually
 from .portal_copies import catalog_key, copy_portal_items
 
@@ -137,6 +141,22 @@ def to_post(payload):
                               if key.startswith('ALIAS') and entry.get('exists') != 'true')}
 
 
+@pytest.fixture(scope='session')
+def by_name(out):
+    ''':func:`~tests.e2e.additions.named` with the local Wikibase's labels and MaRDMO's property names.'''
+    properties = {pid: name for name, pid in json.loads((out / 'properties_local.json').read_text()).items()}
+    labels = {}
+
+    def label_of(qid):
+        if qid not in labels:
+            entity = requests.get(get_url('mardi', 'api'), timeout=30, params={
+                'action': 'wbgetentities', 'ids': qid, 'props': 'labels', 'languages': 'en',
+                'format': 'json'}).json()['entities'][qid]
+            labels[qid] = entity.get('labels', {}).get('en', {}).get('value', qid)
+        return labels[qid]
+    return lambda payload: named(payload, label_of, lambda pid: properties.get(pid, pid))
+
+
 def upload(documentation, found, headers):
     '''Post the payload as the export does; the job's result (``phase``, ``counts``, ``error``).'''
     job = f'mardmo-e2e-{documentation.pk}'
@@ -147,7 +167,7 @@ def upload(documentation, found, headers):
 
 @pytest.mark.django_db
 @pytest.mark.parametrize('name', SYNTHETIC)
-def test_export_and_export_again(name, project, recorded, headers):
+def test_export_and_export_again(name, project, recorded, headers, by_name):
     recorded(f'preview_{name}', f'export_{name}', f'e2e_{name}')
     documentation = imported(project, name)
     assert copy_portal_items(documentation, headers)
@@ -166,6 +186,23 @@ def test_export_and_export_again(name, project, recorded, headers):
     assert to_post(second.payload) == NOTHING
 
     # Selected again in a new project, filled in from the local Wikibase: nothing to export
-    again = gate(select_again(documentation, project))
-    assert again.clear, describe(again)
-    assert to_post(again.payload) == NOTHING
+    again = select_again(documentation, project)
+    found = gate(again)
+    assert found.clear, describe(found)
+    assert to_post(found.payload) == NOTHING
+
+    # Additions to what was selected again: exactly they are exported, then nothing more (step 3b)
+    expected = in_order(ADDITIONS[name](again))
+    added = gate(again)
+    assert added.clear, describe(added)
+    assert by_name(added.payload) == expected
+    result = upload(again, added, headers)
+    assert result['phase'] == 'done', result.get('error')
+    after = gate(again)
+    assert after.clear, describe(after)
+    assert to_post(after.payload) == NOTHING
+
+    # Selected again once more: the additions come back with the fill-in, nothing to export
+    last = gate(select_again(again, project))
+    assert last.clear, describe(last)
+    assert to_post(last.payload) == NOTHING
