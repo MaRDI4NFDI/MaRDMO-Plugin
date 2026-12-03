@@ -160,11 +160,13 @@ def not_publication(entrytype_text):
 
 
 # The class of a Wikidata publication by its Wikidata class (as MaRDI's importer: preprints
-# are scholarly articles); a publication of another class is a "publication"
+# are scholarly articles); a publication of a subclass of one of them has its class (e.g. an
+# academic journal article is a scholarly article), one of another class is a "publication"
 WIKIDATA_CLASSES = {
     'Q13442814': 'scholarly article',
     'Q580922': 'scholarly article',     # preprint
     'Q571': 'book',
+    'Q1711593': 'book',                 # edited volume
     'Q1980247': 'chapter',
     'Q193495': 'monograph',
     'Q23927052': 'conference paper',

@@ -5,8 +5,13 @@ it is only checked that it is a publication.  On the portal, whose classes are
 the ones MaRDI's importer gives (:data:`~MaRDMO.core.markers.PUBLICATION_CLASSES`),
 by its classes; on Wikidata, whose classes are open-ended, by the rule of
 :data:`~MaRDMO.core.searches.PUBLICATION_ROOTS` and
-:data:`~MaRDMO.core.searches.PUBLICATION_EXCLUDED`.  An item without a class
-passes.  The answer is an Entrytype: the publication's class, or
+:data:`~MaRDMO.core.searches.PUBLICATION_EXCLUDED`, and its class by
+:data:`~.types.WIKIDATA_CLASSES`: of its own classes, else of the ones it is
+an instance of a subclass of (an academic journal article is a scholarly
+article).  A portal item of a class MaRDMO does not know (one MaRDI's
+importer brought from Wikidata, without its superclasses) is told by that
+class's Wikidata QID, as a Wikidata item.  An item without a class passes.
+The answer is an Entrytype: the publication's class, or
 ``"not a publication: data set (MaRDI Portal)"``
 (:class:`~.types.NotPublication`).
 '''
@@ -17,25 +22,50 @@ from ...core.config import get_items, get_properties, get_url
 from ...core.markers import PUBLICATION_CLASSES
 from ...core.searches import PUBLICATION_EXCLUDED, PUBLICATION_ROOTS
 from ...sources.sparql import get_sparql_query, query_sparql
-from ...sources.wikidata import wikidata_classes
+from ...sources.wikidata import wikidata_class_reach, wikidata_classes
 from .types import WIKIDATA_CLASSES, NotPublication
 
 logger = logging.getLogger(__name__)
 
 
+# The classes, the more specific first (PUBLICATION_CLASSES, but a doctoral thesis is also a
+# thesis, a "dissertation", on Wikidata)
+SPECIFIC_FIRST = tuple(name for name in PUBLICATION_CLASSES[1:] if name != 'dissertation') + ('dissertation',)
+# The Wikidata classes that give a publication its class
+KINDS = sorted(WIKIDATA_CLASSES)
+
+
 def _most_specific(names):
-    '''The first of *names* in the order of PUBLICATION_CLASSES, *publication* last; *publication* if none.'''
-    return next((name for name in PUBLICATION_CLASSES[1:] if name in names), 'publication')
+    '''The first of *names* in the order of SPECIFIC_FIRST; *publication* if none.'''
+    return next((name for name in SPECIFIC_FIRST if name in names), 'publication')
 
 
-def portal_entrytype(classes):
-    '''The Entrytype of a portal item of *classes* (``{class QID: label}``).'''
+def _wikidata_kind(classes, reached):
+    '''The class of a Wikidata publication: by its own *classes*, else by the classes of *kinds* it *reached*.'''
+    own = {WIKIDATA_CLASSES[qid] for qid in classes if qid in WIKIDATA_CLASSES}
+    return _most_specific(own or {WIKIDATA_CLASSES[qid] for qid in reached if qid in WIKIDATA_CLASSES})
+
+
+def portal_entrytype(classes, wikidata=None, reach=None):
+    '''The Entrytype of a portal item of *classes* (``{class QID: label}``); ``None`` if it cannot be told now.
+
+    A class MaRDMO does not know is told by its Wikidata QID (*wikidata*:
+    ``{class QID: Wikidata QID}``) and what it reaches on Wikidata (*reach*,
+    :func:`~MaRDMO.sources.wikidata.wikidata_class_reach`; ``None`` if that
+    failed).
+    '''
     if not classes:
         return 'publication'
     names = {get_items().get(name): name for name in PUBLICATION_CLASSES}
     own = {names[qid] for qid in classes if qid in names}
     if own:
         return _most_specific(own)
+    mapped = [(wikidata or {}).get(qid) for qid in classes if (wikidata or {}).get(qid)]
+    if mapped and reach is None:
+        return None
+    reached = [reach[qid] for qid in mapped if qid in (reach or {})]
+    if reached and any(entry['root'] for entry in reached) and not any(entry['excluded'] for entry in reached):
+        return _wikidata_kind(mapped, [kind for entry in reached for kind in entry['kinds']])
     return NotPublication(sorted(classes.values(), key=str.lower)[0], 'MaRDI Portal').entrytype
 
 
@@ -44,44 +74,65 @@ def wikidata_entrytype(found):
     if not found['classes']:
         return 'publication'
     if found['root'] and not found['excluded']:
-        return _most_specific({WIKIDATA_CLASSES[qid] for qid in found['classes'] if qid in WIKIDATA_CLASSES})
+        return _wikidata_kind(found['classes'], found.get('kinds', ()))
     return NotPublication(sorted(found['classes'].values(), key=str.lower)[0], 'Wikidata').entrytype
 
 
 def _portal_classes(qids, deadline=None):
-    '''``{QID: {class QID: label}}`` of the portal items *qids*; ``None`` if the query failed.'''
+    '''``({QID: {class QID: label}}, {class QID: its Wikidata QID})`` of the portal items *qids*; ``None`` if the query failed.'''
     query = get_sparql_query('components/publication/queries/classes_mardi.sparql').format(
         ' '.join(f'wd:{qid}' for qid in qids), **get_items(), **get_properties())
     rows = query_sparql(query, get_url('mardi', 'sparql'), strict=True, deadline=deadline)
     if rows is None:
         return None
-    found = defaultdict(dict)
+    found, wikidata = defaultdict(dict), {}
     for row in rows:
         classes = found[row['item']['value'].rsplit('/', 1)[-1]]
         if 'class' in row:
             cls = row['class']['value'].rsplit('/', 1)[-1]
             classes[cls] = row.get('label', {}).get('value') or cls
-    return found
+            if 'wikidata' in row:
+                wikidata[cls] = row['wikidata']['value']
+    return found, wikidata
+
+
+def _portal_entrytypes(qids, deadline):
+    '''``{mardi:QID: Entrytype}`` of the portal items *qids*: those whose class can be told now.'''
+    answer = _portal_classes(qids, deadline)
+    if answer is None:
+        logger.warning('Could not get the classes of the portal publications %s', qids)
+        return {}
+    found, wikidata = answer
+    names = {get_items().get(name) for name in PUBLICATION_CLASSES}
+    # The classes MaRDMO does not know, of the items without one it knows: asked on Wikidata
+    unknown = sorted({wikidata[cls] for qid in qids for cls in found.get(qid, {})
+                      if cls in wikidata and not names & set(found[qid])})
+    reach = wikidata_class_reach(unknown, PUBLICATION_ROOTS, PUBLICATION_EXCLUDED, KINDS, deadline) if unknown else {}
+    entrytypes = {}
+    for qid in qids:
+        entrytype = portal_entrytype(found.get(qid, {}), wikidata, reach)
+        if entrytype is None:
+            logger.warning('Could not tell the class of the portal publication %s on Wikidata', qid)
+        else:
+            entrytypes[f'mardi:{qid}'] = entrytype
+    return entrytypes
 
 
 def publication_entrytypes(ids, deadline=None):
     '''``{ID: Entrytype}`` of the publications *ids* (``mardi:Q1``, ``wikidata:Q2``).
 
     One query per source (*deadline*: a :func:`time.monotonic` value by which
-    they must answer, as a dropdown's).  An ID whose source did not answer is
-    left out: its class cannot be told now.
+    they must answer, as a dropdown's), and Wikidata for the portal classes
+    MaRDMO does not know.  An ID whose class cannot be told now (its source
+    did not answer) is left out.
     '''
     entrytypes = {}
     mardi = sorted({identifier.split(':', 1)[1] for identifier in ids if identifier.startswith('mardi:')})
     wikidata = sorted({identifier.split(':', 1)[1] for identifier in ids if identifier.startswith('wikidata:')})
     if mardi:
-        found = _portal_classes(mardi, deadline)
-        if found is None:
-            logger.warning('Could not get the classes of the portal publications %s', mardi)
-        else:
-            entrytypes.update({f'mardi:{qid}': portal_entrytype(found.get(qid, {})) for qid in mardi})
+        entrytypes.update(_portal_entrytypes(mardi, deadline))
     if wikidata:
-        found = wikidata_classes(wikidata, PUBLICATION_ROOTS, PUBLICATION_EXCLUDED, deadline)
+        found = wikidata_classes(wikidata, PUBLICATION_ROOTS, PUBLICATION_EXCLUDED, KINDS, deadline)
         if found is None:
             logger.warning('Could not get the classes of the Wikidata publications %s', wikidata)
         else:

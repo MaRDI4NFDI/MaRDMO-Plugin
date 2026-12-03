@@ -134,21 +134,33 @@ def query_reached(qids, classes, wikidata=False):
             f'}}')
 
 
-def wikidata_classes(items, roots, excluded, deadline=None):
-    '''The classes of the Wikidata *items*, and whether they reach *roots* or *excluded* (#224).
+def query_superclasses(qids, classes, wikidata=False):
+    '''The query for which of *classes* each of the classes *qids* is, or is a subclass of.'''
+    return (f'SELECT DISTINCT ?item ?reached WHERE {{\n'
+            f'  {_values("item", qids)}\n'
+            f'  {_values("reached", classes)}\n'
+            f'  ?item wdt:P279* ?reached .\n'
+            f'}}')
 
-    ``{QID: {'classes': {class QID: label}, 'root': bool, 'excluded': bool}}``
-    (keyed by QID; *items* may be ``wikidata:`` IDs); ``None`` if QLever and
-    Wikidata's endpoint both failed.  Anything that is not a QID is not asked
-    for.  Two short queries (one with both would take seconds on QLever); the
-    main graph of Wikidata's query service does not have the scholarly
-    articles, which there are items without a class.  Each answer is cached
-    for :data:`CLASS_CHECK_TIMEOUT`.
+
+def wikidata_classes(items, roots, excluded, kinds=(), deadline=None):
+    '''The classes of the Wikidata *items*, and which of *roots*, *excluded* and *kinds* they reach (#224).
+
+    ``{QID: {'classes': {class QID: label}, 'root': bool, 'excluded': bool,
+    'kinds': [the classes of *kinds* reached]}}`` (keyed by QID; *items* may
+    be ``wikidata:`` IDs); ``None`` if QLever and Wikidata's endpoint both
+    failed.  An item reaches a class if it is an instance of it or of one of
+    its subclasses.  Anything that is not a QID is not asked for.  Two short
+    queries (one with both would take seconds on QLever); the main graph of
+    Wikidata's query service does not have the scholarly articles, which
+    there are items without a class.  Each answer is cached for
+    :data:`CLASS_CHECK_TIMEOUT`.
     '''
-    if not all(QID.fullmatch(cls) for cls in [*roots, *excluded]):
-        raise ValueError('roots and excluded must be QIDs')
+    if not all(QID.fullmatch(cls) for cls in [*roots, *excluded, *kinds]):
+        raise ValueError('roots, excluded and kinds must be QIDs')
     qids = [qid for qid in dict.fromkeys(_qid(item) for item in items) if QID.fullmatch(qid)]
-    scope = hashlib.sha1(json.dumps(['publication', sorted(roots), sorted(excluded)]).encode()).hexdigest()
+    scope = hashlib.sha1(json.dumps(['publication', sorted(roots), sorted(excluded),
+                                     sorted(kinds)]).encode()).hexdigest()
     keys = {qid: f'mardmo_classes_{scope}_{qid}' for qid in qids}
     cached = cache.get_many(list(keys.values()))
     known = {qid: cached[key] for qid, key in keys.items() if key in cached}
@@ -156,25 +168,59 @@ def wikidata_classes(items, roots, excluded, deadline=None):
     if unknown:
         own = _rows(unknown, query_item_classes, deadline)
         reached = None if own is None else _rows(
-            unknown, lambda q, wikidata: query_reached(q, sorted({*roots, *excluded}), wikidata), deadline)
+            unknown, lambda q, wikidata: query_reached(q, sorted({*roots, *excluded, *kinds}), wikidata), deadline)
         if reached is None:
             logger.warning('Publication check: QLever and Wikidata failed; the class cannot be told now.')
             return None
-        found = {qid: {'classes': {}, 'root': False, 'excluded': False} for qid in unknown}
+        found = {qid: {'classes': {}, 'root': False, 'excluded': False, 'kinds': []} for qid in unknown}
         for row in own:
             entry = found.get(row['item']['value'].rsplit('/', 1)[-1])
             if entry is not None:
                 cls = row['class']['value'].rsplit('/', 1)[-1]
                 entry['classes'][cls] = row.get('label', {}).get('value') or entry['classes'].get(cls) or cls
-        for row in reached:
-            entry = found.get(row['item']['value'].rsplit('/', 1)[-1])
-            if entry is not None:
-                cls = row['reached']['value'].rsplit('/', 1)[-1]
-                entry['root'] |= cls in roots
-                entry['excluded'] |= cls in excluded
+        for qid, entry in found.items():
+            entry.update(_reach(reached, qid, roots, excluded, kinds))
         cache.set_many({keys[qid]: entry for qid, entry in found.items()}, CLASS_CHECK_TIMEOUT)
         known.update(found)
     return {qid: known[qid] for qid in qids}
+
+
+def wikidata_class_reach(classes, roots, excluded, kinds=(), deadline=None):
+    '''Which of *roots*, *excluded* and *kinds* the Wikidata *classes* are, or are subclasses of.
+
+    ``{QID: {'root': bool, 'excluded': bool, 'kinds': [...]}}``, as
+    :func:`wikidata_classes` for items; ``None`` if QLever and Wikidata's
+    endpoint both failed.  For the classes of portal items that the portal
+    knows only by their Wikidata QID: MaRDI's importer creates a Wikidata
+    class without its superclasses.  Cached for :data:`CLASS_CHECK_TIMEOUT`.
+    '''
+    if not all(QID.fullmatch(cls) for cls in [*roots, *excluded, *kinds]):
+        raise ValueError('roots, excluded and kinds must be QIDs')
+    qids = [qid for qid in dict.fromkeys(_qid(cls) for cls in classes) if QID.fullmatch(qid)]
+    scope = hashlib.sha1(json.dumps(['superclasses', sorted(roots), sorted(excluded),
+                                     sorted(kinds)]).encode()).hexdigest()
+    keys = {qid: f'mardmo_superclasses_{scope}_{qid}' for qid in qids}
+    cached = cache.get_many(list(keys.values()))
+    known = {qid: cached[key] for qid, key in keys.items() if key in cached}
+    unknown = [qid for qid in qids if qid not in known]
+    if unknown:
+        reached = _rows(unknown, lambda q, wikidata: query_superclasses(q, sorted({*roots, *excluded, *kinds}),
+                                                                        wikidata), deadline)
+        if reached is None:
+            logger.warning('Publication check: QLever and Wikidata failed; the class cannot be told now.')
+            return None
+        found = {qid: _reach(reached, qid, roots, excluded, kinds) for qid in unknown}
+        cache.set_many({keys[qid]: entry for qid, entry in found.items()}, CLASS_CHECK_TIMEOUT)
+        known.update(found)
+    return {qid: known[qid] for qid in qids}
+
+
+def _reach(rows, qid, roots, excluded, kinds):
+    '''What the query rows say *qid* reaches: ``{'root', 'excluded', 'kinds'}``.'''
+    reached = {row['reached']['value'].rsplit('/', 1)[-1] for row in rows
+               if row['item']['value'].rsplit('/', 1)[-1] == qid}
+    return {'root': bool(reached & set(roots)), 'excluded': bool(reached & set(excluded)),
+            'kinds': sorted(reached & set(kinds))}
 
 
 def wikidata_matches(items, roots=None, noise=None, deadline=None):
