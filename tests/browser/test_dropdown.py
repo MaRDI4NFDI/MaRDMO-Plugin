@@ -8,6 +8,7 @@ the plain "Label (Description)".  This also fails if RDMO stops rendering
 the options' help as HTML.
 '''
 import pytest
+from playwright.sync_api import TimeoutError as PlaywrightTimeout
 from rdmo.projects.models import Membership
 from rdmo.questions.models import Page
 
@@ -124,6 +125,16 @@ def test_the_description_is_on_a_second_line_and_long_lines_end_inside_the_field
     label_box = value.locator('.mardmo-selected-label').bounding_box()
     description_box = value.locator('.mardmo-selected-description').bounding_box()
     assert description_box['y'] >= label_box['y'] + label_box['height'] - 1
+    # React redraws the field after the layout is in place: wait until its lines have the field's
+    # width (at most 5 s), else the measure below may be of a frame before (a failure once in CI)
+    try:
+        page.wait_for_function('''() => {
+            const field = document.querySelector('.react-select__value-container').getBoundingClientRect();
+            const lines = [...document.querySelectorAll('.react-select__single-value .mardmo-selected-line')];
+            return lines.length > 0 && lines.every(line => line.getBoundingClientRect().right <= field.right + 1);
+        }''', timeout=5000)
+    except PlaywrightTimeout:
+        pass  # the assertions below say what is wrong
     field = page.locator('.react-select__value-container').first.bounding_box()
     for line in value.locator('.mardmo-selected-line').all():
         box = line.bounding_box()
