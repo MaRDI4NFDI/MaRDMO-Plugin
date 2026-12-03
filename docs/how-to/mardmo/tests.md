@@ -324,9 +324,14 @@ query service after a few seconds, so the tests wait for them (`eventually`).
   Wikibase as the export does it (`export.pipeline.run`, then
   `export.upload.Upload.run` with the token, which writes the new IDs into
   the project), then exported again: nothing may be created and every
-  statement must be there.  The documentations' MaRDI Portal items are not on
-  the local Wikibase; they become new items of the documentation first
-  (`as_new`), so the second export exports what MaRDMO created itself.
+  statement must be there.  Then its main items (models, algorithms,
+  workflows) are selected again in a new project, as in the interview: MaRDMO
+  fills in their pages from the local Wikibase, and exporting that project
+  posts nothing either, so what the fill-in writes is what the export finds
+  on the portal.  The documentations' MaRDI Portal items are not on the local
+  Wikibase: the test creates minimal copies of them from what the
+  documentation knows (`tests/e2e/portal_copies.py`), and the documentations
+  use the items earlier ones created, as the preview's "Use this item" does.
 
 Only the local Wikibase is asked; Wikidata and the citation services are
 answered from recordings (`e2e_<name>.json` after those of the other tests;
