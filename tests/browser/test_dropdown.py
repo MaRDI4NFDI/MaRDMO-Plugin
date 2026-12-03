@@ -8,6 +8,7 @@ the plain "Label (Description)".  This also fails if RDMO stops rendering
 the options' help as HTML.
 '''
 import pytest
+from playwright.sync_api import TimeoutError as PlaywrightTimeout
 from rdmo.projects.models import Membership
 from rdmo.questions.models import Page
 
@@ -124,8 +125,40 @@ def test_the_description_is_on_a_second_line_and_long_lines_end_inside_the_field
     label_box = value.locator('.mardmo-selected-label').bounding_box()
     description_box = value.locator('.mardmo-selected-description').bounding_box()
     assert description_box['y'] >= label_box['y'] + label_box['height'] - 1
-    field = page.locator('.react-select__value-container').first.bounding_box()
+    # React redraws the field after the layout is in place: wait until its lines have the field's
+    # width (at most 5 s), else the measure below may be of a frame before (a failure once in CI)
+    try:
+        page.wait_for_function('''() => {
+            const field = document.querySelector('.react-select__value-container').getBoundingClientRect();
+            const lines = [...document.querySelectorAll('.react-select__single-value .mardmo-selected-line')];
+            return lines.length > 0 && lines.every(line => line.getBoundingClientRect().right <= field.right + 1);
+        }''', timeout=5000)
+    except PlaywrightTimeout:
+        pass  # the assertions below say what is wrong
+    # What the layout looks like, in a failure: the boxes from the line to the field's buttons
+    geometry = page.evaluate('''() => {
+        const box = selector => {
+            const element = document.querySelector(selector);
+            if (!element) return null;
+            const rect = element.getBoundingClientRect();
+            return {left: rect.left, right: rect.right, width: rect.width,
+                    scrollWidth: element.scrollWidth, clientWidth: element.clientWidth};
+        };
+        return {lines: [...document.querySelectorAll('.react-select__single-value .mardmo-selected-line')].map(line => {
+                    const rect = line.getBoundingClientRect();
+                    return {left: rect.left, right: rect.right, scrollWidth: line.scrollWidth,
+                            clientWidth: line.clientWidth};
+                }),
+                layout: box('.react-select__single-value .mardmo-selected'),
+                single_value: box('.react-select__single-value'),
+                container: box('.react-select__value-container'),
+                indicators: box('.react-select__indicators'),
+                control: box('.react-select__control')};
+    }''')
+    # Measured by the browser itself (getBoundingClientRect): in CI, Playwright's bounding_box()
+    # gave the lines 40 px more than the browser draws them (the screenshot shows them inside)
+    assert geometry['lines'], geometry
+    for line in geometry['lines']:
+        assert line['right'] <= geometry['container']['right'] + 1, geometry
     for line in value.locator('.mardmo-selected-line').all():
-        box = line.bounding_box()
-        assert box['x'] + box['width'] <= field['x'] + field['width'] + 1
         assert line.evaluate('element => getComputedStyle(element).textOverflow') == 'ellipsis'
