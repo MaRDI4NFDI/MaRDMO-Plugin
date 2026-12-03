@@ -352,6 +352,19 @@ but the local Wikibase (`--allow-hosts`).  A push to a branch named
 hands the recordings over as the artifact `e2e-recordings`: commit them, and
 the pull request finds them all.
 
+Every night (02:30 UTC) the workflow tests `main` and every integration
+branch (`X.Y.Z`) that changed: whose commit, or the commit of its
+questionnaire branch, has no successful nightly run yet.  A successful run
+leaves an entry in the Actions cache (`e2e-nightly-<branch>-<commit>-<questionnaire
+commit>`); GitHub removes entries unused for seven days, so an unchanged
+branch is tested about once a week.  A branch without the end-to-end tests is
+skipped.  At night Wikidata and the citation services are asked for real
+(`RECORD=1`), so a change of their answers shows; the new recordings come as
+the artifact `e2e-recordings-<branch>`.  A schedule runs from the workflow
+file of the default branch only, so the nightly run starts once the workflow
+is on `main`; a push to the branch `feature/e2e-nightly` runs as the nightly
+run does, to try it.
+
 When MaRDMO's vocabulary changes (`MaRDMO/data/properties.json`,
 `items.json`), make the snapshot again (read-only, about six requests to
 the portal); `tests/static/test_local_wikibase.py` fails until then:

@@ -1,10 +1,21 @@
 # End-to-end tests of MaRDMO against a local MaRDI Wikibase (#242): the action
 # .github/actions/local-wikibase starts it and makes it ready, tests/e2e runs against it.
-# Only the local Wikibase is asked; Wikidata and the citation services are answered from
-# recordings (pytest's --allow-hosts). Pull requests to main or an integration branch (as
-# tests.yml), and by hand; the nightly run comes with #242. Pushes to branches named
-# feature/e2e-* record the requests not recorded yet (RECORD=missing) and hand them over as an
-# artifact, to be committed: a pull request then finds them all.
+#
+# - Pull requests to main or an integration branch (as tests.yml), and by hand: only the local
+#   Wikibase is asked; Wikidata and the citation services are answered from recordings
+#   (pytest's --allow-hosts).
+# - Pushes to branches named feature/e2e-*: the requests not recorded yet are sent and recorded
+#   (RECORD=missing) and handed over as an artifact, to be committed: a pull request then finds
+#   them all.
+# - Every night: main and every integration branch (X.Y.Z) whose commit, or the commit of its
+#   questionnaire branch, has no successful nightly run yet. A successful run leaves an entry in
+#   the Actions cache (e2e-nightly-<branch>-<commit>-<questionnaire commit>); GitHub removes
+#   entries unused for 7 days, so an unchanged branch is tested about once a week. At night
+#   Wikidata and the citation services are asked for real (RECORD=1): a change of their answers
+#   shows, and the new recordings come as an artifact. A schedule runs from the workflow file of
+#   the default branch (main) only; a push to the branch feature/e2e-nightly runs as the nightly
+#   run does (to try it). A branch without the end-to-end tests (the action local-wikibase) is
+#   skipped.
 name: End-to-end tests
 
 on:
@@ -12,30 +23,84 @@ on:
     branches: [main, '[0-9]+.[0-9]+.[0-9]+']
   push:
     branches: ['feature/e2e-*']
+  schedule:
+    - cron: '30 2 * * *'
   workflow_dispatch:
 
 concurrency:
-  group: e2e-${{ github.ref }}
+  group: e2e-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
   contents: read
   packages: read
+  actions: read
+
+env:
+  QUESTIONNAIRE_REPOSITORY: https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire
+  NIGHTLY: ${{ github.event_name == 'schedule' || github.ref == 'refs/heads/feature/e2e-nightly' }}
 
 jobs:
+  # What to test: the event's own commit, or at night the branches that changed
+  targets:
+    runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.targets.outputs.targets }}
+    steps:
+      - name: The branches to test
+        id: targets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$NIGHTLY" != true ]; then
+            echo 'targets=[{"ref":"","key":""}]' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          plugin="https://github.com/${{ github.repository }}"
+          targets='[]'
+          for branch in $(git ls-remote --heads "$plugin" | sed 's|.*refs/heads/||' \
+                          | grep -E '^(main|[0-9]+\.[0-9]+\.[0-9]+)$'); do
+            commit=$(git ls-remote --heads "$plugin" "refs/heads/$branch" | cut -f1)
+            questionnaire=$(git ls-remote --heads "$QUESTIONNAIRE_REPOSITORY" "refs/heads/$branch" | cut -f1)
+            [ -n "$questionnaire" ] || questionnaire=$(git ls-remote --heads "$QUESTIONNAIRE_REPOSITORY" refs/heads/main | cut -f1)
+            key="e2e-nightly-$branch-$commit-$questionnaire"
+            if ! gh api "repos/${{ github.repository }}/contents/.github/actions/local-wikibase/action.yml?ref=$commit" \
+                   --silent 2> /dev/null; then
+              echo "$branch: without end-to-end tests"
+            elif [ -n "$(gh cache list --repo "${{ github.repository }}" --key "$key" --json key --jq '.[].key')" ]; then
+              echo "$branch: tested already ($commit, questionnaire $questionnaire)"
+            else
+              echo "$branch: to test ($commit, questionnaire $questionnaire)"
+              targets=$(jq -c --arg ref "$branch" --arg key "$key" '. + [{ref: $ref, key: $key}]' <<< "$targets")
+            fi
+          done
+          echo "targets=$targets" >> "$GITHUB_OUTPUT"
+
   e2e:
+    name: ${{ matrix.target.ref && format('e2e {0}', matrix.target.ref) || 'e2e' }}
+    needs: targets
+    if: needs.targets.outputs.targets != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      # One at a time: each starts a Wikibase of its own
+      max-parallel: 1
+      matrix:
+        target: ${{ fromJSON(needs.targets.outputs.targets) }}
     env:
       MARDMO_E2E: '1'
-      # Pushes to feature/e2e-* branches record what is missing
-      RECORDING: ${{ github.event_name == 'push' }}
+      # Pushes to feature/e2e-* branches record what is missing; the nightly run records everything
+      RECORD: >-
+        ${{ (github.event_name == 'schedule' || github.ref == 'refs/heads/feature/e2e-nightly') && '1'
+        || github.event_name == 'push' && 'missing' || '' }}
       MARDMO_E2E_OUT: ${{ github.workspace }}/e2e-out
       QUESTIONNAIRE: questionnaire/catalog
     steps:
       # The history, to find the integration branch this commit is based on
       - uses: actions/checkout@v7
         with:
+          ref: ${{ matrix.target.ref }}
           fetch-depth: 0
 
       # As tests.yml: the questionnaire branch with the same name as this branch, else the one
@@ -43,16 +108,15 @@ jobs:
       - name: Find the questionnaire branch
         id: questionnaire
         run: |
-          questionnaire=https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire
-          branch="${{ github.head_ref || github.ref_name }}"
+          branch="${{ matrix.target.ref || github.head_ref || github.ref_name }}"
           ref=main
-          if git ls-remote --exit-code --heads "$questionnaire" "$branch" > /dev/null; then
+          if git ls-remote --exit-code --heads "$QUESTIONNAIRE_REPOSITORY" "$branch" > /dev/null; then
             ref="$branch"
           else
             for integration in $(git for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin \
                                  | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$'); do
               if [ "$(git rev-list --count "origin/main..$(git merge-base "origin/$integration" HEAD)")" -gt 0 ] \
-                 && git ls-remote --exit-code --heads "$questionnaire" "$integration" > /dev/null; then
+                 && git ls-remote --exit-code --heads "$QUESTIONNAIRE_REPOSITORY" "$integration" > /dev/null; then
                 ref="$integration"
               fi
             done
@@ -83,19 +147,29 @@ jobs:
           out: ${{ env.MARDMO_E2E_OUT }}
 
       - name: End-to-end tests
-        env:
-          RECORD: ${{ env.RECORDING == 'true' && 'missing' || '' }}
         # Recording reaches Wikidata and the citation services; otherwise only the local Wikibase
         run: >
           pytest tests/e2e --ds=tests.settings_e2e -p no:cacheprovider -v
-          ${{ env.RECORDING == 'true' && '--force-enable-socket' || '--allow-hosts=127.0.0.1,::1' }}
+          ${{ env.RECORD != '' && '--force-enable-socket' || '--allow-hosts=127.0.0.1,::1' }}
 
       - name: The recordings made
-        if: always() && env.RECORDING == 'true'
+        if: always() && env.RECORD != ''
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-recordings
+          name: e2e-recordings${{ matrix.target.ref && format('-{0}', matrix.target.ref) || '' }}
           path: tests/data/recorded/e2e_*.json
+
+      # At night: this branch and questionnaire are tested (see targets)
+      - name: Remember the tested commits
+        if: success() && matrix.target.key != ''
+        run: mkdir -p e2e-nightly && echo "${{ matrix.target.key }}" > e2e-nightly/tested
+
+      - name: Save the entry of the tested commits
+        if: success() && matrix.target.key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: e2e-nightly
+          key: ${{ matrix.target.key }}
 
       - name: Logs of the Wikibase
         if: failure()
