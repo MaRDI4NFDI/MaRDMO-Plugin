@@ -1,0 +1,950 @@
+{
+ "properties": {
+  "CPU": {
+   "label": "CPU",
+   "description": "central processing unit found within the subject item",
+   "datatype": "wikibase-item"
+  },
+  "DOI": {
+   "label": "DOI",
+   "description": "serial code used to uniquely identify digital objects like academic papers (use upper case letters only)",
+   "datatype": "external-id"
+  },
+  "ISSN": {
+   "label": "ISSN",
+   "description": "International Standard Serial Number (print or electronic)",
+   "datatype": "external-id"
+  },
+  "MORwiki ID": {
+   "label": "MORwiki ID",
+   "description": "identifier for an entry in MORwiki, the Model Order Reduction Wiki",
+   "datatype": "external-id"
+  },
+  "MaRDI profile type": {
+   "label": "MaRDI profile type",
+   "description": "defines the types of MaRDI profiles expected to work for this item",
+   "datatype": "wikibase-item"
+  },
+  "ORCID iD": {
+   "label": "ORCID iD",
+   "description": "identifier for a person",
+   "datatype": "external-id"
+  },
+  "QUDT constant ID": {
+   "label": "QUDT constant ID",
+   "description": "identifier for a quantity constant in the QUDT ontology",
+   "datatype": "external-id"
+  },
+  "QUDT quantity kind ID": {
+   "label": "QUDT quantity kind ID",
+   "description": "identifier for a quantity in the QUDT ontology",
+   "datatype": "external-id"
+  },
+  "URL": {
+   "label": "URL",
+   "description": "location of a resource",
+   "datatype": "url"
+  },
+  "Wikidata QID": {
+   "label": "Wikidata QID",
+   "description": "Corresponding QID in Wikidata",
+   "datatype": "external-id"
+  },
+  "approximated by": {
+   "label": "approximated by",
+   "description": "item approximated by another item of the same class",
+   "datatype": "wikibase-item"
+  },
+  "arXiv ID": {
+   "label": "arXiv ID",
+   "description": "identifier of a document in arXiv pre-print archive",
+   "datatype": "external-id"
+  },
+  "assumes": {
+   "label": "assumes",
+   "description": "(qualifier) mathematical assumption under which a statement holds true",
+   "datatype": "wikibase-item"
+  },
+  "author": {
+   "label": "author",
+   "description": "main creator(s) of a written work (use on works, not humans); use P2093 when Wikidata item is unknown or does not exist",
+   "datatype": "wikibase-item"
+  },
+  "author name string": {
+   "label": "author name string",
+   "description": "stores unspecified author or editor name for publications; use if MaRDI item for author (P16) does not exist or is not known. Do not use both.",
+   "datatype": "string"
+  },
+  "comment": {
+   "label": "comment",
+   "description": "",
+   "datatype": "string"
+  },
+  "community": {
+   "label": "community",
+   "description": "The community this item is connected to, e.g. some science framework such as SFB1234, MATH+, MathModDB or MathAlgoDB",
+   "datatype": "wikibase-item"
+  },
+  "contains": {
+   "label": "contains",
+   "description": "item or substance located within this item but not part of it",
+   "datatype": "wikibase-item"
+  },
+  "data size": {
+   "label": "data size",
+   "description": "size of a software, dataset, neural network, or individual file",
+   "datatype": "quantity"
+  },
+  "defining formula": {
+   "label": "defining formula",
+   "description": "mathematical formula representing a theorem or law",
+   "datatype": "math"
+  },
+  "depends on software": {
+   "label": "depends on software",
+   "description": "subject software depends on object software",
+   "datatype": "wikibase-item"
+  },
+  "described at URL": {
+   "label": "described at URL",
+   "description": "item is described at the following URL",
+   "datatype": "url"
+  },
+  "described by source": {
+   "label": "described by source",
+   "description": "work where this item is described, in statistical contexts, a methodological note describing the data",
+   "datatype": "wikibase-item"
+  },
+  "description": {
+   "label": "Description (long)",
+   "description": "long description of an item",
+   "datatype": "string"
+  },
+  "discretized by": {
+   "label": "discretized by",
+   "description": "Discrete models are the discrete analogues of continuous models. In discrete modelling, processes are described by discrete data, i.e., data that could potentially take on only a countable set of values, such as the integers, and which are not infinitely divisible. Thus, discrete modeling yields a computer representable and computable versions of continuous mathematical models.",
+   "datatype": "wikibase-item"
+  },
+  "end time": {
+   "label": "end time",
+   "description": "time an entity ceases to exist or a statement stops being valid",
+   "datatype": "time"
+  },
+  "field of work": {
+   "label": "field of work",
+   "description": "specialization of a person or organization; see P106 for the occupation",
+   "datatype": "wikibase-item"
+  },
+  "file extension": {
+   "label": "file extension",
+   "description": "identifier for a file format (e.g. txt for a text file) used as suffix to the file name. Don't use dot at start.",
+   "datatype": "string"
+  },
+  "has part(s)": {
+   "label": "has part(s)",
+   "description": "part of this subject; inverse property of \"part of\" (P37)",
+   "datatype": "wikibase-item"
+  },
+  "has weak formulation": {
+   "label": "has weak formulation",
+   "description": "denotes the transition from a strong to a weak (variational) formulation of a partial differential equation (PDE)",
+   "datatype": "wikibase-item"
+  },
+  "implemented by": {
+   "label": "implemented by",
+   "description": "links a method (computational or experimental) to the implementing software or instrument",
+   "datatype": "wikibase-item"
+  },
+  "in defining formula": {
+   "label": "in defining formula",
+   "description": "any symbol used in the defining formula (P989)",
+   "datatype": "math"
+  },
+  "input data set": {
+   "label": "input data set",
+   "description": "data set used as input for a process, model, or analysis",
+   "datatype": "wikibase-item"
+  },
+  "instance of": {
+   "label": "instance of",
+   "description": "that class of which this subject is a particular example and member; different from P36 (subclass of); for example: K2 is an instance of mountain; volcano is a subclass of mountain (and an instance of volcanic landform)",
+   "datatype": "wikibase-item"
+  },
+  "issue": {
+   "label": "issue",
+   "description": "issue of a newspaper, a scientific journal or magazine for reference purpose",
+   "datatype": "string"
+  },
+  "language of work or name": {
+   "label": "language of work or name",
+   "description": "language associated with this creative work (such as books, shows, songs, broadcasts or websites) or a name (for persons use \"native language\" (P103) and \"languages spoken, written or signed\" (P1412))",
+   "datatype": "wikibase-item"
+  },
+  "linearized by": {
+   "label": "linearized by",
+   "description": "A property that states that a formulation is linearized (exact or approximate) by another formulation",
+   "datatype": "wikibase-item"
+  },
+  "mandates": {
+   "label": "mandates",
+   "description": "action or status required or requested by a motion",
+   "datatype": "wikibase-item"
+  },
+  "manifestation of": {
+   "label": "manifestation of",
+   "description": "inherent and characteristic embodiment of a given concept",
+   "datatype": "wikibase-item"
+  },
+  "modelled by": {
+   "label": "modelled by",
+   "description": "indicates that a specific research problem is addressed or represented by a particular mathematical model",
+   "datatype": "wikibase-item"
+  },
+  "nondimensionalized by": {
+   "label": "nondimensionalized by",
+   "description": "Partial or full removal of physical dimensions from a quantity or a formulation",
+   "datatype": "wikibase-item"
+  },
+  "number of compute nodes": {
+   "label": "number of compute nodes",
+   "description": "number of compute nodes in a computing system",
+   "datatype": "quantity"
+  },
+  "number of processor cores": {
+   "label": "number of processor cores",
+   "description": "number of independent actual processing units (*not* threads)",
+   "datatype": "quantity"
+  },
+  "number of records": {
+   "label": "number of records",
+   "description": "number of values of an identifier or records in a catalog",
+   "datatype": "quantity"
+  },
+  "object has role": {
+   "label": "object has role",
+   "description": "(qualifier) role or generic identity of the value of a statement (\"object\") in the context of that statement; for the role of the item the statement is on (\"subject\"), use P635",
+   "datatype": "wikibase-item"
+  },
+  "output data set": {
+   "label": "output data set",
+   "description": "data set produced as the result of a process, model, or analysis",
+   "datatype": "wikibase-item"
+  },
+  "page(s)": {
+   "label": "page(s)",
+   "description": "page number of source referenced for statement. Note \"column(s)\" (P3903) and \"folio(s)\" (P7416) for other numbering systems",
+   "datatype": "string"
+  },
+  "platform": {
+   "label": "platform",
+   "description": "platform for which a work was developed or released, or the specific platform version of a software product",
+   "datatype": "wikibase-item"
+  },
+  "problem statement": {
+   "label": "problem statement",
+   "description": "description of the issue or challenge that the subject is designed to address",
+   "datatype": "string"
+  },
+  "programmed in": {
+   "label": "programmed in",
+   "description": "the programming language(s) in which the software is developed",
+   "datatype": "wikibase-item"
+  },
+  "publication date": {
+   "label": "publication date",
+   "description": "date or point in time when a work was first published or released",
+   "datatype": "time"
+  },
+  "published in": {
+   "label": "published in",
+   "description": "larger work that a given work was published in, like a book, journal or music album",
+   "datatype": "wikibase-item"
+  },
+  "quantity_property": {
+   "label": "quantity",
+   "description": "number of instances of this subject in the universe of the subject (the actual number of instances in Wikidata may be lower or higher)",
+   "datatype": "quantity"
+  },
+  "similar to": {
+   "label": "similar to",
+   "description": "property describing that two items are similar",
+   "datatype": "wikibase-item"
+  },
+  "solved by": {
+   "label": "solved by",
+   "description": "person that solved a scientific question",
+   "datatype": "wikibase-item"
+  },
+  "source code repository URL": {
+   "label": "source code repository",
+   "description": "public source code repository",
+   "datatype": "url"
+  },
+  "specialized by": {
+   "label": "specialized by",
+   "description": "form of abstraction whereby common properties of specific instances are formulated as special cases of other instance",
+   "datatype": "wikibase-item"
+  },
+  "subclass of": {
+   "label": "subclass of",
+   "description": "this item is a subclass (subset) of that item; all instances of this item are instances of that item; different from P31 (instance of), e.g.: volcano is a subclass of mountain (and an instance of volcanic landform); K2 is an instance of mountain",
+   "datatype": "wikibase-item"
+  },
+  "swMath work ID": {
+   "label": "swMATH work ID",
+   "description": "identifier of information service for mathematical software",
+   "datatype": "external-id"
+  },
+  "symbol represents": {
+   "label": "symbol represents",
+   "description": "qualifier for \"in defining formula\" (P983) which indicates the quantity or operator represented by a symbol in the \"defining formula\" (P989)",
+   "datatype": "wikibase-item"
+  },
+  "tested by": {
+   "label": "tested by",
+   "description": "software that performs testing or validation on this benchmark",
+   "datatype": "wikibase-item"
+  },
+  "title": {
+   "label": "title",
+   "description": "published name of a work, such as a newspaper article, a literary work, piece of music, a website, or a performance work",
+   "datatype": "monolingualtext"
+  },
+  "used by": {
+   "label": "used by",
+   "description": "item or concept that makes use of the subject (use sub-properties when appropriate)",
+   "datatype": "wikibase-item"
+  },
+  "uses": {
+   "label": "uses",
+   "description": "item or concept used by the subject or in the operation (see also instrument [P1303] and armament [P520])",
+   "datatype": "wikibase-item"
+  },
+  "volume": {
+   "label": "volume",
+   "description": "volume of a book or music release in a collection/series or a published collection of journal issues in a serial publication",
+   "datatype": "string"
+  },
+  "zbMATH DE Number": {
+   "label": "zbMATH DE Number",
+   "description": "zbMATH DE number",
+   "datatype": "external-id"
+  },
+  "zbMATH Open document ID": {
+   "label": "zbMATH Open document ID",
+   "description": "identifier in the zbMATH database",
+   "datatype": "external-id"
+  },
+  "zbMATH author ID": {
+   "label": "zbMATH author ID",
+   "description": "identifier of a person in the Zentralblatt MATH database",
+   "datatype": "external-id"
+  }
+ },
+ "items": {
+  "CPU model": {
+   "label": "CPU model",
+   "description": "central processing unit design of which all instances are produced to similar specifications"
+  },
+  "MaRDI algorithm profile": {
+   "label": "MaRDI algorithm profile",
+   "description": "type of MaRDI profile"
+  },
+  "MaRDI data set profile": {
+   "label": "MaRDI dataset profile",
+   "description": "type of MaRDI profile"
+  },
+  "MaRDI formula profile": {
+   "label": "MaRDI formula profile",
+   "description": "type of MaRDI profile"
+  },
+  "MaRDI journal profile": {
+   "label": "MaRDI journal profile",
+   "description": "type of MaRDI profile"
+  },
+  "MaRDI model profile": {
+   "label": "MaRDI model profile",
+   "description": "type of MaRDI profile"
+  },
+  "MaRDI person profile": {
+   "label": "MaRDI person profile",
+   "description": "type of MaRDI profile"
+  },
+  "MaRDI publication profile": {
+   "label": "MaRDI publication profile",
+   "description": "type of MaRDI profile"
+  },
+  "MaRDI quantity profile": {
+   "label": "MaRDI quantity profile",
+   "description": "type of MaRDI profile"
+  },
+  "MaRDI research field profile": {
+   "label": "MaRDI academic discipline profile",
+   "description": "type of MaRDI profile"
+  },
+  "MaRDI research problem profile": {
+   "label": "MaRDI research problem profile",
+   "description": "type of MaRDI profile"
+  },
+  "MaRDI software profile": {
+   "label": "MaRDI software profile",
+   "description": "type of MaRDI profile"
+  },
+  "MaRDI task profile": {
+   "label": "MaRDI task profile",
+   "description": "type of MaRDI profile"
+  },
+  "MaRDI workflow profile": {
+   "label": "MaRDI workflow profile",
+   "description": "type of MaRDI profile"
+  },
+  "MathAlgoDB": {
+   "label": "MathAlgoDB",
+   "description": "Ontology and knowledge graph of mathematical algorithms, developed and maintained by task area 2 of MaRDI"
+  },
+  "MathModDB": {
+   "label": "MathModDB",
+   "description": "Ontology and knowledge graph of mathematical models, developed and maintained by task area 4 of MaRDI"
+  },
+  "academic discipline": {
+   "label": "academic discipline",
+   "description": "academic field of study or profession"
+  },
+  "algorithm": {
+   "label": "algorithm",
+   "description": "sequence of instructions to perform a task"
+  },
+  "algorithmic task": {
+   "label": "algorithmic task",
+   "description": "standard mathematical problem to be solved by algorithms"
+  },
+  "analysis": {
+   "label": "analysis",
+   "description": "process of applying analytical methods to existing data of a specific type, breaking a complex topic or substance into smaller parts in order to gain a better understanding of it"
+  },
+  "analytical solution": {
+   "label": "analytical solution",
+   "description": "solution to a mathematical problem as a closed-form expression"
+  },
+  "application": {
+   "label": "application",
+   "description": "software program or group of programs designed for end-users"
+  },
+  "benchmark": {
+   "label": "benchmark",
+   "description": "test to measure the performance of a computer system or component"
+  },
+  "binary data": {
+   "label": "binary data",
+   "description": "data whose unit can take on only two possible states, traditionally labeled as 0 and 1 in accordance with the binary numeral system and Boolean algebra."
+  },
+  "book": {
+   "label": "book",
+   "description": "medium for recording information (words or images) typically on bound pages or more abstractly in electronic or audio form"
+  },
+  "boundary condition": {
+   "label": "boundary condition",
+   "description": "prescribed state of one or multiple variables of a system during its evolution"
+  },
+  "chapter": {
+   "label": "chapter",
+   "description": "section of a work, most commonly a book"
+  },
+  "chemical constant": {
+   "label": "chemical constant",
+   "description": "chemical quantity that is generally believed to be both universal in nature and constant in time"
+  },
+  "computational domain": {
+   "label": "computational domain",
+   "description": "domain inside which a (ordinary or partial) differential equation is solved"
+  },
+  "computational task": {
+   "label": "computational task",
+   "description": "specific computational task associated with a mathematical model. Tasks can differ from each other by the choice of given quantities (input), unknown quantities (output), parameters or constants as well as initial, final or boundary conditions"
+  },
+  "computer hardware": {
+   "label": "computer hardware",
+   "description": "physical components of a computer"
+  },
+  "conference paper": {
+   "label": "conference paper",
+   "description": "document published as part of the proceedings of an academic conference"
+  },
+  "constant": {
+   "label": "constant",
+   "description": "mathematical concept; value which cannot be changed or does not change during a process"
+  },
+  "constraint": {
+   "label": "constraint",
+   "description": "restriction on the freedom of movement of a mechanical system"
+  },
+  "continuous-space equation": {
+   "label": "continuous-space formula",
+   "description": "(mathematical) formula where the spatial variable takes a continuous set of values"
+  },
+  "continuous-space model": {
+   "label": "continuous-space model",
+   "description": "mathematical model where the spatial variable(s) take(s) a continuous set of values"
+  },
+  "continuous-space quantity": {
+   "label": "continuous-space quantity",
+   "description": "mathematical quantity where the spatial variable takes a continuous set of values"
+  },
+  "continuous-space quantity kind": {
+   "label": "continuous-space quantity kind",
+   "description": "quantity kind defined over a spatial variable taking values from a continuous domain"
+  },
+  "continuous-space task": {
+   "label": "continuous-space task",
+   "description": "computational task defined over a spatial variable taking values from a continuous domain"
+  },
+  "continuous-time equation": {
+   "label": "continuous-time formula",
+   "description": "(mathematical) formula where the time takes a continuous set of values"
+  },
+  "continuous-time model": {
+   "label": "continuous-time model",
+   "description": "dynamic model where the time takes a continuous set of values"
+  },
+  "continuous-time quantity": {
+   "label": "continuous-time quantity",
+   "description": "quantity where the temporal variable takes a continuous set of values"
+  },
+  "continuous-time quantity kind": {
+   "label": "continuous-time quantity kind",
+   "description": "quantity kind defined over a temporal variable taking values from a continuous domain"
+  },
+  "continuous-time task": {
+   "label": "continuous-time task",
+   "description": "computational task defined over a temporal variable taking values from a continuous domain"
+  },
+  "coupling condition": {
+   "label": "coupling condition",
+   "description": "mathematical formulation, i.e., typically an equation, serving to model the interaction of two or more (sub-)systems that are interacting with each other"
+  },
+  "cross-platform irreproducible research workflow": {
+   "label": "cross-platform irreproducible research workflow",
+   "description": "research workflow not ensuring reproducibility across different platforms, i.e., varying experimental devices or computational environments"
+  },
+  "cross-platform reproducible research workflow": {
+   "label": "cross-platform reproducible research workflow",
+   "description": "research workflow ensuring reproducibility across different platforms, i.e., varying experimental devices or computational environments"
+  },
+  "data publishing": {
+   "label": "data publishing",
+   "description": "act of making research datasets available, often a large quantity at one time"
+  },
+  "data set": {
+   "label": "data set",
+   "description": "collection of data"
+  },
+  "definition": {
+   "label": "definition",
+   "description": "statement of the meaning of a word or phrase"
+  },
+  "deterministic equation": {
+   "label": "deterministic formula",
+   "description": "(mathematical) formula that accurately produces a definite output"
+  },
+  "deterministic model": {
+   "label": "deterministic model",
+   "description": "mathematical model that accurately predicts certain characteristics or properties of a system or process"
+  },
+  "deterministic quantity": {
+   "label": "deterministic quantity",
+   "description": "quantity whose behavior is fully determined"
+  },
+  "deterministic quantity kind": {
+   "label": "deterministic quantity kind",
+   "description": "quantity kind whose behavior is fully determined"
+  },
+  "dimensional equation": {
+   "label": "dimensional formula",
+   "description": "(mathematical) formula in which quantities retain their units or dimensions"
+  },
+  "dimensional model": {
+   "label": "dimensional model",
+   "description": "mathematical model in which quantities retain their units or dimensions"
+  },
+  "dimensional quantity": {
+   "label": "dimensional quantity",
+   "description": "quantity with unit or dimension"
+  },
+  "dimensional quantity kind": {
+   "label": "dimensional quantity kind",
+   "description": "quantity kind with unit or dimension"
+  },
+  "dimensionless equation": {
+   "label": "dimensionless formula",
+   "description": "(mathematical) formula in which all quantities are nondimensionalized by a suitable substitution of variables"
+  },
+  "dimensionless model": {
+   "label": "dimensionless model",
+   "description": "mathematical model in which all expressions are nondimensionalized by a suitable substitution of variables"
+  },
+  "dimensionless quantity": {
+   "label": "dimensionless quantity",
+   "description": "quantity with no physical dimension"
+  },
+  "dimensionless quantity kind": {
+   "label": "dimensionless quantity kind",
+   "description": "quantity kind with no physical dimension"
+  },
+  "discrete-space equation": {
+   "label": "discrete-space formula",
+   "description": "(mathematical) formula where the spatial variable takes a continuous set of values"
+  },
+  "discrete-space model": {
+   "label": "discrete-space model",
+   "description": "mathematical model where the spatial variable takes a continuous set of values"
+  },
+  "discrete-space quantity": {
+   "label": "discrete-space quantity",
+   "description": "dynamic quantity where the spatial variable takes a continuous set of values"
+  },
+  "discrete-space quantity kind": {
+   "label": "discrete-space quantity kind",
+   "description": "quantity kind defined over a spatial variable taking values from a discrete domain"
+  },
+  "discrete-space task": {
+   "label": "discrete-space task",
+   "description": "computational task defined over a spatial variable taking values from a discrete domain"
+  },
+  "discrete-time equation": {
+   "label": "discrete-time formula",
+   "description": "(mathematical) formula where the time takes distinct values"
+  },
+  "discrete-time model": {
+   "label": "discrete-time model",
+   "description": "dynamic model where the time takes distinct values"
+  },
+  "discrete-time quantity": {
+   "label": "discrete-time quantity",
+   "description": "quantity defined over a temporal variable taking values from a discrete domain"
+  },
+  "discrete-time quantity kind": {
+   "label": "discrete-time quantity kind",
+   "description": "quantity kind defined over a temporal variable taking values from a discrete domain"
+  },
+  "discrete-time task": {
+   "label": "discrete-time task",
+   "description": "computational task defined over a temporal variable taking values from a discrete domain"
+  },
+  "dissertation": {
+   "label": "dissertation",
+   "description": "written document submitted in order to obtain an academic degree; e.g. doctoral thesis, habilitation, etc"
+  },
+  "doctoral thesis": {
+   "label": "doctoral thesis",
+   "description": "document submitted in support of candidature for a doctorate"
+  },
+  "documentation": {
+   "label": "documentation",
+   "description": "any communicable material that is used to describe, explain or instruct regarding some attributes of an object, system or procedure"
+  },
+  "dynamic equation": {
+   "label": "dynamic formula",
+   "description": "(mathematical) formula that describes the time-evolution of a system"
+  },
+  "dynamic model": {
+   "label": "dynamic model",
+   "description": "mathematical model that describes the time-evolution of a system"
+  },
+  "dynamic quantity": {
+   "label": "dynamic quantity",
+   "description": "mathematical quantity that describes the time-evolution of a system"
+  },
+  "dynamic quantity kind": {
+   "label": "dynamic quantity kind",
+   "description": "quantity kind whose value changes over time or with the evolution of a system"
+  },
+  "english": {
+   "label": "English",
+   "description": "West Germanic language"
+  },
+  "final condition": {
+   "label": "final condition",
+   "description": "state of one or multiple variables of a system at the end of an evolution"
+  },
+  "formula": {
+   "label": "formula",
+   "description": "equation using mathematical or scientific notation"
+  },
+  "gigabyte": {
+   "label": "gigabyte",
+   "description": "unit of digital information equal to one billion bytes or 1,000 megabytes"
+  },
+  "governing equation": {
+   "label": "governing equation",
+   "description": "equations describing behavior of a model"
+  },
+  "human": {
+   "label": "human",
+   "description": "common name of Homo sapiens, unique extant species of the genus Homo, from embryo to adult"
+  },
+  "initial condition": {
+   "label": "initial condition",
+   "description": "parameter in differential equations and dynamical systems"
+  },
+  "input": {
+   "label": "input",
+   "description": "in computing, input of a program or process, i.e. a command or signal from outer sources"
+  },
+  "integro-differential equation": {
+   "label": "integro-differential equation",
+   "description": "equation involving both integrals and derivatives of a function"
+  },
+  "invention": {
+   "label": "invention",
+   "description": "unique or novel device, method, composition or process"
+  },
+  "kilobyte": {
+   "label": "kilobyte",
+   "description": "unit of digital information equal to one thousand bytes"
+  },
+  "kind of quantity": {
+   "label": "quantity kind",
+   "description": "commonality of comparable quantities"
+  },
+  "linear equation": {
+   "label": "linear formula",
+   "description": "(mathematical) formula that does not involve powers or products of variables"
+  },
+  "linear model": {
+   "label": "linear model",
+   "description": "type of statistical model"
+  },
+  "linear task": {
+   "label": "linear task",
+   "description": "computational task based on a linear (mathematical) model"
+  },
+  "mathematical constant": {
+   "label": "mathematical constant",
+   "description": "special, usually real number, that is interesting or significant in some way"
+  },
+  "mathematical model": {
+   "label": "mathematical model",
+   "description": "description of a system using mathematical concepts and language"
+  },
+  "mathematically irreproducible research workflow": {
+   "label": "mathematically irreproducible research workflow",
+   "description": "research workflow that does not allow an exact reproduction of all numerical results"
+  },
+  "mathematically reproducible research workflow": {
+   "label": "mathematically reproducible research workflow",
+   "description": "research workflow that allows an exact reproduction of all numerical results"
+  },
+  "megabyte": {
+   "label": "megabyte",
+   "description": "unit of digital information equal to one million bytes or 1,000 kilobytes"
+  },
+  "method": {
+   "label": "method",
+   "description": "planned path to reaching an objective"
+  },
+  "monograph": {
+   "label": "monograph",
+   "description": "specialist work of writing on a single subject or an aspect of a subject"
+  },
+  "nonlinear equation": {
+   "label": "nonlinear formula",
+   "description": "In mathematics and science, a formula in which the change of the output is not proportional to the change of the input"
+  },
+  "nonlinear model": {
+   "label": "nonlinear model",
+   "description": ""
+  },
+  "nonlinear task": {
+   "label": "nonlinear task",
+   "description": "computational task based on a nonlinear (mathematical) model"
+  },
+  "objective function": {
+   "label": "objective function",
+   "description": "in mathematical optimization, a function (to be optimized) representing the desirability (or undesirability) of each outcome"
+  },
+  "open data": {
+   "label": "open data",
+   "description": "data that is openly accessible and usable to others"
+  },
+  "ordinary differential equation": {
+   "label": "ordinary differential equation",
+   "description": "differential equation containing one or more functions of one independent variable and its derivatives"
+  },
+  "original platform irreproducible research workflow": {
+   "label": "original platform irreproducible research workflow",
+   "description": "research workflow not ensuring reproducibility within the original platform, i.e., the specific experimental device or computational environment used during its development"
+  },
+  "original platform reproducible research workflow": {
+   "label": "original platform reproducible research workflow",
+   "description": "research workflow ensuring reproducibility within the original platform, i.e., the specific experimental device or computational environment used during its development"
+  },
+  "output": {
+   "label": "output",
+   "description": "in computing, output of a program or process"
+  },
+  "parameter": {
+   "label": "parameter",
+   "description": "auxiliary variable or arbitrary constant that characterizes a system or specifies a mathematical function among a family of functions"
+  },
+  "partial differential equation": {
+   "label": "partial differential equation",
+   "description": "differential equation that contains unknown multivariable functions and their partial derivatives"
+  },
+  "physical constant": {
+   "label": "physical constant",
+   "description": "physical quantity that is generally believed to be both universal in nature and constant in time"
+  },
+  "poster": {
+   "label": "poster",
+   "description": "type of graphical image created to promote something or as a decoration"
+  },
+  "preprint": {
+   "label": "preprint",
+   "description": "version of a scholarly or scientific paper that precedes publication in a peer-reviewed scholarly or scientific journal"
+  },
+  "presentation": {
+   "label": "presentation",
+   "description": "process of presenting a topic to an audience"
+  },
+  "probabilistic equation": {
+   "label": "probabilistic formula",
+   "description": "(mathematical) formula in which one or more of the terms is a stochastic process resulting in a solution which is also a stochastic process"
+  },
+  "probabilistic model": {
+   "label": "probabilistic model",
+   "description": "mathematical model in which one or more of the equations are stochastic, thus modeling stochastic processes"
+  },
+  "probabilistic quantity": {
+   "label": "stochastic quantity",
+   "description": "quantity whose value is subject to random fluctuations"
+  },
+  "probabilistic quantity kind": {
+   "label": "probabilistic quantity kind",
+   "description": "quantity kind whose value is subject to random fluctuations"
+  },
+  "proceedings": {
+   "label": "proceedings",
+   "description": "collection of scholarly papers published in the context of an academic conference"
+  },
+  "process step": {
+   "label": "processing step",
+   "description": "specific step within a larger process"
+  },
+  "programming language": {
+   "label": "programming language",
+   "description": "language for communicating instructions to a machine"
+  },
+  "proprietary information": {
+   "label": "proprietary information",
+   "description": "information category"
+  },
+  "publication": {
+   "label": "publication",
+   "description": "content made available to the general public"
+  },
+  "quantity": {
+   "label": "quantity",
+   "description": "property that exists in a range of magnitudes or multitudes; property that can exist as a magnitude or multitude"
+  },
+  "report": {
+   "label": "report",
+   "description": "informational, formal, and detailed text"
+  },
+  "research data archiving": {
+   "label": "research data archiving",
+   "description": "long-term storage of scholarly research data"
+  },
+  "research problem": {
+   "label": "research problem",
+   "description": "knowledge gap addressable by research"
+  },
+  "research tool": {
+   "label": "research tool",
+   "description": "A tool in any form, not limited to but including physical and digital objects, for implementing research methods"
+  },
+  "research workflow": {
+   "label": "research workflow",
+   "description": "set of steps performed as part of research activities"
+  },
+  "result irreproducible research workflow": {
+   "label": "result irreproducible research workflow",
+   "description": "research workflow that does not ensure the same (qualitative) result, as differences in numerical precision or variations in the underlying computations may affect the outcome"
+  },
+  "result reproducible research workflow": {
+   "label": "result reproducible research workflow",
+   "description": "research workflow that ensures the same (qualitative) result, regardless differences in numerical precision or minor variations in the underlying computations"
+  },
+  "review": {
+   "label": "review",
+   "description": "evaluation of a publication, service, company, piece of hardware, event, exhibition, or performance"
+  },
+  "runtime irreproducible research workflow": {
+   "label": "runtime irreproducible research workflow",
+   "description": "research workflow that does not allow a reproduction in the same runtime"
+  },
+  "runtime reproducible research workflow": {
+   "label": "runtime reproducible research workflow",
+   "description": "research workflow that allows a reproduction in the same runtime"
+  },
+  "scholarly article": {
+   "label": "scholarly article",
+   "description": "article in an academic publication, usually peer reviewed"
+  },
+  "scientific journal": {
+   "label": "scientific journal",
+   "description": "periodical journal publishing scientific research"
+  },
+  "software": {
+   "label": "software",
+   "description": "non-tangible executable component of a computer"
+  },
+  "static equation": {
+   "label": "static formula",
+   "description": "(mathematical) formula that describes a time-independent system"
+  },
+  "static model": {
+   "label": "static model",
+   "description": "mathematical model that describes a time-independent system"
+  },
+  "static quantity": {
+   "label": "static quantity",
+   "description": "mathematical quantity that describes a time-independent system"
+  },
+  "static quantity kind": {
+   "label": "static quantity kind",
+   "description": "quantity kind whose value does not change over time or with the evolution of a system"
+  },
+  "stochastic differential equation": {
+   "label": "stochastic differential equation",
+   "description": "differential equations involving stochastic processes"
+  },
+  "strong formulation": {
+   "label": "strong formulation",
+   "description": "mathematical concept: strong formulation of a PDE"
+  },
+  "study": {
+   "label": "science project",
+   "description": "project of one or more scientists, or of an organization in a scientific field"
+  },
+  "terabyte": {
+   "label": "terabyte",
+   "description": "unit of digital information equal to one trillion bytes or 1,000 gigabytes"
+  },
+  "text data": {
+   "label": "text data",
+   "description": ""
+  },
+  "transferable research workflow": {
+   "label": "transferable research workflow",
+   "description": "research workflow designed to be transferable to different conditions, parameters, models, etc"
+  },
+  "use": {
+   "label": "use",
+   "description": "use of a resource to perform a task"
+  },
+  "weak formulation": {
+   "label": "weak formulation",
+   "description": "mathematical concept permitting the transfer of concepts of linear algebra to solve problems such as PDEs"
+  }
+ }
+}

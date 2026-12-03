@@ -101,7 +101,9 @@ lower it to make a pull request pass.  Locally:
 `coverage run -m pytest && coverage report`.
 
 Besides, `live-check.yml` checks the MaRDI Portal and Wikidata every night
-(see [Live check](#live-check-does-the-portal-still-answer-as-recorded)).
+(see [Live check](#live-check-does-the-portal-still-answer-as-recorded)), and
+`e2e-local-wikibase.yml` runs the end-to-end tests against a local MaRDI
+Wikibase (see [End-to-end tests](#end-to-end-tests-a-local-mardi-wikibase)).
 
 ## The layers: when lint-imports fails
 
@@ -291,6 +293,48 @@ LIVE=1 pytest tests/live --force-enable-socket
 Scheduled workflows run on the default branch only; GitHub turns the
 schedule off after 60 days without commits (it says so by email), and a run
 started by hand ("Run workflow") turns it on again.
+
+## End-to-end tests: a local MaRDI Wikibase
+
+The other tests replay recorded answers; the end-to-end tests (`tests/e2e`,
+#242) run MaRDMO against a real MaRDI Wikibase that CI starts for them
+(`.github/workflows/e2e-local-wikibase.yml`).  The action
+`.github/actions/local-wikibase` starts the Wikibase stack of MaRDI's
+`portal-compose` (its dev setup, at a pinned commit, public images only) and
+makes it ready with `tools/local_wikibase/bootstrap.py`:
+
+- the search indices, with a higher field limit than MaRDI's 5000, which a
+  new index exceeds;
+- an owner-only OAuth 2 consumer with `client_credentials` and its token,
+  so the tests edit as the export does, without the browser;
+- MaRDMO's vocabulary, created from `tests/data/local_wikibase/vocabulary.json`
+  (labels, descriptions, datatypes as on the MaRDI Portal); the local IDs as
+  `items_local.json` and `properties_local.json`;
+- a job runner, which keeps the search index up to date;
+- the query service's prefixes for the local concept URI, so MaRDMO's
+  queries with bare `wd:` and `wdt:` work.
+
+`tests/settings_e2e.py` points MaRDMO to the local Wikibase: its API, query
+service, TeX check and vocabulary.  The tests only reach the local
+Wikibase (`--allow-hosts`); nothing is sent to the MaRDI Portal.  New items
+are found by the search and the query service after a few seconds, so the
+tests wait for them (`eventually`).
+
+When MaRDMO's vocabulary changes (`MaRDMO/data/properties.json`,
+`items.json`), make the snapshot again (read-only, about six requests to
+the portal); `tests/static/test_local_wikibase.py` fails until then:
+
+```bash
+python -m tools.local_wikibase.snapshot
+```
+
+The workflow runs by hand and on pushes to its branch.  The tests are
+skipped without `MARDMO_E2E=1`; to run them against a Wikibase of your own
+(started as the action does):
+
+```bash
+MARDMO_E2E=1 MARDMO_E2E_OUT=<dir> pytest tests/e2e --ds=tests.settings_e2e --allow-hosts=127.0.0.1,::1
+```
 
 ## Browser tests: pages in a real browser
 
