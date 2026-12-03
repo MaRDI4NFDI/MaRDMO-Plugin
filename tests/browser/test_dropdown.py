@@ -135,7 +135,6 @@ def test_the_description_is_on_a_second_line_and_long_lines_end_inside_the_field
         }''', timeout=5000)
     except PlaywrightTimeout:
         pass  # the assertions below say what is wrong
-    field = page.locator('.react-select__value-container').first.bounding_box()
     # What the layout looks like, in a failure: the boxes from the line to the field's buttons
     geometry = page.evaluate('''() => {
         const box = selector => {
@@ -156,7 +155,10 @@ def test_the_description_is_on_a_second_line_and_long_lines_end_inside_the_field
                 indicators: box('.react-select__indicators'),
                 control: box('.react-select__control')};
     }''')
+    # Measured by the browser itself (getBoundingClientRect): in CI, Playwright's bounding_box()
+    # gave the lines 40 px more than the browser draws them (the screenshot shows them inside)
+    assert geometry['lines'], geometry
+    for line in geometry['lines']:
+        assert line['right'] <= geometry['container']['right'] + 1, geometry
     for line in value.locator('.mardmo-selected-line').all():
-        box = line.bounding_box()
-        assert box['x'] + box['width'] <= field['x'] + field['width'] + 1, geometry
         assert line.evaluate('element => getComputedStyle(element).textOverflow') == 'ellipsis'
