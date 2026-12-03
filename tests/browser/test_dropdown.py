@@ -136,7 +136,27 @@ def test_the_description_is_on_a_second_line_and_long_lines_end_inside_the_field
     except PlaywrightTimeout:
         pass  # the assertions below say what is wrong
     field = page.locator('.react-select__value-container').first.bounding_box()
+    # What the layout looks like, in a failure: the boxes from the line to the field's buttons
+    geometry = page.evaluate('''() => {
+        const box = selector => {
+            const element = document.querySelector(selector);
+            if (!element) return null;
+            const rect = element.getBoundingClientRect();
+            return {left: rect.left, right: rect.right, width: rect.width,
+                    scrollWidth: element.scrollWidth, clientWidth: element.clientWidth};
+        };
+        return {lines: [...document.querySelectorAll('.react-select__single-value .mardmo-selected-line')].map(line => {
+                    const rect = line.getBoundingClientRect();
+                    return {left: rect.left, right: rect.right, scrollWidth: line.scrollWidth,
+                            clientWidth: line.clientWidth};
+                }),
+                layout: box('.react-select__single-value .mardmo-selected'),
+                single_value: box('.react-select__single-value'),
+                container: box('.react-select__value-container'),
+                indicators: box('.react-select__indicators'),
+                control: box('.react-select__control')};
+    }''')
     for line in value.locator('.mardmo-selected-line').all():
         box = line.bounding_box()
-        assert box['x'] + box['width'] <= field['x'] + field['width'] + 1
+        assert box['x'] + box['width'] <= field['x'] + field['width'] + 1, geometry
         assert line.evaluate('element => getComputedStyle(element).textOverflow') == 'ellipsis'
