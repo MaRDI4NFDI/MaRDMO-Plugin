@@ -430,6 +430,10 @@ matching RDMO project Values in place:
   of the item carries these IDs (`user_ids`); only its `payload` is sent.
 - **New publications** (selected by their DOI): their ID question gets the new item, as
   for the other user-defined items.
+- **Authors and journals of publications**: their ID is the text of the
+  publication's citation data (`publication/author/id`, `publication/journal/id`);
+  it becomes `mardi:<QID>` too, so exporting the documentation again does not
+  create them again.
 
 After the catalog update, a success page is rendered showing the exported data in
 two switchable views.
