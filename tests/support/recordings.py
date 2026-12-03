@@ -12,6 +12,8 @@ Recording only reads; it is for new tests or when the portal data changed.
 ``RECORD=missing`` (with ``--force-enable-socket``) replays and sends only
 the requests a recording does not have, adding them to it: for a change
 that asks a little more, without recording everything again.
+Requests to the hosts of *live* (e.g. a local Wikibase of the end-to-end
+tests, #242) are always sent for real and never recorded.
 A request is found again by method, URL, parameters and body; the order of
 the items in a SPARQL ``VALUES`` block and in ``ids=Q1|Q2`` does not count,
 because MaRDMO collects them in sets.  A recording holds the requests of all
@@ -24,6 +26,7 @@ import re
 import threading
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import requests
 from requests.structures import CaseInsensitiveDict
@@ -84,7 +87,12 @@ def load(names):
     return answers
 
 
-def replay(monkeypatch, names, missing):
+def is_live(url, live):
+    '''Whether *url* goes to one of the hosts *live*, which are asked for real.'''
+    return bool(live) and urlsplit(url).hostname in live
+
+
+def replay(monkeypatch, names, missing, live=()):
     '''Answer every request from the recordings tests/data/recorded/<name>.json of *names*.
 
     A request that is not recorded raises an error and is added to
@@ -97,6 +105,8 @@ def replay(monkeypatch, names, missing):
     lock = threading.Lock()
 
     def request(session, method, url, params=None, data=None, **kwargs):
+        if is_live(url, live):
+            return REAL_REQUEST(session, method, url, params=params, data=data, **kwargs)
         request_key = key(method, url, params, data)
         entry = answers.get(request_key)
         if entry is None and add:
@@ -122,7 +132,7 @@ def replay(monkeypatch, names, missing):
     monkeypatch.setattr(requests.Session, 'request', request)
 
 
-def record(monkeypatch, names):
+def record(monkeypatch, names, live=()):
     '''Send every request for real and collect it; :func:`save` writes the file of the last name.
 
     Requests already in the other recordings of *names* are not stored again.
@@ -132,6 +142,8 @@ def record(monkeypatch, names):
     entries, lock = {}, threading.Lock()
 
     def request(session, method, url, params=None, data=None, **kwargs):
+        if is_live(url, live):
+            return REAL_REQUEST(session, method, url, params=params, data=data, **kwargs)
         time.sleep(PAUSE)
         response = REAL_REQUEST(session, method, url, params=params, data=data, **kwargs)
         if response.status_code in TRANSIENT:
