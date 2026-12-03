@@ -315,10 +315,26 @@ makes it ready with `tools/local_wikibase/bootstrap.py`:
   queries with bare `wd:` and `wdt:` work.
 
 `tests/settings_e2e.py` points MaRDMO to the local Wikibase: its API, query
-service, TeX check and vocabulary.  The tests only reach the local
-Wikibase (`--allow-hosts`); nothing is sent to the MaRDI Portal.  New items
-are found by the search and the query service after a few seconds, so the
-tests wait for them (`eventually`).
+service, TeX check and vocabulary.  New items are found by the search and the
+query service after a few seconds, so the tests wait for them (`eventually`).
+
+- `test_local_wikibase.py`: a publication created as the export creates
+  items, found by its DOI, label and class.
+- `test_round_trip.py`: each synthetic documentation exported to the local
+  Wikibase as the export does it (`export.pipeline.run`, then
+  `export.upload.Upload.run` with the token, which writes the new IDs into
+  the project), then exported again: nothing may be created and every
+  statement must be there.  The documentations' MaRDI Portal items are not on
+  the local Wikibase; they become new items of the documentation first
+  (`as_new`), so the second export exports what MaRDMO created itself.
+
+Only the local Wikibase is asked; Wikidata and the citation services are
+answered from recordings (`e2e_<name>.json` after those of the other tests;
+the live check sends their requests for real).  Pull requests reach nothing
+but the local Wikibase (`--allow-hosts`).  A push to a branch named
+`feature/e2e-*` records the requests not recorded yet (`RECORD=missing`) and
+hands the recordings over as the artifact `e2e-recordings`: commit them, and
+the pull request finds them all.
 
 When MaRDMO's vocabulary changes (`MaRDMO/data/properties.json`,
 `items.json`), make the snapshot again (read-only, about six requests to

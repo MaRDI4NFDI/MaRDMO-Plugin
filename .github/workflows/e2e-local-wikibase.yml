@@ -1,12 +1,17 @@
 # End-to-end tests of MaRDMO against a local MaRDI Wikibase (#242): the action
 # .github/actions/local-wikibase starts it and makes it ready, tests/e2e runs against it.
-# Nothing is sent to the MaRDI Portal (pytest's --allow-hosts). Pull requests to main or an
-# integration branch (as tests.yml), and by hand; the nightly run comes with #242.
+# Only the local Wikibase is asked; Wikidata and the citation services are answered from
+# recordings (pytest's --allow-hosts). Pull requests to main or an integration branch (as
+# tests.yml), and by hand; the nightly run comes with #242. Pushes to branches named
+# feature/e2e-* record the requests not recorded yet (RECORD=missing) and hand them over as an
+# artifact, to be committed: a pull request then finds them all.
 name: End-to-end tests
 
 on:
   pull_request:
     branches: [main, '[0-9]+.[0-9]+.[0-9]+']
+  push:
+    branches: ['feature/e2e-*']
   workflow_dispatch:
 
 concurrency:
@@ -23,9 +28,43 @@ jobs:
     timeout-minutes: 60
     env:
       MARDMO_E2E: '1'
+      # Pushes to feature/e2e-* branches record what is missing
+      RECORDING: ${{ github.event_name == 'push' }}
       MARDMO_E2E_OUT: ${{ github.workspace }}/e2e-out
+      QUESTIONNAIRE: questionnaire/catalog
     steps:
+      # The history, to find the integration branch this commit is based on
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # As tests.yml: the questionnaire branch with the same name as this branch, else the one
+      # of the integration branch (e.g. 0.8.0) this branch shares commits with, else main
+      - name: Find the questionnaire branch
+        id: questionnaire
+        run: |
+          questionnaire=https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire
+          branch="${{ github.head_ref || github.ref_name }}"
+          ref=main
+          if git ls-remote --exit-code --heads "$questionnaire" "$branch" > /dev/null; then
+            ref="$branch"
+          else
+            for integration in $(git for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin \
+                                 | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$'); do
+              if [ "$(git rev-list --count "origin/main..$(git merge-base "origin/$integration" HEAD)")" -gt 0 ] \
+                 && git ls-remote --exit-code --heads "$questionnaire" "$integration" > /dev/null; then
+                ref="$integration"
+              fi
+            done
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the questionnaire (${{ steps.questionnaire.outputs.ref }})
+        uses: actions/checkout@v7
+        with:
+          repository: MaRDI4NFDI/MaRDMO-Questionnaire
+          ref: ${{ steps.questionnaire.outputs.ref }}
+          path: questionnaire
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -44,7 +83,19 @@ jobs:
           out: ${{ env.MARDMO_E2E_OUT }}
 
       - name: End-to-end tests
-        run: pytest tests/e2e --ds=tests.settings_e2e --allow-hosts=127.0.0.1,::1 -p no:cacheprovider -v
+        env:
+          RECORD: ${{ env.RECORDING == 'true' && 'missing' || '' }}
+        # Recording reaches Wikidata and the citation services; otherwise only the local Wikibase
+        run: >
+          pytest tests/e2e --ds=tests.settings_e2e -p no:cacheprovider -v
+          ${{ env.RECORDING == 'true' && '--force-enable-socket' || '--allow-hosts=127.0.0.1,::1' }}
+
+      - name: The recordings made
+        if: always() && env.RECORDING == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-recordings
+          path: tests/data/recorded/e2e_*.json
 
       - name: Logs of the Wikibase
         if: failure()

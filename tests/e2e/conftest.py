@@ -43,3 +43,29 @@ def eventually(check, limit=90, pause=3):
         if result or time.monotonic() - start > limit:
             return result
         time.sleep(pause)
+
+
+# --- The round trip: the test database with the questionnaire, recordings for everything else
+
+from tests.db.conftest import django_db_setup, project  # noqa: E402,F401  (the questionnaire, imported once)
+from tests.support.recordings import record, replay  # noqa: E402
+
+# The local Wikibase is always asked for real; Wikidata and the citation services are answered
+# from recordings (the nightly live check sends those requests for real)
+LOCAL = ('localhost', '127.0.0.1')
+
+
+@pytest.fixture
+def recorded(monkeypatch):
+    '''Answers of everything but the local Wikibase from the recordings *names* (``RECORD=missing`` adds new ones).'''
+    saves, missing = [], []
+
+    def use(*names):
+        if os.environ.get('RECORD') == '1':
+            saves.append(record(monkeypatch, names, live=LOCAL))
+        else:
+            replay(monkeypatch, names, missing, live=LOCAL)
+    yield use
+    for save in saves:
+        save()
+    assert not missing, f'requests not recorded: {missing}'
