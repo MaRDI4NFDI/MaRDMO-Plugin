@@ -109,6 +109,11 @@ def test_a_portal_class_mardmo_does_not_know_is_told_on_wikidata(reach, expected
     assert portal_entrytype(UNKNOWN, {'Q57007': 'Q18918145'}, reach) == expected
 
 
+def test_the_zenodo_importers_information_resource_is_a_publication():
+    # The Zenodo importer's class for the Zenodo types it does not map (thesis, conference paper, ...; #225)
+    assert portal_entrytype({'Q158756': 'information resource'}, {'Q158756': 'Q37866906'}, None) == 'publication'
+
+
 def test_a_portal_class_without_wikidata_qid_is_not_a_publication():
     assert portal_entrytype(UNKNOWN, {}, {}) == 'not a publication: academic journal article (MaRDI Portal)'
 

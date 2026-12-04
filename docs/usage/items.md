@@ -189,12 +189,16 @@ its prefix,
 - `doi:` and the DOI (`doi:10.1007/BF01386390`),
 - `arxiv:` and the arXiv ID (`arxiv:2301.01234`, old style `arxiv:math/0601001`),
 - `zbmath:` and its Zbl number (`zbmath:1406.35106`) or its zbMATH DE number
-  (`zbmath:7000289`).
+  (`zbmath:7000289`),
+- `zenodo:` and the number of its Zenodo record (`zenodo:10720944`); that is
+  the same as its DOI `doi:10.5281/zenodo.10720944`.
 
 A pasted link after the prefix works too (`https://doi.org/…`,
-`https://arxiv.org/abs/…`, `https://zbmath.org/…`), and so do `arXiv:`, a
+`https://arxiv.org/abs/…`, `https://zbmath.org/…`, `https://zenodo.org/records/…`), and so do `arXiv:`, a
 version (`v2`) or `Zbl` in front of the number: MaRDMO keeps the identifier
-only.  An arXiv DOI (`doi:10.48550/arXiv.…`) is the arXiv ID.  The dropdown
+only.  An arXiv DOI (`doi:10.48550/arXiv.…`) is the arXiv ID.  On Zenodo
+every version of a record has a DOI of its own: any of them finds the
+publication on the MaRDI Portal.  The dropdown
 offers
 
 - the publication of the MaRDI Portal, if the portal has the identifier;

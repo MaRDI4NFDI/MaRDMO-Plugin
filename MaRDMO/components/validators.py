@@ -235,18 +235,29 @@ def zbmath_problem(number):
     return gettext('zbMATH number must be a Zbl number (e.g. 1406.35106) or a zbMATH DE number (e.g. 7000289)')
 
 
+def zenodo_problem(record):
+    '''Return what is wrong with a Zenodo record ID, or ``None`` if it is valid (a number, #225).'''
+    record = (record or '').strip()
+    if not record or record.isdigit():
+        return None
+    return gettext(_IDENTIFIER_FORMS['zenodo'])
+
+
 # What is wrong with each identifier of a publication, and its name in messages
-_IDENTIFIER_PROBLEMS = {'doi': doi_problem, 'arxiv': arxiv_problem, 'zbmath': zbmath_problem}
-IDENTIFIER_NAMES = {'doi': N_('DOI'), 'arxiv': N_('arXiv ID'), 'zbmath': N_('zbMATH number')}
+_IDENTIFIER_PROBLEMS = {'doi': doi_problem, 'arxiv': arxiv_problem, 'zbmath': zbmath_problem,
+                        'zenodo': zenodo_problem}
+IDENTIFIER_NAMES = {'doi': N_('DOI'), 'arxiv': N_('arXiv ID'), 'zbmath': N_('zbMATH number'),
+                    'zenodo': N_('Zenodo record ID')}
 _IDENTIFIER_FORMS = {
     'doi': N_('DOI must have the form 10.XXXX/suffix (e.g. 10.1000/xyz123)'),
     'arxiv': N_('arXiv ID must have the form YYMM.NNNNN (e.g. 2301.01234) or archive/YYMMNNN (e.g. math/0601001)'),
     'zbmath': N_('zbMATH number must be a Zbl number (e.g. 1406.35106) or a zbMATH DE number (e.g. 7000289)'),
+    'zenodo': N_('Zenodo record ID must be a number (e.g. 10720944)'),
 }
 
 
 def identifier_problem(scheme, identifier):
-    '''Return what is wrong with the identifier of a publication (*scheme* ``doi``, ``arxiv``, ``zbmath``), or ``None``.
+    '''Return what is wrong with the identifier of a publication (*scheme* ``doi``, ``arxiv``, ``zbmath``, ``zenodo``), or ``None``.
 
     Missing is wrong too: the form it must have.
     '''

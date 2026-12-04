@@ -23,6 +23,29 @@
   }
  },
  {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"50\"], [\"srnamespace\", \"120\"], [\"srprop\", \"\"], [\"srsearch\", \"P227=10688674|haswbstatement:P27=10.5281/ZENODO.10688674\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":1},\"search\":[{\"ns\":120,\"title\":\"Item:Q6483241\",\"pageid\":13979396}]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P27=10.5281/ZENODO.10688674|P227=10688674",
+    "srnamespace": 120,
+    "srlimit": 50,
+    "srprop": "",
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
   "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"50\"], [\"srnamespace\", \"120\"], [\"srprop\", \"\"], [\"srsearch\", \"P27=10.6028/JRES.049.044|P27=10.9999/MARDMO.TESTS.OTHER|haswbstatement:P27=10.21105/JOSS.02404\"]], null]",
   "url": "https://portal.mardi4nfdi.de/w/api.php",
   "status": 200,
@@ -239,6 +262,27 @@
     "props": "claims|labels|descriptions",
     "languages": "en",
     "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q6483241\"], [\"languages\", \"en\"], [\"props\", \"claims|descriptions|labels\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"entities\":{\"Q6483241\":{\"type\":\"item\",\"id\":\"Q6483241\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"MATH+ Manual for publication to Zenodo\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"Presentation published at Zenodo repository.\"}},\"claims\":{\"P31\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P31\",\"hash\":\"3332f4a59a836e33517c9067f2da1825567f5ce2\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":56867,\"id\":\"Q56867\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q6483241$8D9E2F4A-C34D-41C9-97F6-50B0B55AF031\",\"rank\":\"normal\"}],\"P28\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P28\",\"hash\":\"2b4f8179f4c5af9d5e23c2be86ce4f3fdf855100\",\"datavalue\":{\"value\":{\"time\":\"+2024-03-01T00:00:00Z\",\"timezone\":0,\"before\":0,\"after\":0,\"precision\":11,\"calendarmodel\":\"http://www.wikidata.org/entity/Q1985727\"},\"type\":\"time\"},\"datatype\":\"time\"},\"type\":\"statement\",\"id\":\"Q6483241$9E24435F-F715-4E4C-B3D0-4E3860121E1D\",\"rank\":\"normal\"}],\"P16\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P16\",\"hash\":\"40db90b64e493f0a0aede5bb558f7adf9fa36c77\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":482723,\"id\":\"Q482723\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q6483241$939D1BA3-96BC-4016-8F0C-DF2EBD8C88CB\",\"rank\":\"normal\"},{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P16\",\"hash\":\"5e9c8a888b0b11da8e3e756525a9935f8bb3bb2f\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":6483240,\"id\":\"Q6483240\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q6483241$1F04AF3F-6347-42AD-AE08-10D046C86CB4\",\"rank\":\"normal\"}],\"P227\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P227\",\"hash\":\"109145be05562e4900db6937b80e71b50031426e\",\"datavalue\":{\"value\":\"10732189\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"qualifiers\":{\"P131\":[{\"snaktype\":\"value\",\"property\":\"P131\",\"hash\":\"df74d11a891e1291dc7e7a65661947d14fc4b52a\",\"datavalue\":{\"value\":\"v4\",\"type\":\"string\"},\"datatype\":\"string\"}],\"P28\":[{\"snaktype\":\"value\",\"property\":\"P28\",\"hash\":\"2b4f8179f4c5af9d5e23c2be86ce4f3fdf855100\",\"datavalue\":{\"value\":{\"time\":\"+2024-03-01T00:00:00Z\",\"timezone\":0,\"before\":0,\"after\":0,\"precision\":11,\"calendarmodel\":\"http://www.wikidata.org/entity/Q1985727\"},\"type\":\"time\"},\"datatype\":\"time\"}]},\"qualifiers-order\":[\"P131\",\"P28\"],\"id\":\"Q6483241$C7E3F5F9-D68A-4049-8765-D3D3E4BC6250\",\"rank\":\"normal\"},{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P227\",\"hash\":\"26fceb74f86d79a872cdded0f790851cd8fc2489\",\"datavalue\":{\"value\":\"10691585\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"qualifiers\":{\"P131\":[{\"snaktype\":\"value\",\"property\":\"P131\",\"hash\":\"087acf05c0f02089e708017daeb25de33a4d8d91\",\"datavalue\":{\"value\":\"v3\",\"type\":\"string\"},\"datatype\":\"string\"}],\"P28\":[{\"snaktype\":\"value\",\"property\":\"P28\",\"hash\":\"8fd84ee8881824d9e9dcf2377dce91542d18a65b\",\"datavalue\":{\"value\":{\"time\":\"+2024-02-22T00:00:00Z\",\"timezone\":0,\"before\":0,\"after\":0,\"precision\":11,\"calendarmodel\":\"http://www.wikidata.org/entity/Q1985727\"},\"type\":\"time\"},\"datatype\":\"time\"}]},\"qualifiers-order\":[\"P131\",\"P28\"],\"id\":\"Q6483241$3749E995-59FD-4452-A8AF-E78D257CC738\",\"rank\":\"normal\"},{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P227\",\"hash\":\"3e7c8de575adc9a863b7eab1d4b56d08670c3606\",\"datavalue\":{\"value\":\"10688674\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"qualifiers\":{\"P131\":[{\"snaktype\":\"value\",\"property\":\"P131\",\"hash\":\"68a22d16ccd279ad10ec1219bf199c78af1707a7\",\"datavalue\":{\"value\":\"v2\",\"type\":\"string\"},\"datatype\":\"string\"}],\"P28\":[{\"snaktype\":\"value\",\"property\":\"P28\",\"hash\":\"53360f7ab3681474b85d2627dbbaf9766814842d\",\"datavalue\":{\"value\":{\"time\":\"+2024-02-21T00:00:00Z\",\"timezone\":0,\"before\":0,\"after\":0,\"precision\":11,\"calendarmodel\":\"http://www.wikidata.org/entity/Q1985727\"},\"type\":\"time\"},\"datatype\":\"time\"}]},\"qualifiers-order\":[\"P131\",\"P28\"],\"id\":\"Q6483241$E1F5CEB8-714D-45E2-ACB9-2C9ABD980657\",\"rank\":\"normal\"},{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P227\",\"hash\":\"81f072d3464252a8e768a724228c4b725b1b52d5\",\"datavalue\":{\"value\":\"10684542\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"qualifiers\":{\"P131\":[{\"snaktype\":\"value\",\"property\":\"P131\",\"hash\":\"1186aad0e7c5d3ffe84c9bf60552f2cc61574ea6\",\"datavalue\":{\"value\":\"v1\",\"type\":\"string\"},\"datatype\":\"string\"}],\"P28\":[{\"snaktype\":\"value\",\"property\":\"P28\",\"hash\":\"784010021c88b1a18d10951655f679e8f8b60223\",\"datavalue\":{\"value\":{\"time\":\"+2024-02-20T00:00:00Z\",\"timezone\":0,\"before\":0,\"after\":0,\"precision\":11,\"calendarmodel\":\"http://www.wikidata.org/entity/Q1985727\"},\"type\":\"time\"},\"datatype\":\"time\"}]},\"qualifiers-order\":[\"P131\",\"P28\"],\"id\":\"Q6483241$FABFC4A0-F85D-4707-94F1-FD6783E52F36\",\"rank\":\"normal\"}],\"P163\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P163\",\"hash\":\"45fcd4163b5f33e6e8c784f5522d7246c0a1a61e\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":57056,\"id\":\"Q57056\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q6483241$3E3E506A-CEFD-4A3E-B0E8-A5EF760A9B23\",\"rank\":\"normal\"}],\"P1495\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P1495\",\"hash\":\"bbdf578617f96324bb308be03f073a3be3a8129d\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":6038427,\"id\":\"Q6038427\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q6483241$15841031-1788-4B02-BB80-D0C823266EAC\",\"rank\":\"normal\"}],\"P1459\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P1459\",\"hash\":\"71b8b70fd027f37b3b5bc011dd18f89a674e01f5\",\"datavalue\":{\"value\":\"This is the manual for publications of research output to the MATH+ Zenodo Community. It is intended as guideline for all MATH+ Members.\",\"type\":\"string\"},\"datatype\":\"string\"},\"type\":\"statement\",\"id\":\"Q6483241$161F49F6-9654-40CD-A4E2-783883216DA1\",\"rank\":\"normal\"}],\"P27\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P27\",\"hash\":\"92fb4ca1cb5b80982e23c31c0e501c5b7f3f3ac5\",\"datavalue\":{\"value\":\"10.5281/ZENODO.10684541\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"id\":\"Q6483241$EE12DE87-7096-472C-B0B5-B8069E472906\",\"rank\":\"normal\"}]}}},\"success\":1}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "wbgetentities",
+    "props": "claims|labels|descriptions",
+    "format": "json",
+    "languages": "en",
+    "ids": "Q6483241"
    },
    "data": null,
    "headers": {

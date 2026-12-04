@@ -192,7 +192,7 @@ def _by_identifier(documented, waits, deadline):
 
 # How an identifier names a publication in its description (#183)
 IDENTIFIER_LABELS = {'DOI': 'DOI', 'arXiv ID': 'arXiv ID', 'zbMATH DE Number': 'zbMATH DE number',
-                     'zbMATH Open document ID': 'Zbl'}
+                     'zbMATH Open document ID': 'Zbl', 'Zenodo ID': 'Zenodo record'}
 
 
 def identifier_label(identifier):
@@ -201,7 +201,8 @@ def identifier_label(identifier):
 
 
 # The scheme of each identifier, by the name of its property
-_SCHEMES = {'DOI': 'doi', 'arXiv ID': 'arxiv', 'zbMATH DE Number': 'zbmath', 'zbMATH Open document ID': 'zbmath'}
+_SCHEMES = {'DOI': 'doi', 'arXiv ID': 'arxiv', 'zbMATH DE Number': 'zbmath', 'zbMATH Open document ID': 'zbmath',
+            'Zenodo ID': 'zenodo'}
 
 
 def identifier_name(identifier):

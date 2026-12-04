@@ -42,7 +42,7 @@ rule serves all three places.
 | Data properties | No mutually exclusive pair (e.g. *linear* and *nonlinear*) | Same |
 | QUDT IDs | Starts with an uppercase letter, then letters, `_` or `-` | At least two characters |
 | DOIs (references, documentation, data set publication) | A beginning of `10.NNNN/suffix`; links (`https://doi.org/…`) are rejected | Complete `10.NNNN/suffix` (sub-prefixes such as `10.1000.10/` allowed) |
-| Publications (selected by their identifier, `doi:10.…`, `arxiv:…`, `zbmath:…`; #158, #219) | A complete `10.NNNN/suffix` after `doi:`, an arXiv ID (`YYMM.NNNNN`, `archive/YYMMNNN`) after `arxiv:`, a Zbl, JFM or DE number after `zbmath:` (a pasted link is reduced to the identifier); portal and Wikidata publications are not checked | Every identifier complete and valid (also those the sources added) |
+| Publications (selected by their identifier, `doi:10.…`, `arxiv:…`, `zbmath:…`, `zenodo:…`; #158, #219, #225) | A complete `10.NNNN/suffix` after `doi:`, an arXiv ID (`YYMM.NNNNN`, `archive/YYMMNNN`) after `arxiv:`, a Zbl, JFM or DE number after `zbmath:`, a record number after `zenodo:` (a pasted link is reduced to the identifier); portal and Wikidata publications are not checked | Every identifier complete and valid (also those the sources added) |
 | URLs (references, documentation) | No spaces or forbidden characters, a beginning of an allowed scheme, at most 500 characters | Additionally: an allowed scheme and a domain such as `example.org` |
 | swMATH IDs | Digits only; links are rejected | Same |
 | Archival year | Up to four digits | Exactly four digits |

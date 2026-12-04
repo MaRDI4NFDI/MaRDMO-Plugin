@@ -195,7 +195,9 @@ or a qualifier (`GeneratePayload._portal_form`), whatever the user typed or a so
 returned; the answers in the project keep their text, and a DOI the portal has in
 lowercase is left as it is.  A new publication gets every identifier it has (#219):
 its DOI, its arXiv ID (an arXiv paper always, bare: no version, no prefix) and its
-zbMATH numbers (DE number P1451, Zbl number P225).  One whose citation has no title
+zbMATH numbers (DE number P1451, Zbl number P225); a Zenodo DOI also its record ID as
+"Zenodo ID" (P227, #225), as MaRDI's Zenodo importer gives it, and the duplicate check
+finds the importer's item by it (see [Publications](publication.md#identifiers)).  One whose citation has no title
 gets no label, only its description with its identifier.
 
 - **`unique_items()`** deduplicates all entities referenced across the questionnaire.

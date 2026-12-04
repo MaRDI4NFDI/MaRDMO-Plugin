@@ -44,6 +44,14 @@ from MaRDMO.core.ids import (
     ('ZBMATH: 7000289', ('zbmath', '7000289')),
     # zbMATH shows a document without Zbl number with its DE number and zeros
     ('zbmath:Zbl 08060438', ('zbmath', '8060438')),
+    # A Zenodo record is its DOI (#225); from a link or its DOI too
+    ('zenodo:10720944', ('doi', '10.5281/zenodo.10720944')),
+    ('Zenodo: 10720944 ', ('doi', '10.5281/zenodo.10720944')),
+    ('zenodo:https://zenodo.org/records/10720944', ('doi', '10.5281/zenodo.10720944')),
+    ('zenodo:zenodo.org/record/10720944/', ('doi', '10.5281/zenodo.10720944')),
+    ('zenodo:https://zenodo.org/doi/10.5281/zenodo.10720944', ('doi', '10.5281/zenodo.10720944')),
+    ('zenodo:10.5281/zenodo.10720944', ('doi', '10.5281/zenodo.10720944')),
+    ('zenodo:poster', ('zenodo', 'poster')),
     ('arxiv:', ('arxiv', '')),
     ('2301.01234', None),
     ('biorxiv:10.1101/2020.01.01.000001', None),
@@ -103,6 +111,9 @@ def test_other_ids_are_no_new_publications(external_id):
     ('zbmath', '1234567890', 'zbMATH number must be'),
     ('doi', '10.1000/xyz123', None),
     ('doi', '11.1000/x', 'DOI must have the form'),
+    ('zenodo', '10720944', None),
+    ('zenodo', 'poster', 'Zenodo record ID must be a number'),
+    ('zenodo', '', 'Zenodo record ID must be a number'),
 ])
 def test_what_is_wrong_with_an_identifier(scheme, identifier, problem):
     found = identifier_problem(scheme, identifier)
@@ -117,6 +128,8 @@ def test_what_is_wrong_with_an_identifier(scheme, identifier, problem):
     ('zbmath:1332.6005', 'Invalid zbMATH number: zbMATH number must be'),
     ('doi:11.1000/x', 'Invalid DOI: DOI must have the form'),
     ('zbmath:', 'Invalid zbMATH number'),
+    ('zenodo:10720944', None),
+    ('zenodo:poster', 'Invalid Zenodo record ID: Zenodo record ID must be a number'),
     # A publication of the MaRDI Portal or Wikidata: its label
     ('A note on two problems in connexion with graphs (scientific article)', None),
 ])

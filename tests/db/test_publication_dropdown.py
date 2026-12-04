@@ -1,7 +1,7 @@
 '''The publication dropdown: a publication is selected by its identifier (#158).
 
 The user types the identifier with its prefix (``doi:10.…``; ``arxiv:…``
-and ``zbmath:…``, #219); a title finds nothing.  A publication on the MaRDI Portal is offered as the
+and ``zbmath:…``, #219; ``zenodo:…``, #225); a title finds nothing.  A publication on the MaRDI Portal is offered as the
 portal item only, one only on Wikidata as the Wikidata item, one found
 nowhere as the identifier itself (a new publication, tagged "new").  An
 identifier that is not valid is offered without asking anyone: saving it is
@@ -26,6 +26,9 @@ LORENZ = '10.1175/1520-0469(1963)020<0130:DNF>2.0.CO;2'
 SIGMA_ARXIV, SIGMA_DE, SIGMA_ZBL = '1803.07149', '7000289', '1406.35106'
 # An old arXiv ID on the portal (Q137131)
 OLD_ARXIV = 'quant-ph/0108075'
+# A Zenodo record the Zenodo importer brought (Q6483241, "MATH+ Manual for publication to Zenodo"): the
+# portal item has the concept DOI (record 10684541) and the record IDs of the versions ("Zenodo ID")
+ZENODO_CONCEPT, ZENODO_V2 = '10684541', '10688674'
 
 
 @pytest.mark.parametrize('typed, doi', [
@@ -40,6 +43,11 @@ OLD_ARXIV = 'quant-ph/0108075'
     (f'https://doi.org/{DIJKSTRA}', None),
     ('A note on two problems in connexion with graphs', None),
     ('zbmath:0092.16002', None),                       # a zbMATH number has no DOI of its own
+    # A Zenodo record is its DOI (#225)
+    (f'zenodo:{ZENODO_V2}', f'10.5281/zenodo.{ZENODO_V2}'),
+    (f'zenodo:https://zenodo.org/records/{ZENODO_V2}', f'10.5281/zenodo.{ZENODO_V2}'),
+    (f'Zenodo: 10.5281/zenodo.{ZENODO_V2}', f'10.5281/zenodo.{ZENODO_V2}'),
+    ('zenodo:manual', None),                           # no record ID
 ])
 def test_the_doi_of_what_is_typed(typed, doi):
     assert publication_doi(typed) == doi
@@ -112,6 +120,10 @@ def test_the_forms_of_a_doi_on_the_portal():
     (f'arxiv:{OLD_ARXIV}', 'mardi:Q137131'),
     (f'zbmath:{SIGMA_DE}', 'mardi:Q1755889'),
     (f'zbmath:Zbl {SIGMA_ZBL}', 'mardi:Q1755889'),
+    # The Zenodo importer's item: by its concept DOI, and by a version (its "Zenodo ID", #225)
+    (f'zenodo:{ZENODO_CONCEPT}', 'mardi:Q6483241'),
+    (f'zenodo:{ZENODO_V2}', 'mardi:Q6483241'),
+    (f'doi:10.5281/zenodo.{ZENODO_V2}', 'mardi:Q6483241'),
 ])
 def test_a_publication_is_found_by_its_arxiv_id_or_zbmath_number(options, typed, found):
     assert [identifier for identifier, _, _ in options(typed)] == [found]
@@ -132,7 +144,8 @@ def test_several_portal_items_come_lowest_qid_first_as_the_duplicate_check_takes
 
 
 @pytest.mark.parametrize('typed, new', [('arxiv:2301.123', 'new:arxiv:2301.123'),
-                                        ('zbmath:1332.6005', 'new:zbmath:1332.6005')])
+                                        ('zbmath:1332.6005', 'new:zbmath:1332.6005'),
+                                        ('zenodo:manual', 'new:zenodo:manual')])
 def test_an_invalid_arxiv_id_or_zbmath_number_is_offered_without_a_search(options, monkeypatch, typed, new):
     monkeypatch.setattr('MaRDMO.components.dropdowns.find_publications', lambda *args: pytest.fail('searched'))
     assert [identifier for identifier, _, _ in options(typed)] == [new]
@@ -146,6 +159,10 @@ def test_the_statements_a_publication_is_searched_by(settings):
     # Wikidata has no DE numbers
     assert publication_statements('zbmath', SIGMA_DE) == {'mardi': f'P1451={SIGMA_DE}', 'wikidata': None}
     assert publication_statements('doi', DIJKSTRA) == {'mardi': f'P27={DIJKSTRA}', 'wikidata': f'P356={DIJKSTRA}'}
+    # A Zenodo DOI also by its record ID ("Zenodo ID": P227 on the portal, P4901 on Wikidata, #225)
+    assert publication_statements('doi', f'10.5281/zenodo.{ZENODO_V2}') == {
+        'mardi': f'P27=10.5281/zenodo.{ZENODO_V2}|P227={ZENODO_V2}',
+        'wikidata': f'P356=10.5281/ZENODO.{ZENODO_V2}|P4901={ZENODO_V2}'}
 
 
 # A data set on the portal (Q5978397, the Vostok ice core record): not a publication (#224)

@@ -38,7 +38,7 @@ from ..sources.wikibase import (
     search_by_statement,
 )
 from ..sources.citations import zbmath_de_number
-from ..sources.wikidata import WIKIDATA_ARXIV, WIKIDATA_DOI, WIKIDATA_ZBL, wikidata_matches
+from ..sources.wikidata import WIKIDATA_ARXIV, WIKIDATA_DOI, WIKIDATA_ZBL, WIKIDATA_ZENODO, wikidata_matches
 from ..sources.http import (
     SEARCH_RETRY_WAIT,
     SEARCH_TIMEOUT,
@@ -57,6 +57,7 @@ from ..core.ids import (
     publication_identifier,
     without_tag,
     zbmath_kind,
+    zenodo_record,
 )
 from .validators import identifier_problem
 from .publication.classes import publication_entrytypes
@@ -154,7 +155,10 @@ def publication_statements(scheme, identifier):
     ``{source: statement or None}`` for the MaRDI Portal and Wikidata, as
     ``haswbstatement`` takes them (alternatives with ``|``): a DOI in both
     forms the portal may have it in; an arXiv paper by its arXiv ID or its
-    DOI; a Zbl number on both, a DE number on the portal only.
+    DOI; a Zbl number on both, a DE number on the portal only.  A Zenodo DOI
+    also by its record ID ("Zenodo ID", #225): the Zenodo importer gives an
+    item the concept DOI and the record IDs of its versions, so a version's
+    DOI finds it this way.
     '''
     properties = get_properties()
     if scheme == 'arxiv':
@@ -165,8 +169,13 @@ def publication_statements(scheme, identifier):
                 'wikidata': f'{WIKIDATA_ZBL}={identifier}'}
     if scheme == 'zbmath':
         return {'mardi': f"{properties['zbMATH DE Number']}={identifier}", 'wikidata': None}
-    return {'mardi': '|'.join(f"{properties['DOI']}={form}" for form in portal_doi_forms(identifier)),
-            'wikidata': f'{WIKIDATA_DOI}={identifier.upper()}'}
+    mardi = [f"{properties['DOI']}={form}" for form in portal_doi_forms(identifier)]
+    wikidata = [f'{WIKIDATA_DOI}={identifier.upper()}']
+    record = zenodo_record(identifier)
+    if record:
+        mardi.append(f"{properties['Zenodo ID']}={record}")
+        wikidata.append(f'{WIKIDATA_ZENODO}={record}')
+    return {'mardi': '|'.join(mardi), 'wikidata': '|'.join(wikidata)}
 
 
 def find_publications(scheme, identifier, failed=None):

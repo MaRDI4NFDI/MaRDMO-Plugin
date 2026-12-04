@@ -50,6 +50,11 @@
    "description": "Corresponding QID in Wikidata",
    "datatype": "external-id"
   },
+  "Zenodo ID": {
+   "label": "Zenodo ID",
+   "description": "ID of a work in Zenodo repository",
+   "datatype": "external-id"
+  },
   "approximated by": {
    "label": "approximated by",
    "description": "item approximated by another item of the same class",

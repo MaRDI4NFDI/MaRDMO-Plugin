@@ -44,23 +44,23 @@ msgstr "Benchmark/Software"
 msgid "Missing Algorithm, Benchmark, or Software"
 msgstr "Algorithmus, Benchmark oder Software fehlt"
 
-#: MaRDMO/components/dropdowns.py:101
+#: MaRDMO/components/dropdowns.py:102
 msgid "The MaRDI Portal did not answer in time, so items may be missing here. Try again in a moment."
 msgstr "Das MaRDI Portal hat nicht rechtzeitig geantwortet, daher fehlen hier vielleicht Einträge. Versuchen Sie es gleich noch einmal."
 
-#: MaRDMO/components/dropdowns.py:103
+#: MaRDMO/components/dropdowns.py:104
 msgid "Wikidata did not answer in time, so items may be missing here. Try again in a moment."
 msgstr "Wikidata hat nicht rechtzeitig geantwortet, daher fehlen hier vielleicht Einträge. Versuchen Sie es gleich noch einmal."
 
-#: MaRDMO/components/dropdowns.py:104
+#: MaRDMO/components/dropdowns.py:105
 msgid "The MaRDI Portal and Wikidata did not answer in time, so items may be missing here. Try again in a moment."
 msgstr "Das MaRDI Portal und Wikidata haben nicht rechtzeitig geantwortet, daher fehlen hier vielleicht Einträge. Versuchen Sie es gleich noch einmal."
 
-#: MaRDMO/components/dropdowns.py:243
+#: MaRDMO/components/dropdowns.py:252
 msgid "The MaRDI Portal has this as \"{kind}\", not as a publication: document software and data sets on their own pages."
 msgstr "Das MaRDI-Portal führt dies als „{kind}“, nicht als Publikation: Dokumentieren Sie Software und Datensätze auf eigenen Seiten."
 
-#: MaRDMO/components/dropdowns.py:245
+#: MaRDMO/components/dropdowns.py:254
 msgid "Wikidata has this as \"{kind}\", not as a publication: document software and data sets on their own pages."
 msgstr "Wikidata führt dies als „{kind}“, nicht als Publikation: Dokumentieren Sie Software und Datensätze auf eigenen Seiten."
 
@@ -106,7 +106,7 @@ msgstr "Die URL braucht eine Domain wie example.org"
 msgid "Enter only the DOI (e.g. 10.1000/xyz123), not the link"
 msgstr "Geben Sie nur die DOI ein (z. B. 10.1000/xyz123), nicht den Link"
 
-#: MaRDMO/components/validators.py:213 MaRDMO/components/validators.py:242
+#: MaRDMO/components/validators.py:213 MaRDMO/components/validators.py:252
 msgid "DOI must have the form 10.XXXX/suffix (e.g. 10.1000/xyz123)"
 msgstr "Die DOI muss die Form 10.XXXX/Suffix haben (z. B. 10.1000/xyz123)"
 
@@ -114,7 +114,7 @@ msgstr "Die DOI muss die Form 10.XXXX/Suffix haben (z. B. 10.1000/xyz123)"
 msgid "Enter only the arXiv ID (e.g. 2301.01234), not the link"
 msgstr "Geben Sie nur die arXiv-ID ein (z. B. 2301.01234), nicht den Link"
 
-#: MaRDMO/components/validators.py:224 MaRDMO/components/validators.py:243
+#: MaRDMO/components/validators.py:224 MaRDMO/components/validators.py:253
 msgid "arXiv ID must have the form YYMM.NNNNN (e.g. 2301.01234) or archive/YYMMNNN (e.g. math/0601001)"
 msgstr "Die arXiv-ID muss die Form YYMM.NNNNN (z. B. 2301.01234) oder Archiv/YYMMNNN (z. B. math/0601001) haben"
 
@@ -122,115 +122,123 @@ msgstr "Die arXiv-ID muss die Form YYMM.NNNNN (z. B. 2301.01234) oder Archiv/YYM
 msgid "Enter only the zbMATH number (e.g. 1406.35106), not the link"
 msgstr "Geben Sie nur die zbMATH-Nummer ein (z. B. 1406.35106), nicht den Link"
 
-#: MaRDMO/components/validators.py:235 MaRDMO/components/validators.py:244
+#: MaRDMO/components/validators.py:235 MaRDMO/components/validators.py:254
 msgid "zbMATH number must be a Zbl number (e.g. 1406.35106) or a zbMATH DE number (e.g. 7000289)"
 msgstr "Die zbMATH-Nummer muss eine Zbl-Nummer (z. B. 1406.35106) oder eine zbMATH-DE-Nummer (z. B. 7000289) sein"
 
-#: MaRDMO/components/validators.py:240
+#: MaRDMO/components/validators.py:249
 msgid "DOI"
 msgstr "DOI"
 
-#: MaRDMO/components/validators.py:240
+#: MaRDMO/components/validators.py:249
 msgid "arXiv ID"
 msgstr "arXiv-ID"
 
-#: MaRDMO/components/validators.py:240
+#: MaRDMO/components/validators.py:249
 msgid "zbMATH number"
 msgstr "zbMATH-Nummer"
 
-#: MaRDMO/components/validators.py:269
+#: MaRDMO/components/validators.py:250
+msgid "Zenodo record ID"
+msgstr "Zenodo-Datensatz-ID"
+
+#: MaRDMO/components/validators.py:255
+msgid "Zenodo record ID must be a number (e.g. 10720944)"
+msgstr "Die Zenodo-Datensatz-ID muss eine Zahl sein (z. B. 10720944)"
+
+#: MaRDMO/components/validators.py:280
 msgid "Enter only the swMATH number (e.g. 7554), not the link"
 msgstr "Geben Sie nur die swMATH-Nummer ein (z. B. 7554), nicht den Link"
 
-#: MaRDMO/components/validators.py:271
+#: MaRDMO/components/validators.py:282
 msgid "swMATH ID must be a number (e.g. 7554)"
 msgstr "Die swMATH-ID muss eine Zahl sein (z. B. 7554)"
 
-#: MaRDMO/components/validators.py:285
+#: MaRDMO/components/validators.py:296
 msgid "Archival year must be a 4-digit year (e.g. 2030)"
 msgstr "Das Archivierungsjahr muss eine vierstellige Jahreszahl sein (z. B. 2030)"
 
-#: MaRDMO/components/validators.py:308
+#: MaRDMO/components/validators.py:319
 msgid "stands for several quantities (in MaRDMO a symbol stands for exactly one quantity; properties belong to the quantity)"
 msgstr "steht für mehrere Quantitäten (in MaRDMO steht ein Symbol für genau eine Quantität; Eigenschaften gehören zur Quantität)"
 
-#: MaRDMO/components/validators.py:310
+#: MaRDMO/components/validators.py:321
 msgid "appears twice with the same quantity"
 msgstr "kommt zweimal mit derselben Quantität vor"
 
-#: MaRDMO/components/validators.py:376
+#: MaRDMO/components/validators.py:387
 msgid "contains a % comment, which would hide the rest of the formula (use \\% for a percent sign)"
 msgstr "enthält einen %-Kommentar, der den Rest der Formel verbergen würde (verwenden Sie \\% für ein Prozentzeichen)"
 
-#: MaRDMO/components/validators.py:396
+#: MaRDMO/components/validators.py:407
 msgid "Line breaks are not allowed here: the MaRDI Portal stores this answer as single-line text."
 msgstr "Zeilenumbrüche sind hier nicht erlaubt: Das MaRDI Portal speichert diese Antwort als einzeiligen Text."
 
-#: MaRDMO/components/validators.py:415
+#: MaRDMO/components/validators.py:426
 msgid "Short description must not exceed {max_length} characters."
 msgstr "Die Kurzbeschreibung darf höchstens {max_length} Zeichen lang sein."
 
-#: MaRDMO/components/validators.py:446
+#: MaRDMO/components/validators.py:457
 msgid "Invalid QUDT ID. Must start with an uppercase letter and contain only letters, underscores, or hyphens (e.g. SpeedOfLight)."
 msgstr "Ungültige QUDT-ID. Sie muss mit einem Großbuchstaben beginnen und darf nur Buchstaben, Unterstriche oder Bindestriche enthalten (z. B. SpeedOfLight)."
 
-#: MaRDMO/components/validators.py:479
+#: MaRDMO/components/validators.py:490
 msgid "Enter only the DOI (e.g. 10.1000/xyz123), not the link."
 msgstr "Geben Sie nur die DOI ein (z. B. 10.1000/xyz123), nicht den Link."
 
-#: MaRDMO/components/validators.py:483
+#: MaRDMO/components/validators.py:494
 msgid "Invalid DOI. Expected format: 10.XXXX/suffix (e.g. 10.1000/xyz123)."
 msgstr "Ungültige DOI. Erwartetes Format: 10.XXXX/Suffix (z. B. 10.1000/xyz123)."
 
-#: MaRDMO/components/validators.py:505
+#: MaRDMO/components/validators.py:516
 msgid "Invalid {identifier}: {problem}"
 msgstr "Ungültige {identifier}: {problem}"
 
-#: MaRDMO/components/validators.py:563
+#: MaRDMO/components/validators.py:574
 msgid "must be a whole number (e.g. 4)"
 msgstr "muss eine ganze Zahl sein (z. B. 4)"
 
-#: MaRDMO/components/validators.py:565
+#: MaRDMO/components/validators.py:576
 msgid "must be at least 1"
 msgstr "muss mindestens 1 sein"
 
-#: MaRDMO/components/validators.py:567
+#: MaRDMO/components/validators.py:578
 msgid "must not start with 0 (e.g. 8 instead of 08)"
 msgstr "darf nicht mit 0 beginnen (z. B. 8 statt 08)"
 
-#: MaRDMO/components/validators.py:584
+#: MaRDMO/components/validators.py:595
 msgid "use a dot as decimal separator (e.g. 1.5)"
 msgstr "verwenden Sie einen Punkt als Dezimaltrennzeichen (z. B. 1.5)"
 
-#: MaRDMO/components/validators.py:587
+#: MaRDMO/components/validators.py:598
 msgid "must not start with 0 (e.g. 7.5 instead of 07.5)"
 msgstr "darf nicht mit 0 beginnen (z. B. 7.5 statt 07.5)"
 
-#: MaRDMO/components/validators.py:588
+#: MaRDMO/components/validators.py:599
 msgid "must be a number (e.g. 12 or 1.5)"
 msgstr "muss eine Zahl sein (z. B. 12 oder 1.5)"
 
-#: MaRDMO/components/validators.py:590
+#: MaRDMO/components/validators.py:601
 msgid "must be greater than 0"
 msgstr "muss größer als 0 sein"
 
-#: MaRDMO/components/validators.py:606
+#: MaRDMO/components/validators.py:617
 msgid "Enter a whole number of at least 1 without leading zeros (e.g. 4)."
 msgstr "Geben Sie eine ganze Zahl von mindestens 1 ohne führende Nullen ein (z. B. 4)."
 
-#: MaRDMO/components/validators.py:628
+#: MaRDMO/components/validators.py:639
 msgid "Enter the number of items as a whole number of at least 1 (e.g. 250)."
 msgstr "Geben Sie die Anzahl der Einträge als ganze Zahl von mindestens 1 ein (z. B. 250)."
 
-#: MaRDMO/components/validators.py:632
+#: MaRDMO/components/validators.py:643
 msgid "Use a dot as decimal separator (e.g. 1.5)."
 msgstr "Verwenden Sie einen Punkt als Dezimaltrennzeichen (z. B. 1.5)."
 
-#: MaRDMO/components/validators.py:634
+#: MaRDMO/components/validators.py:645
 msgid "Enter the size as a number (e.g. 12 or 1.5)."
 msgstr "Geben Sie die Größe als Zahl ein (z. B. 12 oder 1.5)."
 
-#: MaRDMO/components/validators.py:655
+#: MaRDMO/components/validators.py:666
 msgid "Archival year must be a 4-digit year (e.g. 2030)."
 msgstr "Das Archivierungsjahr muss eine vierstellige Jahreszahl sein (z. B. 2030)."
 
@@ -398,23 +406,23 @@ msgstr "Keine Zitation zur {identifier} {value} gefunden: prüfen Sie die {ident
 msgid "Not a publication: {source} has it as \"{kind}\". Document software and data sets on their own pages, or remove this publication"
 msgstr "Keine Publikation: {source} führt sie als „{kind}“. Dokumentieren Sie Software und Datensätze auf eigenen Seiten, oder entfernen Sie diese Publikation"
 
-#: MaRDMO/export/duplicates.py:378
+#: MaRDMO/export/duplicates.py:379
 msgid "Its class on the MaRDI Portal is {portal}; MaRDMO would give it the class {ours}."
 msgstr "Seine Klasse auf dem MaRDI Portal ist {portal}; MaRDMO würde ihm die Klasse {ours} geben."
 
-#: MaRDMO/export/duplicates.py:381
+#: MaRDMO/export/duplicates.py:382
 msgid "It belongs to {portal}; MaRDMO would add {ours}."
 msgstr "Es gehört zu {portal}; MaRDMO würde {ours} hinzufügen."
 
-#: MaRDMO/export/duplicates.py:384
+#: MaRDMO/export/duplicates.py:385
 msgid "Its profile type is {portal}; MaRDMO would add {ours}."
 msgstr "Sein Profiltyp ist {portal}; MaRDMO würde {ours} hinzufügen."
 
-#: MaRDMO/export/duplicates.py:396
+#: MaRDMO/export/duplicates.py:397
 msgid "The Wikidata item {qid} of this documentation has the same label and description, and the MaRDI Portal takes only one item per label and description. Rename yours, or select the Wikidata item."
 msgstr "Das Wikidata-Item {qid} dieser Dokumentation hat dasselbe Label und dieselbe Beschreibung, und das MaRDI Portal nimmt nur ein Item pro Label und Beschreibung an. Benennen Sie Ihres um oder wählen Sie das Wikidata-Item."
 
-#: MaRDMO/export/duplicates.py:401
+#: MaRDMO/export/duplicates.py:402
 msgid "The markers of the portal item could not be looked up."
 msgstr "Die Kennzeichen des Portal-Items konnten nicht abgefragt werden."
 
