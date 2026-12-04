@@ -52,6 +52,7 @@ from django.urls import Resolver404, resolve
 from rdmo.projects.models import Project, Value
 from rdmo.projects.signals import value_created, value_updated
 from .core.catalogs import catalog_of
+from .project.baseline import forget_page, recording
 from .core.tabs import tab_name
 from .project.writes import batched_writes, is_internal_write
 from .project.identity import (
@@ -191,13 +192,16 @@ def mardmo_router_post_save(sender, instance, update_fields=None, **kwargs):  # 
     if attr_uri.endswith(('/name', '/description')):
         sync_text(instance)
 
-    # A tab is the item: its links follow when its item changes (#186)
+    # A tab is the item: its links follow when its item changes (#186); a page that
+    # now holds another item loses the baseline of the one before (#241)
     if is_tab_id(instance):
         follow_tab(instance)
+        forget_page(instance)
 
     handler = HANDLER_MAP.get(catalog_name, {}).get(attr_uri)
     if handler:
-        with batched_writes():
+        # The pages of portal items the handler fills get their baseline (#241)
+        with batched_writes(), recording():
             handler(instance)
 
 
@@ -228,9 +232,10 @@ def mardmo_router_post_delete(sender, instance, **kwargs):  # pylint: disable=un
     if not attr_uri:
         return
 
-    # A deleted page takes the answers that refer to its item along
+    # A deleted page takes the answers that refer to its item along, and its baseline (#241)
     if attr_uri in id_attributes():
         remove_references(instance)
+        forget_page(instance, deleted=True)
 
     handler = DELETE_HANDLER_MAP.get(catalog_name, {}).get(attr_uri)
     if handler:

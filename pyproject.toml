@@ -114,15 +114,17 @@ containers = ["MaRDMO"]
 # ":" siblings may use each other, "|" siblings may not; every module of
 # MaRDMO must be in a layer (exhaustive)
 layers = [
-    "urls : views : main : apps : router : builders : providers : optionsets : templatetags : middleware",
+    "urls : views : main : apps : router : builders : providers : optionsets : templatetags : middleware : checks",
     "model | algorithm | workflow | search",
     "export",
     "components",
     "project | sources",
+    # MaRDMO's own tables (the baseline of portal items, #241): RDMO's models, nothing of MaRDMO
+    "models",
     "core",
 ]
 exhaustive = true
-exhaustive_ignores = ["locale", "static", "templates", "data"]
+exhaustive_ignores = ["locale", "static", "templates", "data", "migrations"]
 ignore_imports = [
     # The one exception: sources/ commits MaRDMO's pending writes before a
     # request, so no transaction stays open while waiting for the answer

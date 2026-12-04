@@ -16,6 +16,8 @@ from rdmo.domain.models import Attribute
 from rdmo.options.models import Option
 from rdmo.projects.models import Value
 
+from .baseline import follow_internal_write
+
 
 # Set while MaRDMO itself writes values (hydration, publication lookup, ID
 # write-back); the pre-save router skips validators then, since they are meant
@@ -178,11 +180,14 @@ def value_editor(project, uri, info):
         update_fields['set_index'] = info['set_index']
 
     if info.get('set_prefix') is not None:
-        update_fields['set_prefix'] = info['set_prefix']
+        # RDMO stores the prefix as text; callers may give a page's index as a number
+        update_fields['set_prefix'] = str(info['set_prefix'])
 
     # Update or create the value
     _begin_write()
     with internal_write():
         obj, created = Value.objects.update_or_create(**update_fields)
+    # MaRDMO's own write to the page of a portal item is part of its baseline (#241)
+    follow_internal_write(obj)
 
     return obj, created

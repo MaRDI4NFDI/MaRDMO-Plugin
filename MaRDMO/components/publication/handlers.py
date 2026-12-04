@@ -31,6 +31,7 @@ from ...core.properties import get_publication_mapping
 from ...sources.sparql import get_sparql_query
 from ...sources.sparql import query_sparql
 from ..fill.adders import add_basics, add_references, add_relations_flexible
+from ...project.baseline import filled_page
 from ...core.ids import is_portal_item, is_user_id, publication_identifier
 from ...core.values import extract_parts
 
@@ -228,6 +229,8 @@ class Information:
                 )
                 if external_id in rows:
                     self._write_citation(project, row, source, set_index, catalog)
+                # The page is filled: its answers become the item's baseline (#241)
+                filled_page(project, self.questions['Publication']['uri'], set_index, external_id)
 
     def _write_citation(self, project, row, source, set_index, catalog):
         '''Write references and relations of one publication from its query *row*.'''
