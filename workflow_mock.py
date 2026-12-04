@@ -31,7 +31,7 @@ from common import *  # noqa: F401,F403
 import MaRDMO
 import MaRDMO.workflow.handlers as workflow_handlers
 from MaRDMO.helpers import extract_parts
-from MaRDMO.workflow.models import ProcessStep, ProcessStepUsage
+from MaRDMO.workflow.entities import ProcessStep, ProcessStepUsage
 
 TITLE = 'TEMP workflow mock'
 SLUG = 'mardmo-interdisciplinary-workflow-catalog'

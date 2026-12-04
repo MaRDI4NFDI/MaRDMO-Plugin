@@ -45,7 +45,7 @@ import dataclasses
 import importlib
 
 from MaRDMO.components.fill.base import _values_clause
-from MaRDMO.components.publication.models import Publication
+from MaRDMO.components.publication.entities import Publication
 from MaRDMO.core.config import get_items, get_properties, get_url
 from MaRDMO.core.constants import WIKIDATA
 from MaRDMO.core.searches import WIKIDATA_NOISE, WIKIDATA_ROOTS
@@ -127,25 +127,25 @@ def both(query, v2_query=None):
 
 # The class that reads each query's rows (from_query_batch), as the handlers pass it
 MODELS = {
-    'model_wikidata': 'MaRDMO.model.models.MathematicalModel',
-    'model-basics_wikidata': 'MaRDMO.model.models.MathematicalModel',
-    'formulation_wikidata': 'MaRDMO.model.models.MathematicalFormulation',
-    'formulation-basics_wikidata': 'MaRDMO.model.models.MathematicalFormulation',
-    'quantity_wikidata': 'MaRDMO.model.models.QuantityOrQuantityKind',
-    'field_wikidata': 'MaRDMO.model.models.ResearchField',
-    'task_wikidata': 'MaRDMO.model.models.Task',
-    'task-basics_wikidata': 'MaRDMO.model.models.Task',
-    'model/queries/problem_wikidata': 'MaRDMO.model.models.ResearchProblem',
-    'problem-basics_wikidata': 'MaRDMO.model.models.ResearchProblem',
-    'algorithm/queries/problem_wikidata': 'MaRDMO.algorithm.models.Problem',
-    'benchmark_wikidata': 'MaRDMO.algorithm.models.Benchmark',
-    'algorithm_wikidata': 'MaRDMO.core.models.Algorithm',
-    'software_wikidata': 'MaRDMO.core.models.Software',
-    'cpu_wikidata': 'MaRDMO.workflow.models.Cpu',
-    'hardware_wikidata': 'MaRDMO.workflow.models.Hardware',
-    'data_set_wikidata': 'MaRDMO.workflow.models.DataSet',
-    'process_step_wikidata': 'MaRDMO.workflow.models.ProcessStep',
-    'workflow_wikidata': 'MaRDMO.workflow.models.Workflow',
+    'model_wikidata': 'MaRDMO.model.entities.MathematicalModel',
+    'model-basics_wikidata': 'MaRDMO.model.entities.MathematicalModel',
+    'formulation_wikidata': 'MaRDMO.model.entities.MathematicalFormulation',
+    'formulation-basics_wikidata': 'MaRDMO.model.entities.MathematicalFormulation',
+    'quantity_wikidata': 'MaRDMO.model.entities.QuantityOrQuantityKind',
+    'field_wikidata': 'MaRDMO.model.entities.ResearchField',
+    'task_wikidata': 'MaRDMO.model.entities.Task',
+    'task-basics_wikidata': 'MaRDMO.model.entities.Task',
+    'model/queries/problem_wikidata': 'MaRDMO.model.entities.ResearchProblem',
+    'problem-basics_wikidata': 'MaRDMO.model.entities.ResearchProblem',
+    'algorithm/queries/problem_wikidata': 'MaRDMO.algorithm.entities.Problem',
+    'benchmark_wikidata': 'MaRDMO.algorithm.entities.Benchmark',
+    'algorithm_wikidata': 'MaRDMO.core.entities.Algorithm',
+    'software_wikidata': 'MaRDMO.core.entities.Software',
+    'cpu_wikidata': 'MaRDMO.workflow.entities.Cpu',
+    'hardware_wikidata': 'MaRDMO.workflow.entities.Hardware',
+    'data_set_wikidata': 'MaRDMO.workflow.entities.DataSet',
+    'process_step_wikidata': 'MaRDMO.workflow.entities.ProcessStep',
+    'workflow_wikidata': 'MaRDMO.workflow.entities.Workflow',
 }
 
 

@@ -36,7 +36,7 @@ from MaRDMO.components.fill.base import publication_twins
 from MaRDMO.components.publication.utils import get_citation
 from MaRDMO.components.publication.worker import CITATION_SOURCES, best_citation
 from MaRDMO.core.ids import NEW_DOI, publication_doi
-from MaRDMO.core.models import Relatant
+from MaRDMO.core.entities import Relatant
 from MaRDMO.sources.portal import find_publications_by_doi
 from tests.conftest import questionnaire  # noqa: F401
 from tests.db.conftest import django_db_setup  # noqa: F401
