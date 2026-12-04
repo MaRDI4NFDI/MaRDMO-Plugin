@@ -9,6 +9,8 @@ writes.  MaRDMO's round trip must leave all of it as it is
 (:func:`unchanged`): the statements with their IDs, values, qualifiers and
 references, the label, description and alias.
 '''
+import time
+
 import requests
 
 from MaRDMO.core.config import get_properties, get_url
@@ -25,8 +27,17 @@ def rest(path):
 
 
 def post(headers, path, body, method='post'):
-    answer = requests.request(method, rest(path), json={**body, 'comment': 'someone else (MaRDMO end-to-end tests)'},
-                              headers=headers, timeout=60)
+    '''An edit of someone else through the REST API; once more after an error of the Wikibase itself.
+
+    The local Wikibase now and then answers an edit with 500 "unexpected-error"
+    (seen on adding an alias, 2026-12-04); a second try a moment later succeeds.
+    '''
+    for attempt in range(2):
+        answer = requests.request(method, rest(path), json={**body, 'comment': 'someone else (MaRDMO end-to-end tests)'},
+                                  headers=headers, timeout=60)
+        if answer.status_code < 500 or attempt:
+            break
+        time.sleep(3)
     assert answer.status_code in (200, 201), f'{path}: {answer.status_code} {answer.text[:300]}'
     return answer.json()
 
