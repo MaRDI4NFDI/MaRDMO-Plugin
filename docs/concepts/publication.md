@@ -49,6 +49,8 @@ The results enrich author records with ORCiD identifiers regardless of which pri
 
 ## Author Resolution
 
+**The order of the authors** is the publication's: the citation services give them in order, and a Wikidata publication by the qualifier *series ordinal* (P1545) of its *author* and *author name string* statements (`doi_article_wikidata.sparql`, sorted by `entities.authors_in_order`; SPARQL's `GROUP_CONCAT` keeps no order, #264).  The export writes them in this order, so the portal has them in the order of its statements, as MaRDI's importers do (they write no series ordinal).  A portal publication's authors are read by SPARQL in no particular order; MaRDMO only shows them, it does not export them.
+
 After the primary publication metadata has been retrieved, MaRDMO attempts to resolve each author to a persistent identifier:
 
 1. Each author may carry an **ORCiD** (from CrossRef, DataCite, DOI API, or the ORCiD enrichment step) and/or a **zbMath author code** (from zbMath).

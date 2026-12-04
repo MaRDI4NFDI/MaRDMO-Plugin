@@ -99,6 +99,19 @@ def _first(values):
 from ...core.entities import Relatant, RelatantWithClass
 
 
+def authors_in_order(infos):
+    """The author strings *infos* of a query in the order of their series ordinal (the seventh field, #264).
+
+    Those with an ordinal by it, the others after them in the order they
+    came; SPARQL's GROUP_CONCAT has no order of its own.
+    """
+    def ordinal(info):
+        fields = info.split(" <|> ")
+        number = fields[6].strip() if len(fields) > 6 else ''
+        return (0, int(number)) if number.isdigit() else (1, 0)
+    return sorted(infos, key=ordinal)
+
+
 @dataclass
 class Author:
     '''Data Class For Authors'''
@@ -120,12 +133,14 @@ class Author:
 
         Args:
             raw: Space-and-pipe-delimited string with six fields:
-                 identifier, label, description, orcid_id, zbmath_id, wikidata_id.
+                 identifier, label, description, orcid_id, zbmath_id, wikidata_id;
+                 a seventh, the series ordinal (Wikidata, #264), only orders the
+                 authors (:func:`authors_in_order`).
 
         Returns:
             Author instance populated from the parsed fields.
         '''
-        identifier, label, description, orcid_id, zbmath_id, wikidata_id = raw.split(" <|> ")
+        identifier, label, description, orcid_id, zbmath_id, wikidata_id = raw.split(" <|> ")[:6]
 
         if not description:
             if orcid_id:
@@ -671,7 +686,7 @@ class Publication:
                     Author.from_query(
                         author
                     )
-                    for author in data.get('authorInfos', {}).get('value', '').split(" || ")
+                    for author in authors_in_order(data.get('authorInfos', {}).get('value', '').split(" || "))
                     if author
                 ]
                 if 'authorInfos' in data else [],

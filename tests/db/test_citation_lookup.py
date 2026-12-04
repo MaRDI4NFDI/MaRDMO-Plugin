@@ -17,6 +17,8 @@ NEW = '10.21105/JOSS.08200'                     # a JOSS article of 2025: only C
 NOWHERE = '10.9999/MARDMO.TESTS.NOWHERE'
 # A chapter on Wikidata (Q104436429), in its main graph, not in the graph of scholarly articles (#228)
 CHAPTER = '10.2973/ODP.PROC.SR.199.202.2005'
+# On Wikidata with two authors as names only (Q40923322)
+HEROIN_REVISITED = '10.1093/OXFORDJOURNALS.EPIREV.A036186'
 
 
 @pytest.fixture(autouse=True)
@@ -39,6 +41,15 @@ def test_a_publication_on_wikidata():
     citations = get_citation(SEG1D)
     assert known(citations) == ['wikidata']
     assert best_citation(citations).id == 'wikidata:Q106245557'
+
+
+@pytest.mark.parametrize('doi, authors', [
+    (SEG1D, ['Mathew Schwartz', 'Todd C. Pataky', 'Cyril Donnelly']),
+    (HEROIN_REVISITED, ['Hughes PH', 'Rieche O']),
+])
+def test_the_authors_of_a_wikidata_publication_are_in_the_order_of_their_series_ordinals(doi, authors):
+    '''Items and names alike; as Crossref and the publication have them (#264).'''
+    assert [author.label for author in get_citation(doi)['wikidata'].authors] == authors
 
 
 def test_a_publication_in_wikidatas_main_graph():
