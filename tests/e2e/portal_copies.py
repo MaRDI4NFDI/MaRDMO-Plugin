@@ -9,7 +9,8 @@ as an item MaRDMO exported would have them.  A publication's copy has its
 identifiers too (DOI, arXiv ID, zbMATH numbers), as the portal item has them:
 an invalid one of the portal is a hint, not an error (#167).  The portal's
 authors and journals in the hidden citation data are copied as well (their
-name and description, the markers of authors and journals).  The
+name and description, the markers of authors and journals), and so are
+their languages (without markers: MaRDMO never creates a language).  The
 documentation then refers to the copies, which stay items of the portal: the
 checks treat them as such (hints, no page needed), and the export adds
 statements to them.
@@ -92,14 +93,19 @@ def text_of(documentation, field, value):
 
 
 def copy_citation_items(documentation, headers):
-    '''Copies of the portal's authors and journals in the hidden citation data; the data refers to them.'''
-    for kind in ('author', 'journal'):
+    '''Copies of the portal's authors, journals and languages in the hidden citation data; the data refers to them.
+
+    A language has no markers: MaRDMO only refers to the portal's languages,
+    it never creates one (e.g. "English", synthetic_publications).
+    '''
+    for kind in ('author', 'journal', 'language'):
         for value in documentation.values.filter(attribute__uri__endswith=f'/publication/{kind}/id',
                                                  text__startswith='mardi:'):
             if value.text not in COPIES:
+                markers = PUBLICATION_MARKERS.get(kind)
                 COPIES[value.text] = 'mardi:' + create(headers, text_of(documentation, f'{kind}/name', value),
                                                        text_of(documentation, f'{kind}/description', value),
-                                                       statements(PUBLICATION_MARKERS[kind]))
+                                                       statements(markers) if markers else {})
             type(value).objects.filter(pk=value.pk).update(text=COPIES[value.text])
 
 
