@@ -14,7 +14,7 @@ import pytest
 
 from MaRDMO.sources import citations
 from MaRDMO.core.config import get_options
-from MaRDMO.components.publication.models import Author, Publication
+from MaRDMO.components.publication.entities import Author, Publication
 
 ATTENTION = '10.48550/arXiv.1706.03762'      # a preprint: DataCite, no journal
 DIJKSTRA = '10.1007/BF01386390'              # zbMATH, with journal and year

@@ -17,12 +17,12 @@ from MaRDMO.core.constants import BASE_URI
 from MaRDMO.core.config import get_items
 from MaRDMO.components.fill.base import portal_twins, twin_fields, use_portal_twins
 from MaRDMO.core.markers import SECTION_MARKERS
-from MaRDMO.model import models
+from MaRDMO.model import entities
 from MaRDMO.model.handlers import TWINS, Information
-from MaRDMO.core.models import Algorithm, Relatant, Software
+from MaRDMO.core.entities import Algorithm, Relatant, Software
 from MaRDMO.sources.portal import PortalItems
 from MaRDMO.workflow.handlers import _model_uses
-from MaRDMO.workflow.models import ProcessStep, ProcessStepUsage
+from MaRDMO.workflow.entities import ProcessStep, ProcessStepUsage
 from tests.db.conftest import answer, save
 from tests.db.test_hydration_pages import page_of, pages, selected
 
@@ -59,13 +59,13 @@ def test_only_fitting_twins_replace_wikidata_items(portal):
 
 def test_a_failed_lookup_keeps_the_wikidata_items(monkeypatch):
     monkeypatch.setattr('MaRDMO.components.fill.base.find_portal_items', lambda **kwargs: PortalItems(wikidata_failed=True))
-    data = models.MathematicalFormulation(contains_quantity=[CURRENT, RESISTANCE])
+    data = entities.MathematicalFormulation(contains_quantity=[CURRENT, RESISTANCE])
     use_portal_twins([data], twin_fields('model', TWINS['formulation']))
     assert data.contains_quantity == [CURRENT, RESISTANCE]
 
 
 def test_no_lookup_without_wikidata_items(portal):
-    data = models.MathematicalFormulation(contains_quantity=[Relatant('mardi:Q7', 'x', 'y')])
+    data = entities.MathematicalFormulation(contains_quantity=[Relatant('mardi:Q7', 'x', 'y')])
     use_portal_twins([data], twin_fields('model', TWINS['formulation']))
     assert portal == []
 
@@ -76,12 +76,12 @@ def test_a_wikidata_formula_brings_its_quantities_without_chain(portal, project,
 
     def fetch(items, mardi_query, wikidata_query, entity):
         filled.append(sorted(external_id for _, external_id, _ in items))
-        if entity is models.MathematicalFormulation:
+        if entity is entities.MathematicalFormulation:
             return {external_id: entity() for _, external_id, _ in items}
         return {}                   # the twin has no MathModDB data on the portal (a Wikidata import)
     monkeypatch.setattr('MaRDMO.model.handlers._fetch_by_source', fetch)
-    monkeypatch.setattr(models, 'fetch_formula_data', lambda qids: {})
-    monkeypatch.setattr(models, 'fetch_formula_data_wikidata', lambda qids: {qid: {
+    monkeypatch.setattr(entities, 'fetch_formula_data', lambda qids: {})
+    monkeypatch.setattr(entities, 'fetch_formula_data_wikidata', lambda qids: {qid: {
         'formulas': [r'U = R \cdot I'], 'symbols': ['U', 'R', 'I'],
         'contains_quantity': [VOLTAGE, RESISTANCE, CURRENT]} for qid in qids})
     documentation = project('mardmo-model-catalog')

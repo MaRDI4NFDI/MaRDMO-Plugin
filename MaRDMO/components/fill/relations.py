@@ -12,7 +12,7 @@ from .adders import add_entities, add_new_entities
 from ...core.catalogs import catalog_of, registration_of
 from ...core.values import extract_parts
 from ...core.ids import is_item_id
-from ...core.models import Relatant
+from ...core.entities import Relatant
 
 # The handler of each catalog, one instance per handler class, created when
 # first used (a mutable dict, so no global statement is needed)

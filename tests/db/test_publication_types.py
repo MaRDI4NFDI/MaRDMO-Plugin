@@ -8,7 +8,7 @@ not publications.
 '''
 import pytest
 
-from MaRDMO.components.publication.models import Publication
+from MaRDMO.components.publication.entities import Publication
 from MaRDMO.components.publication.types import not_publication
 from MaRDMO.sources import citations
 

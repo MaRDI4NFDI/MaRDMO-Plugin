@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from MaRDMO.algorithm.models import Benchmark
-from MaRDMO.model.models import MathematicalModel
+from MaRDMO.algorithm.entities import Benchmark
+from MaRDMO.model.entities import MathematicalModel
 
 PACKAGE = Path(__file__).parents[2] / 'MaRDMO'
 # The questions of the page name_pages names (its tab attribute marks the page filled, #241)

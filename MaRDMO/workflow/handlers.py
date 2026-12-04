@@ -28,7 +28,7 @@ from ..components.fill.adders import add_relations_flexible, add_relations_stati
 from ..sources.sparql import query_sparql
 
 from .constants import PROPS
-from .models import Cpu, ProcessStep, Hardware, DataSet, Workflow
+from .entities import Cpu, ProcessStep, Hardware, DataSet, Workflow
 
 logger = logging.getLogger(__name__)
 

@@ -8,8 +8,8 @@
 ## Handlers
 ::: MaRDMO.model.handlers
 
-## Models
-::: MaRDMO.model.models
+## Entities
+::: MaRDMO.model.entities
 
 ## Validators
 ::: MaRDMO.model.validators

@@ -8,8 +8,8 @@
 ## Handlers
 ::: MaRDMO.algorithm.handlers
 
-## Models
-::: MaRDMO.algorithm.models
+## Entities
+::: MaRDMO.algorithm.entities
 
 ## Workers
 ::: MaRDMO.algorithm.worker

@@ -5,8 +5,8 @@
 ## Handlers
 ::: MaRDMO.components.publication.handlers
 
-## Models
-::: MaRDMO.components.publication.models
+## Entities
+::: MaRDMO.components.publication.entities
 
 ## Workers
 ::: MaRDMO.components.publication.worker

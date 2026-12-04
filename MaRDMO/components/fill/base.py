@@ -23,7 +23,7 @@ from typing import Any
 from rdmo.domain.models import Attribute
 
 from ...core.constants import ALGORITHM_PROPS, SOFTWARE_PROPS
-from ...core.models import Algorithm, Relatant, Software, Usage
+from ...core.entities import Algorithm, Relatant, Software, Usage
 from ...core.config import get_items, get_properties, get_url
 from ...sources.sparql import get_sparql_query, get_sparql_query_optional, get_sparql_query_parts
 from ...project.answers import get_id
@@ -117,7 +117,7 @@ def name_pages(project, questions, items, data_by_id, item_type):
     '''Write the name and description of the page of every item of a batch, once (#229).
 
     From the batch query, the item's own label and description
-    (:class:`~MaRDMO.core.models.QueryBatch`); where it has none, or found
+    (:class:`~MaRDMO.core.entities.QueryBatch`); where it has none, or found
     nothing for the item (or failed), the item's fallback: the related
     item's data, or the text the item was selected with.
 
@@ -465,7 +465,7 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
         Args:
             project:   RDMO project instance.
             data:      Dataclass instance whose attributes are iterated over
-                       ``prop_keys`` to yield :class:`~MaRDMO.core.models.Relatant` items.
+                       ``prop_keys`` to yield :class:`~MaRDMO.core.entities.Relatant` items.
             prop_keys: Sequence of attribute names on *data* to iterate.
             spec:      :class:`_RelatantSpec` instance bundling context parameters.
         '''
@@ -514,7 +514,7 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
         '''Register and hydrate entities embedded as qualifier values on relatants.
 
         Iterates over the relatant lists named by *prop_keys*, inspects the
-        ``qualifier`` attribute of each :class:`~MaRDMO.core.models.RelatantWithQualifier`,
+        ``qualifier`` attribute of each :class:`~MaRDMO.core.entities.RelatantWithQualifier`,
         and for every qualifier item that has not yet been visited, creates a
         new set entry and calls the appropriate fill method.
 
@@ -601,7 +601,7 @@ class BaseInformation:  # pylint: disable=too-few-public-methods
 
         Args:
             project:      RDMO project instance.
-            publications: Iterable of :class:`~MaRDMO.core.models.Relatant` items
+            publications: Iterable of :class:`~MaRDMO.core.entities.Relatant` items
                           representing publications to register.
             catalog:      Current project catalog string, forwarded to the
                           publication handler.

@@ -19,7 +19,7 @@ def test_the_identifiers_the_user_selected_a_new_publication_by():
 
 def citation(**identifiers):
     from MaRDMO.core.config import get_options  # noqa: PLC0415
-    from MaRDMO.components.publication.models import Publication  # noqa: PLC0415
+    from MaRDMO.components.publication.entities import Publication  # noqa: PLC0415
     options = get_options()
     return Publication(label='x', reference={index: [options[key], text]
                                              for index, (key, text) in enumerate(identifiers.items())})
@@ -105,7 +105,7 @@ def test_a_title_another_source_has_is_preferred_to_zbmath_without(zbmath):
 
 @pytest.mark.parametrize('field', ['title', 'doi', 'everything'])
 def test_zbmath_s_placeholder_for_a_text_it_may_not_show_is_no_text(field):
-    from MaRDMO.components.publication.models import ZBMATH_PLACEHOLDER, Publication  # noqa: PLC0415
+    from MaRDMO.components.publication.entities import ZBMATH_PLACEHOLDER, Publication  # noqa: PLC0415
     document = {'id': 1, 'identifier': '1406.35106', 'title': {'title': 'Fundamental solutions'},
                 'links': [{'type': 'doi', 'identifier': '10.3842/SIGMA.2018.136'}]}
     if field == 'title':

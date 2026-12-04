@@ -1,7 +1,7 @@
 """The model catalogs (full and basics): mathematical models, with MathModDB.
 
 - :mod:`~MaRDMO.model.catalog` — the declaration of the catalogs (#198).
-- :mod:`~MaRDMO.model.models` — Dataclasses for MathematicalModel, Task,
+- :mod:`~MaRDMO.model.entities` — Dataclasses for MathematicalModel, Task,
   MathematicalFormulation, QuantityOrQuantityKind, ResearchField, and
   ResearchProblem entities from MaRDI Portal or Wikidata.
 - :mod:`~MaRDMO.model.handlers` — Signal handlers that populate the

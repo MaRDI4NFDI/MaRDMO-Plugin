@@ -118,7 +118,7 @@ instead; every other query, including all Wikidata queries, is a single file as 
   instead of 4 to 6 s;
 - if any part fails, no item of the batch is filled.
 
-The merged rows have the shape of a single query's rows, so the parsing in `model/models.py` does not
+The merged rows have the shape of a single query's rows, so the parsing in `model/entities.py` does not
 depend on the split.  Which part requests which column, and the rules for changing the parts, are
 listed in the [README of the split queries](https://github.com/MaRDI4NFDI/MaRDMO-Plugin/blob/main/MaRDMO/model/queries/split/README.md).
 
@@ -142,7 +142,7 @@ The queries are plain SPARQL 1.1:
   on v2, but nested in an `OPTIONAL` it gave no labels and took many seconds.
 - **No query hints** (`hint:Prior …`): v2 ignores them.
 - **Numbers** may come as `"6.0"`: counts are read as whole numbers
-  (`MaRDMO.workflow.models.Cpu`).
+  (`MaRDMO.workflow.entities.Cpu`).
 
 Unauthenticated, the service takes about 4 queries per second and 240 per
 minute per IP address or user agent, with a timeout of 60 seconds; a MaRDMO

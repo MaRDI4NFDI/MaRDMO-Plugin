@@ -15,7 +15,7 @@ import requests
 from MaRDMO.core.constants import BASE_URI
 from MaRDMO.components.fill.base import publication_twins
 from MaRDMO.model.handlers import Information
-from MaRDMO.core.models import Relatant
+from MaRDMO.core.entities import Relatant
 from MaRDMO.sources.portal import portal_publications_by_doi
 from MaRDMO.sources.wikidata import wikidata_dois
 

@@ -1,6 +1,6 @@
 """The publications of a documentation: a part every catalog has, not a catalog of its own.
 
-- :mod:`~MaRDMO.components.publication.models` — Dataclasses for Author, Journal, and
+- :mod:`~MaRDMO.components.publication.entities` — Dataclasses for Author, Journal, and
   Publication entities populated from SPARQL results, Crossref, DataCite,
   DOI resolution, zbMath, and ORCID APIs.
 - :mod:`~MaRDMO.components.publication.handlers` — Signal handlers that fetch

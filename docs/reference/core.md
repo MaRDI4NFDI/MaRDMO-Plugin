@@ -27,9 +27,9 @@ no requests.
 
 ::: MaRDMO.core.ids
 
-## Base Models
+## Base Entities
 
-::: MaRDMO.core.models
+::: MaRDMO.core.entities
 
 ## Values
 
