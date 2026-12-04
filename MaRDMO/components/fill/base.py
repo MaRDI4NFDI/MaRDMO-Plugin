@@ -28,6 +28,7 @@ from ...core.config import get_items, get_properties, get_url
 from ...sources.sparql import get_sparql_query, get_sparql_query_optional, get_sparql_query_parts
 from ...project.answers import get_id
 from ...core.values import extract_parts, is_qualifier_text, process_qualifier
+from ...project.baseline import filled_page
 from ...project.writes import value_editor
 from ...core.ids import is_portal_item, item_text
 from .adders import add_basics, add_references, add_relations_flexible, add_relations_static
@@ -133,6 +134,8 @@ def name_pages(project, questions, items, data_by_id, item_type):
         label = getattr(data, 'item_label', None) or fallback_label
         description = getattr(data, 'item_description', None) or fallback_description
         add_basics(project, label, description, questions, item_type, index=(0, set_index))
+        # The page is filled: its answers become the item's baseline (#241)
+        filled_page(project, questions.get(item_type, {}).get('uri'), set_index, external_id)
 
 
 def _fallback(text):

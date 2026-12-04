@@ -1,0 +1,140 @@
+'''The baseline of the MaRDI Portal items a project loaded (#241).
+
+When MaRDMO fills in the page of a MaRDI Portal item, it records the answers
+it wrote for that page (:class:`~MaRDMO.models.PortalItem`,
+:class:`~MaRDMO.models.BaselineAnswer`).  Curating portal items compares them
+with the project's answers and the portal at the export, so that only what
+the user changed is changed on the portal.
+
+- :func:`recording`: the router records the pages its handler filled; the
+  fill-in reports them (:func:`filled_page`), and at the end of the
+  outermost block their answers are copied.  Only pages that were filled,
+  not every page written to: an answer the user adds to a portal page is not
+  the portal's.
+- Selecting an item again replaces its page's baseline.
+- MaRDMO's own later writes to such a page (:func:`follow_internal_write`)
+  keep the baseline current, so they do not look like the user's changes.
+- A page switched to another item, or deleted, loses its baseline
+  (:func:`forget_page`); :func:`baseline_of` checks that the page still has
+  the item.
+- Only items of the MaRDI Portal: a Wikidata item becomes a new item at the
+  export.  Copied, imported and older projects have no baseline (safe by
+  default).
+'''
+from contextlib import contextmanager
+from contextvars import ContextVar
+
+from django.db.models import Q
+from rdmo.projects.models import Value
+
+from ..core.constants import BASE_URI
+from ..models import BaselineAnswer, PortalItem
+
+# The pages filled while the router's handler runs: {(project ID, section, page): QID}
+_FILLED = ContextVar('mardmo_baseline_filled', default=None)
+
+DOMAIN = f'{BASE_URI}domain/'
+
+
+def section_of(uri):
+    '''The section of the attribute *uri* (``…/domain/model/name`` → ``model``), or ``None``.'''
+    if not uri or not uri.startswith(DOMAIN):
+        return None
+    return uri[len(DOMAIN):].split('/', 1)[0]
+
+
+def page_of(value):
+    '''The index of the page the answer *value* is on.'''
+    # MaRDMO's own writes may give the prefix as a number (until the answer is read again)
+    prefix = str(value.set_prefix if value.set_prefix is not None else '')
+    if not prefix:
+        return value.set_index
+    return int(prefix.split('|', 1)[0])
+
+
+def page_answers(project, section, page):
+    '''The answers of the page *page* of *section* (the current ones, not those of snapshots).'''
+    tab = f'{DOMAIN}{section}'
+    return Value.objects.filter(project=project, snapshot=None).filter(
+        Q(attribute__uri=tab) | Q(attribute__uri__startswith=f'{tab}/')).filter(
+        Q(set_prefix='', set_index=page) | Q(set_prefix=str(page)) | Q(set_prefix__startswith=f'{page}|'))
+
+
+@contextmanager
+def recording():
+    '''Record the baseline of the portal pages filled inside this block (the outermost one records).'''
+    if _FILLED.get() is not None:
+        yield
+        return
+    filled = {}
+    token = _FILLED.set(filled)
+    try:
+        yield
+    finally:
+        _FILLED.reset(token)
+    for (project_id, section, page), qid in filled.items():
+        record(project_id, section, page, qid)
+
+
+def filled_page(project, page_uri, page, external_id):
+    '''Report that the fill-in filled the page *page* (of the tab attribute *page_uri*) for *external_id*.'''
+    filled = _FILLED.get()
+    if filled is None or not page_uri or not (external_id or '').startswith('mardi:'):
+        return
+    section = section_of(page_uri if page_uri.startswith(BASE_URI) else f'{BASE_URI}{page_uri}')
+    if section:
+        filled[(project.pk, section, page)] = external_id.split(':', 1)[1]
+
+
+def record(project_id, section, page, qid):
+    '''Copy the answers of the page into its baseline, replacing an earlier one.'''
+    PortalItem.objects.filter(project_id=project_id, section=section, page=page).delete()
+    item = PortalItem.objects.create(project_id=project_id, section=section, page=page, qid=qid)
+    BaselineAnswer.objects.bulk_create([_copy(item, value) for value in
+                                        page_answers(project_id, section, page).select_related('attribute', 'option')])
+    return item
+
+
+def _copy(item, value):
+    return BaselineAnswer(item=item, attribute=value.attribute.uri, set_prefix=str(value.set_prefix or ''),
+                          set_index=value.set_index, collection_index=value.collection_index,
+                          text=value.text or '', option=value.option.uri if value.option else '',
+                          external_id=value.external_id or '')
+
+
+def baseline_of(project, section, page):
+    '''The :class:`~MaRDMO.models.PortalItem` of the page, if the page still has its item; else ``None``.'''
+    item = PortalItem.objects.filter(project=project, section=section, page=page).first()
+    if item is None:
+        return None
+    holds = Value.objects.filter(project=project, snapshot=None, attribute__uri=f'{DOMAIN}{section}/id',
+                                 set_prefix='', set_index=page, external_id=f'mardi:{item.qid}').exists()
+    return item if holds else None
+
+
+def follow_internal_write(value):
+    '''Keep the baseline of the page of *value* current: MaRDMO itself (re)wrote the answer.'''
+    if _FILLED.get() is not None or value.snapshot_id:
+        # While a page is filled, the baseline is copied at the end
+        return
+    section = section_of(value.attribute.uri)
+    if not section:
+        return
+    item = PortalItem.objects.filter(project_id=value.project_id, section=section, page=page_of(value)).first()
+    if item is None:
+        return
+    item.answers.filter(attribute=value.attribute.uri, set_prefix=str(value.set_prefix or ''), set_index=value.set_index,
+                        collection_index=value.collection_index).delete()
+    _copy(item, value).save()
+
+
+def forget_page(value, deleted=False):
+    '''Drop the baseline of the page whose ID answer *value* was *deleted*, or now holds another item.'''
+    section = section_of(value.attribute.uri)
+    if not section or value.set_prefix or value.attribute.uri != f'{DOMAIN}{section}/id':
+        return
+    items = PortalItem.objects.filter(project_id=value.project_id, section=section, page=value.set_index)
+    identifier = value.external_id or ''
+    if not deleted and identifier.startswith('mardi:'):
+        items = items.exclude(qid=identifier.split(':', 1)[1])
+    items.delete()

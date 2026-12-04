@@ -29,6 +29,7 @@ nav:
       - Handlers: concepts/handlers.md
       - Publications: concepts/publication.md
       - Item IDs: concepts/ids.md
+      - Curating Portal Items: concepts/curation.md
       - Export Pipeline: concepts/export.md
       - Validation: concepts/validation.md
   - How to:

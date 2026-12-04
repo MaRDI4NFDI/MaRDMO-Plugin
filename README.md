@@ -70,6 +70,12 @@ In addition add the following urlpattern to `config/urls.py`:
 path('services/', include("MaRDMO.urls")),
 ```
 
+MaRDMO keeps tables of its own in RDMO's database (since MaRDMO 0.8.0: what it loaded from the MaRDI Portal for a project). Create them, and update them after every update of MaRDMO:
+
+```bash
+python manage.py migrate
+```
+
 Thereby, the MaRDMO Plugin is installed and "Export to MaRDI Portal" and "Query MaRDI Portal" buttons are added in the project view.
 <!-- --8<-- [end:install] -->
 
