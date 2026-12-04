@@ -11,12 +11,14 @@ database with the questionnaire of QUESTIONNAIRE.  Then the preview runs as
 the user opens it: items on the MaRDI Portal already are reused ("Use this
 item"), and nothing may be left that prevents the export, before it is
 written as RDMO XML.  The IDs of new items are
-derived from the documentation's name and a counter, so a build of the
-same descriptions and portal data writes the same XML.
+derived from the documentation's name and a counter, and the times of the
+answers are one fixed time, so a build of the same descriptions and portal
+data writes the same XML.
 '''
 import importlib
 import itertools
 import os
+import re
 import uuid
 from pathlib import Path
 
@@ -47,6 +49,18 @@ BUILDS = {  # name: (catalog, description module)
     'synthetic_algorithm': ('mardmo-algorithm-catalog', 'tools.synthetic.algorithm'),
     'synthetic_workflow': ('mardmo-interdisciplinary-workflow-catalog', 'tools.synthetic.workflow'),
 }
+
+
+# The time every answer and the project of a build have: RDMO's export writes when each was saved,
+# which would change every line of a rebuild (nothing reads it)
+BUILD_TIME = '2026-01-01T00:00:00+00:00'
+_TIMES = re.compile(r'(<(created|updated)>)[^<]*(</(created|updated)>)|( created=")[^"]*(")')
+
+
+def fixed_times(xml):
+    '''*xml* with :data:`BUILD_TIME` as the time of the project and every answer.'''
+    return _TIMES.sub(lambda m: f'{m.group(1)}{BUILD_TIME}{m.group(3)}' if m.group(1)
+                      else f'{m.group(5)}{BUILD_TIME}{m.group(6)}', xml)
 
 
 def duplicates(project):
@@ -103,8 +117,12 @@ def test_build(name, db, monkeypatch, django_db_setup):
     except ModuleNotFoundError:
         pytest.skip(f'{module} is not written yet')
     counter = itertools.count(1)
-    monkeypatch.setattr('MaRDMO.core.ids.new_user_id',
-                        lambda: f'user:{uuid.uuid5(uuid.NAMESPACE_URL, f"mardmo/{name}/{next(counter)}")}')
+
+    def repeatable_id():
+        return f'user:{uuid.uuid5(uuid.NAMESPACE_URL, f"mardmo/{name}/{next(counter)}")}'
+    # Where MaRDMO makes the IDs of new items (assign_id, #186), which imported the function by name
+    monkeypatch.setattr('MaRDMO.core.ids.new_user_id', repeatable_id)
+    monkeypatch.setattr('MaRDMO.project.identity.new_user_id', repeatable_id)
     polite(monkeypatch)
     # The build is not waited for by a user: the portal's class-filtered search may take longer
     # (it answers within seconds, but sometimes not within the dropdown's SEARCH_TIMEOUT)
@@ -128,4 +146,5 @@ def test_build(name, db, monkeypatch, django_db_setup):
     assert not gate.unreachable, gate.unreachable
     assert gate.clear, '\n'.join(report_lines(gate.problems))
     xml = prettify_xml(XMLRenderer().render(ProjectSerializer(project).data))
-    (PROJECTS / f'{name}.xml').write_text(xml.decode() if isinstance(xml, bytes) else xml, encoding='utf-8')
+    xml = xml.decode() if isinstance(xml, bytes) else xml
+    (PROJECTS / f'{name}.xml').write_text(fixed_times(xml), encoding='utf-8')

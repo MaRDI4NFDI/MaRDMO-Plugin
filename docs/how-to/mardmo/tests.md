@@ -222,8 +222,9 @@ RECORD=1 GOLDEN=1 QUESTIONNAIRE=../MaRDMO-Questionnaire/catalog \
     pytest tests/db/test_export.py tests/db/test_synthetic_preview.py --force-enable-socket -k synthetic_model
 ```
 
-The new items get IDs from the documentation's name and a counter, so the
-same description and portal data give the same XML.  A build stops with what
+The new items get IDs from the documentation's name and a counter, and the
+answers one fixed time (`BUILD_TIME`), so the same description and portal data
+give the same XML: a rebuild's diff shows only what changed.  A build stops with what
 is wrong: an item the dropdown does not offer (the error lists what it
 offers), an answer stored twice, a check problem (`BUILD_PAGES=1` lists the
 pages of the sections concerned), an item on the portal that cannot be
