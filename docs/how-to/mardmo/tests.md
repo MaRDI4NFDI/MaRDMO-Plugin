@@ -190,6 +190,16 @@ and a Wikidata item as page items (MaRDMO fills their pages and adds the
 pages of their relations), and new publications whose citation the preview
 looks up (Crossref, DataCite, ORCID, zbMATH).
 
+`synthetic_publications` (model catalog, `tools/synthetic/publications.py`)
+uses instead every way a publication gets into MaRDMO: new ones from
+Crossref (journal article, chapter, conference paper, monograph, preprint),
+from DataCite (Zenodo by its DOI and by `zenodo:`, arXiv by `arxiv:`), from
+the MaRDI Portal (by DOI, zbMATH DE and Zbl number, the Zenodo importer's item
+by a version's DOI) and from Wikidata (the subclasses of MaRDI's classes,
+edited volume, book review, authors ordered by their series ordinals), with
+authors and journals of every source.  `test_synthetic.py` checks that it has
+each of them (`COMPLETE` names the four that use every question).
+
 They are made by a generator, not by hand: `tools/synthetic/<catalog>.py`
 describes the documentation, `tools/synthetic/writer.py` writes it as the
 interview does (each answer where the interview puts it, validated, saved,

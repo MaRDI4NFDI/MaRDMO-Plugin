@@ -1,0 +1,9032 @@
+{
+ "hints": [],
+ "messages": [],
+ "payload": {
+  "Item0000000000": {
+   "class": "Academic Discipline",
+   "description": "study of the patterns, causes, and effects of health and disease conditions",
+   "id": "Q6684705",
+   "label": "epidemiology",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "study of the patterns, causes, and effects of health and disease conditions"
+     },
+     "labels": {
+      "en": "epidemiology"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000001": {
+   "class": "Research Problem",
+   "description": "spreading of diseases",
+   "id": "Q6684648",
+   "label": "spreading of infectious diseases",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "spreading of diseases"
+     },
+     "labels": {
+      "en": "spreading of infectious diseases"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000002": {
+   "class": "Mathematical Model",
+   "description": "continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals",
+   "id": "Q6675171",
+   "label": "susceptible infectious susceptible model",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals"
+     },
+     "labels": {
+      "en": "susceptible infectious susceptible model"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000003": {
+   "class": "Formula",
+   "description": "rate of change of infectious individuals in the continuous-time SIS model",
+   "id": "Q6674293",
+   "label": "rate of change of infectious in the SIS model",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "rate of change of infectious individuals in the continuous-time SIS model"
+     },
+     "labels": {
+      "en": "rate of change of infectious in the SIS model"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000004": {
+   "class": "Formula",
+   "description": "rate of change of susceptible individuals in the continuous-time SIS model",
+   "id": "Q6674298",
+   "label": "rate of change of susceptibles in the SIS model",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "rate of change of susceptible individuals in the continuous-time SIS model"
+     },
+     "labels": {
+      "en": "rate of change of susceptibles in the SIS model"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000005": {
+   "class": "Formula",
+   "description": "initial number of susceptible and infectious individuals is equal to the total population",
+   "id": "Q6674410",
+   "label": "initial condition for the continuous SI model and SIS model",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "initial number of susceptible and infectious individuals is equal to the total population"
+     },
+     "labels": {
+      "en": "initial condition for the continuous SI model and SIS model"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000006": {
+   "description": "discrete-time model for the spreding of infectious diseases with temporary resistance considering susceptible and infectious individuals",
+   "id": "Q6675264",
+   "label": "discrete susceptible infectious susceptible model",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "discrete-time model for the spreding of infectious diseases with temporary resistance considering susceptible and infectious individuals"
+     },
+     "labels": {
+      "en": "discrete susceptible infectious susceptible model"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000007": {
+   "class": "Mathematical Model",
+   "description": "continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals",
+   "id": "Q6675167",
+   "label": "susceptible infectious model",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals"
+     },
+     "labels": {
+      "en": "susceptible infectious model"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000008": {
+   "class": "Formula",
+   "description": "rate of change of infectious individuals in the continuous-time SI model",
+   "id": "Q6674290",
+   "label": "rate of change of infectious in the SI model",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "rate of change of infectious individuals in the continuous-time SI model"
+     },
+     "labels": {
+      "en": "rate of change of infectious in the SI model"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000009": {
+   "class": "Formula",
+   "description": "rate of change of susceptible individuals in the continuous-time SI model",
+   "id": "Q6674295",
+   "label": "rate of change of susceptibles in the SI model",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "rate of change of susceptible individuals in the continuous-time SI model"
+     },
+     "labels": {
+      "en": "rate of change of susceptibles in the SI model"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000010": {
+   "description": "discrete model for the spreading of infectious diseases considering susceptible and infectious individuals",
+   "id": "Q6675231",
+   "label": "discrete susceptible infectious model",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "discrete model for the spreading of infectious diseases considering susceptible and infectious individuals"
+     },
+     "labels": {
+      "en": "discrete susceptible infectious model"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000011": {
+   "class": "Quantity",
+   "description": "",
+   "id": "Q6673881",
+   "label": "number of infectious individuals",
+   "payload": {
+    "item": {
+     "labels": {
+      "en": "number of infectious individuals"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000012": {
+   "class": "Quantity",
+   "description": "countable quantity representing the number of individuals",
+   "id": "Q6673795",
+   "label": "total population size",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "countable quantity representing the number of individuals"
+     },
+     "labels": {
+      "en": "total population size"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000013": {
+   "class": "Quantity",
+   "description": "number",
+   "id": "Q6673882",
+   "label": "number of susceptible individuals",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "number"
+     },
+     "labels": {
+      "en": "number of susceptible individuals"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000014": {
+   "class": "Quantity",
+   "description": "average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time",
+   "id": "Q6673793",
+   "label": "contact rate",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time"
+     },
+     "labels": {
+      "en": "contact rate"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000015": {
+   "class": "Quantity",
+   "description": "probability that one infective will be removed from the infection process during a unit time interval",
+   "id": "Q6673878",
+   "label": "relative removal rate",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "probability that one infective will be removed from the infection process during a unit time interval"
+     },
+     "labels": {
+      "en": "relative removal rate"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000016": {
+   "class": "Quantity",
+   "description": "dimension in which events can be ordered from the past through the present into the future",
+   "id": "Q6534304",
+   "label": "time",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "dimension in which events can be ordered from the past through the present into the future"
+     },
+     "labels": {
+      "en": "time"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000017": {
+   "description": "initial number of susceptible and infectious individuals is equal to the total population",
+   "id": "Q6674411",
+   "label": "initial condition for the discrete SI model",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "initial number of susceptible and infectious individuals is equal to the total population"
+     },
+     "labels": {
+      "en": "initial condition for the discrete SI model"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000018": {
+   "description": "equation for the susceptibles in the SI model",
+   "id": "Q6674291",
+   "label": "susceptibles at time step n+1 in the discrete SI model",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "equation for the susceptibles in the SI model"
+     },
+     "labels": {
+      "en": "susceptibles at time step n+1 in the discrete SI model"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000019": {
+   "description": "equation to define the number of infectious individuals in the SI Model",
+   "id": "Q6674296",
+   "label": "infectious at time step n+1 in the SI model",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "equation to define the number of infectious individuals in the SI Model"
+     },
+     "labels": {
+      "en": "infectious at time step n+1 in the SI model"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000020": {
+   "description": "general quantity for the number of infectious entities",
+   "id": "Q6674017",
+   "label": "infectious",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "general quantity for the number of infectious entities"
+     },
+     "labels": {
+      "en": "infectious"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000021": {
+   "description": "number that can be written without a fractional or decimal component",
+   "id": "Q6673724",
+   "label": "integer",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "number that can be written without a fractional or decimal component"
+     },
+     "labels": {
+      "en": "integer"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000022": {
+   "description": "general quantity for susceptible entities",
+   "id": "Q6674120",
+   "label": "susceptibles",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "general quantity for susceptible entities"
+     },
+     "labels": {
+      "en": "susceptibles"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000023": {
+   "description": "quantity of process intensivity",
+   "id": "Q6673694",
+   "label": "rate",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "quantity of process intensivity"
+     },
+     "labels": {
+      "en": "rate"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000024": {
+   "description": "time elapsed since a person (an individual) was born",
+   "id": "Q6673735",
+   "label": "age of a person",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "time elapsed since a person (an individual) was born"
+     },
+     "labels": {
+      "en": "age of a person"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000025": {
+   "description": "incremental time step",
+   "id": "Q6673794",
+   "label": "time step",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "incremental time step"
+     },
+     "labels": {
+      "en": "time step"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000026": {
+   "description": "physical quantity for describing the temporal distance between events",
+   "id": "Q6673931",
+   "label": "duration",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "physical quantity for describing the temporal distance between events"
+     },
+     "labels": {
+      "en": "duration"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000027": {
+   "description": "exposure (time) of an individual at a certain age",
+   "id": "Q6673969",
+   "label": "exposure of an individual",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "exposure (time) of an individual at a certain age"
+     },
+     "labels": {
+      "en": "exposure of an individual"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000028": {
+   "description": "characteristic time that would take a body to collapse under its own gravitational attraction, if no other forces existed to oppose the collapse",
+   "id": "Q6673995",
+   "label": "free fall time",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "characteristic time that would take a body to collapse under its own gravitational attraction, if no other forces existed to oppose the collapse"
+     },
+     "labels": {
+      "en": "free fall time"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000029": {
+   "description": "length of a period in time units",
+   "id": "Q6674045",
+   "label": "period length",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "length of a period in time units"
+     },
+     "labels": {
+      "en": "period length"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000030": {
+   "description": "time between two events",
+   "id": "Q6674046",
+   "label": "turn over time",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "time between two events"
+     },
+     "labels": {
+      "en": "turn over time"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000031": {
+   "description": "position of a particular instant in time",
+   "id": "Q6674052",
+   "label": "point in time",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "position of a particular instant in time"
+     },
+     "labels": {
+      "en": "point in time"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000032": {
+   "class": "Publication",
+   "description": "scientific article; zbMATH DE number 703278",
+   "id": "Q1340492",
+   "label": "Some discrete-time SI, SIR, and SIS epidemic models",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific article; zbMATH DE number 703278"
+     },
+     "labels": {
+      "en": "Some discrete-time SI, SIR, and SIS epidemic models"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000033": {
+   "description": "continuous-time model for the spreading of infectious diseases considering susceptible, infectious and recovered/removed individuals",
+   "id": "Q6675169",
+   "label": "susceptible infectious removed model",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "continuous-time model for the spreading of infectious diseases considering susceptible, infectious and recovered/removed individuals"
+     },
+     "labels": {
+      "en": "susceptible infectious removed model"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000034": {
+   "description": "discrete model for the spreading of infectious diseases considering susceptible, infectious and recovered/removed individuals",
+   "id": "Q6675263",
+   "label": "discrete susceptible infectious removed model",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "discrete model for the spreading of infectious diseases considering susceptible, infectious and recovered/removed individuals"
+     },
+     "labels": {
+      "en": "discrete susceptible infectious removed model"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000035": {
+   "description": "discrete-time SIR model with births and deaths",
+   "id": "Q6675318",
+   "label": "susceptible infectious removed model with births and deaths",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "discrete-time SIR model with births and deaths"
+     },
+     "labels": {
+      "en": "susceptible infectious removed model with births and deaths"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000036": {
+   "description": "discrete-time SIS model with births and deaths",
+   "id": "Q6675319",
+   "label": "susceptible infectious susceptible model with births and deaths",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "discrete-time SIS model with births and deaths"
+     },
+     "labels": {
+      "en": "susceptible infectious susceptible model with births and deaths"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000037": {
+   "class": "Publication",
+   "description": "scientific article; zbMATH DE number 7268196",
+   "id": "Q2209172",
+   "label": "Fractional-order susceptible-infected model: definition and applications to the study of COVID-19 main protease",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific article; zbMATH DE number 7268196"
+     },
+     "labels": {
+      "en": "Fractional-order susceptible-infected model: definition and applications to the study of COVID-19 main protease"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000038": {
+   "class": "Publication",
+   "description": "scientific article (doi: 10.21105/joss.10921)",
+   "id": "",
+   "label": "MTGeophysics.jl: A software repository for magnetotelluric research and applications",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific article (doi: 10.21105/joss.10921)"
+     },
+     "labels": {
+      "en": "MTGeophysics.jl: A software repository for magnetotelluric research and applications"
+     },
+     "statements": {
+      "P128": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P128"
+        },
+        "value": {
+         "content": "10921",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "MTGeophysics.jl: A software repository for magnetotelluric research and applications"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P16": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P16"
+        },
+        "value": {
+         "content": "Item0000000040",
+         "type": "value"
+        }
+       }
+      ],
+      "P200": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P200"
+        },
+        "value": {
+         "content": "Item0000000039",
+         "type": "value"
+        }
+       }
+      ],
+      "P25": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P25"
+        },
+        "value": {
+         "content": "127",
+         "type": "value"
+        }
+       }
+      ],
+      "P26": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P26"
+        },
+        "value": {
+         "content": "11",
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.21105/JOSS.10921",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2026-11-13T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56887",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P31",
+     "wikibase-item",
+     "Q56887",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.21105/JOSS.10921",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "MTGeophysics.jl: A software repository for magnetotelluric research and applications"
+     },
+     []
+    ],
+    [
+     "P26",
+     "string",
+     "11",
+     []
+    ],
+    [
+     "P25",
+     "string",
+     "127",
+     []
+    ],
+    [
+     "P128",
+     "string",
+     "10921",
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2026-11-13T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P200",
+     "wikibase-item",
+     "Item0000000039",
+     []
+    ],
+    [
+     "P16",
+     "wikibase-item",
+     "Item0000000040",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
+   "user_ids": [
+    "user:f8445f87-d3a5-55c3-9b8d-3ba9dcc25666"
+   ]
+  },
+  "Item0000000039": {
+   "class": "Journal",
+   "description": "academic journal published by Open Journals, covering computer software",
+   "id": "",
+   "label": "Journal of Open Source Software",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "academic journal published by Open Journals, covering computer software"
+     },
+     "labels": {
+      "en": "Journal of Open Source Software"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q50817797",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q6767915",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q6767915",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q6767915",
+         "type": "value"
+        }
+       }
+      ],
+      "P24": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P24"
+        },
+        "value": {
+         "content": "2475-9066",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P24"
+        },
+        "value": {
+         "content": "2475-9066",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P24"
+        },
+        "value": {
+         "content": "2475-9066",
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56973",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56973",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56973",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q50817797"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q56973",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q6767915",
+     []
+    ],
+    [
+     "P24",
+     "external-id",
+     "2475-9066",
+     []
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q56973",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q6767915",
+     []
+    ],
+    [
+     "P24",
+     "external-id",
+     "2475-9066",
+     []
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q56973",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q6767915",
+     []
+    ],
+    [
+     "P24",
+     "external-id",
+     "2475-9066",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000040": {
+   "class": "Author",
+   "description": "researcher",
+   "id": "",
+   "label": "Pankaj K Mishra",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "researcher"
+     },
+     "labels": {
+      "en": "Pankaj K Mishra"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q60696173",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976445",
+         "type": "value"
+        }
+       }
+      ],
+      "P20": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P20"
+        },
+        "value": {
+         "content": "0000-0003-4907-4724",
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q57162",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q60696173"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q57162",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976445",
+     []
+    ],
+    [
+     "P20",
+     "external-id",
+     "0000-0003-4907-4724",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000041": {
+   "class": "Publication",
+   "description": "book chapter (doi: 10.1515/9780295804323-012)",
+   "id": "",
+   "label": "8 How to Make Them Glad That You Are There",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "book chapter (doi: 10.1515/9780295804323-012)"
+     },
+     "labels": {
+      "en": "8 How to Make Them Glad That You Are There"
+     },
+     "statements": {
+      "P128": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P128"
+        },
+        "value": {
+         "content": "56-63",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "8 How to Make Them Glad That You Are There"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P200": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P200"
+        },
+        "value": {
+         "content": "Item0000000042",
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.1515/9780295804323-012",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2012-12-31T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56552",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P31",
+     "wikibase-item",
+     "Q56552",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.1515/9780295804323-012",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "8 How to Make Them Glad That You Are There"
+     },
+     []
+    ],
+    [
+     "P128",
+     "string",
+     "56-63",
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2012-12-31T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P200",
+     "wikibase-item",
+     "Item0000000042",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
+   "user_ids": [
+    "user:9842cd2a-5f93-5f7a-bc6f-818474fad9bc"
+   ]
+  },
+  "Item0000000042": {
+   "class": "Journal",
+   "description": "scientific journal",
+   "id": "",
+   "label": "How to Work in Someone Else's Country",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific journal"
+     },
+     "labels": {
+      "en": "How to Work in Someone Else's Country"
+     },
+     "statements": {
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q6767915",
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56973",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P31",
+     "wikibase-item",
+     "Q56973"
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q6767915"
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
+   "user_ids": [
+    "user:2af2c46c-410a-5e0b-b1fe-0498c8499faf"
+   ]
+  },
+  "Item0000000043": {
+   "class": "Publication",
+   "description": "proceedings article (doi: 10.21125/iceri.2016.0535)",
+   "id": "",
+   "label": "EDUCATION BY ACCESS TO VISUAL INFORMATION – METHODOLOGY OF MOULDING BEHAVIOUR BASED ON INTERNATIONAL RESEARCH PROJECT EXPERIENCES",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "proceedings article (doi: 10.21125/iceri.2016.0535)"
+     },
+     "labels": {
+      "en": "EDUCATION BY ACCESS TO VISUAL INFORMATION – METHODOLOGY OF MOULDING BEHAVIOUR BASED ON INTERNATIONAL RESEARCH PROJECT EXPERIENCES"
+     },
+     "statements": {
+      "P128": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P128"
+        },
+        "value": {
+         "content": "6724-6729",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "EDUCATION BY ACCESS TO VISUAL INFORMATION – METHODOLOGY OF MOULDING BEHAVIOUR BASED ON INTERNATIONAL RESEARCH PROJECT EXPERIENCES"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P200": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P200"
+        },
+        "value": {
+         "content": "Item0000000044",
+         "type": "value"
+        }
+       }
+      ],
+      "P26": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P26"
+        },
+        "value": {
+         "content": "1",
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.21125/ICERI.2016.0535",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 10,
+          "time": "+2016-11-00T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56888",
+         "type": "value"
+        }
+       }
+      ],
+      "P43": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Grzegorz Sierpiński",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Marcin Staniek",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P31",
+     "wikibase-item",
+     "Q56888",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.21125/ICERI.2016.0535",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "EDUCATION BY ACCESS TO VISUAL INFORMATION – METHODOLOGY OF MOULDING BEHAVIOUR BASED ON INTERNATIONAL RESEARCH PROJECT EXPERIENCES"
+     },
+     []
+    ],
+    [
+     "P26",
+     "string",
+     "1",
+     []
+    ],
+    [
+     "P128",
+     "string",
+     "6724-6729",
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 10,
+      "time": "+2016-11-00T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P200",
+     "wikibase-item",
+     "Item0000000044",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Grzegorz Sierpiński",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Marcin Staniek",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
+   "user_ids": [
+    "user:c9702b41-75a0-5e64-a4f2-4e75e0a6c283"
+   ]
+  },
+  "Item0000000044": {
+   "class": "Journal",
+   "description": "proceedings of 2011",
+   "id": "",
+   "label": "ICERI2011 Proceedings",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "proceedings of 2011"
+     },
+     "labels": {
+      "en": "ICERI2011 Proceedings"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q51575437",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q6767915",
+         "type": "value"
+        }
+       }
+      ],
+      "P24": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P24"
+        },
+        "value": {
+         "content": "2340-1095",
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56973",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q51575437"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q56973",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q6767915",
+     []
+    ],
+    [
+     "P24",
+     "external-id",
+     "2340-1095",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000047": {
+   "class": "Publication",
+   "description": "scholarly monograph (doi: 10.5962/bhl.title.55633)",
+   "id": "",
+   "label": "Special veterinary therapy",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scholarly monograph (doi: 10.5962/bhl.title.55633)"
+     },
+     "labels": {
+      "en": "Special veterinary therapy"
+     },
+     "statements": {
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "Special veterinary therapy"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.5962/BHL.TITLE.55633",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 9,
+          "time": "+1914-00-00T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56763",
+         "type": "value"
+        }
+       }
+      ],
+      "P43": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Mart R. Steffen",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Martin Robert Steffen",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P31",
+     "wikibase-item",
+     "Q56763",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.5962/BHL.TITLE.55633",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "Special veterinary therapy"
+     },
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 9,
+      "time": "+1914-00-00T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Mart R. Steffen",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Martin Robert Steffen",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
+   "user_ids": [
+    "user:540cdbcc-ba38-5d6c-92c5-a082bfbfadcb"
+   ]
+  },
+  "Item0000000050": {
+   "class": "Publication",
+   "description": "scientific article preprint (doi: 10.21203/rs.3.rs-4840802/v1)",
+   "id": "",
+   "label": "Construct validity and reliability of the Thai version of the Brief Illness Perception Questionnaire and its association with overall functioning and health in patients with ankylosing spondylitis",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific article preprint (doi: 10.21203/rs.3.rs-4840802/v1)"
+     },
+     "labels": {
+      "en": "Construct validity and reliability of the Thai version of the Brief Illness Perception Questionnaire and its association with overall functioning and health in patients with ankylosing spondylitis"
+     },
+     "statements": {
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "Construct validity and reliability of the Thai version of the Brief Illness Perception Questionnaire and its association with overall functioning and health in patients with ankylosing spondylitis"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.21203/RS.3.RS-4840802/V1",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2024-09-09T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56887",
+         "type": "value"
+        }
+       }
+      ],
+      "P43": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Praveena Chiowchanwisawakit",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Woraphat Ratta-apha",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Nutwara Meannui",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P31",
+     "wikibase-item",
+     "Q56887",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.21203/RS.3.RS-4840802/V1",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "Construct validity and reliability of the Thai version of the Brief Illness Perception Questionnaire and its association with overall functioning and health in patients with ankylosing spondylitis"
+     },
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2024-09-09T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Praveena Chiowchanwisawakit",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Woraphat Ratta-apha",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Nutwara Meannui",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
+   "user_ids": [
+    "user:afce1e6e-883d-565f-8ea4-bcf16235ae8e"
+   ]
+  },
+  "Item0000000054": {
+   "class": "Publication",
+   "description": "scientific article (doi: 10.1007/s00211-026-01579-7)",
+   "id": "",
+   "label": "Finite element spaces of double forms",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific article (doi: 10.1007/s00211-026-01579-7)"
+     },
+     "labels": {
+      "en": "Finite element spaces of double forms"
+     },
+     "statements": {
+      "P128": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P128"
+        },
+        "value": {
+         "content": "2563-2637",
+         "type": "value"
+        }
+       }
+      ],
+      "P1451": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P1451"
+        },
+        "value": {
+         "content": "8290628",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "Finite element spaces of double forms"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P200": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P200"
+        },
+        "value": {
+         "content": "Item0000000056",
+         "type": "value"
+        }
+       }
+      ],
+      "P25": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P25"
+        },
+        "value": {
+         "content": "6",
+         "type": "value"
+        }
+       }
+      ],
+      "P26": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P26"
+        },
+        "value": {
+         "content": "158",
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.1007/S00211-026-01579-7",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2026-11-16T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56887",
+         "type": "value"
+        }
+       }
+      ],
+      "P34": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P34"
+        },
+        "value": {
+         "content": "Item0000000055",
+         "type": "value"
+        }
+       }
+      ],
+      "P43": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Yakov Berchenko-Kogan",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Evan S. Gawlik",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P31",
+     "wikibase-item",
+     "Q56887",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.1007/S00211-026-01579-7",
+     []
+    ],
+    [
+     "P1451",
+     "external-id",
+     "8290628",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "Finite element spaces of double forms"
+     },
+     []
+    ],
+    [
+     "P26",
+     "string",
+     "158",
+     []
+    ],
+    [
+     "P25",
+     "string",
+     "6",
+     []
+    ],
+    [
+     "P128",
+     "string",
+     "2563-2637",
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2026-11-16T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P34",
+     "wikibase-item",
+     "Item0000000055",
+     []
+    ],
+    [
+     "P200",
+     "wikibase-item",
+     "Item0000000056",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Yakov Berchenko-Kogan",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Evan S. Gawlik",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
+   "user_ids": [
+    "user:72f0bf36-e664-5a9b-8a00-f543da2aaee7"
+   ]
+  },
+  "Item0000000055": {
+   "description": "West Germanic language",
+   "id": "Q56366",
+   "label": "English",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "West Germanic language"
+     },
+     "labels": {
+      "en": "English"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000056": {
+   "class": "Journal",
+   "description": "scientific journal",
+   "id": "Q78127",
+   "label": "Numerische Mathematik",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific journal"
+     },
+     "labels": {
+      "en": "Numerische Mathematik"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000059": {
+   "class": "Publication",
+   "description": "presentation (doi: 10.5281/zenodo.6569901)",
+   "id": "",
+   "label": "A comparative study of Dark matter flow & hydrodynamic turbulence and its applications",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "presentation (doi: 10.5281/zenodo.6569901)"
+     },
+     "labels": {
+      "en": "A comparative study of Dark matter flow & hydrodynamic turbulence and its applications"
+     },
+     "statements": {
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "A comparative study of Dark matter flow & hydrodynamic turbulence and its applications"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P16": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P16"
+        },
+        "value": {
+         "content": "Item0000000060",
+         "type": "value"
+        }
+       }
+      ],
+      "P227": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P227"
+        },
+        "value": {
+         "content": "6569901",
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.5281/ZENODO.6569901",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2022-06-15T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56867",
+         "type": "value"
+        }
+       }
+      ],
+      "P34": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P34"
+        },
+        "value": {
+         "content": "Item0000000055",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P31",
+     "wikibase-item",
+     "Q56867",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.5281/ZENODO.6569901",
+     []
+    ],
+    [
+     "P227",
+     "external-id",
+     "6569901",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "A comparative study of Dark matter flow & hydrodynamic turbulence and its applications"
+     },
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2022-06-15T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P34",
+     "wikibase-item",
+     "Item0000000055",
+     []
+    ],
+    [
+     "P16",
+     "wikibase-item",
+     "Item0000000060",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
+   "user_ids": [
+    "user:84cae982-156c-59f9-8d76-14d75e6d5f69"
+   ]
+  },
+  "Item0000000060": {
+   "class": "Author",
+   "description": "researcher (ORCID 0000-0003-0459-4531)",
+   "id": "",
+   "label": "Zhijie Xu",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "researcher (ORCID 0000-0003-0459-4531)"
+     },
+     "labels": {
+      "en": "Zhijie Xu"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q51406994",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976445",
+         "type": "value"
+        }
+       }
+      ],
+      "P20": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P20"
+        },
+        "value": {
+         "content": "0000-0003-0459-4531",
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q57162",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q51406994"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q57162",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976445",
+     []
+    ],
+    [
+     "P20",
+     "external-id",
+     "0000-0003-0459-4531",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000061": {
+   "class": "Publication",
+   "description": "poster (doi: 10.5281/zenodo.10137957)",
+   "id": "",
+   "label": "deploy2zenodo – script to deploy your data to zenodo automated via CI pipeline",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "poster (doi: 10.5281/zenodo.10137957)"
+     },
+     "labels": {
+      "en": "deploy2zenodo – script to deploy your data to zenodo automated via CI pipeline"
+     },
+     "statements": {
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "deploy2zenodo – script to deploy your data to zenodo automated via CI pipeline"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P16": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P16"
+        },
+        "value": {
+         "content": "Item0000000062",
+         "type": "value"
+        }
+       }
+      ],
+      "P227": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P227"
+        },
+        "value": {
+         "content": "10137957",
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.5281/ZENODO.10137957",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2023-11-15T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56854",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P31",
+     "wikibase-item",
+     "Q56854",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.5281/ZENODO.10137957",
+     []
+    ],
+    [
+     "P227",
+     "external-id",
+     "10137957",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "deploy2zenodo – script to deploy your data to zenodo automated via CI pipeline"
+     },
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2023-11-15T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P16",
+     "wikibase-item",
+     "Item0000000062",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
+   "user_ids": [
+    "user:35553ff0-c203-52f6-af8d-93c6c04b1f7d"
+   ]
+  },
+  "Item0000000062": {
+   "class": "Author",
+   "description": "scientist (ORCID iD 0000-0002-9382-6586)",
+   "id": "",
+   "label": "Daniel Mohr",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientist (ORCID iD 0000-0002-9382-6586)"
+     },
+     "labels": {
+      "en": "Daniel Mohr"
+     },
+     "statements": {
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976445",
+         "type": "value"
+        }
+       }
+      ],
+      "P20": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P20"
+        },
+        "value": {
+         "content": "0000-0002-9382-6586",
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q57162",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P20",
+     "external-id",
+     "0000-0002-9382-6586"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q57162"
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976445"
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
+   "user_ids": [
+    "user:118a583d-ab3d-567e-8638-cf0aceb0a30f"
+   ]
+  },
+  "Item0000000063": {
+   "class": "Publication",
+   "description": "scientific article preprint (doi: 10.48550/arxiv.2612.06256)",
+   "id": "",
+   "label": "Matrix Factorisation Techniques for Path Signatures",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific article preprint (doi: 10.48550/arxiv.2612.06256)"
+     },
+     "labels": {
+      "en": "Matrix Factorisation Techniques for Path Signatures"
+     },
+     "statements": {
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "Matrix Factorisation Techniques for Path Signatures"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P21": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P21"
+        },
+        "value": {
+         "content": "2612.06256",
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.48550/ARXIV.2612.06256",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2026-12-03T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56887",
+         "type": "value"
+        }
+       }
+      ],
+      "P43": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Daniil Shmelev",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Cristopher Salvi",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P31",
+     "wikibase-item",
+     "Q56887",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.48550/ARXIV.2612.06256",
+     []
+    ],
+    [
+     "P21",
+     "external-id",
+     "2612.06256",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "Matrix Factorisation Techniques for Path Signatures"
+     },
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2026-12-03T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Daniil Shmelev",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Cristopher Salvi",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
+   "user_ids": [
+    "user:01d95763-374b-5580-a37b-d2473d6f5841"
+   ]
+  },
+  "Item0000000066": {
+   "class": "Publication",
+   "description": "scientific article; zbMATH DE number 3150490",
+   "id": "Q78129",
+   "label": "A note on two problems in connexion with graphs",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific article; zbMATH DE number 3150490"
+     },
+     "labels": {
+      "en": "A note on two problems in connexion with graphs"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000067": {
+   "class": "Publication",
+   "description": "scientific article; zbMATH DE number 7000289",
+   "id": "Q1755889",
+   "label": "Fundamental solutions and Gegenbauer expansions of Helmholtz operators in Riemannian spaces of constant curvature",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific article; zbMATH DE number 7000289"
+     },
+     "labels": {
+      "en": "Fundamental solutions and Gegenbauer expansions of Helmholtz operators in Riemannian spaces of constant curvature"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000068": {
+   "class": "Publication",
+   "description": "scientific article; zbMATH DE number 7450054",
+   "id": "Q2061718",
+   "label": "Global weak solutions to the Navier-Stokes-Darcy-Boussinesq system for thermal convection in coupled free and porous media flows",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific article; zbMATH DE number 7450054"
+     },
+     "labels": {
+      "en": "Global weak solutions to the Navier-Stokes-Darcy-Boussinesq system for thermal convection in coupled free and porous media flows"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000069": {
+   "class": "Publication",
+   "description": "Presentation published at Zenodo repository.",
+   "id": "Q6483241",
+   "label": "MATH+ Manual for publication to Zenodo",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "Presentation published at Zenodo repository."
+     },
+     "labels": {
+      "en": "MATH+ Manual for publication to Zenodo"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000070": {
+   "class": "Publication",
+   "description": "scientific article published in Journal of Open Source Software",
+   "id": "",
+   "label": "SpecialFunctions: A C# package of special functions for scientific computing with MATLAB-compatible API",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific article published in Journal of Open Source Software"
+     },
+     "labels": {
+      "en": "SpecialFunctions: A C# package of special functions for scientific computing with MATLAB-compatible API"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q140788680",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "SpecialFunctions: A C# package of special functions for scientific computing with MATLAB-compatible API"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P200": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P200"
+        },
+        "value": {
+         "content": "Item0000000039",
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.21105/JOSS.08516",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2025-09-09T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56887",
+         "type": "value"
+        }
+       }
+      ],
+      "P34": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P34"
+        },
+        "value": {
+         "content": "Item0000000055",
+         "type": "value"
+        }
+       }
+      ],
+      "P43": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Jake W. Liu",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q140788680"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q56887",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.21105/JOSS.08516",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "SpecialFunctions: A C# package of special functions for scientific computing with MATLAB-compatible API"
+     },
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2025-09-09T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P34",
+     "wikibase-item",
+     "Item0000000055",
+     []
+    ],
+    [
+     "P200",
+     "wikibase-item",
+     "Item0000000039",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Jake W. Liu",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000072": {
+   "class": "Publication",
+   "description": "scientific article published on May 2016",
+   "id": "",
+   "label": "Methotrexate and etanercept-induced primary cutaneous CD4 positive small/medium-sized pleomorphic T-cell lymphoma",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific article published on May 2016"
+     },
+     "labels": {
+      "en": "Methotrexate and etanercept-induced primary cutaneous CD4 positive small/medium-sized pleomorphic T-cell lymphoma"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q42427700",
+         "type": "value"
+        }
+       }
+      ],
+      "P128": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P128"
+        },
+        "value": {
+         "content": "368-371",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "Methotrexate and etanercept-induced primary cutaneous CD4 positive small/medium-sized pleomorphic T-cell lymphoma"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P200": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P200"
+        },
+        "value": {
+         "content": "Item0000000073",
+         "type": "value"
+        }
+       }
+      ],
+      "P25": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P25"
+        },
+        "value": {
+         "content": "3",
+         "type": "value"
+        }
+       }
+      ],
+      "P26": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P26"
+        },
+        "value": {
+         "content": "91",
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.1590/ABD1806-4841.20163875",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2016-05-01T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56887",
+         "type": "value"
+        }
+       }
+      ],
+      "P43": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Han Ma",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Shu Qiu",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Rongbiao Lu",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Peiying Feng",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Chun Lu",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q42427700"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q56887",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.1590/ABD1806-4841.20163875",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "Methotrexate and etanercept-induced primary cutaneous CD4 positive small/medium-sized pleomorphic T-cell lymphoma"
+     },
+     []
+    ],
+    [
+     "P26",
+     "string",
+     "91",
+     []
+    ],
+    [
+     "P25",
+     "string",
+     "3",
+     []
+    ],
+    [
+     "P128",
+     "string",
+     "368-371",
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2016-05-01T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P200",
+     "wikibase-item",
+     "Item0000000073",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Han Ma",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Shu Qiu",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Rongbiao Lu",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Peiying Feng",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Chun Lu",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000073": {
+   "class": "Journal",
+   "description": "journal",
+   "id": "",
+   "label": "Anais Brasileiros de Dermatologia",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "journal"
+     },
+     "labels": {
+      "en": "Anais Brasileiros de Dermatologia"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q15750855",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q6767915",
+         "type": "value"
+        }
+       }
+      ],
+      "P24": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P24"
+        },
+        "value": {
+         "content": "0365-0596",
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56973",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q15750855"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q56973",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q6767915",
+     []
+    ],
+    [
+     "P24",
+     "external-id",
+     "0365-0596",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000079": {
+   "class": "Publication",
+   "description": "sixth chapter in Colloquial and Literary Latin, 2011",
+   "id": "",
+   "label": "Greeting and farewell expressions as evidence for colloquial language: between literary and epigraphical texts",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "sixth chapter in Colloquial and Literary Latin, 2011"
+     },
+     "labels": {
+      "en": "Greeting and farewell expressions as evidence for colloquial language: between literary and epigraphical texts"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q124314333",
+         "type": "value"
+        }
+       }
+      ],
+      "P128": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P128"
+        },
+        "value": {
+         "content": "100-126",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "Greeting and farewell expressions as evidence for colloquial language: between literary and epigraphical texts"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P16": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P16"
+        },
+        "value": {
+         "content": "Item0000000080",
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.1017/CBO9780511763267.008",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2010-07-22T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56552",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q124314333"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q56552",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.1017/CBO9780511763267.008",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "Greeting and farewell expressions as evidence for colloquial language: between literary and epigraphical texts"
+     },
+     []
+    ],
+    [
+     "P128",
+     "string",
+     "100-126",
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2010-07-22T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P16",
+     "wikibase-item",
+     "Item0000000080",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000080": {
+   "class": "Author",
+   "description": "Italian linguist (born 1952)",
+   "id": "",
+   "label": "Paolo Poccetti",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "Italian linguist (born 1952)"
+     },
+     "labels": {
+      "en": "Paolo Poccetti"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q43775694",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976445",
+         "type": "value"
+        }
+       }
+      ],
+      "P20": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P20"
+        },
+        "value": {
+         "content": "0000-0002-1885-9425",
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q57162",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q43775694"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q57162",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976445",
+     []
+    ],
+    [
+     "P20",
+     "external-id",
+     "0000-0002-1885-9425",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000081": {
+   "class": "Publication",
+   "description": "NIOSH report of investigations published in 2011",
+   "id": "",
+   "label": "Man mountain's refuge: mine refuge chamber training. Instructor's guide and trainee's problem book",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "NIOSH report of investigations published in 2011"
+     },
+     "labels": {
+      "en": "Man mountain's refuge: mine refuge chamber training. Instructor's guide and trainee's problem book"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q25930566",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "Man mountain's refuge: mine refuge chamber training. Instructor's guide and trainee's problem book"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P16": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P16"
+        },
+        "value": {
+         "content": "Item0000000083",
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.26616/NIOSHPUB2011195",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2011-07-01T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q57006",
+         "type": "value"
+        }
+       }
+      ],
+      "P34": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P34"
+        },
+        "value": {
+         "content": "Item0000000055",
+         "type": "value"
+        }
+       }
+      ],
+      "P43": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Brnich-MJ Jr.",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Kowalski-Trakofler-KM",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q25930566"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q57006",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.26616/NIOSHPUB2011195",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "Man mountain's refuge: mine refuge chamber training. Instructor's guide and trainee's problem book"
+     },
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2011-07-01T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P34",
+     "wikibase-item",
+     "Item0000000055",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Brnich-MJ Jr.",
+     []
+    ],
+    [
+     "P16",
+     "wikibase-item",
+     "Item0000000083",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Kowalski-Trakofler-KM",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000083": {
+   "class": "Author",
+   "description": "researcher at NIOSH",
+   "id": "",
+   "label": "Charles Vaught",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "researcher at NIOSH"
+     },
+     "labels": {
+      "en": "Charles Vaught"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q65648432",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976445",
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q57162",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q65648432"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q57162",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976445",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000085": {
+   "class": "Publication",
+   "description": "2005 master's thesis by Mónica Heberling Giudice at University of Canterbury",
+   "id": "",
+   "label": "Strategic marketing for Uruguayan Eucalyptus solidwood products",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "2005 master's thesis by Mónica Heberling Giudice at University of Canterbury"
+     },
+     "labels": {
+      "en": "Strategic marketing for Uruguayan Eucalyptus solidwood products"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q112866993",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "Strategic marketing for Uruguayan Eucalyptus solidwood products"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.26021/8878",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2005-01-01T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56927",
+         "type": "value"
+        }
+       }
+      ],
+      "P34": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P34"
+        },
+        "value": {
+         "content": "Item0000000055",
+         "type": "value"
+        }
+       }
+      ],
+      "P43": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Mónica Heberling Giudice",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q112866993"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q56927",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.26021/8878",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "Strategic marketing for Uruguayan Eucalyptus solidwood products"
+     },
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2005-01-01T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P34",
+     "wikibase-item",
+     "Item0000000055",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Mónica Heberling Giudice",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000087": {
+   "class": "Publication",
+   "description": "edited volume edited by Kseniya Oksamytna and John Karlsrud published in 2020",
+   "id": "",
+   "label": "United Nations Peace Operations and International Relations Theory",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "edited volume edited by Kseniya Oksamytna and John Karlsrud published in 2020"
+     },
+     "labels": {
+      "en": "United Nations Peace Operations and International Relations Theory"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q142280991",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "United Nations Peace Operations and International Relations Theory"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.7765/9781526148889",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2020-08-11T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56401",
+         "type": "value"
+        }
+       }
+      ],
+      "P34": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P34"
+        },
+        "value": {
+         "content": "Item0000000055",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q142280991"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q56401",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.7765/9781526148889",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "United Nations Peace Operations and International Relations Theory"
+     },
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2020-08-11T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P34",
+     "wikibase-item",
+     "Item0000000055",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000088": {
+   "class": "Publication",
+   "description": "",
+   "id": "",
+   "label": "Excavations at Chester: The Roman Fortress Baths, Excavation and Recording 1732–1998. By D.J.P. Mason. Archaeological Service Excavation and Survey Report 13. Chester City Council, Chester, 2005. Pp. xi + 134, illus 123. Price: £18.00. ISBN 978 1",
+   "payload": {
+    "item": {
+     "labels": {
+      "en": "Excavations at Chester: The Roman Fortress Baths, Excavation and Recording 1732–1998. By D.J.P. Mason. Archaeological Service Excavation and Survey Report 13. Chester City Council, Chester, 2005. Pp. xi + 134, illus 123. Price: £18.00. ISBN 978 1"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q58435487",
+         "type": "value"
+        }
+       }
+      ],
+      "P128": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P128"
+        },
+        "value": {
+         "content": "396",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "Excavations at Chester: The Roman Fortress Baths, Excavation and Recording 1732–1998. By D.J.P. Mason. Archaeological Service Excavation and Survey Report 13. Chester City Council, Chester, 2005. Pp. xi + 134, illus 123. Price: £18.00. ISBN 978 1"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P16": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P16"
+        },
+        "value": {
+         "content": "Item0000000090",
+         "type": "value"
+        }
+       }
+      ],
+      "P200": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P200"
+        },
+        "value": {
+         "content": "Item0000000089",
+         "type": "value"
+        }
+       }
+      ],
+      "P26": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P26"
+        },
+        "value": {
+         "content": "38",
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.1017/S0068113X00001689",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2007-11-01T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56751",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q58435487"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q56751",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.1017/S0068113X00001689",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "Excavations at Chester: The Roman Fortress Baths, Excavation and Recording 1732–1998. By D.J.P. Mason. Archaeological Service Excavation and Survey Report 13. Chester City Council, Chester, 2005. Pp. xi + 134, illus 123. Price: £18.00. ISBN 978 1"
+     },
+     []
+    ],
+    [
+     "P26",
+     "string",
+     "38",
+     []
+    ],
+    [
+     "P128",
+     "string",
+     "396",
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2007-11-01T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P200",
+     "wikibase-item",
+     "Item0000000089",
+     []
+    ],
+    [
+     "P16",
+     "wikibase-item",
+     "Item0000000090",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000089": {
+   "class": "Journal",
+   "description": "academic journal",
+   "id": "",
+   "label": "Britannia",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "academic journal"
+     },
+     "labels": {
+      "en": "Britannia"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q918039",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q6767915",
+         "type": "value"
+        }
+       }
+      ],
+      "P24": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P24"
+        },
+        "value": {
+         "content": "0068-113X",
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56973",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q918039"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q56973",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q6767915",
+     []
+    ],
+    [
+     "P24",
+     "external-id",
+     "0068-113X",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000090": {
+   "class": "Author",
+   "description": "British archaeologist (1949-2022)",
+   "id": "",
+   "label": "Paul Thomas Bidwell",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "British archaeologist (1949-2022)"
+     },
+     "labels": {
+      "en": "Paul Thomas Bidwell"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q60227692",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976445",
+         "type": "value"
+        }
+       }
+      ],
+      "P20": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P20"
+        },
+        "value": {
+         "content": "0000-0001-7917-4705",
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q57162",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q60227692"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q57162",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976445",
+     []
+    ],
+    [
+     "P20",
+     "external-id",
+     "0000-0001-7917-4705",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000091": {
+   "class": "Publication",
+   "description": "scientific article published on 21 August 2020",
+   "id": "",
+   "label": "seg1d: A Python package for Automated segmentation of one-dimensional (1D) data",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "scientific article published on 21 August 2020"
+     },
+     "labels": {
+      "en": "seg1d: A Python package for Automated segmentation of one-dimensional (1D) data"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q106245557",
+         "type": "value"
+        }
+       }
+      ],
+      "P128": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P128"
+        },
+        "value": {
+         "content": "2404",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976449",
+         "type": "value"
+        }
+       }
+      ],
+      "P159": [
+       {
+        "property": {
+         "data_type": "monolingualtext",
+         "id": "P159"
+        },
+        "value": {
+         "content": {
+          "language": "en",
+          "text": "seg1d: A Python package for Automated segmentation of one-dimensional (1D) data"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P16": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P16"
+        },
+        "value": {
+         "content": "Item0000000092",
+         "type": "value"
+        }
+       },
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P16"
+        },
+        "value": {
+         "content": "Item0000000093",
+         "type": "value"
+        }
+       }
+      ],
+      "P200": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P200"
+        },
+        "value": {
+         "content": "Item0000000039",
+         "type": "value"
+        }
+       }
+      ],
+      "P25": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P25"
+        },
+        "value": {
+         "content": "52",
+         "type": "value"
+        }
+       }
+      ],
+      "P26": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P26"
+        },
+        "value": {
+         "content": "5",
+         "type": "value"
+        }
+       }
+      ],
+      "P27": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P27"
+        },
+        "value": {
+         "content": "10.21105/JOSS.02404",
+         "type": "value"
+        }
+       }
+      ],
+      "P28": [
+       {
+        "property": {
+         "data_type": "time",
+         "id": "P28"
+        },
+        "value": {
+         "content": {
+          "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+          "precision": 11,
+          "time": "+2020-08-21T00:00:00Z"
+         },
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q56887",
+         "type": "value"
+        }
+       }
+      ],
+      "P43": [
+       {
+        "property": {
+         "data_type": "string",
+         "id": "P43"
+        },
+        "value": {
+         "content": "Cyril Donnelly",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q106245557"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q56887",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976449",
+     []
+    ],
+    [
+     "P27",
+     "external-id",
+     "10.21105/JOSS.02404",
+     []
+    ],
+    [
+     "P159",
+     "monolingualtext",
+     {
+      "language": "en",
+      "text": "seg1d: A Python package for Automated segmentation of one-dimensional (1D) data"
+     },
+     []
+    ],
+    [
+     "P26",
+     "string",
+     "5",
+     []
+    ],
+    [
+     "P25",
+     "string",
+     "52",
+     []
+    ],
+    [
+     "P128",
+     "string",
+     "2404",
+     []
+    ],
+    [
+     "P28",
+     "time",
+     {
+      "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+      "precision": 11,
+      "time": "+2020-08-21T00:00:00Z"
+     },
+     []
+    ],
+    [
+     "P200",
+     "wikibase-item",
+     "Item0000000039",
+     []
+    ],
+    [
+     "P16",
+     "wikibase-item",
+     "Item0000000092",
+     []
+    ],
+    [
+     "P16",
+     "wikibase-item",
+     "Item0000000093",
+     []
+    ],
+    [
+     "P43",
+     "string",
+     "Cyril Donnelly",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000092": {
+   "class": "Author",
+   "description": "researcher ORCID ID = 0000-0003-3662-7203",
+   "id": "",
+   "label": "Mathew Schwartz",
+   "payload": {
+    "item": {
+     "descriptions": {
+      "en": "researcher ORCID ID = 0000-0003-3662-7203"
+     },
+     "labels": {
+      "en": "Mathew Schwartz"
+     },
+     "statements": {
+      "P12": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P12"
+        },
+        "value": {
+         "content": "Q61088351",
+         "type": "value"
+        }
+       }
+      ],
+      "P1460": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P1460"
+        },
+        "value": {
+         "content": "Q5976445",
+         "type": "value"
+        }
+       }
+      ],
+      "P20": [
+       {
+        "property": {
+         "data_type": "external-id",
+         "id": "P20"
+        },
+        "value": {
+         "content": "0000-0003-3662-7203",
+         "type": "value"
+        }
+       }
+      ],
+      "P31": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P31"
+        },
+        "value": {
+         "content": "Q57162",
+         "type": "value"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "statements": [
+    [
+     "P12",
+     "external-id",
+     "Q61088351"
+    ],
+    [
+     "P31",
+     "wikibase-item",
+     "Q57162",
+     []
+    ],
+    [
+     "P1460",
+     "wikibase-item",
+     "Q5976445",
+     []
+    ],
+    [
+     "P20",
+     "external-id",
+     "0000-0003-3662-7203",
+     []
+    ]
+   ],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "Item0000000093": {
+   "class": "Author",
+   "description": "",
+   "id": "Q1890089",
+   "label": "Todd C. Pataky",
+   "payload": {
+    "item": {
+     "labels": {
+      "en": "Todd C. Pataky"
+     },
+     "statements": {}
+    }
+   },
+   "statements": [],
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items"
+  },
+  "RELATION0": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q60231",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000000/statements"
+  },
+  "RELATION1": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000000/statements"
+  },
+  "RELATION10": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6672076",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION100": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000013/statements"
+  },
+  "RELATION101": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534271",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000013/statements"
+  },
+  "RELATION102": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6482820",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000013/statements"
+  },
+  "RELATION103": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000013",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000022/statements"
+  },
+  "RELATION104": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000013",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000021/statements"
+  },
+  "RELATION105": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534237",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000014/statements"
+  },
+  "RELATION106": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000014/statements"
+  },
+  "RELATION107": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534271",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000014/statements"
+  },
+  "RELATION108": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000014",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000023/statements"
+  },
+  "RELATION109": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534237",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000015/statements"
+  },
+  "RELATION11": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6672091",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION110": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000015/statements"
+  },
+  "RELATION111": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534271",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000015/statements"
+  },
+  "RELATION112": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6482820",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000015/statements"
+  },
+  "RELATION113": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000015",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000023/statements"
+  },
+  "RELATION114": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534245",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+  },
+  "RELATION115": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+  },
+  "RELATION116": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534271",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+  },
+  "RELATION117": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6775553",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+  },
+  "RELATION118": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "external-id",
+      "id": "P1654"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Time",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+  },
+  "RELATION119": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000024",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+  },
+  "RELATION12": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1560"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000003",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION120": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000025",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+  },
+  "RELATION121": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000026",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+  },
+  "RELATION122": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000027",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+  },
+  "RELATION123": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000028",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+  },
+  "RELATION124": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000029",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+  },
+  "RELATION125": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000030",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+  },
+  "RELATION126": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000031",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+  },
+  "RELATION127": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q57162",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000093/statements"
+  },
+  "RELATION128": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q5976445",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000093/statements"
+  },
+  "RELATION129": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "external-id",
+      "id": "P20"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "0000-0002-8292-7189",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000093/statements"
+  },
+  "RELATION13": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1560"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000004",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION130": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q56973",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000056/statements"
+  },
+  "RELATION131": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6767915",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000056/statements"
+  },
+  "RELATION132": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "external-id",
+      "id": "P24"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "0029-599X",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000056/statements"
+  },
+  "RELATION133": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672349",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000032",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION134": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672349",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000032",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000033/statements"
+  },
+  "RELATION135": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672349",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000032",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION136": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672349",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000032",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000010/statements"
+  },
+  "RELATION137": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672349",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000032",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000034/statements"
+  },
+  "RELATION138": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672349",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000032",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000006/statements"
+  },
+  "RELATION139": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672349",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000032",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000035/statements"
+  },
+  "RELATION14": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1560"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6534264",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000005",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION140": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672349",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000032",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000036/statements"
+  },
+  "RELATION141": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672366",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000037",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION142": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672349",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000038",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION143": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6775621",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000041",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION144": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6480405",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000043",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION145": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672366",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000047",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION146": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672344",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000050",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION147": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6480405",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000054",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION148": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672349",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000059",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION149": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6480405",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000061",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION15": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1513"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000002",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000001/statements"
+  },
+  "RELATION150": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6775621",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000063",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION151": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672366",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000066",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION152": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672344",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000067",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION153": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672349",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000068",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION154": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6480405",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000069",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION155": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6775621",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000070",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION156": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672366",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000072",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION157": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672344",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000079",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION158": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672349",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000081",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION159": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6480405",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000085",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION16": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1656"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000006",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION160": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6775621",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000087",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION161": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672366",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000088",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION162": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P286"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6672344",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000091",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION17": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q68663",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION18": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION19": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534270",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION2": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534268",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000000/statements"
+  },
+  "RELATION20": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6672076",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION21": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6672091",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION22": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1560"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000008",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION23": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1560"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000009",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION24": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1560"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P560"
+       },
+       "value": {
+        "content": "Q6534264",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000005",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION25": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1513"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000007",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000001/statements"
+  },
+  "RELATION26": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1656"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000010",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000007/statements"
+  },
+  "RELATION27": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q96183",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000003/statements"
+  },
+  "RELATION28": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000003/statements"
+  },
+  "RELATION29": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q5981696",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000003/statements"
+  },
+  "RELATION3": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534292",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000001/statements"
+  },
+  "RELATION30": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6672075",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000003/statements"
+  },
+  "RELATION31": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6672090",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000003/statements"
+  },
+  "RELATION32": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6481447",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000003/statements"
+  },
+  "RELATION33": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P989"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "\\frac{d I}{d t} = I \\left( \\frac{\\alpha}{N} S - \\gamma \\right)",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000003/statements"
+  },
+  "RELATION34": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000011",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "I",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000003/statements"
+  },
+  "RELATION35": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000012",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "N",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000003/statements"
+  },
+  "RELATION36": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000013",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "S",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000003/statements"
+  },
+  "RELATION37": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000014",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "\\alpha",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000003/statements"
+  },
+  "RELATION38": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000015",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "\\gamma",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000003/statements"
+  },
+  "RELATION39": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000016",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "t",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000003/statements"
+  },
+  "RELATION4": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000001/statements"
+  },
+  "RELATION40": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q96183",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/statements"
+  },
+  "RELATION41": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/statements"
+  },
+  "RELATION42": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q5981696",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/statements"
+  },
+  "RELATION43": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6672075",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/statements"
+  },
+  "RELATION44": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6672090",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/statements"
+  },
+  "RELATION45": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6481447",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/statements"
+  },
+  "RELATION46": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P989"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "\\frac{d S}{d t} = -\\frac{\\alpha}{N} S I + \\gamma I",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/statements"
+  },
+  "RELATION47": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000011",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "I",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/statements"
+  },
+  "RELATION48": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000012",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "N",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/statements"
+  },
+  "RELATION49": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000013",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "S",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/statements"
+  },
+  "RELATION5": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534269",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000001/statements"
+  },
+  "RELATION50": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000014",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "\\alpha",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/statements"
+  },
+  "RELATION51": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000015",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "\\gamma",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/statements"
+  },
+  "RELATION52": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000016",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "t",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000004/statements"
+  },
+  "RELATION53": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q96183",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000005/statements"
+  },
+  "RELATION54": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000005/statements"
+  },
+  "RELATION55": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q5981696",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000005/statements"
+  },
+  "RELATION56": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6672075",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000005/statements"
+  },
+  "RELATION57": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P989"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "S(0) + I(0) = N",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000005/statements"
+  },
+  "RELATION58": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000011",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "I",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000005/statements"
+  },
+  "RELATION59": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000012",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "N",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000005/statements"
+  },
+  "RELATION6": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1560"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000001",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000000/statements"
+  },
+  "RELATION60": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000013",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "S",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000005/statements"
+  },
+  "RELATION61": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1656"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000017",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000005/statements"
+  },
+  "RELATION62": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q96183",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000008/statements"
+  },
+  "RELATION63": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000008/statements"
+  },
+  "RELATION64": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q5981696",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000008/statements"
+  },
+  "RELATION65": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6672075",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000008/statements"
+  },
+  "RELATION66": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6672090",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000008/statements"
+  },
+  "RELATION67": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6481447",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000008/statements"
+  },
+  "RELATION68": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P989"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "\\frac{d I}{d t}=\\frac{\\alpha}{N} S I",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000008/statements"
+  },
+  "RELATION69": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000011",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "I",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000008/statements"
+  },
+  "RELATION7": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q68663",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION70": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000012",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "N",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000008/statements"
+  },
+  "RELATION71": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000013",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "S",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000008/statements"
+  },
+  "RELATION72": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000014",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "\\alpha",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000008/statements"
+  },
+  "RELATION73": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000016",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "t",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000008/statements"
+  },
+  "RELATION74": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1656"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000018",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000008/statements"
+  },
+  "RELATION75": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q96183",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
+  },
+  "RELATION76": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
+  },
+  "RELATION77": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q5981696",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
+  },
+  "RELATION78": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6672075",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
+  },
+  "RELATION79": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6672090",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
+  },
+  "RELATION8": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION80": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6481447",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
+  },
+  "RELATION81": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P989"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "\\frac{d S}{d t} = -\\frac{\\alpha}{N} S I",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
+  },
+  "RELATION82": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000011",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "I",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
+  },
+  "RELATION83": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000012",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "N",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
+  },
+  "RELATION84": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000013",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "S",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
+  },
+  "RELATION85": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000014",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "\\alpha",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
+  },
+  "RELATION86": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000016",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "t",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
+  },
+  "RELATION87": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1656"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000019",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000009/statements"
+  },
+  "RELATION88": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534237",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000011/statements"
+  },
+  "RELATION89": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000011/statements"
+  },
+  "RELATION9": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534270",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
+  },
+  "RELATION90": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534271",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000011/statements"
+  },
+  "RELATION91": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6482820",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000011/statements"
+  },
+  "RELATION92": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000011",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000020/statements"
+  },
+  "RELATION93": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000011",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000021/statements"
+  },
+  "RELATION94": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534237",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000012/statements"
+  },
+  "RELATION95": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1495"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534265",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000012/statements"
+  },
+  "RELATION96": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1460"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534271",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000012/statements"
+  },
+  "RELATION97": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6482820",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000012/statements"
+  },
+  "RELATION98": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000012",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000021/statements"
+  },
+  "RELATION99": {
+   "exists": "true",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P31"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Q6534237",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000013/statements"
+  }
+ },
+ "written": [
+  "Item0000000000",
+  "Item0000000001",
+  "Item0000000002",
+  "Item0000000003",
+  "Item0000000004",
+  "Item0000000005",
+  "Item0000000006",
+  "Item0000000007",
+  "Item0000000008",
+  "Item0000000009",
+  "Item0000000010",
+  "Item0000000011",
+  "Item0000000012",
+  "Item0000000013",
+  "Item0000000014",
+  "Item0000000015",
+  "Item0000000016",
+  "Item0000000017",
+  "Item0000000018",
+  "Item0000000019",
+  "Item0000000020",
+  "Item0000000021",
+  "Item0000000022",
+  "Item0000000023",
+  "Item0000000024",
+  "Item0000000025",
+  "Item0000000026",
+  "Item0000000027",
+  "Item0000000028",
+  "Item0000000029",
+  "Item0000000030",
+  "Item0000000031",
+  "Item0000000032",
+  "Item0000000033",
+  "Item0000000034",
+  "Item0000000035",
+  "Item0000000036",
+  "Item0000000037",
+  "Item0000000038",
+  "Item0000000039",
+  "Item0000000040",
+  "Item0000000041",
+  "Item0000000042",
+  "Item0000000043",
+  "Item0000000044",
+  "Item0000000047",
+  "Item0000000050",
+  "Item0000000054",
+  "Item0000000055",
+  "Item0000000056",
+  "Item0000000059",
+  "Item0000000060",
+  "Item0000000061",
+  "Item0000000062",
+  "Item0000000063",
+  "Item0000000066",
+  "Item0000000067",
+  "Item0000000068",
+  "Item0000000069",
+  "Item0000000070",
+  "Item0000000072",
+  "Item0000000073",
+  "Item0000000079",
+  "Item0000000080",
+  "Item0000000081",
+  "Item0000000083",
+  "Item0000000085",
+  "Item0000000087",
+  "Item0000000088",
+  "Item0000000089",
+  "Item0000000090",
+  "Item0000000091",
+  "Item0000000092",
+  "Item0000000093"
+ ]
+}

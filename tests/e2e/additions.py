@@ -265,8 +265,15 @@ def workflow(project):
     }
 
 
+def publications(project):
+    '''The publication documentation's models are the portal's: an alias of the SIS model.'''
+    sis = find(project, 'model', 'susceptible infectious susceptible model')
+    alias(project, sis, f'{ADDED} SIS model alias')
+    return {'items': [], 'statements': [], 'aliases': [(sis.name, f'{ADDED} SIS model alias')]}
+
+
 ADDITIONS = {'synthetic_model': model, 'synthetic_model_basics': model_basics, 'synthetic_algorithm': algorithm,
-             'synthetic_workflow': workflow}
+             'synthetic_workflow': workflow, 'synthetic_publications': publications}
 
 
 def in_order(expected):
