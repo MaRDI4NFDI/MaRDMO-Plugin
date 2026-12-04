@@ -32,13 +32,14 @@ nodes, a qualifier tooltip on edge click, and a filter panel that lets the user
 toggle individual node classes, literal/existing-item layers, and individual
 edge properties.
 '''
+import json
 
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from rdmo.core.plugins import get_plugin
 from rdmo.projects.models import Project
@@ -56,6 +57,8 @@ from .export.store import (
 from .export.duplicates import preview_duplicates, reuse, same_duplicate
 from .core.catalogs import catalog_of
 from .components.tex_check import check_formula
+from .project.baseline import baseline_of, loaded_items
+from .project.protection import changes, locked_places, restore
 
 
 @login_required
@@ -247,3 +250,57 @@ def check_tex(request):
     if not tex.strip() or len(tex) > TEX_CHECK_MAX_LENGTH:
         return JsonResponse({'error': 'tex'}, status=400)
     return JsonResponse(check_formula(tex))
+
+
+def _portal_page(item):
+    '''The state of the page of a portal item, as the interview's script reads it.'''
+    return {'section': item.section, 'page': item.page, 'qid': item.qid, 'curate': item.curate,
+            'locked': [list(place) for place in locked_places(item)]}
+
+
+@login_required
+@require_http_methods(['GET', 'POST'])
+def curation(request, project_id):
+    """The protection of the project's portal items, and the switch "Curate this item on the MaRDI Portal" (#241).
+
+    GET: the project's pages of portal items MaRDMO loaded, with the switch
+    and the places of their locked answers (``{"pages": [...]}``), for the
+    interview's script; anyone who may see the project.
+
+    POST (JSON ``{"section", "page", "curate", "restore"}``): switch curating
+    the item of the page on or off; anyone who may answer questions in the
+    project.  Switching off with changes answers 409 and lists them, unless
+    ``restore`` is true: then the page's answers get the baseline again.
+
+    Returns:
+        JSON: the pages, or the page switched; an error with its status.
+    """
+    project = get_object_or_404(Project, pk=project_id)
+    if not request.user.has_perm('projects.view_project_object', project):
+        return JsonResponse({'error': _('You may not see this project.')}, status=403)
+    if request.method == 'GET':
+        return JsonResponse({'pages': [_portal_page(item) for item in loaded_items(project)]})
+
+    if not request.user.has_perm('projects.change_value_object', project):
+        return JsonResponse({'error': _('You may not change the answers of this project.')}, status=403)
+    try:
+        data = json.loads(request.body or b'{}')
+        section, page, curate = str(data['section']), int(data['page']), bool(data['curate'])
+    except (ValueError, KeyError, TypeError):
+        return JsonResponse({'error': _('Expected section, page and curate.')}, status=400)
+    item = baseline_of(project, section, page)
+    if item is None:
+        return JsonResponse({'error': _('This page has no item loaded from the MaRDI Portal.')}, status=404)
+    if not curate and not item.curate:
+        return JsonResponse(_portal_page(item))
+    if not curate:
+        changed = changes(item)
+        if changed and not data.get('restore'):
+            return JsonResponse({'error': _('The answers of this page were changed.'),
+                                 'changes': [list(place) for place in changed]}, status=409)
+        if changed:
+            restore(item)
+    item.curate = curate
+    item.save(update_fields=['curate'])
+    return JsonResponse(_portal_page(item))
+

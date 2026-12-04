@@ -20,6 +20,7 @@ from ..core.ids import (
     tab_placeholder,
 )
 from ..core.searches import PROVIDERS
+from .baseline import loaded_pages, page_of, section_of
 
 
 # Attribute URIs of the answers that hold an item's ID (see id_attributes)
@@ -225,6 +226,9 @@ def remove_references(value):
     (:func:`follow_tab`).  A relation row left without target loses its
     relation type and assumptions too.
 
+    On the pages of portal items MaRDMO loaded (with a baseline, #241) the
+    answers stay: deleting a page curates nothing.
+
     Args:
         value: Deleted :class:`~rdmo.projects.models.Value` of a page's ID question.
     '''
@@ -245,6 +249,12 @@ def remove_references(value):
         return
 
     references = Value.objects.filter(project=project, snapshot=None, external_id=identifier).select_related('attribute')
+    # On the pages of portal items MaRDMO loaded, the relations stay: deleting a page only
+    # removes an item from the documentation, it curates nothing (#241)
+    loaded = loaded_pages(project)
+    if loaded:
+        references = references.exclude(pk__in=[reference.pk for reference in references
+                                                 if (section_of(reference.attribute.uri), page_of(reference)) in loaded])
     rows = {(reference.attribute.uri, reference.set_prefix, reference.set_index) for reference in references
             if reference.attribute.uri in relation_rows()}
     references.delete()

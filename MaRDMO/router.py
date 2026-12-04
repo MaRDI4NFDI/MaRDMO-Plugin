@@ -46,13 +46,14 @@ Provides:
 from contextvars import ContextVar
 
 from django.core.signals import request_finished, request_started
-from django.db.models.signals import post_delete, pre_save
+from django.db.models.signals import post_delete, pre_delete, pre_save
 from django.dispatch import receiver
 from django.urls import Resolver404, resolve
 from rdmo.projects.models import Project, Value
 from rdmo.projects.signals import value_created, value_updated
 from .core.catalogs import catalog_of
 from .project.baseline import forget_page, recording
+from .project.protection import refuse_change, refuse_deletion
 from .core.tabs import tab_name
 from .project.writes import batched_writes, is_internal_write
 from .project.identity import (
@@ -243,6 +244,21 @@ def mardmo_router_post_delete(sender, instance, **kwargs):  # pylint: disable=un
             handler(instance)
 
 
+@receiver(pre_delete, sender=Value)
+def mardmo_router_pre_delete(sender, instance=None, **kwargs):  # pylint: disable=unused-argument
+    """Pre-delete router: refuse deleting an answer MaRDMO loaded from the MaRDI Portal while it is protected (#241).
+
+    Only the interview's deletion of one answer (RDMO's value API); deleting a
+    page (``delete_set``), a project, MaRDMO's own deletions, imports and
+    snapshots pass.  The interview's script hides the controls that would
+    delete a protected answer; this is the backstop (a second tab, the API).
+    """
+    if not instance or instance.snapshot_id or not _is_interview_save():
+        return
+    if _catalog_name(instance):
+        refuse_deletion(instance)
+
+
 @receiver(pre_save, sender=Value)
 def mardmo_router_pre_save(sender, instance=None, **kwargs):  # pylint: disable=unused-argument
     """Pre-save router: give items real IDs and validate Value text before it is written.
@@ -289,6 +305,10 @@ def mardmo_router_pre_save(sender, instance=None, **kwargs):  # pylint: disable=
     # MaRDMO's own writes are not validated (see below)
     if is_internal_write():
         return
+
+    # What MaRDMO loaded from the MaRDI Portal is protected until curating is switched on (#241)
+    if _is_interview_save() and not _is_snapshot_rollback(instance):
+        refuse_change(instance)
 
     validator = PRESAVE_VALIDATOR_MAP.get(catalog_name, {}).get(attr_uri)
     # Validators check input from the interview; everything else (imports,

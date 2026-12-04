@@ -9,10 +9,11 @@ relative to the prefix under which the instance includes ``MaRDMO.urls`` in its
 - ``success/<job_id>/``         — ``show_success``: render the export result page
 - ``reuse/<project_id>/``       — ``reuse_portal_item``: the preview's "Use this item" (#141)
 - ``tex-check/``                 — ``check_tex``: the portal's verdict on a formula typed into the interview (#190)
+- ``curation/<project_id>/``    — ``curation``: the protection of the portal items, and the switch to curate one (#241)
 '''
 
 from django.urls import path
-from .views import check_tex, get_progress, reuse_portal_item, show_progress, show_success
+from .views import check_tex, curation, get_progress, reuse_portal_item, show_progress, show_success
 
 urlpatterns = [
     path("progress/<str:job_id>/", show_progress, name="show_progress"),
@@ -20,4 +21,5 @@ urlpatterns = [
     path("success/<str:job_id>/", show_success, name="show_success"),
     path("reuse/<int:project_id>/", reuse_portal_item, name="reuse_portal_item"),
     path("tex-check/", check_tex, name="tex_check"),
+    path("curation/<int:project_id>/", curation, name="curation"),
 ]

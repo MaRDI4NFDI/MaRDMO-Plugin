@@ -21,7 +21,7 @@ the user changed is changed on the portal.
   export.  Copied, imported and older projects have no baseline (safe by
   default).
 
-The baseline never breaks the fill-in (:func:`_safely`): each access to its
+The baseline never breaks the fill-in (:func:`safely`): each access to its
 tables runs in a savepoint of its own, and a database error (e.g. the tables
 are missing because ``migrate`` was not run) is logged and otherwise ignored.
 An item without baseline is only protected, never curated.
@@ -47,7 +47,7 @@ DOMAIN = f'{BASE_URI}domain/'
 _LOGGED = set()
 
 
-def _safely(action, *args):
+def safely(action, *args):
     '''Run *action* in a savepoint of its own; on a database error log it (once) and go on without a baseline.'''
     try:
         with transaction.atomic():
@@ -95,7 +95,7 @@ def recording():
     finally:
         _FILLED.reset(token)
     for (project_id, section, page), qid in filled.items():
-        _safely(record, project_id, section, page, qid)
+        safely(record, project_id, section, page, qid)
 
 
 def filled_page(project, page_uri, page, external_id):
@@ -126,7 +126,7 @@ def _copy(item, value):
 
 def baseline_of(project, section, page):
     '''The :class:`~MaRDMO.models.PortalItem` of the page, if the page still has its item; else ``None``.'''
-    return _safely(_baseline_of, project, section, page)
+    return safely(_baseline_of, project, section, page)
 
 
 def _baseline_of(project, section, page):
@@ -138,6 +138,17 @@ def _baseline_of(project, section, page):
     return item if holds else None
 
 
+def loaded_items(project):
+    '''The :class:`~MaRDMO.models.PortalItem` of the project's pages that still have their item.'''
+    items = safely(lambda: list(PortalItem.objects.filter(project=project))) or []
+    return [item for item in items if baseline_of(project, item.section, item.page) is not None]
+
+
+def loaded_pages(project):
+    '''``{(section, page)}`` of the project's pages that have a baseline and still their item.'''
+    return {(item.section, item.page) for item in loaded_items(project)}
+
+
 def follow_internal_write(value):
     '''Keep the baseline of the page of *value* current: MaRDMO itself (re)wrote the answer.'''
     if _FILLED.get() is not None or value.snapshot_id:
@@ -145,7 +156,7 @@ def follow_internal_write(value):
         return
     section = section_of(value.attribute.uri)
     if section:
-        _safely(_follow, value, section)
+        safely(_follow, value, section)
 
 
 def _follow(value, section):
@@ -166,4 +177,4 @@ def forget_page(value, deleted=False):
     identifier = value.external_id or ''
     if not deleted and identifier.startswith('mardi:'):
         items = items.exclude(qid=identifier.split(':', 1)[1])
-    _safely(items.delete)
+    safely(items.delete)

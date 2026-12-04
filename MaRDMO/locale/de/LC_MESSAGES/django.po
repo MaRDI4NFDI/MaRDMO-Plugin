@@ -871,6 +871,10 @@ msgstr "Keine Symboltabelle definiert {symbols}: wenn sie für Quantitäten steh
 msgid "Inconsistent properties: {a} and {b} cannot both be selected."
 msgstr "Widersprüchliche Eigenschaften: {a} und {b} können nicht beide ausgewählt werden."
 
+#: MaRDMO/project/protection.py:27
+msgid "This answer was loaded from the MaRDI Portal and is protected. Switch on \"Curate this item on the MaRDI Portal\" on this page to change it."
+msgstr "Diese Antwort wurde aus dem MaRDI Portal geladen und ist geschützt. Schalten Sie auf dieser Seite „Diesen Eintrag im MaRDI Portal kuratieren“ ein, um sie zu ändern."
+
 #: MaRDMO/search/worker.py:127 MaRDMO/workflow/checks.py:45 MaRDMO/workflow/checks.py:51 MaRDMO/workflow/checks.py:58 MaRDMO/workflow/checks.py:63 MaRDMO/workflow/checks.py:65 MaRDMO/workflow/checks.py:76 MaRDMO/workflow/constants.py:21 MaRDMO/templates/MaRDMO/preview_workflow.html:3
 msgid "Interdisciplinary Workflow"
 msgstr "Interdisziplinärer Workflow"
@@ -917,89 +921,105 @@ msgid_plural "{count} authors"
 msgstr[0] "{count} Autor/in"
 msgstr[1] "{count} Autor/innen"
 
-#: MaRDMO/views.py:131
+#: MaRDMO/views.py:134
 msgid "Not ready"
 msgstr "Noch nicht fertig"
 
-#: MaRDMO/views.py:132
+#: MaRDMO/views.py:135
 msgid "Job not found."
 msgstr "Der Export wurde nicht gefunden."
 
-#: MaRDMO/views.py:161
+#: MaRDMO/views.py:164
 msgid "New {class}"
 msgstr "Neu: {class}"
 
-#: MaRDMO/views.py:162
+#: MaRDMO/views.py:165
 msgid "Existing item"
 msgstr "Vorhandenes Item"
 
-#: MaRDMO/views.py:163
+#: MaRDMO/views.py:166
 msgid "New Literal Value"
 msgstr "Neuer Literalwert"
 
-#: MaRDMO/views.py:164
+#: MaRDMO/views.py:167
 msgid "Click to toggle"
 msgstr "Zum Ein- und Ausblenden klicken"
 
-#: MaRDMO/views.py:165
+#: MaRDMO/views.py:168
 msgid "Filters"
 msgstr "Filter"
 
-#: MaRDMO/views.py:166
+#: MaRDMO/views.py:169
 msgid "Node types"
 msgstr "Knotentypen"
 
-#: MaRDMO/views.py:167
+#: MaRDMO/views.py:170
 msgid "Literal values"
 msgstr "Literalwerte"
 
-#: MaRDMO/views.py:168
+#: MaRDMO/views.py:171
 msgid "Existing items"
 msgstr "Vorhandene Items"
 
-#: MaRDMO/views.py:169 MaRDMO/templates/MaRDMO/partials/_properties.html:2
+#: MaRDMO/views.py:172 MaRDMO/templates/MaRDMO/partials/_properties.html:2
 msgid "Properties"
 msgstr "Eigenschaften"
 
-#: MaRDMO/views.py:170
+#: MaRDMO/views.py:173
 msgid "Qualifiers"
 msgstr "Qualifikatoren"
 
-#: MaRDMO/views.py:171 MaRDMO/templates/MaRDMO/export_result.html:109
+#: MaRDMO/views.py:174 MaRDMO/templates/MaRDMO/export_result.html:109
 msgid "Fullscreen"
 msgstr "Vollbild"
 
-#: MaRDMO/views.py:172
+#: MaRDMO/views.py:175
 msgid "Exit fullscreen"
 msgstr "Vollbild verlassen"
 
-#: MaRDMO/views.py:180
+#: MaRDMO/views.py:183
 msgid "The portal item cannot be used"
 msgstr "Das Portal-Item kann nicht verwendet werden"
 
-#: MaRDMO/views.py:200
+#: MaRDMO/views.py:203
 msgid "Permission denied"
 msgstr "Zugriff verweigert"
 
-#: MaRDMO/views.py:201
+#: MaRDMO/views.py:204 MaRDMO/views.py:285
 msgid "You may not change the answers of this project."
 msgstr "Sie dürfen die Antworten dieses Projekts nicht ändern."
 
-#: MaRDMO/views.py:207
+#: MaRDMO/views.py:210
 msgid "This export cannot use portal items."
 msgstr "Dieser Export kann keine Portal-Items verwenden."
 
-#: MaRDMO/views.py:215
+#: MaRDMO/views.py:218
 msgid "The item is not, or no longer, a duplicate of this portal item."
 msgstr "Das Item ist kein Duplikat dieses Portal-Items (mehr)."
 
-#: MaRDMO/views.py:217 MaRDMO/templates/MaRDMO/partials/_before_export.html:85
+#: MaRDMO/views.py:220 MaRDMO/templates/MaRDMO/partials/_before_export.html:85
 msgid "This item cannot become the portal item."
 msgstr "Dieses Item kann nicht zum Portal-Item werden."
 
-#: MaRDMO/views.py:219
+#: MaRDMO/views.py:222
 msgid "The label of the portal item could not be looked up; please try again."
 msgstr "Das Label des Portal-Items konnte nicht abgefragt werden; bitte versuchen Sie es erneut."
+
+#: MaRDMO/views.py:280
+msgid "You may not see this project."
+msgstr "Sie dürfen dieses Projekt nicht sehen."
+
+#: MaRDMO/views.py:290
+msgid "Expected section, page and curate."
+msgstr "Erwartet werden section, page und curate."
+
+#: MaRDMO/views.py:293
+msgid "This page has no item loaded from the MaRDI Portal."
+msgstr "Diese Seite hat keinen aus dem MaRDI Portal geladenen Eintrag."
+
+#: MaRDMO/views.py:299
+msgid "The answers of this page were changed."
+msgstr "Die Antworten dieser Seite wurden geändert."
 
 #: MaRDMO/workflow/checks.py:17
 msgid "Procedure"
