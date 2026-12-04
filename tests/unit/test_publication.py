@@ -189,3 +189,13 @@ def test_placeholders_of_before_0_8_0_are_reported():
     assert has_old_id({'ID': 'user:p', 'author': {0: {'ID': 'no author found'}}})
     assert has_old_id({'ID': 'user:p', 'journal': {0: {'ID': 'no journal found'}}})
     assert not has_old_id({'ID': 'user:p', 'author': {0: {'ID': part_id('author', 'A. Author')}}})
+
+
+def test_authors_are_in_the_order_of_their_series_ordinals():
+    """The seventh field of an author string is its series ordinal (Wikidata, #264); without one, after them."""
+    from MaRDMO.components.publication.entities import authors_in_order  # noqa: PLC0415
+    infos = ['w:Q3 <|> C <|>  <|>  <|>  <|>  <|> 3', 'w:Q9 <|> no ordinal <|>  <|>  <|>  <|>  <|> ',
+             ' <|> A <|>  <|>  <|>  <|>  <|> 1', 'portal <|> six fields <|>  <|>  <|>  <|> ',
+             'w:Q2 <|> B <|>  <|>  <|>  <|>  <|> 2', 'w:Q10 <|> J <|>  <|>  <|>  <|>  <|> 10']
+    assert [info.split(' <|> ')[1] for info in authors_in_order(infos)] == ['A', 'B', 'C', 'J', 'no ordinal',
+                                                                           'six fields']

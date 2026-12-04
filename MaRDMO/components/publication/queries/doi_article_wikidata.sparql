@@ -27,10 +27,15 @@ OPTIONAL {{
 }}
 BIND(COALESCE(?descriptionraw_en, ?descriptionraw_mul, "No Description Provided!") As ?description)
 
+# The authors with their series ordinal (P1545), the order of authors on Wikidata (#264)
 OPTIONAL {{
-  ?idraw (wdt:P50 | wdt:P2093) ?authorraw.
+  {{ ?idraw p:P50 ?authorstatement. ?authorstatement ps:P50 ?authorraw. }}
+  UNION
+  {{ ?idraw p:P2093 ?authorstatement. ?authorstatement ps:P2093 ?authorraw. }}
+  OPTIONAL {{ ?authorstatement pq:P1545 ?authorordinalraw. }}
 }}
 BIND(COALESCE(?authorraw, "") As ?author)
+BIND(COALESCE(STR(?authorordinalraw), "") As ?authorordinal)
 BIND(IF(CONTAINS(STR(?authorraw), STR(wd:)), CONCAT("wikidata:", STRAFTER(STR(?authorraw), STR(wd:))), "") AS ?author_id)
 
 OPTIONAL {{

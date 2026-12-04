@@ -6,7 +6,7 @@ WHERE {{
 
   {{
 
-    SELECT DISTINCT ?id ?label ?description ?author ?author_id ?entrytype
+    SELECT DISTINCT ?id ?label ?description ?author ?author_id ?authorordinal ?entrytype
                     ?journal ?journal_id ?title ?date ?volume ?language
                     ?issue ?page ?reference
     WHERE {{
@@ -55,7 +55,8 @@ WHERE {{
     }}
     BIND(COALESCE(IF(CONTAINS(STR(?author), STR(wd:)), ?authorzbmathidraw, ""), "") AS ?authorzbmathid)
      
-    BIND(CONCAT(?author_id, " <|> ", ?authorlabel, " <|> ", ?authordescription, " <|> ", ?authororcid, " <|> ", ?authorzbmathid, " <|> ", ?authorwikidataid) AS ?authorInfo)
+    # The series ordinal last: the order of the authors (#264)
+    BIND(CONCAT(?author_id, " <|> ", ?authorlabel, " <|> ", ?authordescription, " <|> ", ?authororcid, " <|> ", ?authorzbmathid, " <|> ", ?authorwikidataid, " <|> ", ?authorordinal) AS ?authorInfo)
 
     # The labels of entry type, journal and language: only of items (an empty value has none);
     # without a label in English or "mul" the QID, as the label service gave it
