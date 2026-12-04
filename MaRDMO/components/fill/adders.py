@@ -29,7 +29,7 @@ from ...project.answers import get_id
 from ...core.values import is_qualifier_text, process_qualifier
 from ...project.writes import value_editor
 from ...core.ids import NEW_ITEM, item_text
-from ...core.models import Usage
+from ...core.entities import Usage
 
 
 def add_basics(project, label, description, questions, item_type, index = (None, None)):
@@ -87,7 +87,7 @@ def add_entities(project, question_set, datas, prefix):
     Args:
         project:      RDMO project instance.
         question_set: Attribute URI of the set question (e.g. the section root).
-        datas:        Iterable of :class:`~MaRDMO.core.models.Relatant` instances.
+        datas:        Iterable of :class:`~MaRDMO.core.entities.Relatant` instances.
         prefix:       Label prefix for the set page (e.g. ``"AD"``).
     '''
 
@@ -140,7 +140,7 @@ def add_new_entities(project, question_set, datas, prefix):
     Args:
         project:      RDMO project instance.
         question_set: Attribute URI of the set question.
-        datas:        Iterable of :class:`~MaRDMO.core.models.Relatant` instances
+        datas:        Iterable of :class:`~MaRDMO.core.entities.Relatant` instances
                       (``id`` is the ``user:`` ID).
         prefix:       Label prefix for the set page.
     '''

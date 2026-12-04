@@ -10,7 +10,7 @@ another with a role (found by the end-to-end tests, #242).
 from MaRDMO.components.fill.adders import add_relations_flexible
 from MaRDMO.core.config import get_questions
 from MaRDMO.core.constants import BASE_URI
-from MaRDMO.core.models import RelatantWithQualifier
+from MaRDMO.core.entities import RelatantWithQualifier
 from MaRDMO.core.properties import get_mathmoddb
 from MaRDMO.core.values import is_qualifier_text
 from MaRDMO.model.constants import props

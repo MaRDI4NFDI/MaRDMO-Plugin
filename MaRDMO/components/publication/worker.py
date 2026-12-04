@@ -160,7 +160,7 @@ def write_identifiers(project, set_index, identifiers):
 
 
 def write_citation(project, set_index, data):
-    '''Write the citation *data* (:class:`~MaRDMO.core.models.Publication`) into the hidden answers of publication *set_index*.
+    '''Write the citation *data* (:class:`~MaRDMO.components.publication.entities.Publication`) into the hidden answers of publication *set_index*.
 
     Name, description, entry type, title, date, volume, issue, pages, and the
     languages, journals and authors, each as one answer (metadata text on one

@@ -1,7 +1,7 @@
 """The interdisciplinary workflow catalog: research workflows.
 
 - :mod:`~MaRDMO.workflow.catalog` — the declaration of the catalog (#198).
-- :mod:`~MaRDMO.workflow.models` — Dataclasses for ProcessStep, Method,
+- :mod:`~MaRDMO.workflow.entities` — Dataclasses for ProcessStep, Method,
   Software, Hardware, and DataSet entities from MaRDI Portal / Wikidata,
   as well as Variables and Parameters.
 - :mod:`~MaRDMO.workflow.handlers` — Signal handlers that populate the

@@ -9,7 +9,7 @@ Provides:
 - :class:`Benchmark`  — benchmark problem associated with an algorithm
 - :class:`Software`   — software implementation of an algorithm
 - :class:`Problem`    — algorithmic problem solved by an algorithm
-- :class:`Algorithm`  — re-exported from :mod:`MaRDMO.core.models`
+- :class:`Algorithm`  — re-exported from :mod:`MaRDMO.core.entities`
 '''
 
 from dataclasses import dataclass, field
@@ -18,7 +18,7 @@ from .constants import benchmark_reference_ids
 
 from ..core.config import get_options
 from ..core.values import split_value
-from ..core.models import QueryBatch, Relatant
+from ..core.entities import QueryBatch, Relatant
 
 
 @dataclass

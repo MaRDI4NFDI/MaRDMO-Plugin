@@ -13,7 +13,7 @@ from functools import partial
 
 from rdmo.options.models import Option
 
-from . import models
+from . import entities
 from .constants import data_properties_check, props, qudt_reference_ids, relatant_uris, relation_uris
 
 from ..components.fill.base import (
@@ -247,7 +247,7 @@ class Information(BaseInformation):
             items,
             'model/queries/field_mardi.sparql',
             'model/queries/field_wikidata.sparql',
-            models.ResearchField,
+            entities.ResearchField,
         )
         name_pages(project, self.questions, items, data_by_id, 'Research Field')
         if not data_by_id:
@@ -300,7 +300,7 @@ class Information(BaseInformation):
             items,
             _sparql_file('model/queries/problem_mardi.sparql', catalog),
             _sparql_file('model/queries/problem_wikidata.sparql', catalog),
-            models.ResearchProblem,
+            entities.ResearchProblem,
         )
         name_pages(project, self.questions, items, data_by_id, 'Research Problem')
         if not data_by_id:
@@ -371,7 +371,7 @@ class Information(BaseInformation):
             items,
             'model/queries/quantity_mardi.sparql',
             'model/queries/quantity_wikidata.sparql',
-            models.QuantityOrQuantityKind,
+            entities.QuantityOrQuantityKind,
         )
         name_pages(project, self.questions, items, data_by_id, 'Quantity')
         if not data_by_id:
@@ -379,7 +379,7 @@ class Information(BaseInformation):
 
         # Fetch formula data via API for mardi items
         mardi_qids = [eid.split(':')[-1] for _, eid, _ in items if eid.startswith('mardi:')]
-        formula_data = models.fetch_formula_data(mardi_qids)
+        formula_data = entities.fetch_formula_data(mardi_qids)
         for _, external_id, _ in items:
             if external_id.startswith('mardi:') and external_id in data_by_id:
                 qid = external_id.split(':')[-1]
@@ -391,7 +391,7 @@ class Information(BaseInformation):
 
         # Fetch formula data via API for wikidata items
         wikidata_qids = [eid.split(':')[-1] for _, eid, _ in items if eid.startswith('wikidata:')]
-        wikidata_formula_data = models.fetch_formula_data_wikidata(wikidata_qids)
+        wikidata_formula_data = entities.fetch_formula_data_wikidata(wikidata_qids)
         for _, external_id, _ in items:
             if external_id.startswith('wikidata:') and external_id in data_by_id:
                 qid = external_id.split(':')[-1]
@@ -491,7 +491,7 @@ class Information(BaseInformation):
             items,
             _sparql_file('model/queries/formulation_mardi.sparql', catalog),
             _sparql_file('model/queries/formulation_wikidata.sparql', catalog),
-            models.MathematicalFormulation,
+            entities.MathematicalFormulation,
         )
         name_pages(project, self.questions, items, data_by_id, 'Mathematical Formulation')
         if not data_by_id:
@@ -501,7 +501,7 @@ class Information(BaseInformation):
         basics = 'basics' in catalog
         # Fetch formula data via API for mardi items
         mardi_qids = [] if basics else [eid.split(':')[-1] for _, eid, _ in items if eid.startswith('mardi:')]
-        formula_data = models.fetch_formula_data(mardi_qids)
+        formula_data = entities.fetch_formula_data(mardi_qids)
         for _, external_id, _ in items:
             if external_id.startswith('mardi:') and external_id in data_by_id:
                 qid = external_id.split(':')[-1]
@@ -513,7 +513,7 @@ class Information(BaseInformation):
 
         # Fetch formula data via API for wikidata items
         wikidata_qids = [] if basics else [eid.split(':')[-1] for _, eid, _ in items if eid.startswith('wikidata:')]
-        wikidata_formula_data = models.fetch_formula_data_wikidata(wikidata_qids)
+        wikidata_formula_data = entities.fetch_formula_data_wikidata(wikidata_qids)
         for _, external_id, _ in items:
             if external_id.startswith('wikidata:') and external_id in data_by_id:
                 qid = external_id.split(':')[-1]
@@ -620,7 +620,7 @@ class Information(BaseInformation):
             items,
             _sparql_file('model/queries/task_mardi.sparql', catalog),
             _sparql_file('model/queries/task_wikidata.sparql', catalog),
-            models.Task,
+            entities.Task,
         )
         name_pages(project, self.questions, items, data_by_id, 'Task')
         if not data_by_id:
@@ -735,7 +735,7 @@ class Information(BaseInformation):
             items,
             _sparql_file('model/queries/model_mardi.sparql', catalog),
             _sparql_file('model/queries/model_wikidata.sparql', catalog),
-            models.MathematicalModel,
+            entities.MathematicalModel,
         )
         name_pages(project, self.questions, items, data_by_id, 'Mathematical Model')
         if not data_by_id:

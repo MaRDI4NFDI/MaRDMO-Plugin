@@ -7,7 +7,7 @@ import MaRDMO.components.dropdowns as dropdowns
 from MaRDMO.components.fill.adders import add_entities
 from MaRDMO.core.constants import BASE_URI
 from MaRDMO.core.ids import is_user_id
-from MaRDMO.core.models import Relatant
+from MaRDMO.core.entities import Relatant
 from tests.db.conftest import answer, save
 
 

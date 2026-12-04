@@ -11,7 +11,7 @@ from rdmo.questions.models import Catalog
 from MaRDMO import main
 from MaRDMO.model.catalog import CATALOG_MODEL_BASICS_NAME, CATALOG_MODEL_NAME
 from MaRDMO.core.config import catalog_questions, get_questions
-from MaRDMO.model import models
+from MaRDMO.model import entities
 from MaRDMO.model.handlers import Information
 from tests.db.conftest import answer, save
 
@@ -42,9 +42,9 @@ def test_the_full_catalog_keeps_everything(db):
 def test_a_formula_brings_no_notation_in_the_basics_catalog(project, monkeypatch):
     asked = []
     monkeypatch.setattr('MaRDMO.model.handlers._fetch_by_source',
-                        lambda items, *args: {external_id: models.MathematicalFormulation() for _, external_id, _ in items})
-    monkeypatch.setattr(models, 'fetch_formula_data', lambda qids: asked.append(('mardi', qids)) or {})
-    monkeypatch.setattr(models, 'fetch_formula_data_wikidata', lambda qids: asked.append(('wikidata', qids)) or {})
+                        lambda items, *args: {external_id: entities.MathematicalFormulation() for _, external_id, _ in items})
+    monkeypatch.setattr(entities, 'fetch_formula_data', lambda qids: asked.append(('mardi', qids)) or {})
+    monkeypatch.setattr(entities, 'fetch_formula_data_wikidata', lambda qids: asked.append(('wikidata', qids)) or {})
     documentation = project(CATALOG_MODEL_BASICS_NAME)
     Information()._fill_formulation_batch(documentation, [(('x', 'y'), 'mardi:Q1', 0), (('z', 'w'), 'wikidata:Q2', 1)],
                                           CATALOG_MODEL_BASICS_NAME, set())

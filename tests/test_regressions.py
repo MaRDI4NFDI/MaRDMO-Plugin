@@ -16,7 +16,7 @@ import MaRDMO.components.dropdowns as dropdowns
 from MaRDMO.sources.portal import PortalItems
 from MaRDMO.core.config import get_items, get_properties
 from MaRDMO.core.properties import get_mathmoddb
-from MaRDMO.model.models import MathematicalModel
+from MaRDMO.model.entities import MathematicalModel
 from MaRDMO.export.payload import GeneratePayload
 from MaRDMO.templatetags.mardmo_tags import publication_info
 

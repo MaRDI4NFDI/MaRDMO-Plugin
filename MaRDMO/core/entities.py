@@ -80,7 +80,7 @@ class Usage:
     The shared hydration and adders write its qualifier and hardware items
     from these fields; a :class:`Relatant` gives its qualifiers as text
     (:func:`~MaRDMO.core.values.process_qualifier`).  The workflow's process steps
-    use it (:class:`~MaRDMO.workflow.models.ProcessStepUsage`).
+    use it (:class:`~MaRDMO.workflow.entities.ProcessStepUsage`).
     '''
     id: Optional[str]
     label: Optional[str]

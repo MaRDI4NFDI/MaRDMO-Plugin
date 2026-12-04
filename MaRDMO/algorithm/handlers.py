@@ -11,7 +11,7 @@ import logging
 from functools import partial
 
 from .constants import PROPS
-from .models import Benchmark, Problem
+from .entities import Benchmark, Problem
 
 from ..components.fill.base import (
     name_pages,

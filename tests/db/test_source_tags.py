@@ -12,7 +12,7 @@ from MaRDMO.components.fill.adders import add_entities
 from MaRDMO.core.constants import BASE_URI
 from MaRDMO.components.fill.adders import relation_exists
 from MaRDMO.components.dropdowns import option_help
-from MaRDMO.core.models import Relatant
+from MaRDMO.core.entities import Relatant
 from MaRDMO.providers import MaRDMOProvider
 from tests.db.conftest import answer, save
 

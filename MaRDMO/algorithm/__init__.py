@@ -1,7 +1,7 @@
 """The algorithm catalog: algorithms, with MathAlgoDB.
 
 - :mod:`~MaRDMO.algorithm.catalog` — the declaration of the catalog (#198).
-- :mod:`~MaRDMO.algorithm.models` — Dataclasses representing Algorithm, Problem,
+- :mod:`~MaRDMO.algorithm.entities` — Dataclasses representing Algorithm, Problem,
   Software, and Benchmark entities retrieved from MaRDI Portal or Wikidata.
 - :mod:`~MaRDMO.algorithm.handlers` — Signal handlers that populate the
   questionnaire when an external ID is saved.

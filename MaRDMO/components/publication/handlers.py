@@ -37,7 +37,7 @@ from ...core.values import extract_parts
 
 from .constants import PROPS, routing, ITEMINFOS, CITATIONINFOS, LANGUAGES, JOURNALS, AUTHORS
 from .utils import citation_of, clean_background_data
-from .models import Publication
+from .entities import Publication
 from .worker import (best_citation, merged_identifiers, typed_identifiers, write_citation, write_entrytype,
                      write_identifiers)
 from .classes import publication_entrytypes, with_entrytype

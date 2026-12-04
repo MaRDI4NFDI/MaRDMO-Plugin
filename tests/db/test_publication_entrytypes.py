@@ -156,7 +156,7 @@ def test_the_selection_stores_the_entrytype(project, monkeypatch):
     (None, 'scholarly article'),
 ])
 def test_a_new_publication_found_on_the_portal_gets_the_class_of_that_item(monkeypatch, identifier, expected):
-    from MaRDMO.components.publication.models import Publication
+    from MaRDMO.components.publication.entities import Publication
     monkeypatch.setattr(classes, 'publication_entrytypes',
                         lambda ids: {'mardi:Q5978397': 'not a publication: data set (MaRDI Portal)'})
     data = Publication(id=identifier, label='x', description='y', entrytype='scholarly article')

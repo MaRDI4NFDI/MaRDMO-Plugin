@@ -14,7 +14,7 @@ from MaRDMO.core.constants import BASE_URI
 from MaRDMO.core.config import get_options
 from MaRDMO.project.writes import value_editor
 from MaRDMO.components.publication import worker
-from MaRDMO.components.publication.models import Publication
+from MaRDMO.components.publication.entities import Publication
 from MaRDMO.components.publication.worker import PublicationRetriever
 
 OWN = 'user:6f1c2a3e-0000-4000-8000-000000000000'

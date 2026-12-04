@@ -21,7 +21,7 @@ from .utils import get_option_text_pair, get_size
 
 from ..core.config import get_options
 from ..core.values import split_value
-from ..core.models import QueryBatch, Relatant, Usage
+from ..core.entities import QueryBatch, Relatant, Usage
 
 
 @dataclass

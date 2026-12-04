@@ -11,7 +11,7 @@ import MaRDMO.model.handlers as handlers
 from MaRDMO.model.checks import ModelChecks
 from MaRDMO.project.pages import PageRef
 from MaRDMO.export.problems import attach
-from MaRDMO.core.models import Relatant
+from MaRDMO.core.entities import Relatant
 from MaRDMO.model.utils import map_entity_quantity
 from MaRDMO.export.payload import GeneratePayload
 from MaRDMO.components.validators import element_symbol_problems

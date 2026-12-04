@@ -9,9 +9,9 @@ hardware goes with algorithms.  The portal's answers are given here.
 import pytest
 
 from MaRDMO.core.constants import BASE_URI
-from MaRDMO.core.models import Relatant, Software
+from MaRDMO.core.entities import Relatant, Software
 from MaRDMO.sources.portal import PortalItems
-from MaRDMO.workflow.models import ProcessStep, ProcessStepUsage
+from MaRDMO.workflow.entities import ProcessStep, ProcessStepUsage
 from tests.db.conftest import answer, save
 
 MATPLOTLIB_INLINE = ('wikidata:Q107380685', 'matplotlib-inline', 'Python library')

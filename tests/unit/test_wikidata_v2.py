@@ -1,6 +1,6 @@
 '''What Wikidata's query service v2 (QLever) answers differently, read as before (#228).'''
 from MaRDMO.components.publication.handlers import _has_data
-from MaRDMO.workflow.models import Cpu
+from MaRDMO.workflow.entities import Cpu
 
 
 def test_a_count_is_a_whole_number():

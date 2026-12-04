@@ -96,7 +96,7 @@ def _first(values):
     return values
 
 
-from ...core.models import Relatant, RelatantWithClass
+from ...core.entities import Relatant, RelatantWithClass
 
 
 @dataclass
