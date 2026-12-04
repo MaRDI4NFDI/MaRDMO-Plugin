@@ -227,7 +227,7 @@ def _by_qid(qids):
 
 
 # The identifiers of a publication on the portal, by the names of their properties (#219)
-PUBLICATION_IDENTIFIERS = ('DOI', 'arXiv ID', 'zbMATH DE Number', 'zbMATH Open document ID')
+PUBLICATION_IDENTIFIERS = ('DOI', 'arXiv ID', 'zbMATH DE Number', 'zbMATH Open document ID', 'Zenodo ID')
 
 
 def publication_identifier_form(name, value):

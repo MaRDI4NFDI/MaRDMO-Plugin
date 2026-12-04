@@ -26,13 +26,17 @@ SOURCE_TAGS = {'mardi': 'mardi', 'wikidata': 'wikidata', 'user': 'project'}
 TAG_RE = re.compile(r' \[(mardi|wikidata|project)\]$')
 
 # A publication is selected by its identifier with a prefix (#158, #219): a DOI, an
-# arXiv ID or a zbMATH number (Zbl or DE number).  The option of a new publication
+# arXiv ID, a zbMATH number (Zbl or DE number) or a Zenodo record (#225, its DOI 10.5281/zenodo.<record>).
+# The option of a new publication
 # has the ID NEW_PUBLICATION + scheme + ":" + identifier (new_publication_id), which
 # the router turns into a user: ID (assign_id)
-PUBLICATION_SCHEMES = ('doi', 'arxiv', 'zbmath')
+PUBLICATION_SCHEMES = ('doi', 'arxiv', 'zbmath', 'zenodo')
 DOI_PREFIX = 'doi:'
 ARXIV_PREFIX = 'arxiv:'
 ZBMATH_PREFIX = 'zbmath:'
+# Every Zenodo record (a version or the concept of all versions) has the DOI 10.5281/zenodo.<record ID>
+ZENODO_DOI_PREFIX = '10.5281/zenodo.'
+_ZENODO_LINK_RE = re.compile(r'^(https?://)?(www\.)?zenodo\.org/(records?|doi/10\.5281/zenodo\.)/?', re.IGNORECASE)
 NEW_PUBLICATION = 'new:'
 NEW_DOI = f'{NEW_PUBLICATION}doi:'
 # Links to a DOI that are dropped when pasted after the prefix
@@ -108,7 +112,9 @@ def publication_identifier(text):
     '''The identifier of the text *text* typed for a publication: ``(scheme, identifier)``, or ``None``.
 
     The scheme is the prefix (:data:`PUBLICATION_SCHEMES`, case does not
-    matter): ``doi:10.1000/x``, ``arxiv:2301.01234``, ``zbmath:1406.35106``.
+    matter): ``doi:10.1000/x``, ``arxiv:2301.01234``, ``zbmath:1406.35106``,
+    ``zenodo:10720944``.  A Zenodo record is its DOI (``doi:10.5281/zenodo.10720944``,
+    #225); a record ID that is no number stays ``zenodo`` for the validator.
     Spaces around and what is pasted after the prefix are dropped
     (:func:`clean_doi`, :func:`clean_arxiv_id`, :func:`clean_zbmath_number`);
     an arXiv DOI is the arXiv ID (``doi:10.48550/arXiv.2301.01234`` is
@@ -127,6 +133,9 @@ def publication_identifier(text):
         return ('arxiv', arxiv_id) if arxiv_id else ('doi', doi)
     if scheme == 'arxiv':
         return 'arxiv', clean_arxiv_id(rest)
+    if scheme == 'zenodo':
+        record = clean_zenodo_record(rest)
+        return ('doi', zenodo_doi(record)) if record.isdigit() else ('zenodo', record)
     return 'zbmath', clean_zbmath_number(rest)
 
 
@@ -134,10 +143,11 @@ def publication_doi(text):
     '''The DOI of the identifier *text* typed for a publication (``doi:10.1000/x``), or ``None``.
 
     An arXiv DOI too (:func:`publication_identifier` takes it for the arXiv
-    ID); ``None`` for an arXiv ID or zbMATH number.
+    ID), and a Zenodo record (its DOI); ``None`` for a zbMATH number or a
+    Zenodo record ID that is no number.
     '''
     identifier = publication_identifier(text)
-    if identifier is None or identifier[0] == 'zbmath':
+    if identifier is None or identifier[0] in ('zbmath', 'zenodo'):
         return None
     return arxiv_doi(identifier[1]) if identifier[0] == 'arxiv' else identifier[1]
 
@@ -180,6 +190,28 @@ def clean_zbmath_number(text):
     if number.isdigit() and number.strip('0'):
         number = number.lstrip('0')
     return number
+
+
+def clean_zenodo_record(text):
+    '''The Zenodo record ID in *text*: without a link (``https://zenodo.org/records/…``) or DOI prefix.  Not checked.'''
+    record = _ZENODO_LINK_RE.sub('', (text or '').strip())
+    if record.lower().startswith(ZENODO_DOI_PREFIX):
+        record = record[len(ZENODO_DOI_PREFIX):]
+    return record.strip().rstrip('/')
+
+
+def zenodo_doi(record):
+    '''The DOI of the Zenodo record *record* (``10.5281/zenodo.10720944``).'''
+    return f'{ZENODO_DOI_PREFIX}{record}'
+
+
+def zenodo_record(doi):
+    '''The record ID of the Zenodo DOI *doi* (any case), or ``None`` for another DOI (#225).'''
+    doi = (doi or '').strip()
+    if not doi.lower().startswith(ZENODO_DOI_PREFIX):
+        return None
+    record = doi[len(ZENODO_DOI_PREFIX):]
+    return record if record.isdigit() else None
 
 
 def zbmath_kind(number):

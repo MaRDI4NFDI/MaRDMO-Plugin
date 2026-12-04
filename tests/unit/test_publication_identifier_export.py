@@ -30,6 +30,9 @@ def references(**identifiers):
     ({'ZBMATH_ZBL': '1406.35106', 'DOI': ' 10.3842/SIGMA.2018.136 ', 'ZBMATH_DE': '7000289'},
      {'DOI': '10.3842/SIGMA.2018.136', 'ZBMATH_DE': '7000289', 'ZBMATH_ZBL': '1406.35106'}),
     ({'DOI': '10.1000/x', 'URL': 'https://example.org'}, {'DOI': '10.1000/x'}),
+    # A Zenodo record also its record ID: the Zenodo importer takes care of the item then (#225)
+    ({'DOI': '10.5281/zenodo.10688674'}, {'DOI': '10.5281/zenodo.10688674', 'ZENODO': '10688674'}),
+    ({'DOI': '10.5281/ZENODO.10684541'}, {'DOI': '10.5281/ZENODO.10684541', 'ZENODO': '10684541'}),
 ])
 def test_what_the_export_writes_for_a_new_publication(identifiers, exported):
     assert exported_identifiers(references(**identifiers)) == exported

@@ -10,7 +10,8 @@ by its classes; on Wikidata, whose classes are open-ended, by the rule of
 an instance of a subclass of (an academic journal article is a scholarly
 article).  A portal item of a class MaRDMO does not know (one MaRDI's
 importer brought from Wikidata, without its superclasses) is told by that
-class's Wikidata QID, as a Wikidata item.  An item without a class passes.
+class's Wikidata QID, as a Wikidata item; the Zenodo importer's "information
+resource" is a publication without a class of its own (#225).  An item without a class passes.
 The answer is an Entrytype: the publication's class, or
 ``"not a publication: data set (MaRDI Portal)"``
 (:class:`~.types.NotPublication`).
@@ -23,7 +24,7 @@ from ...core.markers import PUBLICATION_CLASSES
 from ...core.searches import PUBLICATION_EXCLUDED, PUBLICATION_ROOTS
 from ...sources.sparql import get_sparql_query, query_sparql
 from ...sources.wikidata import wikidata_class_reach, wikidata_classes
-from .types import WIKIDATA_CLASSES, NotPublication
+from .types import PORTAL_PUBLICATIONS_WITHOUT_CLASS, WIKIDATA_CLASSES, NotPublication
 
 logger = logging.getLogger(__name__)
 
@@ -61,6 +62,9 @@ def portal_entrytype(classes, wikidata=None, reach=None):
     if own:
         return _most_specific(own)
     mapped = [(wikidata or {}).get(qid) for qid in classes if (wikidata or {}).get(qid)]
+    # The Zenodo importer's "information resource": a publication without a class of its own (#225)
+    if PORTAL_PUBLICATIONS_WITHOUT_CLASS & set(mapped):
+        return 'publication'
     if mapped and reach is None:
         return None
     reached = [reach[qid] for qid in mapped if qid in (reach or {})]

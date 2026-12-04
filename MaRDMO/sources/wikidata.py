@@ -279,6 +279,8 @@ WIKIDATA_DOI = 'P356'
 # Wikidata's arXiv ID and zbMATH Open document ID (the Zbl number; Wikidata has no DE number)
 WIKIDATA_ARXIV = 'P818'
 WIKIDATA_ZBL = 'P894'
+# Wikidata's Zenodo ID (the record of a version, #225; the portal's is "Zenodo ID")
+WIKIDATA_ZENODO = 'P4901'
 
 
 def wikidata_dois(qids):

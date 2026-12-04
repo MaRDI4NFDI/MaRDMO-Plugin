@@ -30,7 +30,7 @@ from rdmo.projects.models import Value
 from ...core.constants import BASE_URI
 from ...core.config import get_options, get_questions
 from ...project.writes import commit_writes, value_editor
-from ...core.ids import arxiv_doi, arxiv_id_of_doi, clean_arxiv_id, is_user_id, zbmath_kind
+from ...core.ids import arxiv_doi, arxiv_id_of_doi, clean_arxiv_id, is_user_id, zbmath_kind, zenodo_record
 from ..fill.adders import add_references
 
 # Publications whose citation data is looked up at the same time
@@ -77,9 +77,10 @@ def best_citation(citations):
 PUBLICATION_IDENTIFIERS = ('DOI', 'ARXIV', 'ZBMATH_DE', 'ZBMATH_ZBL')
 
 
-# The portal property of each identifier
+# The portal property of each identifier; the Zenodo record of a Zenodo DOI is no reference
+# answer, it is derived from the DOI (#225)
 IDENTIFIER_PROPERTIES = {'DOI': 'DOI', 'ARXIV': 'arXiv ID', 'ZBMATH_DE': 'zbMATH DE Number',
-                         'ZBMATH_ZBL': 'zbMATH Open document ID'}
+                         'ZBMATH_ZBL': 'zbMATH Open document ID', 'ZENODO': 'Zenodo ID'}
 
 
 def exported_identifiers(references):
@@ -87,12 +88,19 @@ def exported_identifiers(references):
 
     Every identifier it has; an arXiv paper always its arXiv ID, bare (no
     version, no prefix): other scripts on the MaRDI Portal find preprints by it.
+    A Zenodo record also its record ID (``ZENODO``, the portal's "Zenodo ID",
+    #225): as the Zenodo importer's items have it, which then takes care of
+    the item and finds it again.
     '''
     identifiers = {key: text.strip() for key, text in identifiers_of(references).items() if text.strip()}
     arxiv_id = identifiers.get('ARXIV') or arxiv_id_of_doi(identifiers.get('DOI'))
     if arxiv_id:
         identifiers['ARXIV'] = clean_arxiv_id(arxiv_id)
-    return {key: identifiers[key] for key in PUBLICATION_IDENTIFIERS if identifiers.get(key)}
+    exported = {key: identifiers[key] for key in PUBLICATION_IDENTIFIERS if identifiers.get(key)}
+    record = zenodo_record(identifiers.get('DOI'))
+    if record:
+        exported['ZENODO'] = record
+    return exported
 
 
 def identifiers_of(references):

@@ -199,3 +199,18 @@ def test_a_failed_doi_lookup_is_noticed(unreachable):
 
 def test_the_preview_asks_to_try_again_when_the_doi_lookup_failed(model, client, unreachable):
     assert 'could not check' in text(element(preview_page(client, model), id='portal-duplicates'))
+
+
+def test_a_new_publication_with_the_doi_of_a_zenodo_version_is_the_zenodo_importers_item(portal):
+    '''Its record ID is the item's "Zenodo ID", though the item has the concept DOI (#225).'''
+    from MaRDMO.components.publication.worker import IDENTIFIER_PROPERTIES, exported_identifiers  # noqa: PLC0415
+    from MaRDMO.core.config import get_options  # noqa: PLC0415
+    from MaRDMO.sources.portal import find_publications_by_identifiers  # noqa: PLC0415
+    portal('publication_duplicates')
+    version = '10.5281/zenodo.10688674'    # version 2 of Q6483241 (concept DOI 10.5281/ZENODO.10684541)
+    identifiers = [(IDENTIFIER_PROPERTIES[key], value) for key, value in exported_identifiers(
+        {0: [get_options()['DOI'], version]}).items()]
+    assert identifiers == [('DOI', version), ('Zenodo ID', '10688674')]
+    found = find_publications_by_identifiers(identifiers)
+    assert found == {('Zenodo ID', '10688674'): ('Q6483241', 'MATH+ Manual for publication to Zenodo',
+                                                 'Presentation published at Zenodo repository.')}
