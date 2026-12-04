@@ -76,6 +76,8 @@ MaRDMO keeps tables of its own in RDMO's database (since MaRDMO 0.8.0: what it l
 python manage.py migrate
 ```
 
+If this is forgotten, MaRDMO works without recording what it loaded, and `python manage.py check` warns (MaRDMO.W002).
+
 Thereby, the MaRDMO Plugin is installed and "Export to MaRDI Portal" and "Query MaRDI Portal" buttons are added in the project view.
 <!-- --8<-- [end:install] -->
 

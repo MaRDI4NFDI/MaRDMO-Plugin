@@ -20,20 +20,44 @@ the user changed is changed on the portal.
 - Only items of the MaRDI Portal: a Wikidata item becomes a new item at the
   export.  Copied, imported and older projects have no baseline (safe by
   default).
+
+The baseline never breaks the fill-in (:func:`_safely`): each access to its
+tables runs in a savepoint of its own, and a database error (e.g. the tables
+are missing because ``migrate`` was not run) is logged and otherwise ignored.
+An item without baseline is only protected, never curated.
 '''
+import logging
 from contextlib import contextmanager
 from contextvars import ContextVar
 
+from django.db import DatabaseError, transaction
 from django.db.models import Q
 from rdmo.projects.models import Value
 
 from ..core.constants import BASE_URI
 from ..models import BaselineAnswer, PortalItem
 
+logger = logging.getLogger(__name__)
+
 # The pages filled while the router's handler runs: {(project ID, section, page): QID}
 _FILLED = ContextVar('mardmo_baseline_filled', default=None)
 
 DOMAIN = f'{BASE_URI}domain/'
+# A missing table is logged once per process, not at every write
+_LOGGED = set()
+
+
+def _safely(action, *args):
+    '''Run *action* in a savepoint of its own; on a database error log it (once) and go on without a baseline.'''
+    try:
+        with transaction.atomic():
+            return action(*args)
+    except DatabaseError as error:
+        if type(error).__name__ not in _LOGGED:
+            _LOGGED.add(type(error).__name__)
+            logger.error('MaRDMO could not record what it loaded from the MaRDI Portal (has '
+                         '"python manage.py migrate" been run?): %s', error)
+        return None
 
 
 def section_of(uri):
@@ -45,11 +69,9 @@ def section_of(uri):
 
 def page_of(value):
     '''The index of the page the answer *value* is on.'''
-    # MaRDMO's own writes may give the prefix as a number (until the answer is read again)
-    prefix = str(value.set_prefix if value.set_prefix is not None else '')
-    if not prefix:
+    if not value.set_prefix:
         return value.set_index
-    return int(prefix.split('|', 1)[0])
+    return int(value.set_prefix.split('|', 1)[0])
 
 
 def page_answers(project, section, page):
@@ -73,7 +95,7 @@ def recording():
     finally:
         _FILLED.reset(token)
     for (project_id, section, page), qid in filled.items():
-        record(project_id, section, page, qid)
+        _safely(record, project_id, section, page, qid)
 
 
 def filled_page(project, page_uri, page, external_id):
@@ -96,7 +118,7 @@ def record(project_id, section, page, qid):
 
 
 def _copy(item, value):
-    return BaselineAnswer(item=item, attribute=value.attribute.uri, set_prefix=str(value.set_prefix or ''),
+    return BaselineAnswer(item=item, attribute=value.attribute.uri, set_prefix=value.set_prefix,
                           set_index=value.set_index, collection_index=value.collection_index,
                           text=value.text or '', option=value.option.uri if value.option else '',
                           external_id=value.external_id or '')
@@ -104,6 +126,10 @@ def _copy(item, value):
 
 def baseline_of(project, section, page):
     '''The :class:`~MaRDMO.models.PortalItem` of the page, if the page still has its item; else ``None``.'''
+    return _safely(_baseline_of, project, section, page)
+
+
+def _baseline_of(project, section, page):
     item = PortalItem.objects.filter(project=project, section=section, page=page).first()
     if item is None:
         return None
@@ -118,12 +144,15 @@ def follow_internal_write(value):
         # While a page is filled, the baseline is copied at the end
         return
     section = section_of(value.attribute.uri)
-    if not section:
-        return
+    if section:
+        _safely(_follow, value, section)
+
+
+def _follow(value, section):
     item = PortalItem.objects.filter(project_id=value.project_id, section=section, page=page_of(value)).first()
     if item is None:
         return
-    item.answers.filter(attribute=value.attribute.uri, set_prefix=str(value.set_prefix or ''), set_index=value.set_index,
+    item.answers.filter(attribute=value.attribute.uri, set_prefix=value.set_prefix, set_index=value.set_index,
                         collection_index=value.collection_index).delete()
     _copy(item, value).save()
 
@@ -137,4 +166,4 @@ def forget_page(value, deleted=False):
     identifier = value.external_id or ''
     if not deleted and identifier.startswith('mardi:'):
         items = items.exclude(qid=identifier.split(':', 1)[1])
-    items.delete()
+    _safely(items.delete)

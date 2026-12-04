@@ -116,3 +116,42 @@ def test_the_migrations_are_complete(db, settings):
     # The tests run without migrations (--no-migrations switches them off); this one reads MaRDMO's
     settings.MIGRATION_MODULES = {}
     call_command('makemigrations', 'MaRDMO', '--check', '--dry-run', verbosity=0)
+
+
+# --- Without MaRDMO's tables (migrate not run): the fill-in works, without baseline
+
+def test_without_the_tables_the_fill_in_works_without_baseline(project, portal, monkeypatch, caplog):
+    from django.db import connection
+    from MaRDMO.project import baseline as module
+
+    def broken(*args):
+        # A real database error, as a missing table gives it (on PostgreSQL it spoils the transaction)
+        with connection.cursor() as cursor:
+            cursor.execute('SELECT * FROM mardmo_no_such_table')
+    monkeypatch.setattr(module, 'record', broken)
+    monkeypatch.setattr(module, '_LOGGED', set())
+    documentation = selected(project, portal, 'si_model')
+    # The pages are filled all the same, and the project can still be read
+    assert page_answers(documentation, 'model', 0).filter(attribute__uri=f'{BASE_URI}domain/model/name').exists()
+    assert documentation.values.count() > 0
+    assert not PortalItem.objects.filter(project=documentation).exists()
+    assert len([record for record in caplog.records if 'migrate' in record.getMessage()]) == 1
+
+
+def test_the_check_warns_while_mardmos_migrations_are_not_applied(db, settings):
+    from MaRDMO.checks import check_migrations
+    # The tests create the tables without migrations: MaRDMO's migration is not recorded as applied
+    settings.MIGRATION_MODULES = {}
+    assert [warning.id for warning in check_migrations()] == ['MaRDMO.W002']
+
+
+def test_the_check_says_nothing_when_all_is_applied_or_there_is_no_database(db, monkeypatch):
+    from django.db import OperationalError
+    from MaRDMO import checks
+    monkeypatch.setattr(checks.MigrationExecutor, 'migration_plan', lambda self, targets: [])
+    assert checks.check_migrations() == []
+
+    def unreachable(self, connection):
+        raise OperationalError('no database')
+    monkeypatch.setattr(checks.MigrationExecutor, '__init__', unreachable)
+    assert checks.check_migrations() == []

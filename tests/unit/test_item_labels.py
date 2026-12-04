@@ -15,6 +15,8 @@ from MaRDMO.algorithm.models import Benchmark
 from MaRDMO.model.models import MathematicalModel
 
 PACKAGE = Path(__file__).parents[2] / 'MaRDMO'
+# The questions of the page name_pages names (its tab attribute marks the page filled, #241)
+TASK = {'Task': {'uri': 'domain/task'}}
 # The batch queries of the pages: the first part of a split portal query, every other one whole
 PAGES = ['model', 'model-basics', 'formulation', 'formulation-basics', 'task', 'task-basics', 'quantity']
 QUERIES = sorted(
@@ -69,14 +71,14 @@ def test_a_page_is_named_once_from_the_query_else_from_its_fallback(written):
     items = [(('old', 'old text'), 'mardi:Q1', 0), (('old', 'old text'), 'mardi:Q2', 1),
              (('old', 'old text'), 'mardi:Q3', 2)]
     data_by_id = {'mardi:Q1': _Data('heat equation', 'PDE'), 'mardi:Q2': _Data('wave equation')}
-    name_pages(None, {}, items, data_by_id, 'Task')
+    name_pages(None, TASK, items, data_by_id, 'Task')
     assert written == [('heat equation', 'PDE', 'Task', (0, 0)), ('wave equation', 'old text', 'Task', (0, 1)),
                        ('old', 'old text', 'Task', (0, 2))]
 
 
 def test_a_failed_query_names_every_page_from_its_fallback(written):
     from MaRDMO.components.fill.base import name_pages
-    name_pages(None, {}, [(('a', 'b'), 'mardi:Q1', 3)], {}, 'Task')
+    name_pages(None, TASK, [(('a', 'b'), 'mardi:Q1', 3)], {}, 'Task')
     assert written == [('a', 'b', 'Task', (0, 3))]
 
 
@@ -108,7 +110,7 @@ def test_a_publication_is_named_once_after_its_citation_query(monkeypatch, writt
     monkeypatch.setattr(handlers, 'publication_entrytypes', lambda ids: {})
     monkeypatch.setattr(handlers.Information, '_write_citation', lambda *args: None)
     information = handlers.Information.__new__(handlers.Information)
-    information.questions = {'Publication': {}}
+    information.questions = {'Publication': {'uri': 'domain/publication'}}
     information.fill_citation(None, 'Graphs (article) [mardi]', 'mardi:Q1', 4)
     assert written == [(*expected, 'Publication', (4, ''))]
 
@@ -117,7 +119,7 @@ def test_an_own_publication_is_not_named_by_the_citation(monkeypatch, written):
     from MaRDMO.components.publication import handlers
     monkeypatch.setattr(handlers, 'clean_background_data', lambda **kwargs: None)
     information = handlers.Information.__new__(handlers.Information)
-    information.questions = {'Publication': {}}
+    information.questions = {'Publication': {'uri': 'domain/publication'}}
     information.fill_citation(None, 'My paper [project]', 'user:abc', 0)
     information.fill_citation(None, '', 'mardi:Q1', 1)
     assert written == []

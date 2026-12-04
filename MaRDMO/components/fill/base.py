@@ -135,7 +135,7 @@ def name_pages(project, questions, items, data_by_id, item_type):
         description = getattr(data, 'item_description', None) or fallback_description
         add_basics(project, label, description, questions, item_type, index=(0, set_index))
         # The page is filled: its answers become the item's baseline (#241)
-        filled_page(project, questions.get(item_type, {}).get('uri'), set_index, external_id)
+        filled_page(project, questions[item_type]['uri'], set_index, external_id)
 
 
 def _fallback(text):

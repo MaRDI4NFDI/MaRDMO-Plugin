@@ -48,3 +48,12 @@ its direction, e.g. a model's research problem is a statement of the problem,
 The tables are created by `python manage.py migrate` (`MaRDMO/migrations`).
 The tests create them without migrations; `tests/db/test_baseline.py` checks
 that the migrations are complete.
+
+**The baseline never breaks the fill-in.**  Each access to its tables runs in
+a savepoint of its own (`_safely`); a database error, e.g. tables missing
+because `migrate` was not run after an update, is logged once and otherwise
+ignored, so the fill-in goes on (on PostgreSQL a failed query would otherwise
+spoil the whole open transaction).  An item without baseline is only protected,
+never curated.  `python manage.py check` warns while MaRDMO's migrations are not
+all applied (`MaRDMO.W002`, `MaRDMO/checks.py`); without a database it says
+nothing.

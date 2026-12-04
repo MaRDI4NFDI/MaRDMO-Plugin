@@ -180,7 +180,8 @@ def value_editor(project, uri, info):
         update_fields['set_index'] = info['set_index']
 
     if info.get('set_prefix') is not None:
-        update_fields['set_prefix'] = info['set_prefix']
+        # RDMO stores the prefix as text; callers may give a page's index as a number
+        update_fields['set_prefix'] = str(info['set_prefix'])
 
     # Update or create the value
     _begin_write()

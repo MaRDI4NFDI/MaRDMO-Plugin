@@ -230,7 +230,7 @@ class Information:
                 if external_id in rows:
                     self._write_citation(project, row, source, set_index, catalog)
                 # The page is filled: its answers become the item's baseline (#241)
-                filled_page(project, self.questions.get('Publication', {}).get('uri'), set_index, external_id)
+                filled_page(project, self.questions['Publication']['uri'], set_index, external_id)
 
     def _write_citation(self, project, row, source, set_index, catalog):
         '''Write references and relations of one publication from its query *row*.'''

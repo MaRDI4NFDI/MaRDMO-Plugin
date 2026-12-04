@@ -67,6 +67,9 @@ class MaRDMOConfig(AppConfig):
 
         from . import router  # noqa: F401  (registers the signal receivers)
         from django.core import checks
+        from .checks import check_migrations
         from .middleware import check_middleware
-        # manage.py check warns when the settings lack the middleware of the interview
+        # manage.py check warns when the settings lack the middleware of the interview,
+        # and when MaRDMO's tables are missing or not up to date (#241)
         checks.register(check_middleware)
+        checks.register(check_migrations)
