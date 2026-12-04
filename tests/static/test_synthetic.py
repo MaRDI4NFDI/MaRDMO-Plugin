@@ -15,12 +15,14 @@ from pathlib import Path
 import pytest
 
 from MaRDMO.core.searches import PROVIDERS
-from tests.db.test_synthetic_build import BUILDS
+from tests.db.test_synthetic_build import BUILDS, COMPLETE
 from tools.synthetic.catalog import DOMAIN, OPTIONS, Catalog
 
 DC = '{http://purl.org/dc/elements/1.1/}uri'
 PROJECTS = Path(__file__).parents[1] / 'data' / 'projects'
 BUILT = [name for name in sorted(BUILDS) if (PROJECTS / f'{name}.xml').exists()]
+# Those that use every question, option and source of their catalog
+COMPLETE_BUILT = [name for name in COMPLETE if name in BUILT]
 
 
 def answers(name):
@@ -48,7 +50,7 @@ def sources(provider):
     return offered
 
 
-@pytest.fixture(scope='module', params=BUILT)
+@pytest.fixture(scope='module', params=COMPLETE_BUILT)
 def built(request, questionnaire):
     catalog_name = BUILDS[request.param][0]
     return Catalog.read(questionnaire.path, catalog_name), answers(request.param)
@@ -206,3 +208,41 @@ def test_every_relation_arrives_in_the_export(name, questionnaire):
                     missing.append(f'{one} {option.rsplit("/", 1)[-1]} {other}: {prop}{" " + qualifier if qualifier else ""}')
     assert checked > 0
     assert missing == []
+
+
+# --- The publication documentation: every way a publication gets into MaRDMO -----------------
+
+def publications(name):
+    '''``{set_index: {attribute key: [(text, external ID)]}}`` of the publications of the documentation *name*.'''
+    found = {}
+    for node in ET.parse(PROJECTS / f'{name}.xml').getroot().find('values'):
+        key = node.find('attribute').get(DC, '').removeprefix(DOMAIN)
+        if key.startswith('publication/') and not node.findtext('set_prefix'):
+            found.setdefault(int(node.findtext('set_index') or 0), {}).setdefault(key, []).append(
+                ((node.findtext('text') or '').strip(), node.findtext('external_id') or ''))
+    return found
+
+
+def source(identifier):
+    return identifier.split(':', 1)[0] if ':' in identifier else 'name only'
+
+
+@pytest.mark.skipif('synthetic_publications' not in BUILT, reason='not built yet')
+def test_the_publication_documentation_has_every_way_in():
+    pages = publications('synthetic_publications').values()
+    ids = [page['publication/id'][0] for page in pages]
+    assert {source(external_id) for _, external_id in ids} == {'mardi', 'wikidata', 'user'}
+    # New ones selected by DOI and by arXiv ID (zenodo: is the DOI of the record, #225)
+    assert {text.split(':', 1)[0] for text, external_id in ids if external_id.startswith('user:')} >= {'doi', 'arxiv'}
+    assert {page['publication/entry-type'][0][0] for page in pages if 'publication/entry-type' in page} >= {
+        'scholarly article', 'chapter', 'conference paper', 'monograph', 'presentation', 'poster', 'report',
+        'dissertation', 'book', 'publication'}
+    authors = {source(text) for page in pages for text, _ in page.get('publication/author/id', [])}
+    assert authors >= {'mardi', 'wikidata', 'user'}
+    # Authors without ID are names only (without ORCID iD the export writes a name)
+    assert any(not text for page in pages for text, _ in page.get('publication/author/orcid', []))
+    assert {source(text) for page in pages for text, _ in page.get('publication/journal/id', [])} >= {
+        'mardi', 'wikidata', 'user'}
+    # A Zenodo record is exported with its record ID as "Zenodo ID" (P227, #225)
+    if (GOLDEN / 'synthetic_publications.json').exists():
+        assert '"P227"' in (GOLDEN / 'synthetic_publications.json').read_text(encoding='utf-8')

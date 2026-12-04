@@ -48,7 +48,11 @@ BUILDS = {  # name: (catalog, description module)
     'synthetic_model_basics': ('mardmo-model-basics-catalog', 'tools.synthetic.model_basics'),
     'synthetic_algorithm': ('mardmo-algorithm-catalog', 'tools.synthetic.algorithm'),
     'synthetic_workflow': ('mardmo-interdisciplinary-workflow-catalog', 'tools.synthetic.workflow'),
+    'synthetic_publications': ('mardmo-model-catalog', 'tools.synthetic.publications'),
 }
+# The documentations that use every question, option and source of their catalog (tests/static/test_synthetic.py);
+# synthetic_publications uses every way a publication gets into MaRDMO instead
+COMPLETE = ['synthetic_algorithm', 'synthetic_model', 'synthetic_model_basics', 'synthetic_workflow']
 
 
 # The time every answer and the project of a build have: RDMO's export writes when each was saved,

@@ -59,7 +59,8 @@ MAIN = {'model': ('model', 'Mathematical Model'), 'algorithm': ('algorithm', 'Al
         'workflow': ('workflow', 'Workflow')}
 NOTHING = {'items': [], 'statements': [], 'aliases': []}
 
-SYNTHETIC = ['synthetic_model', 'synthetic_model_basics', 'synthetic_algorithm', 'synthetic_workflow']
+SYNTHETIC = ['synthetic_model', 'synthetic_model_basics', 'synthetic_algorithm', 'synthetic_workflow',
+             'synthetic_publications']
 
 
 def answers_of(documentation):

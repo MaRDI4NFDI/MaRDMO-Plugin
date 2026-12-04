@@ -29,7 +29,7 @@ from rdmo.options.models import Option
 from rdmo.projects.models import Value
 from rdmo.projects.signals import value_created, value_updated
 
-from MaRDMO.core.ids import DOI_PREFIX, NEW_DOI, NEW_ITEM, NOT_FOUND
+from MaRDMO.core.ids import DOI_PREFIX, NEW_ITEM, NOT_FOUND, new_publication_id, publication_identifier
 from MaRDMO.router import PRESAVE_VALIDATOR_MAP
 
 from .catalog import DOMAIN, OPTIONS, Catalog
@@ -78,10 +78,17 @@ class Doi:
     '''
     doi: str
     found: Optional[str] = None
+    # The identifier as the user types it, if not ``doi:<doi>``: ``arxiv:…``, ``zbmath:…``, ``zenodo:…`` (#219, #225)
+    typed: Optional[str] = None
+
+    @property
+    def search(self):
+        return self.typed or f'{DOI_PREFIX}{self.doi}'
 
     @property
     def id(self):
-        return self.found or f'{NEW_DOI}{self.doi}'
+        '''The option the dropdown offers: the item found, or the new publication as MaRDMO names it.'''
+        return self.found or new_publication_id(*publication_identifier(self.search))
 
 
 @dataclass
@@ -389,7 +396,7 @@ class Tab:
         elif isinstance(item, Tab):
             search, wanted = item.label, (item.id, None)
         elif isinstance(item, Doi):
-            search, wanted = f'{DOI_PREFIX}{item.doi}', (item.id, None)
+            search, wanted = item.search, (item.id, None)
         else:
             search, wanted = item.search or item.label, (item.id, None)
         options = self.doc.options(question, search)
