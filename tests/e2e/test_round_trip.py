@@ -62,9 +62,9 @@ NOTHING = {'items': [], 'statements': [], 'aliases': []}
 
 SYNTHETIC = ['synthetic_model', 'synthetic_model_basics', 'synthetic_algorithm', 'synthetic_workflow',
              'synthetic_publications']
-# The large documentation (fifty models) takes long: at night only (MARDMO_E2E_LARGE, set by the workflow)
+# The large documentations (fifty main items each) take long: at night only (MARDMO_E2E_LARGE, set by the workflow)
 if os.environ.get('MARDMO_E2E_LARGE') == 'true':
-    SYNTHETIC.append('synthetic_large')
+    SYNTHETIC += ['synthetic_large_model', 'synthetic_large_algorithm', 'synthetic_large_workflow']
 
 
 def answers_of(documentation):
