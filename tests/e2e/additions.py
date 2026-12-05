@@ -272,23 +272,39 @@ def publications(project):
     return {'items': [], 'statements': [], 'aliases': [(sis.name, f'{ADDED} SIS model alias')]}
 
 
-def large(section, kind):
-    '''The large documentations are about size: an alias each on the first and the last main item.'''
+def large_model(project):
+    '''The large documentations are about size: an alias each on the first and the last model.'''
+    expected = {'items': [], 'statements': [], 'aliases': []}
+    for number in (1, 50):
+        model = find(project, 'model', f'MaRDMO large mathematical model {number}')
+        alias(project, model, f'{ADDED} large model {number} alias')
+        expected['aliases'].append((model.name, f'{ADDED} large model {number} alias'))
+    return expected
+
+
+def large_relations(section, kind, key, other_section, other_kind, property_name, pairs):
+    '''Additions of a large documentation of a catalog without aliases: for each ``(number, other)``
+    of *pairs*, the main item *number* gets the existing item *other* in its field *key*.'''
     def additions(project):
         expected = {'items': [], 'statements': [], 'aliases': []}
-        for number in (1, 50):
-            page = find(project, section, f'MaRDMO large {kind} {number}')
-            alias(project, page, f'{ADDED} large {kind} {number} alias')
-            expected['aliases'].append((page.name, f'{ADDED} large {kind} {number} alias'))
+        for number, other in pairs:
+            main = find(project, section, f'MaRDMO large {kind} {number}')
+            relatant = find(project, other_section, f'MaRDMO large {other_kind} {other}')
+            add_to(project, main, key, relatant)
+            expected['statements'].append((main.name, property_name, relatant.name, ()))
         return expected
     return additions
 
 
 ADDITIONS = {'synthetic_model': model, 'synthetic_model_basics': model_basics, 'synthetic_algorithm': algorithm,
              'synthetic_workflow': workflow, 'synthetic_publications': publications,
-             'synthetic_large_model': large('model', 'mathematical model'),
-             'synthetic_large_algorithm': large('algorithm', 'algorithm'),
-             'synthetic_large_workflow': large('workflow', 'workflow')}
+             'synthetic_large_model': large_model,
+             # Algorithms 1 and 50 (implemented by software 1 and 5) get software 3 and 7
+             'synthetic_large_algorithm': large_relations('algorithm', 'algorithm', 'software-relatant', 'software',
+                                                          'software', 'implemented by', ((1, 3), (50, 7))),
+             # Workflows 1 and 50 (with steps 1, 2 and 50, 1) get steps 10 and 25
+             'synthetic_large_workflow': large_relations('workflow', 'workflow', 'step-relatant', 'processstep',
+                                                         'process step', 'contains', ((1, 10), (50, 25)))}
 
 
 def in_order(expected):
