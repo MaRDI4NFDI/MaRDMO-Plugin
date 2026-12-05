@@ -200,15 +200,20 @@ edited volume, book review, authors ordered by their series ordinals), with
 authors and journals of every source.  `test_synthetic.py` checks that it has
 each of them (`COMPLETE` names the four that use every question).
 
-`synthetic_large` (model catalog, `tools/synthetic/large.py`) is about size:
-fifty new models, each with a formula of its own, ten computational tasks,
-ten research problems, three academic disciplines, twenty quantities and
-five quantity kinds (about 150 new items).  Cycles run through all models,
-formulas, tasks and ten quantities, specializations and definitions form
-chains, and every symbol stands for one quantity in the whole documentation.
-The preview and the export check it as the others; the end-to-end round trip
-exports it at night only (and on pushes to `feature/e2e-large*` branches), as
-it takes long.
+`synthetic_large_model`, `synthetic_large_algorithm` and
+`synthetic_large_workflow` (`tools/synthetic/large_*.py`) are about size:
+fifty new main items each (models, algorithms, workflows) with what they
+need.  The models each have a formula of their own, with tasks, research
+problems, academic disciplines, quantities and quantity kinds; the
+algorithms have algorithmic tasks, software and benchmarks; the workflows
+have process steps (computational and experimental), data sets, hardware,
+software and algorithms.  Cycles run through all main items and further
+sections (formulas, tasks, quantities, software dependencies, the data sets
+the steps read and write); specializations, subclasses and definitions form
+chains; every symbol stands for one quantity in the whole documentation.
+The preview and the export check them as the others; the end-to-end round
+trip exports them at night only (and on pushes to `feature/e2e-large*`
+branches), as they take long.
 
 They are made by a generator, not by hand: `tools/synthetic/<catalog>.py`
 describes the documentation, `tools/synthetic/writer.py` writes it as the
@@ -384,8 +389,9 @@ skipped.  At night Wikidata and the citation services are asked for real
 the artifact `e2e-recordings-<branch>`.  A schedule runs from the workflow
 file of the default branch only, so the nightly run starts once the workflow
 is on `main`; a push to the branch `feature/e2e-nightly` runs as the nightly
-run does, to try it.  The nightly run also exports `synthetic_large`
-(`MARDMO_E2E_LARGE`), as does a push to a branch named `feature/e2e-large*`.
+run does, to try it.  The nightly run also exports the
+`synthetic_large_*` documentations (`MARDMO_E2E_LARGE`), as does a push to a
+branch named `feature/e2e-large*`.
 
 When MaRDMO's vocabulary changes (`MaRDMO/data/properties.json`,
 `items.json`), make the snapshot again (read-only, about six requests to
