@@ -272,8 +272,18 @@ def publications(project):
     return {'items': [], 'statements': [], 'aliases': [(sis.name, f'{ADDED} SIS model alias')]}
 
 
+def large(project):
+    '''The large documentation is about size, the others add relations and pages: an alias each on two models.'''
+    expected = {'items': [], 'statements': [], 'aliases': []}
+    for number in (1, 50):
+        page = find(project, 'model', f'MaRDMO large mathematical model {number}')
+        alias(project, page, f'{ADDED} large model {number} alias')
+        expected['aliases'].append((page.name, f'{ADDED} large model {number} alias'))
+    return expected
+
+
 ADDITIONS = {'synthetic_model': model, 'synthetic_model_basics': model_basics, 'synthetic_algorithm': algorithm,
-             'synthetic_workflow': workflow, 'synthetic_publications': publications}
+             'synthetic_workflow': workflow, 'synthetic_publications': publications, 'synthetic_large': large}
 
 
 def in_order(expected):
