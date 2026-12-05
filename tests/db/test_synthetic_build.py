@@ -49,9 +49,10 @@ BUILDS = {  # name: (catalog, description module)
     'synthetic_algorithm': ('mardmo-algorithm-catalog', 'tools.synthetic.algorithm'),
     'synthetic_workflow': ('mardmo-interdisciplinary-workflow-catalog', 'tools.synthetic.workflow'),
     'synthetic_publications': ('mardmo-model-catalog', 'tools.synthetic.publications'),
+    'synthetic_large': ('mardmo-model-catalog', 'tools.synthetic.large'),
 }
 # The documentations that use every question, option and source of their catalog (tests/static/test_synthetic.py);
-# synthetic_publications uses every way a publication gets into MaRDMO instead
+# synthetic_publications uses every way a publication gets into MaRDMO instead, synthetic_large many items
 COMPLETE = ['synthetic_algorithm', 'synthetic_model', 'synthetic_model_basics', 'synthetic_workflow']
 
 

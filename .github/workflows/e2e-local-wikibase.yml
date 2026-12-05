@@ -81,7 +81,7 @@ jobs:
     needs: targets
     if: needs.targets.outputs.targets != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       # One at a time: each starts a Wikibase of its own
@@ -95,6 +95,11 @@ jobs:
         ${{ (github.event_name == 'schedule' || github.ref == 'refs/heads/feature/e2e-nightly') && '1'
         || github.event_name == 'push' && 'missing' || '' }}
       MARDMO_E2E_OUT: ${{ github.workspace }}/e2e-out
+      # The large synthetic documentation (tests/e2e/test_round_trip.py): at night, and on pushes
+      # to feature/e2e-large* branches (the nightly tests the integration branches, not the push)
+      MARDMO_E2E_LARGE: >-
+        ${{ github.event_name == 'schedule' || github.ref == 'refs/heads/feature/e2e-nightly'
+        || startsWith(github.ref, 'refs/heads/feature/e2e-large') }}
       QUESTIONNAIRE: questionnaire/catalog
     steps:
       # The history, to find the integration branch this commit is based on

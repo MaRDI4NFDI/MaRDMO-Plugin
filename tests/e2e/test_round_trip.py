@@ -31,6 +31,7 @@ from recordings (``e2e_<name>``, after those of the other tests).
 '''
 import copy
 import json
+import os
 
 import pytest
 import requests
@@ -61,6 +62,9 @@ NOTHING = {'items': [], 'statements': [], 'aliases': []}
 
 SYNTHETIC = ['synthetic_model', 'synthetic_model_basics', 'synthetic_algorithm', 'synthetic_workflow',
              'synthetic_publications']
+# The large documentation (fifty models) takes long: at night only (MARDMO_E2E_LARGE, set by the workflow)
+if os.environ.get('MARDMO_E2E_LARGE') == 'true':
+    SYNTHETIC.append('synthetic_large')
 
 
 def answers_of(documentation):
