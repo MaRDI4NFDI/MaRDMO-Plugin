@@ -24,13 +24,15 @@ WHERE {{
         ?authorraw rdfs:label ?labelraw.
         FILTER (lang(?labelraw) = 'en')
     }}
-    BIND(COALESCE(?labelraw, "No Label Provided!") AS ?label)
+    OPTIONAL {{ ?authorraw rdfs:label ?labelraw_mul . FILTER (lang(?labelraw_mul) = 'mul') }}
+    BIND(COALESCE(?labelraw, ?labelraw_mul, "No Label Provided!") AS ?label)
   
     OPTIONAL {{
         ?authorraw schema:description ?descriptionraw.
         FILTER (lang(?descriptionraw) = 'en')
     }}
-    BIND(COALESCE(?descriptionraw, "No Description Provided!") AS ?description)
+    OPTIONAL {{ ?authorraw schema:description ?descriptionraw_mul . FILTER (lang(?descriptionraw_mul) = 'mul') }}
+    BIND(COALESCE(?descriptionraw, ?descriptionraw_mul, "No Description Provided!") AS ?description)
   
     OPTIONAL {{
         ?authorraw wdt:{4} ?wikidataidraw

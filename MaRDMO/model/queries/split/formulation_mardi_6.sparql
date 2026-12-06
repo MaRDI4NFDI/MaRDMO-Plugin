@@ -28,13 +28,15 @@ WHERE {{
             ?assraw rdfs:label ?asslraw.
             FILTER (lang(?asslraw) = 'en')
         }}
-        BIND(COALESCE(?asslraw, "No Label Provided!") AS ?assl)
+        OPTIONAL {{ ?assraw rdfs:label ?asslraw_mul . FILTER (lang(?asslraw_mul) = 'mul') }}
+        BIND(COALESCE(?asslraw, ?asslraw_mul, "No Label Provided!") AS ?assl)
                
         OPTIONAL {{
             ?assraw schema:description ?assdraw
             FILTER (lang(?assdraw) = 'en')
         }}
-        BIND(COALESCE(?assdraw, "No Description Provided!") AS ?assd)
+        OPTIONAL {{ ?assraw schema:description ?assdraw_mul . FILTER (lang(?assdraw_mul) = 'mul') }}
+        BIND(COALESCE(?assdraw, ?assdraw_mul, "No Description Provided!") AS ?assd)
     }}
 
     OPTIONAL {{
@@ -47,13 +49,15 @@ WHERE {{
             ?confraw rdfs:label ?conflraw.
             FILTER (lang(?conflraw) = 'en')
         }}
-        BIND(COALESCE(?conflraw, "No Label Provided!") AS ?confl)
+        OPTIONAL {{ ?confraw rdfs:label ?conflraw_mul . FILTER (lang(?conflraw_mul) = 'mul') }}
+        BIND(COALESCE(?conflraw, ?conflraw_mul, "No Label Provided!") AS ?confl)
 
         OPTIONAL {{
             ?confraw schema:description ?confdraw
             FILTER (lang(?confdraw) = 'en')
         }}
-       BIND(COALESCE(?confdraw, "No Description Provided!") AS ?confd)
+        OPTIONAL {{ ?confraw schema:description ?confdraw_mul . FILTER (lang(?confdraw_mul) = 'mul') }}
+       BIND(COALESCE(?confdraw, ?confdraw_mul, "No Description Provided!") AS ?confd)
 
         OPTIONAL {{
             ?statement2 pq:{object has role} ?quaraw.

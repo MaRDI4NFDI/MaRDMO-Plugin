@@ -1,6 +1,6 @@
 [
  {
-  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q16687\"], [\"languages\", \"en\"], [\"props\", \"claims|descriptions|labels\"]], null]",
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q16687\"], [\"languagefallback\", \"1\"], [\"languages\", \"en\"], [\"props\", \"claims|descriptions|labels\"]], null]",
   "url": "https://portal.mardi4nfdi.de/w/api.php",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
@@ -12,7 +12,8 @@
     "ids": "Q16687",
     "props": "labels|descriptions|claims",
     "languages": "en",
-    "format": "json"
+    "format": "json",
+    "languagefallback": 1
    },
    "data": null,
    "headers": {
@@ -21,7 +22,7 @@
   }
  },
  {
-  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q6534338\"], [\"languages\", \"en\"], [\"props\", \"claims|descriptions|labels\"]], null]",
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q6534338\"], [\"languagefallback\", \"1\"], [\"languages\", \"en\"], [\"props\", \"claims|descriptions|labels\"]], null]",
   "url": "https://portal.mardi4nfdi.de/w/api.php",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
@@ -33,7 +34,8 @@
     "ids": "Q6534338",
     "props": "labels|descriptions|claims",
     "languages": "en",
-    "format": "json"
+    "format": "json",
+    "languagefallback": 1
    },
    "data": null,
    "headers": {
@@ -42,7 +44,7 @@
   }
  },
  {
-  "key": "[\"GET\", \"https://www.wikidata.org/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q11423\"], [\"languages\", \"en\"], [\"props\", \"descriptions|labels\"]], null]",
+  "key": "[\"GET\", \"https://www.wikidata.org/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q11423\"], [\"languagefallback\", \"1\"], [\"languages\", \"en\"], [\"props\", \"descriptions|labels\"]], null]",
   "url": "https://www.wikidata.org/w/api.php",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
@@ -54,7 +56,8 @@
     "ids": "Q11423",
     "props": "labels|descriptions",
     "languages": "en",
-    "format": "json"
+    "format": "json",
+    "languagefallback": 1
    },
    "data": null,
    "headers": {
@@ -63,7 +66,7 @@
   }
  },
  {
-  "key": "[\"GET\", \"https://www.wikidata.org/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q169478\"], [\"languages\", \"en\"], [\"props\", \"descriptions|labels\"]], null]",
+  "key": "[\"GET\", \"https://www.wikidata.org/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q169478\"], [\"languagefallback\", \"1\"], [\"languages\", \"en\"], [\"props\", \"descriptions|labels\"]], null]",
   "url": "https://www.wikidata.org/w/api.php",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
@@ -75,7 +78,8 @@
     "ids": "Q169478",
     "props": "labels|descriptions",
     "languages": "en",
-    "format": "json"
+    "format": "json",
+    "languagefallback": 1
    },
    "data": null,
    "headers": {

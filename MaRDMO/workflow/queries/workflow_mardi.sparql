@@ -129,13 +129,15 @@ WHERE {{
             ?modelraw rdfs:label ?modellraw
             FILTER (lang(?modellraw) = 'en')
         }}
-        BIND(COALESCE(?modellraw, "No Label Provided!") AS ?modell)
+        OPTIONAL {{ ?modelraw rdfs:label ?modellraw_mul . FILTER (lang(?modellraw_mul) = 'mul') }}
+        BIND(COALESCE(?modellraw, ?modellraw_mul, "No Label Provided!") AS ?modell)
 
         OPTIONAL {{
             ?modelraw schema:description ?modeldraw
             FILTER (lang(?modeldraw) = 'en')
         }}
-        BIND(COALESCE(?modeldraw, "No Description Provided!") AS ?modeld)
+        OPTIONAL {{ ?modelraw schema:description ?modeldraw_mul . FILTER (lang(?modeldraw_mul) = 'mul') }}
+        BIND(COALESCE(?modeldraw, ?modeldraw_mul, "No Description Provided!") AS ?modeld)
 
         OPTIONAL {{
             ?stmt_model pq:{used by} ?taskraw.
@@ -146,13 +148,15 @@ WHERE {{
                 ?taskraw rdfs:label ?tasklraw
                 FILTER (lang(?tasklraw) = 'en')
             }}
-            BIND(COALESCE(?tasklraw, "No Label Provided!") AS ?taskl)
+            OPTIONAL {{ ?taskraw rdfs:label ?tasklraw_mul . FILTER (lang(?tasklraw_mul) = 'mul') }}
+            BIND(COALESCE(?tasklraw, ?tasklraw_mul, "No Label Provided!") AS ?taskl)
 
             OPTIONAL {{
                 ?taskraw schema:description ?taskdraw
                 FILTER (lang(?taskdraw) = 'en')
             }}
-            BIND(COALESCE(?taskdraw, "No Description Provided!") AS ?taskd)
+            OPTIONAL {{ ?taskraw schema:description ?taskdraw_mul . FILTER (lang(?taskdraw_mul) = 'mul') }}
+            BIND(COALESCE(?taskdraw, ?taskdraw_mul, "No Description Provided!") AS ?taskd)
         }}
     }}
 
@@ -166,13 +170,15 @@ WHERE {{
             ?psraw rdfs:label ?pslraw
             FILTER (lang(?pslraw) = 'en')
         }}
-        BIND(COALESCE(?pslraw, "No Label Provided!") AS ?psl)
+        OPTIONAL {{ ?psraw rdfs:label ?pslraw_mul . FILTER (lang(?pslraw_mul) = 'mul') }}
+        BIND(COALESCE(?pslraw, ?pslraw_mul, "No Label Provided!") AS ?psl)
 
         OPTIONAL {{
             ?psraw schema:description ?psdraw
             FILTER (lang(?psdraw) = 'en')
         }}
-        BIND(COALESCE(?psdraw, "No Description Provided!") AS ?psd)
+        OPTIONAL {{ ?psraw schema:description ?psdraw_mul . FILTER (lang(?psdraw_mul) = 'mul') }}
+        BIND(COALESCE(?psdraw, ?psdraw_mul, "No Description Provided!") AS ?psd)
     }}
 
     OPTIONAL {{
@@ -183,12 +189,14 @@ WHERE {{
             ?conwraw rdfs:label ?conwlraw
             FILTER (lang(?conwlraw) = 'en')
         }}
-        BIND(COALESCE(?conwlraw, "No Label Provided!") AS ?conwl)
+        OPTIONAL {{ ?conwraw rdfs:label ?conwlraw_mul . FILTER (lang(?conwlraw_mul) = 'mul') }}
+        BIND(COALESCE(?conwlraw, ?conwlraw_mul, "No Label Provided!") AS ?conwl)
         OPTIONAL {{
             ?conwraw schema:description ?conwdraw
             FILTER (lang(?conwdraw) = 'en')
         }}
-        BIND(COALESCE(?conwdraw, "No Description Provided!") AS ?conwd)
+        OPTIONAL {{ ?conwraw schema:description ?conwdraw_mul . FILTER (lang(?conwdraw_mul) = 'mul') }}
+        BIND(COALESCE(?conwdraw, ?conwdraw_mul, "No Description Provided!") AS ?conwd)
     }}
 
     OPTIONAL {{
@@ -199,12 +207,14 @@ WHERE {{
             ?coniwraw rdfs:label ?coniwlraw
             FILTER (lang(?coniwlraw) = 'en')
         }}
-        BIND(COALESCE(?coniwlraw, "No Label Provided!") AS ?coniwl)
+        OPTIONAL {{ ?coniwraw rdfs:label ?coniwlraw_mul . FILTER (lang(?coniwlraw_mul) = 'mul') }}
+        BIND(COALESCE(?coniwlraw, ?coniwlraw_mul, "No Label Provided!") AS ?coniwl)
         OPTIONAL {{
             ?coniwraw schema:description ?coniwdraw
             FILTER (lang(?coniwdraw) = 'en')
         }}
-        BIND(COALESCE(?coniwdraw, "No Description Provided!") AS ?coniwd)
+        OPTIONAL {{ ?coniwraw schema:description ?coniwdraw_mul . FILTER (lang(?coniwdraw_mul) = 'mul') }}
+        BIND(COALESCE(?coniwdraw, ?coniwdraw_mul, "No Description Provided!") AS ?coniwd)
     }}
 
     OPTIONAL {{
@@ -220,12 +230,14 @@ WHERE {{
             ?pubraw rdfs:label ?publraw .
             FILTER (lang(?publraw) = 'en')
         }}
-        BIND(COALESCE(?publraw, "No Label Provided!") AS ?publ)
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER (lang(?publraw_mul) = 'mul') }}
+        BIND(COALESCE(?publraw, ?publraw_mul, "No Label Provided!") AS ?publ)
         OPTIONAL {{
             ?pubraw schema:description ?pubdraw .
             FILTER (lang(?pubdraw) = 'en')
         }}
-        BIND(COALESCE(?pubdraw, "No Description Provided!") AS ?pubd)
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_mul . FILTER (lang(?pubdraw_mul) = 'mul') }}
+        BIND(COALESCE(?pubdraw, ?pubdraw_mul, "No Description Provided!") AS ?pubd)
     }}
 
 }}

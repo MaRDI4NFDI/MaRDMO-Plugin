@@ -20,13 +20,15 @@ WHERE {{
             ?conmraw rdfs:label ?conmlraw.
             FILTER (lang(?conmlraw) = 'en')
         }}
-        BIND(COALESCE(?conmlraw, "No Label Provided!") AS ?conml)
+        OPTIONAL {{ ?conmraw rdfs:label ?conmlraw_mul . FILTER (lang(?conmlraw_mul) = 'mul') }}
+        BIND(COALESCE(?conmlraw, ?conmlraw_mul, "No Label Provided!") AS ?conml)
         
         OPTIONAL {{
             ?conmraw schema:description ?conmdraw
             FILTER (lang(?conmdraw) = 'en')
         }}
-        BIND(COALESCE(?conmdraw, "No Description Provided!") AS ?conmd)
+        OPTIONAL {{ ?conmraw schema:description ?conmdraw_mul . FILTER (lang(?conmdraw_mul) = 'mul') }}
+        BIND(COALESCE(?conmdraw, ?conmdraw_mul, "No Description Provided!") AS ?conmd)
     }}
 
     OPTIONAL {{
@@ -39,13 +41,15 @@ WHERE {{
             ?conimraw rdfs:label ?conimlraw.
             FILTER (lang(?conimlraw) = 'en')
         }}
-        BIND(COALESCE(?conimlraw, "No Label Provided!") AS ?coniml)
+        OPTIONAL {{ ?conimraw rdfs:label ?conimlraw_mul . FILTER (lang(?conimlraw_mul) = 'mul') }}
+        BIND(COALESCE(?conimlraw, ?conimlraw_mul, "No Label Provided!") AS ?coniml)
         
         OPTIONAL {{
             ?conimraw schema:description ?conimdraw
             FILTER (lang(?conimdraw) = 'en')
         }}
-        BIND(COALESCE(?conimdraw, "No Description Provided!") AS ?conimd)
+        OPTIONAL {{ ?conimraw schema:description ?conimdraw_mul . FILTER (lang(?conimdraw_mul) = 'mul') }}
+        BIND(COALESCE(?conimdraw, ?conimdraw_mul, "No Description Provided!") AS ?conimd)
     }}
 
     OPTIONAL {{
@@ -58,13 +62,15 @@ WHERE {{
             ?dbmraw rdfs:label ?dbmlraw.
             FILTER (lang(?dbmlraw) = 'en')
         }}
-        BIND(COALESCE(?dbmlraw, "No Label Provided!") AS ?dbml)
+        OPTIONAL {{ ?dbmraw rdfs:label ?dbmlraw_mul . FILTER (lang(?dbmlraw_mul) = 'mul') }}
+        BIND(COALESCE(?dbmlraw, ?dbmlraw_mul, "No Label Provided!") AS ?dbml)
         
         OPTIONAL {{
             ?dbmraw schema:description ?dbmdraw
             FILTER (lang(?dbmdraw) = 'en')
         }}
-        BIND(COALESCE(?dbmdraw, "No Description Provided!") AS ?dbmd)
+        OPTIONAL {{ ?dbmraw schema:description ?dbmdraw_mul . FILTER (lang(?dbmdraw_mul) = 'mul') }}
+        BIND(COALESCE(?dbmdraw, ?dbmdraw_mul, "No Description Provided!") AS ?dbmd)
     }}
 
     OPTIONAL {{
@@ -77,13 +83,15 @@ WHERE {{
             ?dmraw rdfs:label ?dmlraw.
             FILTER (lang(?dmlraw) = 'en')
         }}
-        BIND(COALESCE(?dmlraw, "No Label Provided!") AS ?dml)
+        OPTIONAL {{ ?dmraw rdfs:label ?dmlraw_mul . FILTER (lang(?dmlraw_mul) = 'mul') }}
+        BIND(COALESCE(?dmlraw, ?dmlraw_mul, "No Label Provided!") AS ?dml)
         
         OPTIONAL {{
             ?dmraw schema:description ?dmdraw
             FILTER (lang(?dmdraw) = 'en')
         }}
-        BIND(COALESCE(?dmdraw, "No Description Provided!") AS ?dmd)
+        OPTIONAL {{ ?dmraw schema:description ?dmdraw_mul . FILTER (lang(?dmdraw_mul) = 'mul') }}
+        BIND(COALESCE(?dmdraw, ?dmdraw_mul, "No Description Provided!") AS ?dmd)
     }}
 }}
 GROUP BY ?id

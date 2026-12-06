@@ -42,15 +42,17 @@ WHERE {{
             ?plraw rdfs:label ?pllraw
             FILTER (lang(?pllraw) = 'en')
         }}
+        OPTIONAL {{ ?plraw rdfs:label ?pllraw_mul . FILTER (lang(?pllraw_mul) = 'mul') }}
 
-        BIND(COALESCE(?pllraw, "No Label Provided!") AS ?pll)
+        BIND(COALESCE(?pllraw, ?pllraw_mul, "No Label Provided!") AS ?pll)
 
         OPTIONAL {{
             ?plraw schema:description ?pldraw
             FILTER (lang(?pldraw) = 'en')
         }}
+        OPTIONAL {{ ?plraw schema:description ?pldraw_mul . FILTER (lang(?pldraw_mul) = 'mul') }}
 
-        BIND(COALESCE(?pldraw, "No Description Provided!") AS ?pld)
+        BIND(COALESCE(?pldraw, ?pldraw_mul, "No Description Provided!") AS ?pld)
     }}
 
     OPTIONAL {{
@@ -61,15 +63,17 @@ WHERE {{
             ?dpraw rdfs:label ?dplraw
             FILTER (lang(?dplraw) = 'en')
         }}
+        OPTIONAL {{ ?dpraw rdfs:label ?dplraw_mul . FILTER (lang(?dplraw_mul) = 'mul') }}
 
-        BIND(COALESCE(?dplraw, "No Label Provided!") AS ?dpl)
+        BIND(COALESCE(?dplraw, ?dplraw_mul, "No Label Provided!") AS ?dpl)
 
         OPTIONAL {{
             ?dpraw schema:description ?dpdraw
             FILTER (lang(?dpdraw) = 'en')
         }}
+        OPTIONAL {{ ?dpraw schema:description ?dpdraw_mul . FILTER (lang(?dpdraw_mul) = 'mul') }}
 
-        BIND(COALESCE(?dpdraw, "No Description Provided!") AS ?dpd)
+        BIND(COALESCE(?dpdraw, ?dpdraw_mul, "No Description Provided!") AS ?dpd)
     }}
 
     OPTIONAL {{
@@ -82,13 +86,15 @@ WHERE {{
             ?benchraw rdfs:label ?benchlraw.
             FILTER (lang(?benchlraw) = 'en')
         }}
-        BIND(COALESCE(?benchlraw, "No Label Provided!") AS ?benchl)
+        OPTIONAL {{ ?benchraw rdfs:label ?benchlraw_mul . FILTER (lang(?benchlraw_mul) = 'mul') }}
+        BIND(COALESCE(?benchlraw, ?benchlraw_mul, "No Label Provided!") AS ?benchl)
 
         OPTIONAL {{
             ?benchraw schema:description ?benchdraw
             FILTER (lang(?benchdraw) = 'en')
         }}
-        BIND(COALESCE(?benchdraw, "No Description Provided!") AS ?benchd)
+        OPTIONAL {{ ?benchraw schema:description ?benchdraw_mul . FILTER (lang(?benchdraw_mul) = 'mul') }}
+        BIND(COALESCE(?benchdraw, ?benchdraw_mul, "No Description Provided!") AS ?benchd)
     }}
   
     OPTIONAL {{
@@ -102,13 +108,15 @@ WHERE {{
             ?pubraw rdfs:label ?publraw .
             FILTER (lang(?publraw) = 'en')
         }}
-        BIND(COALESCE(?publraw, "No Label Provided!") AS ?publ)
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER (lang(?publraw_mul) = 'mul') }}
+        BIND(COALESCE(?publraw, ?publraw_mul, "No Label Provided!") AS ?publ)
 
         OPTIONAL {{
             ?pubraw schema:description ?pubdraw .
             FILTER (lang(?pubdraw) = 'en')
         }}
-        BIND(COALESCE(?pubdraw, "No Description Provided!") AS ?pubd)
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_mul . FILTER (lang(?pubdraw_mul) = 'mul') }}
+        BIND(COALESCE(?pubdraw, ?pubdraw_mul, "No Description Provided!") AS ?pubd)
     }}
 }}
 GROUP BY ?id ?DOI ?SWMATH ?SOURCECODE_URL ?DESCRIPTION_URL

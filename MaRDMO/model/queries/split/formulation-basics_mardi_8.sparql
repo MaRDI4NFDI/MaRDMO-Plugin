@@ -20,13 +20,15 @@ WHERE {{
             ?lbfraw rdfs:label ?lbflraw.
             FILTER (lang(?lbflraw) = 'en')
         }}
-        BIND(COALESCE(?lbflraw, "No Label Provided!") AS ?lbfl)
+        OPTIONAL {{ ?lbfraw rdfs:label ?lbflraw_mul . FILTER (lang(?lbflraw_mul) = 'mul') }}
+        BIND(COALESCE(?lbflraw, ?lbflraw_mul, "No Label Provided!") AS ?lbfl)
 
         OPTIONAL {{
             ?lbfraw schema:description ?lbfdraw
             FILTER (lang(?lbfdraw) = 'en')
         }}
-        BIND(COALESCE(?lbfdraw, "No Description Provided!") AS ?lbfd)
+        OPTIONAL {{ ?lbfraw schema:description ?lbfdraw_mul . FILTER (lang(?lbfdraw_mul) = 'mul') }}
+        BIND(COALESCE(?lbfdraw, ?lbfdraw_mul, "No Description Provided!") AS ?lbfd)
     }}
 
     OPTIONAL {{
@@ -39,13 +41,15 @@ WHERE {{
             ?lfraw rdfs:label ?lflraw.
             FILTER (lang(?lflraw) = 'en')
         }}
-        BIND(COALESCE(?lflraw, "No Label Provided!") AS ?lfl)
+        OPTIONAL {{ ?lfraw rdfs:label ?lflraw_mul . FILTER (lang(?lflraw_mul) = 'mul') }}
+        BIND(COALESCE(?lflraw, ?lflraw_mul, "No Label Provided!") AS ?lfl)
         
         OPTIONAL {{
             ?lfraw schema:description ?lfdraw
             FILTER (lang(?lfdraw) = 'en')
         }}
-        BIND(COALESCE(?lfdraw, "No Description Provided!") AS ?lfd)
+        OPTIONAL {{ ?lfraw schema:description ?lfdraw_mul . FILTER (lang(?lfdraw_mul) = 'mul') }}
+        BIND(COALESCE(?lfdraw, ?lfdraw_mul, "No Description Provided!") AS ?lfd)
     }}
 
     OPTIONAL {{
@@ -58,13 +62,15 @@ WHERE {{
             ?hwffraw rdfs:label ?hwfflraw.
             FILTER (lang(?hwfflraw) = 'en')
         }}
-        BIND(COALESCE(?hwfflraw, "No Label Provided!") AS ?hwffl)
+        OPTIONAL {{ ?hwffraw rdfs:label ?hwfflraw_mul . FILTER (lang(?hwfflraw_mul) = 'mul') }}
+        BIND(COALESCE(?hwfflraw, ?hwfflraw_mul, "No Label Provided!") AS ?hwffl)
 
         OPTIONAL {{
             ?hwffraw schema:description ?hwffdraw
             FILTER (lang(?hwffdraw) = 'en')
         }}
-        BIND(COALESCE(?hwffdraw, "No Description Provided!") AS ?hwffd)
+        OPTIONAL {{ ?hwffraw schema:description ?hwffdraw_mul . FILTER (lang(?hwffdraw_mul) = 'mul') }}
+        BIND(COALESCE(?hwffdraw, ?hwffdraw_mul, "No Description Provided!") AS ?hwffd)
     }}
 
     OPTIONAL {{
@@ -77,13 +83,15 @@ WHERE {{
             ?iwffraw rdfs:label ?iwfflraw.
             FILTER (lang(?iwfflraw) = 'en')
         }}
-        BIND(COALESCE(?iwfflraw, "No Label Provided!") AS ?iwffl)
+        OPTIONAL {{ ?iwffraw rdfs:label ?iwfflraw_mul . FILTER (lang(?iwfflraw_mul) = 'mul') }}
+        BIND(COALESCE(?iwfflraw, ?iwfflraw_mul, "No Label Provided!") AS ?iwffl)
 
         OPTIONAL {{
             ?iwffraw schema:description ?iwffdraw
             FILTER (lang(?iwffdraw) = 'en')
         }}
-        BIND(COALESCE(?iwffdraw, "No Description Provided!") AS ?iwffd)
+        OPTIONAL {{ ?iwffraw schema:description ?iwffdraw_mul . FILTER (lang(?iwffdraw_mul) = 'mul') }}
+        BIND(COALESCE(?iwffdraw, ?iwffdraw_mul, "No Description Provided!") AS ?iwffd)
     }}
 }}
 GROUP BY ?id

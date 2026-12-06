@@ -28,6 +28,7 @@ from dataclasses import replace
 from ...core.constants import BASE_URI, WIKIDATA
 from ...core.config import get_items, get_properties, get_questions, get_url
 from ...core.properties import get_publication_mapping
+from ...core.values import NO_DESCRIPTION, NO_LABEL
 from ...sources.sparql import get_sparql_query
 from ...sources.sparql import query_sparql
 from ..fill.adders import add_basics, add_references, add_relations_flexible
@@ -78,7 +79,7 @@ def _query_citations(source, external_ids):
 
 
 # The placeholders of the citation query where a publication has no label or description
-_NOT_PROVIDED = {'label': 'No Label Provided!', 'description': 'No Description Provided!'}
+_NOT_PROVIDED = {'label': NO_LABEL, 'description': NO_DESCRIPTION}
 
 
 def _row_value(row, key):
@@ -89,7 +90,7 @@ def _row_value(row, key):
 
 def _has_data(row):
     '''Whether the citation row *row* has the publication (a DOI or a label), not just its ID.'''
-    return bool(row.get('doi')) or row.get('label', {}).get('value') not in (None, 'No Label Provided!')
+    return bool(row.get('doi')) or row.get('label', {}).get('value') not in (None, NO_LABEL)
 
 
 def _filter_pub_by_class(data, class_set):

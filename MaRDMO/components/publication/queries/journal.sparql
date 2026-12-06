@@ -18,13 +18,15 @@ WHERE {{
         ?journalraw rdfs:label ?journallabelraw.
         FILTER (lang(?journallabelraw) = 'en')
     }}
-    BIND(COALESCE(?journallabelraw, "No Label Provided!") As ?journallabel)
+    OPTIONAL {{ ?journalraw rdfs:label ?journallabelraw_mul . FILTER (lang(?journallabelraw_mul) = 'mul') }}
+    BIND(COALESCE(?journallabelraw, ?journallabelraw_mul, "No Label Provided!") As ?journallabel)
     
     OPTIONAL {{
         ?journalraw schema:description ?journaldescriptionraw.
         FILTER (lang(?journaldescriptionraw) = 'en')
     }}
-    BIND(COALESCE(?journaldescriptionraw, "No Description Provided!") As ?journaldescription)
+    OPTIONAL {{ ?journalraw schema:description ?journaldescriptionraw_mul . FILTER (lang(?journaldescriptionraw_mul) = 'mul') }}
+    BIND(COALESCE(?journaldescriptionraw, ?journaldescriptionraw_mul, "No Description Provided!") As ?journaldescription)
 
     OPTIONAL {{
         ?journalraw wdt:{1} ?journalissnraw

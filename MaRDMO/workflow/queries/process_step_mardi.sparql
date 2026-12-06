@@ -42,15 +42,17 @@ WHERE {{
             ?inputraw rdfs:label ?inputlraw
             FILTER (lang(?inputlraw) = 'en')
         }}
+        OPTIONAL {{ ?inputraw rdfs:label ?inputlraw_mul . FILTER (lang(?inputlraw_mul) = 'mul') }}
 
-        BIND(COALESCE(?inputlraw, "No Label Provided!") AS ?inputl)
+        BIND(COALESCE(?inputlraw, ?inputlraw_mul, "No Label Provided!") AS ?inputl)
 
         OPTIONAL {{
             ?inputraw schema:description ?inputdraw
             FILTER (lang(?inputdraw) = 'en')
         }}
+        OPTIONAL {{ ?inputraw schema:description ?inputdraw_mul . FILTER (lang(?inputdraw_mul) = 'mul') }}
 
-        BIND(COALESCE(?inputdraw, "No Description Provided!") AS ?inputd)
+        BIND(COALESCE(?inputdraw, ?inputdraw_mul, "No Description Provided!") AS ?inputd)
     }}
 
     OPTIONAL {{
@@ -61,15 +63,17 @@ WHERE {{
             ?outputraw rdfs:label ?outputlraw
             FILTER (lang(?outputlraw) = 'en')
         }}
+        OPTIONAL {{ ?outputraw rdfs:label ?outputlraw_mul . FILTER (lang(?outputlraw_mul) = 'mul') }}
 
-        BIND(COALESCE(?outputlraw, "No Label Provided!") AS ?outputl)
+        BIND(COALESCE(?outputlraw, ?outputlraw_mul, "No Label Provided!") AS ?outputl)
 
         OPTIONAL {{
             ?outputraw schema:description ?outputdraw
             FILTER (lang(?outputdraw) = 'en')
         }}
+        OPTIONAL {{ ?outputraw schema:description ?outputdraw_mul . FILTER (lang(?outputdraw_mul) = 'mul') }}
 
-        BIND(COALESCE(?outputdraw, "No Description Provided!") AS ?outputd)
+        BIND(COALESCE(?outputdraw, ?outputdraw_mul, "No Description Provided!") AS ?outputd)
     }}
 
     OPTIONAL {{
@@ -83,15 +87,17 @@ WHERE {{
             ?methodraw rdfs:label ?methodlraw
             FILTER (lang(?methodlraw) = 'en')
         }}
+        OPTIONAL {{ ?methodraw rdfs:label ?methodlraw_mul . FILTER (lang(?methodlraw_mul) = 'mul') }}
 
-        BIND(COALESCE(?methodlraw, "No Label Provided!") AS ?methodl)
+        BIND(COALESCE(?methodlraw, ?methodlraw_mul, "No Label Provided!") AS ?methodl)
 
         OPTIONAL {{
             ?methodraw schema:description ?methoddraw
             FILTER (lang(?methoddraw) = 'en')
         }}
+        OPTIONAL {{ ?methodraw schema:description ?methoddraw_mul . FILTER (lang(?methoddraw_mul) = 'mul') }}
 
-        BIND(COALESCE(?methoddraw, "No Description Provided!") AS ?methodd)
+        BIND(COALESCE(?methoddraw, ?methoddraw_mul, "No Description Provided!") AS ?methodd)
 
         OPTIONAL {{
             ?statement_method pq:{platform} ?instrumentraw.
@@ -101,15 +107,17 @@ WHERE {{
                 ?instrumentraw rdfs:label ?instrumentlraw
                 FILTER (lang(?instrumentlraw) = 'en')
             }}
+            OPTIONAL {{ ?instrumentraw rdfs:label ?instrumentlraw_mul . FILTER (lang(?instrumentlraw_mul) = 'mul') }}
 
-            BIND(COALESCE(?instrumentlraw, "No Label Provided!") AS ?instrumentl)
+            BIND(COALESCE(?instrumentlraw, ?instrumentlraw_mul, "No Label Provided!") AS ?instrumentl)
 
             OPTIONAL {{
                 ?instrumentraw schema:description ?instrumentdraw
                 FILTER (lang(?instrumentdraw) = 'en')
             }}
+            OPTIONAL {{ ?instrumentraw schema:description ?instrumentdraw_mul . FILTER (lang(?instrumentdraw_mul) = 'mul') }}
 
-            BIND(COALESCE(?instrumentdraw, "No Description Provided!") AS ?instrumentd)
+            BIND(COALESCE(?instrumentdraw, ?instrumentdraw_mul, "No Description Provided!") AS ?instrumentd)
         }}
 
         OPTIONAL {{
@@ -121,15 +129,17 @@ WHERE {{
                 ?hw_methraw rdfs:label ?hw_methlraw
                 FILTER (lang(?hw_methlraw) = 'en')
             }}
+            OPTIONAL {{ ?hw_methraw rdfs:label ?hw_methlraw_mul . FILTER (lang(?hw_methlraw_mul) = 'mul') }}
 
-            BIND(COALESCE(?hw_methlraw, "No Label Provided!") AS ?hardwarel_meth)
+            BIND(COALESCE(?hw_methlraw, ?hw_methlraw_mul, "No Label Provided!") AS ?hardwarel_meth)
 
             OPTIONAL {{
                 ?hw_methraw schema:description ?hw_methdraw
                 FILTER (lang(?hw_methdraw) = 'en')
             }}
+            OPTIONAL {{ ?hw_methraw schema:description ?hw_methdraw_mul . FILTER (lang(?hw_methdraw_mul) = 'mul') }}
 
-            BIND(COALESCE(?hw_methdraw, "No Description Provided!") AS ?hardwared_meth)
+            BIND(COALESCE(?hw_methdraw, ?hw_methdraw_mul, "No Description Provided!") AS ?hardwared_meth)
         }}
 
         OPTIONAL {{
@@ -171,15 +181,17 @@ WHERE {{
             ?algorithmraw rdfs:label ?algorithmlraw
             FILTER (lang(?algorithmlraw) = 'en')
         }}
+        OPTIONAL {{ ?algorithmraw rdfs:label ?algorithmlraw_mul . FILTER (lang(?algorithmlraw_mul) = 'mul') }}
 
-        BIND(COALESCE(?algorithmlraw, "No Label Provided!") AS ?algorithml)
+        BIND(COALESCE(?algorithmlraw, ?algorithmlraw_mul, "No Label Provided!") AS ?algorithml)
 
         OPTIONAL {{
             ?algorithmraw schema:description ?algorithmdraw
             FILTER (lang(?algorithmdraw) = 'en')
         }}
+        OPTIONAL {{ ?algorithmraw schema:description ?algorithmdraw_mul . FILTER (lang(?algorithmdraw_mul) = 'mul') }}
 
-        BIND(COALESCE(?algorithmdraw, "No Description Provided!") AS ?algorithmd)
+        BIND(COALESCE(?algorithmdraw, ?algorithmdraw_mul, "No Description Provided!") AS ?algorithmd)
 
         OPTIONAL {{
             ?statement_algorithm pq:{platform} ?softwareraw.
@@ -190,15 +202,17 @@ WHERE {{
                 ?softwareraw rdfs:label ?softwarelraw
                 FILTER (lang(?softwarelraw) = 'en')
             }}
+            OPTIONAL {{ ?softwareraw rdfs:label ?softwarelraw_mul . FILTER (lang(?softwarelraw_mul) = 'mul') }}
 
-            BIND(COALESCE(?softwarelraw, "No Label Provided!") AS ?softwarel)
+            BIND(COALESCE(?softwarelraw, ?softwarelraw_mul, "No Label Provided!") AS ?softwarel)
 
             OPTIONAL {{
                 ?softwareraw schema:description ?softwaredraw
                 FILTER (lang(?softwaredraw) = 'en')
             }}
+            OPTIONAL {{ ?softwareraw schema:description ?softwaredraw_mul . FILTER (lang(?softwaredraw_mul) = 'mul') }}
 
-            BIND(COALESCE(?softwaredraw, "No Description Provided!") AS ?softwared)
+            BIND(COALESCE(?softwaredraw, ?softwaredraw_mul, "No Description Provided!") AS ?softwared)
         }}
 
         OPTIONAL {{
@@ -210,15 +224,17 @@ WHERE {{
                 ?hw_algraw rdfs:label ?hw_alglraw
                 FILTER (lang(?hw_alglraw) = 'en')
             }}
+            OPTIONAL {{ ?hw_algraw rdfs:label ?hw_alglraw_mul . FILTER (lang(?hw_alglraw_mul) = 'mul') }}
 
-            BIND(COALESCE(?hw_alglraw, "No Label Provided!") AS ?hardwarel_alg)
+            BIND(COALESCE(?hw_alglraw, ?hw_alglraw_mul, "No Label Provided!") AS ?hardwarel_alg)
 
             OPTIONAL {{
                 ?hw_algraw schema:description ?hw_algdraw
                 FILTER (lang(?hw_algdraw) = 'en')
             }}
+            OPTIONAL {{ ?hw_algraw schema:description ?hw_algdraw_mul . FILTER (lang(?hw_algdraw_mul) = 'mul') }}
 
-            BIND(COALESCE(?hw_algdraw, "No Description Provided!") AS ?hardwared_alg)
+            BIND(COALESCE(?hw_algdraw, ?hw_algdraw_mul, "No Description Provided!") AS ?hardwared_alg)
         }}
 
         OPTIONAL {{
@@ -258,15 +274,17 @@ WHERE {{
             ?fieldraw rdfs:label ?fieldlraw
             FILTER (lang(?fieldlraw) = 'en')
         }}
+        OPTIONAL {{ ?fieldraw rdfs:label ?fieldlraw_mul . FILTER (lang(?fieldlraw_mul) = 'mul') }}
 
-        BIND(COALESCE(?fieldlraw, "No Label Provided!") AS ?fieldl)
+        BIND(COALESCE(?fieldlraw, ?fieldlraw_mul, "No Label Provided!") AS ?fieldl)
 
         OPTIONAL {{
             ?fieldraw schema:description ?fielddraw
             FILTER (lang(?fielddraw) = 'en')
         }}
+        OPTIONAL {{ ?fieldraw schema:description ?fielddraw_mul . FILTER (lang(?fielddraw_mul) = 'mul') }}
 
-        BIND(COALESCE(?fielddraw, "No Description Provided!") AS ?fieldd)
+        BIND(COALESCE(?fielddraw, ?fielddraw_mul, "No Description Provided!") AS ?fieldd)
     }}
 
     OPTIONAL {{
@@ -282,12 +300,14 @@ WHERE {{
             ?pubraw rdfs:label ?publraw .
             FILTER (lang(?publraw) = 'en')
         }}
-        BIND(COALESCE(?publraw, "No Label Provided!") AS ?publ)
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER (lang(?publraw_mul) = 'mul') }}
+        BIND(COALESCE(?publraw, ?publraw_mul, "No Label Provided!") AS ?publ)
         OPTIONAL {{
             ?pubraw schema:description ?pubdraw .
             FILTER (lang(?pubdraw) = 'en')
         }}
-        BIND(COALESCE(?pubdraw, "No Description Provided!") AS ?pubd)
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_mul . FILTER (lang(?pubdraw_mul) = 'mul') }}
+        BIND(COALESCE(?pubdraw, ?pubdraw_mul, "No Description Provided!") AS ?pubd)
     }}
 
 }}

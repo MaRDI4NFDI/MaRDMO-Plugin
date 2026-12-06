@@ -50,6 +50,7 @@ from .bodies import (
     text_of,
 )
 from .errors import DocumentationProblem, PortalUnavailable
+from ...core.values import provided
 from .validation import dangling_references, invalid_values, tagged_texts
 
 __all__ = ['DocumentationProblem', 'GeneratePayload', 'PayloadState', 'PortalUnavailable']
@@ -185,7 +186,11 @@ class GeneratePayload:
         if not value:
             raise DocumentationProblem(_("Missing Item in Statement!"))
         on_portal = str(value.get('ID') or '').startswith('mardi:')
-        if not on_portal and (not value.get('Name') or not value.get('Description')):
+        if str(value.get('ID') or '').startswith('wikidata:') and not provided(value.get('Name')):
+            # A Wikidata item without an English or "mul" label is never posted without a name (#272)
+            raise DocumentationProblem(_("The Wikidata item {qid} has no English name: add one on Wikidata "
+                                         "and open the preview again").format(qid=value['ID'].split(':', 1)[1]))
+        if not on_portal and (not provided(value.get('Name')) or not value.get('Description')):
             raise DocumentationProblem(_("All Items need to have a 'Name' and 'Description'!"))
 
         item_key = self._find_key_by_values(

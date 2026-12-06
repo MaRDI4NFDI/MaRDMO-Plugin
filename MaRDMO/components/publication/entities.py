@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from typing import Optional, ClassVar
 
 from ...core.config import get_items, get_options
-from ...core.values import date_format, split_value
+from ...core.values import date_format, provided, split_value
 from ...core.ids import arxiv_id_of_doi, clean_arxiv_id, part_id
 from ...core.patterns import ZBL_RE
 from .types import ARTICLE, crossref_kind, datacite_kind, describe, doi_kind
@@ -141,6 +141,8 @@ class Author:
             Author instance populated from the parsed fields.
         '''
         identifier, label, description, orcid_id, zbmath_id, wikidata_id = raw.split(" <|> ")[:6]
+        # Without an English or "mul" label the query gives placeholders (#272)
+        label, description = provided(label), provided(description)
 
         if not description:
             if orcid_id:
@@ -394,8 +396,9 @@ class Journal:
         raw_splitted = raw.split(" <|> ")
 
         identifier = raw_splitted[0]
-        label = raw_splitted[1]
-        description = raw_splitted[2]
+        # Without an English or "mul" label the query gives placeholders (#272)
+        label = provided(raw_splitted[1])
+        description = provided(raw_splitted[2])
         issn = raw_splitted[3] if len(raw_splitted) >= 4 else None
         wikidata_id = raw_splitted[4] if len(raw_splitted) >= 5 else None
 
