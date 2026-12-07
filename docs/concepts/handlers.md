@@ -47,6 +47,14 @@ related item's data.  Publications are named after their citation query, from it
 `description` (the query's "No Label Provided!" / "No Description Provided!" count as missing).
 A new batch query of a page therefore selects `?item_label` and `?item_description`, and its
 batch method calls `name_pages()` right after `_fetch_by_source()`.
+The labels and descriptions of related items, authors and journals fall back to "mul" too
+(#272): Wikidata gives many names, of people especially, only in "mul".  Every lookup is
+`COALESCE(?en, ?mul, "No Label Provided!")`, and `wbgetentities` asks with `languagefallback`;
+only aliases, the portal's class labels and the units of a data set's size stay English, because
+MaRDMO compares them with its own English ones (`tests/unit/test_mul_labels.py` checks every
+query).  The placeholders are never taken for a name (`core.values.provided`): an author or a
+journal without description gets the one MaRDMO makes, and a Wikidata item without a name is a
+problem of the export, not an item named "No Label Provided!".
 Checked against the API for 685 real items of all 36 batch queries
 (`dev-tests/labels_from_queries.py`): the written name and description equal the item's own
 for every one.  Wikidata's main graph lacks the labels of some items that its graph split put

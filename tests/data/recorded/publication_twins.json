@@ -69,7 +69,7 @@
   }
  },
  {
-  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q4608560\"], [\"languages\", \"en\"], [\"props\", \"claims|descriptions|labels\"]], null]",
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q4608560\"], [\"languagefallback\", \"1\"], [\"languages\", \"en\"], [\"props\", \"claims|descriptions|labels\"]], null]",
   "url": "https://portal.mardi4nfdi.de/w/api.php",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
@@ -81,7 +81,8 @@
     "ids": "Q4608560",
     "props": "claims|labels|descriptions",
     "languages": "en",
-    "format": "json"
+    "format": "json",
+    "languagefallback": 1
    },
    "data": null,
    "headers": {
@@ -90,7 +91,7 @@
   }
  },
  {
-  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q5814205|Q6824795\"], [\"languages\", \"en\"], [\"props\", \"claims|descriptions|labels\"]], null]",
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q5814205|Q6824795\"], [\"languagefallback\", \"1\"], [\"languages\", \"en\"], [\"props\", \"claims|descriptions|labels\"]], null]",
   "url": "https://portal.mardi4nfdi.de/w/api.php",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
@@ -102,7 +103,8 @@
     "ids": "Q5814205|Q6824795",
     "props": "claims|labels|descriptions",
     "languages": "en",
-    "format": "json"
+    "format": "json",
+    "languagefallback": 1
    },
    "data": null,
    "headers": {
@@ -111,7 +113,7 @@
   }
  },
  {
-  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q5814205|Q6824795|Q78129\"], [\"languages\", \"en\"], [\"props\", \"claims|descriptions|labels\"]], null]",
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q5814205|Q6824795|Q78129\"], [\"languagefallback\", \"1\"], [\"languages\", \"en\"], [\"props\", \"claims|descriptions|labels\"]], null]",
   "url": "https://portal.mardi4nfdi.de/w/api.php",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
@@ -123,7 +125,8 @@
     "ids": "Q78129|Q5814205|Q6824795",
     "props": "claims|labels|descriptions",
     "languages": "en",
-    "format": "json"
+    "format": "json",
+    "languagefallback": 1
    },
    "data": null,
    "headers": {

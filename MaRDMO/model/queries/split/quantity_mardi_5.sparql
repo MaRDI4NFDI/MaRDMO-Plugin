@@ -40,13 +40,15 @@ WHERE {{
             ?sbqraw rdfs:label ?sbqlraw.
             FILTER (lang(?sbqlraw) = 'en')
         }}
-        BIND(COALESCE(?sbqlraw, "No Label Provided!") AS ?sbql)
+        OPTIONAL {{ ?sbqraw rdfs:label ?sbqlraw_mul . FILTER (lang(?sbqlraw_mul) = 'mul') }}
+        BIND(COALESCE(?sbqlraw, ?sbqlraw_mul, "No Label Provided!") AS ?sbql)
 
         OPTIONAL {{
             ?sbqraw schema:description ?sbqdraw
             FILTER (lang(?sbqdraw) = 'en')
         }}
-        BIND(COALESCE(?sbqdraw, "No Description Provided!") AS ?sbqd)
+        OPTIONAL {{ ?sbqraw schema:description ?sbqdraw_mul . FILTER (lang(?sbqdraw_mul) = 'mul') }}
+        BIND(COALESCE(?sbqdraw, ?sbqdraw_mul, "No Description Provided!") AS ?sbqd)
     }}
 }}
 GROUP BY ?id ?is_chemical_constant ?is_mathematical_constant ?is_physical_constant

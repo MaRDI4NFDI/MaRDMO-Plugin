@@ -18,13 +18,15 @@ WHERE {{ VALUES ?publication {{ {0} }}
       ?invraw rdfs:label ?invlraw.
       FILTER (lang(?invlraw) = 'en')
     }}
-    BIND(COALESCE(?invlraw, "No Label Provided!") AS ?invl)
+    OPTIONAL {{ ?invraw rdfs:label ?invlraw_mul . FILTER (lang(?invlraw_mul) = 'mul') }}
+    BIND(COALESCE(?invlraw, ?invlraw_mul, "No Label Provided!") AS ?invl)
 
     OPTIONAL {{
       ?invraw schema:description ?invdraw
       FILTER (lang(?invdraw) = 'en')
     }}
-    BIND(COALESCE(?invdraw, "No Description Provided!") AS ?invd)
+    OPTIONAL {{ ?invraw schema:description ?invdraw_mul . FILTER (lang(?invdraw_mul) = 'mul') }}
+    BIND(COALESCE(?invdraw, ?invdraw_mul, "No Description Provided!") AS ?invd)
 
     OPTIONAL {{ ?invraw wdt:{instance of} ?inv_type_raw. }}
     BIND(IF(BOUND(?inv_type_raw), CONCAT("mardi:", STRAFTER(STR(?inv_type_raw), STR(wd:))), "") AS ?inv_class)
@@ -41,13 +43,15 @@ WHERE {{ VALUES ?publication {{ {0} }}
       ?docraw rdfs:label ?doclraw.
       FILTER (lang(?doclraw) = 'en')
     }}
-    BIND(COALESCE(?doclraw, "No Label Provided!") AS ?docl)
+    OPTIONAL {{ ?docraw rdfs:label ?doclraw_mul . FILTER (lang(?doclraw_mul) = 'mul') }}
+    BIND(COALESCE(?doclraw, ?doclraw_mul, "No Label Provided!") AS ?docl)
 
     OPTIONAL {{
       ?docraw schema:description ?docdraw
       FILTER (lang(?docdraw) = 'en')
     }}
-    BIND(COALESCE(?docdraw, "No Description Provided!") AS ?docd)
+    OPTIONAL {{ ?docraw schema:description ?docdraw_mul . FILTER (lang(?docdraw_mul) = 'mul') }}
+    BIND(COALESCE(?docdraw, ?docdraw_mul, "No Description Provided!") AS ?docd)
 
     OPTIONAL {{ ?docraw wdt:{instance of} ?doc_type_raw. }}
     BIND(IF(BOUND(?doc_type_raw), CONCAT("mardi:", STRAFTER(STR(?doc_type_raw), STR(wd:))), "") AS ?doc_class)
@@ -64,13 +68,15 @@ WHERE {{ VALUES ?publication {{ {0} }}
       ?sturaw rdfs:label ?stulraw.
       FILTER (lang(?stulraw) = 'en')
     }}
-    BIND(COALESCE(?stulraw, "No Label Provided!") AS ?stul)
+    OPTIONAL {{ ?sturaw rdfs:label ?stulraw_mul . FILTER (lang(?stulraw_mul) = 'mul') }}
+    BIND(COALESCE(?stulraw, ?stulraw_mul, "No Label Provided!") AS ?stul)
 
     OPTIONAL {{
       ?sturaw schema:description ?studraw
       FILTER (lang(?studraw) = 'en')
     }}
-    BIND(COALESCE(?studraw, "No Description Provided!") AS ?stud)
+    OPTIONAL {{ ?sturaw schema:description ?studraw_mul . FILTER (lang(?studraw_mul) = 'mul') }}
+    BIND(COALESCE(?studraw, ?studraw_mul, "No Description Provided!") AS ?stud)
 
     OPTIONAL {{ ?sturaw wdt:{instance of} ?stu_type_raw. }}
     BIND(IF(BOUND(?stu_type_raw), CONCAT("mardi:", STRAFTER(STR(?stu_type_raw), STR(wd:))), "") AS ?stu_class)
@@ -87,13 +93,15 @@ WHERE {{ VALUES ?publication {{ {0} }}
       ?revraw rdfs:label ?revlraw.
       FILTER (lang(?revlraw) = 'en')
     }}
-    BIND(COALESCE(?revlraw, "No Label Provided!") AS ?revl)
+    OPTIONAL {{ ?revraw rdfs:label ?revlraw_mul . FILTER (lang(?revlraw_mul) = 'mul') }}
+    BIND(COALESCE(?revlraw, ?revlraw_mul, "No Label Provided!") AS ?revl)
 
     OPTIONAL {{
       ?revraw schema:description ?revdraw
       FILTER (lang(?revdraw) = 'en')
     }}
-    BIND(COALESCE(?revdraw, "No Description Provided!") AS ?revd)
+    OPTIONAL {{ ?revraw schema:description ?revdraw_mul . FILTER (lang(?revdraw_mul) = 'mul') }}
+    BIND(COALESCE(?revdraw, ?revdraw_mul, "No Description Provided!") AS ?revd)
 
     OPTIONAL {{ ?revraw wdt:{instance of} ?rev_type_raw. }}
     BIND(IF(BOUND(?rev_type_raw), CONCAT("mardi:", STRAFTER(STR(?rev_type_raw), STR(wd:))), "") AS ?rev_class)
@@ -110,13 +118,15 @@ WHERE {{ VALUES ?publication {{ {0} }}
       ?useraw rdfs:label ?uselraw.
       FILTER (lang(?uselraw) = 'en')
     }}
-    BIND(COALESCE(?uselraw, "No Label Provided!") AS ?usel)
+    OPTIONAL {{ ?useraw rdfs:label ?uselraw_mul . FILTER (lang(?uselraw_mul) = 'mul') }}
+    BIND(COALESCE(?uselraw, ?uselraw_mul, "No Label Provided!") AS ?usel)
 
     OPTIONAL {{
       ?useraw schema:description ?usedraw
       FILTER (lang(?usedraw) = 'en')
     }}
-    BIND(COALESCE(?usedraw, "No Description Provided!") AS ?used)
+    OPTIONAL {{ ?useraw schema:description ?usedraw_mul . FILTER (lang(?usedraw_mul) = 'mul') }}
+    BIND(COALESCE(?usedraw, ?usedraw_mul, "No Description Provided!") AS ?used)
 
     OPTIONAL {{ ?useraw wdt:{instance of} ?use_type_raw. }}
     BIND(IF(BOUND(?use_type_raw), CONCAT("mardi:", STRAFTER(STR(?use_type_raw), STR(wd:))), "") AS ?use_class)
@@ -133,13 +143,15 @@ WHERE {{ VALUES ?publication {{ {0} }}
       ?anaraw rdfs:label ?analraw.
       FILTER (lang(?analraw) = 'en')
     }}
-    BIND(COALESCE(?analraw, "No Label Provided!") AS ?anal)
+    OPTIONAL {{ ?anaraw rdfs:label ?analraw_mul . FILTER (lang(?analraw_mul) = 'mul') }}
+    BIND(COALESCE(?analraw, ?analraw_mul, "No Label Provided!") AS ?anal)
 
     OPTIONAL {{
       ?anaraw schema:description ?anadraw
       FILTER (lang(?anadraw) = 'en')
     }}
-    BIND(COALESCE(?anadraw, "No Description Provided!") AS ?anad)
+    OPTIONAL {{ ?anaraw schema:description ?anadraw_mul . FILTER (lang(?anadraw_mul) = 'mul') }}
+    BIND(COALESCE(?anadraw, ?anadraw_mul, "No Description Provided!") AS ?anad)
 
     OPTIONAL {{ ?anaraw wdt:{instance of} ?ana_type_raw. }}
     BIND(IF(BOUND(?ana_type_raw), CONCAT("mardi:", STRAFTER(STR(?ana_type_raw), STR(wd:))), "") AS ?ana_class)
@@ -156,13 +168,15 @@ WHERE {{ VALUES ?publication {{ {0} }}
       ?appraw rdfs:label ?applraw.
       FILTER (lang(?applraw) = 'en')
     }}
-    BIND(COALESCE(?applraw, "No Label Provided!") AS ?appl)
+    OPTIONAL {{ ?appraw rdfs:label ?applraw_mul . FILTER (lang(?applraw_mul) = 'mul') }}
+    BIND(COALESCE(?applraw, ?applraw_mul, "No Label Provided!") AS ?appl)
 
     OPTIONAL {{
       ?appraw schema:description ?appdraw
       FILTER (lang(?appdraw) = 'en')
     }}
-    BIND(COALESCE(?appdraw, "No Description Provided!") AS ?appd)
+    OPTIONAL {{ ?appraw schema:description ?appdraw_mul . FILTER (lang(?appdraw_mul) = 'mul') }}
+    BIND(COALESCE(?appdraw, ?appdraw_mul, "No Description Provided!") AS ?appd)
 
     OPTIONAL {{ ?appraw wdt:{instance of} ?app_type_raw. }}
     BIND(IF(BOUND(?app_type_raw), CONCAT("mardi:", STRAFTER(STR(?app_type_raw), STR(wd:))), "") AS ?app_class)

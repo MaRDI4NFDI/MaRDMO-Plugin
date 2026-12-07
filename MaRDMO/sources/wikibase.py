@@ -95,7 +95,8 @@ def get_entities(api_url, qids, props, *, languages=None, waits=(), deadline=Non
         api_url:   The API endpoint (``…/w/api.php``).
         qids:      The QIDs (``Q1``).
         props:     What of the entities (``'claims'``, ``'labels|descriptions'`` …).
-        languages: Only these languages of labels and descriptions (e.g. ``'en'``).
+        languages: Only these languages of labels and descriptions (e.g. ``'en'``); one only in
+                   "mul" comes under them (``languagefallback``, #272).
         waits:     Strict mode: pauses before the retries of a chunk.
         deadline:  Strict mode: :func:`time.monotonic` value after which no retry starts.
         timeout:   Strict mode: timeout of a request (default :data:`STRICT_TIMEOUT`).
@@ -113,6 +114,9 @@ def get_entities(api_url, qids, props, *, languages=None, waits=(), deadline=Non
     params = {'action': 'wbgetentities', 'props': props, 'format': 'json'}
     if languages:
         params['languages'] = languages
+        if 'labels' in props or 'descriptions' in props:
+            # A label only in "mul" (Wikidata's names of people, #272) comes as the English one
+            params['languagefallback'] = 1
     qids = list(qids)
     if resilient:
         return _resilient(api_url, params, qids)

@@ -20,13 +20,15 @@ WHERE {{
             ?confraw rdfs:label ?conflraw.
             FILTER (lang(?conflraw) = 'en')
         }}
-        BIND(COALESCE(?conflraw, "No Label Provided!") AS ?confl)
+        OPTIONAL {{ ?confraw rdfs:label ?conflraw_mul . FILTER (lang(?conflraw_mul) = 'mul') }}
+        BIND(COALESCE(?conflraw, ?conflraw_mul, "No Label Provided!") AS ?confl)
         
         OPTIONAL {{
             ?confraw schema:description ?confdraw
             FILTER (lang(?confdraw) = 'en')
         }}
-        BIND(COALESCE(?confdraw, "No Description Provided!") AS ?confd)
+        OPTIONAL {{ ?confraw schema:description ?confdraw_mul . FILTER (lang(?confdraw_mul) = 'mul') }}
+        BIND(COALESCE(?confdraw, ?confdraw_mul, "No Description Provided!") AS ?confd)
         
         OPTIONAL {{
             ?statement_y pq:{object has role} ?quaraw.
@@ -45,13 +47,15 @@ WHERE {{
             ?taraw rdfs:label ?talraw.
             FILTER (lang(?talraw) = 'en')
         }}
-        BIND(COALESCE(?talraw, "No Label Provided!") AS ?tal)
+        OPTIONAL {{ ?taraw rdfs:label ?talraw_mul . FILTER (lang(?talraw_mul) = 'mul') }}
+        BIND(COALESCE(?talraw, ?talraw_mul, "No Label Provided!") AS ?tal)
         
         OPTIONAL {{
             ?taraw schema:description ?tadraw
             FILTER (lang(?tadraw) = 'en')
         }}
-        BIND(COALESCE(?tadraw, "No Description Provided!") AS ?tad)
+        OPTIONAL {{ ?taraw schema:description ?tadraw_mul . FILTER (lang(?tadraw_mul) = 'mul') }}
+        BIND(COALESCE(?tadraw, ?tadraw_mul, "No Description Provided!") AS ?tad)
     }}
 
     OPTIONAL {{   
@@ -71,13 +75,15 @@ WHERE {{
                             ?qua2raw rdfs:label ?sbmqlraw.
                             FILTER (lang(?sbmqlraw) = "en")
                         }}
-                        BIND(COALESCE(?sbmqlraw, "No Label Provided!") AS ?sbmql)
+                        OPTIONAL {{ ?qua2raw rdfs:label ?sbmqlraw_mul . FILTER (lang(?sbmqlraw_mul) = 'mul') }}
+                        BIND(COALESCE(?sbmqlraw, ?sbmqlraw_mul, "No Label Provided!") AS ?sbmql)
 
                         OPTIONAL {{
                             ?qua2raw schema:description ?sbmqdraw.
                             FILTER (lang(?sbmqdraw) = "en")
                         }}
-                        BIND(COALESCE(?sbmqdraw, "No Description Provided!") AS ?sbmqd)
+                        OPTIONAL {{ ?qua2raw schema:description ?sbmqdraw_mul . FILTER (lang(?sbmqdraw_mul) = 'mul') }}
+                        BIND(COALESCE(?sbmqdraw, ?sbmqdraw_mul, "No Description Provided!") AS ?sbmqd)
                     }}
 
                     BIND(COALESCE(?qua2, "") AS ?qua2_final)
@@ -102,13 +108,15 @@ WHERE {{
             ?sbmraw rdfs:label ?sbmlraw
             FILTER (lang(?sbmlraw) = 'en')
         }}
-        BIND(COALESCE(?sbmlraw, "No Label Provided!") AS ?sbml)
+        OPTIONAL {{ ?sbmraw rdfs:label ?sbmlraw_mul . FILTER (lang(?sbmlraw_mul) = 'mul') }}
+        BIND(COALESCE(?sbmlraw, ?sbmlraw_mul, "No Label Provided!") AS ?sbml)
     
         OPTIONAL {{
             ?sbmraw schema:description ?sbmdraw
             FILTER (lang(?sbmdraw) = 'en')
         }}
-        BIND(COALESCE(?sbmdraw, "No Description Provided!") AS ?sbmd)
+        OPTIONAL {{ ?sbmraw schema:description ?sbmdraw_mul . FILTER (lang(?sbmdraw_mul) = 'mul') }}
+        BIND(COALESCE(?sbmdraw, ?sbmdraw_mul, "No Description Provided!") AS ?sbmd)
 
     }}
 
@@ -130,13 +138,15 @@ WHERE {{
                             ?qua3raw rdfs:label ?smqlraw.
                             FILTER (lang(?smqlraw) = "en")
                         }}
-                        BIND(COALESCE(?smqlraw, "No Label Provided!") AS ?smql)
+                        OPTIONAL {{ ?qua3raw rdfs:label ?smqlraw_mul . FILTER (lang(?smqlraw_mul) = 'mul') }}
+                        BIND(COALESCE(?smqlraw, ?smqlraw_mul, "No Label Provided!") AS ?smql)
                    
                         OPTIONAL {{
                             ?qua3raw schema:description ?smqdraw.
                             FILTER (lang(?smqdraw) = "en")
                         }}
-                        BIND(COALESCE(?smqdraw, "No Description Provided!") AS ?smqd)
+                        OPTIONAL {{ ?qua3raw schema:description ?smqdraw_mul . FILTER (lang(?smqdraw_mul) = 'mul') }}
+                        BIND(COALESCE(?smqdraw, ?smqdraw_mul, "No Description Provided!") AS ?smqd)
                     }}
                 
                     BIND(COALESCE(?qua3, "") AS ?qua3_final)
@@ -161,13 +171,15 @@ WHERE {{
             ?smraw rdfs:label ?smlraw
             FILTER (lang(?smlraw) = 'en')
         }}
-        BIND(COALESCE(?smlraw, "No Label Provided!") AS ?sml)
+        OPTIONAL {{ ?smraw rdfs:label ?smlraw_mul . FILTER (lang(?smlraw_mul) = 'mul') }}
+        BIND(COALESCE(?smlraw, ?smlraw_mul, "No Label Provided!") AS ?sml)
     
         OPTIONAL {{
             ?smraw schema:description ?smdraw
             FILTER (lang(?smdraw) = 'en')
         }}
-        BIND(COALESCE(?smdraw, "No Description Provided!") AS ?smd)
+        OPTIONAL {{ ?smraw schema:description ?smdraw_mul . FILTER (lang(?smdraw_mul) = 'mul') }}
+        BIND(COALESCE(?smdraw, ?smdraw_mul, "No Description Provided!") AS ?smd)
 
     }}
 }}

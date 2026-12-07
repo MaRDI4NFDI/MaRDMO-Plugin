@@ -6,6 +6,7 @@ payload from them.
 import re
 
 from ...components.validators import normalize_formula
+from ...core.values import NO_DESCRIPTION
 
 # Datatypes whose values the portal stores as single-line text
 TEXT_TYPES = ('string', 'external-id', 'url', 'URL', 'monolingualtext')
@@ -105,7 +106,7 @@ def build_item(url, identifier, label, description, statements = None):
     # Empty Statements if none provided
     if statements is None:
         statements = []
-    if description == "No Description Provided!":
+    if description == NO_DESCRIPTION:
         description = ""
     label = clean_text(label) if isinstance(label, str) else label
     description = clean_text(description) if isinstance(description, str) else description

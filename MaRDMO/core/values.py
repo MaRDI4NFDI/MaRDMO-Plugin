@@ -11,6 +11,16 @@ from typing import Any, Callable, Optional
 
 from .ids import TAG_RE, is_own_item
 
+# The placeholders of the queries where an item has neither an English nor a "mul" label or
+# description (#272); they are shown, but never taken for a name or description
+NO_LABEL = 'No Label Provided!'
+NO_DESCRIPTION = 'No Description Provided!'
+
+
+def provided(text):
+    '''*text*, or ``''`` where it is empty or a placeholder (:data:`NO_LABEL`, :data:`NO_DESCRIPTION`).'''
+    return '' if not text or text in (NO_LABEL, NO_DESCRIPTION) else text
+
 
 def date_format(parts: list) -> str | None:
     """Return a date string as YYYY-MM-DDT00:00:00Z given a list of date parts.
