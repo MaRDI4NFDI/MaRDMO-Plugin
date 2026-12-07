@@ -148,7 +148,7 @@ class AlgorithmChecks(ChecksBase):
             Sorted list of :class:`~MaRDMO.export.problems.Problem`, empty when
             all checks pass.
         '''
-        self._tab_names(project, data)
+        self._start(project, data)
         catalog = CATALOG_ALGORITHM
         self.id_name_description(project, data, catalog)
         self.algorithm(project, data)

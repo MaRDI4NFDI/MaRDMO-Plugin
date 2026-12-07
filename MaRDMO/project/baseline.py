@@ -138,6 +138,66 @@ def _baseline_of(project, section, page):
     return item if holds else None
 
 
+def _content(attribute, option, external_id, text):
+    '''What an answer says, without its place: an item by its ID, an option, or a text.'''
+    return attribute, option or '', external_id or '', '' if external_id else (text or '').strip()
+
+
+def _rows(answers, page):
+    '''The answers of the nested sets (rows) of the page *page*: ``{set_index: {content}}``.
+
+    A row is a set of a block of the page (``set_prefix`` = the page), with
+    the sets nested in it (``set_prefix`` = ``"<page>|<row>|…"``).  The
+    page's own answers are no row.  The blocks of a page number their sets
+    alike: a row is read within its block (:class:`LoadedRows`).
+    '''
+    rows = {}
+    for attribute, set_prefix, set_index, option, external_id, text in answers:
+        if not set_prefix:
+            continue
+        parts = set_prefix.split('|')
+        if parts[0] != str(page):
+            continue
+        row = set_index if len(parts) == 1 else int(parts[1])
+        rows.setdefault(row, set()).add(_content(attribute, option, external_id, text))
+    return rows
+
+
+class LoadedRows:
+    '''Which rows of a portal page are as MaRDMO loaded them (#283).
+
+    A row of a block (its *attributes*) is loaded if everything it holds now
+    is in one row of the same block in the baseline, wherever that row was:
+    moving rows changes nothing; a row the user added or changed (another
+    relation type, another or a further relatant) is not loaded.  A row that
+    now holds less than it did is loaded.
+    '''
+
+    def __init__(self, current, recorded):
+        self._current = current
+        self._recorded = list(recorded.values())
+
+    def __call__(self, row, attributes):
+        attributes = set(attributes)
+        content = {entry for entry in self._current.get(row, set()) if entry[0] in attributes}
+        return any(content <= {entry for entry in recorded if entry[0] in attributes} for recorded in self._recorded)
+
+
+def loaded_rows(project, section, page):
+    '''The :class:`LoadedRows` of the page *page* of *section*, or ``None`` if it has no baseline.'''
+    return _safely(_loaded_rows, project, section, page)
+
+
+def _loaded_rows(project, section, page):
+    item = _baseline_of(project, section, page)
+    if item is None:
+        return None
+    current = page_answers(project, section, page).values_list(
+        'attribute__uri', 'set_prefix', 'set_index', 'option__uri', 'external_id', 'text')
+    recorded = item.answers.values_list('attribute', 'set_prefix', 'set_index', 'option', 'external_id', 'text')
+    return LoadedRows(_rows(current, page), _rows(recorded, page))
+
+
 def follow_internal_write(value):
     '''Keep the baseline of the page of *value* current: MaRDMO itself (re)wrote the answer.'''
     if _FILLED.get() is not None or value.snapshot_id:

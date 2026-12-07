@@ -13,7 +13,11 @@ without page, the same item twice).  The export creates own items and
 Wikidata items: every finding of theirs prevents it.  A MaRDI Portal item
 is not created: what it lacks, and an invalid value it has already, are
 hints the preview offers to complete; only what MaRDMO would write must be
-valid, and the structure always.
+valid, and the structure always.  What a row of a block lacks (an
+assumption, the quantity of a symbol, the software of an algorithm) is a
+hint only if MaRDMO loaded the row from the portal (its baseline): a row the
+user added is written and must be complete (#283).  An option without its
+value is never loaded: always a problem (:meth:`ChecksBase._incomplete`).
 
 The messages are translated when the checks run (the language of the
 request); sections and class names stay English in the problems and are
@@ -24,7 +28,9 @@ from django.utils.translation import gettext as _, gettext_noop as N_
 from ..core.properties import get_mathalgodb, get_mathmoddb
 from ..core.config import get_options, get_url
 from ..core.properties import find_reference
+from ..core.constants import BASE_URI
 from ..core.ids import NOT_FOUND, is_own_item
+from ..project.baseline import loaded_rows
 from ..project.pages import add_tab_names, page_ref
 from ..core.patterns import LINE_BREAK_RE
 from .problems import Problem
@@ -72,6 +78,34 @@ def has_old_id(entry):
     if not isinstance(entry, dict):
         return False
     return entry.get('ID') in _OLD_IDS or any(has_old_id(value) for value in entry.values())
+
+
+# The answers of a row of each block that the checks report rows of, by the page's section and the
+# answers' field: attribute paths under .../domain/ (#283).  Rows are read within their block, as
+# the blocks of a page number their sets alike (MaRDMO.project.baseline.LoadedRows).
+ROW_BLOCKS = {
+    ('model', 'RelationMM'): ('model/model-relation', 'model/model-relatant', 'model/model-assumption'),
+    ('task', 'RelationT'): ('task/task-relation', 'task/task-relatant', 'task/task-assumption'),
+    ('formulation', 'RelationMF'): ('formulation/formulation-relation', 'formulation/formulation-relatant',
+                                    'formulation/formulation-assumption'),
+    ('quantity', 'RelationQQ'): ('quantity/quantity-to-quantity/relation', 'quantity/quantity-to-quantity/relatant',
+                                 'quantity/quantity-to-quantity/assumption'),
+    ('formulation', 'element'): ('formulation/element/symbol', 'formulation/element/quantity'),
+    ('quantity', 'element'): ('quantity/element/symbol', 'quantity/element/quantity'),
+    ('workflow', 'model_task_pairs'): ('workflow/model', 'workflow/task'),
+    ('processstep', 'algorithm_software_pairs'): (
+        'processstep/algorithm-relatant', 'processstep/algorithm-parameter', 'processstep/software-relatant',
+        'processstep/software-documentation', 'processstep/hardware-relatant'),
+    ('processstep', 'method_instrument_pairs'): (
+        'processstep/method-relatant', 'processstep/method-parameter', 'processstep/method-documentation',
+        'processstep/instrument-relatant'),
+    ('hardware', 'cpu_entries'): ('hardware/cpu', 'hardware/number-of-cpu', 'hardware/cores'),
+}
+
+
+def row_of(key):
+    '''The row (set index) of the answers key *key* of a block: ``3`` or ``"3|0"`` (set|collection).'''
+    return int(str(key).split('|', 1)[0])
 
 
 # Reference answers to check: (option key, label in messages, noun for "no ... provided")
@@ -165,6 +199,9 @@ class ChecksBase:
         self.unreachable = None
         # Statements of portal items, looked up for their invalid values (_invalid)
         self._claims = {}
+        # The project checked (run) and the rows of its portal pages as MaRDMO loaded them (_missing)
+        self.project = None
+        self._loaded = {}
 
     # -------------------------------------------------------------------------
     # Helpers
@@ -178,13 +215,44 @@ class ChecksBase:
         '''
         return Problem(section, page, message, field)
 
-    def _missing(self, section, page, message, field=None):
+    def _missing(self, section, page, message, field=None, rows=None):
         '''Report what *page* lacks: a problem, or a hint on the page of a MaRDI Portal item (#167).
 
         The export does not create a portal item, so what it lacks does not
-        prevent the export; the preview offers to complete it.
+        prevent the export; the preview offers to complete it.  What a row of
+        a block lacks (*rows*: the rows of *field* concerned) is a hint only
+        if MaRDMO loaded these rows from the portal: a row the user added is
+        written to the portal and must be complete (#283).
         '''
-        self.err.append(Problem(section, page, message, field, hint=bool(page is not None and page.portal)))
+        hint = bool(page is not None and page.portal)
+        if hint and rows is not None:
+            hint = self._rows_loaded(page, field, rows)
+        self.err.append(Problem(section, page, message, field, hint=hint))
+
+    def _incomplete(self, section, page, message, field=None):
+        '''Report an entry the user began and left incomplete (an option without its value): a problem.
+
+        MaRDMO loads no such entry from the portal, so it is the user's also
+        on the page of a portal item (#283).
+        '''
+        self.err.append(Problem(section, page, message, field))
+
+    def _rows_loaded(self, page, field, rows):
+        '''Whether MaRDMO loaded the *rows* of *field* on the portal *page* as they are (its baseline, #241).
+
+        Without baseline (a copied or imported project, ``migrate`` not run)
+        nothing is known: as before #283, what a portal page lacks is a hint.
+        '''
+        if self.project is None:
+            return True
+        key = (page.section, page.index)
+        if key not in self._loaded:
+            self._loaded[key] = loaded_rows(self.project, page.section, page.index)
+        loaded = self._loaded[key]
+        if loaded is None:
+            return True
+        attributes = [f'{BASE_URI}domain/{path}' for path in ROW_BLOCKS[(page.section, field)]]
+        return all(loaded(row, attributes) for row in rows)
 
     def _invalid(self, section, page, message, field=None, values=()):
         '''Report the invalid *values* of *page*: a problem, or a hint if its MaRDI Portal item has them (#167).
@@ -223,6 +291,12 @@ class ChecksBase:
                 for snak in snaks:
                     found |= _snak_texts(snak)
         return found
+
+    def _start(self, project, data):
+        '''Begin the checks of *project* (its answers *data*): keep the project, name the pages by their tabs.'''
+        self.project = project
+        self._loaded = {}
+        self._tab_names(project, data)
 
     @staticmethod
     def _tab_names(project, data):
@@ -338,9 +412,9 @@ class ChecksBase:
             if not entry:
                 continue
             if not entry[1]:
-                self._missing(section, page_name,
-                              _('{label} selected, but no {noun} provided!').format(label=_(label), noun=noun),
-                              'reference')
+                self._incomplete(section, page_name,
+                                 _('{label} selected, but no {noun} provided!').format(label=_(label), noun=noun),
+                                 'reference')
             else:
                 if noun == 'URL':
                     problem = url_problem(entry[1], url_schemes(options[option_key]))
@@ -372,8 +446,8 @@ class ChecksBase:
                     label = 'URL'
                 else:
                     label = N_('Value')
-                self._missing(N_('Process Step'), page_name,
-                              _('Missing {item} {label}').format(item=_(context_label), label=_(label)), doc_field)
+                self._incomplete(N_('Process Step'), page_name,
+                                 _('Missing {item} {label}').format(item=_(context_label), label=_(label)), doc_field)
             elif entry[0] == options['URL'] and url_problem(entry[1]):
                 self._invalid(N_('Process Step'), page_name,
                               _('Invalid {item} URL: {problem}').format(item=_(context_label), problem=url_problem(entry[1])),
@@ -574,6 +648,17 @@ class ChecksBase:
         '''
         pair = self._pairs(self.mathmoddb, 'specializes', 'specialized_by')
         return [row for row in relations.values() if (row.get('relation') or {}).get('url') in pair]
+
+    def _without_assumption(self, relations):
+        '''The rows of *relations* (``{"set|collection": row}``) that need an assumption and have none.'''
+        pair = self._pairs(self.mathmoddb, 'specializes', 'specialized_by')
+        return {row_of(key) for key, row in relations.items()
+                if (row.get('relation') or {}).get('url') in pair and not row.get('assumption')}
+
+    @staticmethod
+    def _elements_without(elements, part):
+        '''The rows of the symbol table *elements* without their *part* ("symbol" or "quantity").'''
+        return {row_of(key) for key, element in elements.items() if not element.get(part)}
 
     # -------------------------------------------------------------------------
     # Publication Check (shared, behaviour differs by mode)
