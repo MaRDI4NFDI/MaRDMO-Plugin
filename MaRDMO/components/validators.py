@@ -40,6 +40,7 @@ all three always agree:
 '''
 
 import ipaddress
+import re
 from urllib.parse import urlsplit
 
 from django.utils.text import format_lazy
@@ -47,7 +48,14 @@ from django.utils.translation import gettext, gettext_lazy as _, gettext_noop as
 from rest_framework.exceptions import ValidationError
 
 from ..core.config import get_options
-from ..core.ids import is_own_item, publication_identifier, zbmath_kind
+from ..core.ids import (
+    clean_arxiv_id,
+    clean_doi,
+    clean_zbmath_number,
+    is_own_item,
+    publication_identifier,
+    zbmath_kind,
+)
 from ..core.patterns import (
     ARXIV_ID_RE,
     ZBL_RE,
@@ -256,14 +264,54 @@ _IDENTIFIER_FORMS = {
 }
 
 
+# The message for an identifier typed after the prefix of another (#276)
+_OTHER_SCHEME = {
+    'doi': N_('This is a DOI: type doi:{identifier} instead'),
+    'arxiv': N_('This is an arXiv ID: type arxiv:{identifier} instead'),
+    'zbmath': N_('This is a zbMATH number: type zbmath:{identifier} instead'),
+}
+_DOI_PREFIX_RE = re.compile(r'^doi:\s*', re.IGNORECASE)
+_ZBMATH_MARK_RE = re.compile(r'^(?:zbl|jfm)\s|zbmath\.org/', re.IGNORECASE)
+
+
+def other_identifier(scheme, identifier):
+    '''``(scheme, identifier)`` of what *identifier*, typed after *scheme*'s prefix, clearly is instead, or ``None``.
+
+    Clearly means by its own mark (#276): ``arXiv:`` or an arXiv link, ``Zbl``,
+    ``JFM`` or a zbMATH link, a DOI (``10.…/…``, also with ``doi:`` or as a
+    link).  zbMATH shows a preprint record with its arXiv ID where the Zbl
+    number would be, so ``zbmath:arXiv:2103.01068`` is the arXiv ID.  A bare
+    number such as ``1406.35106`` may be a Zbl number or an arXiv ID: it is
+    left to the scheme typed.  The other identifier must be valid itself.
+    '''
+    text = (identifier or '').strip()
+    candidates = []
+    if text.lower().startswith('arxiv:') or 'arxiv.org/' in text.lower():
+        candidates.append(('arxiv', clean_arxiv_id(text)))
+    if _ZBMATH_MARK_RE.search(text):
+        candidates.append(('zbmath', clean_zbmath_number(text)))
+    if '/' in text:
+        candidates.append(('doi', clean_doi(_DOI_PREFIX_RE.sub('', text))))
+    for other, value in candidates:
+        if other != scheme and value and _IDENTIFIER_PROBLEMS[other](value) is None:
+            return other, value
+    return None
+
+
 def identifier_problem(scheme, identifier):
     '''Return what is wrong with the identifier of a publication (*scheme* ``doi``, ``arxiv``, ``zbmath``, ``zenodo``), or ``None``.
 
-    Missing is wrong too: the form it must have.
+    Missing is wrong too: the form it must have.  An identifier of another
+    kind (:func:`other_identifier`) says which prefix to type instead.
     '''
     if not (identifier or '').strip():
         return gettext(_IDENTIFIER_FORMS[scheme])
-    return _IDENTIFIER_PROBLEMS[scheme](identifier)
+    problem = _IDENTIFIER_PROBLEMS[scheme](identifier)
+    if problem:
+        other = other_identifier(scheme, identifier)
+        if other:
+            return gettext(_OTHER_SCHEME[other[0]]).format(identifier=other[1])
+    return problem
 
 
 def swmath_problem(swmath_id):

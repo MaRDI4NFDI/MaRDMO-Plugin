@@ -3,8 +3,8 @@
 One recorded answer per kind (``publication_types``): Zenodo's presentations
 and posters are DataCite *Text* with their kind as resourceType (and BibTeX
 "article", which the rule before #224 took for a scholarly article); software,
-data sets, Zenodo's *Text: Other*, Crossref's data sets and peer reviews are
-not publications.
+data sets, Crossref's data sets and peer reviews are not publications;
+Zenodo's *Text: Other* is a publication without a class of its own (#275).
 '''
 import pytest
 
@@ -18,7 +18,7 @@ DATACITE = [
     ('10.5281/zenodo.10137957', 'poster', 'poster'),
     ('10.5281/zenodo.8116370', ('Software', 'DataCite'), 'Software'),
     ('10.5281/zenodo.13910416', ('Dataset', 'DataCite'), 'Dataset'),
-    ('10.5281/zenodo.10886138', ('Text (Other)', 'DataCite'), 'Text (Other)'),
+    ('10.5281/zenodo.10886138', 'publication', 'publication'),
 ]
 CROSSREF = [
     ('10.1515/9780295804323-012', 'chapter', 'book chapter'),

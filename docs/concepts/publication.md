@@ -1,6 +1,6 @@
 # Publication Retrieval
 
-A publication is selected by its identifier (#158, #219): its **DOI** (`doi:10.…`), its **arXiv ID** (`arxiv:2301.01234`), its **zbMATH number** (`zbmath:1406.35106`, a Zbl or JFM number, or `zbmath:7000289`, a DE number) or its **Zenodo record** (`zenodo:10720944`, #225).  `core.ids.publication_identifier` cleans up what is typed after the prefix as the MaRDI Portal has the identifier (links, `arXiv:`, versions, the subject class of an old arXiv ID, `Zbl`, the leading zeros of a DE number); an arXiv DOI is the arXiv ID, a Zenodo record its DOI (`10.5281/zenodo.<record>`).  The dropdown (`components.dropdowns.publication_options`) searches the MaRDI Portal and Wikidata for it at once (`haswbstatement`, which ignores the case; `publication_statements`) and offers the portal publication if the portal has it, else the Wikidata publication, else the identifier itself as a new publication (`new:doi:…`, `new:arxiv:…`, `new:zbmath:…`, tagged *new*).  Only publications are offered: a hit that is software, a data set or the like is not (see [Classes](#classes)).  An invalid identifier is offered too, without a search: the pre-save validator (`validate_publication_id`) refuses it with the reason.  A new publication's citation is looked up in the background after it is saved (see [Handlers](handlers.md)), and by the preview if it is still missing.  This page describes the lookup and how authors and journals are resolved.
+A publication is selected by its identifier (#158, #219): its **DOI** (`doi:10.…`), its **arXiv ID** (`arxiv:2301.01234`), its **zbMATH number** (`zbmath:1406.35106`, a Zbl or JFM number, or `zbmath:7000289`, a DE number) or its **Zenodo record** (`zenodo:10720944`, #225).  `core.ids.publication_identifier` cleans up what is typed after the prefix as the MaRDI Portal has the identifier (links, `arXiv:`, versions, the subject class of an old arXiv ID, `Zbl`, the leading zeros of a DE number); an arXiv DOI is the arXiv ID, a Zenodo record its DOI (`10.5281/zenodo.<record>`).  The dropdown (`components.dropdowns.publication_options`) searches the MaRDI Portal and Wikidata for it at once (`haswbstatement`, which ignores the case; `publication_statements`) and offers the portal publication if the portal has it, else the Wikidata publication, else the identifier itself as a new publication (`new:doi:…`, `new:arxiv:…`, `new:zbmath:…`, tagged *new*).  Only publications are offered: a hit that is software, a data set or the like is not (see [Classes](#classes)).  An invalid identifier is offered too, without a search: the pre-save validator (`validate_publication_id`) refuses it with the reason.  An identifier of another kind after the prefix is refused with the prefix to type instead (#276, `other_identifier`): `zbmath:arXiv:2103.01068` (zbMATH shows a preprint record with its arXiv ID where the Zbl number would be) gives "This is an arXiv ID: type arxiv:2103.01068 instead"; so do a DOI, an arXiv ID or a zbMATH number recognised by its own mark (`10.…/…`, `arXiv:`, `Zbl`, `JFM`, a link).  A bare number such as `1406.35106` may be a Zbl number or an arXiv ID and gets only the message of the prefix typed.  A new publication's citation is looked up in the background after it is saved (see [Handlers](handlers.md)), and by the preview if it is still missing.  This page describes the lookup and how authors and journals are resolved.
 
 ## Identifiers
 
@@ -101,22 +101,22 @@ A publication gets the class the MaRDI Portal gives such a publication (#224), a
 
 **New publications** get class and description from the type their source gives (`components.publication.types`):
 
-| Class | Description | Crossref | DataCite (Zenodo: *Text* by its `resourceType`) | doi.org (CSL) |
+| Class | Description | Crossref | DataCite (*Text* by its `resourceType`, any case) | doi.org (CSL) |
 |---|---|---|---|---|
-| scholarly article | scientific article | `journal-article` | `JournalArticle`, `DataPaper`; *Journal article* | `article-journal` |
+| scholarly article | scientific article | `journal-article` | `JournalArticle`, `DataPaper`; *Journal article*, *Article*, *Articles*, *Paper* | `article-journal` |
 | scholarly article | scientific article preprint | `posted-content` (subtype preprint, working paper, none), a `journal-article` that is a preprint of another | `Preprint`; *Preprint*, *Working paper* | `article`, `posted-content` |
-| conference paper | proceedings article | `proceedings-article` | `ConferencePaper`; *Conference paper* | `paper-conference` |
-| chapter | book chapter | `book-chapter`, `book-section`, `book-part` | `BookChapter`; *Book section* | `chapter` |
+| conference paper | proceedings article | `proceedings-article` | `ConferencePaper`; *Conference paper*, *Konferenzschrift* | `paper-conference` |
+| chapter | book chapter | `book-chapter`, `book-section`, `book-part` | `BookChapter`; *Book section*, *Book chapter* | `chapter` |
 | book | academic book | `book`, `edited-book`, `reference-book` | `Book`; *Book* | `book` |
 | monograph | scholarly monograph | `monograph` | | |
 | proceedings | conference proceedings | `proceedings` | `ConferenceProceeding` | |
 | report | report | `report`, `report-component` | `Report`; *Report*, *Technical note*, *Project deliverable* | `report` |
-| dissertation | dissertation | `dissertation` | `Dissertation`; *Thesis* | `thesis` |
+| dissertation | dissertation | `dissertation` | `Dissertation`; *Thesis*, *Dissertation* | `thesis` |
 | presentation | presentation | | *Presentation* | `speech` |
-| poster | poster | | *Poster* | |
-| publication | publication | `journal-issue`, `journal-volume`, `reference-entry` | | |
+| poster | poster | | *Poster*, *Conference poster* | |
+| publication | publication | `journal-issue`, `journal-volume`, `reference-entry` | every other *Text*, also without `resourceType` | |
 
-zbMATH's and arXiv's publications are scholarly articles (arXiv's through DataCite's `Preprint`).  The description has the identifier, as before: "book chapter (doi: …)".  Every other type is **not a publication**: software, data sets, peer reviews, journals and series, and the vague types (DataCite *Text* without a known kind, *Other*; Crossref `other`, `standard`); so is a type no table has.  Its Entrytype says so: "not a publication: Software (DataCite)".  The rule before took DataCite's BibTeX type *article* for a scholarly article, which Zenodo gives its presentations and working papers too.
+zbMATH's and arXiv's publications are scholarly articles (arXiv's through DataCite's `Preprint`).  The description has the identifier, as before: "book chapter (doi: …)".  Every other type is **not a publication**: software, data sets, peer reviews, journals and series, and the vague types (DataCite *Other*; Crossref `other`, `standard`); so is a type no table has.  DataCite's *Text* is the exception (#275): what is clearly not a publication is not one (*Taxonomic treatment*, *post*, *ProjectComponent*, *RegistrationComponent*, *Software documentation*, *Proposal*, *Project milestone*, *Newsletter*, *Letter*, *VHS-Programm*); every other *Text* is a publication, as a type in this table or as *publication*: repositories name their kinds freely (the paper check of 1500 publications found 27 names).  Its Entrytype says so: "not a publication: Software (DataCite)".  The rule before took DataCite's BibTeX type *article* for a scholarly article, which Zenodo gives its presentations and working papers too.
 
 **Publications of the MaRDI Portal and Wikidata** keep their own class; they are only checked to be publications (`components.publication.classes`), when they are selected (`fill_citations`), one query per source:
 
