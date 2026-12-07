@@ -74,171 +74,183 @@ msgstr[1] "{environments} werden nicht unterstützt; unterstützte Umgebungen si
 msgid "the check fails on {commands} in a subscript; \\text{{…}} avoids that"
 msgstr "die Prüfung scheitert an {commands} in einem Index; \\text{{…}} vermeidet das"
 
-#: MaRDMO/components/validators.py:122
+#: MaRDMO/components/validators.py:130
 msgid "URL must start with http:// or https://"
 msgstr "Die URL muss mit http:// oder https:// beginnen"
 
-#: MaRDMO/components/validators.py:123
+#: MaRDMO/components/validators.py:131
 msgid "URL must start with http://, https://, git://, ssh://, svn://, cvs://, bzr:// or ftp://"
 msgstr "Die URL muss mit http://, https://, git://, ssh://, svn://, cvs://, bzr:// oder ftp:// beginnen"
 
-#: MaRDMO/components/validators.py:129
+#: MaRDMO/components/validators.py:137
 msgid "URL must not be longer than {length} characters"
 msgstr "Die URL darf nicht länger als {length} Zeichen sein"
 
-#: MaRDMO/components/validators.py:131
+#: MaRDMO/components/validators.py:139
 msgid "URL must not contain spaces"
 msgstr "Die URL darf keine Leerzeichen enthalten"
 
-#: MaRDMO/components/validators.py:133
+#: MaRDMO/components/validators.py:141
 msgid "URL contains characters that are not allowed (< > \" { } | \\ ^ `)"
 msgstr "Die URL enthält Zeichen, die nicht erlaubt sind (< > \" { } | \\ ^ `)"
 
-#: MaRDMO/components/validators.py:162
+#: MaRDMO/components/validators.py:170
 msgid "URL contains an invalid port"
 msgstr "Die URL enthält einen ungültigen Port"
 
-#: MaRDMO/components/validators.py:167
+#: MaRDMO/components/validators.py:175
 msgid "URL needs a domain such as example.org"
 msgstr "Die URL braucht eine Domain wie example.org"
 
-#: MaRDMO/components/validators.py:211
+#: MaRDMO/components/validators.py:219
 msgid "Enter only the DOI (e.g. 10.1000/xyz123), not the link"
 msgstr "Geben Sie nur die DOI ein (z. B. 10.1000/xyz123), nicht den Link"
 
-#: MaRDMO/components/validators.py:213 MaRDMO/components/validators.py:252
+#: MaRDMO/components/validators.py:221 MaRDMO/components/validators.py:260
 msgid "DOI must have the form 10.XXXX/suffix (e.g. 10.1000/xyz123)"
 msgstr "Die DOI muss die Form 10.XXXX/Suffix haben (z. B. 10.1000/xyz123)"
 
-#: MaRDMO/components/validators.py:223
+#: MaRDMO/components/validators.py:231
 msgid "Enter only the arXiv ID (e.g. 2301.01234), not the link"
 msgstr "Geben Sie nur die arXiv-ID ein (z. B. 2301.01234), nicht den Link"
 
-#: MaRDMO/components/validators.py:224 MaRDMO/components/validators.py:253
+#: MaRDMO/components/validators.py:232 MaRDMO/components/validators.py:261
 msgid "arXiv ID must have the form YYMM.NNNNN (e.g. 2301.01234) or archive/YYMMNNN (e.g. math/0601001)"
 msgstr "Die arXiv-ID muss die Form YYMM.NNNNN (z. B. 2301.01234) oder Archiv/YYMMNNN (z. B. math/0601001) haben"
 
-#: MaRDMO/components/validators.py:234
+#: MaRDMO/components/validators.py:242
 msgid "Enter only the zbMATH number (e.g. 1406.35106), not the link"
 msgstr "Geben Sie nur die zbMATH-Nummer ein (z. B. 1406.35106), nicht den Link"
 
-#: MaRDMO/components/validators.py:235 MaRDMO/components/validators.py:254
+#: MaRDMO/components/validators.py:243 MaRDMO/components/validators.py:262
 msgid "zbMATH number must be a Zbl number (e.g. 1406.35106) or a zbMATH DE number (e.g. 7000289)"
 msgstr "Die zbMATH-Nummer muss eine Zbl-Nummer (z. B. 1406.35106) oder eine zbMATH-DE-Nummer (z. B. 7000289) sein"
 
-#: MaRDMO/components/validators.py:249
+#: MaRDMO/components/validators.py:257
 msgid "DOI"
 msgstr "DOI"
 
-#: MaRDMO/components/validators.py:249
+#: MaRDMO/components/validators.py:257
 msgid "arXiv ID"
 msgstr "arXiv-ID"
 
-#: MaRDMO/components/validators.py:249
+#: MaRDMO/components/validators.py:257
 msgid "zbMATH number"
 msgstr "zbMATH-Nummer"
 
-#: MaRDMO/components/validators.py:250
+#: MaRDMO/components/validators.py:258
 msgid "Zenodo record ID"
 msgstr "Zenodo-Datensatz-ID"
 
-#: MaRDMO/components/validators.py:255
+#: MaRDMO/components/validators.py:263
 msgid "Zenodo record ID must be a number (e.g. 10720944)"
 msgstr "Die Zenodo-Datensatz-ID muss eine Zahl sein (z. B. 10720944)"
 
-#: MaRDMO/components/validators.py:280
+#: MaRDMO/components/validators.py:269
+msgid "This is a DOI: type doi:{identifier} instead"
+msgstr "Das ist eine DOI: geben Sie stattdessen doi:{identifier} ein"
+
+#: MaRDMO/components/validators.py:270
+msgid "This is an arXiv ID: type arxiv:{identifier} instead"
+msgstr "Das ist eine arXiv-ID: geben Sie stattdessen arxiv:{identifier} ein"
+
+#: MaRDMO/components/validators.py:271
+msgid "This is a zbMATH number: type zbmath:{identifier} instead"
+msgstr "Das ist eine zbMATH-Nummer: geben Sie stattdessen zbmath:{identifier} ein"
+
+#: MaRDMO/components/validators.py:328
 msgid "Enter only the swMATH number (e.g. 7554), not the link"
 msgstr "Geben Sie nur die swMATH-Nummer ein (z. B. 7554), nicht den Link"
 
-#: MaRDMO/components/validators.py:282
+#: MaRDMO/components/validators.py:330
 msgid "swMATH ID must be a number (e.g. 7554)"
 msgstr "Die swMATH-ID muss eine Zahl sein (z. B. 7554)"
 
-#: MaRDMO/components/validators.py:296
+#: MaRDMO/components/validators.py:344
 msgid "Archival year must be a 4-digit year (e.g. 2030)"
 msgstr "Das Archivierungsjahr muss eine vierstellige Jahreszahl sein (z. B. 2030)"
 
-#: MaRDMO/components/validators.py:319
+#: MaRDMO/components/validators.py:367
 msgid "stands for several quantities (in MaRDMO a symbol stands for exactly one quantity; properties belong to the quantity)"
 msgstr "steht für mehrere Quantitäten (in MaRDMO steht ein Symbol für genau eine Quantität; Eigenschaften gehören zur Quantität)"
 
-#: MaRDMO/components/validators.py:321
+#: MaRDMO/components/validators.py:369
 msgid "appears twice with the same quantity"
 msgstr "kommt zweimal mit derselben Quantität vor"
 
-#: MaRDMO/components/validators.py:387
+#: MaRDMO/components/validators.py:435
 msgid "contains a % comment, which would hide the rest of the formula (use \\% for a percent sign)"
 msgstr "enthält einen %-Kommentar, der den Rest der Formel verbergen würde (verwenden Sie \\% für ein Prozentzeichen)"
 
-#: MaRDMO/components/validators.py:407
+#: MaRDMO/components/validators.py:455
 msgid "Line breaks are not allowed here: the MaRDI Portal stores this answer as single-line text."
 msgstr "Zeilenumbrüche sind hier nicht erlaubt: Das MaRDI Portal speichert diese Antwort als einzeiligen Text."
 
-#: MaRDMO/components/validators.py:426
+#: MaRDMO/components/validators.py:474
 msgid "Short description must not exceed {max_length} characters."
 msgstr "Die Kurzbeschreibung darf höchstens {max_length} Zeichen lang sein."
 
-#: MaRDMO/components/validators.py:457
+#: MaRDMO/components/validators.py:505
 msgid "Invalid QUDT ID. Must start with an uppercase letter and contain only letters, underscores, or hyphens (e.g. SpeedOfLight)."
 msgstr "Ungültige QUDT-ID. Sie muss mit einem Großbuchstaben beginnen und darf nur Buchstaben, Unterstriche oder Bindestriche enthalten (z. B. SpeedOfLight)."
 
-#: MaRDMO/components/validators.py:490
+#: MaRDMO/components/validators.py:538
 msgid "Enter only the DOI (e.g. 10.1000/xyz123), not the link."
 msgstr "Geben Sie nur die DOI ein (z. B. 10.1000/xyz123), nicht den Link."
 
-#: MaRDMO/components/validators.py:494
+#: MaRDMO/components/validators.py:542
 msgid "Invalid DOI. Expected format: 10.XXXX/suffix (e.g. 10.1000/xyz123)."
 msgstr "Ungültige DOI. Erwartetes Format: 10.XXXX/Suffix (z. B. 10.1000/xyz123)."
 
-#: MaRDMO/components/validators.py:516
+#: MaRDMO/components/validators.py:564
 msgid "Invalid {identifier}: {problem}"
 msgstr "Ungültige {identifier}: {problem}"
 
-#: MaRDMO/components/validators.py:574
+#: MaRDMO/components/validators.py:622
 msgid "must be a whole number (e.g. 4)"
 msgstr "muss eine ganze Zahl sein (z. B. 4)"
 
-#: MaRDMO/components/validators.py:576
+#: MaRDMO/components/validators.py:624
 msgid "must be at least 1"
 msgstr "muss mindestens 1 sein"
 
-#: MaRDMO/components/validators.py:578
+#: MaRDMO/components/validators.py:626
 msgid "must not start with 0 (e.g. 8 instead of 08)"
 msgstr "darf nicht mit 0 beginnen (z. B. 8 statt 08)"
 
-#: MaRDMO/components/validators.py:595
+#: MaRDMO/components/validators.py:643
 msgid "use a dot as decimal separator (e.g. 1.5)"
 msgstr "verwenden Sie einen Punkt als Dezimaltrennzeichen (z. B. 1.5)"
 
-#: MaRDMO/components/validators.py:598
+#: MaRDMO/components/validators.py:646
 msgid "must not start with 0 (e.g. 7.5 instead of 07.5)"
 msgstr "darf nicht mit 0 beginnen (z. B. 7.5 statt 07.5)"
 
-#: MaRDMO/components/validators.py:599
+#: MaRDMO/components/validators.py:647
 msgid "must be a number (e.g. 12 or 1.5)"
 msgstr "muss eine Zahl sein (z. B. 12 oder 1.5)"
 
-#: MaRDMO/components/validators.py:601
+#: MaRDMO/components/validators.py:649
 msgid "must be greater than 0"
 msgstr "muss größer als 0 sein"
 
-#: MaRDMO/components/validators.py:617
+#: MaRDMO/components/validators.py:665
 msgid "Enter a whole number of at least 1 without leading zeros (e.g. 4)."
 msgstr "Geben Sie eine ganze Zahl von mindestens 1 ohne führende Nullen ein (z. B. 4)."
 
-#: MaRDMO/components/validators.py:639
+#: MaRDMO/components/validators.py:687
 msgid "Enter the number of items as a whole number of at least 1 (e.g. 250)."
 msgstr "Geben Sie die Anzahl der Einträge als ganze Zahl von mindestens 1 ein (z. B. 250)."
 
-#: MaRDMO/components/validators.py:643
+#: MaRDMO/components/validators.py:691
 msgid "Use a dot as decimal separator (e.g. 1.5)."
 msgstr "Verwenden Sie einen Punkt als Dezimaltrennzeichen (z. B. 1.5)."
 
-#: MaRDMO/components/validators.py:645
+#: MaRDMO/components/validators.py:693
 msgid "Enter the size as a number (e.g. 12 or 1.5)."
 msgstr "Geben Sie die Größe als Zahl ein (z. B. 12 oder 1.5)."
 
-#: MaRDMO/components/validators.py:666
+#: MaRDMO/components/validators.py:714
 msgid "Archival year must be a 4-digit year (e.g. 2030)."
 msgstr "Das Archivierungsjahr muss eine vierstellige Jahreszahl sein (z. B. 2030)."
 

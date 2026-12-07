@@ -106,7 +106,20 @@ def test_other_ids_are_no_new_publications(external_id):
     ('zbmath', '7000289', None),
     ('zbmath', '900039260', None),
     ('zbmath', '1332.6005', 'zbMATH number must be'),
-    ('zbmath', 'arXiv:2607.28872', 'zbMATH number must be'),
+    # Another kind of identifier after the prefix: which prefix to type instead (#276)
+    ('zbmath', 'arXiv:2607.28872', 'This is an arXiv ID: type arxiv:2607.28872 instead'),
+    ('zbmath', 'arXiv:foo', 'zbMATH number must be'),
+    ('zbmath', '10.1007/s00222-021-01055-7', 'This is a DOI: type doi:10.1007/s00222-021-01055-7 instead'),
+    ('zbmath', 'doi:10.1007/x', 'This is a DOI: type doi:10.1007/x instead'),
+    ('doi', 'arXiv:2103.01068', 'This is an arXiv ID: type arxiv:2103.01068 instead'),
+    ('doi', 'https://arxiv.org/abs/2103.01068v2', 'This is an arXiv ID: type arxiv:2103.01068 instead'),
+    ('doi', 'Zbl 1406.35106', 'This is a zbMATH number: type zbmath:1406.35106 instead'),
+    ('doi', 'https://zbmath.org/?q=an:1406.35106', 'This is a zbMATH number: type zbmath:1406.35106 instead'),
+    ('arxiv', '10.1007/abc', 'This is a DOI: type doi:10.1007/abc instead'),
+    ('arxiv', 'Zbl 1406.35106', 'This is a zbMATH number: type zbmath:1406.35106 instead'),
+    ('zenodo', '10.1007/abc', 'This is a DOI: type doi:10.1007/abc instead'),
+    # A bare number may be a Zbl number or an arXiv ID: only the form of the prefix typed
+    ('doi', '2103.01068', 'DOI must have the form'),
     ('zbmath', '0', 'zbMATH number must be'),
     ('zbmath', '1234567890', 'zbMATH number must be'),
     ('doi', '10.1000/xyz123', None),
@@ -130,6 +143,10 @@ def test_what_is_wrong_with_an_identifier(scheme, identifier, problem):
     ('zbmath:', 'Invalid zbMATH number'),
     ('zenodo:10720944', None),
     ('zenodo:poster', 'Invalid Zenodo record ID: Zenodo record ID must be a number'),
+    # zbMATH shows a preprint record with its arXiv ID where the Zbl number would be (#276)
+    ('zbmath:Zbl arXiv:2103.01068', 'Invalid zbMATH number: This is an arXiv ID: type arxiv:2103.01068 instead'),
+    ('zbmath:https://zbmath.org/?q=an:arXiv:2103.01068',
+     'Invalid zbMATH number: This is an arXiv ID: type arxiv:2103.01068 instead'),
     # A publication of the MaRDI Portal or Wikidata: its label
     ('A note on two problems in connexion with graphs (scientific article)', None),
 ])
