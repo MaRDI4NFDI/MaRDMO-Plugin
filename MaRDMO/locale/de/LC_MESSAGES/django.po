@@ -32,7 +32,7 @@ msgstr "Programmiersprache"
 msgid "Missing Reference"
 msgstr "Referenz fehlt"
 
-#: MaRDMO/algorithm/checks.py:169 MaRDMO/algorithm/checks.py:177 MaRDMO/algorithm/checks.py:182 MaRDMO/core/constants.py:52 MaRDMO/export/checks.py:583 MaRDMO/export/checks.py:595 MaRDMO/export/checks.py:606 MaRDMO/export/checks.py:620 MaRDMO/export/success.py:31 MaRDMO/model/checks.py:516 MaRDMO/workflow/checks.py:387 MaRDMO/workflow/checks.py:395 MaRDMO/workflow/checks.py:403 MaRDMO/workflow/checks.py:408 MaRDMO/workflow/constants.py:27
+#: MaRDMO/algorithm/checks.py:169 MaRDMO/algorithm/checks.py:177 MaRDMO/algorithm/checks.py:182 MaRDMO/core/constants.py:52 MaRDMO/export/checks.py:604 MaRDMO/export/checks.py:616 MaRDMO/export/checks.py:626 MaRDMO/export/checks.py:639 MaRDMO/export/success.py:31 MaRDMO/model/checks.py:516 MaRDMO/workflow/checks.py:387 MaRDMO/workflow/checks.py:395 MaRDMO/workflow/checks.py:403 MaRDMO/workflow/checks.py:408 MaRDMO/workflow/constants.py:27
 msgid "Publication"
 msgstr "Publikation"
 
@@ -274,147 +274,155 @@ msgstr "Quantität [-sart]"
 msgid "Academic Discipline"
 msgstr "Akademische Disziplin"
 
-#: MaRDMO/export/checks.py:51
+#: MaRDMO/export/checks.py:52
 msgid "Made with MaRDMO before 0.8.0, not supported (enter it in a new project)"
 msgstr "Mit MaRDMO vor 0.8.0 erstellt, nicht unterstützt (bitte in einem neuen Projekt erfassen)"
 
-#: MaRDMO/export/checks.py:79 MaRDMO/templates/MaRDMO/preview_algorithm.html:63 MaRDMO/templates/MaRDMO/preview_workflow.html:126
+#: MaRDMO/export/checks.py:80 MaRDMO/templates/MaRDMO/preview_algorithm.html:63 MaRDMO/templates/MaRDMO/preview_workflow.html:126
 msgid "swMATH ID"
 msgstr "swMATH-ID"
 
-#: MaRDMO/export/checks.py:80 MaRDMO/export/checks.py:86
+#: MaRDMO/export/checks.py:81 MaRDMO/export/checks.py:87
 msgid "Description URL"
 msgstr "Beschreibungs-URL"
 
-#: MaRDMO/export/checks.py:81 MaRDMO/export/checks.py:87
+#: MaRDMO/export/checks.py:82 MaRDMO/export/checks.py:88
 msgid "Repository URL"
 msgstr "Repository-URL"
 
-#: MaRDMO/export/checks.py:85 MaRDMO/templates/MaRDMO/preview_algorithm.html:92
+#: MaRDMO/export/checks.py:86 MaRDMO/templates/MaRDMO/preview_algorithm.html:92
 msgid "MORwiki ID"
 msgstr "MORwiki-ID"
 
-#: MaRDMO/export/checks.py:233 MaRDMO/export/checks.py:387 MaRDMO/workflow/checks.py:76
-msgid "Missing {item}"
-msgstr "{item} fehlt"
+#: MaRDMO/export/checks.py:126
+msgid "No citation found for the {identifier} {value}: {sources} did not answer. Open the preview again later"
+msgstr "Keine Zitation zur {identifier} {value} gefunden: keine Antwort von {sources}. Öffnen Sie die Vorschau später erneut"
 
-#: MaRDMO/export/checks.py:239 MaRDMO/export/checks.py:261 MaRDMO/export/checks.py:414
-msgid "Selected {item} not found in {item} Section"
-msgstr "{item}: ausgewählter Eintrag nicht im Abschnitt {item} gefunden"
+#: MaRDMO/export/checks.py:130
+msgid "No source knows the {identifier} {value}: check the {identifier}"
+msgstr "Keine Quelle kennt die {identifier} {value}: prüfen Sie die {identifier}"
 
-#: MaRDMO/export/checks.py:285
-msgid "(unnamed)"
-msgstr "(ohne Namen)"
-
-#: MaRDMO/export/checks.py:289
-msgid "Missing {item} Name ({label})"
-msgstr "{item}: Name fehlt ({label})"
-
-#: MaRDMO/export/checks.py:295
-msgid "Missing {item} Short Description"
-msgstr "{item}: Kurzbeschreibung fehlt"
-
-#: MaRDMO/export/checks.py:296
-msgid "{item} Short Description Too Long"
-msgstr "{item}: Kurzbeschreibung zu lang"
-
-#: MaRDMO/export/checks.py:297
-msgid "Equal {item} Name and Short Description Forbidden"
-msgstr "{item}: Name und Kurzbeschreibung dürfen nicht gleich sein"
-
-#: MaRDMO/export/checks.py:321
-msgid "{label} selected, but no {noun} provided!"
-msgstr "{label} ausgewählt, aber keine {noun} angegeben!"
-
-#: MaRDMO/export/checks.py:333
-msgid "Invalid {label}: {problem}"
-msgstr "Ungültige Angabe {label}: {problem}"
-
-#: MaRDMO/export/checks.py:353
-msgid "Value"
-msgstr "Wert"
-
-#: MaRDMO/export/checks.py:354 MaRDMO/export/checks.py:357 MaRDMO/export/checks.py:361 MaRDMO/export/success.py:29 MaRDMO/workflow/checks.py:52 MaRDMO/workflow/checks.py:96 MaRDMO/workflow/checks.py:103 MaRDMO/workflow/checks.py:107 MaRDMO/workflow/checks.py:112 MaRDMO/workflow/checks.py:120 MaRDMO/workflow/checks.py:123 MaRDMO/workflow/checks.py:128 MaRDMO/workflow/checks.py:132 MaRDMO/workflow/checks.py:137 MaRDMO/workflow/checks.py:141 MaRDMO/workflow/checks.py:146 MaRDMO/workflow/checks.py:157 MaRDMO/workflow/checks.py:164 MaRDMO/workflow/checks.py:170 MaRDMO/workflow/checks.py:172 MaRDMO/workflow/checks.py:174 MaRDMO/workflow/constants.py:22 MaRDMO/templates/MaRDMO/preview_workflow.html:56
-msgid "Process Step"
-msgstr "Prozessschritt"
-
-#: MaRDMO/export/checks.py:355
-msgid "Missing {item} {label}"
-msgstr "{item}: {label} fehlt"
-
-#: MaRDMO/export/checks.py:358
-msgid "Invalid {item} URL: {problem}"
-msgstr "{item}: ungültige URL: {problem}"
-
-#: MaRDMO/export/checks.py:362
-msgid "Invalid {item} DOI: {problem}"
-msgstr "{item}: ungültige DOI: {problem}"
-
-#: MaRDMO/export/checks.py:394
-msgid "Missing Relation Type ({item})"
-msgstr "Beziehungstyp fehlt ({item})"
-
-#: MaRDMO/export/checks.py:404
-msgid "Missing Object Item ({item})"
-msgstr "Objekt der Beziehung fehlt ({item})"
-
-#: MaRDMO/export/checks.py:447
-msgid "Same Item as Page {tab} (delete one of them)"
-msgstr "Dasselbe Item wie Seite {tab} (löschen Sie eine der beiden)"
-
-#: MaRDMO/export/checks.py:460
-msgid "Same Publication as Page {tab} (delete one of them)"
-msgstr "Dieselbe Publikation wie Seite {tab} (löschen Sie eine der beiden)"
-
-#: MaRDMO/export/checks.py:469
-msgid "Same Name and Short Description as Page {tab}"
-msgstr "Gleicher Name und gleiche Kurzbeschreibung wie Seite {tab}"
-
-#: MaRDMO/export/checks.py:478
-msgid "Missing ID"
-msgstr "ID fehlt"
-
-#: MaRDMO/export/checks.py:498
-msgid "Missing Name"
-msgstr "Name fehlt"
-
-#: MaRDMO/export/checks.py:502
-msgid "Missing Short Description"
-msgstr "Kurzbeschreibung fehlt"
-
-#: MaRDMO/export/checks.py:503
-msgid "Short Description Too Long"
-msgstr "Kurzbeschreibung zu lang"
-
-#: MaRDMO/export/checks.py:504
-msgid "Equal Name and Short Description Forbidden"
-msgstr "Name und Kurzbeschreibung dürfen nicht gleich sein"
-
-#: MaRDMO/export/checks.py:525 MaRDMO/templates/MaRDMO/partials/_detailed_description.html:3
-msgid "Detailed Description"
-msgstr "Detaillierte Beschreibung"
-
-#: MaRDMO/export/checks.py:528 MaRDMO/templates/MaRDMO/partials/_doc_entries.html:5 MaRDMO/templates/MaRDMO/preview_model_basics.html:79
-msgid "Reference"
-msgstr "Referenz"
-
-#: MaRDMO/export/checks.py:539
-msgid "Line Breaks Not Allowed in {field}"
-msgstr "Zeilenumbrüche sind in {field} nicht erlaubt"
-
-#: MaRDMO/export/checks.py:585
-msgid "Missing Publication Identifier (DOI, arXiv ID or zbMATH number)"
-msgstr "Identifikator der Publikation fehlt (DOI, arXiv-ID oder zbMATH-Nummer)"
-
-#: MaRDMO/export/checks.py:596
-msgid "Invalid Publication {identifier}: {problem}"
-msgstr "Ungültige {identifier} der Publikation: {problem}"
-
-#: MaRDMO/export/checks.py:608
+#: MaRDMO/export/checks.py:132
 msgid "No citation found for the {identifier} {value}: check the {identifier}, or open the preview again later"
 msgstr "Keine Zitation zur {identifier} {value} gefunden: prüfen Sie die {identifier}, oder öffnen Sie die Vorschau später erneut"
 
-#: MaRDMO/export/checks.py:622
+#: MaRDMO/export/checks.py:254 MaRDMO/export/checks.py:408 MaRDMO/workflow/checks.py:76
+msgid "Missing {item}"
+msgstr "{item} fehlt"
+
+#: MaRDMO/export/checks.py:260 MaRDMO/export/checks.py:282 MaRDMO/export/checks.py:435
+msgid "Selected {item} not found in {item} Section"
+msgstr "{item}: ausgewählter Eintrag nicht im Abschnitt {item} gefunden"
+
+#: MaRDMO/export/checks.py:306
+msgid "(unnamed)"
+msgstr "(ohne Namen)"
+
+#: MaRDMO/export/checks.py:310
+msgid "Missing {item} Name ({label})"
+msgstr "{item}: Name fehlt ({label})"
+
+#: MaRDMO/export/checks.py:316
+msgid "Missing {item} Short Description"
+msgstr "{item}: Kurzbeschreibung fehlt"
+
+#: MaRDMO/export/checks.py:317
+msgid "{item} Short Description Too Long"
+msgstr "{item}: Kurzbeschreibung zu lang"
+
+#: MaRDMO/export/checks.py:318
+msgid "Equal {item} Name and Short Description Forbidden"
+msgstr "{item}: Name und Kurzbeschreibung dürfen nicht gleich sein"
+
+#: MaRDMO/export/checks.py:342
+msgid "{label} selected, but no {noun} provided!"
+msgstr "{label} ausgewählt, aber keine {noun} angegeben!"
+
+#: MaRDMO/export/checks.py:354
+msgid "Invalid {label}: {problem}"
+msgstr "Ungültige Angabe {label}: {problem}"
+
+#: MaRDMO/export/checks.py:374
+msgid "Value"
+msgstr "Wert"
+
+#: MaRDMO/export/checks.py:375 MaRDMO/export/checks.py:378 MaRDMO/export/checks.py:382 MaRDMO/export/success.py:29 MaRDMO/workflow/checks.py:52 MaRDMO/workflow/checks.py:96 MaRDMO/workflow/checks.py:103 MaRDMO/workflow/checks.py:107 MaRDMO/workflow/checks.py:112 MaRDMO/workflow/checks.py:120 MaRDMO/workflow/checks.py:123 MaRDMO/workflow/checks.py:128 MaRDMO/workflow/checks.py:132 MaRDMO/workflow/checks.py:137 MaRDMO/workflow/checks.py:141 MaRDMO/workflow/checks.py:146 MaRDMO/workflow/checks.py:157 MaRDMO/workflow/checks.py:164 MaRDMO/workflow/checks.py:170 MaRDMO/workflow/checks.py:172 MaRDMO/workflow/checks.py:174 MaRDMO/workflow/constants.py:22 MaRDMO/templates/MaRDMO/preview_workflow.html:56
+msgid "Process Step"
+msgstr "Prozessschritt"
+
+#: MaRDMO/export/checks.py:376
+msgid "Missing {item} {label}"
+msgstr "{item}: {label} fehlt"
+
+#: MaRDMO/export/checks.py:379
+msgid "Invalid {item} URL: {problem}"
+msgstr "{item}: ungültige URL: {problem}"
+
+#: MaRDMO/export/checks.py:383
+msgid "Invalid {item} DOI: {problem}"
+msgstr "{item}: ungültige DOI: {problem}"
+
+#: MaRDMO/export/checks.py:415
+msgid "Missing Relation Type ({item})"
+msgstr "Beziehungstyp fehlt ({item})"
+
+#: MaRDMO/export/checks.py:425
+msgid "Missing Object Item ({item})"
+msgstr "Objekt der Beziehung fehlt ({item})"
+
+#: MaRDMO/export/checks.py:468
+msgid "Same Item as Page {tab} (delete one of them)"
+msgstr "Dasselbe Item wie Seite {tab} (löschen Sie eine der beiden)"
+
+#: MaRDMO/export/checks.py:481
+msgid "Same Publication as Page {tab} (delete one of them)"
+msgstr "Dieselbe Publikation wie Seite {tab} (löschen Sie eine der beiden)"
+
+#: MaRDMO/export/checks.py:490
+msgid "Same Name and Short Description as Page {tab}"
+msgstr "Gleicher Name und gleiche Kurzbeschreibung wie Seite {tab}"
+
+#: MaRDMO/export/checks.py:499
+msgid "Missing ID"
+msgstr "ID fehlt"
+
+#: MaRDMO/export/checks.py:519
+msgid "Missing Name"
+msgstr "Name fehlt"
+
+#: MaRDMO/export/checks.py:523
+msgid "Missing Short Description"
+msgstr "Kurzbeschreibung fehlt"
+
+#: MaRDMO/export/checks.py:524
+msgid "Short Description Too Long"
+msgstr "Kurzbeschreibung zu lang"
+
+#: MaRDMO/export/checks.py:525
+msgid "Equal Name and Short Description Forbidden"
+msgstr "Name und Kurzbeschreibung dürfen nicht gleich sein"
+
+#: MaRDMO/export/checks.py:546 MaRDMO/templates/MaRDMO/partials/_detailed_description.html:3
+msgid "Detailed Description"
+msgstr "Detaillierte Beschreibung"
+
+#: MaRDMO/export/checks.py:549 MaRDMO/templates/MaRDMO/partials/_doc_entries.html:5 MaRDMO/templates/MaRDMO/preview_model_basics.html:79
+msgid "Reference"
+msgstr "Referenz"
+
+#: MaRDMO/export/checks.py:560
+msgid "Line Breaks Not Allowed in {field}"
+msgstr "Zeilenumbrüche sind in {field} nicht erlaubt"
+
+#: MaRDMO/export/checks.py:606
+msgid "Missing Publication Identifier (DOI, arXiv ID or zbMATH number)"
+msgstr "Identifikator der Publikation fehlt (DOI, arXiv-ID oder zbMATH-Nummer)"
+
+#: MaRDMO/export/checks.py:617
+msgid "Invalid Publication {identifier}: {problem}"
+msgstr "Ungültige {identifier} der Publikation: {problem}"
+
+#: MaRDMO/export/checks.py:641
 msgid "Not a publication: {source} has it as \"{kind}\". Document software and data sets on their own pages, or remove this publication"
 msgstr "Keine Publikation: {source} führt sie als „{kind}“. Dokumentieren Sie Software und Datensätze auf eigenen Seiten, oder entfernen Sie diese Publikation"
 

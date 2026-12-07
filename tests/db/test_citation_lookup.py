@@ -7,8 +7,11 @@ publication gives its citation (``best_citation``).  The answers of all
 sources were recorded (``citation_lookup``).
 '''
 import pytest
+import requests
+from django.core.cache import cache
 
-from MaRDMO.components.publication.utils import get_citation
+import MaRDMO.components.publication.utils as utils
+from MaRDMO.components.publication.utils import get_citation, unanswered_sources
 from MaRDMO.components.publication.worker import best_citation
 
 DIJKSTRA = '10.1007/BF01386390'                 # on the portal and on Wikidata
@@ -23,7 +26,10 @@ HEROIN_REVISITED = '10.1093/OXFORDJOURNALS.EPIREV.A036186'
 
 @pytest.fixture(autouse=True)
 def recorded(portal):
+    cache.clear()
     portal('citation_lookup')
+    yield
+    cache.clear()
 
 
 def known(citations):
@@ -77,6 +83,18 @@ def test_a_publication_only_crossref_and_doi_org_know():
 def test_a_doi_no_source_knows():
     citations = get_citation(NOWHERE)
     assert known(citations) == [] and best_citation(citations) is None
+    # Every source answered: the check can say that none knows it (#277)
+    assert unanswered_sources('doi', NOWHERE) == []
+
+
+def test_sources_that_did_not_answer_are_remembered(monkeypatch):
+    '''As during the DataCite outages of the paper check (#277): nothing found, and not cached.'''
+    down = lambda doi: requests.exceptions.ConnectionError('down')  # noqa: E731
+    monkeypatch.setattr(utils, 'get_datacite_data', down)
+    monkeypatch.setattr(utils, 'get_doi_data', down)
+    citations = get_citation(NOWHERE)
+    assert best_citation(citations) is None
+    assert unanswered_sources('doi', NOWHERE) == ['datacite', 'doi']
 
 
 def test_a_doi_with_a_quotation_mark_is_a_valid_sparql_string(monkeypatch):

@@ -22,7 +22,7 @@ import logging
 import re
 from multiprocessing.pool import ThreadPool
 
-
+import requests
 from django.core.cache import cache
 from rdmo.projects.models import Value
 from rdmo.domain.models import Attribute
@@ -49,6 +49,36 @@ logger = logging.getLogger(__name__)
 # Citation data of a DOI is reused for this long (preview runs the lookup on
 # every click); failed lookups are not kept
 CITATION_CACHE_TIMEOUT = 60 * 60
+
+# The names of the citation sources in messages (#277)
+SOURCE_NAMES = {'mardi': 'MaRDI Portal', 'wikidata': 'Wikidata', 'crossref': 'Crossref', 'datacite': 'DataCite',
+                'zbmath': 'zbMATH Open', 'doi': 'doi.org'}
+
+
+def answered(response):
+    '''Whether a source answered with *response* (also "not found"); not: a network error, overload, a server error.
+
+    The sources' functions give an error status as the caught
+    :class:`requests.HTTPError`, which has the response.
+    '''
+    if isinstance(response, requests.exceptions.RequestException):
+        response = response.response
+    status = getattr(response, 'status_code', None)
+    return status is not None and status < 500 and status != 429
+
+
+def _unanswered_key(scheme, identifier):
+    return 'mardmo_citation_unanswered_' + hashlib.sha1(f'{scheme}:{identifier}'.upper().encode('utf-8')).hexdigest()
+
+
+def note_unanswered(scheme, identifier, sources):
+    '''Remember which *sources* (keys of :data:`SOURCE_NAMES`) did not answer the last lookup of the identifier (#277).'''
+    cache.set(_unanswered_key(scheme, identifier), sorted(sources), CITATION_CACHE_TIMEOUT)
+
+
+def unanswered_sources(scheme, identifier):
+    '''The sources that did not answer the last lookup of the identifier: a list (empty: all answered), ``None`` if unknown.'''
+    return cache.get(_unanswered_key(scheme, identifier))
 
 
 def additional_queries(publication, choice, key, parameter, function):
@@ -279,7 +309,11 @@ def citation_of(scheme, identifier):
     :func:`zbmath_citation`.
     '''
     if scheme == 'arxiv':
-        return get_citation(arxiv_doi(identifier).upper())
+        citations = get_citation(arxiv_doi(identifier).upper())
+        unanswered = unanswered_sources('doi', arxiv_doi(identifier))
+        if unanswered is not None:
+            note_unanswered('arxiv', identifier, unanswered)
+        return citations
     if scheme == 'zbmath':
         return zbmath_citation(identifier)
     return get_citation(identifier.upper())
@@ -300,6 +334,7 @@ def zbmath_citation(number):
     if publication is not None:
         return publication
     response = get_zbmath_document(number)
+    note_unanswered('zbmath', number, [] if answered(response) else ['zbmath'])
     if getattr(response, 'status_code', None) != 200:
         return {}
     try:
@@ -313,6 +348,9 @@ def zbmath_citation(number):
     doi = next((text for option, text in parsed.reference.values() if option == options['DOI']), None)
     if doi:
         publication = dict(get_citation(doi.upper()))
+        unanswered = unanswered_sources('doi', doi)
+        if unanswered is not None:
+            note_unanswered('zbmath', number, unanswered)
         if publication:
             # zbMATH's citation replaces the one found by the DOI; without title
             # it is used only if no other source has one (best_citation's order)
@@ -352,9 +390,10 @@ def get_citation(doi):
     key = 'mardmo_citation_' + hashlib.sha1(doi.encode('utf-8')).hexdigest()
     publication = cache.get(key)
     if publication is None:
-        publication, complete = _lookup_citation(doi)
+        publication, complete, unanswered = _lookup_citation(doi)
         if complete:
             cache.set(key, publication, CITATION_CACHE_TIMEOUT)
+        note_unanswered('doi', doi, unanswered)
     return publication
 
 
@@ -362,8 +401,10 @@ def _lookup_citation(doi):
     '''Look up *doi* in all sources (see :func:`get_citation`).
 
     Returns:
-        Tuple ``(publication, complete)``; *complete* is ``True`` if the MaRDI
-        Portal and Wikidata answered and some source knows the publication.
+        Tuple ``(publication, complete, unanswered)``; *complete* is ``True``
+        if the MaRDI Portal and Wikidata answered and some source knows the
+        publication; *unanswered* lists the sources that did not answer
+        (keys of :data:`SOURCE_NAMES`, #277).
     '''
     publication = {}
 
@@ -394,7 +435,7 @@ def _lookup_citation(doi):
             'mardi':(mardi_query, get_url('mardi', 'sparql'), True),
         }
     )
-    answered = results['mardi'] is not None and results['wikidata'] is not None
+    unanswered = [key for key in ('mardi', 'wikidata') if results[key] is None]
 
     # Structure Publication Information
     for key in ['mardi', 'wikidata']:
@@ -407,7 +448,7 @@ def _lookup_citation(doi):
 
     # Return if Publication found on MaRDI
     if publication['mardi']:
-        return publication, answered
+        return publication, not unanswered, unanswered
 
     if not publication['wikidata']:
         # If no Citation Data in KGs get information from CrossRef, DataCite, DOI, zbMath
@@ -425,6 +466,8 @@ def _lookup_citation(doi):
         untitled = {}
         for idx, source in enumerate(['crossref', 'datacite', 'zbmath', 'doi']):
             publication[source] = None
+            if not answered(results[idx]):
+                unanswered.append(source)
             if hasattr(results[idx], "status_code") and results[idx].status_code == 200:
                 # An unexpected answer from one source counts as "not available";
                 # the other sources are still used
@@ -447,7 +490,8 @@ def _lookup_citation(doi):
     _enrich(publication, doi)
 
     found = any(publication.get(source) for source in CITATION_SOURCE_KEYS)
-    return publication, answered and found
+    graphs_answered = not {'mardi', 'wikidata'} & set(unanswered)
+    return publication, graphs_answered and found, unanswered
 
 
 def _enrich(publication, doi=None):

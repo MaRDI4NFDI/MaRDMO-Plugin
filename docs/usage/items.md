@@ -215,8 +215,9 @@ up its citation (title, authors, journal, …) in the background from the
 MaRDI Portal, Wikidata, Crossref, DataCite, zbMATH and doi.org; you can go
 on with the interview meanwhile.  The export gives the new publication every
 identifier the sources know of it: its DOI, its arXiv ID, its zbMATH
-numbers.  If none of the sources knows the identifier, the preview says so:
-check the identifier, or open the preview again later.  A publication whose
+numbers.  If no citation was found, the preview says why: if a source did
+not answer, it names that source (open the preview again later); if all
+answered and none knows the identifier, check the identifier.  A publication whose
 citation has no title (zbMATH has some) is named by its identifier in the
 preview; the export creates it without name, with its identifier in the
 short description ("scientific article (zbMATH DE number …)"), as the
