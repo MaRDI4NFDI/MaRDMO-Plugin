@@ -69,6 +69,28 @@
   }
  },
  {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"query\"], [\"format\", \"json\"], [\"list\", \"search\"], [\"srlimit\", \"50\"], [\"srnamespace\", \"120\"], [\"srsearch\", \"haswbstatement:P12=Q21694527\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"batchcomplete\":\"\",\"query\":{\"searchinfo\":{\"totalhits\":2},\"search\":[{\"ns\":120,\"title\":\"Item:Q78129\",\"pageid\":79366,\"size\":8647,\"wordcount\":24,\"snippet\":\"A note on two problems in connexion with graphs\\nscientific article; zbMATH DE number 3150490\\nA note on two problems in connexion with graphs\",\"timestamp\":\"2026-05-26T15:31:42Z\"},{\"ns\":120,\"title\":\"Item:Q7274423\",\"pageid\":31078187,\"size\":798,\"wordcount\":17,\"snippet\":\"A note on two problems in connexion with graphs\\nscientific article published in December 1959\\nwissenschaftlicher Artikel\",\"timestamp\":\"2026-07-08T07:35:14Z\"}]}}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "query",
+    "list": "search",
+    "srsearch": "haswbstatement:P12=Q21694527",
+    "srnamespace": 120,
+    "srlimit": 50,
+    "format": "json"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
   "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q4608560\"], [\"languagefallback\", \"1\"], [\"languages\", \"en\"], [\"props\", \"claims|descriptions|labels\"]], null]",
   "url": "https://portal.mardi4nfdi.de/w/api.php",
   "status": 200,
@@ -127,6 +149,70 @@
     "languages": "en",
     "format": "json",
     "languagefallback": 1
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q7274423|Q78129\"], [\"languages\", \"en\"], [\"props\", \"claims\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"entities\":{\"Q78129\":{\"type\":\"item\",\"id\":\"Q78129\",\"claims\":{\"P31\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P31\",\"hash\":\"fd5912e4dab4b881a8eb0eb27e7893fef55176ad\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":56887,\"id\":\"Q56887\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q78129$0A7430FA-A4F4-4599-8375-BA7C4E35A6EE\",\"rank\":\"normal\"}],\"P200\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P200\",\"hash\":\"1b3d1ca268e3dbdbae43efb5a69b3a469f08bcb8\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":78127,\"id\":\"Q78127\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q78129$0C40A3EE-35C5-4FD8-BC1E-600FD55233C7\",\"rank\":\"normal\"}],\"P26\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P26\",\"hash\":\"c7d32337be0e818f4e551432abeb7d8f4fbf792c\",\"datavalue\":{\"value\":\"1\",\"type\":\"string\"},\"datatype\":\"string\"},\"type\":\"statement\",\"id\":\"Q78129$26E935BE-CEEF-4236-8EAA-34E293DFE6BA\",\"rank\":\"normal\"}],\"P25\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P25\",\"hash\":\"68b47585e633a4a2b067e511536f1dd047cbde8f\",\"datavalue\":{\"value\":\"1\",\"type\":\"string\"},\"datatype\":\"string\"},\"type\":\"statement\",\"id\":\"Q78129$EC507C24-3B83-4BB6-A66B-952619D846F9\",\"rank\":\"normal\"}],\"P128\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P128\",\"hash\":\"6b4b236ba2eee1e6740253b2c4440da9914b2cb0\",\"datavalue\":{\"value\":\"269-271\",\"type\":\"string\"},\"datatype\":\"string\"},\"type\":\"statement\",\"id\":\"Q78129$3ABA7887-A208-4471-86DA-4E88AD36F39D\",\"rank\":\"normal\"}],\"P28\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P28\",\"hash\":\"49656706ce8740d52bf7797a3f6af9c3cbcd7bab\",\"datavalue\":{\"value\":{\"time\":\"+1959-12-00T00:00:00Z\",\"timezone\":0,\"before\":0,\"after\":0,\"precision\":10,\"calendarmodel\":\"http://www.wikidata.org/entity/Q1985727\"},\"type\":\"time\"},\"datatype\":\"time\"},\"type\":\"statement\",\"id\":\"Q78129$5C96CDE7-58A7-4F85-A648-9A43F95EF803\",\"rank\":\"normal\"},{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P28\",\"hash\":\"eff49425df1fb73d895b1b592e51cf569fcdb0bf\",\"datavalue\":{\"value\":{\"time\":\"+1959-00-00T00:00:00Z\",\"timezone\":0,\"before\":0,\"after\":0,\"precision\":9,\"calendarmodel\":\"http://www.wikidata.org/entity/Q1985727\"},\"type\":\"time\"},\"datatype\":\"time\"},\"type\":\"statement\",\"id\":\"Q78129$1FB45E43-88B4-40C9-A6EF-4FA580039FD2\",\"rank\":\"normal\"}],\"P16\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P16\",\"hash\":\"f45a908dae7b276a058142218ca9cfb2d00bca08\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":6481523,\"id\":\"Q6481523\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q78129$27A60C0E-09FE-4E42-9D17-9EDB3B2AD8D9\",\"rank\":\"normal\"}],\"P159\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P159\",\"hash\":\"2ade301bab5c3430729b41477d59821bc659c2ee\",\"datavalue\":{\"value\":{\"text\":\"A note on two problems in connexion with graphs\",\"language\":\"en\"},\"type\":\"monolingualtext\"},\"datatype\":\"monolingualtext\"},\"type\":\"statement\",\"id\":\"Q78129$1B4B124B-709C-4596-B65C-7A3C4824B6C4\",\"rank\":\"normal\"}],\"P225\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P225\",\"hash\":\"12e8dfdd4f088d473822c94d6bf1c47a56364adb\",\"datavalue\":{\"value\":\"0092.16002\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"id\":\"Q78129$01D24F13-1ADA-4DD3-8FAB-99A914DA4148\",\"rank\":\"normal\"}],\"P205\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P205\",\"hash\":\"8be61e0cc4edcece992d8fe858a0e96ff39469b9\",\"datavalue\":{\"value\":\"https://eudml.org/doc/131436\",\"type\":\"string\"},\"datatype\":\"url\"},\"type\":\"statement\",\"id\":\"Q78129$0F0A2EE9-110F-48A9-922D-33F41AD39530\",\"rank\":\"normal\"}],\"P226\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P226\",\"hash\":\"d2d4f4e28fa9ca38421c473fcb6ba728a44de59a\",\"datavalue\":{\"value\":\"90C35\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"id\":\"Q78129$9142D885-1B1A-4CC5-88D4-ECDA552602FF\",\"rank\":\"normal\"}],\"P1451\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P1451\",\"hash\":\"cbd4fbd999b1e05ca7b230d4b07e3f6fe1e408ef\",\"datavalue\":{\"value\":\"3150490\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"id\":\"Q78129$62BDE2CD-7F23-4733-9BE5-1CCB2A11D72D\",\"rank\":\"normal\"}],\"P1450\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P1450\",\"hash\":\"96a810129b114a6942442a7fc510c6873bd89ff8\",\"datavalue\":{\"value\":\"topology\",\"type\":\"string\"},\"datatype\":\"string\"},\"type\":\"statement\",\"id\":\"Q78129$51884243-F859-4CC3-94C4-8B91D287A736\",\"rank\":\"normal\"}],\"P12\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P12\",\"hash\":\"00c9a1bbe31bccf392efce393d9c5d9a553913e4\",\"datavalue\":{\"value\":\"Q21694527\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"id\":\"Q78129$F2A6DC23-F732-4A89-AC01-5FC0E1B1EEDC\",\"rank\":\"normal\"}],\"P1460\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P1460\",\"hash\":\"57f7fea50d2ce1b39b695c4a1313582eed405e38\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":5976449,\"id\":\"Q5976449\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q78129$E24CBFC7-A919-4660-BCC1-884FB94FD76D\",\"rank\":\"normal\"}],\"P223\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P223\",\"hash\":\"84c35c3c18100f10a76a9ef0d730325b542a65e7\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":115238,\"id\":\"Q115238\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q78129$85E028F3-DC98-4E3D-83B5-750AF9FBA61E\",\"rank\":\"normal\"},{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P223\",\"hash\":\"a9df03d940bbd4c025d80e4f6d96f2a49bffb4fd\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":3237973,\"id\":\"Q3237973\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q78129$9F01098B-2E7A-47C0-A0ED-E40A9F1C6EF9\",\"rank\":\"normal\"}],\"P1635\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P1635\",\"hash\":\"8f02c293cce908c3860adb48ce37f36bfa23ca81\",\"datavalue\":{\"value\":\"journals/nm/Dijkstra59\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"id\":\"Q78129$DD8D6591-6FB8-4C01-9FE8-40E94656533D\",\"rank\":\"normal\"}],\"P27\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P27\",\"hash\":\"7c1dcea2874fe2ed498963d42f3a561032af0aac\",\"datavalue\":{\"value\":\"10.1007/BF01386390\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"id\":\"Q78129$04B59614-225D-44B4-A740-DA65AFA1B94B\",\"rank\":\"normal\"}],\"P43\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P43\",\"hash\":\"a5d255a1565c560b1413d9100404fb824b0050fa\",\"datavalue\":{\"value\":\"Edsger W. Dijkstra\",\"type\":\"string\"},\"datatype\":\"string\"},\"type\":\"statement\",\"id\":\"Q78129$388A8C32-7C9B-4B02-A10A-91906EBBF879\",\"rank\":\"normal\"}]}},\"Q7274423\":{\"type\":\"item\",\"id\":\"Q7274423\",\"claims\":{\"P12\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P12\",\"hash\":\"00c9a1bbe31bccf392efce393d9c5d9a553913e4\",\"datavalue\":{\"value\":\"Q21694527\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"id\":\"Q7274423$1C8BF630-6D3A-4562-98B4-A7946E986F22\",\"rank\":\"normal\"}]}}},\"success\":1}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "wbgetentities",
+    "props": "claims",
+    "format": "json",
+    "languages": "en",
+    "ids": "Q78129|Q7274423"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q78129\"], [\"languagefallback\", \"1\"], [\"languages\", \"en\"], [\"props\", \"descriptions|labels\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"entities\":{\"Q78129\":{\"type\":\"item\",\"id\":\"Q78129\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"A note on two problems in connexion with graphs\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"scientific article; zbMATH DE number 3150490\"}}}},\"success\":1}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "wbgetentities",
+    "props": "labels|descriptions",
+    "format": "json",
+    "languages": "en",
+    "languagefallback": 1,
+    "ids": "Q78129"
+   },
+   "data": null,
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"GET\", \"https://portal.mardi4nfdi.de/w/api.php\", [[\"action\", \"wbgetentities\"], [\"format\", \"json\"], [\"ids\", \"Q78129\"], [\"languages\", \"en\"], [\"props\", \"claims\"]], null]",
+  "url": "https://portal.mardi4nfdi.de/w/api.php",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"entities\":{\"Q78129\":{\"type\":\"item\",\"id\":\"Q78129\",\"claims\":{\"P31\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P31\",\"hash\":\"fd5912e4dab4b881a8eb0eb27e7893fef55176ad\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":56887,\"id\":\"Q56887\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q78129$0A7430FA-A4F4-4599-8375-BA7C4E35A6EE\",\"rank\":\"normal\"}],\"P200\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P200\",\"hash\":\"1b3d1ca268e3dbdbae43efb5a69b3a469f08bcb8\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":78127,\"id\":\"Q78127\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q78129$0C40A3EE-35C5-4FD8-BC1E-600FD55233C7\",\"rank\":\"normal\"}],\"P26\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P26\",\"hash\":\"c7d32337be0e818f4e551432abeb7d8f4fbf792c\",\"datavalue\":{\"value\":\"1\",\"type\":\"string\"},\"datatype\":\"string\"},\"type\":\"statement\",\"id\":\"Q78129$26E935BE-CEEF-4236-8EAA-34E293DFE6BA\",\"rank\":\"normal\"}],\"P25\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P25\",\"hash\":\"68b47585e633a4a2b067e511536f1dd047cbde8f\",\"datavalue\":{\"value\":\"1\",\"type\":\"string\"},\"datatype\":\"string\"},\"type\":\"statement\",\"id\":\"Q78129$EC507C24-3B83-4BB6-A66B-952619D846F9\",\"rank\":\"normal\"}],\"P128\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P128\",\"hash\":\"6b4b236ba2eee1e6740253b2c4440da9914b2cb0\",\"datavalue\":{\"value\":\"269-271\",\"type\":\"string\"},\"datatype\":\"string\"},\"type\":\"statement\",\"id\":\"Q78129$3ABA7887-A208-4471-86DA-4E88AD36F39D\",\"rank\":\"normal\"}],\"P28\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P28\",\"hash\":\"49656706ce8740d52bf7797a3f6af9c3cbcd7bab\",\"datavalue\":{\"value\":{\"time\":\"+1959-12-00T00:00:00Z\",\"timezone\":0,\"before\":0,\"after\":0,\"precision\":10,\"calendarmodel\":\"http://www.wikidata.org/entity/Q1985727\"},\"type\":\"time\"},\"datatype\":\"time\"},\"type\":\"statement\",\"id\":\"Q78129$5C96CDE7-58A7-4F85-A648-9A43F95EF803\",\"rank\":\"normal\"},{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P28\",\"hash\":\"eff49425df1fb73d895b1b592e51cf569fcdb0bf\",\"datavalue\":{\"value\":{\"time\":\"+1959-00-00T00:00:00Z\",\"timezone\":0,\"before\":0,\"after\":0,\"precision\":9,\"calendarmodel\":\"http://www.wikidata.org/entity/Q1985727\"},\"type\":\"time\"},\"datatype\":\"time\"},\"type\":\"statement\",\"id\":\"Q78129$1FB45E43-88B4-40C9-A6EF-4FA580039FD2\",\"rank\":\"normal\"}],\"P16\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P16\",\"hash\":\"f45a908dae7b276a058142218ca9cfb2d00bca08\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":6481523,\"id\":\"Q6481523\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q78129$27A60C0E-09FE-4E42-9D17-9EDB3B2AD8D9\",\"rank\":\"normal\"}],\"P159\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P159\",\"hash\":\"2ade301bab5c3430729b41477d59821bc659c2ee\",\"datavalue\":{\"value\":{\"text\":\"A note on two problems in connexion with graphs\",\"language\":\"en\"},\"type\":\"monolingualtext\"},\"datatype\":\"monolingualtext\"},\"type\":\"statement\",\"id\":\"Q78129$1B4B124B-709C-4596-B65C-7A3C4824B6C4\",\"rank\":\"normal\"}],\"P225\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P225\",\"hash\":\"12e8dfdd4f088d473822c94d6bf1c47a56364adb\",\"datavalue\":{\"value\":\"0092.16002\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"id\":\"Q78129$01D24F13-1ADA-4DD3-8FAB-99A914DA4148\",\"rank\":\"normal\"}],\"P205\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P205\",\"hash\":\"8be61e0cc4edcece992d8fe858a0e96ff39469b9\",\"datavalue\":{\"value\":\"https://eudml.org/doc/131436\",\"type\":\"string\"},\"datatype\":\"url\"},\"type\":\"statement\",\"id\":\"Q78129$0F0A2EE9-110F-48A9-922D-33F41AD39530\",\"rank\":\"normal\"}],\"P226\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P226\",\"hash\":\"d2d4f4e28fa9ca38421c473fcb6ba728a44de59a\",\"datavalue\":{\"value\":\"90C35\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"id\":\"Q78129$9142D885-1B1A-4CC5-88D4-ECDA552602FF\",\"rank\":\"normal\"}],\"P1451\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P1451\",\"hash\":\"cbd4fbd999b1e05ca7b230d4b07e3f6fe1e408ef\",\"datavalue\":{\"value\":\"3150490\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"id\":\"Q78129$62BDE2CD-7F23-4733-9BE5-1CCB2A11D72D\",\"rank\":\"normal\"}],\"P1450\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P1450\",\"hash\":\"96a810129b114a6942442a7fc510c6873bd89ff8\",\"datavalue\":{\"value\":\"topology\",\"type\":\"string\"},\"datatype\":\"string\"},\"type\":\"statement\",\"id\":\"Q78129$51884243-F859-4CC3-94C4-8B91D287A736\",\"rank\":\"normal\"}],\"P12\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P12\",\"hash\":\"00c9a1bbe31bccf392efce393d9c5d9a553913e4\",\"datavalue\":{\"value\":\"Q21694527\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"id\":\"Q78129$F2A6DC23-F732-4A89-AC01-5FC0E1B1EEDC\",\"rank\":\"normal\"}],\"P1460\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P1460\",\"hash\":\"57f7fea50d2ce1b39b695c4a1313582eed405e38\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":5976449,\"id\":\"Q5976449\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q78129$E24CBFC7-A919-4660-BCC1-884FB94FD76D\",\"rank\":\"normal\"}],\"P223\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P223\",\"hash\":\"84c35c3c18100f10a76a9ef0d730325b542a65e7\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":115238,\"id\":\"Q115238\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q78129$85E028F3-DC98-4E3D-83B5-750AF9FBA61E\",\"rank\":\"normal\"},{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P223\",\"hash\":\"a9df03d940bbd4c025d80e4f6d96f2a49bffb4fd\",\"datavalue\":{\"value\":{\"entity-type\":\"item\",\"numeric-id\":3237973,\"id\":\"Q3237973\"},\"type\":\"wikibase-entityid\"},\"datatype\":\"wikibase-item\"},\"type\":\"statement\",\"id\":\"Q78129$9F01098B-2E7A-47C0-A0ED-E40A9F1C6EF9\",\"rank\":\"normal\"}],\"P1635\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P1635\",\"hash\":\"8f02c293cce908c3860adb48ce37f36bfa23ca81\",\"datavalue\":{\"value\":\"journals/nm/Dijkstra59\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"id\":\"Q78129$DD8D6591-6FB8-4C01-9FE8-40E94656533D\",\"rank\":\"normal\"}],\"P27\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P27\",\"hash\":\"7c1dcea2874fe2ed498963d42f3a561032af0aac\",\"datavalue\":{\"value\":\"10.1007/BF01386390\",\"type\":\"string\"},\"datatype\":\"external-id\"},\"type\":\"statement\",\"id\":\"Q78129$04B59614-225D-44B4-A740-DA65AFA1B94B\",\"rank\":\"normal\"}],\"P43\":[{\"mainsnak\":{\"snaktype\":\"value\",\"property\":\"P43\",\"hash\":\"a5d255a1565c560b1413d9100404fb824b0050fa\",\"datavalue\":{\"value\":\"Edsger W. Dijkstra\",\"type\":\"string\"},\"datatype\":\"string\"},\"type\":\"statement\",\"id\":\"Q78129$388A8C32-7C9B-4B02-A10A-91906EBBF879\",\"rank\":\"normal\"}]}}},\"success\":1}",
+  "request": {
+   "method": "GET",
+   "params": {
+    "action": "wbgetentities",
+    "props": "claims",
+    "format": "json",
+    "languages": "en",
+    "ids": "Q78129"
    },
    "data": null,
    "headers": {

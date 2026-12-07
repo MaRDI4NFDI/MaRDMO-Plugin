@@ -1,7 +1,8 @@
 '''The MaRDI Portal: its items, their markers and twins, its search, its publications (#198).
 
-- :func:`find_portal_items`, :func:`portal_labels` — duplicates, Wikidata
-  twins and markers of items on the portal (SPARQL, #141);
+- :func:`find_portal_items`, :func:`portal_markers`, :func:`portal_labels` —
+  duplicates, Wikidata twins and markers of items on the portal (#141; the
+  state of known items from the API, #278);
 - :func:`query_api_per_class`, :func:`query_api_per_profile` — the portal's
   search for the items of classes or MaRDI profiles (#170);
 - :func:`find_publications_by_identifiers`, :func:`find_publications_by_doi`,
@@ -20,7 +21,15 @@ from ..core.config import get_properties, get_url
 from ..core.ids import clean_arxiv_id, item_text
 from .http import SEARCH_RETRY_WAIT, SEARCH_TIMEOUT, request_with_retry, search_deadline
 from .sparql import query_sparql
-from .wikibase import USER_AGENT, TWIN_TIMEOUT, claim_values, entities_of, entity_classes, get_entities
+from .wikibase import (
+    USER_AGENT,
+    TWIN_TIMEOUT,
+    claim_values,
+    entities_of,
+    entity_classes,
+    get_entities,
+    search_by_statement,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -62,11 +71,11 @@ def _sparql_literal(text):
     return json.dumps(text, ensure_ascii=False) + '@en'
 
 
-def _cached_lookup(kind, keys, query, waits, deadline):
+def _cached_lookup(kind, keys, fetch, chunk_size=PORTAL_LOOKUP_CHUNK):
     '''Look up *keys* (see :func:`find_portal_items`), reusing results of the last minutes.
 
-    *query* builds the SPARQL query for a chunk of keys and returns
-    ``(query, rows → {key: QID})``.  Returns ``({key: QID or None}, failed)``.
+    *fetch* looks up a chunk of keys and returns ``{key: [QID, …]}``, or
+    ``None`` if the portal did not answer.  Returns ``({key: QID or None}, failed)``.
     '''
     cache_key = lambda key: f'mardmo_portal_{kind}_' + hashlib.sha1(json.dumps(key).encode('utf-8')).hexdigest()
     found, missing = {}, []
@@ -77,14 +86,12 @@ def _cached_lookup(kind, keys, query, waits, deadline):
         else:
             found[key] = cached or None
     failed = False
-    for start in range(0, len(missing), PORTAL_LOOKUP_CHUNK):
-        chunk = missing[start:start + PORTAL_LOOKUP_CHUNK]
-        sparql, parse = query(chunk)
-        rows = query_sparql(sparql, get_url('mardi', 'sparql'), strict=True, waits=waits, deadline=deadline)
-        if rows is None:
+    for start in range(0, len(missing), chunk_size):
+        chunk = missing[start:start + chunk_size]
+        matches = fetch(chunk)
+        if matches is None:
             failed = True
             continue
-        matches = parse(rows)
         for key in chunk:
             # Several portal items: the lowest QID, the same each time
             qids = sorted(matches.get(key, ()), key=lambda qid: int(qid[1:]))
@@ -104,94 +111,147 @@ def find_portal_items(pairs=(), wikidata_qids=(), marker_qids=(), waits=(), dead
     - *marker_qids*: the ``instance of``, ``community`` and ``MaRDI profile
       type`` of these portal items (and of the items found).
 
-    One read-only SPARQL query per :data:`PORTAL_LOOKUP_CHUNK` keys; the
-    first two are cached for :data:`PORTAL_LOOKUP_TIMEOUT` seconds, also
-    when nothing was found.
+    The state of known items comes from the API, which is always current
+    (#278): the twins by the portal's search (``haswbstatement``, updated
+    within seconds) and their statements, the markers from the items
+    (``wbgetentities``).  The SPARQL endpoint may lag behind; only the label
+    and description search, which the API cannot do, still uses it.  The
+    duplicates and twins are cached for :data:`PORTAL_LOOKUP_TIMEOUT`
+    seconds, also when nothing was found.
 
     Returns:
         :class:`PortalItems`.
     '''
-    properties = get_properties()
     result = PortalItems()
     pairs = sorted({pair for pair in pairs
                     if pair[0] and pair[1] and pair[1] != 'No Description Provided!'})
-
-    def by_label(chunk):
-        values = ' '.join(f'({_sparql_literal(label)} {_sparql_literal(description)})'
-                          for label, description in chunk)
-        sparql = (f'SELECT ?item ?label ?description WHERE {{ VALUES (?label ?description) {{ {values} }} '
-                  f'?item rdfs:label ?label ; schema:description ?description . }}')
-
-        def parse(rows):
-            matches = {}
-            for row in rows:
-                key = (row['label']['value'], row['description']['value'])
-                matches.setdefault(key, []).append(row['item']['value'].rsplit('/', 1)[1])
-            return matches
-        return sparql, parse
-
-    def by_wikidata(chunk):
-        values = ' '.join(json.dumps(qid) for qid in chunk)
-        sparql = (f'SELECT ?item ?wikidata WHERE {{ VALUES ?wikidata {{ {values} }} '
-                  f'?item wdt:{properties["Wikidata QID"]} ?wikidata . }}')
-
-        def parse(rows):
-            matches = {}
-            for row in rows:
-                matches.setdefault(row['wikidata']['value'], []).append(row['item']['value'].rsplit('/', 1)[1])
-            return matches
-        return sparql, parse
-
     if pairs:
-        result.by_label, result.label_failed = _cached_lookup('label', pairs, by_label, waits, deadline)
+        result.by_label, result.label_failed = _cached_lookup(
+            'label', pairs, lambda chunk: _items_by_label(chunk, waits, deadline))
     qids = sorted({qid.split(':', 1)[-1] for qid in wikidata_qids})
     if qids:
-        result.by_wikidata, result.wikidata_failed = _cached_lookup('wikidata', qids, by_wikidata, waits, deadline)
+        result.by_wikidata, result.wikidata_failed = _cached_lookup(
+            'wikidata', qids, lambda chunk: _items_by_wikidata_qid(chunk, waits, deadline), TWINS_PER_SEARCH)
 
     # Markers of the given items and of the items found
-    wanted = sorted({qid.split(':', 1)[-1] for qid in marker_qids}
-                    | {qid for qid in (*result.by_label.values(), *result.by_wikidata.values()) if qid},
-                    key=lambda qid: int(qid[1:]))
-    for start in range(0, len(wanted), PORTAL_LOOKUP_CHUNK):
-        chunk = wanted[start:start + PORTAL_LOOKUP_CHUNK]
-        values = ' '.join(f'wd:{qid}' for qid in chunk)
-        sparql = (f'SELECT ?item ?class ?community ?profile WHERE {{ VALUES ?item {{ {values} }} '
-                  f'OPTIONAL {{ ?item wdt:{properties["instance of"]} ?class . }} '
-                  f'OPTIONAL {{ ?item wdt:{properties["community"]} ?community . }} '
-                  f'OPTIONAL {{ ?item wdt:{properties["MaRDI profile type"]} ?profile . }} }}')
-        rows = query_sparql(sparql, get_url('mardi', 'sparql'), strict=True, waits=waits, deadline=deadline)
-        if rows is None:
+    wanted = _by_qid({qid.split(':', 1)[-1] for qid in marker_qids}
+                     | {qid for qid in (*result.by_label.values(), *result.by_wikidata.values()) if qid})
+    if wanted:
+        markers = portal_markers(wanted, waits, deadline)
+        if markers is None:
             result.markers_failed = True
-            continue
-        for qid in chunk:
-            result.markers[qid] = {'class': set(), 'community': set(), 'profile': set()}
-        for row in rows:
-            markers = result.markers[row['item']['value'].rsplit('/', 1)[1]]
-            for kind in ('class', 'community', 'profile'):
-                if kind in row:
-                    markers[kind].add(row[kind]['value'].rsplit('/', 1)[1])
+        else:
+            result.markers = markers
     return result
 
 
+# Wikidata QIDs per search of the portal's twins (one search with alternatives)
+TWINS_PER_SEARCH = 20
+
+
+def _items_by_label(chunk, waits, deadline):
+    '''``{(label, description): [QID, …]}`` of the portal items with these English labels and descriptions; ``None`` on failure.
+
+    SPARQL: the API has no exact lookup by label and description.  The portal
+    refuses to save an exact duplicate itself, so an item the endpoint does
+    not know yet stops the upload, it is not created twice.
+    '''
+    values = ' '.join(f'({_sparql_literal(label)} {_sparql_literal(description)})' for label, description in chunk)
+    sparql = (f'SELECT ?item ?label ?description WHERE {{ VALUES (?label ?description) {{ {values} }} '
+              f'?item rdfs:label ?label ; schema:description ?description . }}')
+    rows = query_sparql(sparql, get_url('mardi', 'sparql'), strict=True, waits=waits, deadline=deadline)
+    if rows is None:
+        return None
+    matches = {}
+    for row in rows:
+        key = (row['label']['value'], row['description']['value'])
+        matches.setdefault(key, []).append(row['item']['value'].rsplit('/', 1)[1])
+    return matches
+
+
+def _items_by_wikidata_qid(chunk, waits, deadline):
+    '''``{Wikidata QID: [QID, …]}`` of the portal items with these Wikidata QIDs (P12); ``None`` on failure (#278).
+
+    One search (``haswbstatement`` with alternatives), then the statements of
+    the items found: the search finds candidates, the items say which QID
+    each one has.
+    '''
+    prop = get_properties()['Wikidata QID']
+    try:
+        hits = search_by_statement(get_url('mardi', 'api'), '|'.join(f'{prop}={qid}' for qid in chunk),
+                                   PORTAL_NAMESPACE, limit=50, waits=waits, deadline=deadline, timeout=TWIN_TIMEOUT)
+        entities = entities_of('mardi', _by_qid(set(hits)), 'claims', waits, deadline) if hits else {}
+    except (requests.exceptions.RequestException, ValueError) as error:
+        logger.warning('Could not look up the portal twins of Wikidata items: %s', error)
+        return None
+    wanted = set(chunk)
+    matches = {}
+    for qid, entity in entities.items():
+        for value in claim_values(entity, prop):
+            if value in wanted:
+                matches.setdefault(value, []).append(entity.get('id', qid))
+    return matches
+
+
+# The namespace of the MaRDI Portal's items
+PORTAL_NAMESPACE = 120
+
+
+def _item_ids(entity, prop):
+    '''The QIDs of the item values of the statements *prop* of a ``wbgetentities`` *entity*.'''
+    return {claim['mainsnak']['datavalue']['value']['id'] for claim in entity.get('claims', {}).get(prop, [])
+            if claim.get('mainsnak', {}).get('snaktype') == 'value'
+            and isinstance(claim['mainsnak'].get('datavalue', {}).get('value'), dict)
+            and claim['mainsnak']['datavalue']['value'].get('id')}
+
+
+def portal_markers(qids, waits=(), deadline=None):
+    '''``{QID: {'class': set, 'community': set, 'profile': set}}`` of the portal items *qids*; ``None`` on failure.
+
+    The ``instance of``, ``community`` and ``MaRDI profile type`` statements,
+    read from the items themselves (``wbgetentities``, #278), not from the
+    SPARQL endpoint, which may lag behind.  An item the portal does not have
+    (any more) has none.
+    '''
+    properties = get_properties()
+    qids = _by_qid(set(qids))
+    try:
+        entities = entities_of('mardi', qids, 'claims', waits, deadline)
+    except (requests.exceptions.RequestException, ValueError) as error:
+        logger.warning('Could not read the markers of portal items: %s', error)
+        return None
+    markers = {qid: {'class': set(), 'community': set(), 'profile': set()} for qid in qids}
+    for key, entity in entities.items():
+        # A redirect (merged item) answers with the item it points to
+        qid = (entity.get('redirects') or {}).get('from') or key
+        if qid not in markers:
+            continue
+        for kind, name in (('class', 'instance of'), ('community', 'community'), ('profile', 'MaRDI profile type')):
+            markers[qid][kind] = _item_ids(entity, properties[name])
+    return markers
+
+
 def portal_labels(qids, waits=(), deadline=None):
-    '''``{QID: (label, description)}`` (English) of the portal items *qids*; ``None`` if the query failed.
+    '''``{QID: (label, description)}`` (English) of the portal items *qids*; ``None`` if the lookup failed.
 
     For the preview of duplicates (#141): a Wikidata item found by its QID
-    may have another label or description on the portal.
+    may have another label or description on the portal.  From the items
+    themselves (``wbgetentities``, #278); a label only in "mul" counts as
+    English.
     '''
+    qids = _by_qid(set(qids))
+    try:
+        entities = entities_of('mardi', qids, 'labels|descriptions', waits, deadline) if qids else {}
+    except (requests.exceptions.RequestException, ValueError) as error:
+        logger.warning('Could not read the labels of portal items: %s', error)
+        return None
     labels = {}
-    qids = sorted(set(qids), key=lambda qid: int(qid[1:]))
-    for start in range(0, len(qids), PORTAL_LOOKUP_CHUNK):
-        values = ' '.join(f'wd:{qid}' for qid in qids[start:start + PORTAL_LOOKUP_CHUNK])
-        sparql = (f'SELECT ?item ?label ?description WHERE {{ VALUES ?item {{ {values} }} '
-                  'OPTIONAL { ?item rdfs:label ?label . FILTER(LANG(?label) = "en") } '
-                  'OPTIONAL { ?item schema:description ?description . FILTER(LANG(?description) = "en") } }')
-        rows = query_sparql(sparql, get_url('mardi', 'sparql'), strict=True, waits=waits, deadline=deadline)
-        if rows is None:
-            return None
-        for row in rows:
-            labels[row['item']['value'].rsplit('/', 1)[1]] = (row.get('label', {}).get('value', ''),
-                                                              row.get('description', {}).get('value', ''))
+    for key, entity in entities.items():
+        if 'missing' in entity:
+            continue
+        qid = (entity.get('redirects') or {}).get('from') or key
+        labels[qid] = ((entity.get('labels') or {}).get('en', {}).get('value', ''),
+                       (entity.get('descriptions') or {}).get('en', {}).get('value', ''))
     return labels
 
 

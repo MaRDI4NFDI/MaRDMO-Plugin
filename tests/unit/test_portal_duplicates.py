@@ -1,5 +1,6 @@
 '''Items that exist on the MaRDI Portal already, and the markers of existing items (#141).'''
 import pytest
+import requests
 
 import MaRDMO.sources.portal as portal_api
 from MaRDMO.export.duplicates import Duplicate, decide, item_source, look_up
@@ -8,7 +9,7 @@ from MaRDMO.core.markers import SECTION_MARKERS, allowed, contradictions
 from MaRDMO.export.payload import DocumentationProblem, GeneratePayload, PortalUnavailable
 from MaRDMO.export.portal_errors import DuplicateOnPortal, handle_policy_violation
 from MaRDMO.export.worker import CatalogExport
-from MaRDMO.sources.portal import PortalItems, find_portal_items
+from MaRDMO.sources.portal import PortalItems, find_portal_items, portal_labels, portal_markers
 from MaRDMO.export.upload import Upload
 
 ITEMS = get_items()
@@ -131,20 +132,38 @@ def test_a_contradiction_names_the_kinds():
 
 # --- the lookup
 
+def item_claim(prop, qid):
+    return {prop: [{'mainsnak': {'snaktype': 'value', 'datavalue': {'value': {'id': qid}}}}]}
+
+
+def string_claim(prop, value):
+    return {prop: [{'mainsnak': {'snaktype': 'value', 'datavalue': {'value': value}}}]}
+
+
 @pytest.fixture
 def portal(monkeypatch):
-    '''Answers SPARQL queries of find_portal_items; records the queries.'''
+    '''Answers the lookups of find_portal_items: SPARQL for label and description, the API for the rest (#278).'''
+    properties = get_properties()
     sent = []
 
     def answer(query, endpoint, strict=False, waits=(), deadline=None):
-        sent.append(query)
-        if 'rdfs:label' in query:
-            return [{'item': {'value': 'https://portal/entity/Q60093'}, 'label': {'value': 'ecology'},
-                     'description': {'value': 'study'}}] if '"ecology"@en' in query else []
-        if 'VALUES ?wikidata' in query:
-            return [{'item': {'value': 'https://portal/entity/Q60093'}, 'wikidata': {'value': 'Q7150'}}]
-        return [{'item': {'value': 'https://portal/entity/Q60093'}, 'class': {'value': 'https://portal/entity/Q1'}}]
+        sent.append(('sparql', query))
+        return [{'item': {'value': 'https://portal/entity/Q60093'}, 'label': {'value': 'ecology'},
+                 'description': {'value': 'study'}}] if '"ecology"@en' in query else []
+
+    def search(api_url, statement, namespace, **kwargs):
+        sent.append(('search', statement))
+        # The search finds candidates; the items' statements decide
+        return ['Q60093', 'Q70000'] if f'{properties["Wikidata QID"]}=Q7150' in statement else []
+
+    def entities(source, qids, props, waits=(), deadline=None):
+        sent.append(('entities', props, tuple(qids)))
+        return {'Q60093': {'id': 'Q60093', 'claims': {**string_claim(properties['Wikidata QID'], 'Q7150'),
+                                                      **item_claim(properties['instance of'], 'Q1')}},
+                'Q70000': {'id': 'Q70000', 'claims': string_claim(properties['Wikidata QID'], 'Q99')}}
     monkeypatch.setattr(portal_api, 'query_sparql', answer)
+    monkeypatch.setattr(portal_api, 'search_by_statement', search)
+    monkeypatch.setattr(portal_api, 'entities_of', entities)
     return sent
 
 
@@ -153,6 +172,45 @@ def test_the_lookup_compares_label_and_description_exactly(portal):
     assert found.by_label == {('ecology', 'study'): 'Q60093', ('Ecology', 'study'): None}
     assert found.by_wikidata == {'Q7150': 'Q60093'}
     assert found.markers == {'Q60093': {'class': {'Q1'}, 'community': set(), 'profile': set()}}
+
+
+def test_twins_and_markers_come_from_the_api_not_from_sparql(portal):
+    '''The SPARQL endpoint may lag behind the items (#278): only the label search uses it.'''
+    find_portal_items(wikidata_qids=['wikidata:Q7150'], marker_qids=['mardi:Q60093'])
+    assert [entry[0] for entry in portal] == ['search', 'entities', 'entities']
+
+
+def test_a_failed_twin_lookup_is_noted(portal, monkeypatch):
+    def down(*args, **kwargs):
+        raise requests.exceptions.ConnectionError('down')
+    monkeypatch.setattr(portal_api, 'search_by_statement', down)
+    found = find_portal_items(wikidata_qids=['wikidata:Q7150'])
+    assert found.wikidata_failed and found.by_wikidata == {}
+
+
+def test_failed_markers_are_noted(portal, monkeypatch):
+    def down(*args, **kwargs):
+        raise requests.exceptions.ConnectionError('down')
+    monkeypatch.setattr(portal_api, 'entities_of', down)
+    found = find_portal_items(marker_qids=['mardi:Q60093'])
+    assert found.markers_failed and found.markers == {}
+
+
+def test_markers_of_a_merged_item_are_those_of_the_item_it_points_to(monkeypatch):
+    properties = get_properties()
+    monkeypatch.setattr(portal_api, 'entities_of', lambda *args, **kwargs: {
+        'Q2': {'id': 'Q2', 'redirects': {'from': 'Q1', 'to': 'Q2'}, 'claims': item_claim(properties['community'], 'Q5')},
+        'Q3': {'id': 'Q3', 'missing': ''}})
+    assert portal_markers(['Q1', 'Q3']) == {'Q1': {'class': set(), 'community': {'Q5'}, 'profile': set()},
+                                            'Q3': {'class': set(), 'community': set(), 'profile': set()}}
+
+
+def test_the_labels_of_portal_items_come_from_the_api(monkeypatch):
+    monkeypatch.setattr(portal_api, 'entities_of', lambda *args, **kwargs: {
+        'Q1': {'id': 'Q1', 'labels': {'en': {'value': 'ecology'}}, 'descriptions': {'en': {'value': 'study'}}},
+        'Q2': {'id': 'Q2', 'labels': {}, 'descriptions': {}},
+        'Q3': {'id': 'Q3', 'missing': ''}})
+    assert portal_labels(['Q1', 'Q2', 'Q3']) == {'Q1': ('ecology', 'study'), 'Q2': ('', '')}
 
 
 def test_items_without_description_are_not_compared(portal):
@@ -164,7 +222,7 @@ def test_results_are_reused(portal):
     find_portal_items(pairs=[('ecology', 'study')])
     asked = len(portal)
     assert find_portal_items(pairs=[('ecology', 'study')]).by_label == {('ecology', 'study'): 'Q60093'}
-    assert [query for query in portal[asked:] if 'rdfs:label' in query] == []
+    assert [entry for entry in portal[asked:] if entry[0] == 'sparql'] == []
 
 
 # --- what the preview offers (duplicates.decide)

@@ -209,8 +209,11 @@ gets no label, only its description with its identifier.
       code, or ISSN as appropriate).
 
     Before, all items are looked up on the MaRDI Portal at once
-    (`MaRDMO.sources.portal.find_portal_items`, a few batched SPARQL queries; results are
-    reused for 15 minutes):
+    (`MaRDMO.sources.portal.find_portal_items`; results are reused for 15 minutes).  The
+    state of known items comes from the portal's API, which is always current (#278): the
+    twins by its search (`haswbstatement`) and their statements, the markers from the items
+    (`wbgetentities`).  The SPARQL endpoint may lag behind the items; only the label and
+    description search, which the API cannot do, uses it:
 
     | Rule | Items | Stops the export | If the lookup fails |
     |---|---|---|---|

@@ -1,9 +1,0 @@
-SELECT ?item ?class ?label ?wikidata WHERE {{
-  VALUES ?item {{{0}}}
-  # The classes of the items, with their English labels and Wikidata QIDs (#224)
-  OPTIONAL {{
-    ?item wdt:{instance of} ?class .
-    OPTIONAL {{ ?class rdfs:label ?label . FILTER(LANG(?label) = "en") }}
-    OPTIONAL {{ ?class wdt:{Wikidata QID} ?wikidata . }}
-  }}
-}}

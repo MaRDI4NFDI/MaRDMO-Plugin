@@ -19,10 +19,12 @@ The answer is an Entrytype: the publication's class, or
 import logging
 from collections import defaultdict
 
-from ...core.config import get_items, get_properties, get_url
+import requests
+
+from ...core.config import get_items, get_properties
 from ...core.markers import PUBLICATION_CLASSES
 from ...core.searches import PUBLICATION_EXCLUDED, PUBLICATION_ROOTS
-from ...sources.sparql import get_sparql_query, query_sparql
+from ...sources.wikibase import claim_values, entities_of, entity_classes
 from ...sources.wikidata import wikidata_class_reach, wikidata_classes
 from .types import PORTAL_PUBLICATIONS_WITHOUT_CLASS, WIKIDATA_CLASSES, NotPublication
 
@@ -83,21 +85,34 @@ def wikidata_entrytype(found):
 
 
 def _portal_classes(qids, deadline=None):
-    '''``({QID: {class QID: label}}, {class QID: its Wikidata QID})`` of the portal items *qids*; ``None`` if the query failed.'''
-    query = get_sparql_query('components/publication/queries/classes_mardi.sparql').format(
-        ' '.join(f'wd:{qid}' for qid in qids), **get_items(), **get_properties())
-    rows = query_sparql(query, get_url('mardi', 'sparql'), strict=True, deadline=deadline)
-    if rows is None:
+    '''``({QID: {class QID: label}}, {class QID: its Wikidata QID})`` of the portal items *qids*; ``None`` if the lookup failed.
+
+    From the items themselves (``wbgetentities``, #278), not from the SPARQL
+    endpoint, which may lag behind: the classes of the publications, then the
+    English labels and Wikidata QIDs of these classes.
+    '''
+    properties = get_properties()
+    try:
+        entities = entities_of('mardi', qids, 'claims', deadline=deadline)
+        found = {}
+        for key, entity in entities.items():
+            qid = (entity.get('redirects') or {}).get('from') or key
+            found[qid] = {cls: cls for cls in entity_classes(entity, properties['instance of']) if cls}
+        class_qids = sorted({cls for classes in found.values() for cls in classes}, key=lambda qid: int(qid[1:]))
+        class_entities = entities_of('mardi', class_qids, 'labels|claims', deadline=deadline) if class_qids else {}
+    except (requests.exceptions.RequestException, ValueError) as error:
+        logger.warning('Could not read the classes of portal publications: %s', error)
         return None
-    found, wikidata = defaultdict(dict), {}
-    for row in rows:
-        classes = found[row['item']['value'].rsplit('/', 1)[-1]]
-        if 'class' in row:
-            cls = row['class']['value'].rsplit('/', 1)[-1]
-            classes[cls] = row.get('label', {}).get('value') or cls
-            if 'wikidata' in row:
-                wikidata[cls] = row['wikidata']['value']
-    return found, wikidata
+    wikidata = {}
+    for cls, entity in class_entities.items():
+        label = (entity.get('labels') or {}).get('en', {}).get('value')
+        for classes in found.values():
+            if cls in classes and label:
+                classes[cls] = label
+        twins = claim_values(entity, properties['Wikidata QID'])
+        if twins:
+            wikidata[cls] = twins[0]
+    return defaultdict(dict, found), wikidata
 
 
 def _portal_entrytypes(qids, deadline):
