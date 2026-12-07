@@ -8,6 +8,7 @@ is a subclass of.  Real items, recorded (``publication_entrytypes``); the
 logic with made-up classes.
 '''
 import pytest
+import requests
 
 from MaRDMO.components.publication import classes, handlers
 from MaRDMO.components.publication.classes import portal_entrytype, publication_entrytypes, wikidata_entrytype
@@ -138,7 +139,9 @@ def test_a_portal_item_whose_class_wikidata_cannot_tell_now_is_left_out(monkeypa
 
 
 def test_a_source_that_does_not_answer_tells_nothing(monkeypatch):
-    monkeypatch.setattr(classes, 'query_sparql', lambda *args, **kwargs: None)
+    def down(*args, **kwargs):
+        raise requests.exceptions.ConnectionError('down')
+    monkeypatch.setattr(classes, 'entities_of', down)
     monkeypatch.setattr(classes, 'wikidata_classes', lambda *args, **kwargs: None)
     assert publication_entrytypes(['mardi:Q1', 'wikidata:Q2']) == {}
 
