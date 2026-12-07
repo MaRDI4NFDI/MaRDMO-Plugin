@@ -30,6 +30,7 @@ from ..core.patterns import LINE_BREAK_RE
 from .problems import Problem
 from ..components.publication.worker import identifiers_of, lookup_identifier
 from ..components.publication.types import not_publication
+from ..components.publication.utils import SOURCE_NAMES, unanswered_sources
 from ..components.validators import (
     IDENTIFIER_NAMES,
     doi_problem,
@@ -110,6 +111,26 @@ def _snak_texts(snak):
     if 'id' in value:
         return {value['id']}
     return set()
+
+
+def _no_citation_message(scheme, value):
+    '''Why the publication with the identifier *value* (*scheme*) has no citation, from its last lookup (#277).
+
+    Sources that did not answer are named: the identifier may well be right.
+    If all answered, none knows it.  Without a record of the lookup (another
+    process, or long ago) the message leaves both open.
+    '''
+    name = _(IDENTIFIER_NAMES[scheme])
+    unanswered = unanswered_sources(scheme, value)
+    if unanswered:
+        return _('No citation found for the {identifier} {value}: {sources} did not answer. Open the preview again '
+                 'later').format(identifier=name, value=value,
+                                 sources=', '.join(SOURCE_NAMES[source] for source in unanswered))
+    if unanswered == []:
+        return _('No source knows the {identifier} {value}: check the {identifier}').format(identifier=name,
+                                                                                          value=value)
+    return _('No citation found for the {identifier} {value}: check the {identifier}, or open the preview again '
+             'later').format(identifier=name, value=value)
 
 
 class ChecksBase:
@@ -600,13 +621,11 @@ class ChecksBase:
             # A citation without title has a description (#219): no name is fine then
             if (looked_up and not invalid and is_own_item(ivalue.get('ID')) and not ivalue.get('Name')
                     and not ivalue.get('Description')):
-                name = _(IDENTIFIER_NAMES[looked_up[0]])
                 self.err.append(
                     self._error(
                         section = N_('Publication'),
                         page    = page_name,
-                        message = _('No citation found for the {identifier} {value}: check the {identifier}, '
-                                    'or open the preview again later').format(identifier=name, value=looked_up[1]),
+                        message = _no_citation_message(*looked_up),
                         field   = 'ID'
                     )
                 )
