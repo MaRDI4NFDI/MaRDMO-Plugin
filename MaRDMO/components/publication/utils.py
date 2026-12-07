@@ -547,6 +547,10 @@ def _enrich(publication, doi=None):
                 extract_journals
             )
 
+        # A journal known only by its ISSN, which neither the MaRDI Portal nor Wikidata has,
+        # has no name to export: the publication is documented without it (#274)
+        publication[choice].journal = [journal for journal in publication[choice].journal if journal.label]
+
 
 def _try_enrichment(label, function, *args):
     '''Run an optional enrichment step (author/journal IDs); log instead of failing.

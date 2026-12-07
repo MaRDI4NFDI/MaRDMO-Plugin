@@ -190,8 +190,16 @@ class GeneratePayload:
             # A Wikidata item without an English or "mul" label is never posted without a name (#272)
             raise DocumentationProblem(_("The Wikidata item {qid} has no English name: add one on Wikidata "
                                          "and open the preview again").format(qid=value['ID'].split(':', 1)[1]))
-        if not on_portal and (not provided(value.get('Name')) or not value.get('Description')):
-            raise DocumentationProblem(_("All Items need to have a 'Name' and 'Description'!"))
+        if not on_portal and not provided(value.get('Name')):
+            # Name the item by what it has (#274)
+            details = [text for text in (f"ISSN {value['issn']}" if value.get('issn') else '',
+                                         f"ORCID iD {value['orcid']}" if value.get('orcid') else '',
+                                         value.get('Description') or '') if text] or [str(value.get('ID') or '')]
+            raise DocumentationProblem(_("A new item has no name ({details}): every new item needs a name and a "
+                                         "description").format(details=', '.join(details)))
+        if not on_portal and not value.get('Description'):
+            raise DocumentationProblem(_('The new item "{name}" has no description: every new item needs a name '
+                                         'and a description').format(name=value['Name']))
 
         item_key = self._find_key_by_values(
             value['ID'],

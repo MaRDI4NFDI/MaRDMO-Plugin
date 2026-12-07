@@ -112,6 +112,30 @@ def authors_in_order(infos):
     return sorted(infos, key=ordinal)
 
 
+# The relations of a DataCite related identifier to the journal a publication appeared in
+JOURNAL_RELATIONS = ('IsPartOf', 'IsPublishedIn')
+
+
+def _datacite_person_name(raw):
+    '''The name of the DataCite creator *raw* as "Given Family", or ``None`` for an organization or no name (#274).
+
+    ``givenName`` and ``familyName`` if both are there; else ``name``, turned
+    round if it is "Family, Given" (as many repositories give it); else the
+    one part there is (Zenodo often has the whole name in ``familyName``).
+    '''
+    if raw.get('nameType') == 'Organizational':
+        return None
+    given, family = (raw.get('givenName') or '').strip(), (raw.get('familyName') or '').strip()
+    if given and family:
+        return f'{given} {family}'
+    name = (raw.get('name') or '').strip()
+    if name.count(',') == 1:
+        name_family, name_given = (part.strip() for part in name.split(','))
+        if name_family and name_given:
+            return f'{name_given} {name_family}'
+    return name or family or given or None
+
+
 @dataclass
 class Author:
     '''Data Class For Authors'''
@@ -215,16 +239,17 @@ class Author:
 
         Args:
             raw: Dict-like object from the DataCite ``creators`` list with optional
-                 keys ``givenName``, ``familyName``, and ``nameIdentifiers``.
+                 keys ``name``, ``nameType``, ``givenName``, ``familyName``, and
+                 ``nameIdentifiers``.
 
         Returns:
             Author instance; ``id`` is a new ``user:`` ID when a name is present
-            but no MaRDI Portal entry exists yet.
+            but no MaRDI Portal entry exists yet.  An organization, or a creator
+            without any name, has no label (:meth:`Publication.from_datacite`
+            leaves it out).
         '''
         # Get Label
-        label = None
-        if raw.get('givenName') and raw.get('familyName'):
-            label = f"{raw['givenName']} {raw['familyName']}"
+        label = _datacite_person_name(raw)
 
         # Get MaRDI Portal ID
         identifier = None
@@ -473,11 +498,11 @@ class Journal:
         if item:
             label = (item[0].get('titles') or [{}])[0].get('title')
 
-        # Get ISSN
-        issn = None
-        if ids:
-            if ids[0].get('relatedIdentifierType') == 'ISSN':
-                issn = ids[0].get('relatedIdentifier')
+        # Get ISSN: of the journal the publication is part of or published in (#274), not of
+        # one it is derived from or identical to
+        issn = next((entry.get('relatedIdentifier') for entry in ids or []
+                     if entry.get('relatedIdentifierType') == 'ISSN'
+                     and entry.get('relationType') in JOURNAL_RELATIONS and entry.get('relatedIdentifier')), None)
 
         # Get MaRDI Portal ID
         identifier = None
@@ -892,9 +917,10 @@ class Publication:
             # Get Authors
             'authors':
                 [
-                    Author.from_datacite(author)
-                    for author in data.get('creators', [])
-                    if author
+                    author
+                    for author in (Author.from_datacite(creator) for creator in data.get('creators', []) if creator)
+                    # Organizations and creators without any name are no authors (#274)
+                    if author.label
                 ]
                 if 'creators' in data else [],
         }
