@@ -197,6 +197,9 @@ props = {
     ],
 }
 
+# Relations between quantities that carry assumptions ("assumes" qualifiers, #283)
+QUANTITY_WITH_ASSUMPTION = ['specialized_by', 'specializes', 'approximated_by', 'approximates']
+
 # URI mappings for quantity relations
 relation_uris = {
     ("Quantity", "Quantity"): "Q2Q",

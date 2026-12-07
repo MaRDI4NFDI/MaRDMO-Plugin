@@ -1,72 +1,12 @@
-# Part 6 of 8 of the MaRDI query quantity_mardi.sparql (see README.md).
+# Part 6 of 10 of the MaRDI query quantity_mardi.sparql (see README.md).
 SELECT
 ?id
-(GROUP_CONCAT(DISTINCT CONCAT(?sq, " || ", ?sql, " || ", ?sqd, " || ", ?sqc); SEPARATOR=" <|> ") AS ?specializes)
-(GROUP_CONCAT(DISTINCT CONCAT(?abq, " || ", ?abql, " || ", ?abqd, " || ", ?abqc); SEPARATOR=" <|> ") AS ?approximated_by)
 (GROUP_CONCAT(DISTINCT CONCAT(?dq, " || ", ?dql, " || ", ?dqd, " || ", ?dqc); SEPARATOR=" <|> ") AS ?discretizes)
 (GROUP_CONCAT(DISTINCT CONCAT(?dbq, " || ", ?dbql, " || ", ?dbqd, " || ", ?dbqc); SEPARATOR=" <|> ") AS ?discretized_by)
 
 WHERE {{
 
     VALUES ?id {{{0}}}
-
-    OPTIONAL {{
-        ?sqraw wdt:{specialized by} ?id.
-        BIND(CONCAT("mardi:", STRAFTER(STR(?sqraw), STR(wd:))) AS ?sq)
-                                                               
-        {{
-            ?sqraw wdt:{instance of} wd:{quantity}.
-            BIND("Quantity" AS ?sqc)
-        }}
-        UNION
-        {{
-            ?sqraw wdt:{instance of} wd:{kind of quantity}.
-            BIND("QuantityKind" AS ?sqc)
-        }}
-
-        OPTIONAL {{
-            ?sqraw rdfs:label ?sqlraw.
-            FILTER (lang(?sqlraw) = 'en')
-        }}
-        OPTIONAL {{ ?sqraw rdfs:label ?sqlraw_mul . FILTER (lang(?sqlraw_mul) = 'mul') }}
-        BIND(COALESCE(?sqlraw, ?sqlraw_mul, "No Label Provided!") AS ?sql)
-
-        OPTIONAL {{
-            ?sqraw schema:description ?sqdraw
-            FILTER (lang(?sqdraw) = 'en')
-        }}
-        OPTIONAL {{ ?sqraw schema:description ?sqdraw_mul . FILTER (lang(?sqdraw_mul) = 'mul') }}
-        BIND(COALESCE(?sqdraw, ?sqdraw_mul, "No Description Provided!") AS ?sqd)
-    }}
-
-    OPTIONAL {{
-        ?id wdt:{approximated by} ?abqraw.
-        BIND(CONCAT("mardi:", STRAFTER(STR(?abqraw), STR(wd:))) AS ?abq)
-
-        {{
-            ?abqraw wdt:{instance of} wd:{quantity}.
-            BIND("Quantity" AS ?abqc)
-        }}
-        UNION
-        {{
-            ?abqraw wdt:{instance of} wd:{kind of quantity}.
-            BIND("QuantityKind" AS ?abqc)
-        }}
-
-        OPTIONAL {{
-            ?abqraw rdfs:label ?abqlraw.
-            FILTER (lang(?abqlraw) = 'en')
-        }}
-        OPTIONAL {{ ?abqraw rdfs:label ?abqlraw_mul . FILTER (lang(?abqlraw_mul) = 'mul') }}
-        BIND(COALESCE(?abqlraw, ?abqlraw_mul, "No Label Provided!") AS ?abql)
-
-        OPTIONAL {{
-            ?abqraw schema:description ?abqdraw
-            FILTER (lang(?abqdraw) = 'en')
-        }}
-        OPTIONAL {{ ?abqraw schema:description ?abqdraw_mul . FILTER (lang(?abqdraw_mul) = 'mul') }}
-        BIND(COALESCE(?abqdraw, ?abqdraw_mul, "No Description Provided!") AS ?abqd)
-    }}
 
     OPTIONAL {{
         ?dqraw wdt:{discretized by} ?id.

@@ -26,7 +26,8 @@ from .constants import data_properties_per_class, qudt_reference_ids
 from ..core.config import get_items, get_options, get_properties, get_url
 from ..core.properties import get_mathmoddb
 from ..core.values import split_value
-from ..core.entities import QueryBatch, Relatant, RelatantWithClass, RelatantWithQualifier
+from ..core.entities import (QueryBatch, Relatant, RelatantWithClass, RelatantWithClassAndQualifier,
+                             RelatantWithQualifier)
 from ..sources.wikibase import get_entities
 
 logger = logging.getLogger(__name__)
@@ -493,13 +494,13 @@ class MathematicalModel(QueryBatch):
             'approximated_by': split_value(
                 data = data,
                 key = 'approximated_by',
-                transform = Relatant.from_query
+                transform = RelatantWithQualifier.from_query
             ),
             # Get Approximates Relation(s)
             'approximates': split_value(
                 data = data,
                 key = 'approximates',
-                transform = Relatant.from_query
+                transform = RelatantWithQualifier.from_query
             ),
             # Get Contained In Model Relation(s)
             'contained_in_model': split_value(
@@ -631,25 +632,25 @@ class QuantityOrQuantityKind(QueryBatch):
             'specialized_by': split_value(
                 data = data,
                 key = 'specialized_by',
-                transform = RelatantWithClass.from_query
+                transform = RelatantWithClassAndQualifier.from_query
             ),
             # Get Specializes Relation(s)
             'specializes': split_value(
                 data = data,
                 key = 'specializes',
-                transform = RelatantWithClass.from_query
+                transform = RelatantWithClassAndQualifier.from_query
             ),
             # Get Approximated By Relation(s)
             'approximated_by': split_value(
                 data = data,
                 key = 'approximated_by',
-                transform = RelatantWithClass.from_query
+                transform = RelatantWithClassAndQualifier.from_query
             ),
             # Get Approximates Relation(s)
             'approximates': split_value(
                 data = data,
                 key = 'approximates',
-                transform = RelatantWithClass.from_query
+                transform = RelatantWithClassAndQualifier.from_query
             ),
             # Get Discretized By Relation(s)
             'discretized_by': split_value(
@@ -832,13 +833,13 @@ class MathematicalFormulation(QueryBatch):
             'approximated_by': split_value(
                 data = data,
                 key = 'approximated_by',
-                transform = Relatant.from_query
+                transform = RelatantWithQualifier.from_query
             ),
             # Get Approximates Relation(s)
             'approximates': split_value(
                 data = data,
                 key = 'approximates',
-                transform = Relatant.from_query
+                transform = RelatantWithQualifier.from_query
             ),
             # Get Discretized By Relation(s)
             'discretized_by': split_value(
@@ -1114,13 +1115,13 @@ class Task(QueryBatch):
             'approximated_by': split_value(
                 data = data,
                 key = 'approximated_by',
-                transform = Relatant.from_query
+                transform = RelatantWithQualifier.from_query
             ),
             # Get Approximates Relation(s)
             'approximates': split_value(
                 data = data,
                 key = 'approximates',
-                transform = Relatant.from_query
+                transform = RelatantWithQualifier.from_query
             ),
             # Get Contained In Relation(s)
             'contained_in_task': split_value(

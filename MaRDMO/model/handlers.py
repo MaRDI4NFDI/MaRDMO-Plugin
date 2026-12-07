@@ -14,7 +14,8 @@ from functools import partial
 from rdmo.options.models import Option
 
 from . import entities
-from .constants import data_properties_check, props, qudt_reference_ids, relatant_uris, relation_uris
+from .constants import (QUANTITY_WITH_ASSUMPTION, data_properties_check, props, qudt_reference_ids,
+                        relatant_uris, relation_uris)
 
 from ..components.fill.base import (
     name_pages,
@@ -455,6 +456,14 @@ class Information(BaseInformation):
             for (qclass, relatant_class), relation_key in relation_uris.items():
                 if qclass != data.qclass:
                     continue
+                statement = {
+                    'relation': f'{self.base}{quantity[relation_key]["uri"]}',
+                    'relatant': (f'{self.base}'
+                                 f'{quantity[relatant_uris[(qclass, relatant_class)]]["uri"]}'),
+                }
+                # Only the block between two quantities has assumptions (#283)
+                if (qclass, relatant_class) == ('Quantity', 'Quantity'):
+                    statement['assumption'] = f'{self.base}{quantity["QQAssumption"]["uri"]}'
                 add_relations_flexible(
                     project=project,
                     data=replace(data, **{
@@ -464,11 +473,28 @@ class Information(BaseInformation):
                     }),
                     props={'keys': props['Quantity'], 'mapping': self.mathmoddb},
                     index={'set_prefix': str(set_index)},
-                    statement={
-                        'relation': f'{self.base}{quantity[relation_key]["uri"]}',
-                        'relatant': (f'{self.base}'
-                                     f'{quantity[relatant_uris[(qclass, relatant_class)]]["uri"]}'),
-                    })
+                    statement=statement)
+
+            # The assumptions of approximations and specializations between quantities get their pages
+            if data.qclass == 'Quantity':
+                self._hydrate_qualifier_entities(
+                    project=project,
+                    data=replace(data, **{
+                        prop: [val for val in getattr(data, prop) if val.item_class == 'Quantity']
+                        for prop in QUANTITY_WITH_ASSUMPTION
+                    }),
+                    prop_keys=QUANTITY_WITH_ASSUMPTION,
+                    spec=_RelatantSpec(
+                        question_id_uri=(
+                            f'{self.base}{self.questions["Mathematical Formulation"]["ID"]["uri"]}'),
+                        question_set_uri=(
+                            f'{self.base}{self.questions["Mathematical Formulation"]["uri"]}'),
+                        prefix='F',
+                        fill_method=partial(self._fill, item_type='Mathematical Formulation',
+                                            batch_fill_method=self._fill_formulation_batch),
+                        catalog=catalog, visited=visited,
+                        batch_fill_method=self._fill_formulation_batch,
+                    ))
 
             self._hydrate_publications(project, data.publications,
                                        catalog, visited)

@@ -1,0 +1,138 @@
+# Part 10 of 10 of the MaRDI query model_mardi.sparql (see README.md).
+SELECT
+?id
+(GROUP_CONCAT(DISTINCT CONCAT(?abm, " || ", ?abml, " || ", ?abmd, " || ", ?abmq); SEPARATOR=" <|> ") AS ?approximated_by)
+(GROUP_CONCAT(DISTINCT CONCAT(?am, " || ", ?aml, " || ", ?amd, " || ", ?amq); SEPARATOR=" <|> ") AS ?approximates)
+
+WHERE {{
+
+    VALUES ?id {{{0}}}
+
+    OPTIONAL {{   
+                                                    
+        OPTIONAL {{
+                                                          
+            {{
+                SELECT ?statement12 (GROUP_CONCAT(DISTINCT ?abmq_entry; separator=" <<||>> ") AS ?abmq)
+                WHERE {{
+                    VALUES ?id {{{0}}}
+                    ?id p:{approximated by} ?statement12.
+
+                    OPTIONAL {{
+                        ?statement12 pq:{assumes} ?qua12raw.
+                        BIND(CONCAT("mardi:", STRAFTER(STR(?qua12raw), STR(wd:))) AS ?qua12)
+
+                        OPTIONAL {{
+                            ?qua12raw rdfs:label ?abmqlraw.
+                            FILTER (lang(?abmqlraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua12raw rdfs:label ?abmqlraw_mul . FILTER (lang(?abmqlraw_mul) = 'mul') }}
+                        BIND(COALESCE(?abmqlraw, ?abmqlraw_mul, "No Label Provided!") AS ?abmql)
+
+                        OPTIONAL {{
+                            ?qua12raw schema:description ?abmqdraw.
+                            FILTER (lang(?abmqdraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua12raw schema:description ?abmqdraw_mul . FILTER (lang(?abmqdraw_mul) = 'mul') }}
+                        BIND(COALESCE(?abmqdraw, ?abmqdraw_mul, "No Description Provided!") AS ?abmqd)
+                    }}
+
+                    BIND(COALESCE(?qua12, "") AS ?qua12_final)
+                    BIND(COALESCE(?abmql, "") AS ?abmql_final)
+                    BIND(COALESCE(?abmqd, "") AS ?abmqd_final)
+
+                    BIND(IF((?qua12_final = "" && ?abmql_final = "" && ?abmqd_final = ""),"",CONCAT(?qua12_final, " || ", ?abmql_final, " || ", ?abmqd_final)) AS ?abmq_entry)
+                   
+                }}
+                GROUP BY ?statement12
+            }}
+        }}
+                                                        
+        ?id p:{approximated by} ?statement12.
+        ?statement12 ps:{approximated by} ?abmraw.
+        
+        BIND(CONCAT("mardi:", STRAFTER(STR(?abmraw), STR(wd:))) AS ?abm)
+        
+        ?abmraw wdt:{instance of} wd:{mathematical model}.
+    
+        OPTIONAL {{
+            ?abmraw rdfs:label ?abmlraw
+            FILTER (lang(?abmlraw) = 'en')
+        }}
+        OPTIONAL {{ ?abmraw rdfs:label ?abmlraw_mul . FILTER (lang(?abmlraw_mul) = 'mul') }}
+        BIND(COALESCE(?abmlraw, ?abmlraw_mul, "No Label Provided!") AS ?abml)
+    
+        OPTIONAL {{
+            ?abmraw schema:description ?abmdraw
+            FILTER (lang(?abmdraw) = 'en')
+        }}
+        OPTIONAL {{ ?abmraw schema:description ?abmdraw_mul . FILTER (lang(?abmdraw_mul) = 'mul') }}
+        BIND(COALESCE(?abmdraw, ?abmdraw_mul, "No Description Provided!") AS ?abmd)
+
+    }}
+
+    OPTIONAL {{   
+                                                    
+        OPTIONAL {{
+                                                          
+            {{
+                SELECT ?statement13 (GROUP_CONCAT(DISTINCT ?amq_entry; separator=" <<||>> ") AS ?amq)
+                WHERE {{
+                    VALUES ?id {{{0}}}
+                    ?amraw wdt:{approximated by} ?id.
+                    ?amraw p:{approximated by} ?statement13.
+                
+                    OPTIONAL {{
+                        ?statement13 pq:{assumes} ?qua13raw.
+                        BIND(CONCAT("mardi:", STRAFTER(STR(?qua13raw), STR(wd:))) AS ?qua13)
+                   
+                        OPTIONAL {{
+                            ?qua13raw rdfs:label ?amqlraw.
+                            FILTER (lang(?amqlraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua13raw rdfs:label ?amqlraw_mul . FILTER (lang(?amqlraw_mul) = 'mul') }}
+                        BIND(COALESCE(?amqlraw, ?amqlraw_mul, "No Label Provided!") AS ?amql)
+                   
+                        OPTIONAL {{
+                            ?qua13raw schema:description ?amqdraw.
+                            FILTER (lang(?amqdraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua13raw schema:description ?amqdraw_mul . FILTER (lang(?amqdraw_mul) = 'mul') }}
+                        BIND(COALESCE(?amqdraw, ?amqdraw_mul, "No Description Provided!") AS ?amqd)
+                    }}
+                
+                    BIND(COALESCE(?qua13, "") AS ?qua13_final)
+                    BIND(COALESCE(?amql, "") AS ?amql_final)
+                    BIND(COALESCE(?amqd, "") AS ?amqd_final)
+                
+                    BIND(IF((?qua13_final = "" && ?amql_final = "" && ?amqd_final = ""),"",CONCAT(?qua13_final, " || ", ?amql_final, " || ", ?amqd_final)) AS ?amq_entry)
+                   
+                }}
+                GROUP BY ?statement13
+            }}
+        }}
+                                                        
+        ?amraw p:{approximated by} ?statement13.
+        ?statement13 ps:{approximated by} ?id.
+        
+        BIND(CONCAT("mardi:", STRAFTER(STR(?amraw), STR(wd:))) AS ?am)
+        
+        ?amraw wdt:{instance of} wd:{mathematical model}.
+    
+        OPTIONAL {{
+            ?amraw rdfs:label ?amlraw
+            FILTER (lang(?amlraw) = 'en')
+        }}
+        OPTIONAL {{ ?amraw rdfs:label ?amlraw_mul . FILTER (lang(?amlraw_mul) = 'mul') }}
+        BIND(COALESCE(?amlraw, ?amlraw_mul, "No Label Provided!") AS ?aml)
+    
+        OPTIONAL {{
+            ?amraw schema:description ?amdraw
+            FILTER (lang(?amdraw) = 'en')
+        }}
+        OPTIONAL {{ ?amraw schema:description ?amdraw_mul . FILTER (lang(?amdraw_mul) = 'mul') }}
+        BIND(COALESCE(?amdraw, ?amdraw_mul, "No Description Provided!") AS ?amd)
+
+    }}
+}}
+GROUP BY ?id

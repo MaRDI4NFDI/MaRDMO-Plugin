@@ -1,4 +1,4 @@
-# Part 3 of 9 of the MaRDI query model-basics_mardi.sparql (see README.md).
+# Part 3 of 10 of the MaRDI query model-basics_mardi.sparql (see README.md).
 SELECT
 ?id
 ?is_deterministic

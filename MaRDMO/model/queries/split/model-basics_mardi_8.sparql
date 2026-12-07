@@ -1,4 +1,4 @@
-# Part 8 of 9 of the MaRDI query model-basics_mardi.sparql (see README.md).
+# Part 8 of 10 of the MaRDI query model-basics_mardi.sparql (see README.md).
 SELECT
 ?id
 (GROUP_CONCAT(DISTINCT CONCAT(?lbm, " || ", ?lbml, " || ", ?lbmd); SEPARATOR=" <|> ") AS ?linearized_by)

@@ -405,6 +405,15 @@
             "collection_index": true,
             "external_id": true
         },
+        "QQAssumption": {
+            "key1": "quantity",
+            "key2": "assumption",
+            "uri": "domain/quantity/quantity-to-quantity/assumption",
+            "set_prefix": true,
+            "set_index": true,
+            "collection_index": true,
+            "external_id": true
+        },
         "QK2QK": {
             "key1": "quantity",
             "key2": "QK2QK",

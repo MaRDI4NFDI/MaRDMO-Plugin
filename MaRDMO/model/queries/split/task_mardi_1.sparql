@@ -1,4 +1,4 @@
-# Part 1 of 7 of the MaRDI query task_mardi.sparql (see README.md).
+# Part 1 of 8 of the MaRDI query task_mardi.sparql (see README.md).
 # This part decides which items exist; the others add their columns to its rows.
 SELECT
 ?id
