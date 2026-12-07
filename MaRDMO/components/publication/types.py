@@ -11,9 +11,13 @@ preprint").
 What is not a publication, or not clearly one, is not given a class: its
 ``entrytype`` says so (:func:`not_publication`), and the checks stop its
 export.  That is software, data sets, peer reviews, journals and series,
-and the vague types (DataCite *Text* without a known kind, *Other*;
-Crossref *other*, *standard*).  A type no table has is not a publication
-either.
+and the vague types (DataCite *Other*; Crossref *other*, *standard*).  A
+type no table has is not a publication either.
+
+DataCite's *Text* is the exception (#275): its ``resourceType`` (any case)
+gives the class if :data:`DATACITE_TEXT` has it; what is clearly not a
+publication (:data:`DATACITE_TEXT_NOT_PUBLICATION`) is not one; every other
+*Text*, with or without a ``resourceType``, is a publication.
 '''
 from dataclasses import dataclass
 
@@ -66,18 +70,27 @@ DATACITE = {
     'Report': REPORT,
     'Dissertation': DISSERTATION,
 }
-# DataCite's Text by its resourceType (as Zenodo names its kinds of publication)
+# DataCite's Text by its resourceType in lower case (Zenodo's kinds of publication, and
+# what other repositories call them)
 DATACITE_TEXT = {
-    'Journal article': ARTICLE, 'Article': ARTICLE,
-    'Preprint': PREPRINT, 'Working paper': PREPRINT,
-    'Conference paper': CONFERENCE_PAPER,
-    'Book section': CHAPTER, 'Book chapter': CHAPTER,
-    'Book': BOOK,
-    'Report': REPORT, 'Technical note': REPORT, 'Project deliverable': REPORT,
-    'Thesis': DISSERTATION,
-    'Presentation': PRESENTATION,
-    'Poster': POSTER,
+    'journal article': ARTICLE, 'article': ARTICLE, 'articles': ARTICLE, 'paper': ARTICLE,
+    'preprint': PREPRINT, 'working paper': PREPRINT,
+    'conference paper': CONFERENCE_PAPER, 'konferenzschrift': CONFERENCE_PAPER,
+    'book section': CHAPTER, 'book chapter': CHAPTER,
+    'book': BOOK,
+    'report': REPORT, 'technical note': REPORT, 'project deliverable': REPORT,
+    'thesis': DISSERTATION, 'dissertation': DISSERTATION,
+    'presentation': PRESENTATION,
+    'poster': POSTER, 'conference poster': POSTER,
 }
+# DataCite's Text that is clearly not a publication, by its resourceType in lower case
+DATACITE_TEXT_NOT_PUBLICATION = frozenset({
+    'taxonomic treatment', 'post', 'projectcomponent', 'registrationcomponent', 'software documentation',
+    'proposal', 'project milestone', 'newsletter', 'letter',
+})
+# ... and by the beginning of its resourceType (some repositories run two languages together:
+# "VHS-ProgrammAdult Education Colleges-Programme")
+DATACITE_TEXT_NOT_PUBLICATION_PREFIXES = ('vhs-programm',)
 # The CSL type of doi.org; it gives some Crossref types as they are
 CSL = {
     **CROSSREF,
@@ -123,10 +136,12 @@ def datacite_kind(data):
     general, specific = types.get('resourceTypeGeneral'), (types.get('resourceType') or '').strip()
     if general in DATACITE:
         return DATACITE[general]
-    if general == 'Text' and specific in DATACITE_TEXT:
-        return DATACITE_TEXT[specific]
-    name = f'{general} ({specific})' if general == 'Text' and specific else general or 'no type'
-    return NotPublication(name, 'DataCite')
+    if general == 'Text':
+        key = specific.lower()
+        if key in DATACITE_TEXT_NOT_PUBLICATION or key.startswith(DATACITE_TEXT_NOT_PUBLICATION_PREFIXES):
+            return NotPublication(f'Text ({specific})', 'DataCite')
+        return DATACITE_TEXT.get(key, PUBLICATION)
+    return NotPublication(general or 'no type', 'DataCite')
 
 
 def doi_kind(data):

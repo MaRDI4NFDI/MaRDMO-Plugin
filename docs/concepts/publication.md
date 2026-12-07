@@ -101,22 +101,22 @@ A publication gets the class the MaRDI Portal gives such a publication (#224), a
 
 **New publications** get class and description from the type their source gives (`components.publication.types`):
 
-| Class | Description | Crossref | DataCite (Zenodo: *Text* by its `resourceType`) | doi.org (CSL) |
+| Class | Description | Crossref | DataCite (*Text* by its `resourceType`, any case) | doi.org (CSL) |
 |---|---|---|---|---|
-| scholarly article | scientific article | `journal-article` | `JournalArticle`, `DataPaper`; *Journal article* | `article-journal` |
+| scholarly article | scientific article | `journal-article` | `JournalArticle`, `DataPaper`; *Journal article*, *Article*, *Articles*, *Paper* | `article-journal` |
 | scholarly article | scientific article preprint | `posted-content` (subtype preprint, working paper, none), a `journal-article` that is a preprint of another | `Preprint`; *Preprint*, *Working paper* | `article`, `posted-content` |
-| conference paper | proceedings article | `proceedings-article` | `ConferencePaper`; *Conference paper* | `paper-conference` |
-| chapter | book chapter | `book-chapter`, `book-section`, `book-part` | `BookChapter`; *Book section* | `chapter` |
+| conference paper | proceedings article | `proceedings-article` | `ConferencePaper`; *Conference paper*, *Konferenzschrift* | `paper-conference` |
+| chapter | book chapter | `book-chapter`, `book-section`, `book-part` | `BookChapter`; *Book section*, *Book chapter* | `chapter` |
 | book | academic book | `book`, `edited-book`, `reference-book` | `Book`; *Book* | `book` |
 | monograph | scholarly monograph | `monograph` | | |
 | proceedings | conference proceedings | `proceedings` | `ConferenceProceeding` | |
 | report | report | `report`, `report-component` | `Report`; *Report*, *Technical note*, *Project deliverable* | `report` |
-| dissertation | dissertation | `dissertation` | `Dissertation`; *Thesis* | `thesis` |
+| dissertation | dissertation | `dissertation` | `Dissertation`; *Thesis*, *Dissertation* | `thesis` |
 | presentation | presentation | | *Presentation* | `speech` |
-| poster | poster | | *Poster* | |
-| publication | publication | `journal-issue`, `journal-volume`, `reference-entry` | | |
+| poster | poster | | *Poster*, *Conference poster* | |
+| publication | publication | `journal-issue`, `journal-volume`, `reference-entry` | every other *Text*, also without `resourceType` | |
 
-zbMATH's and arXiv's publications are scholarly articles (arXiv's through DataCite's `Preprint`).  The description has the identifier, as before: "book chapter (doi: …)".  Every other type is **not a publication**: software, data sets, peer reviews, journals and series, and the vague types (DataCite *Text* without a known kind, *Other*; Crossref `other`, `standard`); so is a type no table has.  Its Entrytype says so: "not a publication: Software (DataCite)".  The rule before took DataCite's BibTeX type *article* for a scholarly article, which Zenodo gives its presentations and working papers too.
+zbMATH's and arXiv's publications are scholarly articles (arXiv's through DataCite's `Preprint`).  The description has the identifier, as before: "book chapter (doi: …)".  Every other type is **not a publication**: software, data sets, peer reviews, journals and series, and the vague types (DataCite *Other*; Crossref `other`, `standard`); so is a type no table has.  DataCite's *Text* is the exception (#275): what is clearly not a publication is not one (*Taxonomic treatment*, *post*, *ProjectComponent*, *RegistrationComponent*, *Software documentation*, *Proposal*, *Project milestone*, *Newsletter*, *Letter*, *VHS-Programm*); every other *Text* is a publication, as a type in this table or as *publication*: repositories name their kinds freely (the paper check of 1500 publications found 27 names).  Its Entrytype says so: "not a publication: Software (DataCite)".  The rule before took DataCite's BibTeX type *article* for a scholarly article, which Zenodo gives its presentations and working papers too.
 
 **Publications of the MaRDI Portal and Wikidata** keep their own class; they are only checked to be publications (`components.publication.classes`), when they are selected (`fill_citations`), one query per source:
 

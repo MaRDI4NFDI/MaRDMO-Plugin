@@ -117,6 +117,14 @@ def test_crossref_posted_content_of_another_subtype_is_not_a_publication():
     # Zenodo's kinds of publication are Text with a resourceType
     ('Text', 'Presentation', PRESENTATION), ('Text', 'Poster', POSTER), ('Text', 'Working paper', PREPRINT),
     ('Text', 'Technical note', REPORT), ('Text', 'Project deliverable', REPORT), ('Text', 'Thesis', DISSERTATION),
+    # Other repositories' names, in any case (#275)
+    ('Text', 'Journal Article', ARTICLE), ('Text', 'Conference Paper', CONFERENCE_PAPER),
+    ('Text', 'Working Paper', PREPRINT), ('Text', 'book', BOOK), ('Text', 'Conference Poster', POSTER),
+    ('Text', 'Paper', ARTICLE), ('Text', 'Articles', ARTICLE), ('Text', 'Dissertation', DISSERTATION),
+    ('Text', 'Konferenzschrift', CONFERENCE_PAPER),
+    # Any other Text is a publication (#275)
+    ('Text', '', PUBLICATION), ('Text', 'Other', PUBLICATION), ('Text', 'other text', PUBLICATION),
+    ('Text', 'Text', PUBLICATION), ('Text', 'Digital copy', PUBLICATION), ('Text', 'Book Review', PUBLICATION),
 ])
 def test_datacite_types_give_the_class(general, specific, kind):
     assert datacite_kind({'types': {'resourceTypeGeneral': general, 'resourceType': specific}}) == kind
@@ -126,8 +134,16 @@ def test_datacite_types_give_the_class(general, specific, kind):
     ('Software', '', 'Software'), ('ComputationalNotebook', '', 'ComputationalNotebook'),
     ('Dataset', '', 'Dataset'), ('Image', 'Photo', 'Image'), ('Audiovisual', '', 'Audiovisual'),
     ('Journal', '', 'Journal'), ('Collection', '', 'Collection'), ('PeerReview', '', 'PeerReview'),
-    ('Other', '', 'Other'), ('Text', '', 'Text'), ('Text', 'Other', 'Text (Other)'),
-    ('Text', 'Software documentation', 'Text (Software documentation)'), (None, '', 'no type'),
+    ('Other', '', 'Other'), (None, '', 'no type'),
+    # Text that is clearly not a publication (#275)
+    ('Text', 'Taxonomic treatment', 'Text (Taxonomic treatment)'), ('Text', 'post', 'Text (post)'),
+    ('Text', 'ProjectComponent', 'Text (ProjectComponent)'),
+    ('Text', 'RegistrationComponent', 'Text (RegistrationComponent)'),
+    ('Text', 'Software documentation', 'Text (Software documentation)'), ('Text', 'Proposal', 'Text (Proposal)'),
+    ('Text', 'Project milestone', 'Text (Project milestone)'), ('Text', 'Newsletter', 'Text (Newsletter)'),
+    ('Text', 'Letter', 'Text (Letter)'),
+    ('Text', 'VHS-ProgrammAdult Education Colleges-Programme',
+     'Text (VHS-ProgrammAdult Education Colleges-Programme)'),
 ])
 def test_datacite_types_that_are_not_publications(general, specific, name):
     # The old rule took any bibtex "article" for a scholarly article: Zenodo's presentations too
