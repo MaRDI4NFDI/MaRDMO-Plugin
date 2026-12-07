@@ -68,10 +68,10 @@ Authors are matched by identifiers only, never by name: two authors with the sam
 
 ## Journal Resolution
 
-1. The **ISSN** is extracted from whichever primary source provided the publication metadata.
+1. The **ISSN** is extracted from whichever primary source provided the publication metadata (from DataCite only that of the journal the publication *is part of* or *is published in*, #274).
 2. The ISSN is used to search **Wikidata** for the journal's QID.
 3. The ISSN and the Wikidata QID together are used to search the **MaRDI Portal** for the journal's portal QID.
-4. If a match is found anywhere the existing item is reused; if not, a new journal item is created during export with the ISSN as an identifier, as instance of *scientific journal* with the MaRDI journal profile.
+4. If a match is found anywhere the existing item is reused; if not, a new journal item is created during export with the ISSN as an identifier, as instance of *scientific journal* with the MaRDI journal profile.  A journal that has only an ISSN (DataCite often gives no title) and is neither on the MaRDI Portal nor on Wikidata has no name to export: the publication is documented without it (#274).
 
 As for authors, journals are matched by identifiers only: the ISSN decides before the Wikidata QID, the MaRDI Portal comes before Wikidata, and a MaRDI Portal journal also matches through its Wikidata QID.
 
@@ -90,7 +90,7 @@ The table below shows which field each source provides and how it maps to the Ma
 | Page | `page` | `page` | `firstPage`–`lastPage` | `source.page` | `page` |
 | DOI | `doi` | `DOI` | `doi` | `links[doi].identifier` | `DOI` |
 | Language | `languagelabel` | `language` | `language` | `language.languages` | `language` |
-| Authors | `authorInfos` (SPARQL) | `author[].given` + `family` + ORCiD | `creators[].givenName` + `familyName` + `nameIdentifiers[ORCID]` | `contributors.authors[].name` + `codes[0]` | `author[].given` + `family` + ORCiD |
+| Authors | `authorInfos` (SPARQL) | `author[].given` + `family` + ORCiD | `creators[].givenName` + `familyName`, else `name` ("Family, Given" turned round), else `familyName` alone; no organizations (#274); `nameIdentifiers[ORCID]` | `contributors.authors[].name` + `codes[0]` | `author[].given` + `family` + ORCiD |
 | Journal | `journalInfo` (SPARQL) | `ISSN` + `container-title` | `relatedIdentifiers` + `relatedItems` | `source.series` | `ISSN` + `container-title` |
 
 Titles and names fetched from these sources are cleaned when they are stored, since users cannot edit this background data: line breaks become spaces, formatting tags such as `<i>` or `<sup>` are removed, and HTML entities such as `&amp;` are decoded.
