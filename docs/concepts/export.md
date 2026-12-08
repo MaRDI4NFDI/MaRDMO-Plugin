@@ -307,8 +307,10 @@ Qualifiers are of two kinds:
   symbol in a defining formula) and *platform* (the software and hardware of a
   workflow usage).  The same subject, property and object with another value of
   these, or without any, is a statement of its own.
-- **Additive qualifiers** add information to a statement: assumptions, comments,
-  documentation, parameters, years, numbers, and all others.
+- **Additive qualifiers** add information to a statement: assumptions (*assumes*,
+  e.g. of an approximation, which needs one, #283), comments, documentation,
+  parameters, years, numbers, and all others.  An assumption added to an
+  approximation the MaRDI Portal has already is added to its statement.
 
 A `RELATION` entry is the same as a statement on the MaRDI Portal if subject,
 property, object and meaning agree.  Then:
