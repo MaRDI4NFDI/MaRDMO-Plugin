@@ -62,16 +62,6 @@
          "content": "Item0000000001",
          "type": "value"
         }
-       },
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1684"
-        },
-        "value": {
-         "content": "Item0000000001",
-         "type": "value"
-        }
        }
       ],
       "P286": [
@@ -130,12 +120,6 @@
      "P1460",
      "wikibase-item",
      "Q6534269",
-     []
-    ],
-    [
-     "P1684",
-     "wikibase-item",
-     "Item0000000001",
      []
     ],
     [
