@@ -84,3 +84,17 @@ def test_the_live_check_runs_at_night_or_by_hand_and_writes_only_issues():
     assert live['on'].keys() == {'schedule', 'workflow_dispatch'}
     assert live['permissions'] == {'contents': 'read', 'issues': 'write'}
     assert any('LIVE' in step.get('env', {}) for step in live['jobs']['live']['steps'])
+
+
+def test_only_the_coverage_badge_writes_and_only_after_a_push_to_main():
+    '''The badge of the README (branch "badges"); the tests themselves keep the token read-only.'''
+    tests = load('tests.yml')
+    badge = tests['jobs']['coverage-badge']
+    main = "github.event_name == 'push' && github.ref == 'refs/heads/main'"
+    assert badge['permissions'] == {'contents': 'write'}
+    assert badge['needs'] == 'tests' and badge['if'].startswith(main)
+    assert not any('uses' in step for step in badge['steps'])
+    assert all('permissions' not in job for name, job in tests['jobs'].items() if name != 'coverage-badge')
+    total = next(step for step in tests['jobs']['tests']['steps'] if step.get('id') == 'total')
+    assert total['if'] == main
+    assert 'badges' in tests['on']['push']['branches-ignore']

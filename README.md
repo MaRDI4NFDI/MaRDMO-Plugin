@@ -3,6 +3,22 @@
   <p>MaRDMO Logo by <a href="https://www.mardi4nfdi.de/about/mission" target="_blank" style="color: grey;">MaRDI</a>, licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" style="color: grey;">CC BY-NC-ND 4.0</a>.</p>
 </div>
 
+<p align="center">
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/tests.yml?query=branch%3Amain"><img alt="Tests" src="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/tests.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/e2e-local-wikibase.yml?query=event%3Aschedule"><img alt="End-to-end tests (nightly)" src="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/e2e-local-wikibase.yml/badge.svg?event=schedule"></a>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/live-check.yml?query=event%3Aschedule"><img alt="Live check of the MaRDI Portal (nightly)" src="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/live-check.yml/badge.svg?event=schedule"></a>
+  <a href="https://mardi4nfdi.github.io/MaRDMO-Plugin/"><img alt="Documentation" src="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/docs.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/tests.yml?query=branch%3Amain"><img alt="Coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMaRDI4NFDI%2FMaRDMO-Plugin%2Fbadges%2Fcoverage.json"></a>
+</p>
+<p align="center">
+  <a href="https://pypi.org/project/MaRDMO/"><img alt="PyPI" src="https://img.shields.io/pypi/v/MaRDMO"></a>
+  <a href="https://pypi.org/project/MaRDMO/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/MaRDMO"></a>
+  <a href="https://rdmorganiser.github.io/"><img alt="RDMO 2.5.1 or later" src="https://img.shields.io/badge/RDMO-%E2%89%A5%202.5.1-blue"></a>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire/releases/latest"><img alt="MaRDMO-Questionnaire release" src="https://img.shields.io/github/v/release/MaRDI4NFDI/MaRDMO-Questionnaire?label=questionnaire"></a>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/blob/main/LICENSE.md"><img alt="License" src="https://img.shields.io/github/license/MaRDI4NFDI/MaRDMO-Plugin"></a>
+  <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
+</p>
+
 
 # MaRDMO Plugin
 
