@@ -573,6 +573,11 @@ def get_uri_prefix_map():
             "question_id": f'{BASE_URI}{questions["Mathematical Formulation"]["ID"]["uri"]}',
             "prefix": "F"
         },
+        f'{BASE_URI}{questions["Quantity"]["QQAssumption"]["uri"]}': {
+            "question_set": f'{BASE_URI}{questions["Mathematical Formulation"]["uri"]}',
+            "question_id": f'{BASE_URI}{questions["Mathematical Formulation"]["ID"]["uri"]}',
+            "prefix": "F"
+        },
         f'{BASE_URI}{questions["Mathematical Formulation"]["IntraClassElement"]["uri"]}': {
             "question_set": f'{BASE_URI}{questions["Mathematical Formulation"]["uri"]}',
             "question_id": f'{BASE_URI}{questions["Mathematical Formulation"]["ID"]["uri"]}',

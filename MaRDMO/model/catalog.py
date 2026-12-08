@@ -35,6 +35,7 @@ REGISTRATION = Registration(
         ('Mathematical Model', 'Assumption'),
         ('Task', 'Assumption'),
         ('Mathematical Formulation', 'Assumption'),
+        ('Quantity', 'QQAssumption'),
         ('Mathematical Formulation', 'IntraClassElement'),
         ('Research Problem', 'RFRelatant'),
         ('Mathematical Model', 'RPRelatant'),
