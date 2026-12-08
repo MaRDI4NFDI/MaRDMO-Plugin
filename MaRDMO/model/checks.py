@@ -100,6 +100,19 @@ class ModelChecks(ChecksBase):
             self.err.append(Problem(section, page_name, unknown_message(ivalue['SymbolsUnknown']), 'element',
                                     hint=True))
 
+    def _check_assumptions(self, ivalue, page_name, relation, section, message):
+        '''Report the approximations of *relation* without assumption, and assumptions without page (#283).
+
+        An approximation needs the assumption under which it holds; for a
+        specialization it is optional (MaRDI4NFDI/MathModDB#15).  Both
+        catalogs; on a portal page per row (:meth:`_missing`).
+        '''
+        rows = ivalue.get(relation, {})
+        if missing := self._without_assumption(rows):
+            self._missing(section, page_name, message, relation, rows=missing)
+        if any(without_page((row.get('assumption') or {}).values()) for row in rows.values()):
+            self.err.append(self._error(section, page_name, _('Selected Formula not found in Section'), relation))
+
     def properties(self, project, data, catalog):
         '''Check for mutually exclusive (conflicting) data-property combinations.
 
@@ -145,8 +158,8 @@ class ModelChecks(ChecksBase):
         '''Check Mathematical Model documentation completeness and consistency.
 
         Verifies that each model page has mandatory Research Problem and Task
-        links, valid Formula relations, and (for the full
-        catalog) consistent specialisation assumptions.
+        links, valid Formula relations, and the assumptions of its
+        approximations.
 
         Args:
             project: RDMO project instance.
@@ -183,33 +196,15 @@ class ModelChecks(ChecksBase):
                 to_class   = N_('Formula'),
                 optional   = False
             )
-
-            if catalog == CATALOG_MODEL_BASICS:
-                continue
-
-            if rows := self._without_assumption(ivalue.get('RelationMM', {})):
-                self._missing(N_('Mathematical Model'), page_name, _('Missing Assumption (Mathematical Model Specialization)'), 'RelationMM',
-                              rows=rows)
-
-            if any(
-                without_page((mval.get('assumption') or {}).values())
-                for mval in self._specializations(ivalue.get('RelationMM', {}))
-            ):
-                self.err.append(
-                    self._error(
-                        section = N_('Mathematical Model'),
-                        page    = page_name,
-                        message = _('Selected Formula not found in Section'),
-                        field   = 'RelationMM'
-                    )
-                )
+            self._check_assumptions(ivalue, page_name, 'RelationMM', N_('Mathematical Model'),
+                                    _('Missing Assumption (Mathematical Model Approximation)'))
 
     def task(self, project, data, catalog):
         '''Check Computational Task documentation completeness and consistency.
 
         Verifies that each task page has mandatory Formula links,
-        valid task–task relations, and (for the full catalog) specialisation
-        assumptions and Quantity links.
+        valid task–task relations, the assumptions of its approximations, and
+        (for the full catalog) Quantity links.
 
         Args:
             project: RDMO project instance.
@@ -232,26 +227,11 @@ class ModelChecks(ChecksBase):
                 to_class   = N_('Formula'),
                 optional   = False
             )
+            self._check_assumptions(ivalue, page_name, 'RelationT', N_('Computational Task'),
+                                    _('Missing Assumption (Computational Task Approximation)'))
 
             if catalog == CATALOG_MODEL_BASICS:
                 continue
-
-            if rows := self._without_assumption(ivalue.get('RelationT', {})):
-                self._missing(N_('Computational Task'), page_name, _('Missing Assumption (Computational Task Specialization)'), 'RelationT',
-                              rows=rows)
-
-            if any(
-                without_page((tval.get('assumption') or {}).values())
-                for tval in self._specializations(ivalue.get('RelationT', {}))
-            ):
-                self.err.append(
-                    self._error(
-                        section = N_('Computational Task'),
-                        page    = page_name,
-                        message = _('Selected Formula not found in Section'),
-                        field   = 'RelationT'
-                    )
-                )
 
             self._check_flexible(
                 data       = ivalue,
@@ -265,9 +245,10 @@ class ModelChecks(ChecksBase):
     def formulation(self, project, data, catalog):
         '''Check Formula documentation completeness and consistency.
 
-        For the basics catalog, flags missing references on user-defined entries.
-        For the full catalog, also verifies specialisation assumptions, the
-        presence of a formula, and that every element has a symbol and quantity.
+        Verifies the assumptions of its approximations.  For the basics
+        catalog, flags missing references on user-defined entries.  For the
+        full catalog, also verifies the presence of a formula, and that every
+        element has a symbol and quantity.
 
         Args:
             project: RDMO project instance.
@@ -282,28 +263,13 @@ class ModelChecks(ChecksBase):
                 relation   = 'RelationMF',
                 from_class =N_('Formula')
             )
+            self._check_assumptions(ivalue, page_name, 'RelationMF', N_('Formula'),
+                                    _('Missing Assumption (Formula Approximation)'))
 
             if catalog == CATALOG_MODEL_BASICS:
                 if is_own_item(ivalue.get('ID')) and not ivalue.get('reference'):
                     self._missing(N_('Formula'), page_name, _('Missing Reference'), 'reference')
                 continue
-
-            if rows := self._without_assumption(ivalue.get('RelationMF', {})):
-                self._missing(N_('Formula'), page_name, _('Missing Assumption (Formula Specialization)'), 'RelationMF',
-                              rows=rows)
-
-            if any(
-                without_page((mval.get('assumption') or {}).values())
-                for mval in self._specializations(ivalue.get('RelationMF', {}))
-            ):
-                self.err.append(
-                    self._error(
-                        section = N_('Formula'),
-                        page    = page_name,
-                        message = _('Selected Formula not found in Section'),
-                        field   = 'RelationMF'
-                    )
-                )
 
             if not ivalue.get('Formula'):
                 self._missing(N_('Formula'), page_name, _('Missing Formula Formula'), 'Formula')
@@ -390,6 +356,8 @@ class ModelChecks(ChecksBase):
                     relation   = 'RelationQQ',
                     from_class = N_('Quantity')
                 )
+                self._check_assumptions(ivalue, page_name, 'RelationQQ', N_('Quantity [Kind]'),
+                                        _('Missing Assumption (Quantity Approximation)'))
                 self._check_flexible(
                     data       = ivalue,
                     page_name  = page_name,

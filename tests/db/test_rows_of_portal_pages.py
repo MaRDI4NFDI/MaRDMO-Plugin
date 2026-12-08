@@ -20,7 +20,7 @@ from tests.db.test_approximation_assumptions import portal_items  # noqa: F401 (
 GENERAL = ('mardi:Q910', 'general formula', 'a general formula')
 SPECIAL = ('mardi:Q911', 'special formula', 'a special formula')
 OTHER = ('mardi:Q912', 'other formula', 'another special formula')
-ASSUMPTION = 'Missing Assumption (Formula Specialization)'
+ASSUMPTION = 'Missing Assumption (Formula Approximation)'
 
 
 @pytest.fixture
@@ -49,8 +49,8 @@ def relation(documentation, option, external_id, text, set_index):
 
 @pytest.fixture
 def general(project, portal_items, offline):  # noqa: F811
-    '''The portal formula GENERAL, specialized by SPECIAL without assumption, selected on page 0.'''
-    portal_items[GENERAL[0]] = MathematicalFormulation(specialized_by=[RelatantWithQualifier(*SPECIAL, '')])
+    '''The portal formula GENERAL, approximated by SPECIAL without assumption, selected on page 0.'''
+    portal_items[GENERAL[0]] = MathematicalFormulation(approximated_by=[RelatantWithQualifier(*SPECIAL, '')])
     documentation = project('mardmo-model-catalog')
     select(documentation, 'model', 'Mathematical Formulation', GENERAL[0], GENERAL[1])
     assert PortalItem.objects.filter(project=documentation, section='formulation', page=0).exists()
@@ -62,7 +62,7 @@ def test_a_loaded_row_without_assumption_is_a_hint(general):
 
 
 def test_a_row_the_user_added_without_assumption_is_a_problem(general):
-    relation(general, 'specialized-by', OTHER[0], OTHER[1], 5)
+    relation(general, 'approximated-by', OTHER[0], OTHER[1], 5)
     assert findings(general, ASSUMPTION) == [('F1', False)]
 
 
@@ -80,7 +80,7 @@ def test_a_loaded_row_the_user_moved_stays_a_hint(general):
 
 
 def test_without_baseline_a_portal_page_keeps_its_hints(general):
-    relation(general, 'specialized-by', OTHER[0], OTHER[1], 5)
+    relation(general, 'approximated-by', OTHER[0], OTHER[1], 5)
     PortalItem.objects.filter(project=general).delete()
     assert findings(general, ASSUMPTION) == [('F1', True)]
 

@@ -8,15 +8,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: MaRDMO/algorithm/checks.py:35 MaRDMO/algorithm/checks.py:42 MaRDMO/algorithm/checks.py:49 MaRDMO/algorithm/checks.py:170 MaRDMO/core/constants.py:49 MaRDMO/export/success.py:28 MaRDMO/search/worker.py:146 MaRDMO/workflow/checks.py:195 MaRDMO/workflow/checks.py:200 MaRDMO/workflow/checks.py:208 MaRDMO/workflow/checks.py:388 MaRDMO/workflow/constants.py:23 MaRDMO/templates/MaRDMO/preview_workflow.html:93
+#: MaRDMO/algorithm/checks.py:35 MaRDMO/algorithm/checks.py:42 MaRDMO/algorithm/checks.py:49 MaRDMO/algorithm/checks.py:170 MaRDMO/core/constants.py:49 MaRDMO/export/success.py:28 MaRDMO/search/worker.py:146 MaRDMO/workflow/checks.py:202 MaRDMO/workflow/checks.py:207 MaRDMO/workflow/checks.py:215 MaRDMO/workflow/checks.py:397 MaRDMO/workflow/constants.py:23 MaRDMO/templates/MaRDMO/preview_workflow.html:93
 msgid "Algorithm"
 msgstr "Algorithmus"
 
-#: MaRDMO/algorithm/checks.py:36 MaRDMO/algorithm/checks.py:67 MaRDMO/algorithm/checks.py:74 MaRDMO/algorithm/constants.py:23 MaRDMO/export/success.py:28 MaRDMO/workflow/checks.py:201
+#: MaRDMO/algorithm/checks.py:36 MaRDMO/algorithm/checks.py:67 MaRDMO/algorithm/checks.py:74 MaRDMO/algorithm/constants.py:23 MaRDMO/export/success.py:28 MaRDMO/workflow/checks.py:208
 msgid "Algorithmic Task"
 msgstr "Algorithmische Aufgabe"
 
-#: MaRDMO/algorithm/checks.py:43 MaRDMO/algorithm/checks.py:94 MaRDMO/algorithm/checks.py:101 MaRDMO/algorithm/checks.py:102 MaRDMO/algorithm/checks.py:107 MaRDMO/algorithm/checks.py:112 MaRDMO/core/constants.py:50 MaRDMO/export/success.py:28 MaRDMO/workflow/checks.py:209 MaRDMO/workflow/checks.py:227 MaRDMO/workflow/checks.py:235 MaRDMO/workflow/checks.py:236 MaRDMO/workflow/checks.py:239 MaRDMO/workflow/constants.py:24 MaRDMO/templates/MaRDMO/preview_algorithm.html:19 MaRDMO/templates/MaRDMO/preview_algorithm.html:54 MaRDMO/templates/MaRDMO/preview_algorithm.html:72 MaRDMO/templates/MaRDMO/preview_workflow.html:109 MaRDMO/templates/MaRDMO/preview_workflow.html:117 MaRDMO/templates/MaRDMO/preview_workflow.html:135
+#: MaRDMO/algorithm/checks.py:43 MaRDMO/algorithm/checks.py:94 MaRDMO/algorithm/checks.py:101 MaRDMO/algorithm/checks.py:102 MaRDMO/algorithm/checks.py:107 MaRDMO/algorithm/checks.py:112 MaRDMO/core/constants.py:50 MaRDMO/export/success.py:28 MaRDMO/workflow/checks.py:216 MaRDMO/workflow/checks.py:234 MaRDMO/workflow/checks.py:242 MaRDMO/workflow/checks.py:243 MaRDMO/workflow/checks.py:246 MaRDMO/workflow/constants.py:24 MaRDMO/templates/MaRDMO/preview_algorithm.html:19 MaRDMO/templates/MaRDMO/preview_algorithm.html:54 MaRDMO/templates/MaRDMO/preview_algorithm.html:72 MaRDMO/templates/MaRDMO/preview_workflow.html:109 MaRDMO/templates/MaRDMO/preview_workflow.html:117 MaRDMO/templates/MaRDMO/preview_workflow.html:135
 msgid "Software"
 msgstr "Software"
 
@@ -24,15 +24,15 @@ msgstr "Software"
 msgid "Benchmark"
 msgstr "Benchmark"
 
-#: MaRDMO/algorithm/checks.py:108 MaRDMO/export/success.py:31 MaRDMO/workflow/checks.py:228
+#: MaRDMO/algorithm/checks.py:108 MaRDMO/export/success.py:31 MaRDMO/workflow/checks.py:235
 msgid "Programming Language"
 msgstr "Programmiersprache"
 
-#: MaRDMO/algorithm/checks.py:112 MaRDMO/algorithm/checks.py:129 MaRDMO/model/checks.py:292 MaRDMO/workflow/checks.py:239
+#: MaRDMO/algorithm/checks.py:112 MaRDMO/algorithm/checks.py:129 MaRDMO/model/checks.py:271 MaRDMO/workflow/checks.py:246
 msgid "Missing Reference"
 msgstr "Referenz fehlt"
 
-#: MaRDMO/algorithm/checks.py:169 MaRDMO/algorithm/checks.py:177 MaRDMO/algorithm/checks.py:182 MaRDMO/core/constants.py:52 MaRDMO/export/checks.py:604 MaRDMO/export/checks.py:616 MaRDMO/export/checks.py:626 MaRDMO/export/checks.py:639 MaRDMO/export/success.py:31 MaRDMO/model/checks.py:516 MaRDMO/workflow/checks.py:387 MaRDMO/workflow/checks.py:395 MaRDMO/workflow/checks.py:403 MaRDMO/workflow/checks.py:408 MaRDMO/workflow/constants.py:27
+#: MaRDMO/algorithm/checks.py:169 MaRDMO/algorithm/checks.py:177 MaRDMO/algorithm/checks.py:182 MaRDMO/core/constants.py:52 MaRDMO/export/checks.py:683 MaRDMO/export/checks.py:695 MaRDMO/export/checks.py:705 MaRDMO/export/checks.py:718 MaRDMO/export/success.py:31 MaRDMO/model/checks.py:478 MaRDMO/workflow/checks.py:396 MaRDMO/workflow/checks.py:404 MaRDMO/workflow/checks.py:412 MaRDMO/workflow/checks.py:417 MaRDMO/workflow/constants.py:27
 msgid "Publication"
 msgstr "Publikation"
 
@@ -254,175 +254,175 @@ msgstr "Geben Sie die Größe als Zahl ein (z. B. 12 oder 1.5)."
 msgid "Archival year must be a 4-digit year (e.g. 2030)."
 msgstr "Das Archivierungsjahr muss eine vierstellige Jahreszahl sein (z. B. 2030)."
 
-#: MaRDMO/core/constants.py:44 MaRDMO/export/success.py:27 MaRDMO/model/checks.py:162 MaRDMO/model/checks.py:169 MaRDMO/model/checks.py:176 MaRDMO/model/checks.py:182 MaRDMO/model/checks.py:194 MaRDMO/model/checks.py:202 MaRDMO/search/worker.py:138
+#: MaRDMO/core/constants.py:44 MaRDMO/export/success.py:27 MaRDMO/model/checks.py:175 MaRDMO/model/checks.py:182 MaRDMO/model/checks.py:189 MaRDMO/model/checks.py:195 MaRDMO/model/checks.py:199 MaRDMO/search/worker.py:138
 msgid "Mathematical Model"
 msgstr "Mathematisches Modell"
 
-#: MaRDMO/core/constants.py:45 MaRDMO/export/success.py:27 MaRDMO/model/checks.py:170 MaRDMO/model/checks.py:227 MaRDMO/model/checks.py:233 MaRDMO/model/checks.py:245 MaRDMO/model/checks.py:253 MaRDMO/model/checks.py:264
+#: MaRDMO/core/constants.py:45 MaRDMO/export/success.py:27 MaRDMO/model/checks.py:183 MaRDMO/model/checks.py:220 MaRDMO/model/checks.py:226 MaRDMO/model/checks.py:230 MaRDMO/model/checks.py:240
 msgid "Computational Task"
 msgstr "Berechnungsaufgabe"
 
-#: MaRDMO/core/constants.py:46 MaRDMO/export/success.py:27 MaRDMO/model/checks.py:183 MaRDMO/model/checks.py:234 MaRDMO/model/checks.py:287 MaRDMO/model/checks.py:292 MaRDMO/model/checks.py:299 MaRDMO/model/checks.py:307 MaRDMO/model/checks.py:315 MaRDMO/model/checks.py:316 MaRDMO/model/checks.py:319 MaRDMO/model/checks.py:324 MaRDMO/model/checks.py:326 MaRDMO/model/checks.py:327 MaRDMO/model/checks.py:328
+#: MaRDMO/core/constants.py:46 MaRDMO/export/success.py:27 MaRDMO/model/checks.py:196 MaRDMO/model/checks.py:227 MaRDMO/model/checks.py:264 MaRDMO/model/checks.py:266 MaRDMO/model/checks.py:271 MaRDMO/model/checks.py:275 MaRDMO/model/checks.py:276 MaRDMO/model/checks.py:279 MaRDMO/model/checks.py:282 MaRDMO/model/checks.py:284 MaRDMO/model/checks.py:285 MaRDMO/model/checks.py:286
 msgid "Formula"
 msgstr "Formel"
 
-#: MaRDMO/core/constants.py:47 MaRDMO/model/checks.py:347 MaRDMO/model/checks.py:352 MaRDMO/model/checks.py:354 MaRDMO/model/checks.py:358 MaRDMO/model/checks.py:360 MaRDMO/model/checks.py:364 MaRDMO/model/checks.py:371 MaRDMO/model/checks.py:376 MaRDMO/model/checks.py:379 MaRDMO/model/checks.py:383 MaRDMO/model/checks.py:386 MaRDMO/model/checks.py:388 MaRDMO/model/checks.py:389 MaRDMO/model/checks.py:390
+#: MaRDMO/core/constants.py:47 MaRDMO/model/checks.py:305 MaRDMO/model/checks.py:310 MaRDMO/model/checks.py:312 MaRDMO/model/checks.py:316 MaRDMO/model/checks.py:318 MaRDMO/model/checks.py:322 MaRDMO/model/checks.py:329 MaRDMO/model/checks.py:334 MaRDMO/model/checks.py:337 MaRDMO/model/checks.py:341 MaRDMO/model/checks.py:344 MaRDMO/model/checks.py:347 MaRDMO/model/checks.py:349 MaRDMO/model/checks.py:350 MaRDMO/model/checks.py:359
 msgid "Quantity [Kind]"
 msgstr "Quantität [-sart]"
 
-#: MaRDMO/core/constants.py:48 MaRDMO/export/success.py:30 MaRDMO/model/checks.py:445 MaRDMO/model/checks.py:467 MaRDMO/workflow/checks.py:113
+#: MaRDMO/core/constants.py:48 MaRDMO/export/success.py:30 MaRDMO/model/checks.py:407 MaRDMO/model/checks.py:429 MaRDMO/workflow/checks.py:115
 msgid "Academic Discipline"
 msgstr "Akademische Disziplin"
 
-#: MaRDMO/export/checks.py:52
+#: MaRDMO/export/checks.py:58
 msgid "Made with MaRDMO before 0.8.0, not supported (enter it in a new project)"
 msgstr "Mit MaRDMO vor 0.8.0 erstellt, nicht unterstützt (bitte in einem neuen Projekt erfassen)"
 
-#: MaRDMO/export/checks.py:80 MaRDMO/templates/MaRDMO/preview_algorithm.html:63 MaRDMO/templates/MaRDMO/preview_workflow.html:126
+#: MaRDMO/export/checks.py:114 MaRDMO/templates/MaRDMO/preview_algorithm.html:63 MaRDMO/templates/MaRDMO/preview_workflow.html:126
 msgid "swMATH ID"
 msgstr "swMATH-ID"
 
-#: MaRDMO/export/checks.py:81 MaRDMO/export/checks.py:87
+#: MaRDMO/export/checks.py:115 MaRDMO/export/checks.py:121
 msgid "Description URL"
 msgstr "Beschreibungs-URL"
 
-#: MaRDMO/export/checks.py:82 MaRDMO/export/checks.py:88
+#: MaRDMO/export/checks.py:116 MaRDMO/export/checks.py:122
 msgid "Repository URL"
 msgstr "Repository-URL"
 
-#: MaRDMO/export/checks.py:86 MaRDMO/templates/MaRDMO/preview_algorithm.html:92
+#: MaRDMO/export/checks.py:120 MaRDMO/templates/MaRDMO/preview_algorithm.html:92
 msgid "MORwiki ID"
 msgstr "MORwiki-ID"
 
-#: MaRDMO/export/checks.py:126
+#: MaRDMO/export/checks.py:160
 msgid "No citation found for the {identifier} {value}: {sources} did not answer. Open the preview again later"
 msgstr "Keine Zitation zur {identifier} {value} gefunden: keine Antwort von {sources}. Öffnen Sie die Vorschau später erneut"
 
-#: MaRDMO/export/checks.py:130
+#: MaRDMO/export/checks.py:164
 msgid "No source knows the {identifier} {value}: check the {identifier}"
 msgstr "Keine Quelle kennt die {identifier} {value}: prüfen Sie die {identifier}"
 
-#: MaRDMO/export/checks.py:132
+#: MaRDMO/export/checks.py:166
 msgid "No citation found for the {identifier} {value}: check the {identifier}, or open the preview again later"
 msgstr "Keine Zitation zur {identifier} {value} gefunden: prüfen Sie die {identifier}, oder öffnen Sie die Vorschau später erneut"
 
-#: MaRDMO/export/checks.py:254 MaRDMO/export/checks.py:408 MaRDMO/workflow/checks.py:76
+#: MaRDMO/export/checks.py:328 MaRDMO/export/checks.py:482 MaRDMO/workflow/checks.py:78
 msgid "Missing {item}"
 msgstr "{item} fehlt"
 
-#: MaRDMO/export/checks.py:260 MaRDMO/export/checks.py:282 MaRDMO/export/checks.py:435
+#: MaRDMO/export/checks.py:334 MaRDMO/export/checks.py:356 MaRDMO/export/checks.py:509
 msgid "Selected {item} not found in {item} Section"
 msgstr "{item}: ausgewählter Eintrag nicht im Abschnitt {item} gefunden"
 
-#: MaRDMO/export/checks.py:306
+#: MaRDMO/export/checks.py:380
 msgid "(unnamed)"
 msgstr "(ohne Namen)"
 
-#: MaRDMO/export/checks.py:310
+#: MaRDMO/export/checks.py:384
 msgid "Missing {item} Name ({label})"
 msgstr "{item}: Name fehlt ({label})"
 
-#: MaRDMO/export/checks.py:316
+#: MaRDMO/export/checks.py:390
 msgid "Missing {item} Short Description"
 msgstr "{item}: Kurzbeschreibung fehlt"
 
-#: MaRDMO/export/checks.py:317
+#: MaRDMO/export/checks.py:391
 msgid "{item} Short Description Too Long"
 msgstr "{item}: Kurzbeschreibung zu lang"
 
-#: MaRDMO/export/checks.py:318
+#: MaRDMO/export/checks.py:392
 msgid "Equal {item} Name and Short Description Forbidden"
 msgstr "{item}: Name und Kurzbeschreibung dürfen nicht gleich sein"
 
-#: MaRDMO/export/checks.py:342
+#: MaRDMO/export/checks.py:416
 msgid "{label} selected, but no {noun} provided!"
 msgstr "{label} ausgewählt, aber keine {noun} angegeben!"
 
-#: MaRDMO/export/checks.py:354
+#: MaRDMO/export/checks.py:428
 msgid "Invalid {label}: {problem}"
 msgstr "Ungültige Angabe {label}: {problem}"
 
-#: MaRDMO/export/checks.py:374
+#: MaRDMO/export/checks.py:448
 msgid "Value"
 msgstr "Wert"
 
-#: MaRDMO/export/checks.py:375 MaRDMO/export/checks.py:378 MaRDMO/export/checks.py:382 MaRDMO/export/success.py:29 MaRDMO/workflow/checks.py:52 MaRDMO/workflow/checks.py:96 MaRDMO/workflow/checks.py:103 MaRDMO/workflow/checks.py:107 MaRDMO/workflow/checks.py:112 MaRDMO/workflow/checks.py:120 MaRDMO/workflow/checks.py:123 MaRDMO/workflow/checks.py:128 MaRDMO/workflow/checks.py:132 MaRDMO/workflow/checks.py:137 MaRDMO/workflow/checks.py:141 MaRDMO/workflow/checks.py:146 MaRDMO/workflow/checks.py:157 MaRDMO/workflow/checks.py:164 MaRDMO/workflow/checks.py:170 MaRDMO/workflow/checks.py:172 MaRDMO/workflow/checks.py:174 MaRDMO/workflow/constants.py:22 MaRDMO/templates/MaRDMO/preview_workflow.html:56
+#: MaRDMO/export/checks.py:449 MaRDMO/export/checks.py:452 MaRDMO/export/checks.py:456 MaRDMO/export/success.py:29 MaRDMO/workflow/checks.py:52 MaRDMO/workflow/checks.py:98 MaRDMO/workflow/checks.py:105 MaRDMO/workflow/checks.py:109 MaRDMO/workflow/checks.py:114 MaRDMO/workflow/checks.py:122 MaRDMO/workflow/checks.py:126 MaRDMO/workflow/checks.py:131 MaRDMO/workflow/checks.py:135 MaRDMO/workflow/checks.py:140 MaRDMO/workflow/checks.py:144 MaRDMO/workflow/checks.py:149 MaRDMO/workflow/checks.py:161 MaRDMO/workflow/checks.py:168 MaRDMO/workflow/checks.py:174 MaRDMO/workflow/checks.py:177 MaRDMO/workflow/checks.py:180 MaRDMO/workflow/constants.py:22 MaRDMO/templates/MaRDMO/preview_workflow.html:56
 msgid "Process Step"
 msgstr "Prozessschritt"
 
-#: MaRDMO/export/checks.py:376
+#: MaRDMO/export/checks.py:450
 msgid "Missing {item} {label}"
 msgstr "{item}: {label} fehlt"
 
-#: MaRDMO/export/checks.py:379
+#: MaRDMO/export/checks.py:453
 msgid "Invalid {item} URL: {problem}"
 msgstr "{item}: ungültige URL: {problem}"
 
-#: MaRDMO/export/checks.py:383
+#: MaRDMO/export/checks.py:457
 msgid "Invalid {item} DOI: {problem}"
 msgstr "{item}: ungültige DOI: {problem}"
 
-#: MaRDMO/export/checks.py:415
+#: MaRDMO/export/checks.py:489
 msgid "Missing Relation Type ({item})"
 msgstr "Beziehungstyp fehlt ({item})"
 
-#: MaRDMO/export/checks.py:425
+#: MaRDMO/export/checks.py:499
 msgid "Missing Object Item ({item})"
 msgstr "Objekt der Beziehung fehlt ({item})"
 
-#: MaRDMO/export/checks.py:468
+#: MaRDMO/export/checks.py:542
 msgid "Same Item as Page {tab} (delete one of them)"
 msgstr "Dasselbe Item wie Seite {tab} (löschen Sie eine der beiden)"
 
-#: MaRDMO/export/checks.py:481
+#: MaRDMO/export/checks.py:555
 msgid "Same Publication as Page {tab} (delete one of them)"
 msgstr "Dieselbe Publikation wie Seite {tab} (löschen Sie eine der beiden)"
 
-#: MaRDMO/export/checks.py:490
+#: MaRDMO/export/checks.py:564
 msgid "Same Name and Short Description as Page {tab}"
 msgstr "Gleicher Name und gleiche Kurzbeschreibung wie Seite {tab}"
 
-#: MaRDMO/export/checks.py:499
+#: MaRDMO/export/checks.py:573
 msgid "Missing ID"
 msgstr "ID fehlt"
 
-#: MaRDMO/export/checks.py:519
+#: MaRDMO/export/checks.py:593
 msgid "Missing Name"
 msgstr "Name fehlt"
 
-#: MaRDMO/export/checks.py:523
+#: MaRDMO/export/checks.py:597
 msgid "Missing Short Description"
 msgstr "Kurzbeschreibung fehlt"
 
-#: MaRDMO/export/checks.py:524
+#: MaRDMO/export/checks.py:598
 msgid "Short Description Too Long"
 msgstr "Kurzbeschreibung zu lang"
 
-#: MaRDMO/export/checks.py:525
+#: MaRDMO/export/checks.py:599
 msgid "Equal Name and Short Description Forbidden"
 msgstr "Name und Kurzbeschreibung dürfen nicht gleich sein"
 
-#: MaRDMO/export/checks.py:546 MaRDMO/templates/MaRDMO/partials/_detailed_description.html:3
+#: MaRDMO/export/checks.py:620 MaRDMO/templates/MaRDMO/partials/_detailed_description.html:3
 msgid "Detailed Description"
 msgstr "Detaillierte Beschreibung"
 
-#: MaRDMO/export/checks.py:549 MaRDMO/templates/MaRDMO/partials/_doc_entries.html:5 MaRDMO/templates/MaRDMO/preview_model_basics.html:79
+#: MaRDMO/export/checks.py:623 MaRDMO/templates/MaRDMO/partials/_doc_entries.html:5 MaRDMO/templates/MaRDMO/preview_model_basics.html:79
 msgid "Reference"
 msgstr "Referenz"
 
-#: MaRDMO/export/checks.py:560
+#: MaRDMO/export/checks.py:634
 msgid "Line Breaks Not Allowed in {field}"
 msgstr "Zeilenumbrüche sind in {field} nicht erlaubt"
 
-#: MaRDMO/export/checks.py:606
+#: MaRDMO/export/checks.py:685
 msgid "Missing Publication Identifier (DOI, arXiv ID or zbMATH number)"
 msgstr "Identifikator der Publikation fehlt (DOI, arXiv-ID oder zbMATH-Nummer)"
 
-#: MaRDMO/export/checks.py:617
+#: MaRDMO/export/checks.py:696
 msgid "Invalid Publication {identifier}: {problem}"
 msgstr "Ungültige {identifier} der Publikation: {problem}"
 
-#: MaRDMO/export/checks.py:641
+#: MaRDMO/export/checks.py:720
 msgid "Not a publication: {source} has it as \"{kind}\". Document software and data sets on their own pages, or remove this publication"
 msgstr "Keine Publikation: {source} führt sie als „{kind}“. Dokumentieren Sie Software und Datensätze auf eigenen Seiten, oder entfernen Sie diese Publikation"
 
@@ -639,11 +639,11 @@ msgstr "Folgende Punkte haben den Export verhindert:"
 msgid "{section} (Page {tab}): {message}"
 msgstr "{section} (Seite {tab}): {message}"
 
-#: MaRDMO/export/success.py:27 MaRDMO/model/checks.py:163 MaRDMO/model/checks.py:436 MaRDMO/model/checks.py:444 MaRDMO/model/constants.py:73
+#: MaRDMO/export/success.py:27 MaRDMO/model/checks.py:176 MaRDMO/model/checks.py:398 MaRDMO/model/checks.py:406 MaRDMO/model/constants.py:73
 msgid "Research Problem"
 msgstr "Forschungsproblem"
 
-#: MaRDMO/export/success.py:28 MaRDMO/model/checks.py:265 MaRDMO/model/checks.py:397 MaRDMO/model/checks.py:403 MaRDMO/model/checks.py:410 MaRDMO/model/checks.py:416 MaRDMO/templates/MaRDMO/partials/_in_defining_formula.html:15 MaRDMO/data/mathmoddb.json
+#: MaRDMO/export/success.py:28 MaRDMO/model/checks.py:241 MaRDMO/model/checks.py:357 MaRDMO/model/checks.py:365 MaRDMO/model/checks.py:372 MaRDMO/model/checks.py:378 MaRDMO/templates/MaRDMO/partials/_in_defining_formula.html:15 MaRDMO/data/mathmoddb.json
 msgid "Quantity"
 msgstr "Quantität"
 
@@ -651,7 +651,7 @@ msgstr "Quantität"
 msgid "Workflow"
 msgstr "Workflow"
 
-#: MaRDMO/export/success.py:29 MaRDMO/workflow/checks.py:259 MaRDMO/workflow/checks.py:261 MaRDMO/workflow/checks.py:266 MaRDMO/workflow/checks.py:271 MaRDMO/workflow/checks.py:278 MaRDMO/workflow/checks.py:280 MaRDMO/workflow/checks.py:282 MaRDMO/workflow/checks.py:286 MaRDMO/workflow/checks.py:288 MaRDMO/workflow/constants.py:25 MaRDMO/templates/MaRDMO/preview_workflow.html:143
+#: MaRDMO/export/success.py:29 MaRDMO/workflow/checks.py:266 MaRDMO/workflow/checks.py:268 MaRDMO/workflow/checks.py:273 MaRDMO/workflow/checks.py:278 MaRDMO/workflow/checks.py:285 MaRDMO/workflow/checks.py:287 MaRDMO/workflow/checks.py:290 MaRDMO/workflow/checks.py:294 MaRDMO/workflow/checks.py:297 MaRDMO/workflow/constants.py:25 MaRDMO/templates/MaRDMO/preview_workflow.html:143
 msgid "Hardware"
 msgstr "Hardware"
 
@@ -807,91 +807,95 @@ msgstr "Ungültiges Symbol \"{symbol}\": vom MaRDI Portal abgelehnt ({problem})"
 msgid "Symbol \"{symbol}\" {problem}"
 msgstr "Symbol \"{symbol}\" {problem}"
 
-#: MaRDMO/model/checks.py:138
-msgid "Inconsistent Properties ({a} and {b})"
-msgstr "Widersprüchliche Eigenschaften ({a} und {b})"
-
-#: MaRDMO/model/checks.py:194
-msgid "Missing Assumption (Mathematical Model Specialization)"
-msgstr "Annahme fehlt (Spezialisierung des mathematischen Modells)"
-
-#: MaRDMO/model/checks.py:204 MaRDMO/model/checks.py:255 MaRDMO/model/checks.py:309
+#: MaRDMO/model/checks.py:114
 msgid "Selected Formula not found in Section"
 msgstr "Ausgewählte Formel nicht im Abschnitt gefunden"
 
-#: MaRDMO/model/checks.py:245
-msgid "Missing Assumption (Computational Task Specialization)"
-msgstr "Annahme fehlt (Spezialisierung der Berechnungsaufgabe)"
+#: MaRDMO/model/checks.py:151
+msgid "Inconsistent Properties ({a} and {b})"
+msgstr "Widersprüchliche Eigenschaften ({a} und {b})"
 
-#: MaRDMO/model/checks.py:299
-msgid "Missing Assumption (Formula Specialization)"
-msgstr "Annahme fehlt (Spezialisierung der Formel)"
+#: MaRDMO/model/checks.py:200
+msgid "Missing Assumption (Mathematical Model Approximation)"
+msgstr "Annahme fehlt (Approximation des mathematischen Modells)"
 
-#: MaRDMO/model/checks.py:315
+#: MaRDMO/model/checks.py:231
+msgid "Missing Assumption (Computational Task Approximation)"
+msgstr "Annahme fehlt (Approximation der Berechnungsaufgabe)"
+
+#: MaRDMO/model/checks.py:267
+msgid "Missing Assumption (Formula Approximation)"
+msgstr "Annahme fehlt (Approximation der Formel)"
+
+#: MaRDMO/model/checks.py:275
 msgid "Missing Formula Formula"
 msgstr "Formel der Formel fehlt"
 
-#: MaRDMO/model/checks.py:319
+#: MaRDMO/model/checks.py:279
 msgid "Missing Formula Element Information"
 msgstr "Angaben zu den Formelsymbolen fehlen"
 
-#: MaRDMO/model/checks.py:324
+#: MaRDMO/model/checks.py:282
 msgid "Missing Formula Symbol"
 msgstr "Formelsymbol fehlt"
 
-#: MaRDMO/model/checks.py:326
+#: MaRDMO/model/checks.py:284
 msgid "Missing Formula Quantity"
 msgstr "Quantität des Formelsymbols fehlt"
 
-#: MaRDMO/model/checks.py:347
+#: MaRDMO/model/checks.py:305
 msgid "Missing Quantity [Kind] Class"
 msgstr "Klasse der Quantität [-sart] fehlt"
 
-#: MaRDMO/model/checks.py:352
+#: MaRDMO/model/checks.py:310
 msgid "QUDT Quantity Kind ID selected, but no ID provided!"
 msgstr "QUDT-Quantitätsart-ID ausgewählt, aber keine ID angegeben!"
 
-#: MaRDMO/model/checks.py:355
+#: MaRDMO/model/checks.py:313
 msgid "Invalid QUDT Quantity Kind ID format: \"{value}\""
 msgstr "Ungültiges Format der QUDT-Quantitätsart-ID: \"{value}\""
 
-#: MaRDMO/model/checks.py:358
+#: MaRDMO/model/checks.py:316
 msgid "QUDT Constant ID selected, but no ID provided!"
 msgstr "QUDT-Konstanten-ID ausgewählt, aber keine ID angegeben!"
 
-#: MaRDMO/model/checks.py:361
+#: MaRDMO/model/checks.py:319
 msgid "Invalid QUDT Constant ID format: \"{value}\""
 msgstr "Ungültiges Format der QUDT-Konstanten-ID: \"{value}\""
 
-#: MaRDMO/model/checks.py:365
+#: MaRDMO/model/checks.py:323
 msgid "QUDT Quantity Kind ID limited to Quantity Kinds!"
 msgstr "Die QUDT-Quantitätsart-ID gibt es nur für Quantitätsarten!"
 
-#: MaRDMO/model/checks.py:372
+#: MaRDMO/model/checks.py:330
 msgid "QUDT Constant ID limited to Quantities!"
 msgstr "Die QUDT-Konstanten-ID gibt es nur für Quantitäten!"
 
-#: MaRDMO/model/checks.py:380
+#: MaRDMO/model/checks.py:338
 msgid "Inconsistent Quantity Definition (missing \\equiv)"
 msgstr "Widersprüchliche Definition der Quantität (\\equiv fehlt)"
 
-#: MaRDMO/model/checks.py:383
+#: MaRDMO/model/checks.py:341
 msgid "Missing Quantity Definition Element Information"
 msgstr "Angaben zu den Symbolen der Quantitätsdefinition fehlen"
 
-#: MaRDMO/model/checks.py:386
+#: MaRDMO/model/checks.py:344
 msgid "Missing Quantity Definition Symbol"
 msgstr "Symbol der Quantitätsdefinition fehlt"
 
-#: MaRDMO/model/checks.py:388
+#: MaRDMO/model/checks.py:347
 msgid "Missing Quantity Definition Quantity"
 msgstr "Quantität eines Symbols der Quantitätsdefinition fehlt"
 
-#: MaRDMO/model/checks.py:496
+#: MaRDMO/model/checks.py:360
+msgid "Missing Assumption (Quantity Approximation)"
+msgstr "Annahme fehlt (Approximation der Quantität)"
+
+#: MaRDMO/model/checks.py:458
 msgid "The TeX check of the MaRDI Portal did not answer for some formulas."
 msgstr "Die TeX-Prüfung des MaRDI Portals hat für einige Formeln nicht geantwortet."
 
-#: MaRDMO/model/checks.py:517
+#: MaRDMO/model/checks.py:479
 msgid "Mathematical Model Entity"
 msgstr "Entität des mathematischen Modells"
 
@@ -907,7 +911,7 @@ msgstr "Keine Symboltabelle definiert {symbols}: wenn sie für Quantitäten steh
 msgid "Inconsistent properties: {a} and {b} cannot both be selected."
 msgstr "Widersprüchliche Eigenschaften: {a} und {b} können nicht beide ausgewählt werden."
 
-#: MaRDMO/search/worker.py:127 MaRDMO/workflow/checks.py:45 MaRDMO/workflow/checks.py:51 MaRDMO/workflow/checks.py:58 MaRDMO/workflow/checks.py:63 MaRDMO/workflow/checks.py:65 MaRDMO/workflow/checks.py:76 MaRDMO/workflow/constants.py:21 MaRDMO/templates/MaRDMO/preview_workflow.html:3
+#: MaRDMO/search/worker.py:127 MaRDMO/workflow/checks.py:45 MaRDMO/workflow/checks.py:51 MaRDMO/workflow/checks.py:58 MaRDMO/workflow/checks.py:63 MaRDMO/workflow/checks.py:66 MaRDMO/workflow/checks.py:78 MaRDMO/workflow/constants.py:21 MaRDMO/templates/MaRDMO/preview_workflow.html:3
 msgid "Interdisciplinary Workflow"
 msgstr "Interdisziplinärer Workflow"
 
@@ -1041,15 +1045,15 @@ msgstr "Das Label des Portal-Items konnte nicht abgefragt werden; bitte versuche
 msgid "Procedure"
 msgstr "Vorgehen"
 
-#: MaRDMO/workflow/checks.py:20 MaRDMO/workflow/checks.py:68 MaRDMO/templates/MaRDMO/preview_workflow.html:30
+#: MaRDMO/workflow/checks.py:20 MaRDMO/workflow/checks.py:70 MaRDMO/templates/MaRDMO/preview_workflow.html:30
 msgid "Mathematical Reproducibility"
 msgstr "Mathematische Reproduzierbarkeit"
 
-#: MaRDMO/workflow/checks.py:21 MaRDMO/workflow/checks.py:69 MaRDMO/templates/MaRDMO/preview_workflow.html:33
+#: MaRDMO/workflow/checks.py:21 MaRDMO/workflow/checks.py:71 MaRDMO/templates/MaRDMO/preview_workflow.html:33
 msgid "Runtime Reproducibility"
 msgstr "Reproduzierbarkeit der Laufzeit"
 
-#: MaRDMO/workflow/checks.py:22 MaRDMO/workflow/checks.py:70 MaRDMO/templates/MaRDMO/preview_workflow.html:36
+#: MaRDMO/workflow/checks.py:22 MaRDMO/workflow/checks.py:72 MaRDMO/templates/MaRDMO/preview_workflow.html:36
 msgid "Reproducibility of Results"
 msgstr "Reproduzierbarkeit der Ergebnisse"
 
@@ -1069,183 +1073,183 @@ msgstr "Forschungsziel fehlt"
 msgid "Missing Computational Task"
 msgstr "Berechnungsaufgabe fehlt"
 
-#: MaRDMO/workflow/checks.py:65
+#: MaRDMO/workflow/checks.py:66
 msgid "Missing Mathematical Model"
 msgstr "Mathematisches Modell fehlt"
 
-#: MaRDMO/workflow/checks.py:71
+#: MaRDMO/workflow/checks.py:73
 msgid "Reproducibility on Original Platform"
 msgstr "Reproduzierbarkeit auf der ursprünglichen Plattform"
 
-#: MaRDMO/workflow/checks.py:72
+#: MaRDMO/workflow/checks.py:74
 msgid "Reproducibility on Other Platform"
 msgstr "Reproduzierbarkeit auf anderen Plattformen"
 
-#: MaRDMO/workflow/checks.py:97
+#: MaRDMO/workflow/checks.py:99
 msgid "Input Data Set"
 msgstr "Eingabe-Datensatz"
 
-#: MaRDMO/workflow/checks.py:104
+#: MaRDMO/workflow/checks.py:106
 msgid "Output Data Set"
 msgstr "Ausgabe-Datensatz"
 
-#: MaRDMO/workflow/checks.py:107
+#: MaRDMO/workflow/checks.py:109
 msgid "Missing Academic Discipline"
 msgstr "Akademische Disziplin fehlt"
 
-#: MaRDMO/workflow/checks.py:120
+#: MaRDMO/workflow/checks.py:122
 msgid "Missing Algorithm"
 msgstr "Algorithmus fehlt"
 
-#: MaRDMO/workflow/checks.py:124
+#: MaRDMO/workflow/checks.py:127
 msgid "Selected Algorithm not found in Algorithm Section"
 msgstr "Ausgewählter Algorithmus nicht im Abschnitt Algorithmus gefunden"
 
-#: MaRDMO/workflow/checks.py:128
+#: MaRDMO/workflow/checks.py:131
 msgid "Missing Software (Algorithm Path)"
 msgstr "Software fehlt (Algorithmus-Pfad)"
 
-#: MaRDMO/workflow/checks.py:133
+#: MaRDMO/workflow/checks.py:136
 msgid "Selected Software not found in Software Section"
 msgstr "Ausgewählte Software nicht im Abschnitt Software gefunden"
 
-#: MaRDMO/workflow/checks.py:137
+#: MaRDMO/workflow/checks.py:140
 msgid "Missing Hardware (Algorithm Path)"
 msgstr "Hardware fehlt (Algorithmus-Pfad)"
 
-#: MaRDMO/workflow/checks.py:142
+#: MaRDMO/workflow/checks.py:145
 msgid "Selected Hardware not found in Hardware Section"
 msgstr "Ausgewählte Hardware nicht im Abschnitt Hardware gefunden"
 
-#: MaRDMO/workflow/checks.py:146
+#: MaRDMO/workflow/checks.py:149
 msgid "Missing Software Requirements"
 msgstr "Software-Anforderungen fehlen"
 
-#: MaRDMO/workflow/checks.py:150
+#: MaRDMO/workflow/checks.py:154
 msgid "Software Requirements"
 msgstr "Software-Anforderungen"
 
-#: MaRDMO/workflow/checks.py:158
+#: MaRDMO/workflow/checks.py:162
 msgid "Method"
 msgstr "Methode"
 
-#: MaRDMO/workflow/checks.py:165
+#: MaRDMO/workflow/checks.py:169
 msgid "Instrument"
 msgstr "Instrument"
 
-#: MaRDMO/workflow/checks.py:170
+#: MaRDMO/workflow/checks.py:174
 msgid "Missing Method"
 msgstr "Methode fehlt"
 
-#: MaRDMO/workflow/checks.py:172
+#: MaRDMO/workflow/checks.py:177
 msgid "Missing Instrument"
 msgstr "Instrument fehlt"
 
-#: MaRDMO/workflow/checks.py:174
+#: MaRDMO/workflow/checks.py:180
 msgid "Missing Method Protocol"
 msgstr "Methodenprotokoll fehlt"
 
-#: MaRDMO/workflow/checks.py:178
+#: MaRDMO/workflow/checks.py:185
 msgid "Method Protocol"
 msgstr "Methodenprotokoll"
 
-#: MaRDMO/workflow/checks.py:195
+#: MaRDMO/workflow/checks.py:202
 msgid "Missing Algorithmic Task"
 msgstr "Algorithmische Aufgabe fehlt"
 
-#: MaRDMO/workflow/checks.py:259
+#: MaRDMO/workflow/checks.py:266
 msgid "Missing Number of Compute Nodes"
 msgstr "Anzahl der Rechenknoten fehlt"
 
-#: MaRDMO/workflow/checks.py:262
+#: MaRDMO/workflow/checks.py:269
 msgid "Invalid Number of Compute Nodes: {problem}"
 msgstr "Ungültige Anzahl der Rechenknoten: {problem}"
 
-#: MaRDMO/workflow/checks.py:266
+#: MaRDMO/workflow/checks.py:273
 msgid "Missing CPU"
 msgstr "CPU fehlt"
 
-#: MaRDMO/workflow/checks.py:272 MaRDMO/templates/MaRDMO/preview_workflow.html:162
+#: MaRDMO/workflow/checks.py:279 MaRDMO/templates/MaRDMO/preview_workflow.html:162
 msgid "CPU"
 msgstr "CPU"
 
-#: MaRDMO/workflow/checks.py:278
+#: MaRDMO/workflow/checks.py:285
 msgid "Missing CPU Model"
 msgstr "CPU-Modell fehlt"
 
-#: MaRDMO/workflow/checks.py:280
+#: MaRDMO/workflow/checks.py:287
 msgid "Missing CPU Occurrence in Hardware"
 msgstr "Anzahl der CPU in der Hardware fehlt"
 
-#: MaRDMO/workflow/checks.py:283
+#: MaRDMO/workflow/checks.py:291
 msgid "Invalid CPU Occurrence: {problem}"
 msgstr "Ungültige Anzahl der CPU: {problem}"
 
-#: MaRDMO/workflow/checks.py:286
+#: MaRDMO/workflow/checks.py:294
 msgid "Missing Number of Processor Cores"
 msgstr "Anzahl der Prozessorkerne fehlt"
 
-#: MaRDMO/workflow/checks.py:289
+#: MaRDMO/workflow/checks.py:298
 msgid "Invalid Number of Processor Cores: {problem}"
 msgstr "Ungültige Anzahl der Prozessorkerne: {problem}"
 
-#: MaRDMO/workflow/checks.py:308 MaRDMO/workflow/checks.py:311 MaRDMO/workflow/checks.py:314 MaRDMO/workflow/checks.py:318 MaRDMO/workflow/checks.py:320 MaRDMO/workflow/checks.py:322 MaRDMO/workflow/checks.py:326 MaRDMO/workflow/checks.py:332 MaRDMO/workflow/checks.py:338 MaRDMO/workflow/checks.py:341 MaRDMO/workflow/checks.py:345 MaRDMO/workflow/constants.py:26 MaRDMO/templates/MaRDMO/preview_workflow.html:177
+#: MaRDMO/workflow/checks.py:317 MaRDMO/workflow/checks.py:320 MaRDMO/workflow/checks.py:323 MaRDMO/workflow/checks.py:327 MaRDMO/workflow/checks.py:329 MaRDMO/workflow/checks.py:331 MaRDMO/workflow/checks.py:335 MaRDMO/workflow/checks.py:341 MaRDMO/workflow/checks.py:347 MaRDMO/workflow/checks.py:350 MaRDMO/workflow/checks.py:354 MaRDMO/workflow/constants.py:26 MaRDMO/templates/MaRDMO/preview_workflow.html:177
 msgid "Data Set"
 msgstr "Datensatz"
 
-#: MaRDMO/workflow/checks.py:308
+#: MaRDMO/workflow/checks.py:317
 msgid "Missing Data Set Type"
 msgstr "Art des Datensatzes fehlt"
 
-#: MaRDMO/workflow/checks.py:311
+#: MaRDMO/workflow/checks.py:320
 msgid "Missing Data Set Proprietary"
 msgstr "Angabe, ob der Datensatz proprietär ist, fehlt"
 
-#: MaRDMO/workflow/checks.py:314
+#: MaRDMO/workflow/checks.py:323
 msgid "Missing File Format"
 msgstr "Dateiformat fehlt"
 
-#: MaRDMO/workflow/checks.py:318
+#: MaRDMO/workflow/checks.py:327
 msgid "Missing Data Size"
 msgstr "Größe des Datensatzes fehlt"
 
-#: MaRDMO/workflow/checks.py:320
+#: MaRDMO/workflow/checks.py:329
 msgid "Missing Data Size Value"
 msgstr "Wert der Größe des Datensatzes fehlt"
 
-#: MaRDMO/workflow/checks.py:322
+#: MaRDMO/workflow/checks.py:331
 msgid "Invalid Data Size Value: {problem}"
 msgstr "Ungültige Größe des Datensatzes: {problem}"
 
-#: MaRDMO/workflow/checks.py:326
+#: MaRDMO/workflow/checks.py:335
 msgid "Missing Data Set Publication Statement"
 msgstr "Angabe zur Veröffentlichung des Datensatzes fehlt"
 
-#: MaRDMO/workflow/checks.py:333
+#: MaRDMO/workflow/checks.py:342
 msgid "Invalid Publication DOI: {problem}"
 msgstr "Ungültige DOI der Publikation: {problem}"
 
-#: MaRDMO/workflow/checks.py:338
+#: MaRDMO/workflow/checks.py:347
 msgid "Missing Data Set Archival Statement"
 msgstr "Angabe zur Archivierung des Datensatzes fehlt"
 
-#: MaRDMO/workflow/checks.py:341
+#: MaRDMO/workflow/checks.py:350
 msgid "Missing Archival Year"
 msgstr "Archivierungsjahr fehlt"
 
-#: MaRDMO/workflow/checks.py:346
+#: MaRDMO/workflow/checks.py:355
 msgid "Invalid Archival Year: {problem}"
 msgstr "Ungültiges Archivierungsjahr: {problem}"
 
-#: MaRDMO/workflow/checks.py:396 MaRDMO/templates/MaRDMO/preview_workflow.html:238
+#: MaRDMO/workflow/checks.py:405 MaRDMO/templates/MaRDMO/preview_workflow.html:238
 msgid "Hardware or Software"
 msgstr "Hardware oder Software"
 
-#: MaRDMO/workflow/checks.py:404
+#: MaRDMO/workflow/checks.py:413
 msgid "Interdisciplinary Workflow, Process Step, or Data Set"
 msgstr "Interdisziplinärer Workflow, Prozessschritt oder Datensatz"
 
-#: MaRDMO/workflow/checks.py:409
+#: MaRDMO/workflow/checks.py:418
 msgid "Missing Algorithm, Hardware/Software, or Workflow Entity"
 msgstr "Algorithmus, Hardware/Software oder Workflow-Entität fehlt"
 
@@ -1582,8 +1586,8 @@ msgid "Relations to %(title)s"
 msgstr "Beziehungen: %(title)s"
 
 #: MaRDMO/templates/MaRDMO/partials/_relation_block_multiple.html:8
-msgid "assumptions (general to special)"
-msgstr "Annahmen (allgemein zu speziell)"
+msgid "assumptions"
+msgstr "Annahmen"
 
 #: MaRDMO/templates/MaRDMO/partials/_relation_block_multiple.html:14 MaRDMO/templates/MaRDMO/partials/_relation_block_single.html:6 MaRDMO/templates/MaRDMO/partials/_relation_block_single_without_section.html:6 MaRDMO/templates/MaRDMO/partials/_transferability.html:9
 msgid "NOT DOCUMENTED"

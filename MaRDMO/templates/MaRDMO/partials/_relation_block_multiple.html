@@ -2,10 +2,10 @@
 <h3 id="{{ anchor }}">{% blocktranslate trimmed %}Relations to {{ title }}{% endblocktranslate %}</h3>
 {% for relation in relations.values %}
     {% if relation.relation %}{% translate relation.relation.label %}{% else %}-{% endif %}: {% relatant relation.relatant %}
-    {# Assumptions of a specialization (general to special) #}
-    {% if relation.relation.key == 'specialized_by' or relation.relation.key == 'specializes' %}
-        {% if anchor == 'MM2MM' or anchor == 'CT2CT' or anchor == 'MF2MF' %}
-            - {% translate "assumptions (general to special)" %}:
+    {# Assumptions of an approximation (required) or a specialization (optional), #283 #}
+    {% if relation.relation.key == 'approximated_by' or relation.relation.key == 'approximates' or relation.relation.key == 'specialized_by' or relation.relation.key == 'specializes' %}
+        {% if anchor == 'MM2MM' or anchor == 'CT2CT' or anchor == 'MF2MF' or anchor == 'Q2Q' %}
+            - {% translate "assumptions" %}:
             {% for val in relation.assumption.values %}{% relatant val %}{% if not forloop.last %}, {% endif %}{% empty %}-{% endfor %}
         {% endif %}
     {% endif %}

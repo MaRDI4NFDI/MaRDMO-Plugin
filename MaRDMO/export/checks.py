@@ -640,18 +640,12 @@ class ChecksBase:
             mapping.get(key = url_1)["url"],
         }
 
-    def _specializations(self, relations):
-        '''The rows of *relations* whose relation type is "specializes" or "specialized by".
-
-        A row without relation type is none of them; ``_check_flexible``
-        reports it as "Missing Relation Type".
-        '''
-        pair = self._pairs(self.mathmoddb, 'specializes', 'specialized_by')
-        return [row for row in relations.values() if (row.get('relation') or {}).get('url') in pair]
-
     def _without_assumption(self, relations):
-        '''The rows of *relations* (``{"set|collection": row}``) that need an assumption and have none.'''
-        pair = self._pairs(self.mathmoddb, 'specializes', 'specialized_by')
+        '''The rows of *relations* (``{"set|collection": row}``) that need an assumption and have none.
+
+        Approximations (#283); a row without relation type is none, ``_check_flexible`` reports it.
+        '''
+        pair = self._pairs(self.mathmoddb, 'approximates', 'approximated_by')
         return {row_of(key) for key, row in relations.items()
                 if (row.get('relation') or {}).get('url') in pair and not row.get('assumption')}
 

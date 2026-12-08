@@ -439,7 +439,7 @@ preview_relations = [
         "relation": "Q2Q",
         "old_name": "QRelatant-Q",
         "new_name": "RelationQQ",
-        "assumption": False,
+        "assumption": True,
     },
     {
         "from_idx": "quantity",
@@ -508,6 +508,7 @@ preview_map_general = [
     ('model', 'formulation', 'assumption', 'assumptionMapped'),
     ('task', 'formulation', 'assumption', 'assumptionMapped'),
     ('formulation', 'formulation', 'assumption', 'assumptionMapped'),
+    ('quantity', 'formulation', 'assumption', 'assumptionMapped'),
 ]
 
 preview_map_quantity = [
