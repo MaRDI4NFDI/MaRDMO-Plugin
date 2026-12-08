@@ -1,9 +1,10 @@
-'''The statements of the payload against those on the MaRDI Portal.
+'''The statements of the payload against each other and against those on the MaRDI Portal.
 
-Which statements the portal has already (:func:`exists_in_claims`), which
-only add qualifiers to one of them (:func:`merge_qualifiers`), and which
-symbols stand for another quantity there (:func:`check_symbols`).  The
-claims of the portal items are fetched by :func:`fetch_claims`.
+Each statement once (:func:`merge_identical`); which statements the portal
+has already (:func:`exists_in_claims`), which only add qualifiers to one of
+them (:func:`merge_qualifiers`), and which symbols stand for another
+quantity there (:func:`check_symbols`).  The claims of the portal items are
+fetched by :func:`fetch_claims`.
 '''
 import json
 import logging
@@ -102,6 +103,72 @@ def resolve_item_reference(dictionary, value):
 def meaning_qualifiers(properties):
     '''Property IDs (of *properties*, ``{name: PID}``) of the qualifiers that give a statement its meaning.'''
     return {properties[name] for name in MEANING_QUALIFIERS if name in properties}
+
+
+def merge_identical(dictionary, properties):
+    '''Write every statement of the export once (#284).
+
+    The same statement can come from several places: a relation entered on
+    both pages ("A specialized by B" on A, "B specializes A" on B), the same
+    relation twice on a page, a new item reached from two places, the same
+    value from two rows.  Statements of one item with the same property,
+    value and meaning qualifiers (role, symbol represents, platform, see
+    :data:`MEANING_QUALIFIERS`) are one statement: the first keeps its place
+    and gets the other qualifiers of the others (e.g. both assumptions of an
+    approximation entered with another one on each page), each once.  This
+    holds for the statements of new items and for the RELATION entries of
+    existing ones; the later RELATION entries are removed.  Statements with
+    another meaning stay apart, as on the portal (:func:`merge_qualifiers`).
+
+    Args:
+        dictionary: The payload dictionary, before :meth:`~MaRDMO.export.payload.GeneratePayload.order_items`.
+        properties: ``{name: PID}`` of the portal.
+    '''
+    meaning = meaning_qualifiers(properties)
+
+    def identity(prop_id, data_type, value, qualifiers):
+        return (prop_id, data_type, json.dumps(value, sort_keys=True),
+                frozenset(json.dumps(q, sort_keys=True) for q in qualifiers if q['property']['id'] in meaning))
+
+    def joined(kept, qualifiers):
+        '''*kept* and the qualifiers of *qualifiers* it lacks, as a new list (lists may be shared).'''
+        result, seen = list(kept), {json.dumps(q, sort_keys=True) for q in kept}
+        for qualifier in qualifiers:
+            text = json.dumps(qualifier, sort_keys=True)
+            if text not in seen:
+                seen.add(text)
+                result.append(qualifier)
+        return result
+
+    for key, entry in dictionary.items():
+        if not key.startswith('Item') or not entry.get('statements'):
+            continue
+        kept, index = [], {}
+        for statement in entry['statements']:
+            qualifiers = statement[3] if len(statement) > 3 else []
+            same = identity(statement[0], statement[1], statement[2], qualifiers)
+            if same not in index:
+                index[same] = len(kept)
+                kept.append(list(statement))
+            elif qualifiers:
+                first = kept[index[same]]
+                merged = joined(first[3] if len(first) > 3 else [], qualifiers)
+                first[3:] = [merged]
+        entry['statements'] = kept
+
+    index = {}
+    for key in [key for key in dictionary if key.startswith('RELATION')]:
+        entry = dictionary[key]
+        statement = entry['payload']['statement']
+        same = (entry['url'],) + identity(statement['property']['id'], statement['property']['data_type'],
+                                          statement['value']['content'], statement.get('qualifiers', []))
+        if same not in index:
+            index[same] = key
+            continue
+        first = dictionary[index[same]]['payload']['statement']
+        if statement.get('qualifiers'):
+            first['qualifiers'] = joined(first.get('qualifiers', []), statement['qualifiers'])
+        del dictionary[key]
 
 
 def exists_in_claims(dictionary, entry, claims):

@@ -343,26 +343,6 @@
          "id": "P342"
         },
         "value": {
-         "content": "Item0000000006",
-         "type": "value"
-        }
-       },
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P342"
-        },
-        "value": {
-         "content": "Item0000000006",
-         "type": "value"
-        }
-       },
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P342"
-        },
-        "value": {
          "content": "Item0000000099",
          "type": "value"
         }
@@ -394,18 +374,6 @@
      "P114",
      "wikibase-item",
      "Item0000000098",
-     []
-    ],
-    [
-     "P342",
-     "wikibase-item",
-     "Item0000000006",
-     []
-    ],
-    [
-     "P342",
-     "wikibase-item",
-     "Item0000000006",
      []
     ],
     [
@@ -777,6 +745,18 @@
          "type": "value"
         }
        }
+      ],
+      "P342": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P342"
+        },
+        "value": {
+         "content": "Item0000000009",
+         "type": "value"
+        }
+       }
       ]
      }
     }
@@ -804,6 +784,12 @@
      "P114",
      "wikibase-item",
      "Item0000000098",
+     []
+    ],
+    [
+     "P342",
+     "wikibase-item",
+     "Item0000000009",
      []
     ],
     [
@@ -10511,16 +10497,6 @@
          "id": "P1750"
         },
         "value": {
-         "content": "Item0000000002",
-         "type": "value"
-        }
-       },
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1750"
-        },
-        "value": {
          "content": "Item0000000033",
          "type": "value"
         }
@@ -10574,12 +10550,6 @@
      "P930",
      "wikibase-item",
      "Item0000000032",
-     []
-    ],
-    [
-     "P1750",
-     "wikibase-item",
-     "Item0000000002",
      []
     ],
     [
@@ -12222,12 +12192,12 @@
      },
      "qualifiers": [],
      "value": {
-      "content": "Item0000000009",
+      "content": "Item0000000006",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000006/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000002/statements"
   },
   "RELATION16": {
    "exists": "false",

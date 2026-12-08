@@ -26,7 +26,8 @@ local Wikibase, and exporting that project posts nothing either
 the portal.  What a user adds to it (``tests/e2e/additions.py``: new items,
 relations between existing ones, an alias, a publication by its DOI) is
 exactly what the export posts, by name; afterwards, and selected again once
-more, nothing.  Wikidata and the citation services are answered
+more, nothing.  At the end no item holds a statement twice (:func:`twice`,
+#284).  Wikidata and the citation services are answered
 from recordings (``e2e_<name>``, after those of the other tests).
 '''
 import copy
@@ -52,7 +53,7 @@ from tests.db.test_export import imported
 
 from .additions import ADDITIONS, in_order, named
 from .conftest import eventually
-from .foreign import edit_as_someone_else, unchanged
+from .foreign import FOREIGN, edit_as_someone_else, unchanged
 from .portal_copies import catalog_key, copy_portal_items
 
 # The main section of each catalog: (questions key, item type)
@@ -111,6 +112,38 @@ def first_main_item(documentation):
     value = documentation.values.get(attribute__uri=f'{BASE_URI}domain/{qkey}/id', set_prefix='', set_index=0)
     assert value.external_id.startswith('mardi:'), value.external_id
     return value.external_id.split(':', 1)[1]
+
+
+def twice(*documentations):
+    '''Statements an item of the *documentations* holds more than once (#284): ``[(qid, property, value)]``.
+
+    The same property, value and qualifiers (references and statement IDs
+    left out); the items are those with a page or a relation in them.  The
+    notes of someone else are left out: documentations share portal copies,
+    and each round trip leaves its note on the first main item.
+    '''
+    qids = sorted({value.external_id.split(':', 1)[1] for documentation in documentations
+                   for value in documentation.values.filter(external_id__startswith='mardi:Q')})
+    found = []
+    for start in range(0, len(qids), 50):
+        entities = requests.get(get_url('mardi', 'api'), timeout=60, params={
+            'action': 'wbgetentities', 'ids': '|'.join(qids[start:start + 50]), 'props': 'claims',
+            'format': 'json'}).json()['entities']
+        for qid, entity in sorted(entities.items()):
+            seen = set()
+            for prop, claims in sorted((entity.get('claims') or {}).items()):
+                if prop == FOREIGN.get('id'):
+                    continue
+                for claim in claims:
+                    value = json.dumps(claim['mainsnak'].get('datavalue'), sort_keys=True)
+                    qualifiers = json.dumps({q_prop: sorted(json.dumps(snak.get('datavalue'), sort_keys=True)
+                                                            for snak in snaks)
+                                             for q_prop, snaks in (claim.get('qualifiers') or {}).items()},
+                                            sort_keys=True)
+                    if (prop, value, qualifiers) in seen:
+                        found.append((qid, prop, value[:120]))
+                    seen.add((prop, value, qualifiers))
+    return found
 
 
 def select_again(documentation, project):
@@ -229,3 +262,6 @@ def test_export_and_export_again(name, project, recorded, headers, by_name):
 
     # Someone else's edits are still there, as they left them
     assert unchanged(main_item, edits, headers) == []
+
+    # Each statement once, also where a relation was entered on both pages (#284)
+    assert twice(documentation, again) == []

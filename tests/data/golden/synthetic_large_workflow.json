@@ -20580,26 +20580,6 @@
          "id": "P342"
         },
         "value": {
-         "content": "Item0000000101",
-         "type": "value"
-        }
-       },
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P342"
-        },
-        "value": {
-         "content": "Item0000000101",
-         "type": "value"
-        }
-       },
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P342"
-        },
-        "value": {
          "content": "Item0000000102",
          "type": "value"
         }
@@ -20625,18 +20605,6 @@
      "P1460",
      "wikibase-item",
      "Q5976450",
-     []
-    ],
-    [
-     "P342",
-     "wikibase-item",
-     "Item0000000101",
-     []
-    ],
-    [
-     "P342",
-     "wikibase-item",
-     "Item0000000101",
      []
     ],
     [
@@ -20718,6 +20686,18 @@
          "type": "value"
         }
        }
+      ],
+      "P342": [
+       {
+        "property": {
+         "data_type": "wikibase-item",
+         "id": "P342"
+        },
+        "value": {
+         "content": "Item0000000103",
+         "type": "value"
+        }
+       }
       ]
      }
     }
@@ -20739,6 +20719,12 @@
      "P1460",
      "wikibase-item",
      "Q5976450",
+     []
+    ],
+    [
+     "P342",
+     "wikibase-item",
+     "Item0000000103",
      []
     ],
     [
@@ -27698,111 +27684,6 @@
    },
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000112/statements"
   },
-  "RELATION15": {
-   "exists": "true",
-   "id": "",
-   "payload": {
-    "statement": {
-     "property": {
-      "data_type": "quantity",
-      "id": "P1565"
-     },
-     "qualifiers": [],
-     "value": {
-      "content": {
-       "amount": "+8",
-       "unit": "1"
-      },
-      "type": "value"
-     }
-    }
-   },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000112/statements"
-  },
-  "RELATION16": {
-   "exists": "true",
-   "id": "",
-   "payload": {
-    "statement": {
-     "property": {
-      "data_type": "quantity",
-      "id": "P1565"
-     },
-     "qualifiers": [],
-     "value": {
-      "content": {
-       "amount": "+8",
-       "unit": "1"
-      },
-      "type": "value"
-     }
-    }
-   },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000112/statements"
-  },
-  "RELATION17": {
-   "exists": "true",
-   "id": "",
-   "payload": {
-    "statement": {
-     "property": {
-      "data_type": "quantity",
-      "id": "P1565"
-     },
-     "qualifiers": [],
-     "value": {
-      "content": {
-       "amount": "+8",
-       "unit": "1"
-      },
-      "type": "value"
-     }
-    }
-   },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000112/statements"
-  },
-  "RELATION18": {
-   "exists": "true",
-   "id": "",
-   "payload": {
-    "statement": {
-     "property": {
-      "data_type": "quantity",
-      "id": "P1565"
-     },
-     "qualifiers": [],
-     "value": {
-      "content": {
-       "amount": "+8",
-       "unit": "1"
-      },
-      "type": "value"
-     }
-    }
-   },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000112/statements"
-  },
-  "RELATION19": {
-   "exists": "true",
-   "id": "",
-   "payload": {
-    "statement": {
-     "property": {
-      "data_type": "quantity",
-      "id": "P1565"
-     },
-     "qualifiers": [],
-     "value": {
-      "content": {
-       "amount": "+8",
-       "unit": "1"
-      },
-      "type": "value"
-     }
-    }
-   },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000112/statements"
-  },
   "RELATION2": {
    "exists": "false",
    "id": "",
@@ -27820,90 +27701,6 @@
     }
    },
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000158/statements"
-  },
-  "RELATION20": {
-   "exists": "true",
-   "id": "",
-   "payload": {
-    "statement": {
-     "property": {
-      "data_type": "quantity",
-      "id": "P1565"
-     },
-     "qualifiers": [],
-     "value": {
-      "content": {
-       "amount": "+8",
-       "unit": "1"
-      },
-      "type": "value"
-     }
-    }
-   },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000112/statements"
-  },
-  "RELATION21": {
-   "exists": "true",
-   "id": "",
-   "payload": {
-    "statement": {
-     "property": {
-      "data_type": "quantity",
-      "id": "P1565"
-     },
-     "qualifiers": [],
-     "value": {
-      "content": {
-       "amount": "+8",
-       "unit": "1"
-      },
-      "type": "value"
-     }
-    }
-   },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000112/statements"
-  },
-  "RELATION22": {
-   "exists": "true",
-   "id": "",
-   "payload": {
-    "statement": {
-     "property": {
-      "data_type": "quantity",
-      "id": "P1565"
-     },
-     "qualifiers": [],
-     "value": {
-      "content": {
-       "amount": "+8",
-       "unit": "1"
-      },
-      "type": "value"
-     }
-    }
-   },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000112/statements"
-  },
-  "RELATION23": {
-   "exists": "true",
-   "id": "",
-   "payload": {
-    "statement": {
-     "property": {
-      "data_type": "quantity",
-      "id": "P1565"
-     },
-     "qualifiers": [],
-     "value": {
-      "content": {
-       "amount": "+8",
-       "unit": "1"
-      },
-      "type": "value"
-     }
-    }
-   },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000112/statements"
   },
   "RELATION24": {
    "exists": "true",
@@ -28194,12 +27991,12 @@
      },
      "qualifiers": [],
      "value": {
-      "content": "Item0000000103",
+      "content": "Item0000000101",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000101/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000100/statements"
   },
   "RELATION37": {
    "exists": "false",

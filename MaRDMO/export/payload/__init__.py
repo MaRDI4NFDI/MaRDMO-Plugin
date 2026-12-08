@@ -733,9 +733,11 @@ class GeneratePayload:
         qualifiers]`` tuples) into the Wikibase REST API item-creation format
         and stores it back in the dictionary under ``item_data["payload"]``.
         Must be called after all :meth:`add_answer` / :meth:`add_multiple_relation`
-        calls and before posting.  First :meth:`order_items` builds the order
-        of creation.
+        calls and before posting.  First every statement is made unique
+        (:func:`~MaRDMO.export.payload.claims.merge_identical`, #284), then
+        :meth:`order_items` builds the order of creation.
         '''
+        claims.merge_identical(self.state.dictionary, self.wikibase['properties'])
         self.order_items()
         for item_id, item_data in self.state.dictionary.items():
             # Check if Item in Payload

@@ -265,6 +265,17 @@ gets no label, only its description with its identifier.
     Values are normalised on the way: tabs and outer whitespace are removed from
     text, formulas are put on one line, and quantity amounts lose leading zeros
     (see [Validation](validation.md#normalisation-on-export)).
+- **Each statement once**: the same statement can come from several places: a
+  relation entered on both pages ("A specialized by B" on A, "B specializes A"
+  on B are both a statement on A), the same relation twice on a page, a new
+  item reached from two places (a journal of two publications), the same value
+  from two rows.  Before the order of creation, `payload.claims.merge_identical()`
+  (called by `add_item_payload()`) keeps one statement of an item per property,
+  value and meaning qualifiers (role, *symbol represents*, *platform*), for new
+  items and `RELATION` entries alike; the first one keeps its place and gets the
+  additive qualifiers of the others, each once (e.g. the assumptions of an
+  approximation entered with another one on each page, #284).  Statements with
+  another meaning stay apart, as in the [qualifier merge](#qualifier-merge).
 - **Final check**: `final_checks()` runs `validate_identifiers()`, which checks
   every URL, DOI, swMATH ID, date and quantity amount in the payload, and the
   checks against the portal below, and reports the problems of all of them at
