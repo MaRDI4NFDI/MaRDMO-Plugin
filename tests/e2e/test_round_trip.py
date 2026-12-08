@@ -53,7 +53,7 @@ from tests.db.test_export import imported
 
 from .additions import ADDITIONS, in_order, named
 from .conftest import eventually
-from .foreign import edit_as_someone_else, unchanged
+from .foreign import FOREIGN, edit_as_someone_else, unchanged
 from .portal_copies import catalog_key, copy_portal_items
 
 # The main section of each catalog: (questions key, item type)
@@ -118,7 +118,9 @@ def twice(*documentations):
     '''Statements an item of the *documentations* holds more than once (#284): ``[(qid, property, value)]``.
 
     The same property, value and qualifiers (references and statement IDs
-    left out); the items are those with a page or a relation in them.
+    left out); the items are those with a page or a relation in them.  The
+    notes of someone else are left out: documentations share portal copies,
+    and each round trip leaves its note on the first main item.
     '''
     qids = sorted({value.external_id.split(':', 1)[1] for documentation in documentations
                    for value in documentation.values.filter(external_id__startswith='mardi:Q')})
@@ -130,6 +132,8 @@ def twice(*documentations):
         for qid, entity in sorted(entities.items()):
             seen = set()
             for prop, claims in sorted((entity.get('claims') or {}).items()):
+                if prop == FOREIGN.get('id'):
+                    continue
                 for claim in claims:
                     value = json.dumps(claim['mainsnak'].get('datavalue'), sort_keys=True)
                     qualifiers = json.dumps({q_prop: sorted(json.dumps(snak.get('datavalue'), sort_keys=True)
