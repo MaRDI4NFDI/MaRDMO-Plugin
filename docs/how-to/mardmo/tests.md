@@ -100,6 +100,10 @@ Every job fails if the coverage falls below `fail_under` in `pyproject.toml`
 lower it to make a pull request pass.  Locally:
 `coverage run -m pytest && coverage report`.
 
+After a push to `main`, the job `coverage-badge` writes the total as
+`coverage.json` to the branch `badges`, which the coverage badge of the README
+reads (shields.io); only this job may write to the repository.
+
 Besides, `live-check.yml` checks the MaRDI Portal and Wikidata every night
 (see [Live check](#live-check-does-the-portal-still-answer-as-recorded)), and
 `e2e-local-wikibase.yml` runs the end-to-end tests against a local MaRDI

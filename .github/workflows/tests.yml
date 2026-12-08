@@ -5,7 +5,7 @@ name: Tests
 # (pypi-publish.yml calls this workflow): every supported combination.
 on:
   push:
-    branches-ignore: [gh-pages, dev-tests]
+    branches-ignore: [gh-pages, dev-tests, badges]
   pull_request:
     branches: [main, '[0-9]+.[0-9]+.[0-9]+']
   workflow_call:
@@ -42,6 +42,10 @@ jobs:
     # The browser tests: pull requests and releases, on Python 3.14, RDMO 2.5.2, SQLite
     env:
       BROWSER_TESTS: ${{ (github.event_name != 'push' || inputs.full_matrix) && matrix.db == 'sqlite' && matrix.python == '3.14' && matrix.rdmo == '2.5.2' }}
+
+    # The total coverage of a push to main, for the badge (coverage-badge below)
+    outputs:
+      coverage: ${{ steps.total.outputs.coverage }}
 
     # Not started for SQLite (empty image)
     services:
@@ -138,6 +142,12 @@ jobs:
         shell: bash
         run: coverage report --skip-covered --sort=cover | tail -25
 
+      # A push to main runs one combination: its total is the badge's
+      - name: Coverage for the badge
+        id: total
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: echo "coverage=$(coverage report --format=total)" >> "$GITHUB_OUTPUT"
+
       # The pages in a real browser (tests/browser), once per pull request and
       # release, on the quick combination; the screenshots are uploaded as an
       # artifact to look at the pages without running them
@@ -202,3 +212,30 @@ jobs:
         env:
           NO_MKDOCS_2_WARNING: '1'
         run: mkdocs build --strict
+
+  # The coverage badge of the README: after a push to main, the total goes as
+  # coverage.json (shields.io's endpoint format) to the branch "badges".  Only
+  # this job may write; it runs no code of the repository
+  coverage-badge:
+    name: Coverage badge
+    needs: tests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.tests.outputs.coverage != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Write the badge to the branch "badges"
+        env:
+          COVERAGE: ${{ needs.tests.outputs.coverage }}
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q badges && cd badges
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 origin badges; then git checkout -q -b badges FETCH_HEAD; else git checkout -q --orphan badges; fi
+          if [ "$COVERAGE" -ge 90 ]; then COLOR=brightgreen; elif [ "$COVERAGE" -ge 80 ]; then COLOR=green; elif [ "$COVERAGE" -ge 70 ]; then COLOR=yellow; else COLOR=red; fi
+          printf '{"schemaVersion": 1, "label": "coverage", "message": "%s %%", "color": "%s"}\n' "$COVERAGE" "$COLOR" > coverage.json
+          git add coverage.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Coverage ${COVERAGE} %"
+          git push -q origin badges

@@ -36,6 +36,8 @@ def test_rdmo_version():
     [rdmo] = [r for r in requires('MaRDMO') if re.match(r'rdmo\b', r, re.I) and 'extra' not in r]
     version = minimum(re.sub(r'^rdmo', '', rdmo, flags=re.I))
     assert f'RDMO {version} or later' in section('requirements')
+    # and in the badge
+    assert f'RDMO-%E2%89%A5%20{version}-blue' in README
 
 
 def classes(text):
@@ -69,3 +71,12 @@ def test_questionnaire_files_are_imported(questionnaire):
     imported = re.findall(r'catalog/([\w-]+\.xml)', section('questionnaire'))
     assert len(imported) == len(set(imported))
     assert sorted(imported) == sorted(path.name for path in questionnaire.path.glob('*.xml'))
+
+
+def test_the_badges_show_workflows_that_exist():
+    '''Every workflow badge of the README names a workflow of the repository.'''
+    workflows = Path(__file__).parents[2] / '.github' / 'workflows'
+    named = set(re.findall(r'actions/workflows/([\w-]+\.yml)/badge\.svg', README))
+    assert named == {'tests.yml', 'e2e-local-wikibase.yml', 'live-check.yml', 'docs.yml'}
+    assert all((workflows / name).exists() for name in named)
+    assert 'MaRDMO-Plugin%2Fbadges%2Fcoverage.json' in README
