@@ -1,4 +1,4 @@
-# Part 4 of 7 of the MaRDI query task_mardi.sparql (see README.md).
+# Part 4 of 8 of the MaRDI query task_mardi.sparql (see README.md).
 SELECT
 ?id
 (GROUP_CONCAT(DISTINCT CONCAT(?ass, " || ", ?assl, " || ", ?assd); SEPARATOR=" <|> ") AS ?assumes)

@@ -7,7 +7,7 @@ entered values in three places, which all use the same rules:
 | Place | When | What happens on a problem |
 |---|---|---|
 | **Pre-save validation** | While the user types in the interview | The answer is not saved; the message appears below the question |
-| **Documentation checks** | Preview and export, before anything is posted | The preview lists the problems and marks them in red on their pages; the export stops with a list of errors.  On pages of MaRDI Portal items, what is missing and invalid values the portal item has already are blue hints that do not stop the export |
+| **Documentation checks** | Preview and export, before anything is posted | The preview lists the problems and marks them in red on their pages; the export stops with a list of errors.  On pages of MaRDI Portal items, what is missing and invalid values the portal item has already are blue hints that do not stop the export; what the user added is checked like a new item (see below) |
 | **Final export check** | Preview and export, after the payload is built | The same, listed under *Export*; only for the values the export writes |
 
 The rules live in one place — `components/validators.py`, with the regular expressions in
@@ -17,6 +17,43 @@ preview's red marks are the problems of the checks themselves
 in `templatetags/mardmo_tags.py`): a template shows a problem where it shows
 the field it belongs to, and the end of each page the rest, so the preview
 marks exactly what the checks report.
+
+---
+
+## Pages of MaRDI Portal items
+
+MaRDMO does not create items of the MaRDI Portal, so what such an item lacks
+does not stop the export: it is a blue hint.  What the user adds to it is
+written to the portal, though, and must be complete and valid like a new
+item (#283).  The checks therefore tell the rows of a relation block that
+MaRDMO filled in from the portal from those the user added: when MaRDMO
+fills a page, it records the page's item and answers
+(`project.baseline`); `loaded_rows()` compares the rows of a block with the
+recorded ones, row by row within the block's own questions (the blocks of a
+page share their set numbers).  A row holding anything that no recorded row
+of its block holds (another relation type, another or a further item) is
+the user's: what it lacks is a problem.  A row MaRDMO filled in keeps its
+hint, also after it was moved or after something was removed from it.
+Which questions form a row is listed in `ROW_BLOCKS` (`export/checks.py`).
+
+An option chosen without its value is always a problem, also on portal
+pages, as MaRDMO never fills one in like that: a reference type without the
+reference, a QUDT ID option without the ID, a data size or archival year
+without its value, a documentation entry of a process step without its
+text.  A page without recorded answers (filled before MaRDMO 0.8.0, or
+without MaRDMO's fill-in) keeps the hints.
+
+### Assumptions
+
+An approximation (*approximated by*, *approximates*) holds under
+assumptions; the questionnaire asks for at least one, a formula, and the
+checks report one without as "Missing Assumption (… Approximation)".  This
+holds for mathematical models, computational tasks and formulas (in both
+model catalogs) and for quantities related to quantities.  A specialization
+may have assumptions, but does not need any.  Every assumption needs a page
+of its formula ("Selected Formula not found in Section"); MaRDMO adds it
+when the formula is selected.  The export writes the assumptions as
+*assumes* qualifiers of the relation's statement.
 
 ---
 

@@ -1,4 +1,4 @@
-# Part 7 of 9 of the MaRDI query formulation-basics_mardi.sparql (see README.md).
+# Part 7 of 10 of the MaRDI query formulation-basics_mardi.sparql (see README.md).
 SELECT
 ?id
 (GROUP_CONCAT(DISTINCT CONCAT(?nbf, " || ", ?nbfl, " || ", ?nbfd); SEPARATOR=" <|> ") AS ?nondimensionalized_by)

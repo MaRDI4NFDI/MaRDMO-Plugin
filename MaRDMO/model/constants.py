@@ -197,6 +197,9 @@ props = {
     ],
 }
 
+# Relations between quantities that carry assumptions ("assumes" qualifiers, #283)
+QUANTITY_WITH_ASSUMPTION = ['specialized_by', 'specializes', 'approximated_by', 'approximates']
+
 # URI mappings for quantity relations
 relation_uris = {
     ("Quantity", "Quantity"): "Q2Q",
@@ -436,7 +439,7 @@ preview_relations = [
         "relation": "Q2Q",
         "old_name": "QRelatant-Q",
         "new_name": "RelationQQ",
-        "assumption": False,
+        "assumption": True,
     },
     {
         "from_idx": "quantity",
@@ -505,6 +508,7 @@ preview_map_general = [
     ('model', 'formulation', 'assumption', 'assumptionMapped'),
     ('task', 'formulation', 'assumption', 'assumptionMapped'),
     ('formulation', 'formulation', 'assumption', 'assumptionMapped'),
+    ('quantity', 'formulation', 'assumption', 'assumptionMapped'),
 ]
 
 preview_map_quantity = [
@@ -565,6 +569,11 @@ def get_uri_prefix_map():
             "prefix": "F"
         },
         f'{BASE_URI}{questions["Mathematical Formulation"]["Assumption"]["uri"]}': {
+            "question_set": f'{BASE_URI}{questions["Mathematical Formulation"]["uri"]}',
+            "question_id": f'{BASE_URI}{questions["Mathematical Formulation"]["ID"]["uri"]}',
+            "prefix": "F"
+        },
+        f'{BASE_URI}{questions["Quantity"]["QQAssumption"]["uri"]}': {
             "question_set": f'{BASE_URI}{questions["Mathematical Formulation"]["uri"]}',
             "question_id": f'{BASE_URI}{questions["Mathematical Formulation"]["ID"]["uri"]}',
             "prefix": "F"

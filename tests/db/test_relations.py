@@ -60,6 +60,16 @@ def test_new_item_in_a_relation_gets_a_page_with_its_id(interview):
     assert model.values.get(attribute__uri=f'{BASE_URI}domain/problem/id').text == 'new item'
 
 
+@pytest.mark.parametrize('path', ['model/model-assumption', 'task/task-assumption',
+                                  'formulation/formulation-assumption', 'quantity/quantity-to-quantity/assumption'])
+def test_a_new_assumption_gets_a_formula_page(interview, path):
+    '''Also an assumption of quantities (#283).'''
+    model, post = interview()
+    response = post(path, 'prey at carrying capacity', 'not found')
+    assert response.status_code == 201
+    assert page(model, 'formulation', response.json()['external_id']) == ('prey at carrying capacity', '')
+
+
 @pytest.mark.parametrize('typed', ['Navier-Stokes (incompressible)', 'reaction rate (rate'])
 def test_the_typed_text_is_the_label(interview, typed):
     '''No splitting into label and description (#129): the description is entered on the page.'''

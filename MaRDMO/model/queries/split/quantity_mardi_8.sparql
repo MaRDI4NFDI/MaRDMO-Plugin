@@ -1,4 +1,4 @@
-# Part 8 of 8 of the MaRDI query quantity_mardi.sparql (see README.md).
+# Part 8 of 10 of the MaRDI query quantity_mardi.sparql (see README.md).
 SELECT
 ?id
 (GROUP_CONCAT(DISTINCT CONCAT(?nq, " || ", ?nql, " || ", ?nqd, " || ", ?nqc); SEPARATOR=" <|> ") AS ?nondimensionalizes)

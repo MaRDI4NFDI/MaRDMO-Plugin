@@ -60,9 +60,11 @@ class WorkflowChecks(ChecksBase):
 
             for pair in ivalue.get('model_task_pairs', []):
                 if pair['has_model'] and not pair['has_tasks']:
-                    self._missing(N_('Interdisciplinary Workflow'), page_name, _('Missing Computational Task'), 'model_task_pairs')
+                    self._missing(N_('Interdisciplinary Workflow'), page_name, _('Missing Computational Task'), 'model_task_pairs',
+                                  rows={pair['set']})
                 elif pair['has_tasks'] and not pair['has_model']:
-                    self._missing(N_('Interdisciplinary Workflow'), page_name, _('Missing Mathematical Model'), 'model_task_pairs')
+                    self._missing(N_('Interdisciplinary Workflow'), page_name, _('Missing Mathematical Model'), 'model_task_pairs',
+                                  rows={pair['set']})
 
             repro_fields = [
                 ('mathematical',    N_('Mathematical Reproducibility')),
@@ -117,7 +119,8 @@ class WorkflowChecks(ChecksBase):
             if ivalue.get('algorithm_software_pairs'):
                 for pair in ivalue['algorithm_software_pairs']:
                     if not pair['has_primary']:
-                        self._missing(N_('Process Step'), page_name, _('Missing Algorithm'), 'algorithm_software_pairs')
+                        self._missing(N_('Process Step'), page_name, _('Missing Algorithm'), 'algorithm_software_pairs',
+                                      rows={pair['set']})
                     elif without_page(pair['primary']):
                         self.err.append(self._error(
                             N_('Process Step'), page_name,
@@ -126,7 +129,7 @@ class WorkflowChecks(ChecksBase):
                         ))
                     if not pair['has_qualifier']:
                         self._missing(N_('Process Step'), page_name, _('Missing Software (Algorithm Path)'),
-                                      'algorithm_software_pairs')
+                                      'algorithm_software_pairs', rows={pair['set']})
                     elif without_page([pair['qualifier']]):
                         self.err.append(self._error(
                             N_('Process Step'), page_name,
@@ -135,7 +138,7 @@ class WorkflowChecks(ChecksBase):
                         ))
                     if not pair.get('hardware'):
                         self._missing(N_('Process Step'), page_name, _('Missing Hardware (Algorithm Path)'),
-                                      'algorithm_software_pairs')
+                                      'algorithm_software_pairs', rows={pair['set']})
                     elif without_page([pair['hardware']]):
                         self.err.append(self._error(
                             N_('Process Step'), page_name,
@@ -143,7 +146,8 @@ class WorkflowChecks(ChecksBase):
                             field='algorithm_software_pairs'
                         ))
                     if not pair.get('software_doc'):
-                        self._missing(N_('Process Step'), page_name, _('Missing Software Requirements'), 'algorithm_software_pairs')
+                        self._missing(N_('Process Step'), page_name, _('Missing Software Requirements'), 'algorithm_software_pairs',
+                                      rows={pair['set']})
                     else:
                         self._check_doc_entries(
                             pair['software_doc'], options, page_name,
@@ -167,11 +171,14 @@ class WorkflowChecks(ChecksBase):
                 )
                 for pair in ivalue['method_instrument_pairs']:
                     if not pair['has_primary']:
-                        self._missing(N_('Process Step'), page_name, _('Missing Method'), 'method_instrument_pairs')
+                        self._missing(N_('Process Step'), page_name, _('Missing Method'), 'method_instrument_pairs',
+                                      rows={pair['set']})
                     if not pair['has_qualifier']:
-                        self._missing(N_('Process Step'), page_name, _('Missing Instrument'), 'method_instrument_pairs')
+                        self._missing(N_('Process Step'), page_name, _('Missing Instrument'), 'method_instrument_pairs',
+                                      rows={pair['set']})
                     if not pair.get('method_doc'):
-                        self._missing(N_('Process Step'), page_name, _('Missing Method Protocol'), 'method_instrument_pairs')
+                        self._missing(N_('Process Step'), page_name, _('Missing Method Protocol'), 'method_instrument_pairs',
+                                      rows={pair['set']})
                     else:
                         self._check_doc_entries(
                             pair['method_doc'], options, page_name,
@@ -275,15 +282,17 @@ class WorkflowChecks(ChecksBase):
                 for entry in cpu_entries:
                     # Occurrence and cores are exported on the CPU model only
                     if not entry.get('id') and not entry.get('name'):
-                        self._missing(N_('Hardware'), page_name, _('Missing CPU Model'), 'cpu_entries')
+                        self._missing(N_('Hardware'), page_name, _('Missing CPU Model'), 'cpu_entries', rows={entry['set']})
                     if not entry.get('count'):
-                        self._missing(N_('Hardware'), page_name, _('Missing CPU Occurrence in Hardware'), 'cpu_entries')
+                        self._missing(N_('Hardware'), page_name, _('Missing CPU Occurrence in Hardware'), 'cpu_entries',
+                                      rows={entry['set']})
                     elif problem := count_problem(entry['count']):
                         self._invalid(N_('Hardware'), page_name,
                                       _('Invalid CPU Occurrence: {problem}').format(problem=problem), 'cpu_entries',
                                       [entry['count']])
                     if not entry.get('cores'):
-                        self._missing(N_('Hardware'), page_name, _('Missing Number of Processor Cores'), 'cpu_entries')
+                        self._missing(N_('Hardware'), page_name, _('Missing Number of Processor Cores'), 'cpu_entries',
+                                      rows={entry['set']})
                     elif problem := count_problem(entry['cores']):
                         self._invalid(N_('Hardware'), page_name,
                                       _('Invalid Number of Processor Cores: {problem}').format(problem=problem),
@@ -317,7 +326,7 @@ class WorkflowChecks(ChecksBase):
             if not size or not size[0]:
                 self._missing(N_('Data Set'), page_name, _('Missing Data Size'), 'Size')
             elif not size[1]:
-                self._missing(N_('Data Set'), page_name, _('Missing Data Size Value'), 'Size')
+                self._incomplete(N_('Data Set'), page_name, _('Missing Data Size Value'), 'Size')
             elif problem := size_problem(size[1], integer=size[0] == options['items']):
                 self._invalid(N_('Data Set'), page_name, _('Invalid Data Size Value: {problem}').format(problem=problem),
                               'Size', [size[1]])
@@ -338,7 +347,7 @@ class WorkflowChecks(ChecksBase):
                 self._missing(N_('Data Set'), page_name, _('Missing Data Set Archival Statement'), 'ToArchive')
             elif to_archive[0] == options['YesText']:
                 if not to_archive[1]:
-                    self._missing(N_('Data Set'), page_name, _('Missing Archival Year'), 'ToArchive')
+                    self._incomplete(N_('Data Set'), page_name, _('Missing Archival Year'), 'ToArchive')
                 else:
                     problem = archive_year_problem(to_archive[1])
                     if problem:
@@ -364,7 +373,7 @@ class WorkflowChecks(ChecksBase):
             Sorted list of :class:`~MaRDMO.export.problems.Problem`, empty when
             all checks pass.
         '''
-        self._tab_names(project, data)
+        self._start(project, data)
         self.id_name_description(project, data, CATALOG_WORKFLOW)
         self.single_line_text(project, data, CATALOG_WORKFLOW)
         self.workflow(project, data)

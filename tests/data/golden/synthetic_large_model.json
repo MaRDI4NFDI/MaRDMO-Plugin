@@ -2936,18 +2936,6 @@
         }
        }
       ],
-      "P1560": [
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1560"
-        },
-        "value": {
-         "content": "Item0000000022",
-         "type": "value"
-        }
-       }
-      ],
       "P31": [
        {
         "property": {
@@ -3221,12 +3209,6 @@
        }
       }
      ]
-    ],
-    [
-     "P1560",
-     "wikibase-item",
-     "Item0000000022",
-     []
     ]
    ],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
@@ -4188,28 +4170,6 @@
            "id": "P984"
           },
           "value": {
-           "content": "Item0000000146",
-           "type": "value"
-          }
-         }
-        ],
-        "value": {
-         "content": "x_{6}",
-         "type": "value"
-        }
-       },
-       {
-        "property": {
-         "data_type": "math",
-         "id": "P983"
-        },
-        "qualifiers": [
-         {
-          "property": {
-           "data_type": "wikibase-item",
-           "id": "P984"
-          },
-          "value": {
            "content": "Item0000000129",
            "type": "value"
           }
@@ -4328,23 +4288,6 @@
      "math",
      "\\frac{d x_{6}}{d t} = x_{13} \\, x_{19}",
      []
-    ],
-    [
-     "P983",
-     "math",
-     "x_{6}",
-     [
-      {
-       "property": {
-        "data_type": "wikibase-item",
-        "id": "P984"
-       },
-       "value": {
-        "content": "Item0000000146",
-        "type": "value"
-       }
-      }
-     ]
     ],
     [
      "P983",
@@ -4521,6 +4464,18 @@
          "data_type": "wikibase-item",
          "id": "P1655"
         },
+        "qualifiers": [
+         {
+          "property": {
+           "data_type": "wikibase-item",
+           "id": "P1674"
+          },
+          "value": {
+           "content": "Item0000000021",
+           "type": "value"
+          }
+         }
+        ],
         "value": {
          "content": "Item0000000018",
          "type": "value"
@@ -4547,7 +4502,18 @@
      "P1655",
      "wikibase-item",
      "Item0000000018",
-     []
+     [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000021",
+        "type": "value"
+       }
+      }
+     ]
     ],
     [
      "P31",
@@ -5346,18 +5312,6 @@
         }
        }
       ],
-      "P1560": [
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1560"
-        },
-        "value": {
-         "content": "Item0000000031",
-         "type": "value"
-        }
-       }
-      ],
       "P31": [
        {
         "property": {
@@ -5631,12 +5585,6 @@
        }
       }
      ]
-    ],
-    [
-     "P1560",
-     "wikibase-item",
-     "Item0000000031",
-     []
     ]
    ],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
@@ -5756,6 +5704,18 @@
          "data_type": "wikibase-item",
          "id": "P1655"
         },
+        "qualifiers": [
+         {
+          "property": {
+           "data_type": "wikibase-item",
+           "id": "P1674"
+          },
+          "value": {
+           "content": "Item0000000042",
+           "type": "value"
+          }
+         }
+        ],
         "value": {
          "content": "Item0000000023",
          "type": "value"
@@ -5782,7 +5742,18 @@
      "P1655",
      "wikibase-item",
      "Item0000000023",
-     []
+     [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000042",
+        "type": "value"
+       }
+      }
+     ]
     ],
     [
      "P31",
@@ -6931,6 +6902,18 @@
          "data_type": "wikibase-item",
          "id": "P1655"
         },
+        "qualifiers": [
+         {
+          "property": {
+           "data_type": "wikibase-item",
+           "id": "P1674"
+          },
+          "value": {
+           "content": "Item0000000061",
+           "type": "value"
+          }
+         }
+        ],
         "value": {
          "content": "Item0000000028",
          "type": "value"
@@ -6957,7 +6940,18 @@
      "P1655",
      "wikibase-item",
      "Item0000000028",
-     []
+     [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000061",
+        "type": "value"
+       }
+      }
+     ]
     ],
     [
      "P31",
@@ -8188,6 +8182,18 @@
          "data_type": "wikibase-item",
          "id": "P1655"
         },
+        "qualifiers": [
+         {
+          "property": {
+           "data_type": "wikibase-item",
+           "id": "P1674"
+          },
+          "value": {
+           "content": "Item0000000076",
+           "type": "value"
+          }
+         }
+        ],
         "value": {
          "content": "Item0000000032",
          "type": "value"
@@ -8214,7 +8220,18 @@
      "P1655",
      "wikibase-item",
      "Item0000000032",
-     []
+     [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000076",
+        "type": "value"
+       }
+      }
+     ]
     ],
     [
      "P31",
@@ -8617,18 +8634,6 @@
         }
        }
       ],
-      "P1560": [
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1560"
-        },
-        "value": {
-         "content": "Item0000000042",
-         "type": "value"
-        }
-       }
-      ],
       "P31": [
        {
         "property": {
@@ -8902,12 +8907,6 @@
        }
       }
      ]
-    ],
-    [
-     "P1560",
-     "wikibase-item",
-     "Item0000000042",
-     []
     ]
    ],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
@@ -9363,6 +9362,18 @@
          "data_type": "wikibase-item",
          "id": "P1655"
         },
+        "qualifiers": [
+         {
+          "property": {
+           "data_type": "wikibase-item",
+           "id": "P1674"
+          },
+          "value": {
+           "content": "Item0000000091",
+           "type": "value"
+          }
+         }
+        ],
         "value": {
          "content": "Item0000000036",
          "type": "value"
@@ -9389,7 +9400,18 @@
      "P1655",
      "wikibase-item",
      "Item0000000036",
-     []
+     [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000091",
+        "type": "value"
+       }
+      }
+     ]
     ],
     [
      "P31",
@@ -10538,6 +10560,18 @@
          "data_type": "wikibase-item",
          "id": "P1655"
         },
+        "qualifiers": [
+         {
+          "property": {
+           "data_type": "wikibase-item",
+           "id": "P1674"
+          },
+          "value": {
+           "content": "Item0000000022",
+           "type": "value"
+          }
+         }
+        ],
         "value": {
          "content": "Item0000000040",
          "type": "value"
@@ -10564,7 +10598,18 @@
      "P1655",
      "wikibase-item",
      "Item0000000040",
-     []
+     [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000022",
+        "type": "value"
+       }
+      }
+     ]
     ],
     [
      "P31",
@@ -11713,6 +11758,18 @@
          "data_type": "wikibase-item",
          "id": "P1655"
         },
+        "qualifiers": [
+         {
+          "property": {
+           "data_type": "wikibase-item",
+           "id": "P1674"
+          },
+          "value": {
+           "content": "Item0000000043",
+           "type": "value"
+          }
+         }
+        ],
         "value": {
          "content": "Item0000000044",
          "type": "value"
@@ -11739,7 +11796,18 @@
      "P1655",
      "wikibase-item",
      "Item0000000044",
-     []
+     [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000043",
+        "type": "value"
+       }
+      }
+     ]
     ],
     [
      "P31",
@@ -12888,6 +12956,18 @@
          "data_type": "wikibase-item",
          "id": "P1655"
         },
+        "qualifiers": [
+         {
+          "property": {
+           "data_type": "wikibase-item",
+           "id": "P1674"
+          },
+          "value": {
+           "content": "Item0000000062",
+           "type": "value"
+          }
+         }
+        ],
         "value": {
          "content": "Item0000000048",
          "type": "value"
@@ -12914,7 +12994,18 @@
      "P1655",
      "wikibase-item",
      "Item0000000048",
-     []
+     [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000062",
+        "type": "value"
+       }
+      }
+     ]
     ],
     [
      "P31",
@@ -14145,6 +14236,18 @@
          "data_type": "wikibase-item",
          "id": "P1655"
         },
+        "qualifiers": [
+         {
+          "property": {
+           "data_type": "wikibase-item",
+           "id": "P1674"
+          },
+          "value": {
+           "content": "Item0000000077",
+           "type": "value"
+          }
+         }
+        ],
         "value": {
          "content": "Item0000000052",
          "type": "value"
@@ -14171,7 +14274,18 @@
      "P1655",
      "wikibase-item",
      "Item0000000052",
-     []
+     [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000077",
+        "type": "value"
+       }
+      }
+     ]
     ],
     [
      "P31",
@@ -36333,18 +36447,6 @@
         }
        }
       ],
-      "P1655": [
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1655"
-        },
-        "value": {
-         "content": "Item0000000146",
-         "type": "value"
-        }
-       }
-      ],
       "P31": [
        {
         "property": {
@@ -36361,12 +36463,6 @@
     }
    },
    "statements": [
-    [
-     "P1655",
-     "wikibase-item",
-     "Item0000000146",
-     []
-    ],
     [
      "P31",
      "wikibase-item",
@@ -36463,28 +36559,6 @@
          "content": "x_{3}",
          "type": "value"
         }
-       },
-       {
-        "property": {
-         "data_type": "math",
-         "id": "P983"
-        },
-        "qualifiers": [
-         {
-          "property": {
-           "data_type": "wikibase-item",
-           "id": "P984"
-          },
-          "value": {
-           "content": "Item0000000140",
-           "type": "value"
-          }
-         }
-        ],
-        "value": {
-         "content": "x_{4}",
-         "type": "value"
-        }
        }
       ],
       "P989": [
@@ -36539,23 +36613,6 @@
        },
        "value": {
         "content": "Item0000000137",
-        "type": "value"
-       }
-      }
-     ]
-    ],
-    [
-     "P983",
-     "math",
-     "x_{4}",
-     [
-      {
-       "property": {
-        "data_type": "wikibase-item",
-        "id": "P984"
-       },
-       "value": {
-        "content": "Item0000000140",
         "type": "value"
        }
       }
@@ -36635,16 +36692,6 @@
          "content": "Item0000000138",
          "type": "value"
         }
-       },
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1684"
-        },
-        "value": {
-         "content": "Item0000000136",
-         "type": "value"
-        }
        }
       ],
       "P31": [
@@ -36698,12 +36745,6 @@
      "wikibase-item",
      "Item0000000138",
      []
-    ],
-    [
-     "P1684",
-     "wikibase-item",
-     "Item0000000136",
-     []
     ]
    ],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
@@ -36749,18 +36790,6 @@
         }
        }
       ],
-      "P1655": [
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1655"
-        },
-        "value": {
-         "content": "Item0000000127",
-         "type": "value"
-        }
-       }
-      ],
       "P31": [
        {
         "property": {
@@ -36777,12 +36806,6 @@
     }
    },
    "statements": [
-    [
-     "P1655",
-     "wikibase-item",
-     "Item0000000127",
-     []
-    ],
     [
      "P31",
      "wikibase-item",
@@ -36845,18 +36868,6 @@
         }
        }
       ],
-      "P1655": [
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1655"
-        },
-        "value": {
-         "content": "Item0000000128",
-         "type": "value"
-        }
-       }
-      ],
       "P31": [
        {
         "property": {
@@ -36873,12 +36884,6 @@
     }
    },
    "statements": [
-    [
-     "P1655",
-     "wikibase-item",
-     "Item0000000128",
-     []
-    ],
     [
      "P31",
      "wikibase-item",
@@ -36975,28 +36980,6 @@
          "content": "x_{4}",
          "type": "value"
         }
-       },
-       {
-        "property": {
-         "data_type": "math",
-         "id": "P983"
-        },
-        "qualifiers": [
-         {
-          "property": {
-           "data_type": "wikibase-item",
-           "id": "P984"
-          },
-          "value": {
-           "content": "Item0000000143",
-           "type": "value"
-          }
-         }
-        ],
-        "value": {
-         "content": "x_{5}",
-         "type": "value"
-        }
        }
       ],
       "P989": [
@@ -37055,23 +37038,6 @@
        }
       }
      ]
-    ],
-    [
-     "P983",
-     "math",
-     "x_{5}",
-     [
-      {
-       "property": {
-        "data_type": "wikibase-item",
-        "id": "P984"
-       },
-       "value": {
-        "content": "Item0000000143",
-        "type": "value"
-       }
-      }
-     ]
     ]
    ],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",
@@ -37117,18 +37083,6 @@
         }
        }
       ],
-      "P1655": [
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1655"
-        },
-        "value": {
-         "content": "Item0000000131",
-         "type": "value"
-        }
-       }
-      ],
       "P31": [
        {
         "property": {
@@ -37145,12 +37099,6 @@
     }
    },
    "statements": [
-    [
-     "P1655",
-     "wikibase-item",
-     "Item0000000131",
-     []
-    ],
     [
      "P31",
      "wikibase-item",
@@ -37213,18 +37161,6 @@
         }
        }
       ],
-      "P1655": [
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1655"
-        },
-        "value": {
-         "content": "Item0000000132",
-         "type": "value"
-        }
-       }
-      ],
       "P31": [
        {
         "property": {
@@ -37241,12 +37177,6 @@
     }
    },
    "statements": [
-    [
-     "P1655",
-     "wikibase-item",
-     "Item0000000132",
-     []
-    ],
     [
      "P31",
      "wikibase-item",
@@ -37485,18 +37415,6 @@
         }
        }
       ],
-      "P1655": [
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1655"
-        },
-        "value": {
-         "content": "Item0000000134",
-         "type": "value"
-        }
-       }
-      ],
       "P31": [
        {
         "property": {
@@ -37513,12 +37431,6 @@
     }
    },
    "statements": [
-    [
-     "P1655",
-     "wikibase-item",
-     "Item0000000134",
-     []
-    ],
     [
      "P31",
      "wikibase-item",
@@ -37782,28 +37694,6 @@
            "id": "P984"
           },
           "value": {
-           "content": "Item0000000146",
-           "type": "value"
-          }
-         }
-        ],
-        "value": {
-         "content": "x_{6}",
-         "type": "value"
-        }
-       },
-       {
-        "property": {
-         "data_type": "math",
-         "id": "P983"
-        },
-        "qualifiers": [
-         {
-          "property": {
-           "data_type": "wikibase-item",
-           "id": "P984"
-          },
-          "value": {
            "content": "Item0000000128",
            "type": "value"
           }
@@ -37854,23 +37744,6 @@
      "math",
      "x_{16} \\equiv x_{6} + x_{7}",
      []
-    ],
-    [
-     "P983",
-     "math",
-     "x_{6}",
-     [
-      {
-       "property": {
-        "data_type": "wikibase-item",
-        "id": "P984"
-       },
-       "value": {
-        "content": "Item0000000146",
-        "type": "value"
-       }
-      }
-     ]
     ],
     [
      "P983",
@@ -37933,18 +37806,6 @@
         }
        }
       ],
-      "P1655": [
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1655"
-        },
-        "value": {
-         "content": "Item0000000137",
-         "type": "value"
-        }
-       }
-      ],
       "P31": [
        {
         "property": {
@@ -37961,12 +37822,6 @@
     }
    },
    "statements": [
-    [
-     "P1655",
-     "wikibase-item",
-     "Item0000000137",
-     []
-    ],
     [
      "P31",
      "wikibase-item",
@@ -38381,18 +38236,6 @@
         }
        }
       ],
-      "P1655": [
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1655"
-        },
-        "value": {
-         "content": "Item0000000140",
-         "type": "value"
-        }
-       }
-      ],
       "P31": [
        {
         "property": {
@@ -38409,12 +38252,6 @@
     }
    },
    "statements": [
-    [
-     "P1655",
-     "wikibase-item",
-     "Item0000000140",
-     []
-    ],
     [
      "P31",
      "wikibase-item",
@@ -38835,6 +38672,18 @@
          "data_type": "wikibase-item",
          "id": "P1655"
         },
+        "qualifiers": [
+         {
+          "property": {
+           "data_type": "wikibase-item",
+           "id": "P1674"
+          },
+          "value": {
+           "content": "Item0000000038",
+           "type": "value"
+          }
+         }
+        ],
         "value": {
          "content": "Item0000000143",
          "type": "value"
@@ -38861,7 +38710,18 @@
      "P1655",
      "wikibase-item",
      "Item0000000143",
-     []
+     [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000038",
+        "type": "value"
+       }
+      }
+     ]
     ],
     [
      "P31",
@@ -41220,14 +41080,25 @@
       "data_type": "wikibase-item",
       "id": "P1655"
      },
-     "qualifiers": [],
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000092",
+        "type": "value"
+       }
+      }
+     ],
      "value": {
-      "content": "Item0000000135",
+      "content": "Item0000000056",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000127/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000018/statements"
   },
   "RELATION64": {
    "exists": "false",
@@ -41238,14 +41109,25 @@
       "data_type": "wikibase-item",
       "id": "P1655"
      },
-     "qualifiers": [],
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000054",
+        "type": "value"
+       }
+      }
+     ],
      "value": {
-      "content": "Item0000000056",
+      "content": "Item0000000135",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000018/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000127/statements"
   },
   "RELATION65": {
    "exists": "false",
@@ -41254,16 +41136,27 @@
     "statement": {
      "property": {
       "data_type": "wikibase-item",
-      "id": "P1560"
+      "id": "P1655"
      },
-     "qualifiers": [],
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000042",
+        "type": "value"
+       }
+      }
+     ],
      "value": {
-      "content": "Item0000000021",
+      "content": "Item0000000146",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000128/statements"
   },
   "RELATION66": {
    "exists": "false",
@@ -41272,16 +41165,114 @@
     "statement": {
      "property": {
       "data_type": "wikibase-item",
-      "id": "P1560"
+      "id": "P1655"
      },
-     "qualifiers": [],
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000016",
+        "type": "value"
+       }
+      }
+     ],
      "value": {
-      "content": "Item0000000019",
+      "content": "Item0000000127",
       "type": "value"
      }
     }
    },
-   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000015/statements"
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000131/statements"
+  },
+  "RELATION67": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1655"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000046",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000128",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000132/statements"
+  },
+  "RELATION68": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1655"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000021",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000131",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000134/statements"
+  },
+  "RELATION69": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1655"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000050",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000132",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000135/statements"
   },
   "RELATION7": {
    "exists": "true",
@@ -41300,6 +41291,252 @@
     }
    },
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000025/statements"
+  },
+  "RELATION70": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1655"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000026",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000134",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000137/statements"
+  },
+  "RELATION71": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000140",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "x_{4}",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000129/statements"
+  },
+  "RELATION72": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000146",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "x_{6}",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000139/statements"
+  },
+  "RELATION73": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1655"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000030",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000137",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000140/statements"
+  },
+  "RELATION74": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000143",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "x_{5}",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000133/statements"
+  },
+  "RELATION75": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1655"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000034",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "Item0000000140",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000143/statements"
+  },
+  "RELATION76": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1684"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000136",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000130/statements"
+  },
+  "RELATION77": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1560"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000021",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000016/statements"
+  },
+  "RELATION78": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1560"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000022",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000017/statements"
+  },
+  "RELATION79": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1560"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000031",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000027/statements"
   },
   "RELATION8": {
    "exists": "true",
@@ -41329,6 +41566,71 @@
     }
    },
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000025/statements"
+  },
+  "RELATION80": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "math",
+      "id": "P983"
+     },
+     "qualifiers": [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000146",
+        "type": "value"
+       }
+      }
+     ],
+     "value": {
+      "content": "x_{6}",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000022/statements"
+  },
+  "RELATION81": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1560"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000042",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000038/statements"
+  },
+  "RELATION82": {
+   "exists": "false",
+   "id": "",
+   "payload": {
+    "statement": {
+     "property": {
+      "data_type": "wikibase-item",
+      "id": "P1560"
+     },
+     "qualifiers": [],
+     "value": {
+      "content": "Item0000000019",
+      "type": "value"
+     }
+    }
+   },
+   "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000015/statements"
   },
   "RELATION9": {
    "exists": "true",

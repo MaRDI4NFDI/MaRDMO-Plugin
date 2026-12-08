@@ -1,4 +1,4 @@
-# Part 10 of 10 of the MaRDI query formulation_mardi.sparql (see README.md).
+# Part 10 of 11 of the MaRDI query formulation_mardi.sparql (see README.md).
 SELECT
 ?id
 (GROUP_CONCAT(DISTINCT CONCAT(?stf, " || ", ?stfl, " || ", ?stfd); SEPARATOR=" <|> ") AS ?similar_to)

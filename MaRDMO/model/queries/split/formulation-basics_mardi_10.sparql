@@ -1,0 +1,136 @@
+# Part 10 of 10 of the MaRDI query formulation-basics_mardi.sparql (see README.md).
+SELECT
+?id
+(GROUP_CONCAT(DISTINCT CONCAT(?abf, " || ", ?abfl, " || ", ?abfd, " || ", ?abfq); SEPARATOR=" <|> ") AS ?approximated_by)
+(GROUP_CONCAT(DISTINCT CONCAT(?af, " || ", ?afl, " || ", ?afd, " || ", ?afq); SEPARATOR=" <|> ") AS ?approximates)
+
+WHERE {{
+
+    VALUES ?id {{{0}}}
+
+    OPTIONAL {{   
+
+        OPTIONAL {{
+                                                          
+            {{
+                SELECT ?statement12 (GROUP_CONCAT(DISTINCT ?abfq_entry; separator=" <<||>> ") AS ?abfq)
+                WHERE {{
+                    VALUES ?id {{{0}}}
+                    ?id p:{approximated by} ?statement12.
+
+                    OPTIONAL {{
+                        ?statement12 pq:{assumes} ?qua12raw.
+                        BIND(CONCAT("mardi:", STRAFTER(STR(?qua12raw), STR(wd:))) AS ?qua12)
+                                                             
+                        OPTIONAL {{
+                            ?qua12raw rdfs:label ?abfqlraw.
+                            FILTER (lang(?abfqlraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua12raw rdfs:label ?abfqlraw_mul . FILTER (lang(?abfqlraw_mul) = 'mul') }}
+                        BIND(COALESCE(?abfqlraw, ?abfqlraw_mul, "No Label Provided!") AS ?abfql)
+
+                        OPTIONAL {{
+                            ?qua12raw schema:description ?abfqdraw.
+                            FILTER (lang(?abfqdraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua12raw schema:description ?abfqdraw_mul . FILTER (lang(?abfqdraw_mul) = 'mul') }}
+                        BIND(COALESCE(?abfqdraw, ?abfqdraw_mul, "No Description Provided!") AS ?abfqd)
+                    }}
+
+                    BIND(COALESCE(?qua12, "") AS ?qua12_final)
+                    BIND(COALESCE(?abfql, "") AS ?abfql_final)
+                    BIND(COALESCE(?abfqd, "") AS ?abfqd_final)
+                    
+                    BIND(IF((?qua12_final = "" && ?abfql_final = "" && ?abfqd_final = ""),"",CONCAT(?qua12_final, " || ", ?abfql_final, " || ", ?abfqd_final)) AS ?abfq_entry)
+                                                             
+                }}
+                GROUP BY ?statement12
+            }}
+        }}
+                                                        
+        ?id p:{approximated by} ?statement12.
+        ?statement12 ps:{approximated by} ?abfraw.                                    
+        BIND(CONCAT("mardi:", STRAFTER(STR(?abfraw), STR(wd:))) AS ?abf)
+                                                          
+        ?abfraw wdt:{instance of} wd:{formula}.
+
+        OPTIONAL {{
+            ?abfraw rdfs:label ?abflraw
+            FILTER (lang(?abflraw) = 'en')
+        }}
+        OPTIONAL {{ ?abfraw rdfs:label ?abflraw_mul . FILTER (lang(?abflraw_mul) = 'mul') }}
+        BIND(COALESCE(?abflraw, ?abflraw_mul, "No Label Provided!") AS ?abfl)
+
+        OPTIONAL {{
+            ?abfraw schema:description ?abfdraw
+            FILTER (lang(?abfdraw) = 'en')
+        }}
+        OPTIONAL {{ ?abfraw schema:description ?abfdraw_mul . FILTER (lang(?abfdraw_mul) = 'mul') }}
+        BIND(COALESCE(?abfdraw, ?abfdraw_mul, "No Description Provided!") AS ?abfd)
+                                                  
+    }}
+
+    OPTIONAL {{   
+                                                    
+        OPTIONAL {{
+                                                          
+            {{
+                SELECT ?statement13 (GROUP_CONCAT(DISTINCT ?afq_entry; separator=" <<||>> ") AS ?afq)
+                WHERE {{
+                    VALUES ?id {{{0}}}
+                    ?afraw wdt:{approximated by} ?id.
+                    ?afraw p:{approximated by} ?statement13.
+                                                          
+                    OPTIONAL {{
+                        ?statement13 pq:{assumes} ?qua13raw.
+                        BIND(CONCAT("mardi:", STRAFTER(STR(?qua13raw), STR(wd:))) AS ?qua13)
+                                                             
+                        OPTIONAL {{
+                            ?qua13raw rdfs:label ?afqlraw.
+                            FILTER (lang(?afqlraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua13raw rdfs:label ?afqlraw_mul . FILTER (lang(?afqlraw_mul) = 'mul') }}
+                        BIND(COALESCE(?afqlraw, ?afqlraw_mul, "No Label Provided!") AS ?afql)
+
+                        OPTIONAL {{
+                            ?qua13raw schema:description ?afqdraw.
+                            FILTER (lang(?afqdraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua13raw schema:description ?afqdraw_mul . FILTER (lang(?afqdraw_mul) = 'mul') }}
+                        BIND(COALESCE(?afqdraw, ?afqdraw_mul, "No Description Provided!") AS ?afqd)                                   
+                    }}
+
+                    BIND(COALESCE(?qua13, "") AS ?qua13_final)
+                    BIND(COALESCE(?afql, "") AS ?afql_final)
+                    BIND(COALESCE(?afqd, "") AS ?afqd_final)
+                    
+                    BIND(IF((?qua13_final = "" && ?afql_final = "" && ?afqd_final = ""),"",CONCAT(?qua13_final, " || ", ?afql_final, " || ", ?afqd_final)) AS ?afq_entry)
+                                                             
+                }}
+                GROUP BY ?statement13
+            }}
+        }}
+                                                        
+        ?afraw p:{approximated by} ?statement13.
+        ?statement13 ps:{approximated by} ?id.
+        BIND(CONCAT("mardi:", STRAFTER(STR(?afraw), STR(wd:))) AS ?af)
+                                                          
+        ?afraw wdt:{instance of} wd:{formula}.
+
+        OPTIONAL {{
+            ?afraw rdfs:label ?aflraw
+            FILTER (lang(?aflraw) = 'en')
+        }}
+        OPTIONAL {{ ?afraw rdfs:label ?aflraw_mul . FILTER (lang(?aflraw_mul) = 'mul') }}
+        BIND(COALESCE(?aflraw, ?aflraw_mul, "No Label Provided!") AS ?afl)
+
+        OPTIONAL {{
+            ?afraw schema:description ?afdraw
+            FILTER (lang(?afdraw) = 'en')
+        }}
+        OPTIONAL {{ ?afraw schema:description ?afdraw_mul . FILTER (lang(?afdraw_mul) = 'mul') }}
+        BIND(COALESCE(?afdraw, ?afdraw_mul, "No Description Provided!") AS ?afd)
+
+    }}
+}}
+GROUP BY ?id

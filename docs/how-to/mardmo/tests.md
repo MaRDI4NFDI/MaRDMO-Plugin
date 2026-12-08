@@ -260,6 +260,10 @@ reused, or an internal error of the export.  Things learned:
   quantities, tasks, models, algorithms); relations stored on the other item
   ("approximates" is stored as "approximated by" there, see `get_relations()`)
   close them.
+- An approximation needs an assumption (#283), also between quantities: give
+  each one a formula, otherwise the build stops at the checks.  The
+  assumptions of the quantities in the model documentation use an item of
+  each source (`tests/static/test_synthetic.py`).
 - Choose Wikidata items without a twin on the portal and without a long chain
   of defining formulas (MaRDMO adds a page for every quantity of a Wikidata
   formula, recursively).

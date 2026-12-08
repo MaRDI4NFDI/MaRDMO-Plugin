@@ -162,6 +162,40 @@ class RelatantWithQualifier:
         )
 
 
+@dataclass
+class RelatantWithClassAndQualifier:
+    '''A relatant with its class and the qualifier of its statement.
+
+    For the relations between quantities: the class decides the block of the
+    questionnaire (quantity or kind of quantity), the qualifier holds the
+    assumptions of an approximation or specialization (#283).
+    '''
+    id: Optional[str]
+    label: Optional[str]
+    description: Optional[str]
+    item_class: Optional[str]
+    qualifier: Optional[str]
+
+    @classmethod
+    def from_query(cls, raw: str) -> 'RelatantWithClassAndQualifier':
+        '''Parse ``"id || label || description || class || qualifier"`` (qualifier entries ``' <<||>> '``-separated).
+
+        Without qualifier (``"id || label || description || class"``) the qualifier is empty.
+        '''
+        fields = raw.split(" || ", 4)
+        identifier, label, description, item_class, qualifier = fields + [''] * (5 - len(fields))
+        # Sorted, as in RelatantWithQualifier: equal qualifiers compare equal
+        if qualifier:
+            qualifier = ' <<||>> '.join(sorted(qualifier.split(' <<||>> ')))
+        return cls(
+            id = identifier,
+            label = label,
+            description = description,
+            item_class = item_class or None,
+            qualifier = qualifier,
+        )
+
+
 class QueryBatch:
     '''Base of the entities filled from a batch SPARQL query (one row per item).
 

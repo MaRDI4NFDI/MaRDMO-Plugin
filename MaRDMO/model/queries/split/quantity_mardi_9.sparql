@@ -1,0 +1,152 @@
+# Part 9 of 10 of the MaRDI query quantity_mardi.sparql (see README.md).
+SELECT
+?id
+(GROUP_CONCAT(DISTINCT CONCAT(?sbq, " || ", ?sbql, " || ", ?sbqd, " || ", ?sbqc, " || ", ?sbqq); SEPARATOR=" <|> ") AS ?specialized_by)
+(GROUP_CONCAT(DISTINCT CONCAT(?sq, " || ", ?sql, " || ", ?sqd, " || ", ?sqc, " || ", ?sqq); SEPARATOR=" <|> ") AS ?specializes)
+
+WHERE {{
+
+    VALUES ?id {{{0}}}
+
+    OPTIONAL {{   
+
+        OPTIONAL {{
+                                                          
+            {{
+                SELECT ?statement10 (GROUP_CONCAT(DISTINCT ?sbqq_entry; separator=" <<||>> ") AS ?sbqq)
+                WHERE {{
+                    VALUES ?id {{{0}}}
+                    ?id p:{specialized by} ?statement10.
+
+                    OPTIONAL {{
+                        ?statement10 pq:{assumes} ?qua10raw.
+                        BIND(CONCAT("mardi:", STRAFTER(STR(?qua10raw), STR(wd:))) AS ?qua10)
+                                                             
+                        OPTIONAL {{
+                            ?qua10raw rdfs:label ?sbqqlraw.
+                            FILTER (lang(?sbqqlraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua10raw rdfs:label ?sbqqlraw_mul . FILTER (lang(?sbqqlraw_mul) = 'mul') }}
+                        BIND(COALESCE(?sbqqlraw, ?sbqqlraw_mul, "No Label Provided!") AS ?sbqql)
+
+                        OPTIONAL {{
+                            ?qua10raw schema:description ?sbqqdraw.
+                            FILTER (lang(?sbqqdraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua10raw schema:description ?sbqqdraw_mul . FILTER (lang(?sbqqdraw_mul) = 'mul') }}
+                        BIND(COALESCE(?sbqqdraw, ?sbqqdraw_mul, "No Description Provided!") AS ?sbqqd)
+                    }}
+
+                    BIND(COALESCE(?qua10, "") AS ?qua10_final)
+                    BIND(COALESCE(?sbqql, "") AS ?sbqql_final)
+                    BIND(COALESCE(?sbqqd, "") AS ?sbqqd_final)
+                    
+                    BIND(IF((?qua10_final = "" && ?sbqql_final = "" && ?sbqqd_final = ""),"",CONCAT(?qua10_final, " || ", ?sbqql_final, " || ", ?sbqqd_final)) AS ?sbqq_entry)
+                                                             
+                }}
+                GROUP BY ?statement10
+            }}
+        }}
+                                                        
+        ?id p:{specialized by} ?statement10.
+        ?statement10 ps:{specialized by} ?sbqraw.                                    
+        BIND(CONCAT("mardi:", STRAFTER(STR(?sbqraw), STR(wd:))) AS ?sbq)
+                                                          
+        {{
+            ?sbqraw wdt:{instance of} wd:{quantity}.
+            BIND("Quantity" AS ?sbqc)
+        }}
+        UNION
+        {{
+            ?sbqraw wdt:{instance of} wd:{kind of quantity}.
+            BIND("QuantityKind" AS ?sbqc)
+        }}
+
+        OPTIONAL {{
+            ?sbqraw rdfs:label ?sbqlraw
+            FILTER (lang(?sbqlraw) = 'en')
+        }}
+        OPTIONAL {{ ?sbqraw rdfs:label ?sbqlraw_mul . FILTER (lang(?sbqlraw_mul) = 'mul') }}
+        BIND(COALESCE(?sbqlraw, ?sbqlraw_mul, "No Label Provided!") AS ?sbql)
+
+        OPTIONAL {{
+            ?sbqraw schema:description ?sbqdraw
+            FILTER (lang(?sbqdraw) = 'en')
+        }}
+        OPTIONAL {{ ?sbqraw schema:description ?sbqdraw_mul . FILTER (lang(?sbqdraw_mul) = 'mul') }}
+        BIND(COALESCE(?sbqdraw, ?sbqdraw_mul, "No Description Provided!") AS ?sbqd)
+                                                  
+    }}
+
+    OPTIONAL {{   
+                                                    
+        OPTIONAL {{
+                                                          
+            {{
+                SELECT ?statement11 (GROUP_CONCAT(DISTINCT ?sqq_entry; separator=" <<||>> ") AS ?sqq)
+                WHERE {{
+                    VALUES ?id {{{0}}}
+                    ?sqraw wdt:{specialized by} ?id.
+                    ?sqraw p:{specialized by} ?statement11.
+                                                          
+                    OPTIONAL {{
+                        ?statement11 pq:{assumes} ?qua11raw.
+                        BIND(CONCAT("mardi:", STRAFTER(STR(?qua11raw), STR(wd:))) AS ?qua11)
+                                                             
+                        OPTIONAL {{
+                            ?qua11raw rdfs:label ?sqqlraw.
+                            FILTER (lang(?sqqlraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua11raw rdfs:label ?sqqlraw_mul . FILTER (lang(?sqqlraw_mul) = 'mul') }}
+                        BIND(COALESCE(?sqqlraw, ?sqqlraw_mul, "No Label Provided!") AS ?sqql)
+
+                        OPTIONAL {{
+                            ?qua11raw schema:description ?sqqdraw.
+                            FILTER (lang(?sqqdraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua11raw schema:description ?sqqdraw_mul . FILTER (lang(?sqqdraw_mul) = 'mul') }}
+                        BIND(COALESCE(?sqqdraw, ?sqqdraw_mul, "No Description Provided!") AS ?sqqd)                                   
+                    }}
+
+                    BIND(COALESCE(?qua11, "") AS ?qua11_final)
+                    BIND(COALESCE(?sqql, "") AS ?sqql_final)
+                    BIND(COALESCE(?sqqd, "") AS ?sqqd_final)
+                    
+                    BIND(IF((?qua11_final = "" && ?sqql_final = "" && ?sqqd_final = ""),"",CONCAT(?qua11_final, " || ", ?sqql_final, " || ", ?sqqd_final)) AS ?sqq_entry)
+                                                             
+                }}
+                GROUP BY ?statement11
+            }}
+        }}
+                                                        
+        ?sqraw p:{specialized by} ?statement11.
+        ?statement11 ps:{specialized by} ?id.
+        BIND(CONCAT("mardi:", STRAFTER(STR(?sqraw), STR(wd:))) AS ?sq)
+                                                          
+        {{
+            ?sqraw wdt:{instance of} wd:{quantity}.
+            BIND("Quantity" AS ?sqc)
+        }}
+        UNION
+        {{
+            ?sqraw wdt:{instance of} wd:{kind of quantity}.
+            BIND("QuantityKind" AS ?sqc)
+        }}
+
+        OPTIONAL {{
+            ?sqraw rdfs:label ?sqlraw
+            FILTER (lang(?sqlraw) = 'en')
+        }}
+        OPTIONAL {{ ?sqraw rdfs:label ?sqlraw_mul . FILTER (lang(?sqlraw_mul) = 'mul') }}
+        BIND(COALESCE(?sqlraw, ?sqlraw_mul, "No Label Provided!") AS ?sql)
+
+        OPTIONAL {{
+            ?sqraw schema:description ?sqdraw
+            FILTER (lang(?sqdraw) = 'en')
+        }}
+        OPTIONAL {{ ?sqraw schema:description ?sqdraw_mul . FILTER (lang(?sqdraw_mul) = 'mul') }}
+        BIND(COALESCE(?sqdraw, ?sqdraw_mul, "No Description Provided!") AS ?sqd)
+
+    }}
+}}
+GROUP BY ?id

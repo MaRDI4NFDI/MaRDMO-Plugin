@@ -3725,6 +3725,21 @@
 			<updated>2026-11-17T13:39:54.966178+01:00</updated>
 		</value>
 		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/formulation/formulation-assumption"/>
+			<set_prefix>11</set_prefix>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>total prey at carrying capacity (sound and infected prey together equal the carrying capacity)</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:785e3252-545a-5234-8281-ffa2fce03373</external_id>
+			<created>2026-12-08T00:00:00+01:00</created>
+			<updated>2026-12-08T00:00:00+01:00</updated>
+		</value>
+		<value>
 			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/formulation/id"/>
 			<set_prefix/>
 			<set_index>0</set_index>
@@ -5718,6 +5733,21 @@
 			<external_id/>
 			<created>2026-11-12T20:17:03.988470+01:00</created>
 			<updated>2026-11-17T13:39:55.613129+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/model/model-assumption"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>total prey at carrying capacity (sound and infected prey together equal the carrying capacity)</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:785e3252-545a-5234-8281-ffa2fce03373</external_id>
+			<created>2026-12-08T00:00:00+01:00</created>
+			<updated>2026-12-08T00:00:00+01:00</updated>
 		</value>
 		<value>
 			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/model/name"/>

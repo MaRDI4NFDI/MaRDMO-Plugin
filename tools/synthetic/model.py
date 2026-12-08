@@ -106,15 +106,7 @@ def describe(doc):
     quantity_b.block('element', {'element/symbol': 'a', 'element/quantity': quantity_a})
     quantity_b.block('element', {'element/symbol': 'c', 'element/quantity': quantity_c})
     # Relations between quantities and quantity kinds
-    # Quantity B is defined with A: A's relations go to C (and to the portal where they are stored there)
-    # A approximates C and is approximated by C: a cycle of new quantities (#164)
-    for relation, relatant in (('approximated-by', quantity_c), ('approximates', quantity_c),
-                               ('discretized-by', quantity_c), ('discretizes', PARTICLE_VELOCITY),
-                               ('nondimensionalized-by', quantity_c), ('nondimensionalizes', PARTICLE_VELOCITY),
-                               ('similar-to', PARTICLE_VELOCITY), ('specialized-by', quantity_c),
-                               ('specializes', FLUID_VELOCITY)):
-        quantity_a.block('quantity-to-quantity', {'quantity-to-quantity/relation': relation,
-                                                  'quantity-to-quantity/relatant': [relatant]})
+    # (between quantities after the formulas: approximations need their assumptions)
     quantity_a.block('quantity-to-quantity-kind', {'quantity-to-quantity-kind/relation': 'specializes',
                                                    'quantity-to-quantity-kind/relatant': [kind_a, INTEGER]})
     for relation, relatant in (('discretized-by', kind_b), ('discretizes', INTEGER),
@@ -185,8 +177,7 @@ def describe(doc):
     # Relations stored on the other item ("approximates" is "approximated by" there) close cycles
     # of new items (#164): A approximated by B, B specialized by C, A approximates C (A, B, C);
     # A approximated by B, A linearizes B (A, B).  The others go to the portal
-    for relation, relatant in (('approximated-by', formulas['B']), ('approximates', formulas['C']),
-                               ('discretized-by', formulas['B']), ('discretizes', SIS_INFECTIOUS),
+    for relation, relatant in (('discretized-by', formulas['B']), ('discretizes', SIS_INFECTIOUS),
                                ('is-weak-formulation-of', SIS_INFECTIOUS), ('has-weak-formulation', formulas['B']),
                                ('linearized-by', formulas['C']), ('linearizes', formulas['B']),
                                ('nondimensionalized-by', formulas['B']), ('nondimensionalizes', SIS_INFECTIOUS),
@@ -206,6 +197,37 @@ def describe(doc):
     formulas['C'].block('formulation-to-formulation', {
         'formulation-relation': 'specializes', 'formulation-relatant': [SIS_INFECTIOUS],
         'formulation-assumption': [formulas['D']]})
+    # An approximation needs its assumption (#283)
+    formulas['A'].block('formulation-to-formulation', {
+        'formulation-relation': 'approximated-by', 'formulation-relatant': [formulas['B']],
+        'formulation-assumption': [formulas['D']]})
+    formulas['A'].block('formulation-to-formulation', {
+        'formulation-relation': 'approximates', 'formulation-relatant': [formulas['C']],
+        'formulation-assumption': [SIS_INFECTIOUS]})
+
+    # --- Relations between quantities -----------------------------------------------------
+    # Quantity B is defined with A: A's relations go to C (and to the portal where they are stored there)
+    for relation, relatant in (('discretized-by', quantity_c), ('discretizes', PARTICLE_VELOCITY),
+                               ('nondimensionalized-by', quantity_c), ('nondimensionalizes', PARTICLE_VELOCITY),
+                               ('similar-to', PARTICLE_VELOCITY), ('specialized-by', quantity_c)):
+        quantity_a.block('quantity-to-quantity', {'quantity-to-quantity/relation': relation,
+                                                  'quantity-to-quantity/relatant': [relatant]})
+    # A approximates C and is approximated by C: a cycle of new quantities (#164), with their
+    # assumptions (#283), of each source; a specialization may have assumptions too
+    typed_assumption = Typed('MaRDMO synthetic formula typed into a quantity assumption')
+    quantity_a.block('quantity-to-quantity', {
+        'quantity-to-quantity/relation': 'approximated-by', 'quantity-to-quantity/relatant': [quantity_c],
+        'quantity-to-quantity/assumption': [formulas['A'], IDEAL_GAS_LAW, SIS_INFECTIOUS, typed_assumption]})
+    typed = doc.find('formulation', typed_assumption)
+    typed.answer('description', 'synthetic formula typed into the assumption of a quantity')
+    typed.answer('formula', 'c = 0')
+    typed.block('element', {'element/symbol': 'c', 'element/quantity': quantity_c})
+    quantity_a.block('quantity-to-quantity', {
+        'quantity-to-quantity/relation': 'approximates', 'quantity-to-quantity/relatant': [quantity_c],
+        'quantity-to-quantity/assumption': [formulas['C']]})
+    quantity_a.block('quantity-to-quantity', {
+        'quantity-to-quantity/relation': 'specializes', 'quantity-to-quantity/relatant': [FLUID_VELOCITY],
+        'quantity-to-quantity/assumption': [formulas['B']]})
 
     # --- Computational tasks ------------------------------------------------------------
     task_a = doc.tab('task', 'CT1', synthetic('computational task', 'A'))
@@ -236,11 +258,14 @@ def describe(doc):
             task.block('task-to-quantity', {'quantity-relation': relation, 'quantity-relatant': [relatant]})
     task_b.block('task-to-quantity', {'quantity-relation': 'contains-input', 'quantity-relatant': [NUMBER_OF_INFECTED]})
     # A approximates B and is approximated by B: a cycle of new tasks (#164)
-    for relation, relatant in (('approximates', task_b), ('approximated-by', task_b), ('contains', task_b),
+    for relation, relatant in (('contains', task_b),
                                ('contained-in', KINETIC_SIMULATION), ('discretizes', KINETIC_SIMULATION),
                                ('discretized-by', task_b), ('linearizes', KINETIC_SIMULATION), ('linearized-by', task_b),
                                ('similar-to', KINETIC_SIMULATION)):
         task_a.block('task-to-task', {'task-relation': relation, 'task-relatant': [relatant]})
+    for relation, assumption in (('approximates', formulas['C']), ('approximated-by', formulas['D'])):
+        task_a.block('task-to-task', {'task-relation': relation, 'task-relatant': [task_b],
+                                      'task-assumption': [assumption]})
     task_a.block('task-to-task', {'task-relation': 'specializes', 'task-relatant': [KINETIC_SIMULATION],
                                   'task-assumption': [formulas['A']]})
     task_b.block('task-to-task', {'task-relation': 'specialized-by', 'task-relatant': [KINETIC_SIMULATION],
@@ -281,11 +306,14 @@ def describe(doc):
             'formulation-relation': relation, 'formulation-relatant': [relatants[number % len(relatants)]]})
     # Cycles of new models (#164): A approximates C and is approximated by C; A is the weak
     # formulation of B and has B as weak formulation
-    for relation, relatant in (('approximates', model_c), ('approximated-by', model_c), ('contains', model_b),
+    for relation, relatant in (('contains', model_b),
                                ('contained-in', SIS_MODEL), ('discretizes', SIS_MODEL), ('discretized-by', model_c),
                                ('has-weak-formulation', model_b), ('is-weak-formulation-of', model_b),
                                ('linearizes', SIS_MODEL), ('linearized-by', model_c), ('similar-to', SIS_MODEL)):
         model_a.block('model-to-model', {'model-relation': relation, 'model-relatant': [relatant]})
+    for relation, assumption in (('approximates', formulas['B']), ('approximated-by', formulas['C'])):
+        model_a.block('model-to-model', {'model-relation': relation, 'model-relatant': [model_c],
+                                         'model-assumption': [assumption]})
     model_b.block('model-to-model', {'model-relation': 'specializes', 'model-relatant': [model_a],
                                      'model-assumption': [formulas['C']]})
     model_c.block('model-to-model', {'model-relation': 'specialized-by', 'model-relatant': [SIS_MODEL],

@@ -92,6 +92,16 @@ choose its [project] entry.
 A selected item from the MaRDI Portal or Wikidata gets its own tab too,
 filled in by MaRDMO.
 
+### Assumptions
+
+An approximation (*approximated by*, *approximates*) of a mathematical
+model, computational task, formula or quantity holds under assumptions:
+choose at least one formula in the question **Assumption under which the
+relation holds** next to it, e.g. "total prey at carrying capacity" for a
+model of rapidly growing prey.  A
+specialization may have assumptions too, but does not need any.  Each
+formula you choose gets a tab, like any related item.
+
 ### Items from Wikidata
 
 An item you select from Wikidata is filled completely, and it brings the
@@ -328,9 +338,11 @@ does not stop it: a reference of a portal software, the size of a portal
 data set, or an invalid value the portal item has already.  The box lists
 these under **Portal items you could complete (optional)**, marked in blue,
 and the export button stays enabled.  If you complete them in the interview,
-the export adds what you entered to the portal item.  A value you add to a
-portal item must be valid, as everything MaRDMO writes: an invalid one is
-red and stops the export.
+the export adds what you entered to the portal item.  What you add to a
+portal item must be complete and valid, as everything MaRDMO writes: a
+relation you add needs what a relation of a new item needs (e.g. the
+assumption of an approximation), and an invalid value is red.  Both stop
+the export.  What the portal item came with stays a blue hint.
 
 The export checks once more.  If something changed since the preview (in
 your documentation, or on the MaRDI Portal), it stops before anything is

@@ -460,11 +460,13 @@ class PrepareModel(CatalogExport):
             payload.add_in_defining_formula()
 
             if qtype == "quantity":
+                # Between quantities with their assumptions (#283)
                 payload.add_multiple_relation(
                     statement = {
                         'relation': "Q2Q",
                         'relatant': "QRelatant-Q"
-                    }
+                    },
+                    optional_qualifier = ['assumes']
                 )
 
                 payload.add_multiple_relation(

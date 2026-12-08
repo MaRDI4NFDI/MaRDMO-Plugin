@@ -1,9 +1,7 @@
-# Part 5 of 7 of the MaRDI query task_mardi.sparql (see README.md).
+# Part 5 of 8 of the MaRDI query task_mardi.sparql (see README.md).
 SELECT
 ?id
 (GROUP_CONCAT(DISTINCT CONCAT(?st, " || ", ?stl, " || ", ?std, " || ", ?stq); SEPARATOR=" <|> ") AS ?specializes)
-(GROUP_CONCAT(DISTINCT CONCAT(?abt, " || ", ?abtl, " || ", ?abtd); SEPARATOR=" <|> ") AS ?approximated_by)
-(GROUP_CONCAT(DISTINCT CONCAT(?at, " || ", ?atl, " || ", ?atd); SEPARATOR=" <|> ") AS ?approximates)
 (GROUP_CONCAT(DISTINCT CONCAT(?cont, " || ", ?contl, " || ", ?contd, " || "); SEPARATOR=" <|> ") AS ?contains_task)
 
 WHERE {{
@@ -71,47 +69,6 @@ WHERE {{
         OPTIONAL {{ ?straw schema:description ?stdraw_mul . FILTER (lang(?stdraw_mul) = 'mul') }}
         BIND(COALESCE(?stdraw, ?stdraw_mul, "No Description Provided!") AS ?std)
                                                   
-    }}
-
-    OPTIONAL {{
-        ?id wdt:{approximated by} ?abtraw.
-        BIND(CONCAT("mardi:", STRAFTER(STR(?abtraw), STR(wd:))) AS ?abt)
-         
-        ?abtraw wdt:{instance of} wd:{computational task}.
-
-        OPTIONAL {{
-            ?abtraw rdfs:label ?abtlraw.
-            FILTER (lang(?abtlraw) = 'en')
-        }}
-        OPTIONAL {{ ?abtraw rdfs:label ?abtlraw_mul . FILTER (lang(?abtlraw_mul) = 'mul') }}
-        BIND(COALESCE(?abtlraw, ?abtlraw_mul, "No Label Provided!") AS ?abtl)
-
-        OPTIONAL {{
-            ?abtraw schema:description ?abtdraw
-            FILTER (lang(?abtdraw) = 'en')
-        }}
-        OPTIONAL {{ ?abtraw schema:description ?abtdraw_mul . FILTER (lang(?abtdraw_mul) = 'mul') }}
-        BIND(COALESCE(?abtdraw, ?abtdraw_mul, "No Description Provided!") AS ?abtd)
-    }}
-
-    OPTIONAL {{
-        ?atraw wdt:{approximated by} ?id.
-        BIND(CONCAT("mardi:", STRAFTER(STR(?atraw), STR(wd:))) AS ?at)
-         
-        ?atraw wdt:{instance of} wd:{computational task}.
-        OPTIONAL {{
-            ?atraw rdfs:label ?atlraw.
-            FILTER (lang(?atlraw) = 'en')
-        }}
-        OPTIONAL {{ ?atraw rdfs:label ?atlraw_mul . FILTER (lang(?atlraw_mul) = 'mul') }}
-        BIND(COALESCE(?atlraw, ?atlraw_mul, "No Label Provided!") AS ?atl)
-
-        OPTIONAL {{
-            ?atraw schema:description ?atdraw
-            FILTER (lang(?atdraw) = 'en')
-        }}
-        OPTIONAL {{ ?atraw schema:description ?atdraw_mul . FILTER (lang(?atdraw_mul) = 'mul') }}
-        BIND(COALESCE(?atdraw, ?atdraw_mul, "No Description Provided!") AS ?atd)
     }}
 
     OPTIONAL {{

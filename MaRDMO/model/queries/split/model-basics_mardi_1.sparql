@@ -1,4 +1,4 @@
-# Part 1 of 9 of the MaRDI query model-basics_mardi.sparql (see README.md).
+# Part 1 of 10 of the MaRDI query model-basics_mardi.sparql (see README.md).
 # This part decides which items exist; the others add their columns to its rows.
 SELECT
 ?id

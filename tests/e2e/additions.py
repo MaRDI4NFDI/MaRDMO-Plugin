@@ -146,10 +146,13 @@ def vocabulary(name):
 
 
 def model(project):
-    '''Model A: an alias, a new governing equation with a new quantity, specializes model B assuming formula C.'''
+    '''Model A: an alias, a new governing equation with a new quantity, approximates model B assuming formula C and
+    specializes model C; quantity A is approximated by the new quantity, assuming the new formula.'''
     model_a = find(project, 'model', 'MaRDMO synthetic mathematical model A')
     model_b = find(project, 'model', 'MaRDMO synthetic mathematical model B')
+    model_c = find(project, 'model', 'MaRDMO synthetic mathematical model C')
     formula_c = find(project, 'formulation', 'MaRDMO synthetic formula C')
+    quantity_a = find(project, 'quantity', 'MaRDMO synthetic quantity A')
     quantity = page(project, 'quantity', f'{ADDED} quantity', 'quantity added to a model selected again', 'Q+')
     put(project, 'quantity/is-quantity-or-quantity-kind', option='mathmoddb/quantity', set_index=quantity.index)
     formula = page(project, 'formulation', f'{ADDED} formula', 'formula added to a model selected again', 'F+')
@@ -158,9 +161,14 @@ def model(project):
     put(project, 'formulation/element/quantity', set_prefix=f'{formula.index}|0|0', **quantity.relatant)
     relate(project, model_a, 'formulation-relation', 'mathmoddb/contains-governing-equation', 'formulation-relatant',
            formula, prefix=f'{model_a.index}|0')
-    specializes = relate(project, model_a, 'model-relation', 'mathmoddb/specializes', 'model-relatant', model_b)
-    # A specialization needs its assumption
-    add_to(project, model_a, 'model-assumption', formula_c, specializes)
+    # An approximation needs its assumption (#283), on a page loaded from the portal as well
+    approximates = relate(project, model_a, 'model-relation', 'mathmoddb/approximates', 'model-relatant', model_b)
+    add_to(project, model_a, 'model-assumption', formula_c, approximates)
+    # A specialization may go without
+    relate(project, model_a, 'model-relation', 'mathmoddb/specializes', 'model-relatant', model_c)
+    approximated = relate(project, quantity_a, 'quantity-to-quantity/relation', 'mathmoddb/approximated-by',
+                          'quantity-to-quantity/relatant', quantity)
+    add_to(project, quantity_a, 'quantity-to-quantity/assumption', formula, approximated)
     alias(project, model_a, f'{ADDED} model alias')
     return {
         'items': [(quantity.name, quantity.description), (formula.name, formula.description)],
@@ -168,8 +176,10 @@ def model(project):
             (formula.name, 'defining formula', r'\Delta p = 0', ()),
             (formula.name, 'in defining formula', 'p', (('symbol represents', quantity.name),)),
             (model_a.name, 'contains', formula.name, (('object has role', vocabulary('governing equation')),)),
-            # Specializing is stated on the general model
-            (model_b.name, 'specialized by', model_a.name, (('assumes', formula_c.name),)),
+            # Approximating and specializing are stated on the approximated and the general model
+            (model_b.name, 'approximated by', model_a.name, (('assumes', formula_c.name),)),
+            (model_c.name, 'specialized by', model_a.name, ()),
+            (quantity_a.name, 'approximated by', quantity.name, (('assumes', formula.name),)),
         ],
         'aliases': [(model_a.name, f'{ADDED} model alias')],
     }

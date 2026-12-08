@@ -1,4 +1,4 @@
-# Part 4 of 8 of the MaRDI query quantity_mardi.sparql (see README.md).
+# Part 4 of 10 of the MaRDI query quantity_mardi.sparql (see README.md).
 SELECT
 ?id
 ?is_space_continuous

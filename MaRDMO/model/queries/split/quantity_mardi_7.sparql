@@ -1,7 +1,6 @@
-# Part 7 of 8 of the MaRDI query quantity_mardi.sparql (see README.md).
+# Part 7 of 10 of the MaRDI query quantity_mardi.sparql (see README.md).
 SELECT
 ?id
-(GROUP_CONCAT(DISTINCT CONCAT(?aq, " || ", ?aql, " || ", ?aqd, " || ", ?aqc); SEPARATOR=" <|> ") AS ?approximates)
 (GROUP_CONCAT(DISTINCT CONCAT(?lbq, " || ", ?lbql, " || ", ?lbqd, " || ", ?lbqc); SEPARATOR=" <|> ") AS ?linearized_by)
 (GROUP_CONCAT(DISTINCT CONCAT(?lq, " || ", ?lql, " || ", ?lqd, " || ", ?lqc); SEPARATOR=" <|> ") AS ?linearizes)
 (GROUP_CONCAT(DISTINCT CONCAT(?nbq, " || ", ?nbql, " || ", ?nbqd, " || ", ?nbqc); SEPARATOR=" <|> ") AS ?nondimensionalized_by)
@@ -9,35 +8,6 @@ SELECT
 WHERE {{
 
     VALUES ?id {{{0}}}
-
-    OPTIONAL {{
-        ?aqraw wdt:{approximated by} ?id.
-        BIND(CONCAT("mardi:", STRAFTER(STR(?aqraw), STR(wd:))) AS ?aq)
-                                                               
-        {{
-            ?aqraw wdt:{instance of} wd:{quantity}.
-            BIND("Quantity" AS ?aqc)
-        }}
-        UNION
-        {{
-            ?aqraw wdt:{instance of} wd:{kind of quantity}.
-            BIND("QuantityKind" AS ?aqc)
-        }}
-
-        OPTIONAL {{
-            ?aqraw rdfs:label ?aqlraw.
-            FILTER (lang(?aqlraw) = 'en')
-        }}
-        OPTIONAL {{ ?aqraw rdfs:label ?aqlraw_mul . FILTER (lang(?aqlraw_mul) = 'mul') }}
-        BIND(COALESCE(?aqlraw, ?aqlraw_mul, "No Label Provided!") AS ?aql)
-
-        OPTIONAL {{
-            ?aqraw schema:description ?aqdraw
-            FILTER (lang(?aqdraw) = 'en')
-        }}
-        OPTIONAL {{ ?aqraw schema:description ?aqdraw_mul . FILTER (lang(?aqdraw_mul) = 'mul') }}
-        BIND(COALESCE(?aqdraw, ?aqdraw_mul, "No Description Provided!") AS ?aqd)
-    }}
 
     OPTIONAL {{
         ?id wdt:{linearized by} ?lbqraw.

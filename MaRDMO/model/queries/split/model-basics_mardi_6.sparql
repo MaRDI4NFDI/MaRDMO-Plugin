@@ -1,10 +1,8 @@
-# Part 6 of 9 of the MaRDI query model-basics_mardi.sparql (see README.md).
+# Part 6 of 10 of the MaRDI query model-basics_mardi.sparql (see README.md).
 SELECT
 ?id
 (GROUP_CONCAT(DISTINCT CONCAT(?sbm, " || ", ?sbml, " || ", ?sbmd, " || ", ?sbmq); SEPARATOR=" <|> ") AS ?specialized_by)
 (GROUP_CONCAT(DISTINCT CONCAT(?sm, " || ", ?sml, " || ", ?smd, " || ", ?smq); SEPARATOR=" <|> ") AS ?specializes)
-(GROUP_CONCAT(DISTINCT CONCAT(?abm, " || ", ?abml, " || ", ?abmd); SEPARATOR=" <|> ") AS ?approximated_by)
-(GROUP_CONCAT(DISTINCT CONCAT(?am, " || ", ?aml, " || ", ?amd); SEPARATOR=" <|> ") AS ?approximates)
 
 WHERE {{
 
@@ -135,46 +133,5 @@ WHERE {{
 
     }}
 
-    OPTIONAL {{
-        ?id wdt:{approximated by} ?abmraw.
-        BIND(CONCAT("mardi:", STRAFTER(STR(?abmraw), STR(wd:))) AS ?abm)
-         
-        ?abmraw wdt:{instance of} wd:{mathematical model}.
-
-        OPTIONAL {{
-            ?abmraw rdfs:label ?abmlraw.
-            FILTER (lang(?abmlraw) = 'en')
-        }}
-        OPTIONAL {{ ?abmraw rdfs:label ?abmlraw_mul . FILTER (lang(?abmlraw_mul) = 'mul') }}
-        BIND(COALESCE(?abmlraw, ?abmlraw_mul, "No Label Provided!") AS ?abml)
-        
-        OPTIONAL {{
-            ?abmraw schema:description ?abmdraw
-            FILTER (lang(?abmdraw) = 'en')
-        }}
-        OPTIONAL {{ ?abmraw schema:description ?abmdraw_mul . FILTER (lang(?abmdraw_mul) = 'mul') }}
-        BIND(COALESCE(?abmdraw, ?abmdraw_mul, "No Description Provided!") AS ?abmd)
-    }}
-
-    OPTIONAL {{
-        ?amraw wdt:{approximated by} ?id.
-        BIND(CONCAT("mardi:", STRAFTER(STR(?amraw), STR(wd:))) AS ?am)
-         
-        ?amraw wdt:{instance of} wd:{mathematical model}.
-        
-        OPTIONAL {{
-            ?amraw rdfs:label ?amlraw.
-            FILTER (lang(?amlraw) = 'en')
-        }}
-        OPTIONAL {{ ?amraw rdfs:label ?amlraw_mul . FILTER (lang(?amlraw_mul) = 'mul') }}
-        BIND(COALESCE(?amlraw, ?amlraw_mul, "No Label Provided!") AS ?aml)
-        
-        OPTIONAL {{
-            ?amraw schema:description ?amdraw
-            FILTER (lang(?amdraw) = 'en')
-        }}
-        OPTIONAL {{ ?amraw schema:description ?amdraw_mul . FILTER (lang(?amdraw_mul) = 'mul') }}
-        BIND(COALESCE(?amdraw, ?amdraw_mul, "No Description Provided!") AS ?amd)
-    }}
 }}
 GROUP BY ?id

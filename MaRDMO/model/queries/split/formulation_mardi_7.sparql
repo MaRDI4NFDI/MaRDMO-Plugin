@@ -1,10 +1,8 @@
-# Part 7 of 10 of the MaRDI query formulation_mardi.sparql (see README.md).
+# Part 7 of 11 of the MaRDI query formulation_mardi.sparql (see README.md).
 SELECT
 ?id
 (GROUP_CONCAT(DISTINCT CONCAT(?sbf, " || ", ?sbfl, " || ", ?sbfd, " || ", ?sbfq); SEPARATOR=" <|> ") AS ?specialized_by)
 (GROUP_CONCAT(DISTINCT CONCAT(?sf, " || ", ?sfl, " || ", ?sfd, " || ", ?sfq); SEPARATOR=" <|> ") AS ?specializes)
-(GROUP_CONCAT(DISTINCT CONCAT(?abf, " || ", ?abfl, " || ", ?abfd); SEPARATOR=" <|> ") AS ?approximated_by)
-(GROUP_CONCAT(DISTINCT CONCAT(?af, " || ", ?afl, " || ", ?afd); SEPARATOR=" <|> ") AS ?approximates)
 
 WHERE {{
 
@@ -133,45 +131,5 @@ WHERE {{
 
     }}
 
-    OPTIONAL {{
-        ?id wdt:{approximated by} ?abfraw.
-        BIND(CONCAT("mardi:", STRAFTER(STR(?abfraw), STR(wd:))) AS ?abf)
-
-        ?abfraw wdt:{instance of} wd:{formula}.
-
-        OPTIONAL {{
-            ?abfraw rdfs:label ?abflraw.
-            FILTER (lang(?abflraw) = 'en')
-        }}
-        OPTIONAL {{ ?abfraw rdfs:label ?abflraw_mul . FILTER (lang(?abflraw_mul) = 'mul') }}
-        BIND(COALESCE(?abflraw, ?abflraw_mul, "No Label Provided!") AS ?abfl)
-
-        OPTIONAL {{
-            ?abfraw schema:description ?abfdraw
-            FILTER (lang(?abfdraw) = 'en')
-        }}
-        OPTIONAL {{ ?abfraw schema:description ?abfdraw_mul . FILTER (lang(?abfdraw_mul) = 'mul') }}
-        BIND(COALESCE(?abfdraw, ?abfdraw_mul, "No Description Provided!") AS ?abfd)
-    }}
-
-    OPTIONAL {{
-        ?afraw wdt:{approximated by} ?id.
-        BIND(CONCAT("mardi:", STRAFTER(STR(?afraw), STR(wd:))) AS ?af)
-         
-        ?afraw wdt:{instance of} wd:{formula}.
-        OPTIONAL {{
-            ?afraw rdfs:label ?aflraw.
-            FILTER (lang(?aflraw) = 'en')
-        }}
-        OPTIONAL {{ ?afraw rdfs:label ?aflraw_mul . FILTER (lang(?aflraw_mul) = 'mul') }}
-        BIND(COALESCE(?aflraw, ?aflraw_mul, "No Label Provided!") AS ?afl)
-        
-        OPTIONAL {{
-            ?afraw schema:description ?afdraw
-            FILTER (lang(?afdraw) = 'en')
-        }}
-        OPTIONAL {{ ?afraw schema:description ?afdraw_mul . FILTER (lang(?afdraw_mul) = 'mul') }}
-        BIND(COALESCE(?afdraw, ?afdraw_mul, "No Description Provided!") AS ?afd)
-    }}
 }}
 GROUP BY ?id

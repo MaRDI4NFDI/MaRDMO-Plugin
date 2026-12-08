@@ -75,6 +75,7 @@ class PrepareWorkflow(CatalogExport):
             all_indices = sorted(set(models) | set(tasks))
             wf_data['model_task_pairs'] = [
                 {
+                    'set':       idx,
                     'model':     models.get(idx),
                     'tasks':     list(tasks.get(idx, {}).values()),
                     'has_model': bool(models.get(idx)),
@@ -101,6 +102,7 @@ class PrepareWorkflow(CatalogExport):
             )
             ps_data['algorithm_software_pairs'] = [
                 {
+                    'set':           idx,
                     'primary':       algo_by_set.get(idx, []),
                     'qualifier':     software.get(idx),
                     'has_primary':   bool(algo_by_set.get(idx)),
@@ -129,6 +131,7 @@ class PrepareWorkflow(CatalogExport):
             all_indices = sorted(set(meth_by_set) | set(instruments) | set(method_doc) | set(meth_params))
             ps_data['method_instrument_pairs'] = [
                 {
+                    'set':           idx,
                     'primary':       meth_by_set.get(idx, []),
                     'qualifier':     instruments.get(idx),
                     'has_primary':   bool(meth_by_set.get(idx)),
@@ -149,6 +152,7 @@ class PrepareWorkflow(CatalogExport):
             all_indices = sorted(set(cpu_dict) | set(count_dict) | set(cores_dict))
             hw_data['cpu_entries'] = [
                 {
+                    'set':         idx,
                     'id':          cpu_dict.get(idx, {}).get('ID'),
                     'name':        cpu_dict.get(idx, {}).get('Name'),
                     'description': cpu_dict.get(idx, {}).get('Description'),
