@@ -76,7 +76,11 @@ algorithm catalog; `IW`, `PS`, `DS`, `HW`, `S`, `A` in the workflow catalog):
 the pre-save router gives every saved tab answer this name, whether MaRDMO,
 an import or the interview saves it, so a name typed in RDMO's form is not
 taken and tab names cannot diverge.  In the interview `MaRDMO/js/tabs.js` makes
-a new or copied tab without RDMO's form and hides **Edit tab**.  Tabs saved
+a new or copied tab without RDMO's form and hides **Edit tab**: it fills the
+hidden form with a placeholder and submits it.  If RDMO empties the form's
+field again (an answer typed just before the click is saved at that moment)
+or keeps the form open, the script fills and submits it again; only after five
+seconds is the form shown as it is.  Tabs saved
 before keep their names until they are saved again.
 
 ## When the name or description of a page changes
