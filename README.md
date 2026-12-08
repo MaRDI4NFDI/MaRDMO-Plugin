@@ -46,6 +46,8 @@ In addition to documentation, MaRDMO provides a dedicated interview for searchin
 
 <!-- --8<-- [start:requirements] -->
 MaRDMO requires Python 3.10 or later and RDMO 2.5.1 or later. Follow the installation / update instructions of [RDMO](https://rdmo.readthedocs.io/en/latest/installation) if required.
+
+MaRDMO 0.8.x works with MaRDMO-Questionnaire 2.5.x: every release of the one with every release of the other.
 <!-- --8<-- [end:requirements] -->
 
 <!-- --8<-- [start:install] -->
@@ -124,7 +126,7 @@ Formulas entered in the questionnaires are checked with the TeX checker of the M
 ## MaRDMO-Questionnaire        
 
 <!-- --8<-- [start:questionnaire] -->
-The MaRDMO Plugin requires the [MaRDMO-Questionnaire](https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire), download its latest release [![Latest Release](https://img.shields.io/github/v/release/MaRDI4NFDI/MaRDMO-Questionnaire)](https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire/releases/latest).
+The MaRDMO Plugin requires the [MaRDMO-Questionnaire](https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire), download its latest 2.5.x release [![Latest Release](https://img.shields.io/github/v/release/MaRDI4NFDI/MaRDMO-Questionnaire)](https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire/releases/latest).
 
 Integrate the MaRDMO Questionnaire into your RDMO instance through the user interface of your RDMO instance (`Management -> Import -> attributes.xml/optionsets.xml/conditions.xml/catalogs.xml`) or via 
 

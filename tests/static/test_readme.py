@@ -80,3 +80,26 @@ def test_the_badges_show_workflows_that_exist():
     assert named == {'tests.yml', 'e2e-local-wikibase.yml', 'live-check.yml', 'docs.yml'}
     assert all((workflows / name).exists() for name in named)
     assert 'MaRDMO-Plugin%2Fbadges%2Fcoverage.json' in README
+
+
+ROOT = Path(__file__).parents[2]
+
+
+def questionnaire_series():
+    '''[tool.mardmo] questionnaire of pyproject.toml (a regular expression: no tomllib on Python 3.10).'''
+    match = re.search(r'^\[tool\.mardmo\][^\[]*?^questionnaire\s*=\s*"(\d+\.\d+)"',
+                      (ROOT / 'pyproject.toml').read_text(encoding='utf-8'), re.M | re.S)
+    assert match, '[tool.mardmo] questionnaire = "X.Y" is missing in pyproject.toml'
+    return match.group(1)
+
+
+def test_the_readme_names_the_questionnaire_series():
+    """The series of MaRDMO and of the questionnaire that work together (#294).
+
+    The MaRDMO series may be ahead of __version__, which is raised at the
+    release; the release checks that they agree (pypi-publish.yml).
+    """
+    questionnaire = questionnaire_series()
+    assert re.search(rf'MaRDMO \d+\.\d+\.x works with MaRDMO-Questionnaire {re.escape(questionnaire)}\.x',
+                     section('requirements'))
+    assert f'download its latest {questionnaire}.x release' in section('questionnaire')

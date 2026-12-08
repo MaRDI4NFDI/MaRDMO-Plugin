@@ -20,9 +20,15 @@ on:
       questionnaire_ref:
         type: string
         default: ''
+      # One quick combination only (Python 3.14, RDMO 2.5.2, SQLite): the other
+      # questionnaire releases of the series (#294)
+      quick:
+        type: boolean
+        default: false
 
 concurrency:
-  group: tests-${{ github.workflow }}-${{ github.ref }}
+  # A call per questionnaire release (pypi-publish.yml, series.yml) has a group of its own
+  group: tests-${{ github.workflow }}-${{ github.ref }}-${{ inputs.questionnaire_ref }}-${{ inputs.quick }}
   cancel-in-progress: true
 
 jobs:
@@ -32,16 +38,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ${{ github.event_name == 'push' && !inputs.full_matrix && fromJSON('["3.14"]') || fromJSON('["3.10", "3.13", "3.14"]') }}
-        rdmo: ${{ github.event_name == 'push' && !inputs.full_matrix && fromJSON('["2.5.2"]') || fromJSON('["2.5.1", "2.5.2"]') }}
+        python: ${{ (inputs.quick || github.event_name == 'push' && !inputs.full_matrix) && fromJSON('["3.14"]') || fromJSON('["3.10", "3.13", "3.14"]') }}
+        rdmo: ${{ (inputs.quick || github.event_name == 'push' && !inputs.full_matrix) && fromJSON('["2.5.2"]') || fromJSON('["2.5.1", "2.5.2"]') }}
         db: [sqlite]
         # Besides: one combination each on the databases of production
         # installations (RDMO's extras install their drivers)
-        include: ${{ github.event_name == 'push' && !inputs.full_matrix && fromJSON('[]') || fromJSON('[{"python":"3.14","rdmo":"2.5.2","db":"postgresql","db_label":", PostgreSQL 16","image":"postgres:16","port":"5432","user":"postgres","extra":"postgres","health":"pg_isready"},{"python":"3.14","rdmo":"2.5.2","db":"mysql","db_label":", MariaDB 11","image":"mariadb:11","port":"3306","user":"root","extra":"mysql","health":"healthcheck.sh --connect --innodb_initialized"}]') }}
+        include: ${{ (inputs.quick || github.event_name == 'push' && !inputs.full_matrix) && fromJSON('[]') || fromJSON('[{"python":"3.14","rdmo":"2.5.2","db":"postgresql","db_label":", PostgreSQL 16","image":"postgres:16","port":"5432","user":"postgres","extra":"postgres","health":"pg_isready"},{"python":"3.14","rdmo":"2.5.2","db":"mysql","db_label":", MariaDB 11","image":"mariadb:11","port":"3306","user":"root","extra":"mysql","health":"healthcheck.sh --connect --innodb_initialized"}]') }}
 
     # The browser tests: pull requests and releases, on Python 3.14, RDMO 2.5.2, SQLite
     env:
-      BROWSER_TESTS: ${{ (github.event_name != 'push' || inputs.full_matrix) && matrix.db == 'sqlite' && matrix.python == '3.14' && matrix.rdmo == '2.5.2' }}
+      BROWSER_TESTS: ${{ !inputs.quick && (github.event_name != 'push' || inputs.full_matrix) && matrix.db == 'sqlite' && matrix.python == '3.14' && matrix.rdmo == '2.5.2' }}
 
     # Not started for SQLite (empty image)
     services:
@@ -142,11 +148,12 @@ jobs:
       # coverage-badge.yml writes (this workflow stays read-only: the release
       # calls it with read permissions only)
       - name: Coverage for the badge
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !inputs.questionnaire_ref
         run: coverage report --format=total > coverage-total.txt
 
+      # Not in the calls of series.yml (one per questionnaire release, same run)
       - name: Keep the total for the badge
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !inputs.questionnaire_ref
         uses: actions/upload-artifact@v7
         with:
           name: coverage-total
