@@ -2315,6 +2315,18 @@
          "data_type": "wikibase-item",
          "id": "P1655"
         },
+        "qualifiers": [
+         {
+          "property": {
+           "data_type": "wikibase-item",
+           "id": "P1674"
+          },
+          "value": {
+           "content": "Item0000000015",
+           "type": "value"
+          }
+         }
+        ],
         "value": {
          "content": "Item0000000012",
          "type": "value"
@@ -2572,7 +2584,18 @@
      "P1655",
      "wikibase-item",
      "Item0000000012",
-     []
+     [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000015",
+        "type": "value"
+       }
+      }
+     ]
     ],
     [
      "P286",
@@ -2673,6 +2696,18 @@
          "data_type": "wikibase-item",
          "id": "P1655"
         },
+        "qualifiers": [
+         {
+          "property": {
+           "data_type": "wikibase-item",
+           "id": "P1674"
+          },
+          "value": {
+           "content": "Item0000000015",
+           "type": "value"
+          }
+         }
+        ],
         "value": {
          "content": "Item0000000013",
          "type": "value"
@@ -3280,7 +3315,18 @@
      "P1655",
      "wikibase-item",
      "Item0000000013",
-     []
+     [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P1674"
+       },
+       "value": {
+        "content": "Item0000000015",
+        "type": "value"
+       }
+      }
+     ]
     ]
    ],
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items",

@@ -7,8 +7,8 @@ documentation does that, tools/synthetic/model.py); the point is the size of
 the export and its order:
 
 - cycles through all new models, all formulas, all tasks and ten quantities
-  ("contains", "approximates"), so the export must create them before it
-  links them (#164);
+  ("contains", "approximates" with assumptions), so the export must create
+  them before it links them (#164);
 - chains of specializations with assumptions, of problems and of disciplines;
 - quantities defined by other quantities (a chain of ten definitions);
 - every symbol stands for one quantity in the whole documentation (#179).
@@ -79,10 +79,6 @@ def describe(doc):
         quantity.answer('formula', rf'{symbol(i)} \equiv {symbol(i - 10)} + {symbol(i - 9)}')
         for j in (i, i - 10, i - 9):
             quantity.block('element', {'element/symbol': symbol(j), 'element/quantity': quantities[j]})
-    # A cycle of the first ten: each approximates the next
-    for i in range(10):
-        quantities[i].block('quantity-to-quantity', {'quantity-to-quantity/relation': 'approximates',
-                                                     'quantity-to-quantity/relatant': [quantities[(i + 1) % 10]]})
 
     # --- Formulas ---------------------------------------------------------------------------
     formulas = []
@@ -107,6 +103,11 @@ def describe(doc):
             'formulation-assumption': [formulas[(i + 1) % FORMULAS]]})
     formulas[0].block('formulation-to-formulation', {'formulation-relation': 'similar-to',
                                                      'formulation-relatant': [SIS_INFECTIOUS]})
+    # A cycle of the first ten quantities: each approximates the next, under the assumption of a formula (#283)
+    for i in range(10):
+        quantities[i].block('quantity-to-quantity', {'quantity-to-quantity/relation': 'approximates',
+                                                     'quantity-to-quantity/relatant': [quantities[(i + 1) % 10]],
+                                                     'quantity-to-quantity/assumption': [formulas[i]]})
 
     # --- Computational tasks: a cycle -------------------------------------------------------
     tasks = []
@@ -119,7 +120,8 @@ def describe(doc):
                                         'quantity-relatant': [quantities[i + 10]]})
         tasks.append(task)
     for i in range(TASKS):
-        tasks[i].block('task-to-task', {'task-relation': 'approximates', 'task-relatant': [tasks[(i + 1) % TASKS]]})
+        tasks[i].block('task-to-task', {'task-relation': 'approximates', 'task-relatant': [tasks[(i + 1) % TASKS]],
+                                        'task-assumption': [formulas[5 * i + 1]]})
 
     # --- Mathematical models ----------------------------------------------------------------
     models = []
