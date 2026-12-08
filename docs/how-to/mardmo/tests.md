@@ -100,9 +100,12 @@ Every job fails if the coverage falls below `fail_under` in `pyproject.toml`
 lower it to make a pull request pass.  Locally:
 `coverage run -m pytest && coverage report`.
 
-After a push to `main`, the job `coverage-badge` writes the total as
-`coverage.json` to the branch `badges`, which the coverage badge of the README
-reads (shields.io); only this job may write to the repository.
+After a push to `main`, `tests.yml` keeps the total as the artifact
+`coverage-total`, and `coverage-badge.yml` (started by the finished test run)
+writes it as `coverage.json` to the branch `badges`, which the coverage badge
+of the README reads (shields.io).  `coverage-badge.yml` is the only workflow
+that writes; `tests.yml` must stay read-only, since the release calls it with
+read permissions and GitHub refuses to start it otherwise.
 
 Besides, `live-check.yml` checks the MaRDI Portal and Wikidata every night
 (see [Live check](#live-check-does-the-portal-still-answer-as-recorded)), and
