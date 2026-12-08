@@ -1,187 +1,168 @@
-SELECT ?publication ?doi ?label ?description
-       (GROUP_CONCAT(DISTINCT CONCAT(?inv, " || ", ?invl, " || ", ?invd, " || ", ?inv_class); SEPARATOR=" <|> ") AS ?invents)
-       (GROUP_CONCAT(DISTINCT CONCAT(?doc, " || ", ?docl, " || ", ?docd, " || ", ?doc_class); SEPARATOR=" <|> ") AS ?documents)
-       (GROUP_CONCAT(DISTINCT CONCAT(?stu, " || ", ?stul, " || ", ?stud, " || ", ?stu_class); SEPARATOR=" <|> ") AS ?studies)
-       (GROUP_CONCAT(DISTINCT CONCAT(?rev, " || ", ?revl, " || ", ?revd, " || ", ?rev_class); SEPARATOR=" <|> ") AS ?surveys)
-       (GROUP_CONCAT(DISTINCT CONCAT(?use, " || ", ?usel, " || ", ?used, " || ", ?use_class); SEPARATOR=" <|> ") AS ?uses)
-       (GROUP_CONCAT(DISTINCT CONCAT(?ana, " || ", ?anal, " || ", ?anad, " || ", ?ana_class); SEPARATOR=" <|> ") AS ?analyzes)
-       (GROUP_CONCAT(DISTINCT CONCAT(?app, " || ", ?appl, " || ", ?appd, " || ", ?app_class); SEPARATOR=" <|> ") AS ?applies)
+SELECT ?publication ?doi ?label ?description ?invents ?documents ?studies ?surveys ?uses ?analyzes ?applies
 
+# One subquery for each role, grouped by publication: the outer query joins one row
+# of each instead of the product of their items (#287)
 WHERE {{ VALUES ?publication {{ {0} }}
 
   OPTIONAL {{
-    ?invraw p:{described by source} ?statement1.
-    ?statement1 ps:{described by source} ?publication.
-    BIND(CONCAT("mardi:", STRAFTER(STR(?invraw), STR(wd:))) AS ?inv)
+    SELECT ?publication (GROUP_CONCAT(DISTINCT CONCAT(?inv, " || ", ?invl, " || ", ?invd, " || ", ?inv_class); SEPARATOR=" <|> ") AS ?invents)
+    WHERE {{
+      VALUES ?publication {{ {0} }}
+      ?invraw p:{described by source} ?statement.
+      ?statement ps:{described by source} ?publication;
+                 pq:{object has role} wd:{invention}.
+      BIND(CONCAT("mardi:", STRAFTER(STR(?invraw), STR(wd:))) AS ?inv)
 
-    OPTIONAL {{
-      ?invraw rdfs:label ?invlraw.
-      FILTER (lang(?invlraw) = 'en')
+      OPTIONAL {{ ?invraw rdfs:label ?invlraw . FILTER (lang(?invlraw) = 'en') }}
+      OPTIONAL {{ ?invraw rdfs:label ?invlraw_mul . FILTER (lang(?invlraw_mul) = 'mul') }}
+      BIND(COALESCE(?invlraw, ?invlraw_mul, "No Label Provided!") AS ?invl)
+
+      OPTIONAL {{ ?invraw schema:description ?invdraw . FILTER (lang(?invdraw) = 'en') }}
+      OPTIONAL {{ ?invraw schema:description ?invdraw_mul . FILTER (lang(?invdraw_mul) = 'mul') }}
+      BIND(COALESCE(?invdraw, ?invdraw_mul, "No Description Provided!") AS ?invd)
+
+      OPTIONAL {{ ?invraw wdt:{instance of} ?inv_type_raw. }}
+      BIND(IF(BOUND(?inv_type_raw), CONCAT("mardi:", STRAFTER(STR(?inv_type_raw), STR(wd:))), "") AS ?inv_class)
     }}
-    OPTIONAL {{ ?invraw rdfs:label ?invlraw_mul . FILTER (lang(?invlraw_mul) = 'mul') }}
-    BIND(COALESCE(?invlraw, ?invlraw_mul, "No Label Provided!") AS ?invl)
-
-    OPTIONAL {{
-      ?invraw schema:description ?invdraw
-      FILTER (lang(?invdraw) = 'en')
-    }}
-    OPTIONAL {{ ?invraw schema:description ?invdraw_mul . FILTER (lang(?invdraw_mul) = 'mul') }}
-    BIND(COALESCE(?invdraw, ?invdraw_mul, "No Description Provided!") AS ?invd)
-
-    OPTIONAL {{ ?invraw wdt:{instance of} ?inv_type_raw. }}
-    BIND(IF(BOUND(?inv_type_raw), CONCAT("mardi:", STRAFTER(STR(?inv_type_raw), STR(wd:))), "") AS ?inv_class)
-
-    ?statement1 pq:{object has role} wd:{invention}.
+    GROUP BY ?publication
   }}
 
   OPTIONAL {{
-    ?docraw p:{described by source} ?statement2.
-    ?statement2 ps:{described by source} ?publication.
-    BIND(CONCAT("mardi:", STRAFTER(STR(?docraw), STR(wd:))) AS ?doc)
+    SELECT ?publication (GROUP_CONCAT(DISTINCT CONCAT(?doc, " || ", ?docl, " || ", ?docd, " || ", ?doc_class); SEPARATOR=" <|> ") AS ?documents)
+    WHERE {{
+      VALUES ?publication {{ {0} }}
+      ?docraw p:{described by source} ?statement.
+      ?statement ps:{described by source} ?publication;
+                 pq:{object has role} wd:{documentation}.
+      BIND(CONCAT("mardi:", STRAFTER(STR(?docraw), STR(wd:))) AS ?doc)
 
-    OPTIONAL {{
-      ?docraw rdfs:label ?doclraw.
-      FILTER (lang(?doclraw) = 'en')
+      OPTIONAL {{ ?docraw rdfs:label ?doclraw . FILTER (lang(?doclraw) = 'en') }}
+      OPTIONAL {{ ?docraw rdfs:label ?doclraw_mul . FILTER (lang(?doclraw_mul) = 'mul') }}
+      BIND(COALESCE(?doclraw, ?doclraw_mul, "No Label Provided!") AS ?docl)
+
+      OPTIONAL {{ ?docraw schema:description ?docdraw . FILTER (lang(?docdraw) = 'en') }}
+      OPTIONAL {{ ?docraw schema:description ?docdraw_mul . FILTER (lang(?docdraw_mul) = 'mul') }}
+      BIND(COALESCE(?docdraw, ?docdraw_mul, "No Description Provided!") AS ?docd)
+
+      OPTIONAL {{ ?docraw wdt:{instance of} ?doc_type_raw. }}
+      BIND(IF(BOUND(?doc_type_raw), CONCAT("mardi:", STRAFTER(STR(?doc_type_raw), STR(wd:))), "") AS ?doc_class)
     }}
-    OPTIONAL {{ ?docraw rdfs:label ?doclraw_mul . FILTER (lang(?doclraw_mul) = 'mul') }}
-    BIND(COALESCE(?doclraw, ?doclraw_mul, "No Label Provided!") AS ?docl)
-
-    OPTIONAL {{
-      ?docraw schema:description ?docdraw
-      FILTER (lang(?docdraw) = 'en')
-    }}
-    OPTIONAL {{ ?docraw schema:description ?docdraw_mul . FILTER (lang(?docdraw_mul) = 'mul') }}
-    BIND(COALESCE(?docdraw, ?docdraw_mul, "No Description Provided!") AS ?docd)
-
-    OPTIONAL {{ ?docraw wdt:{instance of} ?doc_type_raw. }}
-    BIND(IF(BOUND(?doc_type_raw), CONCAT("mardi:", STRAFTER(STR(?doc_type_raw), STR(wd:))), "") AS ?doc_class)
-
-    ?statement2 pq:{object has role} wd:{documentation}.
+    GROUP BY ?publication
   }}
 
   OPTIONAL {{
-    ?sturaw p:{described by source} ?statement3.
-    ?statement3 ps:{described by source} ?publication.
-    BIND(CONCAT("mardi:", STRAFTER(STR(?sturaw), STR(wd:))) AS ?stu)
+    SELECT ?publication (GROUP_CONCAT(DISTINCT CONCAT(?stu, " || ", ?stul, " || ", ?stud, " || ", ?stu_class); SEPARATOR=" <|> ") AS ?studies)
+    WHERE {{
+      VALUES ?publication {{ {0} }}
+      ?sturaw p:{described by source} ?statement.
+      ?statement ps:{described by source} ?publication;
+                 pq:{object has role} wd:{study}.
+      BIND(CONCAT("mardi:", STRAFTER(STR(?sturaw), STR(wd:))) AS ?stu)
 
-    OPTIONAL {{
-      ?sturaw rdfs:label ?stulraw.
-      FILTER (lang(?stulraw) = 'en')
+      OPTIONAL {{ ?sturaw rdfs:label ?stulraw . FILTER (lang(?stulraw) = 'en') }}
+      OPTIONAL {{ ?sturaw rdfs:label ?stulraw_mul . FILTER (lang(?stulraw_mul) = 'mul') }}
+      BIND(COALESCE(?stulraw, ?stulraw_mul, "No Label Provided!") AS ?stul)
+
+      OPTIONAL {{ ?sturaw schema:description ?studraw . FILTER (lang(?studraw) = 'en') }}
+      OPTIONAL {{ ?sturaw schema:description ?studraw_mul . FILTER (lang(?studraw_mul) = 'mul') }}
+      BIND(COALESCE(?studraw, ?studraw_mul, "No Description Provided!") AS ?stud)
+
+      OPTIONAL {{ ?sturaw wdt:{instance of} ?stu_type_raw. }}
+      BIND(IF(BOUND(?stu_type_raw), CONCAT("mardi:", STRAFTER(STR(?stu_type_raw), STR(wd:))), "") AS ?stu_class)
     }}
-    OPTIONAL {{ ?sturaw rdfs:label ?stulraw_mul . FILTER (lang(?stulraw_mul) = 'mul') }}
-    BIND(COALESCE(?stulraw, ?stulraw_mul, "No Label Provided!") AS ?stul)
-
-    OPTIONAL {{
-      ?sturaw schema:description ?studraw
-      FILTER (lang(?studraw) = 'en')
-    }}
-    OPTIONAL {{ ?sturaw schema:description ?studraw_mul . FILTER (lang(?studraw_mul) = 'mul') }}
-    BIND(COALESCE(?studraw, ?studraw_mul, "No Description Provided!") AS ?stud)
-
-    OPTIONAL {{ ?sturaw wdt:{instance of} ?stu_type_raw. }}
-    BIND(IF(BOUND(?stu_type_raw), CONCAT("mardi:", STRAFTER(STR(?stu_type_raw), STR(wd:))), "") AS ?stu_class)
-
-    ?statement3 pq:{object has role} wd:{study}.
+    GROUP BY ?publication
   }}
 
   OPTIONAL {{
-    ?revraw p:{described by source} ?statement4.
-    ?statement4 ps:{described by source} ?publication.
-    BIND(CONCAT("mardi:", STRAFTER(STR(?revraw), STR(wd:))) AS ?rev)
+    SELECT ?publication (GROUP_CONCAT(DISTINCT CONCAT(?rev, " || ", ?revl, " || ", ?revd, " || ", ?rev_class); SEPARATOR=" <|> ") AS ?surveys)
+    WHERE {{
+      VALUES ?publication {{ {0} }}
+      ?revraw p:{described by source} ?statement.
+      ?statement ps:{described by source} ?publication;
+                 pq:{object has role} wd:{review}.
+      BIND(CONCAT("mardi:", STRAFTER(STR(?revraw), STR(wd:))) AS ?rev)
 
-    OPTIONAL {{
-      ?revraw rdfs:label ?revlraw.
-      FILTER (lang(?revlraw) = 'en')
+      OPTIONAL {{ ?revraw rdfs:label ?revlraw . FILTER (lang(?revlraw) = 'en') }}
+      OPTIONAL {{ ?revraw rdfs:label ?revlraw_mul . FILTER (lang(?revlraw_mul) = 'mul') }}
+      BIND(COALESCE(?revlraw, ?revlraw_mul, "No Label Provided!") AS ?revl)
+
+      OPTIONAL {{ ?revraw schema:description ?revdraw . FILTER (lang(?revdraw) = 'en') }}
+      OPTIONAL {{ ?revraw schema:description ?revdraw_mul . FILTER (lang(?revdraw_mul) = 'mul') }}
+      BIND(COALESCE(?revdraw, ?revdraw_mul, "No Description Provided!") AS ?revd)
+
+      OPTIONAL {{ ?revraw wdt:{instance of} ?rev_type_raw. }}
+      BIND(IF(BOUND(?rev_type_raw), CONCAT("mardi:", STRAFTER(STR(?rev_type_raw), STR(wd:))), "") AS ?rev_class)
     }}
-    OPTIONAL {{ ?revraw rdfs:label ?revlraw_mul . FILTER (lang(?revlraw_mul) = 'mul') }}
-    BIND(COALESCE(?revlraw, ?revlraw_mul, "No Label Provided!") AS ?revl)
-
-    OPTIONAL {{
-      ?revraw schema:description ?revdraw
-      FILTER (lang(?revdraw) = 'en')
-    }}
-    OPTIONAL {{ ?revraw schema:description ?revdraw_mul . FILTER (lang(?revdraw_mul) = 'mul') }}
-    BIND(COALESCE(?revdraw, ?revdraw_mul, "No Description Provided!") AS ?revd)
-
-    OPTIONAL {{ ?revraw wdt:{instance of} ?rev_type_raw. }}
-    BIND(IF(BOUND(?rev_type_raw), CONCAT("mardi:", STRAFTER(STR(?rev_type_raw), STR(wd:))), "") AS ?rev_class)
-
-    ?statement4 pq:{object has role} wd:{review}.
+    GROUP BY ?publication
   }}
 
   OPTIONAL {{
-    ?useraw p:{described by source} ?statement5.
-    ?statement5 ps:{described by source} ?publication.
-    BIND(CONCAT("mardi:", STRAFTER(STR(?useraw), STR(wd:))) AS ?use)
+    SELECT ?publication (GROUP_CONCAT(DISTINCT CONCAT(?use, " || ", ?usel, " || ", ?used, " || ", ?use_class); SEPARATOR=" <|> ") AS ?uses)
+    WHERE {{
+      VALUES ?publication {{ {0} }}
+      ?useraw p:{described by source} ?statement.
+      ?statement ps:{described by source} ?publication;
+                 pq:{object has role} wd:{use}.
+      BIND(CONCAT("mardi:", STRAFTER(STR(?useraw), STR(wd:))) AS ?use)
 
-    OPTIONAL {{
-      ?useraw rdfs:label ?uselraw.
-      FILTER (lang(?uselraw) = 'en')
+      OPTIONAL {{ ?useraw rdfs:label ?uselraw . FILTER (lang(?uselraw) = 'en') }}
+      OPTIONAL {{ ?useraw rdfs:label ?uselraw_mul . FILTER (lang(?uselraw_mul) = 'mul') }}
+      BIND(COALESCE(?uselraw, ?uselraw_mul, "No Label Provided!") AS ?usel)
+
+      OPTIONAL {{ ?useraw schema:description ?usedraw . FILTER (lang(?usedraw) = 'en') }}
+      OPTIONAL {{ ?useraw schema:description ?usedraw_mul . FILTER (lang(?usedraw_mul) = 'mul') }}
+      BIND(COALESCE(?usedraw, ?usedraw_mul, "No Description Provided!") AS ?used)
+
+      OPTIONAL {{ ?useraw wdt:{instance of} ?use_type_raw. }}
+      BIND(IF(BOUND(?use_type_raw), CONCAT("mardi:", STRAFTER(STR(?use_type_raw), STR(wd:))), "") AS ?use_class)
     }}
-    OPTIONAL {{ ?useraw rdfs:label ?uselraw_mul . FILTER (lang(?uselraw_mul) = 'mul') }}
-    BIND(COALESCE(?uselraw, ?uselraw_mul, "No Label Provided!") AS ?usel)
-
-    OPTIONAL {{
-      ?useraw schema:description ?usedraw
-      FILTER (lang(?usedraw) = 'en')
-    }}
-    OPTIONAL {{ ?useraw schema:description ?usedraw_mul . FILTER (lang(?usedraw_mul) = 'mul') }}
-    BIND(COALESCE(?usedraw, ?usedraw_mul, "No Description Provided!") AS ?used)
-
-    OPTIONAL {{ ?useraw wdt:{instance of} ?use_type_raw. }}
-    BIND(IF(BOUND(?use_type_raw), CONCAT("mardi:", STRAFTER(STR(?use_type_raw), STR(wd:))), "") AS ?use_class)
-
-    ?statement5 pq:{object has role} wd:{use}.
+    GROUP BY ?publication
   }}
 
   OPTIONAL {{
-    ?anaraw p:{described by source} ?statement6.
-    ?statement6 ps:{described by source} ?publication.
-    BIND(CONCAT("mardi:", STRAFTER(STR(?anaraw), STR(wd:))) AS ?ana)
+    SELECT ?publication (GROUP_CONCAT(DISTINCT CONCAT(?ana, " || ", ?anal, " || ", ?anad, " || ", ?ana_class); SEPARATOR=" <|> ") AS ?analyzes)
+    WHERE {{
+      VALUES ?publication {{ {0} }}
+      ?anaraw p:{described by source} ?statement.
+      ?statement ps:{described by source} ?publication;
+                 pq:{object has role} wd:{analysis}.
+      BIND(CONCAT("mardi:", STRAFTER(STR(?anaraw), STR(wd:))) AS ?ana)
 
-    OPTIONAL {{
-      ?anaraw rdfs:label ?analraw.
-      FILTER (lang(?analraw) = 'en')
+      OPTIONAL {{ ?anaraw rdfs:label ?analraw . FILTER (lang(?analraw) = 'en') }}
+      OPTIONAL {{ ?anaraw rdfs:label ?analraw_mul . FILTER (lang(?analraw_mul) = 'mul') }}
+      BIND(COALESCE(?analraw, ?analraw_mul, "No Label Provided!") AS ?anal)
+
+      OPTIONAL {{ ?anaraw schema:description ?anadraw . FILTER (lang(?anadraw) = 'en') }}
+      OPTIONAL {{ ?anaraw schema:description ?anadraw_mul . FILTER (lang(?anadraw_mul) = 'mul') }}
+      BIND(COALESCE(?anadraw, ?anadraw_mul, "No Description Provided!") AS ?anad)
+
+      OPTIONAL {{ ?anaraw wdt:{instance of} ?ana_type_raw. }}
+      BIND(IF(BOUND(?ana_type_raw), CONCAT("mardi:", STRAFTER(STR(?ana_type_raw), STR(wd:))), "") AS ?ana_class)
     }}
-    OPTIONAL {{ ?anaraw rdfs:label ?analraw_mul . FILTER (lang(?analraw_mul) = 'mul') }}
-    BIND(COALESCE(?analraw, ?analraw_mul, "No Label Provided!") AS ?anal)
-
-    OPTIONAL {{
-      ?anaraw schema:description ?anadraw
-      FILTER (lang(?anadraw) = 'en')
-    }}
-    OPTIONAL {{ ?anaraw schema:description ?anadraw_mul . FILTER (lang(?anadraw_mul) = 'mul') }}
-    BIND(COALESCE(?anadraw, ?anadraw_mul, "No Description Provided!") AS ?anad)
-
-    OPTIONAL {{ ?anaraw wdt:{instance of} ?ana_type_raw. }}
-    BIND(IF(BOUND(?ana_type_raw), CONCAT("mardi:", STRAFTER(STR(?ana_type_raw), STR(wd:))), "") AS ?ana_class)
-
-    ?statement6 pq:{object has role} wd:{analysis}.
+    GROUP BY ?publication
   }}
 
   OPTIONAL {{
-    ?appraw p:{described by source} ?statement7.
-    ?statement7 ps:{described by source} ?publication.
-    BIND(CONCAT("mardi:", STRAFTER(STR(?appraw), STR(wd:))) AS ?app)
+    SELECT ?publication (GROUP_CONCAT(DISTINCT CONCAT(?app, " || ", ?appl, " || ", ?appd, " || ", ?app_class); SEPARATOR=" <|> ") AS ?applies)
+    WHERE {{
+      VALUES ?publication {{ {0} }}
+      ?appraw p:{described by source} ?statement.
+      ?statement ps:{described by source} ?publication;
+                 pq:{object has role} wd:{application}.
+      BIND(CONCAT("mardi:", STRAFTER(STR(?appraw), STR(wd:))) AS ?app)
 
-    OPTIONAL {{
-      ?appraw rdfs:label ?applraw.
-      FILTER (lang(?applraw) = 'en')
+      OPTIONAL {{ ?appraw rdfs:label ?applraw . FILTER (lang(?applraw) = 'en') }}
+      OPTIONAL {{ ?appraw rdfs:label ?applraw_mul . FILTER (lang(?applraw_mul) = 'mul') }}
+      BIND(COALESCE(?applraw, ?applraw_mul, "No Label Provided!") AS ?appl)
+
+      OPTIONAL {{ ?appraw schema:description ?appdraw . FILTER (lang(?appdraw) = 'en') }}
+      OPTIONAL {{ ?appraw schema:description ?appdraw_mul . FILTER (lang(?appdraw_mul) = 'mul') }}
+      BIND(COALESCE(?appdraw, ?appdraw_mul, "No Description Provided!") AS ?appd)
+
+      OPTIONAL {{ ?appraw wdt:{instance of} ?app_type_raw. }}
+      BIND(IF(BOUND(?app_type_raw), CONCAT("mardi:", STRAFTER(STR(?app_type_raw), STR(wd:))), "") AS ?app_class)
     }}
-    OPTIONAL {{ ?appraw rdfs:label ?applraw_mul . FILTER (lang(?applraw_mul) = 'mul') }}
-    BIND(COALESCE(?applraw, ?applraw_mul, "No Label Provided!") AS ?appl)
-
-    OPTIONAL {{
-      ?appraw schema:description ?appdraw
-      FILTER (lang(?appdraw) = 'en')
-    }}
-    OPTIONAL {{ ?appraw schema:description ?appdraw_mul . FILTER (lang(?appdraw_mul) = 'mul') }}
-    BIND(COALESCE(?appdraw, ?appdraw_mul, "No Description Provided!") AS ?appd)
-
-    OPTIONAL {{ ?appraw wdt:{instance of} ?app_type_raw. }}
-    BIND(IF(BOUND(?app_type_raw), CONCAT("mardi:", STRAFTER(STR(?app_type_raw), STR(wd:))), "") AS ?app_class)
-
-    ?statement7 pq:{object has role} wd:{application}.
+    GROUP BY ?publication
   }}
 
   OPTIONAL {{
@@ -198,4 +179,3 @@ WHERE {{ VALUES ?publication {{ {0} }}
   BIND(COALESCE(?descriptionraw, "No Description Provided!") AS ?description)
 
 }}
-GROUP BY ?publication ?doi ?label ?description
