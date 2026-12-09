@@ -47,12 +47,13 @@ def _documenting(project):
     return catalog if catalog and catalog.documents else None
 
 
-def render_preview(self, template, answers, option, submit_label, duplicates=None, gate=None):
+def render_preview(provider, template, answers, option, submit_label, duplicates=None, gate=None):
     """Render the documentation preview page.
 
     Args:
-        self:       Export provider instance with ``request``, ``ExportForm``,
-                    ``project`` and ``key`` attributes.
+        provider:   The export provider that shows it (:class:`MaRDMOExportProvider` or
+                    :class:`MaRDMOQueryProvider`), with ``request``, ``ExportForm``,
+                    ``project`` and ``key``.
         template:   Template name (relative path) to include in the preview.
         answers:    Prepared answers dict passed to the template context.
         option:     Option string controlling template behaviour (passed to context).
@@ -66,13 +67,13 @@ def render_preview(self, template, answers, option, submit_label, duplicates=Non
         HTTP 200 response rendering ``MaRDMO/preview.html``.
     """
     return render(
-        self.request,
+        provider.request,
         'MaRDMO/preview.html',
         {
-            'form': self.ExportForm(),
+            'form': provider.ExportForm(),
             'include_file': template,
             'include_params': {
-                'title': self.project.title
+                'title': provider.project.title
             },
             'answers': answers,
             'option': option,
@@ -80,10 +81,10 @@ def render_preview(self, template, answers, option, submit_label, duplicates=Non
             'duplicates': duplicates,
             'gate': gate,
             # The interview pages of the problems' pages, linked in "Before you export"
-            'interview': interview_urls(self.project, {problem.page.section for problem in gate.problems + gate.hints
+            'interview': interview_urls(provider.project, {problem.page.section for problem in gate.problems + gate.hints
                                                        if problem.page is not None}) if gate else {},
-            'project': self.project,
-            'export_format': getattr(self, 'key', ''),
+            'project': provider.project,
+            'export_format': getattr(provider, 'key', ''),
             'mardiURI': get_item_url('mardi'),
             'wikidataURI': get_item_url('wikidata'),
             # Appended to the stylesheet URL so browsers reload it after an update
@@ -202,7 +203,7 @@ class MaRDMOExportProvider(BaseMaRDMOExportProvider):
             # The red marks of the pages are these problems (#152), the blue ones the hints (#167)
             attach_problems(answers, gate.problems + gate.hints)
             return render_preview(
-                self=self,
+                provider=self,
                 template=catalog.template,
                 answers=answers,
                 option=options,
@@ -388,7 +389,7 @@ class MaRDMOQueryProvider(Export):
         if getattr(catalog_of(self.project), 'kind', None) == SEARCH:
             answers, options = self.get_post_data()
             return render_preview(
-                self = self,
+                provider = self,
                 template = 'MaRDMO/preview_search.html',
                 answers = answers,
                 option = options,
