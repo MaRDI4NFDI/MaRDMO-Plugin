@@ -17,7 +17,7 @@ from MaRDMO.core.constants import BASE_URI
 from MaRDMO.model.symbols import canonical
 from tests.db.test_export import DATA, export, imported
 
-DOCUMENTATIONS = ['chattopadhyay_1997', 'chowdhury_2020', 'mendez_2022', 'white_2006']
+DOCUMENTATIONS = ['chattopadhyay_1997', 'chowdhury_2020', 'mendez_2022', 'tsoularis_2001', 'white_2006']
 TABLES = [f'{BASE_URI}domain/{section}/element/' for section in ('quantity', 'formulation')]
 
 
@@ -82,7 +82,7 @@ def keep_only_needed(documentation):
 
 
 @pytest.mark.parametrize('name, needed', [('chattopadhyay_1997', 17), ('chowdhury_2020', 59), ('mendez_2022', 33),
-                                          ('white_2006', 12)])
+                                          ('tsoularis_2001', 11), ('white_2006', 12)])
 def test_a_symbol_entered_once_exports_as_entered_everywhere(name, needed, project, portal):
     portal(f'export_{name}')
     documentation = imported(project, name)
