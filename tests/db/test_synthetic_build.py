@@ -49,6 +49,7 @@ BUILDS = {  # name: (catalog, description module)
     'synthetic_algorithm': ('mardmo-algorithm-catalog', 'tools.synthetic.algorithm'),
     'synthetic_workflow': ('mardmo-interdisciplinary-workflow-catalog', 'tools.synthetic.workflow'),
     'synthetic_publications': ('mardmo-model-catalog', 'tools.synthetic.publications'),
+    'synthetic_publications_wide': ('mardmo-model-catalog', 'tools.synthetic.publications_wide'),
     'synthetic_large_model': ('mardmo-model-catalog', 'tools.synthetic.large_model'),
     'synthetic_large_algorithm': ('mardmo-algorithm-catalog', 'tools.synthetic.large_algorithm'),
     'synthetic_large_workflow': ('mardmo-interdisciplinary-workflow-catalog', 'tools.synthetic.large_workflow'),

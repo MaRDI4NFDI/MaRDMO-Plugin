@@ -7,9 +7,11 @@ documentation does that, tools/synthetic/model.py); the point is the size of
 the export and its order:
 
 - cycles through all new models, all formulas, all tasks and ten quantities
-  ("contains", "approximates" with assumptions), so the export must create
-  them before it links them (#164);
-- chains of specializations with assumptions, of problems and of disciplines;
+  ("contains", "approximates" with assumptions, of models and formulas under
+  one shared assumption), so the export must create them before it links
+  them (#164);
+- specializations with and without assumptions, chains of problems and of
+  disciplines;
 - quantities defined by other quantities (a chain of ten definitions);
 - every symbol stands for one quantity in the whole documentation (#179).
 
@@ -109,6 +111,20 @@ def describe(doc):
                                                      'quantity-to-quantity/relatant': [quantities[(i + 1) % 10]],
                                                      'quantity-to-quantity/assumption': [formulas[i]]})
 
+    # Every fifth formula from the third approximates the one ten after: a cycle (#164), all under
+    # one shared assumption (#283)
+    for i in range(2, FORMULAS, 10):
+        formulas[i].block('formulation-to-formulation', {
+            'formulation-relation': 'approximates', 'formulation-relatant': [formulas[(i + 10) % FORMULAS]],
+            'formulation-assumption': [formulas[FORMULAS - 2]]})
+    # Specializations without assumption: formulas, quantities
+    for i in range(7, FORMULAS, 10):
+        formulas[i].block('formulation-to-formulation', {'formulation-relation': 'specializes',
+                                                         'formulation-relatant': [formulas[i - 2]]})
+    for i in (14, 17):
+        quantities[i].block('quantity-to-quantity', {'quantity-to-quantity/relation': 'specializes',
+                                                     'quantity-to-quantity/relatant': [quantities[i - 1]]})
+
     # --- Computational tasks: a cycle -------------------------------------------------------
     tasks = []
     for i in range(TASKS):
@@ -122,6 +138,9 @@ def describe(doc):
     for i in range(TASKS):
         tasks[i].block('task-to-task', {'task-relation': 'approximates', 'task-relatant': [tasks[(i + 1) % TASKS]],
                                         'task-assumption': [formulas[5 * i + 1]]})
+    # Specializations without assumption
+    for i in (3, 8):
+        tasks[i].block('task-to-task', {'task-relation': 'specializes', 'task-relatant': [tasks[i - 2]]})
 
     # --- Mathematical models ----------------------------------------------------------------
     models = []
@@ -142,6 +161,15 @@ def describe(doc):
     for i in range(3, MODELS, 10):
         models[i].block('model-to-model', {'model-relation': 'specializes', 'model-relatant': [models[i - 1]],
                                            'model-assumption': [formulas[i]]})
+    # Every tenth model from the sixth approximates the one ten after: a cycle (#164), all under one
+    # shared assumption (#283)
+    for i in range(5, MODELS, 10):
+        models[i].block('model-to-model', {'model-relation': 'approximates',
+                                           'model-relatant': [models[(i + 10) % MODELS]],
+                                           'model-assumption': [formulas[FORMULAS - 1]]})
+    # Specializations without assumption
+    for i in range(8, MODELS, 10):
+        models[i].block('model-to-model', {'model-relation': 'specializes', 'model-relatant': [models[i - 2]]})
     # Models of the MaRDI Portal
     models[0].block('model-to-model', {'model-relation': 'similar-to', 'model-relatant': [SIS_MODEL]})
     models[1].block('model-to-model', {'model-relation': 'specializes', 'model-relatant': [SIS_MODEL],

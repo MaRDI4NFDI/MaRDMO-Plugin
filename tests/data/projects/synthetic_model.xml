@@ -2886,6 +2886,21 @@
 		</value>
 		<value>
 			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/formulation/formulation-relatant"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:9751ae3c-3106-5bd6-8608-31487e58dff4</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/formulation/formulation-relatant"/>
 			<set_prefix>6</set_prefix>
 			<set_index>0</set_index>
 			<set_collection/>
@@ -3217,6 +3232,21 @@
 		<value>
 			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/formulation/formulation-relation"/>
 			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specializes"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/formulation/formulation-relation"/>
+			<set_prefix>3</set_prefix>
 			<set_index>0</set_index>
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
@@ -5181,6 +5211,21 @@
 		</value>
 		<value>
 			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/model/model-relatant"/>
+			<set_prefix>2</set_prefix>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic mathematical model B (synthetic mathematical model B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:fb59b88a-d928-56d2-9c32-362a3b2cd7af</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/model/model-relatant"/>
 			<set_prefix>3</set_prefix>
 			<set_index>0</set_index>
 			<set_collection/>
@@ -5382,6 +5427,21 @@
 			<collection_index>0</collection_index>
 			<text/>
 			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specialized-by"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/model/model-relation"/>
+			<set_prefix>2</set_prefix>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specializes"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -14466,6 +14526,21 @@
 		</value>
 		<value>
 			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/task/task-relatant"/>
+			<set_prefix>1</set_prefix>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>parameter estimation of enzyme kinetics (determination of the kinetic constants for enzyme-catalyzed reactions) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6684554</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/task/task-relatant"/>
 			<set_prefix>3</set_prefix>
 			<set_index>0</set_index>
 			<set_collection/>
@@ -14652,6 +14727,21 @@
 			<collection_index>0</collection_index>
 			<text/>
 			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specialized-by"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/task/task-relation"/>
+			<set_prefix>1</set_prefix>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specializes"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>

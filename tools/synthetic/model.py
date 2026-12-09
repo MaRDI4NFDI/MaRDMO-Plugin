@@ -197,6 +197,9 @@ def describe(doc):
     formulas['C'].block('formulation-to-formulation', {
         'formulation-relation': 'specializes', 'formulation-relatant': [SIS_INFECTIOUS],
         'formulation-assumption': [formulas['D']]})
+    # A specialization needs no assumption
+    formulas['D'].block('formulation-to-formulation', {'formulation-relation': 'specializes',
+                                                      'formulation-relatant': [formulas['C']]})
     # An approximation needs its assumption (#283)
     formulas['A'].block('formulation-to-formulation', {
         'formulation-relation': 'approximated-by', 'formulation-relatant': [formulas['B']],
@@ -270,6 +273,7 @@ def describe(doc):
                                   'task-assumption': [formulas['A']]})
     task_b.block('task-to-task', {'task-relation': 'specialized-by', 'task-relatant': [KINETIC_SIMULATION],
                                   'task-assumption': [formulas['B'], IDEAL_GAS_LAW, SIS_INFECTIOUS]})
+    task_b.block('task-to-task', {'task-relation': 'specializes', 'task-relatant': [PARAMETER_ESTIMATION]})
 
     # --- Mathematical models --------------------------------------------------------------
     model_a = doc.tab('model', 'MM1', synthetic('mathematical model', 'A'))
@@ -318,6 +322,7 @@ def describe(doc):
                                      'model-assumption': [formulas['C']]})
     model_c.block('model-to-model', {'model-relation': 'specialized-by', 'model-relatant': [SIS_MODEL],
                                      'model-assumption': [formulas['D'], IDEAL_GAS_LAW, SIS_INFECTIOUS]})
+    model_c.block('model-to-model', {'model-relation': 'specializes', 'model-relatant': [model_b]})
 
     # --- Publications ---------------------------------------------------------------------
     publication = doc.tab('publication', 'P1', HEROIN_EPIDEMICS)

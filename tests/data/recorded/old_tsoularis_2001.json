@@ -1,0 +1,733 @@
+[
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"K\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"K\",\"requiredPackages\":[],\"identifiers\":[\"K\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "K"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"N > 0\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"N>0\",\"requiredPackages\":[],\"identifiers\":[\"N\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "N > 0"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"N\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"N\",\"requiredPackages\":[],\"identifiers\":[\"N\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "N"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"N(t) = K \\\\exp\\\\left( - \\\\left[ \\\\left(\\\\ln\\\\left(\\\\frac{K}{N_0}\\\\right)\\\\right)^{1-\\\\gamma} + r(\\\\gamma - 1)t \\\\right]^{\\\\frac{1}{1-\\\\gamma}} \\\\right)\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"N(t)=K\\\\exp \\\\left(-\\\\left[\\\\left(\\\\ln \\\\left({\\\\frac {K}{N_{0}}}\\\\right)\\\\right)^{1-\\\\gamma }+r(\\\\gamma -1)t\\\\right]^{\\\\frac {1}{1-\\\\gamma }}\\\\right)\",\"requiredPackages\":[],\"identifiers\":[\"N\",\"t\",\"K\",\"K\",\"N_{0}\",\"\\\\gamma\",\"r\",\"\\\\gamma\",\"t\",\"\\\\gamma\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "N(t) = K \\exp\\left( - \\left[ \\left(\\ln\\left(\\frac{K}{N_0}\\right)\\right)^{1-\\gamma} + r(\\gamma - 1)t \\right]^{\\frac{1}{1-\\gamma}} \\right)"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"N(t) = K \\\\left(\\\\frac{N_0}{K}\\\\right)^{e^{-rt}}\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"N(t)=K\\\\left({\\\\frac {N_{0}}{K}}\\\\right)^{e^{-rt}}\",\"requiredPackages\":[],\"identifiers\":[\"N\",\"t\",\"K\",\"N_{0}\",\"K\",\"e\",\"r\",\"t\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "N(t) = K \\left(\\frac{N_0}{K}\\right)^{e^{-rt}}"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"N(t) = K \\\\left[1 - \\\\left(1 - \\\\left(\\\\frac{N_0}{K}\\\\right)^{\\\\frac{1}{3}}\\\\right) e^{-\\\\frac{r}{3 K^{1/3}} t}\\\\right]^3\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"N(t)=K\\\\left[1-\\\\left(1-\\\\left({\\\\frac {N_{0}}{K}}\\\\right)^{\\\\frac {1}{3}}\\\\right)e^{-{\\\\frac {r}{3K^{1/3}}}t}\\\\right]^{3}\",\"requiredPackages\":[],\"identifiers\":[\"N\",\"t\",\"K\",\"N_{0}\",\"K\",\"e\",\"r\",\"K\",\"t\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "N(t) = K \\left[1 - \\left(1 - \\left(\\frac{N_0}{K}\\right)^{\\frac{1}{3}}\\right) e^{-\\frac{r}{3 K^{1/3}} t}\\right]^3"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"N(t) = N_0 e^{rt}\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"N(t)=N_{0}e^{rt}\",\"requiredPackages\":[],\"identifiers\":[\"N\",\"t\",\"N_{0}\",\"e\",\"r\",\"t\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "N(t) = N_0 e^{rt}"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"N(t) = \\\\frac{KN_0}{(K-N_0)e^{-rt} + N_0}\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"N(t)={\\\\frac {KN_{0}}{(K-N_{0})e^{-rt}+N_{0}}}\",\"requiredPackages\":[],\"identifiers\":[\"N\",\"t\",\"K\",\"N_{0}\",\"K\",\"N_{0}\",\"e\",\"r\",\"t\",\"N_{0}\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "N(t) = \\frac{KN_0}{(K-N_0)e^{-rt} + N_0}"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"N(t) = \\\\frac{K}{\\\\left[1 + \\\\left[(\\\\gamma - 1)\\\\beta r K^{\\\\beta(1-\\\\gamma)} t + \\\\left[\\\\left(\\\\frac{K}{N_0}\\\\right)^\\\\beta - 1\\\\right]^{1-\\\\gamma}\\\\right]^{\\\\frac{1}{1-\\\\gamma}}\\\\right]^{\\\\frac{1}{\\\\beta}}}\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"N(t)={\\\\frac {K}{\\\\left[1+\\\\left[(\\\\gamma -1)\\\\beta rK^{\\\\beta (1-\\\\gamma )}t+\\\\left[\\\\left({\\\\frac {K}{N_{0}}}\\\\right)^{\\\\beta }-1\\\\right]^{1-\\\\gamma }\\\\right]^{\\\\frac {1}{1-\\\\gamma }}\\\\right]^{\\\\frac {1}{\\\\beta }}}}\",\"requiredPackages\":[],\"identifiers\":[\"N\",\"t\",\"K\",\"\\\\gamma\",\"\\\\beta\",\"r\",\"K\",\"\\\\beta\",\"\\\\gamma\",\"t\",\"K\",\"N_{0}\",\"\\\\beta\",\"\\\\gamma\",\"\\\\gamma\",\"\\\\beta\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "N(t) = \\frac{K}{\\left[1 + \\left[(\\gamma - 1)\\beta r K^{\\beta(1-\\gamma)} t + \\left[\\left(\\frac{K}{N_0}\\right)^\\beta - 1\\right]^{1-\\gamma}\\right]^{\\frac{1}{1-\\gamma}}\\right]^{\\frac{1}{\\beta}}}"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"N(t) = \\\\frac{N_0 K}{\\\\left[N_0^\\\\beta + \\\\left(K^\\\\beta - N_0^\\\\beta\\\\right) e^{-\\\\beta r t}\\\\right]^{1/\\\\beta}}\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"N(t)={\\\\frac {N_{0}K}{\\\\left[N_{0}^{\\\\beta }+\\\\left(K^{\\\\beta }-N_{0}^{\\\\beta }\\\\right)e^{-\\\\beta rt}\\\\right]^{1/\\\\beta }}}\",\"requiredPackages\":[],\"identifiers\":[\"N\",\"t\",\"N_{0}\",\"K\",\"N\",\"\\\\beta\",\"K\",\"\\\\beta\",\"N\",\"\\\\beta\",\"e\",\"\\\\beta\",\"r\",\"t\",\"\\\\beta\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "N(t) = \\frac{N_0 K}{\\left[N_0^\\beta + \\left(K^\\beta - N_0^\\beta\\right) e^{-\\beta r t}\\right]^{1/\\beta}}"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"N(t=0) = N_0\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"N(t=0)=N_{0}\",\"requiredPackages\":[],\"identifiers\":[\"N\",\"t\",\"N_{0}\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "N(t=0) = N_0"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"N_0\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"N_{0}\",\"requiredPackages\":[],\"identifiers\":[\"N_{0}\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "N_0"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\alpha = 1 + \\\\beta (1 - \\\\gamma)\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"\\\\alpha =1+\\\\beta (1-\\\\gamma )\",\"requiredPackages\":[],\"identifiers\":[\"\\\\alpha\",\"\\\\beta\",\"\\\\gamma\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\alpha = 1 + \\beta (1 - \\gamma)"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\alpha\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"\\\\alpha \",\"requiredPackages\":[],\"identifiers\":[\"\\\\alpha\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\alpha"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\begin{cases} \\\\alpha &= 1 \\\\\\\\ \\\\beta &= 1 \\\\\\\\ \\\\gamma &= 1 \\\\end{cases}\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\begin{cases}\\\\alpha &=1\\\\\\\\\\\\beta &=1\\\\\\\\\\\\gamma &=1\\\\end{cases}}\",\"requiredPackages\":[],\"identifiers\":[\"\\\\alpha\",\"\\\\beta\",\"\\\\gamma\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\begin{cases} \\alpha &= 1 \\\\ \\beta &= 1 \\\\ \\gamma &= 1 \\end{cases}"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\begin{cases} \\\\alpha &= 1 \\\\\\\\ \\\\gamma &= 0 \\\\end{cases}\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\begin{cases}\\\\alpha &=1\\\\\\\\\\\\gamma &=0\\\\end{cases}}\",\"requiredPackages\":[],\"identifiers\":[\"\\\\alpha\",\"\\\\gamma\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\begin{cases} \\alpha &= 1 \\\\ \\gamma &= 0 \\end{cases}"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\begin{cases} \\\\alpha &= 1 \\\\\\\\ \\\\gamma &= 1 \\\\end{cases}\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\begin{cases}\\\\alpha &=1\\\\\\\\\\\\gamma &=1\\\\end{cases}}\",\"requiredPackages\":[],\"identifiers\":[\"\\\\alpha\",\"\\\\gamma\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\begin{cases} \\alpha &= 1 \\\\ \\gamma &= 1 \\end{cases}"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\begin{cases} \\\\alpha &= \\\\frac{2}{3} \\\\\\\\ \\\\beta &= \\\\frac{1}{3} \\\\\\\\ \\\\gamma &= 1 \\\\end{cases}\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\begin{cases}\\\\alpha &={\\\\frac {2}{3}}\\\\\\\\\\\\beta &={\\\\frac {1}{3}}\\\\\\\\\\\\gamma &=1\\\\end{cases}}\",\"requiredPackages\":[],\"identifiers\":[\"\\\\alpha\",\"\\\\beta\",\"\\\\gamma\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\begin{cases} \\alpha &= \\frac{2}{3} \\\\ \\beta &= \\frac{1}{3} \\\\ \\gamma &= 1 \\end{cases}"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\begin{cases} \\\\alpha &> 0 \\\\\\\\ \\\\beta &> 0 \\\\\\\\ \\\\gamma &>0 \\\\end{cases}\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\begin{cases}\\\\alpha &>0\\\\\\\\\\\\beta &>0\\\\\\\\\\\\gamma &>0\\\\end{cases}}\",\"requiredPackages\":[],\"identifiers\":[\"\\\\alpha\",\"\\\\beta\",\"\\\\gamma\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\begin{cases} \\alpha &> 0 \\\\ \\beta &> 0 \\\\ \\gamma &>0 \\end{cases}"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\begin{cases} \\\\beta &= 1 \\\\\\\\ \\\\gamma &= 1 \\\\end{cases}\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\begin{cases}\\\\beta &=1\\\\\\\\\\\\gamma &=1\\\\end{cases}}\",\"requiredPackages\":[],\"identifiers\":[\"\\\\beta\",\"\\\\gamma\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\begin{cases} \\beta &= 1 \\\\ \\gamma &= 1 \\end{cases}"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\beta = 1\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"\\\\beta =1\",\"requiredPackages\":[],\"identifiers\":[\"\\\\beta\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\beta = 1"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\beta\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"\\\\beta \",\"requiredPackages\":[],\"identifiers\":[\"\\\\beta\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\beta"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\frac{dN}{dt} = r N \\\\left(\\\\frac{K - N}{K + c N}\\\\right)\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\frac {dN}{dt}}=rN\\\\left({\\\\frac {K-N}{K+cN}}\\\\right)\",\"requiredPackages\":[],\"identifiers\":[\"d\",\"N\",\"d\",\"t\",\"r\",\"N\",\"K\",\"N\",\"K\",\"c\",\"N\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\frac{dN}{dt} = r N \\left(\\frac{K - N}{K + c N}\\right)"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\frac{dN}{dt} = r N \\\\left[1 - \\\\left(\\\\frac{N}{K}\\\\right)^\\\\beta\\\\right]\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\frac {dN}{dt}}=rN\\\\left[1-\\\\left({\\\\frac {N}{K}}\\\\right)^{\\\\beta }\\\\right]\",\"requiredPackages\":[],\"identifiers\":[\"d\",\"N\",\"d\",\"t\",\"r\",\"N\",\"N\",\"K\",\"\\\\beta\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\frac{dN}{dt} = r N \\left[1 - \\left(\\frac{N}{K}\\right)^\\beta\\right]"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\frac{dN}{dt} = r N \\\\left[\\\\ln\\\\left(\\\\frac{K}{N}\\\\right)\\\\right]^\\\\gamma\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\frac {dN}{dt}}=rN\\\\left[\\\\ln \\\\left({\\\\frac {K}{N}}\\\\right)\\\\right]^{\\\\gamma }\",\"requiredPackages\":[],\"identifiers\":[\"d\",\"N\",\"d\",\"t\",\"r\",\"N\",\"K\",\"N\",\"\\\\gamma\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\frac{dN}{dt} = r N \\left[\\ln\\left(\\frac{K}{N}\\right)\\right]^\\gamma"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\frac{dN}{dt} = r N \\\\ln\\\\left(\\\\frac{K}{N}\\\\right)\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\frac {dN}{dt}}=rN\\\\ln \\\\left({\\\\frac {K}{N}}\\\\right)\",\"requiredPackages\":[],\"identifiers\":[\"d\",\"N\",\"d\",\"t\",\"r\",\"N\",\"K\",\"N\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\frac{dN}{dt} = r N \\ln\\left(\\frac{K}{N}\\right)"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\frac{dN}{dt} = r N^\\\\alpha \\\\left(1 - \\\\frac{N}{K}\\\\right)^\\\\gamma\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\frac {dN}{dt}}=rN^{\\\\alpha }\\\\left(1-{\\\\frac {N}{K}}\\\\right)^{\\\\gamma }\",\"requiredPackages\":[],\"identifiers\":[\"d\",\"N\",\"d\",\"t\",\"r\",\"N\",\"\\\\alpha\",\"N\",\"K\",\"\\\\gamma\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\frac{dN}{dt} = r N^\\alpha \\left(1 - \\frac{N}{K}\\right)^\\gamma"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\frac{dN}{dt} = r N^{\\\\frac{2}{3}} \\\\left[1 - \\\\left(\\\\frac{N}{K}\\\\right)^{\\\\frac{1}{3}}\\\\right]\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\frac {dN}{dt}}=rN^{\\\\frac {2}{3}}\\\\left[1-\\\\left({\\\\frac {N}{K}}\\\\right)^{\\\\frac {1}{3}}\\\\right]\",\"requiredPackages\":[],\"identifiers\":[\"d\",\"N\",\"d\",\"t\",\"r\",\"N\",\"N\",\"K\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\frac{dN}{dt} = r N^{\\frac{2}{3}} \\left[1 - \\left(\\frac{N}{K}\\right)^{\\frac{1}{3}}\\right]"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\frac{dN}{dt} = rN \\\\left ( 1- \\\\frac{N}{K} \\\\right )\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\frac {dN}{dt}}=rN\\\\left(1-{\\\\frac {N}{K}}\\\\right)\",\"requiredPackages\":[],\"identifiers\":[\"d\",\"N\",\"d\",\"t\",\"r\",\"N\",\"N\",\"K\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\frac{dN}{dt} = rN \\left ( 1- \\frac{N}{K} \\right )"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\frac{dN}{dt} = rN\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\frac {dN}{dt}}=rN\",\"requiredPackages\":[],\"identifiers\":[\"d\",\"N\",\"d\",\"t\",\"r\",\"N\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\frac{dN}{dt} = rN"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\frac{dN}{dt} = rN^{1+\\\\beta (1-\\\\gamma)} \\\\left ( 1 - \\\\left( \\\\frac{N}{K} \\\\right ) ^\\\\beta \\\\right ) ^\\\\gamma\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\frac {dN}{dt}}=rN^{1+\\\\beta (1-\\\\gamma )}\\\\left(1-\\\\left({\\\\frac {N}{K}}\\\\right)^{\\\\beta }\\\\right)^{\\\\gamma }\",\"requiredPackages\":[],\"identifiers\":[\"d\",\"N\",\"d\",\"t\",\"r\",\"N\",\"\\\\beta\",\"\\\\gamma\",\"N\",\"K\",\"\\\\beta\",\"\\\\gamma\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\frac{dN}{dt} = rN^{1+\\beta (1-\\gamma)} \\left ( 1 - \\left( \\frac{N}{K} \\right ) ^\\beta \\right ) ^\\gamma"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\frac{dN}{dt} = rN^{\\\\alpha} \\\\left ( 1- \\\\left ( \\\\frac{N}{K} \\\\right ) ^{\\\\beta} \\\\right )^{\\\\gamma}\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"{\\\\frac {dN}{dt}}=rN^{\\\\alpha }\\\\left(1-\\\\left({\\\\frac {N}{K}}\\\\right)^{\\\\beta }\\\\right)^{\\\\gamma }\",\"requiredPackages\":[],\"identifiers\":[\"d\",\"N\",\"d\",\"t\",\"r\",\"N\",\"\\\\alpha\",\"N\",\"K\",\"\\\\beta\",\"\\\\gamma\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\frac{dN}{dt} = rN^{\\alpha} \\left ( 1- \\left ( \\frac{N}{K} \\right ) ^{\\beta} \\right )^{\\gamma}"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\gamma < 1 + \\\\frac{1}{\\\\beta}\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"\\\\gamma <1+{\\\\frac {1}{\\\\beta }}\",\"requiredPackages\":[],\"identifiers\":[\"\\\\gamma\",\"\\\\beta\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\gamma < 1 + \\frac{1}{\\beta}"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\gamma = 1\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"\\\\gamma =1\",\"requiredPackages\":[],\"identifiers\":[\"\\\\gamma\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\gamma = 1"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"\\\\gamma\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"\\\\gamma \",\"requiredPackages\":[],\"identifiers\":[\"\\\\gamma\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "\\gamma"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"a > 0\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"a>0\",\"requiredPackages\":[],\"identifiers\":[\"a\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "a > 0"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"a\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"a\",\"requiredPackages\":[],\"identifiers\":[\"a\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "a"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"b > 0\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"b>0\",\"requiredPackages\":[],\"identifiers\":[\"b\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "b > 0"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"b\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"b\",\"requiredPackages\":[],\"identifiers\":[\"b\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "b"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"c \\\\equiv r \\\\frac{b}{a}\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"c\\\\equiv r{\\\\frac {b}{a}}\",\"requiredPackages\":[],\"identifiers\":[\"c\",\"r\",\"b\",\"a\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "c \\equiv r \\frac{b}{a}"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"c\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"c\",\"requiredPackages\":[],\"identifiers\":[\"c\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "c"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"r\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"r\",\"requiredPackages\":[],\"identifiers\":[\"r\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "r"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ },
+ {
+  "key": "[\"POST\", \"https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex\", [], [[\"q\", \"t\"]]]",
+  "url": "https://portal.mardi4nfdi.de/w/rest.php/math/v0/check/tex",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"success\":true,\"checked\":\"t\",\"requiredPackages\":[],\"identifiers\":[\"t\"],\"endsWithDot\":false}",
+  "request": {
+   "method": "POST",
+   "params": {},
+   "data": {
+    "q": "t"
+   },
+   "headers": {
+    "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)"
+   }
+  }
+ }
+]
