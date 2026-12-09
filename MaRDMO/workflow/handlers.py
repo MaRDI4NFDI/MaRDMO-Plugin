@@ -200,16 +200,22 @@ class Information(BaseInformation):
     # ------------------------------------------------------------------ #
 
     def _fetch_tasks_for_model(self, model_id):
-        '''Run ``task_mardi.sparql`` for *id_value* and return parsed task tuples.
+        '''Run ``task_mardi.sparql`` for the model *model_id* and return parsed task tuples.
+
+        Only the MaRDI Portal knows which computational tasks use a model: a
+        model of Wikidata or a new model (``user:``) asks nobody.
 
         Args:
-            id_value: Raw Wikibase QID string (e.g. ``"Q1234"``), without prefix.
+            model_id: ID of the model with its prefix (e.g. ``"mardi:Q1234"``).
 
         Returns:
             List of ``(identifier, label, description)`` tuples, or empty list when
-            the portal returns no results or the query fails.
+            the model is not on the portal, the portal returns no results or the
+            query fails.
         '''
-        _, id_value = model_id.split(':')
+        source, _, id_value = model_id.partition(':')
+        if source != 'mardi':
+            return []
 
         query = get_sparql_query('workflow/queries/task_mardi.sparql').format(
             id_value,

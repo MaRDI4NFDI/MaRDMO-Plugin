@@ -89,6 +89,10 @@ def shown_value(page):
     (('wikidata:Q11423', 'mass (No Description Provided!) [wikidata]'), ['wikidata', 'mass']),
     (('user:mass', 'Navier-Stokes (incompressible) () [project]'), ['project', 'Navier-Stokes (incompressible)']),
     (('user:mass', 'reaction rate (rate (fast) [project]'), ['project', 'reaction rate (rate', 'fast']),
+    # No description: a bracket without a space before it, one that is not closed, none at all
+    (('user:mass', 'f(x) [project]'), ['project', 'f(x)']),
+    (('user:mass', 'rate) [project]'), ['project', 'rate)']),
+    (('mardi:Q5', 'mass [mardi]'), ['mardi', 'mass']),
 ])
 def test_a_filled_dropdown_shows_the_layout_of_its_option(interview, interview_as, stored, parts):
     documentation, user, url = interview

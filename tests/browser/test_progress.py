@@ -104,6 +104,49 @@ def test_an_error_is_shown_as_text(user, page_as):
     assert page.locator('#injected').count() == 0
 
 
+def test_a_stopped_upload_shows_what_was_created(user, page_as):
+    '''Stopped after creating something: the reason as text, then the result page with what exists.'''
+    progress(progress=30, phase='items')
+    page = page_as(user, jobs=[JOB])
+    page.goto(f'/services/progress/{JOB}/')
+    status = page.locator('#status')
+    expect(status).to_contain_text('Create new Items')
+
+    set_progress_data(JOB, {'progress': 50, 'phase': 'partial', 'done': True, 'error': '<b>the portal</b> stopped',
+                            'redirect': f'/services/success/{JOB}/', 'ids': [MODEL], 'statements': [],
+                            'counts': {'items_created': 1, 'items_planned': 2,
+                                       'relations_created': 0, 'relations_planned': 1}})
+    expect(status).to_contain_text('Upload incomplete')
+    expect(status).to_contain_text('<b>the portal</b> stopped')
+    expect(status).to_contain_text('Showing what was created')
+    page.wait_for_url(f'**/services/success/{JOB}/')
+    expect(page.locator('body')).to_contain_text('Upload incomplete')
+    expect(page.locator('#view-list')).to_contain_text('MaRDMO test model A')
+
+
+def test_an_upload_without_result_page_stays_on_the_progress_page(user, page_as):
+    progress(progress=30, phase='items')
+    page = page_as(user, jobs=[JOB])
+    page.goto(f'/services/progress/{JOB}/')
+    set_progress_data(JOB, {'progress': 100, 'phase': 'done', 'done': True})
+    status = page.locator('#status')
+    expect(status).to_contain_text('Upload complete!')
+    expect(status).not_to_contain_text('Redirecting')
+    expect(page.locator('#coloredContainer')).to_have_attribute('style', re.compile(r'width: 100%'))
+    assert f'/services/progress/{JOB}/' in page.url
+
+
+def test_a_failing_status_request_is_reported(user, page_as):
+    '''The status cannot be read (e.g. the server fails): the page says so instead of waiting.'''
+    progress(progress=30, phase='items')
+    page = page_as(user, jobs=[JOB])
+    page.goto(f'/services/progress/{JOB}/')
+    expect(page.locator('#status')).to_contain_text('Create new Items')
+    page.route(f'**/services/progress/{JOB}/status/', lambda route: route.fulfill(status=500, body='failed'))
+    expect(page.locator('#status')).to_contain_text('Upload failed')
+    expect(page.locator('#status')).to_contain_text('Could not retrieve the upload progress.')
+
+
 def test_someone_elses_job_is_not_found(user, page_as):
     progress(progress=30, phase='items')
     page = page_as(user)                                    # not this session's job
