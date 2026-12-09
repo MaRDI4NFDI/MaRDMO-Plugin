@@ -59,10 +59,10 @@ branch, as every push does.
 | Push to any branch | one combination (Python 3.14, RDMO 2.5.2) | built |
 | Pull request to `main` or the integration branch | every combination, also on PostgreSQL and MariaDB | built |
 | Merge into `main` | one combination; besides, one combination against each questionnaire release of the series (`series.yml`) | built and published |
+| Release (tag push) | every combination, against the latest questionnaire release of the series; one combination against each of its other releases | built |
 
 See [Run and Update the Tests](tests.md) for the combinations and for
 running the tests locally.
-| Release (tag push) | every combination, against the questionnaire release | built |
 
 ## Requirements
 

@@ -267,6 +267,6 @@ supported"), so the export stops.  The same holds for such a project
 imported from its RDMO export: RDMO's import saves the answers as the file
 has them, and MaRDMO gives no IDs during an import (the router's
 `_is_project_import`), so `not found` stays and the checks report it.
-An RDMO for large projects must raise Django's
-`DATA_UPLOAD_MAX_NUMBER_FIELDS` (1000 by default): the import's confirmation
-sends a field per answer.
+If importing a large project fails with an error (400), Django's
+`DATA_UPLOAD_MAX_NUMBER_FIELDS` (1000 by default) can be raised in the
+settings: RDMO's import confirmation sends one field per answer.

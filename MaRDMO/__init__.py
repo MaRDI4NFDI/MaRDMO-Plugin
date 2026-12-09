@@ -21,7 +21,7 @@ layer uses only the layers below it (docs: Concepts, Architecture).
 """
 
 __title__ = 'MaRDMO'
-__version__ = '0.7.0'
+__version__ = '0.8.0'
 __author__ = 'Marco Reidelbach'
 __email__ = 'reidelbach@zib.de'
 __license__ = 'Apache-2.0'
