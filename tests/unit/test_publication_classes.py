@@ -26,9 +26,8 @@ from MaRDMO.export.worker import CatalogExport
 DATA = Path(MaRDMO.__file__).parent / 'data'
 
 
-@pytest.mark.parametrize('name', ['items.json', 'items_staging.json'])
-def test_every_publication_class_is_known_on_every_portal(name):
-    items = json.loads((DATA / name).read_text(encoding='utf-8'))
+def test_every_publication_class_is_known_on_the_portal():
+    items = json.loads((DATA / 'items.json').read_text(encoding='utf-8'))
     assert [cls for cls in PUBLICATION_CLASSES if cls not in items] == []
     assert len({items[cls] for cls in PUBLICATION_CLASSES}) == len(PUBLICATION_CLASSES)
 

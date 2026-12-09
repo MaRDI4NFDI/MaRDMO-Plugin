@@ -3,7 +3,7 @@
 - ``MaRDMO.W002`` (:func:`check_migrations`): MaRDMO's tables are missing or not
   up to date (``python manage.py migrate`` was not run after an update).  MaRDMO
   then works without its baseline (#241): what it loaded from the MaRDI Portal
-  is not recorded, so nothing can be curated.
+  is not recorded.
 
 (``MaRDMO.W001``, the middleware, is in :mod:`MaRDMO.middleware`.)
 '''
@@ -25,7 +25,7 @@ def check_migrations(app_configs=None, **kwargs):
         return []
     return [CheckWarning(
         'MaRDMO\'s tables are missing or not up to date: MaRDMO does not record what it loads from the MaRDI '
-        'Portal, so portal items cannot be curated.',
+        'Portal.',
         hint='Run "python manage.py migrate" (after every update of MaRDMO).',
         id='MaRDMO.W002',
     )]

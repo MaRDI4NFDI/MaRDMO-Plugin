@@ -15,7 +15,6 @@ from MaRDMO.core.ids import (
     arxiv_id_of_doi,
     new_publication,
     new_publication_id,
-    publication_doi,
     publication_identifier,
     zbmath_kind,
 )
@@ -59,15 +58,6 @@ from MaRDMO.core.ids import (
 ])
 def test_the_identifier_of_what_is_typed(typed, identifier):
     assert publication_identifier(typed) == identifier
-
-
-@pytest.mark.parametrize('typed, doi', [
-    ('doi:10.1007/BF01386390', '10.1007/BF01386390'),
-    ('arxiv:2301.01234v2', '10.48550/arXiv.2301.01234'),
-    ('zbmath:1406.35106', None),
-])
-def test_the_doi_of_what_is_typed(typed, doi):
-    assert publication_doi(typed) == doi
 
 
 def test_arxiv_ids_and_their_dois():

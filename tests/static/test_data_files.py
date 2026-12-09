@@ -31,22 +31,13 @@ def load(name):
     ('items', r'Q\d+'),
     ('properties', r'P\d+'),
 ])
-@pytest.mark.parametrize('suffix', ['', '_staging'])
-def test_ids_are_wikibase_ids_without_duplicates(name, pattern, suffix):
-    ids = load(f'{name}{suffix}.json')
+def test_ids_are_wikibase_ids_without_duplicates(name, pattern):
+    ids = load(f'{name}.json')
     malformed = {key: value for key, value in ids.items() if not re.fullmatch(pattern, value)}
     assert not malformed
     seen = {}
     duplicates = {value: (seen[value], key) for key, value in ids.items() if seen.setdefault(value, key) != key}
     assert not duplicates
-
-
-@pytest.mark.parametrize('name', ['items', 'properties'])
-def test_portal_and_staging_know_the_same_names(name):
-    '''Every name the code looks up must exist for both providers.'''
-    portal, staging = load(f'{name}.json'), load(f'{name}_staging.json')
-    assert sorted(portal.keys() - staging.keys()) == []
-    assert sorted(staging.keys() - portal.keys()) == []
 
 
 @pytest.mark.parametrize('path', MAPPINGS.values(), ids=MAPPINGS.keys())

@@ -13,7 +13,7 @@ import pytest
 from rdmo.options.models import OptionSet
 from rdmo.projects.models import Membership
 
-from MaRDMO.core.ids import publication_doi
+from MaRDMO.core.ids import publication_identifier
 from MaRDMO.components.dropdowns import option_help
 
 DIJKSTRA = '10.1007/BF01386390'           # on the portal (Q78129) and on Wikidata (Q21694527)
@@ -31,26 +31,26 @@ OLD_ARXIV = 'quant-ph/0108075'
 ZENODO_CONCEPT, ZENODO_V2 = '10684541', '10688674'
 
 
-@pytest.mark.parametrize('typed, doi', [
-    (f'doi:{DIJKSTRA}', DIJKSTRA),
-    (f'  DOI: {DIJKSTRA} ', DIJKSTRA),
-    (f'doi:https://doi.org/{DIJKSTRA}', DIJKSTRA),
-    (f'doi: http://dx.doi.org/{DIJKSTRA}', DIJKSTRA),
+@pytest.mark.parametrize('typed, identifier', [
+    (f'doi:{DIJKSTRA}', ('doi', DIJKSTRA)),
+    (f'  DOI: {DIJKSTRA} ', ('doi', DIJKSTRA)),
+    (f'doi:https://doi.org/{DIJKSTRA}', ('doi', DIJKSTRA)),
+    (f'doi: http://dx.doi.org/{DIJKSTRA}', ('doi', DIJKSTRA)),
     # A link is percent-encoded: its DOI is decoded
-    ('doi:https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2', LORENZ),
-    ('doi:', ''),
+    ('doi:https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2', ('doi', LORENZ)),
+    ('doi:', ('doi', '')),
     (DIJKSTRA, None),                                  # no prefix
     (f'https://doi.org/{DIJKSTRA}', None),
     ('A note on two problems in connexion with graphs', None),
-    ('zbmath:0092.16002', None),                       # a zbMATH number has no DOI of its own
+    ('zbmath:0092.16002', ('zbmath', '0092.16002')),   # a zbMATH number has no DOI of its own
     # A Zenodo record is its DOI (#225)
-    (f'zenodo:{ZENODO_V2}', f'10.5281/zenodo.{ZENODO_V2}'),
-    (f'zenodo:https://zenodo.org/records/{ZENODO_V2}', f'10.5281/zenodo.{ZENODO_V2}'),
-    (f'Zenodo: 10.5281/zenodo.{ZENODO_V2}', f'10.5281/zenodo.{ZENODO_V2}'),
-    ('zenodo:manual', None),                           # no record ID
+    (f'zenodo:{ZENODO_V2}', ('doi', f'10.5281/zenodo.{ZENODO_V2}')),
+    (f'zenodo:https://zenodo.org/records/{ZENODO_V2}', ('doi', f'10.5281/zenodo.{ZENODO_V2}')),
+    (f'Zenodo: 10.5281/zenodo.{ZENODO_V2}', ('doi', f'10.5281/zenodo.{ZENODO_V2}')),
+    ('zenodo:manual', ('zenodo', 'manual')),           # no record ID
 ])
-def test_the_doi_of_what_is_typed(typed, doi):
-    assert publication_doi(typed) == doi
+def test_the_identifier_of_what_is_typed(typed, identifier):
+    assert publication_identifier(typed) == identifier
 
 
 @pytest.fixture
