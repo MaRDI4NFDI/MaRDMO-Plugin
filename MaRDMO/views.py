@@ -69,13 +69,18 @@ def get_progress(request, job_id):
 
     Returns:
         :class:`~django.http.JsonResponse` with keys ``progress`` (int 0–100)
-        and ``done`` (bool), defaulting to ``{"progress": 0, "done": False}``
-        when no data is found.
+        and ``done`` (bool), and the ``phase``.  The export writes the job
+        (phase ``starting``) before it starts the upload, so a job of the
+        session without data was lost (e.g. the cache expired or the server
+        was restarted): phase ``lost``, done, and the page says so instead of
+        waiting.
     """
     if not _job_belongs_to_session(request, job_id):
         raise Http404()
 
-    data = _progress_store.get(job_id, {"progress": 0, "done": False})
+    data = _progress_store.get(job_id, None)
+    if data is None:
+        return JsonResponse({"progress": 0, "done": True, "phase": "lost"})
     return JsonResponse(data)
 
 
