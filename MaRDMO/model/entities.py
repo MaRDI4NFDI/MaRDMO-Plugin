@@ -32,6 +32,69 @@ from ..sources.wikibase import get_entities
 
 logger = logging.getLogger(__name__)
 
+# The roles a formula has in a model or a task (qualifier "object has role" of
+# "contains"): field of the entity -> item of the role in items.json
+MODEL_FORMULA_ROLES = {
+    'contains_boundary_condition': 'boundary condition',
+    'contains_constraint_condition': 'constraint',
+    'contains_coupling_condition': 'coupling condition',
+    'contains_definition': 'definition',
+    'contains_initial_condition': 'initial condition',
+    'contains_final_condition': 'final condition',
+    'contains_analytical_solution': 'analytical solution',
+    'contains_governing_equation': 'governing equation',
+    'contains_computational_domain': 'computational domain',
+    'contains_weak_formulation': 'weak formulation',
+    'contains_strong_formulation': 'strong formulation',
+}
+# The roles a formula has in another formula: its conditions
+FORMULA_FORMULA_ROLES = {
+    field_name: MODEL_FORMULA_ROLES[field_name]
+    for field_name in ('contains_boundary_condition', 'contains_constraint_condition',
+                       'contains_coupling_condition', 'contains_initial_condition', 'contains_final_condition')
+}
+# The roles a quantity has in a task
+TASK_QUANTITY_ROLES = {
+    'contains_input': 'input',
+    'contains_output': 'output',
+    'contains_objective': 'objective function',
+    'contains_parameter': 'parameter',
+    'contains_constant': 'constant',
+}
+
+
+def properties_of(data, item_class):
+    '''The properties of *item_class* the query row *data* says the item has: ``{line: [option URL]}``.
+
+    One line per property, without empty lines in between.
+    '''
+    mathmoddb = get_mathmoddb()
+    return {
+        idx: [mathmoddb.get(key=prop)['url']]
+        for idx, prop in enumerate(
+            prop for prop in data_properties_per_class[item_class] if data.get(prop, {}).get('value') == 'True'
+        )
+    }
+
+
+def by_role(data, key, roles, without_role=None):
+    '''The relatants of *key* in the query row *data*, split by their role: ``{field: [relatant]}``.
+
+    Each relatant (:class:`RelatantWithQualifier`) goes to the field of its
+    role in *roles* (``{field: item name}``), and with *without_role* to that
+    field when it has no role.  A relatant with a role not in *roles* goes
+    nowhere.
+    '''
+    items = get_items()
+    fields = {field_name: f'mardi:{items[role]}' for field_name, role in roles.items()}
+    if without_role:
+        fields[without_role] = ''
+    return {
+        field_name: split_value(data=data, key=key, transform=RelatantWithQualifier.from_query,
+                                object_role=lambda item, qualifier=qualifier: item.qualifier == qualifier)
+        for field_name, qualifier in fields.items()
+    }
+
 
 def _extract_qualifier_qid(claim, pid_sym_rep):
     '''Return the QID of the symbol-represents qualifier on a claim, or None.
@@ -351,9 +414,6 @@ class MathematicalModel(QueryBatch):
     def from_query_single(cls, data: dict) -> 'MathematicalModel':
         '''Parse one SPARQL result row into a MathematicalModel instance.'''
 
-        mathmoddb = get_mathmoddb()
-        items = get_items()
-
         mathematical_model = {
             # Get Aliases
             'aliases': split_value(
@@ -366,14 +426,7 @@ class MathematicalModel(QueryBatch):
                 key = 'description_long'
             ),
             # Get Properties
-            # One line per property of the item, without empty lines in between
-            'properties': {
-                idx: [mathmoddb.get(key=prop)["url"]]
-                for idx, prop in enumerate(
-                    prop for prop in data_properties_per_class['model']
-                    if data.get(prop, {}).get('value') == 'True'
-                )
-            },
+            'properties': properties_of(data, 'model'),
             # Get Problem Relation(s)
             'models': split_value(
                 data = data,
@@ -386,92 +439,8 @@ class MathematicalModel(QueryBatch):
                 key = 'assumes',
                 transform = RelatantWithQualifier.from_query
             ),
-            # Get Contains Formulation Relation(s)
-            'contains_formulation': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == ''
-            ),
-            # Get Contains Boundary Condition Relation(s)
-            'contains_boundary_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["boundary condition"]}'
-            ),
-            # Get Contains Constraint Condition Relation(s)
-            'contains_constraint_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["constraint"]}'
-            ),
-            # Get Contains Coupling Condition Relation(s)
-            'contains_coupling_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["coupling condition"]}'
-            ),
-            # Get Contains Definition Relation(s)
-            'contains_definition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["definition"]}'
-            ),
-            # Get Contains Initial Condition Relation(s)
-            'contains_initial_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["initial condition"]}'
-            ),
-            # Get Contains Final Condition Relation(s)
-            'contains_final_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["final condition"]}'
-            ),
-            # Get Contains Analytical Solution Relation(s)
-            'contains_analytical_solution': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["analytical solution"]}'
-            ),
-            # Get Contains Governing Equation Relation(s)
-            'contains_governing_equation': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["governing equation"]}'
-            ),
-            # Get Contains Computational Domain Relation(s)
-            'contains_computational_domain': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = (
-                    lambda item: item.qualifier == f'mardi:{items["computational domain"]}'
-                )
-            ),
-            # Get Contains Weak Formulation Relation(s)
-            'contains_weak_formulation': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["weak formulation"]}'
-            ),
-            # Get Contains Strong Formulation Relation(s)
-            'contains_strong_formulation': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["strong formulation"]}'
-            ),
+            # The relatants of 'contains_formulation' by their role (object has role)
+            **by_role(data, 'contains_formulation', MODEL_FORMULA_ROLES, without_role='contains_formulation'),
             # Get Task Relation(s)
             'used_by': split_value(
                 data = data,
@@ -597,7 +566,6 @@ class QuantityOrQuantityKind(QueryBatch):
     def from_query_single(cls, data: dict) -> 'QuantityOrQuantityKind':
         '''Parse one SPARQL result row into a QuantityOrQuantityKind instance.'''
 
-        mathmoddb = get_mathmoddb()
         options = get_options()
 
         quantity = {
@@ -620,14 +588,7 @@ class QuantityOrQuantityKind(QueryBatch):
             # Get Quantity or Quantity Kind Class
             'qclass': data.get('class', {}).get('value'),
             # Get Properties
-            # One line per property of the item, without empty lines in between
-            'properties': {
-                idx: [mathmoddb.get(key=prop)["url"]]
-                for idx, prop in enumerate(
-                    prop for prop in data_properties_per_class['quantity']
-                    if data.get(prop, {}).get('value') == 'True'
-                )
-            },
+            'properties': properties_of(data, 'quantity'),
             # Get Specialized By Relation(s)
             'specialized_by': split_value(
                 data = data,
@@ -744,9 +705,6 @@ class MathematicalFormulation(QueryBatch):
     def from_query_single(cls, data: dict) -> 'MathematicalFormulation':
         '''Parse one SPARQL result row into a MathematicalFormulation instance.'''
 
-        mathmoddb = get_mathmoddb()
-        items = get_items()
-
         mathematical_formulation = {
             # Get Aliases
             'aliases': split_value(
@@ -759,14 +717,7 @@ class MathematicalFormulation(QueryBatch):
                 key = 'description_long'
             ),
             # Get Properties
-            # One line per property of the item, without empty lines in between
-            'properties': {
-                idx: [mathmoddb.get(key=prop)["url"]]
-                for idx, prop in enumerate(
-                    prop for prop in data_properties_per_class['formulation']
-                    if data.get(prop, {}).get('value') == 'True'
-                )
-            },
+            'properties': properties_of(data, 'formulation'),
             # Get Reference
             'reference': data.get('reference', {}).get('value'),
             # Get Assumption Relation(s)
@@ -775,48 +726,8 @@ class MathematicalFormulation(QueryBatch):
                 key = 'assumes',
                 transform = Relatant.from_query
             ),
-            # Get Contains Formulation Relation(s)
-            'contains_formulation': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == ''
-            ),
-            # Get Contains Boundary Condition Relation(s)
-            'contains_boundary_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["boundary condition"]}'
-            ),
-            # Get Contains Constraint Condition Relation(s)
-            'contains_constraint_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["constraint"]}'
-            ),
-            # Get Contains Coupling Condition Relation(s)
-            'contains_coupling_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["coupling condition"]}'
-            ),
-            # Get Contains Initial Condition Relation(s)
-            'contains_initial_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["initial condition"]}'
-            ),
-            # Get Contains Final Condition Relation(s)
-            'contains_final_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["final condition"]}'
-            ),
+            # The relatants of 'contains_formulation' by their role (object has role)
+            **by_role(data, 'contains_formulation', FORMULA_FORMULA_ROLES, without_role='contains_formulation'),
             # Get Specialized By Relation(s)
             'specialized_by': split_value(
                 data = data,
@@ -949,9 +860,6 @@ class Task(QueryBatch):
     def from_query_single(cls, data: dict) -> 'Task':
         '''Parse one SPARQL result row into a Task instance.'''
 
-        mathmoddb = get_mathmoddb()
-        items = get_items()
-
         task = {
             # Get Aliases
             'aliases': split_value(
@@ -964,141 +872,17 @@ class Task(QueryBatch):
                 key = 'description_long'
             ),
             # Get Properties
-            # One line per property of the item, without empty lines in between
-            'properties': {
-                idx: [mathmoddb.get(key=prop)["url"]]
-                for idx, prop in enumerate(
-                    prop for prop in data_properties_per_class['task']
-                    if data.get(prop, {}).get('value') == 'True'
-                )
-            },
+            'properties': properties_of(data, 'task'),
             # Get Assumption Relation(s)
             'assumes': split_value(
                 data = data,
                 key = 'assumes',
                 transform = Relatant.from_query
             ),
-            # Get Contains Formulation Relation(s)
-            'contains_formulation': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == ''
-            ),
-            # Get Contains Boundary Condition Relation(s)
-            'contains_boundary_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["boundary condition"]}'
-            ),
-            # Get Contains Constraint Condition Relation(s)
-            'contains_constraint_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["constraint"]}'
-            ),
-            # Get Contains Coupling Condition Relation(s)
-            'contains_coupling_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["coupling condition"]}'
-            ),
-            # Get Contains Definition Relation(s)
-            'contains_definition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["definition"]}'
-            ),
-            # Get Contains Initial Condition Relation(s)
-            'contains_initial_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["initial condition"]}'
-            ),
-            # Get Contains Final Condition Relation(s)
-            'contains_final_condition': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["final condition"]}'
-            ),
-            # Get Contains Analytical Solution Relation(s)
-            'contains_analytical_solution': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["analytical solution"]}'
-            ),
-            # Get Contains Governing Equation Relation(s)
-            'contains_governing_equation': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["governing equation"]}'
-            ),
-            # Get Contains Computational Domain Relation(s)
-            'contains_computational_domain': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = (
-                    lambda item: item.qualifier == f'mardi:{items["computational domain"]}'
-                )
-            ),
-            # Get Contains Weak Formulation Relation(s)
-            'contains_weak_formulation': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["weak formulation"]}'
-            ),
-            # Get Contains Strong Formulation Relation(s)
-            'contains_strong_formulation': split_value(
-                data = data,
-                key = 'contains_formulation',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["strong formulation"]}'
-            ),
-            # Get Contains Input Relation(s)
-            'contains_input': split_value(
-                data = data,
-                key = 'contains_quantity',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["input"]}'
-            ),
-            # Get Contains Output Relation(s)
-            'contains_output': split_value(
-                data = data,
-                key = 'contains_quantity',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["output"]}'
-            ),
-            # Get Contains Objective Relation(s)
-            'contains_objective': split_value(
-                data = data,
-                key = 'contains_quantity',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["objective function"]}'
-            ),
-            # Get Contains Parameter Relation(s)
-            'contains_parameter': split_value(
-                data = data,
-                key = 'contains_quantity',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["parameter"]}'
-            ),
-            # Get Contains Constant Relation(s)
-            'contains_constant': split_value(
-                data = data,
-                key = 'contains_quantity',
-                transform = RelatantWithQualifier.from_query,
-                object_role = lambda item: item.qualifier == f'mardi:{items["constant"]}'
-            ),
+            # The relatants of 'contains_formulation' by their role (object has role)
+            **by_role(data, 'contains_formulation', MODEL_FORMULA_ROLES, without_role='contains_formulation'),
+            # The relatants of 'contains_quantity' by their role (object has role)
+            **by_role(data, 'contains_quantity', TASK_QUANTITY_ROLES),
             # Get Specialized By Relation(s)
             'specialized_by': split_value(
                 data = data,

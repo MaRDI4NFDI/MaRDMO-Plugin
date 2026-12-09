@@ -48,7 +48,8 @@ def test_a_formula_brings_no_notation_in_the_basics_catalog(project, monkeypatch
     documentation = project(CATALOG_MODEL_BASICS_NAME)
     Information()._fill_formulation_batch(documentation, [(('x', 'y'), 'mardi:Q1', 0), (('z', 'w'), 'wikidata:Q2', 1)],
                                           CATALOG_MODEL_BASICS_NAME, set())
-    assert asked == [('mardi', []), ('wikidata', [])]
+    # Nobody is asked for formula data
+    assert asked == []
 
 
 def test_leftover_answers_are_not_read(project):
