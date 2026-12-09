@@ -100,3 +100,57 @@ def test_the_tab_is_made_also_when_rdmo_empties_the_form_or_ignores_its_submit(i
     page = interview_as(user)
     make_a_tab(page, url, script)
     assert stored(documentation)[-1] == 'QQK2'
+
+
+# RDMO opens no form at all: the click does not reach it (MaRDMO's listener, on the document, still sees it)
+NO_FORM = '''
+new MutationObserver(function () {
+  var add = document.querySelector('.interview-page-tabs a.add-set')
+  if (!add || add.__mardmoStopped) return
+  add.__mardmoStopped = true
+  add.addEventListener('click', function (event) {
+    event.stopPropagation()
+    event.preventDefault()
+  })
+}).observe(document, { childList: true, subtree: true })
+'''
+
+# RDMO takes no submit: the form stays open
+IGNORE_EVERY_SUBMIT = '''
+document.addEventListener('click', function (event) {
+  if (!event.target.closest('.modal .btn-success')) return
+  event.stopPropagation()
+  event.preventDefault()
+}, true)
+'''
+
+BUSY = "document.documentElement.classList.contains('mardmo-tabs-busy')"
+
+
+def test_without_rdmos_form_nothing_stays_hidden(interview, interview_as):
+    documentation, user, url = interview
+    page = interview_as(user)
+    page.add_init_script(NO_FORM)
+    page.goto(url)
+    add = page.locator('.interview-page-tabs a.add-set')
+    add.wait_for(timeout=30000)
+    add.click()
+    assert page.evaluate(BUSY)
+    # After the wait for the form (3 s) the interview is shown again; no tab was made
+    page.wait_for_function(f'!{BUSY}', timeout=6000)
+    assert tabs(page) == ['Q1'] and stored(documentation) == ['Q1']
+
+
+def test_a_form_rdmo_keeps_open_is_shown_after_all(interview, interview_as):
+    documentation, user, url = interview
+    page = interview_as(user)
+    page.add_init_script(IGNORE_EVERY_SUBMIT)
+    page.add_init_script(WATCH_SHOWN)
+    page.goto(url)
+    add = page.locator('.interview-page-tabs a.add-set')
+    add.wait_for(timeout=30000)
+    add.click()
+    # Hidden while MaRDMO submits it, shown after 5 s: the user can make the tab by hand
+    page.wait_for_function(f'!{BUSY} && window.__mardmoFormShown', timeout=10000)
+    assert page.locator('#interview-page-tabs-modal-form-title').input_value() == '…'
+    assert stored(documentation) == ['Q1']

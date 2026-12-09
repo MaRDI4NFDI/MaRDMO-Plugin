@@ -430,9 +430,12 @@ browser shows, i.e. what CSS and JavaScript do.
 |---|---|
 | `test_dropdown.py` | a dropdown of RDMO's interview: source badge, label and description in the open list, not the plain text (fails if RDMO stops rendering an option's help as HTML); the stored answer with its source tag, and the same layout in the filled field (#226: a project item with `()`, an open bracket in a label, no layout without tag) |
 | `test_duplicates.py` | the preview's box "Before you export": the items already on the MaRDI Portal, the decision ("Use this item", "Redefine", the **i**), "Apply" |
+| `test_fill_indicator.py` | the spinner over the interview while MaRDMO fills in a selected portal or Wikidata item (`fill-indicator.js`): shown for a slow fill-in until the page is reloaded, not for a quick save or a new item |
 | `test_formulas.py` | formulas in the preview rendered by MathJax; one it cannot render shown as TeX |
+| `test_hints.py` | the preview's hints for portal items (#167): blue, not a warning, the export stays possible |
 | `test_math_preview.py` | the formula and symbol questions of RDMO's interview: the TeX typed rendered below the field (also with a TeX extension MathJax loads on demand), the portal's verdict (answered by the browser): its message, the checker's form for a shorthand such as `\R`, nothing without a verdict; MathJax's message for TeX it cannot render; no error while typing, the error after a pause or on leaving the field, no request per key; nothing for other questions |
-| `test_progress.py` | the progress page following an upload (`progress.js`, also in German, errors as text), the result page and its graph (cytoscape: nodes, filters, fullscreen), someone else's job |
+| `test_progress.py` | the progress page following an upload (`progress.js`, also in German, errors as text), an upload that stopped partway (its reason, then the result page with what was created), one without result page, a failing status request; the result page and its graph (cytoscape: nodes, filters, fullscreen), someone else's job |
+| `test_tabs.py` | new and copied tabs made at once with MaRDMO's name, without RDMO's form (`tabs.js`), also when RDMO empties the form or ignores a submit; the interview shown again when RDMO opens no form, the form shown when RDMO keeps it open |
 
 The pages come from a live server on the test database; the portal and the
 upload are faked (the progress tests write what the upload's thread writes).
