@@ -25,7 +25,7 @@ marks exactly what the checks report.
 MaRDMO does not create items of the MaRDI Portal, so what such an item lacks
 does not stop the export: it is a blue hint.  What the user adds to it is
 written to the portal, though, and must be complete and valid like a new
-item (#283).  The checks therefore tell the rows of a relation block that
+item.  The checks therefore tell the rows of a relation block that
 MaRDMO filled in from the portal from those the user added: when MaRDMO
 fills a page, it records the page's item and answers
 (`project.baseline`); `loaded_rows()` compares the rows of a block with the
@@ -79,7 +79,7 @@ rule serves all three places.
 | Data properties | No mutually exclusive pair (e.g. *linear* and *nonlinear*) | Same |
 | QUDT IDs | Starts with an uppercase letter, then letters, `_` or `-` | At least two characters |
 | DOIs (references, documentation, data set publication) | A beginning of `10.NNNN/suffix`; links (`https://doi.org/…`) are rejected | Complete `10.NNNN/suffix` (sub-prefixes such as `10.1000.10/` allowed) |
-| Publications (selected by their identifier, `doi:10.…`, `arxiv:…`, `zbmath:…`, `zenodo:…`; #158, #219, #225) | A complete `10.NNNN/suffix` after `doi:`, an arXiv ID (`YYMM.NNNNN`, `archive/YYMMNNN`) after `arxiv:`, a Zbl, JFM or DE number after `zbmath:`, a record number after `zenodo:` (a pasted link is reduced to the identifier); portal and Wikidata publications are not checked | Every identifier complete and valid (also those the sources added) |
+| Publications (selected by their identifier, `doi:10.…`, `arxiv:…`, `zbmath:…`, `zenodo:…`) | A complete `10.NNNN/suffix` after `doi:`, an arXiv ID (`YYMM.NNNNN`, `archive/YYMMNNN`) after `arxiv:`, a Zbl, JFM or DE number after `zbmath:`, a record number after `zenodo:` (a pasted link is reduced to the identifier); portal and Wikidata publications are not checked | Every identifier complete and valid (also those the sources added) |
 | URLs (references, documentation) | No spaces or forbidden characters, a beginning of an allowed scheme, at most 500 characters | Additionally: an allowed scheme and a domain such as `example.org` |
 | swMATH IDs | Digits only; links are rejected | Same |
 | Archival year | Up to four digits | Exactly four digits |
@@ -97,7 +97,7 @@ symbol for different quantities.  Symbols are compared as they are exported
 Portal without *symbol represents* comes into the questionnaire without a
 quantity, so the checks and the preview ask for it.
 
-**Symbols entered once (#179).**  The rows of all symbol tables define the
+**Symbols entered once.**  The rows of all symbol tables define the
 symbols of a documentation.  A formula of the user's own items that uses a
 symbol defined with exactly one quantity, without a row of its own, gets the
 row derived (a MaRDI Portal item keeps its table as the portal has it)
@@ -189,7 +189,7 @@ installation; `core.config.get_url`), e.g. that of a local Wikibase for tests:
       503, 504, after one retry): the preview says so, and the export waits
       until the checker answers; nothing is cached.
     - **The checker fails on the formula** (any other answer, e.g. HTTP 500 for
-      the valid `b_{\mathrm{B}}`, which the portal saves and renders, #165):
+      the valid `b_{\mathrm{B}}`, which the portal saves and renders):
       asking again does not help, so the formula passes unverified and does not
       block the export.  This is kept for a day.  Should the portal reject the
       formula when it is saved, the upload reports it.  The preview notes
@@ -207,11 +207,10 @@ render are shown the same way instead of MathJax's error box.
 
 **In the interview**, the TeX of the formula and symbol questions is rendered
 below their fields while it is typed (`MaRDMO/js/math-preview.js`, with
-MaRDMO's MathJax; #190).  The questionnaire marks these questions by an
+MaRDMO's MathJax).  The questionnaire marks these questions by an
 empty `<span class="mardmo-math">` in their help.  MaRDMO's middleware
 (`MaRDMO.middleware.InterviewMathPreview`, named in the settings) adds the
-script, with the layout of filled dropdowns (`MaRDMO/js/selected-layout.js`,
-#226; see [Providers](providers.md)) and a spinner while MaRDMO fills the
+script, with the layout of filled dropdowns (`MaRDMO/js/selected-layout.js`; see [Providers](providers.md)) and a spinner while MaRDMO fills the
 documentation from the MaRDI Portal or Wikidata (`MaRDMO/js/fill-indicator.js`:
 a save of a `mardi:` or `wikidata:` item that takes longer than 400 ms covers the
 interview until the save and RDMO's reload of the page are answered) and the

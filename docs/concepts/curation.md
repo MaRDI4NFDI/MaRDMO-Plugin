@@ -1,7 +1,7 @@
 # Curating portal items
 
 MaRDMO is to curate the MaRDI Portal items it documents: change and delete
-their statements, within its scope (#241).  It builds on the *baseline*: what
+their statements, within its scope.  It builds on the *baseline*: what
 MaRDMO loaded for an item.  Until curating is done, the export only adds, as
 before (`tests/db/test_curation_today.py` pins this down).
 

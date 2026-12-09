@@ -103,8 +103,7 @@ and description anyway.
 ## The text of an item answer
 
 An answer that refers to an item stores its ID and a text (RDMO keeps one text
-per answer): **"Label (Description) [source]"** (`MaRDMO.core.ids.item_text`,
-#226), e.g. "Euler method (numerical method) [mardi]".  The tag at the end is
+per answer): **"Label (Description) [source]"** (`MaRDMO.core.ids.item_text`), e.g. "Euler method (numerical method) [mardi]".  The tag at the end is
 the ID's source: **[mardi]**, **[wikidata]**, or **[project]** for a `user:` ID.
 Without description the text is "Label [source]"; where the label ends with a
 bracket itself, "Label () [source]" ("Navier-Stokes (incompressible) ()
@@ -119,10 +118,10 @@ then the description between the closing bracket and the bracket that opens
 it after a space.  Only the description's brackets are counted, so a label
 may hold any.  That is exact for every text MaRDMO writes, unless a
 description from the MaRDI Portal or Wikidata has an unbalanced bracket.  An
-own item's text without tag (saved before) is its label as typed (#129);
+own item's text without tag (saved before) is its label as typed;
 other texts without tag are read as "Label (Description)".  The fill-in does
 not rely on the split: a page of an item of the MaRDI Portal or Wikidata
-gets its name and description from the item's data (#229, see
+gets its name and description from the item's data (see
 [Handlers](handlers.md)), the text only where the data has none.  An answer
 gets its tag the next time it is written.  A label or description that is
 exported never has a tag: the export stops if one has
@@ -134,7 +133,7 @@ take an item's source from its ID.
 
 ## When the ID of a page changes
 
-A tab is the item (#186): when the interview saves another item for a tab,
+A tab is the item: when the interview saves another item for a tab,
 every answer that referred to its previous item refers to the new one
 (`MaRDMO.project.identity.follow_tab`), whatever the switch: an own item found on the MaRDI
 Portal or Wikidata, a Wikidata item and its portal twin, a correction, or a
@@ -170,8 +169,7 @@ the interview sending an old ID again.  Only saves through the interview move
 links: imports, snapshot rollbacks and MaRDMO's own writes do not, and "Use
 this item" and the export change the IDs themselves (see below).
 
-Publications are no templates: a publication is selected by its identifier
-(#158, #219).  The dropdown offers a new publication as the identifier
+Publications are no templates: a publication is selected by its identifier.  The dropdown offers a new publication as the identifier
 itself, the option `new:<scheme>:<identifier>` (`new:doi:…`, `new:arxiv:…`,
 `new:zbmath:…`) with the text `<scheme>:<identifier>`; saving it gives the
 page a `user:` ID (`ids.assign_id`) and keeps the text, and the identifier
