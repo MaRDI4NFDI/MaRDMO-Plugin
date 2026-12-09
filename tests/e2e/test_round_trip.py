@@ -3,7 +3,8 @@
 Someone else's edits of an exported item stay as they are (``tests/e2e/foreign.py``).
 
 Each synthetic documentation (every question, option and relation of its
-catalog) is exported to the local Wikibase as the export does it: the checks
+catalog) and each documentation of a paper (tests/data/projects, made by hand
+in the interview) is exported to the local Wikibase as the export does it: the checks
 and the export's own checks (export.pipeline.run), then the upload with the
 OAuth 2 token (export.upload.Upload.run), which writes the new IDs back into
 the project.  Exported again, nothing may be created and every statement
@@ -33,6 +34,7 @@ from recordings (``e2e_<name>``, after those of the other tests).
 import copy
 import json
 import os
+from pathlib import Path
 
 import pytest
 import requests
@@ -62,10 +64,20 @@ MAIN = {'model': ('model', 'Mathematical Model'), 'algorithm': ('algorithm', 'Al
 NOTHING = {'items': [], 'statements': [], 'aliases': []}
 
 SYNTHETIC = ['synthetic_model', 'synthetic_model_basics', 'synthetic_algorithm', 'synthetic_workflow',
-             'synthetic_publications']
+             'synthetic_publications', 'synthetic_publications_wide']
 # The large documentations (fifty main items each) take long: at night only (MARDMO_E2E_LARGE, set by the workflow)
 if os.environ.get('MARDMO_E2E_LARGE') == 'true':
     SYNTHETIC += ['synthetic_large_model', 'synthetic_large_algorithm', 'synthetic_large_workflow']
+# Documentations of papers, made by hand in the interview: real formulas, assumptions of approximations and
+# specializations, Wikidata items the portal has, items they share (time, population size)
+PAPERS = ['chattopadhyay_1997', 'chowdhury_2020', 'mendez_2022', 'white_2006', 'tsoularis_2001']
+RECORDED = Path(__file__).parents[1] / 'data' / 'recorded'
+
+
+def recordings(name):
+    '''The recordings of *name*: those of the other tests that it has, and its own of the round trip, last.'''
+    return [*(f'{kind}_{name}' for kind in ('preview', 'export') if (RECORDED / f'{kind}_{name}.json').exists()),
+            f'e2e_{name}']
 
 
 def answers_of(documentation):
@@ -215,9 +227,9 @@ def upload(documentation, found, headers):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('name', SYNTHETIC)
+@pytest.mark.parametrize('name', SYNTHETIC + PAPERS)
 def test_export_and_export_again(name, project, recorded, headers, by_name):
-    recorded(f'preview_{name}', f'export_{name}', f'e2e_{name}')
+    recorded(*recordings(name))
     documentation = imported(project, name)
     assert copy_portal_items(documentation, headers)
     use_portal_items(documentation)

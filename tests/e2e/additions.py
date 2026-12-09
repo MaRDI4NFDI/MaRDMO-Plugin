@@ -282,6 +282,13 @@ def publications(project):
     return {'items': [], 'statements': [], 'aliases': [(sis.name, f'{ADDED} SIS model alias')]}
 
 
+def publications_wide(project):
+    '''The wide publication documentation's models are the portal's: an alias of the logistic equation.'''
+    logistic = find(project, 'model', 'logistic equation')
+    alias(project, logistic, f'{ADDED} logistic equation alias')
+    return {'items': [], 'statements': [], 'aliases': [(logistic.name, f'{ADDED} logistic equation alias')]}
+
+
 def large_model(project):
     '''The large documentations are about size: an alias each on the first and the last model.'''
     expected = {'items': [], 'statements': [], 'aliases': []}
@@ -290,6 +297,29 @@ def large_model(project):
         alias(project, model, f'{ADDED} large model {number} alias')
         expected['aliases'].append((model.name, f'{ADDED} large model {number} alias'))
     return expected
+
+
+def aliases(*pairs):
+    '''Additions of a documentation of a paper: for each ``(model, alias)`` of *pairs*, the alias of the model.'''
+    def additions(project):
+        expected = {'items': [], 'statements': [], 'aliases': []}
+        for name, text in pairs:
+            alias(project, find(project, 'model', name), text)
+            expected['aliases'].append((name, text))
+        return expected
+    return additions
+
+
+def tsoularis(project):
+    '''The growth models: the generic model is similar to Blumberg's (both logistic-type with exponents), and
+    Smith's model is also known as the food-limited growth model.'''
+    generic = find(project, 'model', 'generic growth model')
+    blumberg = find(project, 'model', 'Blumberg growth model')
+    smith = find(project, 'model', 'Smith growth model')
+    relate(project, generic, 'model-relation', 'mathmoddb/similar-to', 'model-relatant', blumberg)
+    alias(project, smith, 'food-limited growth model')
+    return {'items': [], 'statements': [(generic.name, 'similar to', blumberg.name, ())],
+            'aliases': [(smith.name, 'food-limited growth model')]}
 
 
 def large_relations(section, kind, key, other_section, other_kind, property_name, pairs):
@@ -308,13 +338,23 @@ def large_relations(section, kind, key, other_section, other_kind, property_name
 
 ADDITIONS = {'synthetic_model': model, 'synthetic_model_basics': model_basics, 'synthetic_algorithm': algorithm,
              'synthetic_workflow': workflow, 'synthetic_publications': publications,
+             'synthetic_publications_wide': publications_wide,
              'synthetic_large_model': large_model,
              # Algorithms 1 and 50 (implemented by software 1 and 5) get software 3 and 7
              'synthetic_large_algorithm': large_relations('algorithm', 'algorithm', 'software-relatant', 'software',
                                                           'software', 'implemented by', ((1, 3), (50, 7))),
              # Workflows 1 and 50 (with steps 1, 2 and 50, 1) get steps 10 and 25
              'synthetic_large_workflow': large_relations('workflow', 'workflow', 'step-relatant', 'processstep',
-                                                         'process step', 'contains', ((1, 10), (50, 25)))}
+                                                         'process step', 'contains', ((1, 10), (50, 25))),
+             # The documentations of papers (tests/data/projects): what a reader of the paper adds
+             'chattopadhyay_1997': aliases(('predator-prey with disease in prey model',
+                                            'eco-epidemiological predator-prey model')),
+             'chowdhury_2020': aliases(('glucose-hormone dynamics in blood and digestive system model',
+                                        'glucose-hormone oscillator model')),
+             'mendez_2022': aliases(('stochastic temperature–CO2 energy balance model',
+                                     'stochastic Budyko–Sellers model')),
+             'tsoularis_2001': tsoularis,
+             'white_2006': aliases(('opiate-using career ODE model', 'heroin epidemic model'))}
 
 
 def in_order(expected):
