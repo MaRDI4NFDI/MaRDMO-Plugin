@@ -4,6 +4,18 @@
 
 ::: MaRDMO.export.payload
 
+## Statements
+
+::: MaRDMO.export.payload.statements
+
+## Creation
+
+::: MaRDMO.export.payload.creation
+
+## Verify
+
+::: MaRDMO.export.payload.verify
+
 ## Bodies
 
 ::: MaRDMO.export.payload.bodies
