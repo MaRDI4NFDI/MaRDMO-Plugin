@@ -2,8 +2,9 @@
 
 The questionnaire tests read the catalog XML files of MaRDMO-Questionnaire
 from the folder in the environment variable QUESTIONNAIRE (CI checks out
-the branch of the same name, else main).  Without it they are skipped
-locally, but fail in CI, so that they cannot be skipped there unnoticed.
+the branch of the same name, else the one of the integration branch, else
+main; see tests.yml).  Without it they are skipped locally, but fail in CI,
+so that they cannot be skipped there unnoticed.
 '''
 import os
 import xml.etree.ElementTree as ET
@@ -40,3 +41,28 @@ def questionnaire():
         for element in ET.parse(file).getroot():
             result.uris.setdefault(element.tag, set()).add(element.get(DC_URI))
     return result
+
+
+@pytest.fixture(autouse=True)
+def empty_cache():
+    '''Every test starts with an empty cache, so a test does not depend on the tests before.
+
+    MaRDMO caches answers of the portal (e.g. the TeX checker's verdicts); a
+    test that found them cached would not send, and not record, its requests.
+    '''
+    from django.core.cache import cache
+    cache.clear()
+
+
+@pytest.fixture(autouse=True)
+def english():
+    '''Every test starts in English, the language of the expected texts.
+
+    A request in another language (``HTTP_ACCEPT_LANGUAGE``) leaves that
+    language active in the test's thread: Django's test client does not
+    reset it, so a later test would read German messages.
+    '''
+    from django.utils import translation
+    translation.activate('en')
+    yield
+    translation.activate('en')

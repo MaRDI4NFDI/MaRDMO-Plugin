@@ -1,0 +1,85 @@
+SELECT
+?id
+(REPLACE(STR(?id), "http://www.wikidata.org/entity/", "wikidata:") AS ?qid)
+(SAMPLE(COALESCE(?itemLabelEn, ?itemLabelMul)) AS ?item_label)
+(SAMPLE(COALESCE(?itemDescriptionEn, ?itemDescriptionMul)) AS ?item_description)
+?DOI ?SWMATH ?SOURCECODE_URL ?DESCRIPTION_URL
+(GROUP_CONCAT(DISTINCT CONCAT(?pl, " || ", ?pll, " || ", ?pld); separator=" <|> ") AS ?programmed_in)
+(GROUP_CONCAT(DISTINCT CONCAT(?dp, " || ", ?dpl, " || ", ?dpd); separator=" <|> ") AS ?depends_on_software)
+(GROUP_CONCAT(DISTINCT CONCAT(?pub, " || ", ?publ, " || ", ?pubd); separator=" <|> ") AS ?publication)
+
+WHERE {{
+    VALUES ?id {{{0}}}
+
+    # The item's own label and description, in English, else "mul" (#229)
+    OPTIONAL {{ ?id rdfs:label ?itemLabelEn . FILTER(LANG(?itemLabelEn) = "en") }}
+    OPTIONAL {{ ?id rdfs:label ?itemLabelMul . FILTER(LANG(?itemLabelMul) = "mul") }}
+    OPTIONAL {{ ?id schema:description ?itemDescriptionEn . FILTER(LANG(?itemDescriptionEn) = "en") }}
+    OPTIONAL {{ ?id schema:description ?itemDescriptionMul . FILTER(LANG(?itemDescriptionMul) = "mul") }}
+
+    OPTIONAL {{
+        ?id wdt:P6830 ?SWMATH
+    }}
+
+    OPTIONAL {{
+        ?id wdt:P356 ?DOI
+    }}
+
+    OPTIONAL {{
+        ?id wdt:P1324 ?SOURCECODE_URL.
+    }}
+
+    OPTIONAL {{
+        ?id wdt:P973 ?DESCRIPTION_URL.
+    }}
+
+    OPTIONAL {{
+        ?id wdt:P277 ?plraw.
+        BIND(REPLACE(STR(?plraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?pl)
+
+        OPTIONAL {{ ?plraw rdfs:label ?pllraw_en . FILTER(LANG(?pllraw_en) = "en") }}
+        OPTIONAL {{ ?plraw rdfs:label ?pllraw_mul . FILTER(LANG(?pllraw_mul) = "mul") }}
+        BIND(COALESCE(?pllraw_en, ?pllraw_mul, STRAFTER(STR(?plraw), "http://www.wikidata.org/entity/")) AS ?pllraw)
+        OPTIONAL {{ ?plraw schema:description ?pldraw_en . FILTER(LANG(?pldraw_en) = "en") }}
+        OPTIONAL {{ ?plraw schema:description ?pldraw_mul . FILTER(LANG(?pldraw_mul) = "mul") }}
+        BIND(COALESCE(?pldraw_en, ?pldraw_mul) AS ?pldraw)
+
+        BIND(COALESCE(?pllraw, "No Label Provided!") AS ?pll)
+        BIND(COALESCE(?pldraw, "No Description Provided!") AS ?pld)
+    }}
+
+    OPTIONAL {{
+        ?id wdt:P1547 ?dpraw.
+        BIND(REPLACE(STR(?dpraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?dp)
+
+        OPTIONAL {{ ?dpraw rdfs:label ?dplraw_en . FILTER(LANG(?dplraw_en) = "en") }}
+        OPTIONAL {{ ?dpraw rdfs:label ?dplraw_mul . FILTER(LANG(?dplraw_mul) = "mul") }}
+        BIND(COALESCE(?dplraw_en, ?dplraw_mul, STRAFTER(STR(?dpraw), "http://www.wikidata.org/entity/")) AS ?dplraw)
+        OPTIONAL {{ ?dpraw schema:description ?dpdraw_en . FILTER(LANG(?dpdraw_en) = "en") }}
+        OPTIONAL {{ ?dpraw schema:description ?dpdraw_mul . FILTER(LANG(?dpdraw_mul) = "mul") }}
+        BIND(COALESCE(?dpdraw_en, ?dpdraw_mul) AS ?dpdraw)
+
+        BIND(COALESCE(?dplraw, "No Label Provided!") AS ?dpl)
+        BIND(COALESCE(?dpdraw, "No Description Provided!") AS ?dpd)
+    }}
+
+    OPTIONAL {{
+        ?id p:P1343 ?statement_p .
+        ?statement_p ps:P1343 ?pubraw .
+        ?statement_p pq:P3831 ?role .
+        VALUES ?role {{ wd:Q788790 wd:Q1724915 }}
+        BIND(REPLACE(STR(?pubraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?pub)
+
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_en . FILTER(LANG(?publraw_en) = "en") }}
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER(LANG(?publraw_mul) = "mul") }}
+        BIND(COALESCE(?publraw_en, ?publraw_mul, STRAFTER(STR(?pubraw), "http://www.wikidata.org/entity/")) AS ?publraw)
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_en . FILTER(LANG(?pubdraw_en) = "en") }}
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_mul . FILTER(LANG(?pubdraw_mul) = "mul") }}
+        BIND(COALESCE(?pubdraw_en, ?pubdraw_mul) AS ?pubdraw)
+
+        BIND(COALESCE(?publraw, "No Label Provided!") AS ?publ)
+        BIND(COALESCE(?pubdraw, "No Description Provided!") AS ?pubd)
+    }}
+}}
+
+GROUP BY ?id ?DOI ?SWMATH ?SOURCECODE_URL ?DESCRIPTION_URL

@@ -5,22 +5,70 @@ and _fill from BaseInformation (MaRDMO/handler_base.py).
 '''
 
 import logging
+from dataclasses import dataclass
 from functools import partial
+from types import SimpleNamespace
 
-from ..handler_base import BaseInformation, _RelatantSpec, _fetch_by_source
-from ..constants import BASE_URI
-from ..getters import (
-    get_items, get_mathalgodb, get_mathmoddb, get_options,
-    get_properties, get_questions, get_sparql_query, get_url,
+from ..components.fill.base import (
+    name_pages,
+    level_batch,
+    BaseInformation,
+    _RelatantSpec,
+    _fetch_by_source,
+    twin_fields,
+    use_portal_twins,
 )
-from ..helpers import value_editor
-from ..adders import add_basics, add_relations_flexible, add_relations_static
-from ..queries import query_sparql
+from ..core.constants import BASE_URI
+from ..core.config import get_items, get_options, get_properties, get_questions, get_url
+from ..core.properties import get_mathalgodb, get_mathmoddb
+from ..sources.sparql import get_sparql_query
+from ..project.writes import value_editor
+from ..core.ids import item_text
+from ..components.fill.adders import add_relations_flexible, add_relations_static
+from ..sources.sparql import query_sparql
 
 from .constants import PROPS
-from .models import Cpu, ProcessStep, Hardware, DataSet, Workflow
+from .entities import Cpu, ProcessStep, Hardware, DataSet, Workflow
 
 logger = logging.getLogger(__name__)
+
+# The relatants of each section of the workflow catalog: {section: {markers section: attributes}}
+TWINS = {
+    'workflow': {'processstep': ['contains_process_step'], 'workflow': PROPS['IW2IW']},
+    'processstep': {'dataset': [*PROPS['PS2IDS'], *PROPS['PS2ODS']], 'algorithm': PROPS['PS2A'],
+                    'software': ['uses_algorithm.qualifier'], 'hardware': ['uses_algorithm.hardware'],
+                    'method': PROPS['PS2M'], 'instrument': ['uses_method.qualifier'],
+                    'academicdiscipline': PROPS['PS2F']},
+    'hardware': {'cpu': ['cpu']},
+}
+
+
+@dataclass
+class _ModelUse:
+    '''A model of a workflow (``id``) with one of its tasks (``qualifier``, may be empty).'''
+    id: str
+    label: str
+    description: str
+    qualifier: str
+    qualifier_label: str
+    qualifier_description: str
+
+
+def _model_uses(raws, visited):
+    '''The models and tasks of a workflow (``"model || label || description || task || label || description"``).
+
+    Wikidata models and tasks with a fitting twin on the MaRDI Portal become
+    the portal items (#166).
+    '''
+    uses = SimpleNamespace(uses=[])
+    for raw in raws:
+        parts = raw.split(' || ')
+        parts += [''] * (6 - len(parts))
+        if parts[0]:
+            uses.uses.append(_ModelUse(*parts[:6]))
+    use_portal_twins([uses], {**twin_fields('model', {'model': ['uses']}),
+                              **twin_fields('model', {'task': ['uses.qualifier']})}, visited)
+    return uses.uses
 
 
 class Information(BaseInformation):
@@ -140,7 +188,7 @@ class Information(BaseInformation):
                 uri = f'{self.base}{self.questions["Workflow"]["Task"]["uri"]}',
                 info = {
                     'external_id': identifier,
-                    'text': f'{label} ({description}) [mardi]',
+                    'text': item_text(label, description, identifier),
                     'collection_index': idx,
                     'set_prefix': instance.set_prefix,
                     'set_index': instance.set_index
@@ -152,16 +200,22 @@ class Information(BaseInformation):
     # ------------------------------------------------------------------ #
 
     def _fetch_tasks_for_model(self, model_id):
-        '''Run ``task_mardi.sparql`` for *id_value* and return parsed task tuples.
+        '''Run ``task_mardi.sparql`` for the model *model_id* and return parsed task tuples.
+
+        Only the MaRDI Portal knows which computational tasks use a model: a
+        model of Wikidata or a new model (``user:``) asks nobody.
 
         Args:
-            id_value: Raw Wikibase QID string (e.g. ``"Q1234"``), without prefix.
+            model_id: ID of the model with its prefix (e.g. ``"mardi:Q1234"``).
 
         Returns:
             List of ``(identifier, label, description)`` tuples, or empty list when
-            the portal returns no results or the query fails.
+            the model is not on the portal, the portal returns no results or the
+            query fails.
         '''
-        _, id_value = model_id.split(':')
+        source, _, id_value = model_id.partition(':')
+        if source != 'mardi':
+            return []
 
         query = get_sparql_query('workflow/queries/task_mardi.sparql').format(
             id_value,
@@ -188,6 +242,7 @@ class Information(BaseInformation):
     #  Batch _fill_* methods (one SPARQL query for N entities)            #
     # ------------------------------------------------------------------ #
 
+    @level_batch
     def _fill_workflow_batch(self, project, items, catalog='', visited=None):
         '''Hydrate multiple Workflow pages with a single SPARQL query per source.
 
@@ -199,7 +254,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix (default ``""``).
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -213,13 +268,12 @@ class Information(BaseInformation):
             'workflow/queries/workflow_wikidata.sparql',
             Workflow,
         )
-        for text, external_id, set_index in items:
+        name_pages(project, self.questions, items, data_by_id, 'Workflow')
+        use_portal_twins(data_by_id.values(), twin_fields('workflow', TWINS['workflow']), visited)
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Workflow', index=(0, set_index))
 
             if data.research_objective:
                 value_editor(
@@ -236,13 +290,9 @@ class Information(BaseInformation):
 
             model_order = []
             model_tasks = {}
-            for raw in data.uses_model:
-                parts = raw.split(' || ')
-                while len(parts) < 6:
-                    parts.append('')
-                model_id, model_label, model_desc, task_id, task_label, task_desc = parts[:6]
-                if not model_id:
-                    continue
+            for use in _model_uses(data.uses_model, visited):
+                model_id, model_label, model_desc = use.id, use.label, use.description
+                task_id, task_label, task_desc = use.qualifier, use.qualifier_label, use.qualifier_description
                 if model_id not in model_tasks:
                     model_order.append((model_id, model_label, model_desc))
                     model_tasks[model_id] = []
@@ -250,30 +300,27 @@ class Information(BaseInformation):
                     model_tasks[model_id].append((task_id, task_label, task_desc))
 
             for model_idx, (model_id, model_label, model_desc) in enumerate(model_order):
-                source = model_id.split(':')[0]
                 value_editor(
                     project=project,
                     uri=f'{self.base}{workflow_q["Model"]["uri"]}',
-                    info={'text': f'{model_label} ({model_desc}) [{source}]',
+                    info={'text': item_text(model_label, model_desc, model_id),
                           'external_id': model_id,
                           'set_prefix': f"{set_index}|0", 'set_index': model_idx})
                 for task_idx, (task_id, task_label, task_desc) in enumerate(model_tasks[model_id]):
-                    source = task_id.split(':')[0]
                     value_editor(
                         project=project,
                         uri=f'{self.base}{workflow_q["Task"]["uri"]}',
-                        info={'text': f'{task_label} ({task_desc}) [{source}]',
+                        info={'text': item_text(task_label, task_desc, task_id),
                               'external_id': task_id,
                               'set_prefix': f"{set_index}|0", 'set_index': model_idx,
                               'collection_index': task_idx})
 
             for i, ps in enumerate(data.contains_process_step):
                 if ps.id:
-                    source = ps.id.split(':')[0]
                     value_editor(
                         project=project,
                         uri=f'{self.base}{workflow_q["PSRelatant"]["uri"]}',
-                        info={'text': f'{ps.label} ({ps.description}) [{source}]',
+                        info={'text': item_text(ps.label, ps.description, ps.id),
                               'external_id': ps.id,
                               'set_prefix': set_index, 'collection_index': i})
 
@@ -330,12 +377,13 @@ class Information(BaseInformation):
                     batch_fill_method=self._fill_process_step_batch,
                 ))
 
+    @level_batch
     def _fill_hardware_batch(self, project, items, catalog='', visited=None):
         '''Hydrate multiple Hardware pages with a single SPARQL query per source.
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix (default ``""``).
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -351,14 +399,13 @@ class Information(BaseInformation):
             'workflow/queries/hardware_wikidata.sparql',
             Hardware,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Hardware')
+        use_portal_twins(data_by_id.values(), twin_fields('workflow', TWINS['hardware']), visited)
 
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Hardware', index=(0, set_index))
 
             if data.nodes:
                 value_editor(
@@ -367,11 +414,10 @@ class Information(BaseInformation):
                     info={'text': data.nodes, 'set_prefix': set_index})
 
             for i, cpu in enumerate(data.cpu):
-                source, _ = cpu.id.split(':')
                 cpu_value, _ = value_editor(
                     project=project,
                     uri=f'{self.base}{hardware["CPU"]["uri"]}',
-                    info={'text': f'{cpu.label} ({cpu.description}) [{source}]',
+                    info={'text': item_text(cpu.label, cpu.description, cpu.id),
                           'external_id': cpu.id,
                           'set_prefix': f"{set_index}|0", 'set_index': i})
                 if cpu.count:
@@ -384,6 +430,7 @@ class Information(BaseInformation):
 
             self._hydrate_publications(project, data.publications, catalog, visited)
 
+    @level_batch
     def _fill_data_set_batch(self, project, items, catalog='', visited=None):
         '''Hydrate multiple Data Set pages with a single SPARQL query per source.
 
@@ -392,7 +439,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix (default ``""``).
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -408,14 +455,12 @@ class Information(BaseInformation):
             'workflow/queries/data_set_wikidata.sparql',
             DataSet,
         )
+        name_pages(project, self.questions, items, data_by_id, 'Data Set')
 
-        for text, external_id, set_index in items:
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Data Set', index=(0, set_index))
 
             if data.size:
                 value_editor(
@@ -458,6 +503,7 @@ class Information(BaseInformation):
 
             self._hydrate_publications(project, data.publications, catalog, visited)
 
+    @level_batch
     def _fill_process_step_batch(self, project, items, catalog='', visited=None):
         '''Hydrate multiple Process Step pages with a single SPARQL query per source.
 
@@ -468,7 +514,7 @@ class Information(BaseInformation):
 
         Args:
             project:  RDMO project instance.
-            items:    List of ``(text, external_id, set_index)`` tuples to process.
+            items:    List of ``(fallback, external_id, set_index)`` tuples to process.
             catalog:  Active catalog URI suffix (default ``""``).
             visited:  Set of external IDs already processed (mutated to avoid cycles).
         '''
@@ -484,13 +530,12 @@ class Information(BaseInformation):
             'workflow/queries/process_step_wikidata.sparql',
             ProcessStep,
         )
-        for text, external_id, set_index in items:
+        name_pages(project, self.questions, items, data_by_id, 'Process Step')
+        use_portal_twins(data_by_id.values(), twin_fields('workflow', TWINS['processstep']), visited)
+        for _, external_id, set_index in items:
             data = data_by_id.get(external_id)
             if not data:
                 continue
-
-            add_basics(project=project, text=text, questions=self.questions,
-                       item_type='Process Step', index=(0, set_index))
 
             add_relations_static(
                 project=project, data=data,
@@ -566,9 +611,10 @@ class Information(BaseInformation):
                     batch_fill_method=self._fill_software_batch,
                 ))
 
+            # Hardware goes with algorithms only; methods go with instruments (#169)
             self._hydrate_qualifier_entities(
                 project=project, data=data,
-                prop_keys=PROPS['PS2A'] + PROPS['PS2M'],
+                prop_keys=PROPS['PS2A'],
                 spec=_RelatantSpec(
                     question_id_uri=f'{self.base}{self.questions["Hardware"]["ID"]["uri"]}',
                     question_set_uri=f'{self.base}{self.questions["Hardware"]["uri"]}',
@@ -587,7 +633,6 @@ class Information(BaseInformation):
                 statement={
                     'relatant':      f'{self.base}{process_step["Method"]["uri"]}',
                     'platform':      f'{self.base}{process_step["Instrument"]["uri"]}',
-                    'hardware':      f'{self.base}{process_step["Hardware"]["uri"]}',
                     'documentation': (
                         f'{self.base}{process_step["Method-Documentation"]["uri"]}'
                     ),

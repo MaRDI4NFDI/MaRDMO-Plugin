@@ -1,0 +1,53 @@
+SELECT (GROUP_CONCAT(DISTINCT(?author_info_raw); separator=" || ") AS ?author_info)
+                          
+WHERE {{
+
+    {{
+        ?authorraw wdt:{2} ?orcid .
+        BIND(STRAFTER(STR(?authorraw), STR(wd:)) AS ?author)
+        VALUES ?orcid {{{0}}}
+    }}
+    UNION
+    {{
+        ?authorraw wdt:{3} ?zbmathid .
+        BIND(STRAFTER(STR(?authorraw), STR(wd:)) AS ?author)
+        VALUES ?zbmathid {{{1}}}
+    }}
+    UNION
+    {{
+        ?authorraw wdt:{4} ?wikidataqid .
+        BIND(STRAFTER(STR(?authorraw), STR(wd:)) AS ?author)
+        VALUES ?wikidataqid {{{5}}}
+    }}
+
+    OPTIONAL {{
+        ?authorraw rdfs:label ?labelraw.
+        FILTER (lang(?labelraw) = 'en')
+    }}
+    OPTIONAL {{ ?authorraw rdfs:label ?labelraw_mul . FILTER (lang(?labelraw_mul) = 'mul') }}
+    BIND(COALESCE(?labelraw, ?labelraw_mul, "No Label Provided!") AS ?label)
+  
+    OPTIONAL {{
+        ?authorraw schema:description ?descriptionraw.
+        FILTER (lang(?descriptionraw) = 'en')
+    }}
+    OPTIONAL {{ ?authorraw schema:description ?descriptionraw_mul . FILTER (lang(?descriptionraw_mul) = 'mul') }}
+    BIND(COALESCE(?descriptionraw, ?descriptionraw_mul, "No Description Provided!") AS ?description)
+  
+    OPTIONAL {{
+        ?authorraw wdt:{4} ?wikidataidraw
+    }}
+    BIND(COALESCE(?wikidataidraw, "") AS ?wikidataid)
+  
+    OPTIONAL {{
+        ?authorraw wdt:{2} ?ORCIDRAW
+    }}
+    BIND(COALESCE(?ORCIDRAW, "") AS ?ORCID)
+  
+    OPTIONAL {{
+        ?authorraw wdt:{3} ?ZBMATHIDRAW
+    }}
+    BIND(COALESCE(?ZBMATHIDRAW, "") AS ?ZBMATHID)
+
+    BIND(CONCAT(?author, " <|> ", ?label, " <|> ", ?description, " <|> ", ?ORCID, " <|> ", ?ZBMATHID, " <|> ", ?wikidataid) AS ?author_info_raw)
+}}

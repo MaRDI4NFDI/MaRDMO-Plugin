@@ -1,39 +1,41 @@
-{% load mardmo_tags %}
+{% load i18n mardmo_tags %}
 {# A publication as the export writes it: DOI, citation, what is new on the MaRDI Portal, authors and journal #}
+{# Problems with the DOI are marked at the ID, where it is given (#158) #}
 {% for reference in values.reference.values %}
     {% if reference.0 == option.DOI %}
-        <b>DOI</b>: {{ reference.1 }}{% with problem=reference.1|doi_problem %}{% if problem %} <strong class="mardmo-error">{{ problem|upper }}</strong>{% endif %}{% endwith %} <br>
-    {% endif %}
-{% empty %}
-    {% if 'not found' in values.ID %}
-        <strong class="mardmo-error">MISSING PUBLICATION DOI</strong> <br>
+        <b>DOI</b>: {{ reference.1 }} <br>
     {% endif %}
 {% endfor %}
 {% publication_info values as pub %}
 {% if pub.citation %}
-    <b>Citation</b>: {{ pub.citation }} <br>
+    <b>{% translate "Citation" %}</b>: {{ pub.citation }} <br>
+{% endif %}
+{% if values.CreatedAs %}
+    <b>{% translate "Created as" %}</b>: {{ values.Name }} ({{ values.CreatedAs }}) &mdash; {% translate "the MaRDI Portal has another publication with this title and description" %} <br>
+{% elif values.Distinguished %}
+    <b>{% translate "Short description with its identifier" %}</b>: {% translate "another publication of this documentation has the same title and description" %} <br>
 {% endif %}
 {% if pub.on_portal %}
-    <b>MaRDI Portal</b>: already there, nothing is added to it <br>
+    <b>MaRDI Portal</b>: {% translate "already there, nothing is added to it" %} <br>
 {% elif pub.new %}
-    <b>New on the MaRDI Portal</b>: {{ pub.new|join:", " }}{% if pub.name_only %} ({{ pub.name_only }} author{{ pub.name_only|pluralize }} as name only){% endif %} <br>
+    <b>{% translate "New on the MaRDI Portal" %}</b>: {{ pub.new|join:", " }}{% if pub.name_only %} ({% blocktranslate trimmed count counter=pub.name_only %}{{ counter }} author as name only{% plural %}{{ counter }} authors as name only{% endblocktranslate %}){% endif %} <br>
 {% endif %}
 {% if pub.authors or pub.journal %}
     <details class="mardmo-details">
-        <summary>Authors and journal</summary>
+        <summary>{% translate "Authors and journal" %}</summary>
         <ul>
             {% for author in pub.authors %}
                 <li>{{ author.name }} —
-                    {% if author.status == 'portal' %}MaRDI Portal {{ author.qid }}{% elif author.status == 'new' %}new{% else %}name only{% endif %}{% if author.orcid %}, ORCID {{ author.orcid }}{% endif %}{% if author.zbmath %}, zbMATH {{ author.zbmath }}{% endif %}{% if author.wikidata %}, Wikidata {{ author.wikidata }}{% endif %}
+                    {% if author.status == 'portal' %}MaRDI Portal {{ author.qid }}{% elif author.status == 'new' %}{% translate "new" %}{% else %}{% translate "name only" %}{% endif %}{% if author.orcid %}, ORCID {{ author.orcid }}{% endif %}{% if author.zbmath %}, zbMATH {{ author.zbmath }}{% endif %}{% if author.wikidata %}, Wikidata {{ author.wikidata }}{% endif %}
                 </li>
             {% endfor %}
             {% if pub.journal %}
-                <li>Journal: {{ pub.journal.name }} —
-                    {% if pub.journal.status == 'portal' %}MaRDI Portal {{ pub.journal.qid }}{% else %}new{% endif %}{% if pub.journal.issn %}, ISSN {{ pub.journal.issn }}{% endif %}{% if pub.journal.wikidata %}, Wikidata {{ pub.journal.wikidata }}{% endif %}
+                <li>{% translate "Journal" %}: {{ pub.journal.name }} —
+                    {% if pub.journal.status == 'portal' %}MaRDI Portal {{ pub.journal.qid }}{% else %}{% translate "new" %}{% endif %}{% if pub.journal.issn %}, ISSN {{ pub.journal.issn }}{% endif %}{% if pub.journal.wikidata %}, Wikidata {{ pub.journal.wikidata }}{% endif %}
                 </li>
             {% endif %}
             {% if pub.language %}
-                <li>Language: {{ pub.language }}</li>
+                <li>{% translate "Language" %}: {{ pub.language }}</li>
             {% endif %}
         </ul>
     </details>

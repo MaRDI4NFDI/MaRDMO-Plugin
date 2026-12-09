@@ -1,0 +1,79 @@
+name: Local MaRDI Wikibase
+description: >
+  Starts MaRDI's Wikibase (portal-compose's dev setup, public images only) and makes it ready for
+  MaRDMO's end-to-end tests: search indices, an OAuth 2 token, MaRDMO's vocabulary, a job runner,
+  and the query service's prefixes (tools/local_wikibase/bootstrap.py). The wiki answers at
+  http://localhost:8080, its query service at http://localhost:8989. Throwaway passwords and keys
+  are made in the run; nothing is sent to the MaRDI Portal.
+
+inputs:
+  out:
+    description: Where the vocabulary files (items_local.json, properties_local.json) and the token are written
+    required: true
+  portal-compose-ref:
+    description: The portal-compose commit
+    default: fd0006b89c3d133a67688576d8d83c8ab1fd4ec9
+  token:
+    description: A token to pull the images from ghcr.io signed in
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    - name: portal-compose and the work directory
+      shell: bash
+      run: |
+        base="$RUNNER_TEMP"
+        git clone --quiet https://github.com/MaRDI4NFDI/portal-compose "$base/portal-compose"
+        git -C "$base/portal-compose" checkout --quiet "${{ inputs.portal-compose-ref }}"
+        work="$base/local-wikibase"
+        mkdir -p "$work/oauth" "$work/settings" "$work/wdqs"
+        openssl genrsa -out "$work/oauth/oauth.key" 2048 2> /dev/null
+        openssl rsa -in "$work/oauth/oauth.key" -pubout -out "$work/oauth/oauth.cert" 2> /dev/null
+        # Readable by the web server only (www-data, UID 33 in the Wikibase image), as OAuth's library wants
+        sudo chown 33:33 "$work/oauth/"*
+        sudo chmod 600 "$work/oauth/"*
+        cp "${{ github.action_path }}/zzzz_mardmo_e2e.php" "$work/settings/"
+        cp "$base/portal-compose/wdqs/prefixes.conf" "$work/wdqs/prefixes.conf"
+        {
+          echo "DB_NAME=my_wiki"
+          echo "DB_USER=sqluser"
+          echo "DB_PASS=$(openssl rand -hex 16)"
+          echo "DB_ROOT_PASS=$(openssl rand -hex 16)"
+          echo "MW_ADMIN_NAME=admin"
+          echo "MW_ADMIN_PASS=$(openssl rand -hex 16)"
+          echo "MW_SECRET_KEY=$(openssl rand -hex 32)"
+        } > "$base/portal-compose/.env"
+        echo "LOCAL_WIKIBASE_COMPOSE=docker compose -f $base/portal-compose/docker-compose-dev.yml -f ${{ github.action_path }}/docker-compose.e2e.yml --project-directory $base/portal-compose" >> "$GITHUB_ENV"
+        echo "LOCAL_WIKIBASE_WORK=$work" >> "$GITHUB_ENV"
+
+    - name: Pull the images
+      shell: bash
+      env:
+        TOKEN: ${{ inputs.token }}
+      run: |
+        # Signed in, the pulls of public images do not depend on ghcr.io's anonymous tokens
+        echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+        for attempt in 1 2 3 4; do
+          $LOCAL_WIKIBASE_COMPOSE pull --quiet \
+            mysql wikibase apache elasticsearch memcached redis wdqs wdqs-proxy wdqs-updater && break
+          [ "$attempt" = 4 ] && exit 1
+          sleep $(( attempt * 30 ))
+        done
+
+    - name: Start the Wikibase
+      shell: bash
+      run: |
+        $LOCAL_WIKIBASE_COMPOSE up -d \
+          mysql wikibase apache elasticsearch memcached redis wdqs wdqs-proxy wdqs-updater
+        for i in $(seq 1 90); do
+          curl -sf "http://localhost:8080/w/api.php?action=query&meta=siteinfo&format=json" > /dev/null && exit 0
+          sleep 10
+        done
+        echo "The wiki did not answer"; $LOCAL_WIKIBASE_COMPOSE logs --tail 100; exit 1
+
+    - name: Make it ready for MaRDMO
+      shell: bash
+      run: |
+        python -m pip install --quiet requests
+        python -m tools.local_wikibase.bootstrap --work-dir "$LOCAL_WIKIBASE_WORK" --out "${{ inputs.out }}"

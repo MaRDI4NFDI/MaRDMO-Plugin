@@ -13,20 +13,25 @@ Provides:
 
 from .constants import get_relations, preview_relations
 
-from ..constants import BENCHMARK_REFERENCES, SOFTWARE_REFERENCES
-from ..getters import get_items, get_mathalgodb, get_properties, get_publication_mapping, get_url
-from ..helpers import collect_items_without_section, entity_relations, unique_items
-from ..payload import GeneratePayload
+from ..core.constants import BENCHMARK_REFERENCES
+from ..core.config import get_items, get_properties, get_url
+from ..core.properties import get_mathalgodb, get_publication_mapping
+from ..export.items import unique_items
+from ..export.relations import collect_items_without_section, resolve_relations
+from ..export.payload import GeneratePayload
 
-from ..publication.worker import PublicationExport
+from ..export.worker import CatalogExport
 
-class PrepareAlgorithm(PublicationExport):
+
+class PrepareAlgorithm(CatalogExport):
     '''Prepare Algorithm documentation answers for preview rendering and MaRDI Portal export.
 
-    Inherits publication export helpers from
-    :class:`~MaRDMO.publication.worker.PublicationExport` and extends them
+    Inherits the exports all catalogs share from
+    :class:`~MaRDMO.export.worker.CatalogExport` and extends them
     with algorithm-specific relation mapping and Wikibase payload generation.
     '''
+    catalog = 'algorithm'
+
     def __init__(self):
         '''Initialise with Wikibase vocabulary and the MathAlgoDB ontology registry.'''
         super().__init__()
@@ -47,25 +52,7 @@ class PrepareAlgorithm(PublicationExport):
         '''
 
         # Prepare Relations for Preview
-        for relation in preview_relations:
-            entity_relations(
-                data = answers,
-                idx = {
-                    'from': relation['from_idx'],
-                    'to': relation['to_idx']
-                },
-                entity = {
-                    'relation': relation['relation'],
-                    'old_name': relation['old_name'],
-                    'new_name': relation['new_name'],
-                    'encryption': relation['encryption']
-                },
-                assumption = False,
-                mapping = (
-                    self.publication_mapping if relation.get('mapping') == 'publication'
-                    else self.mathalgodb
-                )
-            )
+        resolve_relations(answers, preview_relations, {'publication': self.publication_mapping}, self.mathalgodb)
 
         # Collect inline items that have no dedicated questionnaire section
         answers['programminglanguage'] = collect_items_without_section(
@@ -77,7 +64,7 @@ class PrepareAlgorithm(PublicationExport):
     def export(self, data, url):
         '''Assemble and return the complete Wikibase payload for an Algorithm documentation export.
 
-        Creates a :class:`~MaRDMO.payload.GeneratePayload` instance, processes
+        Creates a :class:`~MaRDMO.export.payload.GeneratePayload` instance, processes
         all unique items, then delegates each entity section (algorithms, problems,
         software, benchmarks, publications) to dedicated helper methods.
 
@@ -87,7 +74,7 @@ class PrepareAlgorithm(PublicationExport):
 
         Returns:
             Tuple ``(payload_dict, dependency_order)`` ready for
-            :meth:`~MaRDMO.oauth2.OauthProviderMixin.post`.
+            :meth:`~MaRDMO.export.oauth2.OauthProviderMixin.post`.
         '''
 
         items, dependency = unique_items(data)
@@ -110,29 +97,24 @@ class PrepareAlgorithm(PublicationExport):
         self._export_algorithms(
             payload = payload,
             algorithms = data.get("algorithm", {}),
+            intra_class = True,
         )
         self._export_problems(
             payload = payload,
             problems = data.get("problem", {})
         )
-        algo_software_keys = {
-            (item.get('ID', ''), item.get('Name', ''), item.get('Description', ''))
-            for algo in data.get('algorithm', {}).values()
-            for item in algo.get('SRelatant', {}).values()
-        }
+        algo_software_keys = self._implementing_software(data)
         self._export_softwares(
             payload = payload,
             softwares = data.get("software", {}),
             algo_software_keys = algo_software_keys,
+            tested_by = True,
         )
         self._export_benchmarks(
             payload = payload,
             benchmarks = data.get("benchmark", {})
         )
-        self._export_programming_languages(
-            payload = payload,
-            programminglanguages = data.get("programminglanguage", {})
-        )
+        self._export_plain(payload, data, 'programminglanguage')
         self._export_authors(
             payload = payload,
             publications = data.get("publication", {})
@@ -150,55 +132,19 @@ class PrepareAlgorithm(PublicationExport):
         # Construct Item Payloads
         payload.add_item_payload()
 
-        # Reject malformed URLs/DOIs/swMATH IDs, then mark existing Relations
-        payload.validate_identifiers()
-        payload.check_existing_relations(
-            sparql_endpoint = get_url('mardi', 'sparql'),
-            api_url = get_url('mardi', 'api'),
-        )
+        # Invalid values, existing statements and symbols: all problems at once
+        payload.final_checks(get_url('mardi', 'api'))
         return payload.get_dictionary(), payload.dependency
 
     # ---------------------------
     # Entity export helpers
     # ---------------------------
-    def _export_algorithms(self, payload, algorithms: dict):
-        for entry in algorithms.values():
-            if not entry.get("ID"):
-                continue
-
-            payload.get_item_key(
-                value = entry
-            )
-            payload.set_class('Algorithm')
-
-            self._add_common_metadata(
-                payload = payload,
-                community = self.items["MathAlgoDB"],
-                qclass =self.items["algorithm"],
-                profile_type = "MaRDI algorithm profile",
-            )
-
-            payload.add_single_relation(
-                statement = {
-                    'relation': self.properties["solved by"],
-                    'relatant': "PRelatant"
-                },
-                reverse = True
-            )
-
-            payload.add_single_relation(
-                statement = {
-                    'relation': self.properties["implemented by"],
-                    'relatant': "SRelatant"
-                }
-            )
-
-            payload.add_multiple_relation(
-                statement = {
-                    'relation': "IntraClassRelation",
-                    'relatant': "IntraClassElement"
-                }
-            )
+    def _marked_entries(self, data):
+        for section in ('algorithm', 'problem', 'benchmark'):
+            for entry in data.get(section, {}).values():
+                yield section, entry
+        yield from self._software_entries(data)
+        yield from self._publication_entries(data)
 
     def _export_problems(self, payload, problems: dict):
         for entry in problems.values():
@@ -210,12 +156,7 @@ class PrepareAlgorithm(PublicationExport):
             )
             payload.set_class('Algorithmic Task')
 
-            self._add_common_metadata(
-                payload = payload,
-                community = self.items["MathAlgoDB"],
-                qclass =self.items["algorithmic task"],
-                profile_type = "MaRDI task profile",
-            )
+            self._add_common_metadata(payload, 'problem')
 
             payload.add_single_relation(
                 statement = {
@@ -232,55 +173,6 @@ class PrepareAlgorithm(PublicationExport):
                 }
             )
 
-    def _export_softwares(self, payload, softwares: dict, algo_software_keys: set):
-        for entry in softwares.values():
-            if not entry.get("ID"):
-                continue
-
-            payload.get_item_key(
-                value = entry
-            )
-            payload.set_class('Software')
-
-            entry_key = (entry.get('ID', ''), entry.get('Name', ''), entry.get('Description', ''))
-            if entry_key in algo_software_keys:
-                self._add_common_metadata(
-                    payload = payload,
-                    community = self.items["MathAlgoDB"],
-                    qclass = self.items["software"],
-                    profile_type = "MaRDI software profile",
-                )
-            else:
-                self._add_common_metadata(
-                    payload = payload,
-                    qclass = self.items["software"],
-                    profile_type = "MaRDI software profile",
-                )
-
-            payload.add_single_relation(
-                statement = {
-                    'relation': self.properties["tested by"],
-                    'relatant': "BRelatant"
-                },
-                reverse = True
-            )
-
-            payload.add_single_relation(
-                statement = {
-                    'relation': self.properties["programmed in"],
-                    'relatant': "programminglanguage"
-                }
-            )
-
-            payload.add_single_relation(
-                statement = {
-                    'relation': self.properties["depends on software"],
-                    'relatant': "dependency"
-                }
-            )
-
-            self._add_references(payload, entry.get('reference'), SOFTWARE_REFERENCES)
-
     def _export_benchmarks(self, payload, benchmarks: dict):
         for entry in benchmarks.values():
             if not entry.get("ID"):
@@ -291,25 +183,6 @@ class PrepareAlgorithm(PublicationExport):
             )
             payload.set_class('Benchmark')
 
-            self._add_common_metadata(
-                payload = payload,
-                community = self.items["MathAlgoDB"],
-                qclass = self.items["benchmark"],
-            )
+            self._add_common_metadata(payload, 'benchmark')
 
             self._add_references(payload, entry.get('reference'), BENCHMARK_REFERENCES)
-
-    def _export_programming_languages(self, payload, programminglanguages: dict):
-        for entry in programminglanguages.values():
-            if not entry.get("ID"):
-                continue
-
-            payload.get_item_key(
-                value = entry
-            )
-            payload.set_class('Programming Language')
-
-            payload.add_answer(
-                verb = self.properties["instance of"],
-                object_and_type = [self.items["programming language"], "wikibase-item"],
-            )

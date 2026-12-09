@@ -1,4 +1,4 @@
-# Part 4 of 7 of the MaRDI query task_mardi.sparql (see README.md).
+# Part 4 of 8 of the MaRDI query task_mardi.sparql (see README.md).
 SELECT
 ?id
 (GROUP_CONCAT(DISTINCT CONCAT(?ass, " || ", ?assl, " || ", ?assd); SEPARATOR=" <|> ") AS ?assumes)
@@ -20,13 +20,15 @@ WHERE {{
             ?assraw rdfs:label ?asslraw.
             FILTER (lang(?asslraw) = 'en')
         }}
-        BIND(COALESCE(?asslraw, "No Label Provided!") AS ?assl)
+        OPTIONAL {{ ?assraw rdfs:label ?asslraw_mul . FILTER (lang(?asslraw_mul) = 'mul') }}
+        BIND(COALESCE(?asslraw, ?asslraw_mul, "No Label Provided!") AS ?assl)
 
         OPTIONAL {{
             ?assraw schema:description ?assdraw
             FILTER (lang(?assdraw) = 'en')
         }}
-        BIND(COALESCE(?assdraw, "No Description Provided!") AS ?assd)
+        OPTIONAL {{ ?assraw schema:description ?assdraw_mul . FILTER (lang(?assdraw_mul) = 'mul') }}
+        BIND(COALESCE(?assdraw, ?assdraw_mul, "No Description Provided!") AS ?assd)
     }}
 
     OPTIONAL {{
@@ -41,13 +43,15 @@ WHERE {{
             ?confraw rdfs:label ?conflraw.
             FILTER (lang(?conflraw) = 'en')
         }}
-        BIND(COALESCE(?conflraw, "No Label Provided!") AS ?confl)
+        OPTIONAL {{ ?confraw rdfs:label ?conflraw_mul . FILTER (lang(?conflraw_mul) = 'mul') }}
+        BIND(COALESCE(?conflraw, ?conflraw_mul, "No Label Provided!") AS ?confl)
                   
         OPTIONAL {{
             ?confraw schema:description ?confdraw
             FILTER (lang(?confdraw) = 'en')
         }}
-        BIND(COALESCE(?confdraw, "No Description Provided!") AS ?confd)
+        OPTIONAL {{ ?confraw schema:description ?confdraw_mul . FILTER (lang(?confdraw_mul) = 'mul') }}
+        BIND(COALESCE(?confdraw, ?confdraw_mul, "No Description Provided!") AS ?confd)
 
         OPTIONAL {{
             ?statement pq:{object has role} ?quaraw.
@@ -73,13 +77,15 @@ WHERE {{
             ?quanraw rdfs:label ?quanlraw.
             FILTER (lang(?quanlraw) = 'en')
         }}
-        BIND(COALESCE(?quanlraw, "No Label Provided!") AS ?quanl)
+        OPTIONAL {{ ?quanraw rdfs:label ?quanlraw_mul . FILTER (lang(?quanlraw_mul) = 'mul') }}
+        BIND(COALESCE(?quanlraw, ?quanlraw_mul, "No Label Provided!") AS ?quanl)
         
         OPTIONAL {{
             ?quanraw schema:description ?quandraw
             FILTER (lang(?quandraw) = 'en')
         }}
-        BIND(COALESCE(?quandraw, "No Description Provided!") AS ?quand)
+        OPTIONAL {{ ?quanraw schema:description ?quandraw_mul . FILTER (lang(?quandraw_mul) = 'mul') }}
+        BIND(COALESCE(?quandraw, ?quandraw_mul, "No Description Provided!") AS ?quand)
 
         OPTIONAL {{
             ?statement2 pq:{object has role} ?qua2raw.
@@ -106,13 +112,15 @@ WHERE {{
                          ?qua3raw rdfs:label ?sbtqlraw.
                          FILTER (lang(?sbtqlraw) = "en")
                        }}
-                       BIND(COALESCE(?sbtqlraw, "No Label Provided!") AS ?sbtql)
+                       OPTIONAL {{ ?qua3raw rdfs:label ?sbtqlraw_mul . FILTER (lang(?sbtqlraw_mul) = 'mul') }}
+                       BIND(COALESCE(?sbtqlraw, ?sbtqlraw_mul, "No Label Provided!") AS ?sbtql)
 
                        OPTIONAL {{
                          ?qua3raw schema:description ?sbtqdraw.
                          FILTER (lang(?sbtqdraw) = "en")
                        }}
-                       BIND(COALESCE(?sbtqdraw, "No Description Provided!") AS ?sbtqd)
+                       OPTIONAL {{ ?qua3raw schema:description ?sbtqdraw_mul . FILTER (lang(?sbtqdraw_mul) = 'mul') }}
+                       BIND(COALESCE(?sbtqdraw, ?sbtqdraw_mul, "No Description Provided!") AS ?sbtqd)
 
                     }}
 
@@ -137,13 +145,15 @@ WHERE {{
             ?sbtraw rdfs:label ?sbtlraw
             FILTER (lang(?sbtlraw) = 'en')
         }}
-        BIND(COALESCE(?sbtlraw, "No Label Provided!") AS ?sbtl)
+        OPTIONAL {{ ?sbtraw rdfs:label ?sbtlraw_mul . FILTER (lang(?sbtlraw_mul) = 'mul') }}
+        BIND(COALESCE(?sbtlraw, ?sbtlraw_mul, "No Label Provided!") AS ?sbtl)
     
         OPTIONAL {{
             ?sbtraw schema:description ?sbtdraw
             FILTER (lang(?sbtdraw) = 'en')
         }}
-        BIND(COALESCE(?sbtdraw, "No Description Provided!") AS ?sbtd)
+        OPTIONAL {{ ?sbtraw schema:description ?sbtdraw_mul . FILTER (lang(?sbtdraw_mul) = 'mul') }}
+        BIND(COALESCE(?sbtdraw, ?sbtdraw_mul, "No Description Provided!") AS ?sbtd)
                                                   
     }}
 }}

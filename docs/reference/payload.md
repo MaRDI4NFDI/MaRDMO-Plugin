@@ -2,16 +2,32 @@
 
 ## Payload
 
-::: MaRDMO.payload
+::: MaRDMO.export.payload
 
-## Store
+## Statements
 
-::: MaRDMO.store
+::: MaRDMO.export.payload.statements
 
-## Adders
+## Creation
 
-::: MaRDMO.adders
+::: MaRDMO.export.payload.creation
 
-## Builders
+## Verify
 
-::: MaRDMO.builders
+::: MaRDMO.export.payload.verify
+
+## Bodies
+
+::: MaRDMO.export.payload.bodies
+
+## Claims
+
+::: MaRDMO.export.payload.claims
+
+## Validation
+
+::: MaRDMO.export.payload.validation
+
+## Errors
+
+::: MaRDMO.export.payload.errors

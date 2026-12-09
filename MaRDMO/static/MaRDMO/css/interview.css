@@ -1,0 +1,56 @@
+/* MaRDMO in RDMO's interview: the look of its scripts (templates/MaRDMO/partials/_interview_scripts.html). */
+
+/* The preview of LaTeX (js/math-preview.js).  RDMO lays out a field and its buttons in a row: the
+   rendering goes into a line of its own */
+.interview-input:has(> .mardmo-math-preview) { flex-wrap: wrap; }
+.mardmo-math-preview { flex: 0 0 100%; max-width: 100%; margin-top: 4px; overflow-x: auto; overflow-y: hidden; }
+.mardmo-math-preview mjx-container[display="true"] { margin: 0.25em 0 !important; text-align: left !important; }
+.mardmo-math-preview-stale { opacity: 0.4; }
+.mardmo-math-preview-hint { display: block; color: #8a6d3b; font-size: 90%; }
+
+/* The layout of a filled dropdown (js/selected-layout.js).  Hidden for the eye only: screen readers
+   read the stored text */
+.mardmo-selected-text { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* RDMO wraps the value in an inline-flex span that grows with its content: kept to the field's width,
+   so that a long line of the layout ends with "…" inside the field */
+.react-select__value-container > span:has(.mardmo-selected),
+.react-select__value-container > span:has(.mardmo-selected) .react-select__single-value { max-width: 100%; min-width: 0; }
+.mardmo-selected { display: block; min-width: 0; max-width: 100%; }
+.mardmo-selected-line { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The badge's colours are those of the open dropdown (MaRDMO.components.dropdowns.BADGES), set by the script */
+.mardmo-selected-badge { display: inline-block; border-radius: 3px; padding: 0 5px; margin-right: 6px; font-size: 80%;
+  vertical-align: 1px; }
+.mardmo-selected-label { font-weight: 600; }
+.mardmo-selected-description { color: #6c757d; font-style: italic; font-size: 90%; margin-left: 2px; }
+
+/* The spinner while MaRDMO fills the documentation (js/fill-indicator.js) */
+.mardmo-fill { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center;
+  justify-content: center; background: rgba(255, 255, 255, 0.6); cursor: progress; }
+.mardmo-fill-box { display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 20px 28px; background: #fff; color: #333; border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); max-width: 90vw; text-align: center; }
+.mardmo-fill-spinner { width: 56px; height: 56px; }
+.mardmo-fill-outer { transform-origin: 25px 25px; animation: mardmo-fill-turn 1.6s linear infinite; }
+.mardmo-fill-inner { transform-origin: 25px 25px; animation: mardmo-fill-turn 1.2s linear infinite reverse; }
+.mardmo-fill-outer circle { stroke-dasharray: 1 126; animation: mardmo-fill-grow-outer 1.6s ease-in-out infinite; }
+.mardmo-fill-inner circle { stroke-dasharray: 1 82; animation: mardmo-fill-grow-inner 1.2s ease-in-out infinite; }
+@keyframes mardmo-fill-turn { to { transform: rotate(360deg); } }
+@keyframes mardmo-fill-grow-outer { 0% { stroke-dasharray: 1 126; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 80 126; stroke-dashoffset: -20; } 100% { stroke-dasharray: 1 126; stroke-dashoffset: -125; } }
+@keyframes mardmo-fill-grow-inner { 0% { stroke-dasharray: 1 82; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 52 82; stroke-dashoffset: -13; } 100% { stroke-dasharray: 1 82; stroke-dashoffset: -81; } }
+/* Reduced motion: the arcs stand still and the spinner pulses gently */
+@media (prefers-reduced-motion: reduce) {
+  .mardmo-fill-outer, .mardmo-fill-inner, .mardmo-fill-outer circle, .mardmo-fill-inner circle { animation: none; }
+  .mardmo-fill-outer circle { stroke-dasharray: 80 126; }
+  .mardmo-fill-inner circle { stroke-dasharray: 52 82; }
+  .mardmo-fill-spinner { animation: mardmo-fill-pulse 2s ease-in-out infinite; }
+}
+@keyframes mardmo-fill-pulse { 50% { opacity: 0.4; } }
+
+/* Tabs with MaRDMO's name (js/tabs.js), only in the catalogs with tab names (the script marks the page).
+   A tab keeps its name: no "Edit tab" */
+html.mardmo-tabs .interview-page-tabs-buttons .fa-pencil { display: none !important; }
+/* RDMO's form while the script fills it in */
+html.mardmo-tabs-busy .modal, html.mardmo-tabs-busy .modal-backdrop { opacity: 0 !important; }

@@ -1,0 +1,24 @@
+# portal-compose's docker-compose-dev.yml, changed for a throwaway instance in CI (#242).
+# Paths are relative to portal-compose's directory; the work directory is its sibling.
+services:
+  wikibase:
+    # The production image: the dev setup's wikibase-staging is not public
+    image: ghcr.io/mardi4nfdi/wikibase:latest
+    volumes:
+      # OAuth 2 needs a key pair; production mounts it, the dev setup does not
+      - ../local-wikibase/oauth/oauth.key:/var/oauth/oauth.key:ro
+      - ../local-wikibase/oauth/oauth.cert:/var/oauth/oauth.cert:ro
+      - ../local-wikibase/settings/zzzz_mardmo_e2e.php:/var/www/html/w/LocalSettings.d/zzzz_mardmo_e2e.php:ro
+      - ../local-wikibase/settings:/var/mardmo-e2e:ro
+  wdqs:
+    volumes:
+      # The prefixes of the local concept URI (bootstrap.py writes them; production's before)
+      - ../local-wikibase/wdqs/prefixes.conf:/wdqs/prefixes.conf:ro
+    environment:
+      - WIKIBASE_HOST=apache-wikibase
+  wdqs-updater:
+    environment:
+      - WIKIBASE_HOST=apache-wikibase
+  wdqs-proxy:
+    ports:
+      - "8989:80"

@@ -1,39 +1,32 @@
 '''Worker module for Interdisciplinary Workflow preview and export.
 
 Provides :class:`PrepareWorkflow`, which assembles RDMO questionnaire answers
-into a :class:`~MaRDMO.payload.GeneratePayload` ready for submission to the
+into a :class:`~MaRDMO.export.payload.GeneratePayload` ready for submission to the
 MaRDI Portal Wikibase instance.
 '''
 
 
-from .constants import get_relations, preview_relations, REPRODUCIBILITY, IRREPRODUCIBILITY
+from .constants import get_relations, preview_relations
+from ..core.markers import IRREPRODUCIBILITY, REPRODUCIBILITY
 
-from ..constants import SOFTWARE_REFERENCES
-from ..getters import (
-    get_items,
-    get_mathalgodb,
-    get_mathmoddb,
-    get_options,
-    get_properties,
-    get_publication_mapping,
-    get_url
-)
-from ..helpers import (
-    collect_items_without_section, entity_relations, entity_relations_grouped,
-    unique_items,
-)
-from ..payload import GeneratePayload, quantity_amount
+from ..core.config import get_items, get_options, get_properties, get_url
+from ..core.properties import get_mathalgodb, get_mathmoddb, get_publication_mapping
+from ..export.items import unique_items
+from ..export.relations import collect_items_without_section, resolve_relations
+from ..export.payload import GeneratePayload
+from ..export.payload.bodies import quantity_amount
 
-from ..publication.worker import PublicationExport
+from ..export.worker import CatalogExport
 
 
-class PrepareWorkflow(PublicationExport):
+class PrepareWorkflow(CatalogExport):
     '''Prepare interdisciplinary workflow answers for preview and export.
 
-    Inherits publication export helpers from
-    :class:`~MaRDMO.publication.worker.PublicationExport` and extends them
+    Inherits the exports all catalogs share from
+    :class:`~MaRDMO.export.worker.CatalogExport` and extends them
     with workflow-specific relation mapping and Wikibase payload generation.
     '''
+    catalog = 'workflow'
 
     def __init__(self):
         '''Initialise with Wikibase vocabulary and ontology registries.'''
@@ -45,10 +38,9 @@ class PrepareWorkflow(PublicationExport):
     def preview(self, answers):
         '''Enrich the answers dict with derived display structures for the preview template.
 
-        First iterates over :data:`~MaRDMO.workflow.constants.preview_relations` and calls
-        :func:`~MaRDMO.helpers.entity_relations` for each entry to resolve cross-entity
-        relation labels (e.g. Workflow → Process Step) into the ``answers`` dict — the same
-        pattern used by the model and algorithm preview workers.
+        First resolves the relations of :data:`~MaRDMO.workflow.constants.preview_relations`
+        (:func:`~MaRDMO.export.relations.resolve_relations`, e.g. Workflow → Process Step) in the
+        ``answers`` dict, as the model and algorithm preview workers do.
 
         Then builds ``model_task_pairs`` — an ordered list of dicts with keys ``model``,
         ``tasks``, ``has_model``, and ``has_tasks`` — for every workflow in the project
@@ -74,27 +66,8 @@ class PrepareWorkflow(PublicationExport):
         '''
 
         # Prepare Relations for Preview
-        for relation in preview_relations:
-            fn = entity_relations_grouped if relation.get('grouped') else entity_relations
-            fn(
-                data = answers,
-                idx = {
-                    'from': relation['from_idx'],
-                    'to': relation['to_idx']
-                },
-                entity = {
-                    'relation': relation['relation'],
-                    'old_name': relation['old_name'],
-                    'new_name': relation['new_name'],
-                    'encryption': relation['encryption']
-                },
-                assumption = False,
-                mapping = (
-                    self.mathmoddb           if relation.get('mapping') == 'mathmoddb'
-                    else self.publication_mapping if relation.get('mapping') == 'publication'
-                    else self.mathalgodb
-                )
-            )
+        resolve_relations(answers, preview_relations,
+                          {'mathmoddb': self.mathmoddb, 'publication': self.publication_mapping}, self.mathalgodb)
 
         for wf_data in answers.get('workflow', {}).values():
             models = wf_data.get('model', {})
@@ -102,6 +75,7 @@ class PrepareWorkflow(PublicationExport):
             all_indices = sorted(set(models) | set(tasks))
             wf_data['model_task_pairs'] = [
                 {
+                    'set':       idx,
                     'model':     models.get(idx),
                     'tasks':     list(tasks.get(idx, {}).values()),
                     'has_model': bool(models.get(idx)),
@@ -128,6 +102,7 @@ class PrepareWorkflow(PublicationExport):
             )
             ps_data['algorithm_software_pairs'] = [
                 {
+                    'set':           idx,
                     'primary':       algo_by_set.get(idx, []),
                     'qualifier':     software.get(idx),
                     'has_primary':   bool(algo_by_set.get(idx)),
@@ -156,6 +131,7 @@ class PrepareWorkflow(PublicationExport):
             all_indices = sorted(set(meth_by_set) | set(instruments) | set(method_doc) | set(meth_params))
             ps_data['method_instrument_pairs'] = [
                 {
+                    'set':           idx,
                     'primary':       meth_by_set.get(idx, []),
                     'qualifier':     instruments.get(idx),
                     'has_primary':   bool(meth_by_set.get(idx)),
@@ -176,6 +152,7 @@ class PrepareWorkflow(PublicationExport):
             all_indices = sorted(set(cpu_dict) | set(count_dict) | set(cores_dict))
             hw_data['cpu_entries'] = [
                 {
+                    'set':         idx,
                     'id':          cpu_dict.get(idx, {}).get('ID'),
                     'name':        cpu_dict.get(idx, {}).get('Name'),
                     'description': cpu_dict.get(idx, {}).get('Description'),
@@ -213,7 +190,7 @@ class PrepareWorkflow(PublicationExport):
 
         Returns:
             Tuple ``(payload_dict, dependency_order)`` ready for
-            :meth:`~MaRDMO.oauth2.OauthProviderMixin.post`.
+            :meth:`~MaRDMO.export.oauth2.OauthProviderMixin.post`.
         '''
 
         items, dependency = unique_items(data)
@@ -243,11 +220,7 @@ class PrepareWorkflow(PublicationExport):
             payload    = payload,
             algorithms = data.get('algorithm', {}),
         )
-        algo_software_keys = {
-            (item.get('ID', ''), item.get('Name', ''), item.get('Description', ''))
-            for algo in data.get('algorithm', {}).values()
-            for item in algo.get('SRelatant', {}).values()
-        }
+        algo_software_keys = self._implementing_software(data)
         self._export_softwares(
             payload           = payload,
             softwares         = data.get('software', {}),
@@ -261,30 +234,8 @@ class PrepareWorkflow(PublicationExport):
             payload  = payload,
             datasets = data.get('dataset', {}),
         )
-        self._export_cpus(
-            payload = payload,
-            cpus    = data.get('cpu', {}),
-        )
-        self._export_programming_languages(
-            payload              = payload,
-            programminglanguages = data.get('programminglanguage', {}),
-        )
-        self._export_methods(
-            payload = payload,
-            methods = data.get('method', {}),
-        )
-        self._export_instruments(
-            payload     = payload,
-            instruments = data.get('instrument', {}),
-        )
-        self._export_algorithmic_tasks(
-            payload           = payload,
-            algorithmic_tasks = data.get('algorithmictask', {}),
-        )
-        self._export_academic_disciplines(
-            payload              = payload,
-            academic_disciplines = data.get('academicdiscipline', {}),
-        )
+        self._export_plain(payload, data, 'cpu', 'programminglanguage', 'method', 'instrument', 'algorithmictask',
+                           'academicdiscipline')
         self._export_authors(
             payload      = payload,
             publications = data.get('publication', {}),
@@ -303,17 +254,20 @@ class PrepareWorkflow(PublicationExport):
 
         payload.add_item_payload()
 
-        payload.validate_identifiers()
-        payload.check_existing_relations(
-            sparql_endpoint = get_url('mardi', 'sparql'),
-            api_url         = get_url('mardi', 'api'),
-        )
+        payload.final_checks(get_url('mardi', 'api'))
 
         return payload.get_dictionary(), payload.dependency
 
     # ------------------------------------------------------------------
     # Entity export helpers
     # ------------------------------------------------------------------
+    def _marked_entries(self, data):
+        for section in ('workflow', 'processstep', 'algorithm', 'hardware', 'dataset', 'cpu',
+                        'method', 'instrument', 'algorithmictask', 'academicdiscipline'):
+            for entry in data.get(section, {}).values():
+                yield section, entry
+        yield from self._software_entries(data)
+        yield from self._publication_entries(data)
 
     def _export_workflows(self, payload, data: dict):
         '''Export the top-level research workflow item.
@@ -325,8 +279,6 @@ class PrepareWorkflow(PublicationExport):
         with computational-task (used-by) qualifiers, contains process steps,
         and workflow-to-workflow intra-class relations.
         '''
-        options = get_options()
-
         for entry in data.get('workflow', {}).values():
             if not entry.get('ID'):
                 continue
@@ -334,12 +286,7 @@ class PrepareWorkflow(PublicationExport):
             payload.get_item_key(value=entry)
             payload.set_class('Workflow')
 
-            self._add_common_metadata(
-                payload      = payload,
-                qclass       = self.items["research workflow"],
-                profile_type = "MaRDI workflow profile",
-                description_long = True,
-            )
+            self._add_common_metadata(payload, 'workflow', description_long=True)
 
             # Research objective
             if entry.get('objective'):
@@ -348,63 +295,20 @@ class PrepareWorkflow(PublicationExport):
                     object_and_type = [entry['objective'], "string"],
                 )
 
-            # Reproducibility aspects
-            for key in REPRODUCIBILITY:
-                for val in entry.get(key, {}).values():
-                    if not val:
-                        continue
-                    if val[0] == options['YesLargeText']:
-                        qualifiers = []
-                        if val[1]:
-                            qualifiers += payload.add_qualifier(
-                                self.properties["comment"], "string", val[1]
-                            )
-                        payload.add_answer(
-                            verb            = self.properties["instance of"],
-                            object_and_type = [self.items[REPRODUCIBILITY[key]], "wikibase-item"],
-                            qualifier       = qualifiers,
-                        )
-                    elif val[0] == options['No']:
-                        payload.add_answer(
-                            verb            = self.properties["instance of"],
-                            object_and_type = [self.items[IRREPRODUCIBILITY[key]], "wikibase-item"],
-                        )
-
-            # Transferability
-            transferability = entry.get('transferability', {})
-            if transferability:
-                qualifiers = []
-                for coll_dict in transferability.values():
-                    for val in coll_dict.values():
-                        if val:
-                            qualifiers += payload.add_qualifier(
-                                self.properties["comment"], "string", val
-                            )
-                payload.add_answer(
-                    verb            = self.properties["instance of"],
-                    object_and_type = [
-                        self.items["transferable research workflow"], "wikibase-item",
-                    ],
-                    qualifier       = qualifiers,
-                )
+            self._add_reproducibility(payload, entry)
 
             # Mathematical model → uses, with computational task qualifiers
             for set_idx, model_item in entry.get('model', {}).items():
-                if not model_item.get('ID'):
-                    continue
-                model_key = payload.get_item_key(model_item, 'object')
-                if model_key not in payload.get_dictionary():
+                model_key = self._object_key(payload, model_item)
+                if not model_key:
                     continue
                 qualifiers = []
                 for task_item in entry.get('task', {}).get(set_idx, {}).values():
-                    if not task_item.get('ID'):
-                        continue
-                    task_key = payload.get_item_key(task_item, 'object')
-                    if task_key not in payload.get_dictionary():
-                        continue
-                    qualifiers += payload.add_qualifier(
-                        self.properties["used by"], "wikibase-item", task_key
-                    )
+                    task_key = self._object_key(payload, task_item)
+                    if task_key:
+                        qualifiers += payload.add_qualifier(
+                            self.properties["used by"], "wikibase-item", task_key
+                        )
                 payload.add_answer(
                     verb            = self.properties["uses"],
                     object_and_type = [model_key, "wikibase-item"],
@@ -421,18 +325,57 @@ class PrepareWorkflow(PublicationExport):
                 statement = {'relation': "IntraClassRelation", 'relatant': "IntraClassElement"}
             )
 
+    def _add_reproducibility(self, payload, entry):
+        '''The reproducibility aspects of the workflow *entry* (each a class, with a comment) and its transferability.'''
+        options = get_options()
+        # Reproducibility aspects
+        for key in REPRODUCIBILITY:
+            for val in entry.get(key, {}).values():
+                if not val:
+                    continue
+                if val[0] == options['YesLargeText']:
+                    qualifiers = []
+                    if val[1]:
+                        qualifiers += payload.add_qualifier(
+                            self.properties["comment"], "string", val[1]
+                        )
+                    payload.add_answer(
+                        verb            = self.properties["instance of"],
+                        object_and_type = [self.items[REPRODUCIBILITY[key]], "wikibase-item"],
+                        qualifier       = qualifiers,
+                    )
+                elif val[0] == options['No']:
+                    payload.add_answer(
+                        verb            = self.properties["instance of"],
+                        object_and_type = [self.items[IRREPRODUCIBILITY[key]], "wikibase-item"],
+                    )
+
+        # Transferability
+        transferability = entry.get('transferability', {})
+        if transferability:
+            qualifiers = []
+            for coll_dict in transferability.values():
+                for val in coll_dict.values():
+                    if val:
+                        qualifiers += payload.add_qualifier(
+                            self.properties["comment"], "string", val
+                        )
+            payload.add_answer(
+                verb            = self.properties["instance of"],
+                object_and_type = [
+                    self.items["transferable research workflow"], "wikibase-item",
+                ],
+                qualifier       = qualifiers,
+            )
+
     def _export_processsteps(self, payload, processsteps: dict):
         '''Export each process step item.
 
-        Sets instance of: process step, then adds input/output data-set
-        relations, applied methods with parameter qualifiers, software
-        environment (platform relation with object-has-role: software
-        qualifier) and instrument environment (platform relation with
-        object-has-role: research tool qualifier), and field-of-work using
-        a Wikibase item for each discipline.
+        Sets instance of: process step, then adds the input and output data
+        sets, the algorithms and methods it uses (:meth:`_add_uses`: their
+        platforms, parameters and documentation as qualifiers) and its fields
+        of work.
         '''
-        options = get_options()
-
         for entry in processsteps.values():
             if not entry.get("ID"):
                 continue
@@ -440,10 +383,7 @@ class PrepareWorkflow(PublicationExport):
             payload.get_item_key(value=entry)
             payload.set_class('Process Step')
 
-            payload.add_answer(
-                verb = self.properties["instance of"],
-                object_and_type = [self.items["process step"], "wikibase-item"],
-            )
+            self._add_common_metadata(payload, 'processstep')
 
             payload.add_single_relation(
                 statement = {
@@ -456,192 +396,69 @@ class PrepareWorkflow(PublicationExport):
                 }
             )
 
-            # Algorithms: one 'uses' statement per (set_idx, collection_idx)
-            for set_idx, algo_items in entry.get('ARelatant', {}).items():
-                qualifiers = []
-
-                sw = entry.get('SRelatant', {}).get(set_idx)
-                if sw and sw.get('ID'):
-                    sw_key = payload.get_item_key(sw, 'object')
-                    if sw_key in payload.get_dictionary():
-                        qualifiers += payload.add_qualifier(
-                            self.properties["platform"], "wikibase-item", sw_key
-                        )
-
-                hw = entry.get('HRelatant', {}).get(set_idx)
-                if hw and hw.get('ID'):
-                    hw_key = payload.get_item_key(hw, 'object')
-                    if hw_key in payload.get_dictionary():
-                        qualifiers += payload.add_qualifier(
-                            self.properties["platform"], "wikibase-item", hw_key
-                        )
-
-                for param in entry.get('algorithm-parameter', {}).get(set_idx, {}).values():
-                    if param:
-                        qualifiers += payload.add_qualifier(
-                            self.properties["comment"], "string", param
-                        )
-
-                for doc in entry.get('software-documentation', {}).get(set_idx, {}).values():
-                    text = (doc[1] or '').strip() if doc and len(doc) > 1 else ''
-                    if text:
-                        if doc[0] == options['DOI']:
-                            qualifiers += payload.add_qualifier(
-                                self.properties["DOI"], "external-id", text
-                            )
-                        elif doc[0] == options['URL']:
-                            qualifiers += payload.add_qualifier(
-                                self.properties["URL"], "url", text
-                            )
-
-                for algo_item in algo_items.values():
-                    if not algo_item.get('ID'):
-                        continue
-                    algo_key = payload.get_item_key(algo_item, 'object')
-                    if algo_key not in payload.get_dictionary():
-                        continue
-                    payload.add_answer(
-                        verb = self.properties["uses"],
-                        object_and_type = [algo_key, "wikibase-item"],
-                        qualifier = qualifiers,
-                    )
-
-            # Methods: one 'uses' statement per (set_idx, collection_idx)
-            for set_idx, meth_items in entry.get('MRelatant', {}).items():
-                qualifiers = []
-
-                instr = entry.get('IRelatant', {}).get(set_idx)
-                if instr and instr.get('ID'):
-                    instr_key = payload.get_item_key(instr, 'object')
-                    if instr_key in payload.get_dictionary():
-                        qualifiers += payload.add_qualifier(
-                            self.properties["platform"], "wikibase-item", instr_key
-                        )
-
-                for param in entry.get('method-parameter', {}).get(set_idx, {}).values():
-                    if param:
-                        qualifiers += payload.add_qualifier(
-                            self.properties["comment"], "string", param
-                        )
-
-                for doc in entry.get('method-documentation', {}).get(set_idx, {}).values():
-                    text = (doc[1] or '').strip() if doc and len(doc) > 1 else ''
-                    if text:
-                        if doc[0] == options['DOI']:
-                            qualifiers += payload.add_qualifier(
-                                self.properties["DOI"], "external-id", text
-                            )
-                        elif doc[0] == options['URL']:
-                            qualifiers += payload.add_qualifier(
-                                self.properties["URL"], "url", text
-                            )
-
-                for meth_item in meth_items.values():
-                    if not meth_item.get('ID'):
-                        continue
-                    meth_key = payload.get_item_key(meth_item, 'object')
-                    if meth_key not in payload.get_dictionary():
-                        continue
-                    payload.add_answer(
-                        verb = self.properties["uses"],
-                        object_and_type = [meth_key, "wikibase-item"],
-                        qualifier = qualifiers,
-                    )
+            # Algorithms (with the software and hardware they run on) and methods (with
+            # their instrument): one 'uses' statement each
+            self._add_uses(payload, entry, 'ARelatant', ('SRelatant', 'HRelatant'),
+                           'algorithm-parameter', 'software-documentation')
+            self._add_uses(payload, entry, 'MRelatant', ('IRelatant',),
+                           'method-parameter', 'method-documentation')
 
             payload.add_single_relation(
                 statement = {'relation': self.properties["field of work"], 'relatant': "RFRelatant"}
             )
 
-    def _export_algorithms(self, payload, algorithms: dict):
-        '''Export each algorithm item.
+    @staticmethod
+    def _object_key(payload, item):
+        '''The payload key of the related *item*, or ``None`` without ID or when it is not in the payload.'''
+        if not (item and item.get('ID')):
+            return None
+        key = payload.get_item_key(item, 'object')
+        return key if key in payload.get_dictionary() else None
 
-        Sets instance of: algorithm (community: MathAlgoDB, profile: MaRDI
-        algorithm profile), links to its algorithmic tasks via solved-by
-        (reverse) and to implementing software via implemented-by.
-        No algorithm-to-algorithm intra-class relations are exported for the
-        workflow catalog.
+    def _documentation_qualifiers(self, payload, documentation):
+        '''The qualifiers of *documentation* (``{index: [DOI or URL option, text]}``): DOI or URL.'''
+        options = get_options()
+        kinds = {options['DOI']: (self.properties['DOI'], 'external-id'),
+                 options['URL']: (self.properties['URL'], 'url')}
+        qualifiers = []
+        for doc in documentation.values():
+            text = (doc[1] or '').strip() if doc and len(doc) > 1 else ''
+            if text and doc[0] in kinds:
+                qualifiers += payload.add_qualifier(*kinds[doc[0]], text)
+        return qualifiers
+
+    def _add_uses(self, payload, entry, relatant, platforms, parameters, documentation):
+        '''A 'uses' statement for each item of *relatant* of the process step *entry*, per set.
+
+        Its qualifiers: the *platforms* of the set (software, hardware or
+        instrument), its *parameters* as comments and its *documentation* (DOI
+        or URL), the same for every item of the set.
         '''
-        for entry in algorithms.values():
-            if not entry.get("ID"):
-                continue
-
-            payload.get_item_key(value=entry)
-            payload.set_class('Algorithm')
-
-            self._add_common_metadata(
-                payload      = payload,
-                community    = self.items["MathAlgoDB"],
-                qclass       = self.items["algorithm"],
-                profile_type = "MaRDI algorithm profile",
-            )
-
-            payload.add_single_relation(
-                statement = {
-                    'relation': self.properties["solved by"],
-                    'relatant': "PRelatant"
-                },
-                reverse = True
-            )
-
-            payload.add_single_relation(
-                statement = {
-                    'relation': self.properties["implemented by"],
-                    'relatant': "SRelatant"
-                }
-            )
-
-    def _export_softwares(self, payload, softwares: dict, algo_software_keys: set):
-        '''Export each software item.
-
-        Software linked to an algorithm via "implemented by" receives community
-        MathAlgoDB and the MaRDI software profile; all other software receives
-        only the profile.  No benchmark (tested-by) relation is exported for
-        the workflow catalog.
-        '''
-        for entry in softwares.values():
-            if not entry.get("ID"):
-                continue
-
-            payload.get_item_key(value=entry)
-            payload.set_class('Software')
-
-            entry_key = (entry.get('ID', ''), entry.get('Name', ''), entry.get('Description', ''))
-            if entry_key in algo_software_keys:
-                self._add_common_metadata(
-                    payload      = payload,
-                    community    = self.items["MathAlgoDB"],
-                    qclass       = self.items["software"],
-                    profile_type = "MaRDI software profile",
-                )
-            else:
-                self._add_common_metadata(
-                    payload      = payload,
-                    qclass       = self.items["software"],
-                    profile_type = "MaRDI software profile",
-                )
-
-            payload.add_single_relation(
-                statement = {
-                    'relation': self.properties["programmed in"],
-                    'relatant': "programminglanguage"
-                }
-            )
-
-            payload.add_single_relation(
-                statement = {
-                    'relation': self.properties["depends on software"],
-                    'relatant': "dependency"
-                }
-            )
-
-            self._add_references(payload, entry.get('reference'), SOFTWARE_REFERENCES)
+        for set_idx, items in entry.get(relatant, {}).items():
+            qualifiers = []
+            for platform in platforms:
+                key = self._object_key(payload, entry.get(platform, {}).get(set_idx))
+                if key:
+                    qualifiers += payload.add_qualifier(self.properties["platform"], "wikibase-item", key)
+            for param in entry.get(parameters, {}).get(set_idx, {}).values():
+                if param:
+                    qualifiers += payload.add_qualifier(self.properties["comment"], "string", param)
+            qualifiers += self._documentation_qualifiers(payload, entry.get(documentation, {}).get(set_idx, {}))
+            for item in items.values():
+                key = self._object_key(payload, item)
+                if key:
+                    payload.add_answer(
+                        verb = self.properties["uses"],
+                        object_and_type = [key, "wikibase-item"],
+                        qualifier = qualifiers,
+                    )
 
     def _export_hardwares(self, payload, hardwares: dict):
         '''Export each hardware item.
 
-        Sets instance of: computer hardware, adds CPU relation, number-of-
-        compute-nodes (has-part: compute node with quantity qualifier), and
-        number-of-processor-cores (quantity).
+        Sets instance of: computer hardware, adds the number of compute nodes
+        (quantity), the CPUs (with their count as qualifier) and the number
+        of processor cores of each CPU (quantity, on the CPU item).
         '''
         for entry in hardwares.values():
             if not entry.get("ID"):
@@ -650,10 +467,7 @@ class PrepareWorkflow(PublicationExport):
             payload.get_item_key(value=entry)
             payload.set_class('Hardware')
 
-            self._add_common_metadata(
-                payload = payload,
-                qclass  = self.items["computer hardware"],
-            )
+            self._add_common_metadata(payload, 'hardware')
 
             nodes = str(entry.get('nodes') or '').strip()
             if nodes:
@@ -718,11 +532,7 @@ class PrepareWorkflow(PublicationExport):
             payload.get_item_key(value=entry)
             payload.set_class('Dataset')
 
-            self._add_common_metadata(
-                payload      = payload,
-                qclass       = self.items["data set"],
-                profile_type = "MaRDI data set profile",
-            )
+            self._add_common_metadata(payload, 'dataset')
 
             if entry.get("Size"):
                 unit_map = {
@@ -762,28 +572,14 @@ class PrepareWorkflow(PublicationExport):
                     object_and_type = [entry["FileFormat"], "string"],
                 )
 
-            if entry.get("BinaryText"):
-                if entry["BinaryText"] == options["binary"]:
+            # Binary or text data, proprietary or open data: a class each
+            for answer, classes in (('BinaryText', {'binary': 'binary data', 'text': 'text data'}),
+                                    ('Proprietary', {'Yes': 'proprietary information', 'No': 'open data'})):
+                chosen = [item for option, item in classes.items() if entry.get(answer) == options[option]]
+                if entry.get(answer) and chosen:
                     payload.add_answer(
                         verb = self.properties["instance of"],
-                        object_and_type = [self.items["binary data"], "wikibase-item"],
-                    )
-                elif entry["BinaryText"] == options["text"]:
-                    payload.add_answer(
-                        verb = self.properties["instance of"],
-                        object_and_type = [self.items["text data"], "wikibase-item"],
-                    )
-
-            if entry.get("Proprietary"):
-                if entry["Proprietary"] == options["Yes"]:
-                    payload.add_answer(
-                        verb = self.properties["instance of"],
-                        object_and_type = [self.items["proprietary information"], "wikibase-item"],
-                    )
-                elif entry["Proprietary"] == options["No"]:
-                    payload.add_answer(
-                        verb = self.properties["instance of"],
-                        object_and_type = [self.items["open data"], "wikibase-item"],
+                        object_and_type = [self.items[chosen[0]], "wikibase-item"],
                     )
 
             if entry.get("ToPublish"):
@@ -818,101 +614,3 @@ class PrepareWorkflow(PublicationExport):
                         object_and_type = [self.items["research data archiving"], "wikibase-item"],
                         qualifier = qualifier,
                     )
-
-    def _export_cpus(self, payload, cpus: dict):
-        '''Export each CPU item collected from hardware sections.'''
-        for entry in cpus.values():
-            if not entry.get("ID"):
-                continue
-
-            payload.get_item_key(
-                value = entry
-            )
-            payload.set_class('CPU Model')
-
-            payload.add_answer(
-                verb = self.properties["instance of"],
-                object_and_type = [self.items["CPU model"], "wikibase-item"],
-            )
-
-    def _export_programming_languages(self, payload, programminglanguages: dict):
-        '''Export each programming language item collected from software sections.'''
-        for entry in programminglanguages.values():
-            if not entry.get("ID"):
-                continue
-
-            payload.get_item_key(
-                value = entry
-            )
-            payload.set_class('Programming Language')
-
-            payload.add_answer(
-                verb = self.properties["instance of"],
-                object_and_type = [self.items["programming language"], "wikibase-item"],
-            )
-
-    def _export_methods(self, payload, methods: dict):
-        '''Export each experimental method item collected from process-step sections.'''
-        for entry in methods.values():
-            if not entry.get("ID"):
-                continue
-
-            payload.get_item_key(
-                value = entry
-            )
-            payload.set_class('Experimental Method')
-
-            payload.add_answer(
-                verb = self.properties["instance of"],
-                object_and_type = [self.items["method"], "wikibase-item"],
-            )
-
-    def _export_instruments(self, payload, instruments: dict):
-        '''Export each instrument item collected from process-step sections.'''
-        for entry in instruments.values():
-            if not entry.get("ID"):
-                continue
-
-            payload.get_item_key(
-                value = entry
-            )
-            payload.set_class('Experimental Equipment')
-
-            payload.add_answer(
-                verb = self.properties["instance of"],
-                object_and_type = [self.items["research tool"], "wikibase-item"],
-            )
-
-    def _export_algorithmic_tasks(self, payload, algorithmic_tasks: dict):
-        '''Export each algorithmic task item collected from algorithm sections.'''
-        for entry in algorithmic_tasks.values():
-            if not entry.get("ID"):
-                continue
-
-            payload.get_item_key(
-                value = entry
-            )
-            payload.set_class('Algorithmic Task')
-
-            self._add_common_metadata(
-                payload = payload,
-                community = self.items["MathAlgoDB"],
-                qclass =self.items["algorithmic task"],
-                profile_type = "MaRDI task profile",
-            )
-
-    def _export_academic_disciplines(self, payload, academic_disciplines: dict):
-        '''Export each academic discipline item collected from process-step sections.'''
-        for entry in academic_disciplines.values():
-            if not entry.get("ID"):
-                continue
-
-            payload.get_item_key(
-                value = entry
-            )
-            payload.set_class('Academic Discipline')
-
-            payload.add_answer(
-                verb = self.properties["instance of"],
-                object_and_type = [self.items["academic discipline"], "wikibase-item"],
-            )

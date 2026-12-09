@@ -1,4 +1,4 @@
-# Part 9 of 9 of the MaRDI query model-basics_mardi.sparql (see README.md).
+# Part 9 of 10 of the MaRDI query model-basics_mardi.sparql (see README.md).
 SELECT
 ?id
 (GROUP_CONCAT(DISTINCT CONCAT(?stm, " || ", ?stml, " || ", ?stmd); SEPARATOR=" <|> ") AS ?similar_to)
@@ -18,13 +18,15 @@ WHERE {{
             ?stmraw rdfs:label ?stmlraw.
             FILTER (lang(?stmlraw) = 'en')
         }}
-        BIND(COALESCE(?stmlraw, "No Label Provided!") AS ?stml)
+         OPTIONAL {{ ?stmraw rdfs:label ?stmlraw_mul . FILTER (lang(?stmlraw_mul) = 'mul') }}
+        BIND(COALESCE(?stmlraw, ?stmlraw_mul, "No Label Provided!") AS ?stml)
         
         OPTIONAL {{
             ?stmraw schema:description ?stmdraw
             FILTER (lang(?stmdraw) = 'en')
         }}
-        BIND(COALESCE(?stmdraw, "No Description Provided!") AS ?stmd)
+        OPTIONAL {{ ?stmraw schema:description ?stmdraw_mul . FILTER (lang(?stmdraw_mul) = 'mul') }}
+        BIND(COALESCE(?stmdraw, ?stmdraw_mul, "No Description Provided!") AS ?stmd)
     }}
 
     OPTIONAL {{
@@ -38,13 +40,15 @@ WHERE {{
             ?pubraw rdfs:label ?publraw.
             FILTER (lang(?publraw) = 'en')
         }}
-        BIND(COALESCE(?publraw, "No Label Provided!") AS ?publ)
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER (lang(?publraw_mul) = 'mul') }}
+        BIND(COALESCE(?publraw, ?publraw_mul, "No Label Provided!") AS ?publ)
         
         OPTIONAL {{
             ?pubraw schema:description ?pubdraw
             FILTER (lang(?pubdraw) = 'en')
         }}
-        BIND(COALESCE(?pubdraw, "No Description Provided!") AS ?pubd)
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_mul . FILTER (lang(?pubdraw_mul) = 'mul') }}
+        BIND(COALESCE(?pubdraw, ?pubdraw_mul, "No Description Provided!") AS ?pubd)
     }}
 }}
 GROUP BY ?id

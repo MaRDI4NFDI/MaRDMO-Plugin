@@ -1,8 +1,9 @@
 name: Publish to PyPI
 
 # A release starts with pushing the tag vX.Y.Z (see docs/how-to/mardmo/release.md):
-# the tag must name the package version, all tests must pass against the
-# questionnaire's latest release, the package goes to PyPI, and only then the
+# the tag must name the package version, all tests must pass against the latest
+# questionnaire release of the series ([tool.mardmo] in pyproject.toml) and one
+# quick combination against each of its releases, the package goes to PyPI, and only then the
 # draft release is published -- Zenodo archives published releases, so it
 # never archives a version that is not on PyPI.
 # "Run workflow" (workflow_dispatch) is a dry run on any branch: version,
@@ -45,20 +46,33 @@ jobs:
             exit 1
           fi
 
+      # The README names the series of this version and its questionnaire series (#294)
+      - name: The README must name the series of the version
+        if: github.event_name == 'push'
+        run: |
+          series="${{ steps.version.outputs.version }}"; series="${series%.*}"
+          if ! grep -q "MaRDMO ${series}.x works with MaRDMO-Questionnaire" README.md; then
+            echo "::error::README.md does not say which questionnaire series MaRDMO ${series}.x works with"
+            exit 1
+          fi
+
   questionnaire:
-    name: Latest questionnaire release
+    name: Questionnaire releases of the series
     runs-on: ubuntu-latest
     outputs:
-      tag: ${{ steps.latest.outputs.tag }}
+      tag: ${{ steps.series.outputs.tag }}
+      releases: ${{ steps.series.outputs.releases }}
     steps:
-      # Users download the latest release, so the package is tested against it
-      - id: latest
+      - uses: actions/checkout@v7
+
+      # The series this MaRDMO works with ([tool.mardmo] in pyproject.toml, #294);
+      # users download its latest release.  The release stops if the series has
+      # none; a dry run then tests against the questionnaire's branch (tests.yml)
+      - id: series
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          tag=$(gh api repos/MaRDI4NFDI/MaRDMO-Questionnaire/releases/latest --jq .tag_name)
-          echo "questionnaire release: $tag"
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          REQUIRE: ${{ github.event_name == 'push' }}
+        run: python3 .github/scripts/questionnaire_series.py
 
   tests:
     needs: [check, questionnaire]
@@ -67,9 +81,23 @@ jobs:
       full_matrix: true
       questionnaire_ref: ${{ needs.questionnaire.outputs.tag }}
 
+  # Every release of the series works with this MaRDMO: one quick combination each
+  series:
+    name: Questionnaire ${{ matrix.tag }}
+    needs: [check, questionnaire]
+    if: needs.questionnaire.outputs.releases != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: ${{ fromJSON(needs.questionnaire.outputs.releases) }}
+    uses: ./.github/workflows/tests.yml
+    with:
+      quick: true
+      questionnaire_ref: ${{ matrix.tag }}
+
   pypi:
     name: Upload to PyPI
-    needs: [check, tests]
+    needs: [check, tests, series]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     # Trusted Publishing: PyPI trusts this workflow in the environment "pypi"

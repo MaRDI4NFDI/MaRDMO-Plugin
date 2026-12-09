@@ -1,0 +1,37 @@
+# Citation metadata (Citation File Format 1.2.0): GitHub's "Cite this
+# repository" and the Zenodo record of every release take their authors from
+# here.  The DOI is the concept DOI, which always resolves to the latest release.
+cff-version: 1.2.0
+message: If you use the MaRDMO Plugin, please cite it as below.
+type: software
+title: MaRDMO Plugin
+abstract: >-
+  The MaRDMO Plugin for the Research Data Management Organiser (RDMO),
+  developed within the Mathematical Research Data Initiative (MaRDI),
+  documents mathematical models, algorithms and interdisciplinary workflows
+  in guided interviews, exports them to the MaRDI Portal (MaRDI Knowledge
+  Graph) and searches the portal for existing ones.
+authors:
+  - family-names: Reidelbach
+    given-names: Marco
+    orcid: https://orcid.org/0000-0002-1919-1834
+    affiliation: Zuse Institute Berlin
+  - name: Mathematical Research Data Initiative (MaRDI)
+    website: https://www.mardi4nfdi.de
+doi: 10.5281/zenodo.13765510
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.13765510
+    description: Concept DOI of all releases (Zenodo)
+repository-code: https://github.com/MaRDI4NFDI/MaRDMO-Plugin
+url: https://mardi4nfdi.github.io/MaRDMO-Plugin/
+license: Apache-2.0
+keywords:
+  - RDMO
+  - MaRDI
+  - research data management
+  - mathematical models
+  - algorithms
+  - workflows
+  - knowledge graph
+  - Wikibase

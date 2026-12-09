@@ -43,7 +43,7 @@ validator, the preview, the documentation checker, and the export.
 '''
 ```
 
-**File:** `validators.py` — add a `*_problem()` function that returns a message
+**File:** `components/validators.py` — add a `*_problem()` function that returns a message
 for the user, or `None` if the value is fine.  Ignore leading and trailing
 whitespace (it is removed on export) and treat an empty value as "nothing to
 check" — whether a value is required is decided elsewhere:
@@ -55,20 +55,21 @@ def swmath_problem(swmath_id):
     if not swmath_id:
         return None
     if _looks_like_link(swmath_id) or '/' in swmath_id:
-        return 'Enter only the swMATH number (e.g. 7554), not the link'
+        return gettext('Enter only the swMATH number (e.g. 7554), not the link')
     if not SWMATH_ID_RE.match(swmath_id):
-        return 'swMATH ID must be a number (e.g. 7554)'
+        return gettext('swMATH ID must be a number (e.g. 7554)')
     return None
 ```
 
 Messages should say what to enter, ideally with an example, since users see them
-directly.
+directly.  They are translated (`gettext`, see
+[How to Translate MaRDMO](translate.md)): add the German text to the catalog.
 
 ---
 
 ## Step 3 — Pre-save validation
 
-**File:** `validators.py` — add a validator that receives the RDMO `Value`
+**File:** `components/validators.py` — add a validator that receives the RDMO `Value`
 about to be saved and raises `rest_framework.exceptions.ValidationError` with
 the message under `text`.  RDMO shows that message below the question.  If the
 question offers several options (DOI, URL, swMATH ID, …), react only to your
@@ -86,73 +87,72 @@ def validate_swmath(instance):
         raise ValidationError({'text': [problem]})
 ```
 
-**File:** `builders.py` — register the validator for each question and catalog
-in `build_presave_validator_map()`:
+**File:** the catalog's `catalog.py` (e.g. `algorithm/catalog.py`) — register
+the validator for each question in the declaration's `validators`:
 
 ```python
-f'{base}{questions_algorithm["Software"]["Reference"]["uri"]}':
-    validate_reference,
+REGISTRATION = Registration(
+    ...
+    validators={
+        ...
+        validate_reference: [
+            ('Software', 'Reference'),
+            ('Benchmark', 'Reference'),
+        ],
+    },
+)
 ```
 
 Each attribute URI can have only one validator per catalog.  If a question
 needs several (references accept DOIs, URLs and swMATH IDs), combine them in
 one function that calls the individual validators, as `validate_reference` does.
-Remember the model catalogs: the full and the basic catalog are registered
-separately.
+The model basics catalog uses the validators of the model catalog (its
+question set).
 
 You do not need to handle imported data: values written by MaRDMO's handlers
 skip pre-save validation and are checked by the steps below.
 
 ---
 
-## Step 4 — Preview marker
+## Step 4 — Documentation check
 
-**File:** `templatetags/mardmo_tags.py` — expose the rule as a template filter
-that returns the message, or `''`:
-
-```python
-@register.filter
-def swmath_problem(swmath_id):
-    '''Return what is wrong with a swMATH work ID (same rule everywhere), or ``''``.'''
-    return _swmath_problem(swmath_id) or ''
-```
-
-**File:** the preview template (here `templates/MaRDMO/partials/_reference_block.html`)
-— show the value followed by the marker, so the user sees what is wrong with
-which value:
-
-```django
-{{ reference.1 }}{% with problem=reference.1|swmath_problem %}{% if problem %} <strong class="mardmo-error">{{ problem|upper }}</strong>{% endif %}{% endwith %}
-```
-
-Add `{% load mardmo_tags %}` at the top of the template if it is not there yet.
-
----
-
-## Step 5 — Documentation check
-
-**File:** `checks/base.py`, `checks/model.py`, `checks/algorithm.py` or
-`checks/workflow.py` — call the same rule and add an error naming the section,
-the page and the problem.  For references this happens in
-`ChecksBase._check_references`:
+**File:** `checks/base.py` (shared), or the catalog's `model/checks.py`,
+`algorithm/checks.py` or `workflow/checks.py` — call the same rule and add a problem naming the section,
+the page, the problem and the field (the answer it belongs to).  For references
+this happens in `ChecksBase._check_references`:
 
 ```python
 elif option_key == 'SWMATH':
     problem = swmath_problem(entry[1])
 ...
 if problem:
-    self.err.append(self._error(section, page_name, f'Invalid {label}: {problem}'))
+    self._invalid(section, page_name, _('Invalid {label}: {problem}').format(label=_(label), problem=problem),
+                  'reference', [entry[1]])
 ```
+
+Choose the kind of the finding (#167): `_invalid` for an invalid value (with
+the value: on the page of a MaRDI Portal item it is a hint if the portal item
+has it already), `_missing` for something the page lacks (a hint on the page
+of a portal item), and `_error` for a broken structure (a relation without
+type or target, an item without page), which always prevents the export.
+
+The message is translated when the check runs, with placeholders instead of an
+f-string; *section* and *label* are English names marked with `N_` and
+translated where they are shown (see [How to Translate MaRDMO](translate.md)).
+
+The preview shows the problem in red (a hint in blue) where the template shows the field
+(`{% marks values "reference" %}`, here in `partials/_reference_block.html`), and
+lists it under *Before you export*; nothing else is needed for the preview.
 
 ---
 
-## Step 6 — Export
+## Step 5 — Export
 
 **Normalise** values whose problems never change their meaning, instead of
-reporting them.  For references, `PublicationExport._add_references` removes
+reporting them.  For references, `CatalogExport._add_references` removes
 leading and trailing whitespace before the statement is added.
 
-**Final check.**  **File:** `payload.py`, `GeneratePayload.validate_identifiers()`
+**Final check.**  **File:** `payload/validation.py`, `invalid_values()` (called by `GeneratePayload.validate_identifiers()`)
 — add the property to the values checked before anything is posted:
 
 ```python
@@ -170,7 +170,7 @@ for example answers saved before the rule existed.
 
 ---
 
-## Step 7 — Test
+## Step 6 — Test
 
 Check each place with a valid value, an unfinished value, and a wrong one:
 
@@ -179,8 +179,8 @@ Check each place with a valid value, an unfinished value, and a wrong one:
 2. **Preview, checks, export:** write a wrong value past the validator — for
    example in a Django shell, where pre-save validation does not run because
    there is no interview request — and confirm that the preview shows the
-   marker, the checks list the error, and the export is blocked with the value
-   named.
+   problem next to the value and in its list, and the export is blocked with
+   the value named.
 3. **Imported data:** select an existing item from the MaRDI Portal that carries
    the field and confirm that the import is not blocked.
 4. **Docs:** add the rule to the table in [Validation](../../concepts/validation.md).

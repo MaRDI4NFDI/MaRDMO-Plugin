@@ -27,6 +27,15 @@ def minimum(specifier):
     return match.group(1)
 
 
+def bounds(specifier):
+    '''(minimum, upper bound or None) of a specifier such as ``>=2.5.1,<3`` (in any order).'''
+    parts = [part.strip() for part in specifier.split(',')]
+    upper = [part[1:].strip() for part in parts if part.startswith('<')]
+    [low] = [part for part in parts if part.startswith('>=')]
+    assert len(parts) == 1 + len(upper) and len(upper) <= 1, f'expected >=x.y and at most <z, got {specifier!r}'
+    return minimum(low), (upper[0] if upper else None)
+
+
 def test_python_version():
     version = minimum(metadata('MaRDMO')['Requires-Python'])
     assert f'Python {version} or later' in section('requirements')
@@ -34,8 +43,12 @@ def test_python_version():
 
 def test_rdmo_version():
     [rdmo] = [r for r in requires('MaRDMO') if re.match(r'rdmo\b', r, re.I) and 'extra' not in r]
-    version = minimum(re.sub(r'^rdmo', '', rdmo, flags=re.I))
+    version, upper = bounds(re.sub(r'^rdmo', '', rdmo, flags=re.I))
     assert f'RDMO {version} or later' in section('requirements')
+    if upper:
+        assert f'not RDMO {upper}' in section('requirements')
+    # and in the badge
+    assert f'RDMO-%E2%89%A5%20{version}-blue' in README
 
 
 def classes(text):
@@ -59,7 +72,45 @@ def test_option_set_providers_come_from_mardmo():
     assert 'OPTIONSET_PROVIDERS += MARDMO_OPTIONSET_PROVIDERS' in install
 
 
+def test_the_middleware_of_the_interview_is_named():
+    install = section('install')
+    assert "MIDDLEWARE += ['MaRDMO.middleware.MaRDMOInterview']" in install
+    assert hasattr(importlib.import_module('MaRDMO.middleware'), 'MaRDMOInterview')
+
+
 def test_questionnaire_files_are_imported(questionnaire):
     imported = re.findall(r'catalog/([\w-]+\.xml)', section('questionnaire'))
     assert len(imported) == len(set(imported))
     assert sorted(imported) == sorted(path.name for path in questionnaire.path.glob('*.xml'))
+
+
+def test_the_badges_show_workflows_that_exist():
+    '''Every workflow badge of the README names a workflow of the repository.'''
+    workflows = Path(__file__).parents[2] / '.github' / 'workflows'
+    named = set(re.findall(r'actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/([\w-]+\.yml)\?', README))
+    assert named == {'tests.yml', 'e2e-local-wikibase.yml', 'live-check.yml', 'docs.yml'}
+    assert all((workflows / name).exists() for name in named)
+    assert 'MaRDMO-Plugin%2Fbadges%2Fcoverage.json' in README
+
+
+ROOT = Path(__file__).parents[2]
+
+
+def questionnaire_series():
+    '''[tool.mardmo] questionnaire of pyproject.toml (a regular expression: no tomllib on Python 3.10).'''
+    match = re.search(r'^\[tool\.mardmo\][^\[]*?^questionnaire\s*=\s*"(\d+\.\d+)"',
+                      (ROOT / 'pyproject.toml').read_text(encoding='utf-8'), re.M | re.S)
+    assert match, '[tool.mardmo] questionnaire = "X.Y" is missing in pyproject.toml'
+    return match.group(1)
+
+
+def test_the_readme_names_the_questionnaire_series():
+    """The series of MaRDMO and of the questionnaire that work together (#294).
+
+    The MaRDMO series may be ahead of __version__, which is raised at the
+    release; the release checks that they agree (pypi-publish.yml).
+    """
+    questionnaire = questionnaire_series()
+    assert re.search(rf'MaRDMO \d+\.\d+\.x works with MaRDMO-Questionnaire {re.escape(questionnaire)}\.x',
+                     section('requirements'))
+    assert f'download its latest {questionnaire}.x release' in section('questionnaire')

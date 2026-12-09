@@ -1,14 +1,8 @@
-<h3 id="{{ anchor }}">Relations to {{ title }}</h3>
+{% load i18n mardmo_tags %}
+<h3 id="{{ anchor }}">{% blocktranslate trimmed %}Relations to {{ title }}{% endblocktranslate %}</h3>
 {% for models in relatants.values %}
-    {% if models == 'not found' %}
-        {{ relation }}: <strong class="mardmo-error">SELECTED {{ class }} NOT FOUND IN {{ class }} SECTION</strong> <br>
-    {% else %}
-        {{ relation }}: {{ models }} <br>
-    {% endif %}
+    {{ relation }}: {% relatant models %} <br>
 {% empty %}
-     {% if empty_msg == "True" %}
-        <strong class="mardmo-error">MISSING {{ class }}</strong>
-    {% else %}
-        <strong class="mardmo-empty">NOT DOCUMENTED</strong>
-    {% endif %}
+    {% if not values|has_marks:field %}<strong class="mardmo-empty">{% translate "NOT DOCUMENTED" %}</strong> <br>{% endif %}
 {% endfor %}
+{% marks values field %}

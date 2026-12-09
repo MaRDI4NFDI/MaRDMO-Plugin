@@ -1,11 +1,10 @@
-{% if id %}
-    {% if 'not found' in id %} 
-        <b>ID</b>: - <br><br>
-    {% elif 'mardi' in id %} 
-        <b>MaRDI Portal ID</b>: {{ id|cut:"mardi:"}} <br><br>
-    {% elif 'wikidata' in id %} 
-        <b>Wikidata ID</b>: {{ id|cut:"wikidata:"}} <br><br>
-    {% endif %}
+{% load i18n mardmo_tags %}
+{% if id|own_item or not id %}
+    <b>ID</b>: -{% marks values "ID" before=" " %} <br><br>
+{% elif 'mardi' in id %}
+    <b>{% translate "MaRDI Portal ID" %}</b>: {{ id|cut:"mardi:"}}{% marks values "ID" before=" " %} <br><br>
+{% elif 'wikidata' in id %}
+    <b>{% translate "Wikidata ID" %}</b>: {{ id|cut:"wikidata:"}}{% marks values "ID" before=" " %} <br><br>
 {% else %}
-    <strong class="mardmo-error">MISSING {{ class }} ID</strong> <br><br>
+    <b>ID</b>: {{ id }}{% marks values "ID" before=" " %} <br><br>
 {% endif %}

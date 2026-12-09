@@ -1,0 +1,481 @@
+'''The checks of the model catalogs (full and basics), on the shared :class:`~MaRDMO.export.checks.ChecksBase`.'''
+from django.utils.translation import gettext as _, gettext_noop as N_
+
+from .constants import (
+    data_properties_check,
+    SECTION_MAP as SECTION_MAP_MODEL,
+)
+from .catalog import CATALOG_MODEL, CATALOG_MODEL_BASICS
+from ..core.ids import is_own_item
+from ..export.checks import ChecksBase, without_page
+from ..export.problems import Problem
+from .symbols import ambiguous_message, unknown_message
+from ..core.patterns import QUDT_ID_STRICT_RE
+from ..components.tex_check import (
+    NOT_VERIFIED,
+    UNAVAILABLE,
+    check_formulas,
+    collect_formulas,
+    environment_hint,
+    verdict,
+)
+from ..components.validators import (
+    ELEMENT_SYMBOL_MESSAGES,
+    element_symbol_problems,
+    formula_comment_problem,
+    has_equivalence_sign,
+)
+
+
+class ModelChecks(ChecksBase):
+    '''Checks for Mathematical Model catalog entries.'''
+
+    section_map = SECTION_MAP_MODEL
+    page_sections = ('model', 'formulation', 'quantity', 'task', 'problem', 'field', 'publication')
+    long_text_sections = ('field', 'problem', 'model', 'formulation', 'quantity', 'task')
+
+    # -------------------------------------------------------------------------
+    # Model Documentation Checks
+    # -------------------------------------------------------------------------
+
+    def _check_formula_syntax(self, ivalue, section, page_name):
+        '''Append an error for every formula or symbol the portal's TeX checker rejects.
+
+        Uses the verdicts collected in :meth:`run`; formulas the checker
+        could not answer are not reported here: ``run`` sets
+        ``unreachable``, and the export waits until the checker answers.
+        '''
+        verdicts = getattr(self, '_tex_verdicts', {})
+        for number, tex in enumerate((ivalue.get('Formula') or {}).values(), start=1):
+            if comment := formula_comment_problem(tex):
+                self._invalid(section, page_name, _('Invalid Formula {number}: {problem}').format(number=number, problem=comment),
+                              'Formula', [tex])
+            problem = verdict(verdicts, tex)
+            if problem and problem not in NOT_VERIFIED:
+                hint = environment_hint(tex)
+                self._invalid(
+                    section, page_name,
+                    _('Invalid Formula {number}: rejected by the MaRDI Portal ({problem}), {hint}').format(
+                        number=number, problem=problem, hint=hint or _('see the preview for details')),
+                    'Formula', [tex])
+        for element in (ivalue.get('element') or {}).values():
+            symbol = element.get('symbol') if isinstance(element, dict) else None
+            if comment := formula_comment_problem(symbol):
+                self._invalid(section, page_name, _('Invalid Symbol "{symbol}": {problem}').format(symbol=symbol, problem=comment),
+                              'element', [symbol])
+            problem = verdict(verdicts, symbol)
+            if problem and problem not in NOT_VERIFIED:
+                self._invalid(
+                    section, page_name,
+                    _('Invalid Symbol "{symbol}": rejected by the MaRDI Portal ({problem})').format(
+                        symbol=symbol, problem=problem),
+                    'element', [symbol])
+
+    def _check_element_symbols(self, ivalue, section, page_name):
+        '''Append an error for every symbol that does not stand for exactly one quantity.
+
+        The symbol table belongs to the item (one formula or one quantity
+        definition) and is shared by all of its formula fields.
+        '''
+        reported = set()
+        for key, problem in element_symbol_problems(ivalue.get('element')).items():
+            symbol = ivalue['element'][key].get('symbol')
+            if (symbol, problem) in reported:
+                continue
+            reported.add((symbol, problem))
+            self._invalid(
+                section, page_name, _('Symbol "{symbol}" {problem}').format(symbol=symbol, problem=_(ELEMENT_SYMBOL_MESSAGES[problem])),
+                'element', [symbol])
+
+    def _check_symbol_uses(self, ivalue, section, page_name):
+        '''Report the symbols of the formula that its table lacks (#179).
+
+        A symbol that stands for different quantities in the documentation
+        needs a row here (a problem); letters that no table defines may be
+        quantities (a hint).  See :mod:`MaRDMO.model.symbols`.
+        '''
+        for symbol, tabs in (ivalue.get('SymbolsAmbiguous') or {}).items():
+            self._missing(section, page_name, ambiguous_message(symbol, tabs), 'element')
+        if ivalue.get('SymbolsUnknown'):
+            self.err.append(Problem(section, page_name, unknown_message(ivalue['SymbolsUnknown']), 'element',
+                                    hint=True))
+
+    def _check_assumptions(self, ivalue, page_name, relation, section, message):
+        '''Report the approximations of *relation* without assumption, and assumptions without page (#283).
+
+        An approximation needs the assumption under which it holds; for a
+        specialization it is optional (MaRDI4NFDI/MathModDB#15).  Both
+        catalogs; on a portal page per row (:meth:`_missing`).
+        '''
+        rows = ivalue.get(relation, {})
+        if missing := self._without_assumption(rows):
+            self._missing(section, page_name, message, relation, rows=missing)
+        if any(without_page((row.get('assumption') or {}).values()) for row in rows.values()):
+            self.err.append(self._error(section, page_name, _('Selected Formula not found in Section'), relation))
+
+    def properties(self, project, data, catalog):
+        '''Check for mutually exclusive (conflicting) data-property combinations.
+
+        Uses ``data_properties_check`` pairs to detect invalid co-occurrences
+        (e.g. *linear* and *nonlinear* both selected for the same entity).
+
+        Args:
+            project: RDMO project instance.
+            data:    Top-level answers dict.
+            catalog: Active catalog URI suffix.
+        '''
+        section_map = SECTION_MAP_MODEL
+
+        if catalog == CATALOG_MODEL_BASICS:
+            okeys = ('model', 'formulation', 'task')
+        elif catalog == CATALOG_MODEL:
+            okeys = ('model', 'formulation', 'quantity', 'task')
+        else:
+            return
+
+        for okey, ovalue in data.items():
+            if okey not in okeys:
+                continue
+            for ikey, ivalue in ovalue.items():
+                page_name = self._page(okey, ikey, ivalue)
+                if not ivalue.get('Properties'):
+                    continue
+                properties = ivalue['Properties'].values()
+                for url in data_properties_check:
+                    if not self._pairs(self.mathmoddb, url[0], url[1]).issubset(properties):
+                        continue
+                    self.err.append(
+                        self._error(
+                            section = section_map[okey],
+                            page = page_name,
+                            message = _('Inconsistent Properties ({a} and {b})').format(
+                                a=_(self.mathmoddb.get(key=url[0])["label"]), b=_(self.mathmoddb.get(key=url[1])["label"])),
+                                      field   = 'Properties'
+                        )
+                    )
+
+    def model(self, project, data, catalog):
+        '''Check Mathematical Model documentation completeness and consistency.
+
+        Verifies that each model page has mandatory Research Problem and Task
+        links, valid Formula relations, and the assumptions of its
+        approximations.
+
+        Args:
+            project: RDMO project instance.
+            data:    Top-level answers dict.
+            catalog: Active catalog URI suffix.
+        '''
+        for ikey, ivalue in data.get('model', {}).items():
+            page_name = self._page('model', ikey, ivalue)
+            self._check_static(
+                data       = ivalue,
+                page_name  = page_name,
+                relation   = 'RelationRP',
+                from_class = N_('Mathematical Model'),
+                to_class   = N_('Research Problem')
+            )
+            self._check_optional_static(
+                data       = ivalue,
+                page_name  = page_name,
+                relation   = 'RelationT',
+                from_class = N_('Mathematical Model'),
+                to_class   = N_('Computational Task')
+            )
+            self._check_flexible(
+                data       = ivalue,
+                page_name  = page_name,
+                relation   = 'RelationMM',
+                from_class = N_('Mathematical Model')
+            )
+            self._check_flexible(
+                data       = ivalue,
+                page_name  = page_name,
+                relation   = 'RelationMF',
+                from_class = N_('Mathematical Model'),
+                to_class   = N_('Formula'),
+                optional   = False
+            )
+            self._check_assumptions(ivalue, page_name, 'RelationMM', N_('Mathematical Model'),
+                                    _('Missing Assumption (Mathematical Model Approximation)'))
+
+    def task(self, project, data, catalog):
+        '''Check Computational Task documentation completeness and consistency.
+
+        Verifies that each task page has mandatory Formula links,
+        valid task–task relations, the assumptions of its approximations, and
+        (for the full catalog) Quantity links.
+
+        Args:
+            project: RDMO project instance.
+            data:    Top-level answers dict.
+            catalog: Active catalog URI suffix.
+        '''
+        for ikey, ivalue in data.get('task', {}).items():
+            page_name = self._page('task', ikey, ivalue)
+            self._check_flexible(
+                data       = ivalue,
+                page_name  = page_name,
+                relation   = 'RelationT',
+                from_class = N_('Computational Task')
+            )
+            self._check_flexible(
+                data       = ivalue,
+                page_name  = page_name,
+                relation   = 'RelationMF',
+                from_class = N_('Computational Task'),
+                to_class   = N_('Formula'),
+                optional   = False
+            )
+            self._check_assumptions(ivalue, page_name, 'RelationT', N_('Computational Task'),
+                                    _('Missing Assumption (Computational Task Approximation)'))
+
+            if catalog == CATALOG_MODEL_BASICS:
+                continue
+
+            self._check_flexible(
+                data       = ivalue,
+                page_name  = page_name,
+                relation   = 'RelationQQK',
+                from_class = N_('Computational Task'),
+                to_class   = N_('Quantity'),
+                optional   = False
+            )
+
+    def formulation(self, project, data, catalog):
+        '''Check Formula documentation completeness and consistency.
+
+        Verifies the assumptions of its approximations.  For the basics
+        catalog, flags missing references on user-defined entries.  For the
+        full catalog, also verifies the presence of a formula, and that every
+        element has a symbol and quantity.
+
+        Args:
+            project: RDMO project instance.
+            data:    Top-level answers dict.
+            catalog: Active catalog URI suffix.
+        '''
+        for ikey, ivalue in data.get('formulation', {}).items():
+            page_name = self._page('formulation', ikey, ivalue)
+            self._check_flexible(
+                data       = ivalue,
+                page_name  = page_name,
+                relation   = 'RelationMF',
+                from_class =N_('Formula')
+            )
+            self._check_assumptions(ivalue, page_name, 'RelationMF', N_('Formula'),
+                                    _('Missing Assumption (Formula Approximation)'))
+
+            if catalog == CATALOG_MODEL_BASICS:
+                if is_own_item(ivalue.get('ID')) and not ivalue.get('reference'):
+                    self._missing(N_('Formula'), page_name, _('Missing Reference'), 'reference')
+                continue
+
+            if not ivalue.get('Formula'):
+                self._missing(N_('Formula'), page_name, _('Missing Formula Formula'), 'Formula')
+            self._check_formula_syntax(ivalue, N_('Formula'), page_name)
+
+            if not ivalue.get('element'):
+                self._missing(N_('Formula'), page_name, _('Missing Formula Element Information'), 'element')
+            else:
+                if rows := self._elements_without(ivalue['element'], 'symbol'):
+                    self._missing(N_('Formula'), page_name, _('Missing Formula Symbol'), 'element', rows=rows)
+                if rows := self._elements_without(ivalue['element'], 'quantity'):
+                    self._missing(N_('Formula'), page_name, _('Missing Formula Quantity'), 'element', rows=rows)
+                self._check_element_symbols(ivalue, N_('Formula'), page_name)
+            self._check_symbol_uses(ivalue, N_('Formula'), page_name)
+
+    def quantity(self, project, data, catalog):
+        '''Check Quantity [Kind] documentation completeness and consistency.
+
+        Skipped entirely for the basics catalog.  Validates the Quantity/QuantityKind
+        class selection, QUDT reference ID presence, formula ``\\equiv`` sign, formula
+        element completeness, and relation blocks for Quantity and QuantityKind pages.
+
+        Args:
+            project: RDMO project instance.
+            data:    Top-level answers dict.
+            catalog: Active catalog URI suffix.
+        '''
+        if catalog == CATALOG_MODEL_BASICS:
+            return
+        for ikey, ivalue in data.get('quantity', {}).items():
+            page_name = self._page('quantity', ikey, ivalue)
+            if not ivalue.get('QorQK'):
+                self._missing(N_('Quantity [Kind]'), page_name, _('Missing Quantity [Kind] Class'), 'QorQK')
+
+            if ivalue.get('reference'):
+                ref = ivalue['reference']
+                if ref.get(0) and not ref[0][1]:
+                    self._incomplete(N_('Quantity [Kind]'), page_name, _('QUDT Quantity Kind ID selected, but no ID provided!'), 'reference')
+                elif ref.get(0) and ref[0][1] and not QUDT_ID_STRICT_RE.match(ref[0][1]):
+                    self._invalid(N_('Quantity [Kind]'), page_name,
+                              _('Invalid QUDT Quantity Kind ID format: "{value}"').format(value=ref[0][1]),
+                              'reference', [ref[0][1]])
+                if ref.get(1) and not ref[1][1]:
+                    self._incomplete(N_('Quantity [Kind]'), page_name, _('QUDT Constant ID selected, but no ID provided!'), 'reference')
+                elif ref.get(1) and ref[1][1] and not QUDT_ID_STRICT_RE.match(ref[1][1]):
+                    self._invalid(N_('Quantity [Kind]'), page_name,
+                              _('Invalid QUDT Constant ID format: "{value}"').format(value=ref[1][1]),
+                              'reference', [ref[1][1]])
+                if ivalue.get('QorQK') == self.mathmoddb.get(key='Quantity')["label"] and ref.get(0):
+                    self._invalid(N_('Quantity [Kind]'), page_name,
+                              _('QUDT Quantity Kind ID limited to Quantity Kinds!'),
+                              'reference', [ref[0][1]])
+                if (
+                    ivalue.get('QorQK') == self.mathmoddb.get(key='QuantityKind')["label"]
+                    and ref.get(1)
+                ):
+                    self._invalid(N_('Quantity [Kind]'), page_name,
+                              _('QUDT Constant ID limited to Quantities!'),
+                              'reference', [ref[1][1]])
+
+            if ivalue.get('Formula'):
+                self._check_formula_syntax(ivalue, N_('Quantity [Kind]'), page_name)
+                for formula in ivalue['Formula'].values():
+                    if not has_equivalence_sign(formula):
+                        self._invalid(N_('Quantity [Kind]'), page_name,
+                              _(r'Inconsistent Quantity Definition (missing \equiv)'),
+                              'Formula', [formula])
+                if not ivalue.get('element'):
+                    self._missing(N_('Quantity [Kind]'), page_name, _('Missing Quantity Definition Element Information'), 'element')
+                else:
+                    if rows := self._elements_without(ivalue['element'], 'symbol'):
+                        self._missing(N_('Quantity [Kind]'), page_name, _('Missing Quantity Definition Symbol'),
+                                      'element', rows=rows)
+                    if rows := self._elements_without(ivalue['element'], 'quantity'):
+                        self._missing(N_('Quantity [Kind]'), page_name, _('Missing Quantity Definition Quantity'),
+                                      'element', rows=rows)
+                    self._check_element_symbols(ivalue, N_('Quantity [Kind]'), page_name)
+                self._check_symbol_uses(ivalue, N_('Quantity [Kind]'), page_name)
+
+            if ivalue.get('QorQK') == self.mathmoddb.get(key='Quantity')["label"]:
+                self._check_flexible(
+                    data       = ivalue,
+                    page_name  = page_name,
+                    relation   = 'RelationQQ',
+                    from_class = N_('Quantity')
+                )
+                self._check_assumptions(ivalue, page_name, 'RelationQQ', N_('Quantity [Kind]'),
+                                        _('Missing Assumption (Quantity Approximation)'))
+                self._check_flexible(
+                    data       = ivalue,
+                    page_name  = page_name,
+                    relation   = 'RelationQQK',
+                    from_class = N_('Quantity')
+                )
+            elif ivalue.get('QorQK') == self.mathmoddb.get(key='QuantityKind')["label"]:
+                self._check_flexible(
+                    data       = ivalue,
+                    page_name  = page_name,
+                    relation   = 'RelationQKQK',
+                    from_class = N_('Quantity')
+                )
+                self._check_flexible(
+                    data       = ivalue,
+                    page_name  = page_name,
+                    relation   = 'RelationQKQ',
+                    from_class = N_('Quantity')
+                )
+
+    def model_problem(self, project, data, catalog):
+        '''Check Research Problem documentation completeness.
+
+        Verifies that each problem page has valid Research Problem relations and,
+        for the full catalog, a mandatory Academic Discipline link.
+
+        Args:
+            project: RDMO project instance.
+            data:    Top-level answers dict.
+            catalog: Active catalog URI suffix.
+        '''
+        for ikey, ivalue in data.get('problem', {}).items():
+            page_name = self._page('problem', ikey, ivalue)
+            self._check_flexible(
+                data       = ivalue,
+                page_name  = page_name,
+                relation   = 'RelationRP',
+                from_class = N_('Research Problem')
+            )
+            if catalog == CATALOG_MODEL_BASICS:
+                continue
+            self._check_static(
+                data       = ivalue,
+                page_name  = page_name,
+                relation   = 'RelationRF',
+                from_class = N_('Research Problem'),
+                to_class   = N_('Academic Discipline')
+            )
+
+    def field(self, project, data, catalog):
+        '''Check Academic Discipline relation completeness.
+
+        Skipped for the basics catalog.  Verifies that each discipline page
+        has valid Academic Discipline–to–discipline relations.
+
+        Args:
+            project: RDMO project instance.
+            data:    Top-level answers dict.
+            catalog: Active catalog URI suffix.
+        '''
+        if catalog == CATALOG_MODEL_BASICS:
+            return
+        for ikey, ivalue in data.get('field', {}).items():
+            page_name = self._page('field', ikey, ivalue)
+            self._check_flexible(
+                data       = ivalue,
+                page_name  = page_name,
+                relation   = 'RelationRF',
+                from_class = N_('Academic Discipline')
+            )
+
+    # -------------------------------------------------------------------------
+    # Run method
+    # -------------------------------------------------------------------------
+
+    def run(self, project, data, catalog):
+        '''Run all model-catalog checks and return the collected error list.
+
+        Executes, in order: ID/Name/Description, single-line text, data properties, model, task,
+        formulation, quantity, research problem, academic discipline, and
+        publication checks.
+
+        Args:
+            project: RDMO project instance.
+            data:    Top-level answers dict.
+            catalog: Active catalog URI suffix.
+
+        Returns:
+            Sorted list of :class:`~MaRDMO.export.problems.Problem`, empty when
+            all checks pass.
+        '''
+        self._start(project, data)
+        # Portal verdicts for all formulas and symbols (only the full catalog has them)
+        self._tex_verdicts = (
+            check_formulas(collect_formulas(data)) if catalog == CATALOG_MODEL else {}
+        )
+        if UNAVAILABLE in self._tex_verdicts.values():
+            self.unreachable = _('The TeX check of the MaRDI Portal did not answer for some formulas.')
+        self.id_name_description(project, data, catalog)
+        self.single_line_text(project, data, catalog)
+        self.properties(project, data, catalog)
+        self.model(project, data, catalog)
+        self.task(project, data, catalog)
+        self.formulation(project, data, catalog)
+        self.quantity(project, data, catalog)
+        self.model_problem(project, data, catalog)
+        self.field(project, data, catalog)
+        self.publication(project, data, catalog)
+        return self._finalise()
+
+    def _publication_relations(self, ivalue, page_name):
+        '''Check the relations of the publication *ivalue* (page *page_name*) the model catalog requires.'''
+        # Model mode: mandatory link to a model entity
+        self._check_flexible(
+            data       = ivalue,
+            page_name  = page_name,
+            relation   = 'RelationP',
+            from_class = N_('Publication'),
+            to_class   = N_('Mathematical Model Entity'),
+            optional   = False
+        )

@@ -1,4 +1,4 @@
-# Part 5 of 6 of the MaRDI query task-basics_mardi.sparql (see README.md).
+# Part 5 of 7 of the MaRDI query task-basics_mardi.sparql (see README.md).
 SELECT
 ?id
 (GROUP_CONCAT(DISTINCT CONCAT(?conit, " || ", ?conitl, " || ", ?conitd, " || "); SEPARATOR=" <|> ") AS ?contained_in_task)
@@ -21,13 +21,15 @@ WHERE {{
             ?conitraw rdfs:label ?conitlraw.
             FILTER (lang(?conitlraw) = 'en')
         }}
-        BIND(COALESCE(?conitlraw, "No Label Provided!") AS ?conitl)
+        OPTIONAL {{ ?conitraw rdfs:label ?conitlraw_mul . FILTER (lang(?conitlraw_mul) = 'mul') }}
+        BIND(COALESCE(?conitlraw, ?conitlraw_mul, "No Label Provided!") AS ?conitl)
         
         OPTIONAL {{
             ?conitraw schema:description ?conitdraw
             FILTER (lang(?conitdraw) = 'en')
         }}
-        BIND(COALESCE(?conitdraw, "No Description Provided!") AS ?conitd)
+        OPTIONAL {{ ?conitraw schema:description ?conitdraw_mul . FILTER (lang(?conitdraw_mul) = 'mul') }}
+        BIND(COALESCE(?conitdraw, ?conitdraw_mul, "No Description Provided!") AS ?conitd)
     }}
 
     OPTIONAL {{
@@ -40,13 +42,15 @@ WHERE {{
             ?dbtraw rdfs:label ?dbtlraw.
             FILTER (lang(?dbtlraw) = 'en')
         }}
-        BIND(COALESCE(?dbtlraw, "No Label Provided!") AS ?dbtl)
+        OPTIONAL {{ ?dbtraw rdfs:label ?dbtlraw_mul . FILTER (lang(?dbtlraw_mul) = 'mul') }}
+        BIND(COALESCE(?dbtlraw, ?dbtlraw_mul, "No Label Provided!") AS ?dbtl)
 
         OPTIONAL {{
             ?dbtraw schema:description ?dbtdraw
             FILTER (lang(?dbtdraw) = 'en')
         }}
-        BIND(COALESCE(?dbtdraw, "No Description Provided!") AS ?dbtd)
+        OPTIONAL {{ ?dbtraw schema:description ?dbtdraw_mul . FILTER (lang(?dbtdraw_mul) = 'mul') }}
+        BIND(COALESCE(?dbtdraw, ?dbtdraw_mul, "No Description Provided!") AS ?dbtd)
     }}
 
     OPTIONAL {{
@@ -59,13 +63,15 @@ WHERE {{
             ?dtraw rdfs:label ?dtlraw.
             FILTER (lang(?dtlraw) = 'en')
         }}
-        BIND(COALESCE(?dtlraw, "No Label Provided!") AS ?dtl)
+         OPTIONAL {{ ?dtraw rdfs:label ?dtlraw_mul . FILTER (lang(?dtlraw_mul) = 'mul') }}
+        BIND(COALESCE(?dtlraw, ?dtlraw_mul, "No Label Provided!") AS ?dtl)
 
         OPTIONAL {{
             ?dtraw schema:description ?dtdraw
             FILTER (lang(?dtdraw) = 'en')
         }}
-        BIND(COALESCE(?dtdraw, "No Description Provided!") AS ?dtd)
+        OPTIONAL {{ ?dtraw schema:description ?dtdraw_mul . FILTER (lang(?dtdraw_mul) = 'mul') }}
+        BIND(COALESCE(?dtdraw, ?dtdraw_mul, "No Description Provided!") AS ?dtd)
     }}
 
     OPTIONAL {{
@@ -78,13 +84,15 @@ WHERE {{
             ?lbtraw rdfs:label ?lbtlraw.
             FILTER (lang(?lbtlraw) = 'en')
         }}
-        BIND(COALESCE(?lbtlraw, "No Label Provided!") AS ?lbtl)
+        OPTIONAL {{ ?lbtraw rdfs:label ?lbtlraw_mul . FILTER (lang(?lbtlraw_mul) = 'mul') }}
+        BIND(COALESCE(?lbtlraw, ?lbtlraw_mul, "No Label Provided!") AS ?lbtl)
 
         OPTIONAL {{
             ?lbtraw schema:description ?lbtdraw
             FILTER (lang(?lbtdraw) = 'en')
         }}
-        BIND(COALESCE(?lbtdraw, "No Description Provided!") AS ?lbtd)
+        OPTIONAL {{ ?lbtraw schema:description ?lbtdraw_mul . FILTER (lang(?lbtdraw_mul) = 'mul') }}
+        BIND(COALESCE(?lbtdraw, ?lbtdraw_mul, "No Description Provided!") AS ?lbtd)
     }}
 }}
 GROUP BY ?id

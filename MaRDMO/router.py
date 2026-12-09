@@ -2,13 +2,18 @@
 
 On every ``value_created`` or ``value_updated`` signal the post-save router checks
 whether the project's catalog is a MaRDMO catalog and, if so, looks up the
-saved attribute URI in ``HANDLER_MAP`` to call the matching handler method.
+saved attribute URI in ``HANDLER_MAP`` to call the matching handler method; a
+page's saved name or description also goes to the answers that refer to its
+item (:func:`~MaRDMO.project.identity.sync_text`), and when a tab gets another item, the
+answers that referred to the old one follow it (:func:`~MaRDMO.project.identity.follow_tab`).  Only the interview sends these signals,
+so hydration and imports are not synced (their texts come with them).
 
 On every Django ``post_delete`` signal on ``Value`` the post-delete router does the
-same lookup in ``DELETE_HANDLER_MAP``.  Using ``post_delete`` (rather than RDMO's
-custom ``value_deleted``) ensures the handler fires for both individual REST
-deletions and set deletions via RDMO's ``delete_set``, which calls
-``value.delete()`` directly.
+same lookup in ``DELETE_HANDLER_MAP``; a deleted page's ID answer also removes
+the answers that refer to its item (:func:`~MaRDMO.project.identity.remove_references`).
+Using ``post_delete`` (rather than RDMO's custom ``value_deleted``) ensures the
+handler fires for both individual REST deletions and set deletions via RDMO's
+``delete_set``, which calls ``value.delete()`` directly.
 
 Both maps are assembled once at startup via
 :func:`~MaRDMO.builders.build_post_save_handler_set` and
@@ -21,6 +26,10 @@ the UI.  Saves from anywhere else (project import, management commands,
 MaRDMO's own writes) are not validated there; preview, checks and export
 check all values.  ``PRESAVE_VALIDATOR_MAP`` is assembled explicitly by
 :func:`~MaRDMO.builders.build_presave_validator_map`.
+
+Before an answer is saved, from anywhere, the pre-save router gives the item
+it holds a real ID (:func:`~MaRDMO.project.identity.assign_id`): "not found" (the option
+"new item") becomes ``user:<uuid>``.
 
 All maps are assembled once at startup.
 
@@ -40,15 +49,21 @@ from django.core.signals import request_finished, request_started
 from django.db.models.signals import post_delete, pre_save
 from django.dispatch import receiver
 from django.urls import Resolver404, resolve
-from rdmo.projects.models import Value
+from rdmo.projects.models import Project, Value
 from rdmo.projects.signals import value_created, value_updated
-from .constants import (
-    CATALOG_MODEL_NAME,
-    CATALOG_MODEL_BASICS_NAME,
-    CATALOG_ALGORITHM_NAME,
-    CATALOG_WORKFLOW_NAME,
+from .core.catalogs import catalog_of
+from .project.baseline import forget_page, recording
+from .core.tabs import tab_name
+from .project.writes import batched_writes, is_internal_write
+from .project.identity import (
+    assign_id,
+    follow_tab,
+    give_copies_their_ids,
+    id_attributes,
+    is_tab_id,
+    remove_references,
+    sync_text,
 )
-from .helpers import batched_writes, is_internal_write
 from .builders import (
     build_post_save_handler_set,
     build_post_delete_handler_set,
@@ -59,20 +74,11 @@ HANDLER_MAP           = build_post_save_handler_set()
 DELETE_HANDLER_MAP    = build_post_delete_handler_set()
 PRESAVE_VALIDATOR_MAP = build_presave_validator_map()
 
-_MARDMO_CATALOGS = (
-    CATALOG_MODEL_NAME,
-    CATALOG_MODEL_BASICS_NAME,
-    CATALOG_ALGORITHM_NAME,
-    CATALOG_WORKFLOW_NAME,
-)
-
 
 def _catalog_name(instance):
-    '''Return the short catalog slug for *instance*, or ``None`` if not a MaRDMO catalog.'''
-    catalog = getattr(instance.project, "catalog", None)
-    if not catalog or not str(catalog).endswith(_MARDMO_CATALOGS):
-        return None
-    return str(catalog).rsplit("/", maxsplit=1)[-1]
+    '''Return the name of *instance*'s catalog if it is a documenting MaRDMO catalog, else ``None``.'''
+    catalog = catalog_of(instance.project)
+    return catalog.name if catalog and catalog.documents else None
 
 
 # Path of the request handled in the current context, set by request_started
@@ -98,10 +104,57 @@ def _remember_request_path(sender, environ=None, scope=None, **kwargs):  # pylin
     _request_path.set(path)
 
 
+# RDMO's "Copy tab" and taking over a tab from another project
+_COPY_SET_VIEW = 'v1-projects:project-value-copy-set'
+
+
 @receiver(request_finished)
 def _forget_request_path(sender, **kwargs):  # pylint: disable=unused-argument
-    '''Clear the stored request path once the response is finished.'''
+    '''Clear the stored request path once the response is finished.
+
+    After RDMO copied a tab, the copies of own items first get IDs of their
+    own (:func:`~MaRDMO.project.identity.give_copies_their_ids`, #186): RDMO writes the
+    copy without signals, and this is the first moment MaRDMO can act.
+    '''
+    path = _request_path.get()
     _request_path.set(None)
+    if not path:
+        return
+    try:
+        match = resolve(path)
+    except Resolver404:
+        return
+    if match.view_name != _COPY_SET_VIEW:
+        return
+    project = Project.objects.filter(pk=match.kwargs.get('parent_lookup_project')).select_related('catalog').first()
+    if project is not None and getattr(catalog_of(project), 'documents', False):
+        give_copies_their_ids(project.pk)
+
+
+# RDMO's import of a project file, into a new project or an existing one
+_IMPORT_VIEWS = {'project_create_import', 'project_update_import'}
+
+
+def _view_name():
+    '''The name of the view of the current request, or ``None`` (no request, or not one of a view).'''
+    path = _request_path.get()
+    if not path:
+        return None
+    try:
+        return resolve(path).view_name
+    except Resolver404:
+        return None
+
+
+def _is_project_import():
+    '''Return ``True`` if the current request is RDMO importing a project file.
+
+    Its answers are saved as the file has them: a project made before 0.8.0
+    keeps "not found" as the ID of its own items, and the preview reports it
+    (export.checks.OLD_PROJECT) instead of the relations that new IDs would
+    break; a project of 0.8.0 has no "not found".
+    '''
+    return _view_name() in _IMPORT_VIEWS
 
 
 def _is_interview_save():
@@ -112,14 +165,7 @@ def _is_interview_save():
     preview, checks and export), so an old project with values that newer
     rules reject can still be imported.
     '''
-    path = _request_path.get()
-    if not path:
-        return False
-    try:
-        match = resolve(path)
-    except Resolver404:
-        return False
-    return match.view_name in _INTERVIEW_VALUE_VIEWS
+    return _view_name() in _INTERVIEW_VALUE_VIEWS
 
 
 def _is_snapshot_rollback(instance):
@@ -160,9 +206,21 @@ def mardmo_router_post_save(sender, instance, update_fields=None, **kwargs):  # 
     if not attr_uri:
         return
 
+    # Relations show the item's new name and description (the interview
+    # saves a cleared text too, so this also covers clearing)
+    if attr_uri.endswith(('/name', '/description')):
+        sync_text(instance)
+
+    # A tab is the item: its links follow when its item changes (#186); a page that
+    # now holds another item loses the baseline of the one before (#241)
+    if is_tab_id(instance):
+        follow_tab(instance)
+        forget_page(instance)
+
     handler = HANDLER_MAP.get(catalog_name, {}).get(attr_uri)
     if handler:
-        with batched_writes():
+        # The pages of portal items the handler fills get their baseline (#241)
+        with batched_writes(), recording():
             handler(instance)
 
 
@@ -193,6 +251,11 @@ def mardmo_router_post_delete(sender, instance, **kwargs):  # pylint: disable=un
     if not attr_uri:
         return
 
+    # A deleted page takes the answers that refer to its item along, and its baseline (#241)
+    if attr_uri in id_attributes():
+        remove_references(instance)
+        forget_page(instance, deleted=True)
+
     handler = DELETE_HANDLER_MAP.get(catalog_name, {}).get(attr_uri)
     if handler:
         with batched_writes():
@@ -201,14 +264,19 @@ def mardmo_router_post_delete(sender, instance, **kwargs):  # pylint: disable=un
 
 @receiver(pre_save, sender=Value)
 def mardmo_router_pre_save(sender, instance=None, **kwargs):  # pylint: disable=unused-argument
-    """Pre-save router: validate Value text before it is written to the database.
+    """Pre-save router: give items real IDs and validate Value text before it is written.
 
     Connected to Django's ``pre_save`` signal on ``Value``.
-    Only answers saved through the interview are validated; skips fixture
-    loads, snapshots, non-MaRDMO catalogs, attributes with no registered
-    validator, and every other save (see :func:`_is_interview_save`).  Calls
-    the matching validator from ``PRESAVE_VALIDATOR_MAP``, which raises
-    ``ValidationError`` to reject malformed input.
+    Every saved answer of a MaRDMO catalog that holds an item gets a real ID
+    (:func:`~MaRDMO.project.identity.assign_id`), from the interview and
+    MaRDMO's own writes, but not from RDMO's import of a project file (see
+    :func:`_is_project_import`); every tab gets its name
+    (:func:`~MaRDMO.core.tabs.tab_name`), whoever saves it.  Only answers saved through the interview are
+    validated; skips fixture loads, snapshots, non-MaRDMO catalogs,
+    attributes with no registered validator, and every other save (see
+    :func:`_is_interview_save`).  Calls the matching validator from
+    ``PRESAVE_VALIDATOR_MAP``, which raises ``ValidationError`` to reject
+    malformed input.
 
     Args:
         sender:   Signal sender class (``Value``).
@@ -216,8 +284,8 @@ def mardmo_router_pre_save(sender, instance=None, **kwargs):  # pylint: disable=
         **kwargs: Additional signal keyword arguments (includes ``raw`` for
                   fixture loads).
     """
-    # Fixture loads and MaRDMO's own writes are not validated (see below)
-    if kwargs.get('raw') or is_internal_write():
+    # Fixture loads are written as they are
+    if kwargs.get('raw'):
         return
 
     # Snapshot copies and rollbacks restore values that were valid when saved
@@ -230,6 +298,17 @@ def mardmo_router_pre_save(sender, instance=None, **kwargs):  # pylint: disable=
 
     attr_uri = getattr(instance.attribute, 'uri', None)
     if not attr_uri:
+        return
+
+    if not _is_project_import():
+        assign_id(instance)
+    # A tab is called by its section's prefix and its number, whoever saves it (core.tabs)
+    name = tab_name(catalog_name, attr_uri, instance.set_prefix, instance.set_index)
+    if name:
+        instance.text = name
+
+    # MaRDMO's own writes are not validated (see below)
+    if is_internal_write():
         return
 
     validator = PRESAVE_VALIDATOR_MAP.get(catalog_name, {}).get(attr_uri)

@@ -1,25 +1,25 @@
 # Checks
 
+## Pipeline
+
+::: MaRDMO.export.pipeline
+
+## Problems
+
+::: MaRDMO.export.problems
+
 ## Base
 
-::: MaRDMO.checks.base
+::: MaRDMO.export.checks
 
 ## Algorithm
 
-::: MaRDMO.checks.algorithm
+::: MaRDMO.algorithm.checks
 
 ## Model
 
-::: MaRDMO.checks.model
+::: MaRDMO.model.checks
 
 ## Workflow
 
-::: MaRDMO.checks.workflow
-
-## TeX Check
-
-::: MaRDMO.tex_check
-
-## Patterns
-
-::: MaRDMO.patterns
+::: MaRDMO.workflow.checks

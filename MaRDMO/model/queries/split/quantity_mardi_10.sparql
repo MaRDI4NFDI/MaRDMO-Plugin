@@ -1,0 +1,152 @@
+# Part 10 of 10 of the MaRDI query quantity_mardi.sparql (see README.md).
+SELECT
+?id
+(GROUP_CONCAT(DISTINCT CONCAT(?abq, " || ", ?abql, " || ", ?abqd, " || ", ?abqc, " || ", ?abqq); SEPARATOR=" <|> ") AS ?approximated_by)
+(GROUP_CONCAT(DISTINCT CONCAT(?aq, " || ", ?aql, " || ", ?aqd, " || ", ?aqc, " || ", ?aqq); SEPARATOR=" <|> ") AS ?approximates)
+
+WHERE {{
+
+    VALUES ?id {{{0}}}
+
+    OPTIONAL {{   
+
+        OPTIONAL {{
+                                                          
+            {{
+                SELECT ?statement12 (GROUP_CONCAT(DISTINCT ?abqq_entry; separator=" <<||>> ") AS ?abqq)
+                WHERE {{
+                    VALUES ?id {{{0}}}
+                    ?id p:{approximated by} ?statement12.
+
+                    OPTIONAL {{
+                        ?statement12 pq:{assumes} ?qua12raw.
+                        BIND(CONCAT("mardi:", STRAFTER(STR(?qua12raw), STR(wd:))) AS ?qua12)
+                                                             
+                        OPTIONAL {{
+                            ?qua12raw rdfs:label ?abqqlraw.
+                            FILTER (lang(?abqqlraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua12raw rdfs:label ?abqqlraw_mul . FILTER (lang(?abqqlraw_mul) = 'mul') }}
+                        BIND(COALESCE(?abqqlraw, ?abqqlraw_mul, "No Label Provided!") AS ?abqql)
+
+                        OPTIONAL {{
+                            ?qua12raw schema:description ?abqqdraw.
+                            FILTER (lang(?abqqdraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua12raw schema:description ?abqqdraw_mul . FILTER (lang(?abqqdraw_mul) = 'mul') }}
+                        BIND(COALESCE(?abqqdraw, ?abqqdraw_mul, "No Description Provided!") AS ?abqqd)
+                    }}
+
+                    BIND(COALESCE(?qua12, "") AS ?qua12_final)
+                    BIND(COALESCE(?abqql, "") AS ?abqql_final)
+                    BIND(COALESCE(?abqqd, "") AS ?abqqd_final)
+                    
+                    BIND(IF((?qua12_final = "" && ?abqql_final = "" && ?abqqd_final = ""),"",CONCAT(?qua12_final, " || ", ?abqql_final, " || ", ?abqqd_final)) AS ?abqq_entry)
+                                                             
+                }}
+                GROUP BY ?statement12
+            }}
+        }}
+                                                        
+        ?id p:{approximated by} ?statement12.
+        ?statement12 ps:{approximated by} ?abqraw.                                    
+        BIND(CONCAT("mardi:", STRAFTER(STR(?abqraw), STR(wd:))) AS ?abq)
+                                                          
+        {{
+            ?abqraw wdt:{instance of} wd:{quantity}.
+            BIND("Quantity" AS ?abqc)
+        }}
+        UNION
+        {{
+            ?abqraw wdt:{instance of} wd:{kind of quantity}.
+            BIND("QuantityKind" AS ?abqc)
+        }}
+
+        OPTIONAL {{
+            ?abqraw rdfs:label ?abqlraw
+            FILTER (lang(?abqlraw) = 'en')
+        }}
+        OPTIONAL {{ ?abqraw rdfs:label ?abqlraw_mul . FILTER (lang(?abqlraw_mul) = 'mul') }}
+        BIND(COALESCE(?abqlraw, ?abqlraw_mul, "No Label Provided!") AS ?abql)
+
+        OPTIONAL {{
+            ?abqraw schema:description ?abqdraw
+            FILTER (lang(?abqdraw) = 'en')
+        }}
+        OPTIONAL {{ ?abqraw schema:description ?abqdraw_mul . FILTER (lang(?abqdraw_mul) = 'mul') }}
+        BIND(COALESCE(?abqdraw, ?abqdraw_mul, "No Description Provided!") AS ?abqd)
+                                                  
+    }}
+
+    OPTIONAL {{   
+                                                    
+        OPTIONAL {{
+                                                          
+            {{
+                SELECT ?statement13 (GROUP_CONCAT(DISTINCT ?aqq_entry; separator=" <<||>> ") AS ?aqq)
+                WHERE {{
+                    VALUES ?id {{{0}}}
+                    ?aqraw wdt:{approximated by} ?id.
+                    ?aqraw p:{approximated by} ?statement13.
+                                                          
+                    OPTIONAL {{
+                        ?statement13 pq:{assumes} ?qua13raw.
+                        BIND(CONCAT("mardi:", STRAFTER(STR(?qua13raw), STR(wd:))) AS ?qua13)
+                                                             
+                        OPTIONAL {{
+                            ?qua13raw rdfs:label ?aqqlraw.
+                            FILTER (lang(?aqqlraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua13raw rdfs:label ?aqqlraw_mul . FILTER (lang(?aqqlraw_mul) = 'mul') }}
+                        BIND(COALESCE(?aqqlraw, ?aqqlraw_mul, "No Label Provided!") AS ?aqql)
+
+                        OPTIONAL {{
+                            ?qua13raw schema:description ?aqqdraw.
+                            FILTER (lang(?aqqdraw) = "en")
+                        }}
+                        OPTIONAL {{ ?qua13raw schema:description ?aqqdraw_mul . FILTER (lang(?aqqdraw_mul) = 'mul') }}
+                        BIND(COALESCE(?aqqdraw, ?aqqdraw_mul, "No Description Provided!") AS ?aqqd)                                   
+                    }}
+
+                    BIND(COALESCE(?qua13, "") AS ?qua13_final)
+                    BIND(COALESCE(?aqql, "") AS ?aqql_final)
+                    BIND(COALESCE(?aqqd, "") AS ?aqqd_final)
+                    
+                    BIND(IF((?qua13_final = "" && ?aqql_final = "" && ?aqqd_final = ""),"",CONCAT(?qua13_final, " || ", ?aqql_final, " || ", ?aqqd_final)) AS ?aqq_entry)
+                                                             
+                }}
+                GROUP BY ?statement13
+            }}
+        }}
+                                                        
+        ?aqraw p:{approximated by} ?statement13.
+        ?statement13 ps:{approximated by} ?id.
+        BIND(CONCAT("mardi:", STRAFTER(STR(?aqraw), STR(wd:))) AS ?aq)
+                                                          
+        {{
+            ?aqraw wdt:{instance of} wd:{quantity}.
+            BIND("Quantity" AS ?aqc)
+        }}
+        UNION
+        {{
+            ?aqraw wdt:{instance of} wd:{kind of quantity}.
+            BIND("QuantityKind" AS ?aqc)
+        }}
+
+        OPTIONAL {{
+            ?aqraw rdfs:label ?aqlraw
+            FILTER (lang(?aqlraw) = 'en')
+        }}
+        OPTIONAL {{ ?aqraw rdfs:label ?aqlraw_mul . FILTER (lang(?aqlraw_mul) = 'mul') }}
+        BIND(COALESCE(?aqlraw, ?aqlraw_mul, "No Label Provided!") AS ?aql)
+
+        OPTIONAL {{
+            ?aqraw schema:description ?aqdraw
+            FILTER (lang(?aqdraw) = 'en')
+        }}
+        OPTIONAL {{ ?aqraw schema:description ?aqdraw_mul . FILTER (lang(?aqdraw_mul) = 'mul') }}
+        BIND(COALESCE(?aqdraw, ?aqdraw_mul, "No Description Provided!") AS ?aqd)
+
+    }}
+}}
+GROUP BY ?id

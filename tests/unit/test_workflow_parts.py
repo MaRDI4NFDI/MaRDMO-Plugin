@@ -7,37 +7,22 @@ and without a message.
 import pytest
 from django.template.loader import render_to_string
 
-import MaRDMO.checks.workflow as workflow_checks
-from MaRDMO.checks import Checks
+from MaRDMO.workflow.checks import WorkflowChecks
+from MaRDMO.export.problems import attach
 from MaRDMO.workflow.worker import PrepareWorkflow
+from tests.support.html import elements, text
 
 SOFTWARE = {'ID': 'mardi:Q1', 'Name': 'solver', 'Description': 'a solver'}
 
 
-class Page:
-    text = 'HW1'
-
-
-class Values:
-    def filter(self, **kwargs):
-        return self
-
-    def get(self, **kwargs):
-        return Page()
-
-
-class Project:
-    values = Values()
-
-
 @pytest.fixture
-def checks(monkeypatch):
-    monkeypatch.setattr(workflow_checks.Attribute.objects, 'get', lambda **kwargs: None)
-    return Checks()
+def checks():
+    return WorkflowChecks()
 
 
 def hardware(cpu=None):
-    answers = {'hardware': {0: {'ID': 'not found', 'Name': 'machine', 'Description': 'a machine', 'nodes': '1',
+    answers = {'hardware': {0: {'ID': 'user:machine', 'Name': 'machine', 'Description': 'a machine', 'nodes': '1',
+                                'Tab': 'HW1',
                                 'number-of-cpu': {0: '2'}, 'cores': {0: '8'}}}}
     if cpu:
         answers['hardware'][0]['cpu'] = {0: cpu}
@@ -45,19 +30,21 @@ def hardware(cpu=None):
 
 
 def test_cpu_entry_without_model_is_reported(checks):
-    checks.hardware(Project(), hardware())
+    checks.hardware(None, hardware())
     assert ['Missing CPU Model' in str(e) for e in checks.err] == [True]
 
 
 def test_cpu_entry_with_model_passes(checks):
-    checks.hardware(Project(), hardware({'ID': 'not found', 'Name': 'CPU X', 'Description': 'a CPU'}))
+    checks.hardware(None, hardware({'ID': 'user:cpu', 'Name': 'CPU X', 'Description': 'a CPU'}))
     assert checks.err == []
 
 
-def test_preview_shows_the_missing_cpu_model():
+def test_preview_shows_the_missing_cpu_model(checks):
     answers = hardware()
-    html = render_to_string('MaRDMO/workflowTemplate.html', {'answers': answers, 'option': {}})
-    assert 'MISSING CPU MODEL' in html
+    checks.hardware(None, answers)
+    attach(answers, checks.err)
+    html = render_to_string('MaRDMO/preview_workflow.html', {'answers': answers, 'option': {}})
+    assert 'Missing CPU Model' in [text(mark) for mark in elements(html, tag='strong', cls='mardmo-error')]
 
 
 @pytest.mark.parametrize('parameter, pairs', [
@@ -66,7 +53,7 @@ def test_preview_shows_the_missing_cpu_model():
 ])
 def test_block_with_only_parameters_is_a_usage(parameter, pairs):
     '''The parameter of block 1 belongs to no algorithm (method): the block is shown and checked.'''
-    answers = {'processstep': {0: {'ID': 'not found', 'Name': 'step', 'Description': 'a step',
+    answers = {'processstep': {0: {'ID': 'user:step', 'Name': 'step', 'Description': 'a step',
                                    'RelationA': {'0|0': SOFTWARE}, 'RelationS': {0: SOFTWARE},
                                    parameter: {1: {0: 'tolerance = 0.1'}}}}}
     blocks = PrepareWorkflow().preview(answers)['processstep'][0][pairs]

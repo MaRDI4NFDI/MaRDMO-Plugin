@@ -1,11 +1,19 @@
 SELECT
 ?id
 (REPLACE(STR(?id), "http://www.wikidata.org/entity/", "wikidata:") AS ?qid)
+(SAMPLE(COALESCE(?itemLabelEn, ?itemLabelMul)) AS ?item_label)
+(SAMPLE(COALESCE(?itemDescriptionEn, ?itemDescriptionMul)) AS ?item_description)
 (GROUP_CONCAT(DISTINCT CONCAT(?bench, " || ", ?benchl, " || ", ?benchd); separator=" <|> ") AS ?manifests)
 
 WHERE {{
 
     VALUES ?id {{{0}}}
+
+    # The item's own label and description, in English, else "mul" (#229)
+    OPTIONAL {{ ?id rdfs:label ?itemLabelEn . FILTER(LANG(?itemLabelEn) = "en") }}
+    OPTIONAL {{ ?id rdfs:label ?itemLabelMul . FILTER(LANG(?itemLabelMul) = "mul") }}
+    OPTIONAL {{ ?id schema:description ?itemDescriptionEn . FILTER(LANG(?itemDescriptionEn) = "en") }}
+    OPTIONAL {{ ?id schema:description ?itemDescriptionMul . FILTER(LANG(?itemDescriptionMul) = "mul") }}
 
     OPTIONAL {{
         ?benchraw wdt:P1557 ?id.
@@ -13,11 +21,12 @@ WHERE {{
 
         ?benchraw wdt:P31 wd:Q816747.
 
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?benchraw rdfs:label ?benchlraw .
-            ?benchraw schema:description ?benchdraw .
-        }}
+        OPTIONAL {{ ?benchraw rdfs:label ?benchlraw_en . FILTER(LANG(?benchlraw_en) = "en") }}
+        OPTIONAL {{ ?benchraw rdfs:label ?benchlraw_mul . FILTER(LANG(?benchlraw_mul) = "mul") }}
+        BIND(COALESCE(?benchlraw_en, ?benchlraw_mul, STRAFTER(STR(?benchraw), "http://www.wikidata.org/entity/")) AS ?benchlraw)
+        OPTIONAL {{ ?benchraw schema:description ?benchdraw_en . FILTER(LANG(?benchdraw_en) = "en") }}
+        OPTIONAL {{ ?benchraw schema:description ?benchdraw_mul . FILTER(LANG(?benchdraw_mul) = "mul") }}
+        BIND(COALESCE(?benchdraw_en, ?benchdraw_mul) AS ?benchdraw)
 
         BIND(COALESCE(?benchlraw, "No Label Provided!") AS ?benchl)
         BIND(COALESCE(?benchdraw, "No Description Provided!") AS ?benchd)

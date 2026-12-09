@@ -1,12 +1,15 @@
 '''The option set providers search as recorded in tests/data/providers.json.
 
 The file was recorded from the 61 classes of MaRDMO 0.6 (one per provider
-key) before they became MaRDMOProvider with the table in MaRDMO.optionsets:
+key) before they became MaRDMOProvider with the table in MaRDMO.core.searches:
 item class, sources, "not found", the user's own items, creation and
 refresh.  Since then providers of programming languages and software search
 from the first character (C, R), all others from three (six workflow
 providers searched from one before); the provider "Instrument", used by no
-option set, was removed.
+option set, was removed.  The providers of related quantities and related
+quantity kinds offer only the user's own quantities of their class
+(answer_class).  Publications are selected by their identifier (#158): a
+text without its prefix searches nothing (``tests/db/test_publication_dropdown.py``).
 '''
 import json
 import os
@@ -16,8 +19,9 @@ from pathlib import Path
 
 import pytest
 
-from MaRDMO.optionsets import OPTIONSET_PROVIDERS, PROVIDERS
-from tests.provider_calls import record
+from MaRDMO.optionsets import OPTIONSET_PROVIDERS
+from MaRDMO.core.searches import PROVIDERS
+from tests.support.provider_calls import record
 
 GOLDEN = json.loads((Path(__file__).parents[1] / 'data' / 'providers.json').read_text(encoding='utf-8'))
 
@@ -54,3 +58,18 @@ def test_settings_can_import_the_list_before_django_starts():
                             cwd=Path(__file__).parents[2])
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == str(len(GOLDEN))
+
+
+@pytest.mark.parametrize('stored, searched', [
+    ('doi:10.1000/x [project]', 'doi:10.1000/x'),
+    ('Euler method (numerical method) [mardi]', 'Euler method (numerical method)'),
+    ('doi:10.1000/x', 'doi:10.1000/x'),
+])
+def test_a_filled_dropdown_searches_its_text_without_the_source_tag(monkeypatch, stored, searched):
+    '''RDMO searches the stored text when a filled dropdown is opened (#226).'''
+    import MaRDMO.providers as providers  # noqa: PLC0415
+    seen = []
+    monkeypatch.setattr(providers, 'publication_options', lambda search: seen.append(search) or [])
+    key = next(key for key, search in PROVIDERS.items() if search.by_identifier)
+    providers.MaRDMOProvider(key, key, 'MaRDMO.providers.MaRDMOProvider').get_options(None, search=stored)
+    assert seen == [searched]

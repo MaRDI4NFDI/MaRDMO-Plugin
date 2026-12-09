@@ -12,12 +12,15 @@ Provides:
 - Module-level constants built from the above (``RELATIONS``, ``URI_PREFIX_MAP``, etc.)
 '''
 
-from ..constants import ALGORITHM_PROPS, BASE_URI, SECTION_MAP_BASE
-from ..getters import get_mathalgodb, get_properties, get_questions
-from ..publication.constants import get_publication_relations
+from django.utils.translation import gettext_noop as N_
+
+from ..core.constants import ALGORITHM_PROPS, BASE_URI, SECTION_MAP_BASE
+from ..core.properties import get_mathalgodb
+from ..core.config import get_properties, get_questions
+from ..components.publication.constants import get_publication_relations
 
 #Dictionary for internal / external section names
-SECTION_MAP = {**SECTION_MAP_BASE, 'problem': 'Algorithmic Task'}
+SECTION_MAP = {**SECTION_MAP_BASE, 'problem': N_('Algorithmic Task')}
 
 # Dictionary with list of property names
 PROPS = {
@@ -28,21 +31,13 @@ PROPS = {
 
 # Same order as the options in the questionnaire: the list position is
 # used as collection_index when imported references are stored
-software_reference_ids = [
-    'DOI',
-    'SWMATH',
-    'DESCRIPTION_URL',
-    'SOURCECODE_URL',
-]
-
-# Same order as the options in the questionnaire: the list position is
-# used as collection_index when imported references are stored
 benchmark_reference_ids = [
     'DOI',
     'MORWIKI',
     'DESCRIPTION_URL',
     'SOURCECODE_URL',
 ]
+
 
 # Relations
 def get_relations():
@@ -105,6 +100,7 @@ def get_relations():
     }
     return relations
 
+
 # URI PREFIX Map
 def get_uri_prefix_map():
     '''Build the attribute-URI → section config mapping for the Algorithm Documentation.
@@ -146,6 +142,7 @@ def get_uri_prefix_map():
     }
     return uri_prefix_map
 
+
 # Parameter for Entity relations
 preview_relations = [
     {
@@ -154,7 +151,6 @@ preview_relations = [
         "relation": None,
         "old_name": "PRelatant",
         "new_name": "RelationP",
-        "encryption": "AT"
     },
     {
         "from_idx": "algorithm",
@@ -162,7 +158,6 @@ preview_relations = [
         "relation": None,
         "old_name": "SRelatant",
         "new_name": "RelationS",
-        "encryption": "S"
     },
     {
         "from_idx": "algorithm",
@@ -170,7 +165,6 @@ preview_relations = [
         "relation": "IntraClassRelation",
         "old_name": "IntraClassElement",
         "new_name": "RelationA",
-        "encryption": "A"
     },
     {
         "from_idx": "problem",
@@ -178,7 +172,6 @@ preview_relations = [
         "relation": None,
         "old_name": "BRelatant",
         "new_name": "RelationB",
-        "encryption": "B"
     },
     {
         "from_idx": "problem",
@@ -186,7 +179,6 @@ preview_relations = [
         "relation": "IntraClassRelation",
         "old_name": "IntraClassElement",
         "new_name": "RelationP",
-        "encryption": "AT"
     },
     {
         "from_idx": "software",
@@ -194,7 +186,6 @@ preview_relations = [
         "relation": None,
         "old_name": "BRelatant",
         "new_name": "RelationB",
-        "encryption": "B"
     },
     {
         "from_idx": "software",
@@ -202,7 +193,6 @@ preview_relations = [
         "relation": None,
         "old_name": "dependency",
         "new_name": "RelationS",
-        "encryption": "S"
     },
     {
         "from_idx": "publication",
@@ -210,7 +200,6 @@ preview_relations = [
         "relation": "P2A",
         "old_name": "ARelatant",
         "new_name": "RelationA",
-        "encryption": "A",
         "mapping": "publication",
     },
     {
@@ -221,7 +210,6 @@ preview_relations = [
         "relation": "P2BS",
         "old_name": "BSRelatant",
         "new_name": "RelationBS",
-        "encryption": ["B", "S"],
         "mapping": "publication",
     }
 ]

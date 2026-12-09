@@ -1,0 +1,91 @@
+SELECT ?id ?label ?description ?reference ?entrytypelabel
+       (GROUP_CONCAT(DISTINCT(?authorInfo); separator=" || ") AS ?authorInfos)
+       ?journalInfo ?title ?date ?volume ?issue ?page ?languagelabel 
+
+WHERE {{
+
+  {{
+
+    SELECT DISTINCT ?id ?label ?description ?author ?author_id ?authorordinal ?entrytype
+                    ?journal ?journal_id ?title ?date ?volume ?language
+                    ?issue ?page ?reference
+    WHERE {{
+
+      # A publication is in the graph of scholarly articles or in the main graph (books,
+      # chapters, preprints of some servers; #228): both are asked
+      {{ SERVICE <{scholarly}> {{
+{article}
+      }} }}
+      UNION
+      {{
+{article}
+      }}
+    }}
+  }}
+
+    OPTIONAL {{
+      ?author rdfs:label ?authorlabelraw_en.
+      FILTER (lang(?authorlabelraw_en) = 'en')
+    }}
+    OPTIONAL {{
+      ?author rdfs:label ?authorlabelraw_mul.
+      FILTER (lang(?authorlabelraw_mul) = 'mul')
+    }}
+    BIND(COALESCE(IF(CONTAINS(STR(?author), STR(wd:)), COALESCE(?authorlabelraw_en, ?authorlabelraw_mul, ""), ?author), "") AS ?authorlabel)
+   
+    OPTIONAL {{
+      ?author schema:description ?authordescriptionraw_en.
+      FILTER (lang(?authordescriptionraw_en) = 'en')
+    }}
+    OPTIONAL {{
+      ?author schema:description ?authordescriptionraw_mul.
+      FILTER (lang(?authordescriptionraw_mul) = 'mul')
+    }}
+    BIND(COALESCE(IF(CONTAINS(STR(?author), STR(wd:)), COALESCE(?authordescriptionraw_en, ?authordescriptionraw_mul, ""), ""), "") AS ?authordescription)
+   
+    OPTIONAL {{
+      ?author wdt:P496 ?authororcidraw.
+    }}
+    BIND(COALESCE(IF(CONTAINS(STR(?author), STR(wd:)), ?authororcidraw, ""), "") AS ?authororcid)
+                          
+    BIND("" AS ?authorwikidataid)
+   
+    OPTIONAL {{
+      ?author wdt:P1556 ?authorzbmathidraw.
+    }}
+    BIND(COALESCE(IF(CONTAINS(STR(?author), STR(wd:)), ?authorzbmathidraw, ""), "") AS ?authorzbmathid)
+     
+    # The series ordinal last: the order of the authors (#264)
+    BIND(CONCAT(?author_id, " <|> ", ?authorlabel, " <|> ", ?authordescription, " <|> ", ?authororcid, " <|> ", ?authorzbmathid, " <|> ", ?authorwikidataid, " <|> ", ?authorordinal) AS ?authorInfo)
+
+    # The labels of entry type, journal and language: only of items (an empty value has none);
+    # without a label in English or "mul" the QID, as the label service gave it
+    OPTIONAL {{ ?entrytype rdfs:label ?entrytypelabel_en . FILTER(LANG(?entrytypelabel_en) = "en") }}
+    OPTIONAL {{ ?entrytype rdfs:label ?entrytypelabel_mul . FILTER(LANG(?entrytypelabel_mul) = "mul") }}
+    BIND(IF(isIRI(?entrytype), COALESCE(?entrytypelabel_en, ?entrytypelabel_mul,
+                                        STRAFTER(STR(?entrytype), "http://www.wikidata.org/entity/")), ?none)
+         AS ?entrytypelabel)
+
+    OPTIONAL {{ ?journal rdfs:label ?journallabel_en . FILTER(LANG(?journallabel_en) = "en") }}
+    OPTIONAL {{ ?journal rdfs:label ?journallabel_mul . FILTER(LANG(?journallabel_mul) = "mul") }}
+    OPTIONAL {{ ?journal schema:description ?journaldescription_en . FILTER(LANG(?journaldescription_en) = "en") }}
+    OPTIONAL {{ ?journal schema:description ?journaldescription_mul . FILTER(LANG(?journaldescription_mul) = "mul") }}
+    BIND(IF(isIRI(?journal), COALESCE(?journallabel_en, ?journallabel_mul,
+                                      STRAFTER(STR(?journal), "http://www.wikidata.org/entity/")), ?none)
+         AS ?journallabel)
+    BIND(IF(isIRI(?journal), COALESCE(?journaldescription_en, ?journaldescription_mul, "No Description Provided!"), ?none)
+         AS ?journaldescription)
+
+    OPTIONAL {{
+      ?journal wdt:P236 ?journalissn.
+    }}
+
+    BIND(concat(?journal_id, " <|> ", ?journallabel, " <|> ", ?journaldescription, " <|> ", ?journalissn) AS ?journalInfo)
+
+    OPTIONAL {{ ?language rdfs:label ?languagelabel_en . FILTER(LANG(?languagelabel_en) = "en") }}
+    OPTIONAL {{ ?language rdfs:label ?languagelabel_mul . FILTER(LANG(?languagelabel_mul) = "mul") }}
+    BIND(IF(isIRI(?language), COALESCE(?languagelabel_en, ?languagelabel_mul,
+                                       STRAFTER(STR(?language), "http://www.wikidata.org/entity/")), ?none)
+         AS ?languagelabel)
+}}
+GROUP BY ?id ?label ?description ?entrytypelabel ?journalInfo ?title ?date ?volume ?issue ?page ?reference ?languagelabel

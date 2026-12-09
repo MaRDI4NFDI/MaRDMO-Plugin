@@ -1,0 +1,33 @@
+PREFIX wd:  <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+# The DOI, label and description of the Wikidata publications given.  A publication is in
+# the graph of scholarly articles or in the main graph (#228): both are asked, each gives a
+# row for every publication (the one without data has "No Label Provided!");
+# publication.handlers._query_citations takes the one with data.
+
+SELECT DISTINCT ?publication ?doi ?label ?description
+
+WHERE {{
+  {{ SERVICE <{scholarly}> {{
+    VALUES ?publication {{ {0} }}
+    OPTIONAL {{ ?publication wdt:P356 ?doi. }}
+    OPTIONAL {{ ?publication rdfs:label ?labelraw_en. FILTER (lang(?labelraw_en) = 'en') }}
+    OPTIONAL {{ ?publication rdfs:label ?labelraw_mul. FILTER (lang(?labelraw_mul) = 'mul') }}
+    BIND(COALESCE(?labelraw_en, ?labelraw_mul, "No Label Provided!") As ?label)
+    OPTIONAL {{ ?publication schema:description ?descriptionraw_en. FILTER (lang(?descriptionraw_en) = 'en') }}
+    OPTIONAL {{ ?publication schema:description ?descriptionraw_mul. FILTER (lang(?descriptionraw_mul) = 'mul') }}
+    BIND(COALESCE(?descriptionraw_en, ?descriptionraw_mul, "No Description Provided!") As ?description)
+  }} }}
+  UNION
+  {{
+    VALUES ?publication {{ {0} }}
+    OPTIONAL {{ ?publication wdt:P356 ?doi. }}
+    OPTIONAL {{ ?publication rdfs:label ?labelraw_en. FILTER (lang(?labelraw_en) = 'en') }}
+    OPTIONAL {{ ?publication rdfs:label ?labelraw_mul. FILTER (lang(?labelraw_mul) = 'mul') }}
+    BIND(COALESCE(?labelraw_en, ?labelraw_mul, "No Label Provided!") As ?label)
+    OPTIONAL {{ ?publication schema:description ?descriptionraw_en. FILTER (lang(?descriptionraw_en) = 'en') }}
+    OPTIONAL {{ ?publication schema:description ?descriptionraw_mul. FILTER (lang(?descriptionraw_mul) = 'mul') }}
+    BIND(COALESCE(?descriptionraw_en, ?descriptionraw_mul, "No Description Provided!") As ?description)
+  }}
+}}

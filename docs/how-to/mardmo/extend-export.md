@@ -32,40 +32,50 @@ restructuring, this step can be skipped.
 
 ## 2. HTML Preview
 
-**File:** `templates/MaRDMO/<catalog>Template.html` (e.g. `modelTemplate.html`,
-`workflowTemplate.html`), with shared blocks in `templates/MaRDMO/partials/`
+**File:** `templates/MaRDMO/preview_<catalog>.html` (e.g. `preview_model.html`,
+`preview_workflow.html`), with shared blocks in `templates/MaRDMO/partials/`
 
 The answers dict (augmented by pre-processing if applicable) is passed to a Django
 template as context.  Add a new section to the relevant template to render the new
-entity's fields.
+entity's fields.  Head each page with `partials/_name.html` (its tab and name); a
+relation to a page is resolved by `entity_relations` in pre-processing (an entry
+of `preview_relations` in `<submodule>/constants.py`) and is printed as it is:
+`{{ relation.relatant }}` renders the link to the page.
 
 !!! note
-    Errors (missing required fields, invalid values) are flagged with red text at
-    this stage so the user can correct them before committing to the export.
-    Value formats are checked with the template filters in
-    `templatetags/mardmo_tags.py` (e.g. `url_problem`, `doi_problem`,
-    `count_problem`), which use the same rules as the checks and the export;
-    see [Validation](../../concepts/validation.md).
+    The template only shows the answers; it does not decide what is wrong.  The
+    checks do (step 3): their problems are attached to the pages, and the template
+    shows those of a field with `{% marks values "Field" %}` where it shows the
+    field (relation blocks get `field="RelationX"`).  `{% remaining_marks values %}`
+    at the end of each page shows the problems no `marks` showed, so a problem is
+    never missing from the preview; see [Validation](../../concepts/validation.md).
 
 ---
 
 ## 3. Validation
 
-**File:** `checks/model.py`, `checks/algorithm.py`, or `checks/workflow.py`
+**File:** `model/checks.py`, `algorithm/checks.py`, or `workflow/checks.py`
 
-The `Checks` class (`checks/__init__.py`) composes three mixins, each exposing one
-entry-point method:
+Each catalog has its checks class, a subclass of `ChecksBase`
+(`checks/base.py`), which its catalog entry names; its method `run` is the
+entry point:
 
 | Method | Catalog scope |
 |---|---|
-| `Checks.run_model(project, data, catalog)` | Model catalog |
-| `Checks.run_algorithm(project, data, catalog)` | Algorithm catalog |
-| `Checks.run_workflow(project, data, catalog)` | Workflow catalog |
+| `ModelChecks.run(project, data, catalog)` | Model catalogs (full and basics) |
+| `AlgorithmChecks.run(project, data, catalog)` | Algorithm catalog |
+| `WorkflowChecks.run(project, data, catalog)` | Workflow catalog |
 
 These methods validate the collected answers for completeness and consistency and
-return an error list that aborts the export if non-empty.  Add checks for any
+return a list of `MaRDMO.export.problems.Problem` (section, page, message, field), made
+with `self._error(section, self._page(section_key, index, entry), message,
+field='Field')`; the preview lists them under *Before you export* and marks
+them on the page where it shows *field*, and the export stops if the list is
+not empty.  The message is translated (`_('… {item} …').format(item=…)`), the
+section is the English name, marked with `N_('…')` (see
+[How to Translate MaRDMO](translate.md)).  Add checks for any
 mandatory fields or cross-entity constraints introduced by the new entity.  For
-the format of individual values, reuse the shared rules in `validators.py` — see
+the format of individual values, reuse the shared rules in `components/validators.py` — see
 [How to Validate a New Field](validate-field.md).
 
 ---
@@ -141,7 +151,7 @@ Qualifiers are either *meaning* or *additive* qualifiers (see
 [Qualifier Merge](../../concepts/export.md#qualifier-merge)): a statement that
 exists on the MaRDI Portal with the same meaning gets the missing additive
 qualifiers instead of being written again.  A new qualifier is additive unless it
-is listed in `_MEANING_QUALIFIERS` in `payload.py`.  A qualifier that makes a
+is listed in `MEANING_QUALIFIERS` in `payload/claims.py`.  A qualifier that makes a
 statement a different one (like a role or a platform) belongs there, and the
-property of its statements in `_MEANING_PROPERTIES`; the static test
+property of its statements in `MEANING_PROPERTIES`; the static test
 `tests/static/test_meaning_qualifiers.py` checks this for roles and platforms.

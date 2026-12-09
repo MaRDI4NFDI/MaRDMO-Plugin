@@ -2,11 +2,14 @@
 
 ::: MaRDMO.workflow
 
+## Declaration
+::: MaRDMO.workflow.catalog
+
 ## Handlers
 ::: MaRDMO.workflow.handlers
 
-## Models
-::: MaRDMO.workflow.models
+## Entities
+::: MaRDMO.workflow.entities
 
 ## Workers
 ::: MaRDMO.workflow.worker

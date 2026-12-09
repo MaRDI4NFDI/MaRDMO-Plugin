@@ -1,6 +1,8 @@
 SELECT
 ?id
 (CONCAT("mardi:", STRAFTER(STR(?id), STR(wd:))) AS ?qid)
+(SAMPLE(COALESCE(?itemLabelEn, ?itemLabelMul)) AS ?item_label)
+(SAMPLE(COALESCE(?itemDescriptionEn, ?itemDescriptionMul)) AS ?item_description)
 (GROUP_CONCAT(DISTINCT CONCAT(?bench, " || ", ?benchl, " || ", ?benchd); separator=" <|> ") AS ?manifests)
 (GROUP_CONCAT(DISTINCT CONCAT(?spec, " || ", ?specl, " || ", ?specd); separator=" <|> ") AS ?specializes)
 (GROUP_CONCAT(DISTINCT CONCAT(?specby, " || ", ?specbyl, " || ", ?specbyd); separator=" <|> ") AS ?specialized_by)
@@ -8,6 +10,12 @@ SELECT
 WHERE {{
 
     VALUES ?id {{{0}}}
+
+    # The item's own label and description, in English, else "mul" (#229)
+    OPTIONAL {{ ?id rdfs:label ?itemLabelEn . FILTER(LANG(?itemLabelEn) = "en") }}
+    OPTIONAL {{ ?id rdfs:label ?itemLabelMul . FILTER(LANG(?itemLabelMul) = "mul") }}
+    OPTIONAL {{ ?id schema:description ?itemDescriptionEn . FILTER(LANG(?itemDescriptionEn) = "en") }}
+    OPTIONAL {{ ?id schema:description ?itemDescriptionMul . FILTER(LANG(?itemDescriptionMul) = "mul") }}
 
     OPTIONAL {{
         ?benchraw wdt:{manifestation of} ?id.
@@ -19,13 +27,15 @@ WHERE {{
             ?benchraw rdfs:label ?benchlraw.
             FILTER (lang(?benchlraw) = 'en')
         }}
-        BIND(COALESCE(?benchlraw, "No Label Provided!") AS ?benchl)
+        OPTIONAL {{ ?benchraw rdfs:label ?benchlraw_mul . FILTER (lang(?benchlraw_mul) = 'mul') }}
+        BIND(COALESCE(?benchlraw, ?benchlraw_mul, "No Label Provided!") AS ?benchl)
 
         OPTIONAL {{
             ?benchraw schema:description ?benchdraw
             FILTER (lang(?benchdraw) = 'en')
         }}
-        BIND(COALESCE(?benchdraw, "No Description Provided!") AS ?benchd)
+        OPTIONAL {{ ?benchraw schema:description ?benchdraw_mul . FILTER (lang(?benchdraw_mul) = 'mul') }}
+        BIND(COALESCE(?benchdraw, ?benchdraw_mul, "No Description Provided!") AS ?benchd)
     }}
 
     OPTIONAL {{
@@ -38,13 +48,15 @@ WHERE {{
             ?specraw rdfs:label ?speclraw.
             FILTER (lang(?speclraw) = 'en')
         }}
-        BIND(COALESCE(?speclraw, "No Label Provided!") AS ?specl)
+        OPTIONAL {{ ?specraw rdfs:label ?speclraw_mul . FILTER (lang(?speclraw_mul) = 'mul') }}
+        BIND(COALESCE(?speclraw, ?speclraw_mul, "No Label Provided!") AS ?specl)
 
         OPTIONAL {{
             ?specraw schema:description ?specdraw
             FILTER (lang(?specdraw) = 'en')
         }}
-        BIND(COALESCE(?specdraw, "No Description Provided!") AS ?specd)
+        OPTIONAL {{ ?specraw schema:description ?specdraw_mul . FILTER (lang(?specdraw_mul) = 'mul') }}
+        BIND(COALESCE(?specdraw, ?specdraw_mul, "No Description Provided!") AS ?specd)
     }}
 
     OPTIONAL {{
@@ -57,13 +69,15 @@ WHERE {{
             ?specbyraw rdfs:label ?specbylraw.
             FILTER (lang(?specbylraw) = 'en')
         }}
-        BIND(COALESCE(?specbylraw, "No Label Provided!") AS ?specbyl)
+        OPTIONAL {{ ?specbyraw rdfs:label ?specbylraw_mul . FILTER (lang(?specbylraw_mul) = 'mul') }}
+        BIND(COALESCE(?specbylraw, ?specbylraw_mul, "No Label Provided!") AS ?specbyl)
 
         OPTIONAL {{
             ?specbyraw schema:description ?specbydraw
             FILTER (lang(?specbydraw) = 'en')
         }}
-        BIND(COALESCE(?specbydraw, "No Description Provided!") AS ?specbyd)
+        OPTIONAL {{ ?specbyraw schema:description ?specbydraw_mul . FILTER (lang(?specbydraw_mul) = 'mul') }}
+        BIND(COALESCE(?specbydraw, ?specbydraw_mul, "No Description Provided!") AS ?specbyd)
     }}
 }}
 GROUP BY ?id

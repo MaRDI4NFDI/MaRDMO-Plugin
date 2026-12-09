@@ -1,13 +1,13 @@
 name: Tests
 
-# Every push: one quick combination.  Pull requests to main or the 0.8.0
-# integration branch and releases (pypi-publish.yml calls this workflow):
-# every supported combination.
+# Every push: one quick combination.  Pull requests to main or an
+# integration branch (named by its version, e.g. 0.8.0) and releases
+# (pypi-publish.yml calls this workflow): every supported combination.
 on:
   push:
-    branches-ignore: [gh-pages, dev-tests]
+    branches-ignore: [gh-pages, dev-tests, badges]
   pull_request:
-    branches: [main, '0.8.0']
+    branches: [main, '[0-9]+.[0-9]+.[0-9]+']
   workflow_call:
     inputs:
       # The release is started by a tag push; without this, it would get
@@ -16,42 +16,86 @@ on:
         type: boolean
         default: false
       # A questionnaire tag (the release tests against its latest release);
-      # empty: the branch with the same name as this branch, else main
+      # empty: see "Find the questionnaire branch"
       questionnaire_ref:
         type: string
         default: ''
+      # One quick combination only (Python 3.14, RDMO 2.5.2, SQLite): the other
+      # questionnaire releases of the series (#294)
+      quick:
+        type: boolean
+        default: false
 
 concurrency:
-  group: tests-${{ github.workflow }}-${{ github.ref }}
+  # A call per questionnaire release (pypi-publish.yml, series.yml) has a group of its own
+  group: tests-${{ github.workflow }}-${{ github.ref }}-${{ inputs.questionnaire_ref }}-${{ inputs.quick }}
   cancel-in-progress: true
 
 jobs:
   tests:
-    name: Python ${{ matrix.python }}, RDMO ${{ matrix.rdmo }}
+    name: Python ${{ matrix.python }}, RDMO ${{ matrix.rdmo }}${{ matrix.db_label }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python: ${{ github.event_name == 'push' && !inputs.full_matrix && fromJSON('["3.14"]') || fromJSON('["3.10", "3.13", "3.14"]') }}
-        rdmo: ${{ github.event_name == 'push' && !inputs.full_matrix && fromJSON('["2.5.2"]') || fromJSON('["2.5.1", "2.5.2"]') }}
+        python: ${{ (inputs.quick || github.event_name == 'push' && !inputs.full_matrix) && fromJSON('["3.14"]') || fromJSON('["3.10", "3.13", "3.14"]') }}
+        rdmo: ${{ (inputs.quick || github.event_name == 'push' && !inputs.full_matrix) && fromJSON('["2.5.2"]') || fromJSON('["2.5.1", "2.5.2"]') }}
+        db: [sqlite]
+        # Besides: one combination each on the databases of production
+        # installations (RDMO's extras install their drivers)
+        include: ${{ (inputs.quick || github.event_name == 'push' && !inputs.full_matrix) && fromJSON('[]') || fromJSON('[{"python":"3.14","rdmo":"2.5.2","db":"postgresql","db_label":", PostgreSQL 16","image":"postgres:16","port":"5432","user":"postgres","extra":"postgres","health":"pg_isready"},{"python":"3.14","rdmo":"2.5.2","db":"mysql","db_label":", MariaDB 11","image":"mariadb:11","port":"3306","user":"root","extra":"mysql","health":"healthcheck.sh --connect --innodb_initialized"}]') }}
+
+    # The browser tests: pull requests and releases, on Python 3.14, RDMO 2.5.2, SQLite
+    env:
+      BROWSER_TESTS: ${{ !inputs.quick && (github.event_name != 'push' || inputs.full_matrix) && matrix.db == 'sqlite' && matrix.python == '3.14' && matrix.rdmo == '2.5.2' }}
+
+    # Not started for SQLite (empty image)
+    services:
+      database:
+        image: ${{ matrix.image || '' }}
+        env:
+          POSTGRES_PASSWORD: mardmo
+          MARIADB_ROOT_PASSWORD: mardmo
+        ports:
+          - ${{ matrix.port || '5432' }}:${{ matrix.port || '5432' }}
+        options: >-
+          --health-cmd "${{ matrix.health }}"
+          --health-interval 5s --health-timeout 5s --health-retries 20
 
     steps:
+      # The history, to find the integration branch this commit is based on
       - name: Check out MaRDMO
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       # The given questionnaire tag (release), else the questionnaire branch
-      # with the same name as this branch, else main
+      # with the same name as this branch, else the one of the integration
+      # branch (e.g. 0.8.0) this branch shares commits with, else main.
+      # Delete the integration branches in both repositories after their
+      # release.
       - name: Find the questionnaire branch
         id: questionnaire
         run: |
+          questionnaire=https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire
           branch="${{ github.head_ref || github.ref_name }}"
+          ref=main
           if [ -n "${{ inputs.questionnaire_ref }}" ]; then
-            echo "ref=${{ inputs.questionnaire_ref }}" >> "$GITHUB_OUTPUT"
-          elif git ls-remote --exit-code --heads https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire "$branch" > /dev/null; then
-            echo "ref=$branch" >> "$GITHUB_OUTPUT"
+            ref="${{ inputs.questionnaire_ref }}"
+          elif git ls-remote --exit-code --heads "$questionnaire" "$branch" > /dev/null; then
+            ref="$branch"
           else
-            echo "ref=main" >> "$GITHUB_OUTPUT"
+            for integration in $(git for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin \
+                                 | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$'); do
+              # Shares commits with it that main has not: also a branch
+              # continued after its pull request was merged
+              if [ "$(git rev-list --count "origin/main..$(git merge-base "origin/$integration" HEAD)")" -gt 0 ] \
+                 && git ls-remote --exit-code --heads "$questionnaire" "$integration" > /dev/null; then
+                ref="$integration"
+              fi
+            done
           fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
       - name: Check out the questionnaire (${{ steps.questionnaire.outputs.ref }})
         uses: actions/checkout@v7
@@ -65,22 +109,94 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
 
+      # mysqlclient is built from source
+      - name: Install the MariaDB client library
+        if: matrix.db == 'mysql'
+        run: sudo apt-get update && sudo apt-get install -y libmariadb-dev pkg-config
+
       - name: Install RDMO ${{ matrix.rdmo }} and MaRDMO with the test tools
         run: |
           python -m pip install --upgrade pip
-          pip install "rdmo==${{ matrix.rdmo }}"
+          pip install "rdmo${{ matrix.extra && format('[{0}]', matrix.extra) || '' }}==${{ matrix.rdmo }}"
           pip install -e ".[test]"
 
       - name: Lint (ruff)
-        run: ruff check MaRDMO tests
+        run: ruff check MaRDMO tests docs_hooks
 
+      # The layers of MaRDMO (contracts: [tool.importlinter] in pyproject.toml)
+      - name: Layers (import-linter)
+        run: lint-imports
+
+      # The database container is the only host the tests may reach
       - name: Tests
         env:
           QUESTIONNAIRE: questionnaire/catalog
-        run: coverage run -m pytest
+          TEST_DB: ${{ matrix.db }}
+          TEST_DB_USER: ${{ matrix.user }}
+          TEST_DB_PASSWORD: mardmo
+          TEST_DB_HOST: 127.0.0.1
+          TEST_DB_PORT: ${{ matrix.port }}
+        run: coverage run -m pytest ${{ matrix.image && '--allow-hosts=127.0.0.1' || '' }}
 
+      # Fails below fail_under (pyproject.toml); "shell: bash" sets pipefail, so
+      # the tail does not hide coverage's exit status
       - name: Coverage
+        shell: bash
         run: coverage report --skip-covered --sort=cover | tail -25
+
+      # A push to main runs one combination: its total is the badge's, which
+      # coverage-badge.yml writes (this workflow stays read-only: the release
+      # calls it with read permissions only)
+      - name: Coverage for the badge
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !inputs.questionnaire_ref
+        run: coverage report --format=total > coverage-total.txt
+
+      # Not in the calls of series.yml (one per questionnaire release, same run)
+      - name: Keep the total for the badge
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !inputs.questionnaire_ref
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-total
+          path: coverage-total.txt
+          retention-days: 7
+
+      # The pages in a real browser (tests/browser), once per pull request and
+      # release, on the quick combination; the screenshots are uploaded as an
+      # artifact to look at the pages without running them
+      - name: Install Playwright and Chromium
+        if: env.BROWSER_TESTS == 'true'
+        run: |
+          pip install -e ".[browser]"
+          echo "PLAYWRIGHT_VERSION=$(python -c 'import importlib.metadata as m; print(m.version("playwright"))')" >> "$GITHUB_ENV"
+
+      - name: Cache Chromium
+        if: env.BROWSER_TESTS == 'true'
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+
+      - name: Install Chromium
+        if: env.BROWSER_TESTS == 'true'
+        run: playwright install --with-deps chromium
+
+      # Only the local test server may be reached; the browser runs in its own process
+      - name: Browser tests
+        if: env.BROWSER_TESTS == 'true'
+        env:
+          QUESTIONNAIRE: questionnaire/catalog
+          BROWSER: '1'
+          SCREENSHOTS: screenshots
+        run: pytest tests/browser --allow-hosts=127.0.0.1,::1,localhost
+
+      - name: Upload the screenshots
+        if: always() && env.BROWSER_TESTS == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: screenshots
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Build the package
         run: python -m build

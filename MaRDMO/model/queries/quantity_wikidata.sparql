@@ -1,6 +1,8 @@
 SELECT
 ?id
 (REPLACE(STR(?id), "http://www.wikidata.org/entity/", "wikidata:") AS ?qid)
+(SAMPLE(COALESCE(?itemLabelEn, ?itemLabelMul)) AS ?item_label)
+(SAMPLE(COALESCE(?itemDescriptionEn, ?itemDescriptionMul)) AS ?item_description)
 ?is_stochastic ?is_dimensionless
 ?is_mathematical_constant ?is_physical_constant
 ?class ?qudt_quantitykind_id
@@ -11,14 +13,24 @@ WHERE {{
 
     VALUES ?id {{{0}}}
 
-    {{
-        ?id wdt:P31 wd:Q309314.
-        BIND("Quantity" AS ?class)
-    }}
-    UNION
-    {{
-        ?id wdt:P31 wd:Q110653654.
-        BIND("QuantityKind" AS ?class)
+    # The item's own label and description, in English, else "mul" (#229)
+    OPTIONAL {{ ?id rdfs:label ?itemLabelEn . FILTER(LANG(?itemLabelEn) = "en") }}
+    OPTIONAL {{ ?id rdfs:label ?itemLabelMul . FILTER(LANG(?itemLabelMul) = "mul") }}
+    OPTIONAL {{ ?id schema:description ?itemDescriptionEn . FILTER(LANG(?itemDescriptionEn) = "en") }}
+    OPTIONAL {{ ?id schema:description ?itemDescriptionMul . FILTER(LANG(?itemDescriptionMul) = "mul") }}
+
+    # Many Wikidata quantities are no instance of either class; their class
+    # stays empty and is chosen by the user
+    OPTIONAL {{
+        {{
+            ?id wdt:P31 wd:Q309314.
+            BIND("Quantity" AS ?class)
+        }}
+        UNION
+        {{
+            ?id wdt:P31 wd:Q110653654.
+            BIND("QuantityKind" AS ?class)
+        }}
     }}
 
     OPTIONAL {{ ?id wdt:P31 wd:Q108920450. BIND("True" AS ?is_stochastic_raw) }}
@@ -53,13 +65,15 @@ WHERE {{
             ?pubraw rdfs:label ?publraw.
             FILTER (lang(?publraw) = 'en')
         }}
-        BIND(COALESCE(?publraw, "No Label Provided!") AS ?publ)
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER (lang(?publraw_mul) = 'mul') }}
+        BIND(COALESCE(?publraw, ?publraw_mul, "No Label Provided!") AS ?publ)
 
         OPTIONAL {{
             ?pubraw schema:description ?pubdraw
             FILTER (lang(?pubdraw) = 'en')
         }}
-        BIND(COALESCE(?pubdraw, "No Description Provided!") AS ?pubd)
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_mul . FILTER (lang(?pubdraw_mul) = 'mul') }}
+        BIND(COALESCE(?pubdraw, ?pubdraw_mul, "No Description Provided!") AS ?pubd)
     }}
 }}
 GROUP BY ?id ?is_stochastic ?is_dimensionless ?is_mathematical_constant ?is_physical_constant

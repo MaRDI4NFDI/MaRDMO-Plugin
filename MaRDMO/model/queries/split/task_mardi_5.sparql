@@ -1,9 +1,7 @@
-# Part 5 of 7 of the MaRDI query task_mardi.sparql (see README.md).
+# Part 5 of 8 of the MaRDI query task_mardi.sparql (see README.md).
 SELECT
 ?id
 (GROUP_CONCAT(DISTINCT CONCAT(?st, " || ", ?stl, " || ", ?std, " || ", ?stq); SEPARATOR=" <|> ") AS ?specializes)
-(GROUP_CONCAT(DISTINCT CONCAT(?abt, " || ", ?abtl, " || ", ?abtd); SEPARATOR=" <|> ") AS ?approximated_by)
-(GROUP_CONCAT(DISTINCT CONCAT(?at, " || ", ?atl, " || ", ?atd); SEPARATOR=" <|> ") AS ?approximates)
 (GROUP_CONCAT(DISTINCT CONCAT(?cont, " || ", ?contl, " || ", ?contd, " || "); SEPARATOR=" <|> ") AS ?contains_task)
 
 WHERE {{
@@ -29,13 +27,15 @@ WHERE {{
                             ?qua4raw rdfs:label ?stqlraw.
                             FILTER (lang(?stqlraw) = "en")
                         }}
-                        BIND(COALESCE(?stqlraw, "No Label Provided!") AS ?stql)
+                        OPTIONAL {{ ?qua4raw rdfs:label ?stqlraw_mul . FILTER (lang(?stqlraw_mul) = 'mul') }}
+                        BIND(COALESCE(?stqlraw, ?stqlraw_mul, "No Label Provided!") AS ?stql)
 
                         OPTIONAL {{
                             ?qua4raw schema:description ?stqdraw.
                             FILTER (lang(?stqdraw) = "en")
                         }}
-                        BIND(COALESCE(?stqdraw, "No Description Provided!") AS ?stqd)                   
+                        OPTIONAL {{ ?qua4raw schema:description ?stqdraw_mul . FILTER (lang(?stqdraw_mul) = 'mul') }}
+                        BIND(COALESCE(?stqdraw, ?stqdraw_mul, "No Description Provided!") AS ?stqd)                   
                     }}
 
                     BIND(COALESCE(?qua4, "") AS ?qua4_final)
@@ -59,51 +59,16 @@ WHERE {{
             ?straw rdfs:label ?stlraw
             FILTER (lang(?stlraw) = 'en')
         }}
-        BIND(COALESCE(?stlraw, "No Label Provided!") AS ?stl)
+        OPTIONAL {{ ?straw rdfs:label ?stlraw_mul . FILTER (lang(?stlraw_mul) = 'mul') }}
+        BIND(COALESCE(?stlraw, ?stlraw_mul, "No Label Provided!") AS ?stl)
 
         OPTIONAL {{
             ?straw schema:description ?stdraw
             FILTER (lang(?stdraw) = 'en')
         }}
-        BIND(COALESCE(?stdraw, "No Description Provided!") AS ?std)
+        OPTIONAL {{ ?straw schema:description ?stdraw_mul . FILTER (lang(?stdraw_mul) = 'mul') }}
+        BIND(COALESCE(?stdraw, ?stdraw_mul, "No Description Provided!") AS ?std)
                                                   
-    }}
-
-    OPTIONAL {{
-        ?id wdt:{approximated by} ?abtraw.
-        BIND(CONCAT("mardi:", STRAFTER(STR(?abtraw), STR(wd:))) AS ?abt)
-         
-        ?abtraw wdt:{instance of} wd:{computational task}.
-
-        OPTIONAL {{
-            ?abtraw rdfs:label ?abtlraw.
-            FILTER (lang(?abtlraw) = 'en')
-        }}
-        BIND(COALESCE(?abtlraw, "No Label Provided!") AS ?abtl)
-
-        OPTIONAL {{
-            ?abtraw schema:description ?abtdraw
-            FILTER (lang(?abtdraw) = 'en')
-        }}
-        BIND(COALESCE(?abtdraw, "No Description Provided!") AS ?abtd)
-    }}
-
-    OPTIONAL {{
-        ?atraw wdt:{approximated by} ?id.
-        BIND(CONCAT("mardi:", STRAFTER(STR(?atraw), STR(wd:))) AS ?at)
-         
-        ?atraw wdt:{instance of} wd:{computational task}.
-        OPTIONAL {{
-            ?atraw rdfs:label ?atlraw.
-            FILTER (lang(?atlraw) = 'en')
-        }}
-        BIND(COALESCE(?atlraw, "No Label Provided!") AS ?atl)
-
-        OPTIONAL {{
-            ?atraw schema:description ?atdraw
-            FILTER (lang(?atdraw) = 'en')
-        }}
-        BIND(COALESCE(?atdraw, "No Description Provided!") AS ?atd)
     }}
 
     OPTIONAL {{
@@ -117,13 +82,15 @@ WHERE {{
             ?contraw rdfs:label ?contlraw.
             FILTER (lang(?contlraw) = 'en')
         }}
-        BIND(COALESCE(?contlraw, "No Label Provided!") AS ?contl)
+        OPTIONAL {{ ?contraw rdfs:label ?contlraw_mul . FILTER (lang(?contlraw_mul) = 'mul') }}
+        BIND(COALESCE(?contlraw, ?contlraw_mul, "No Label Provided!") AS ?contl)
 
         OPTIONAL {{
             ?contraw schema:description ?contdraw
             FILTER (lang(?contdraw) = 'en')
         }}
-        BIND(COALESCE(?contdraw, "No Description Provided!") AS ?contd)
+        OPTIONAL {{ ?contraw schema:description ?contdraw_mul . FILTER (lang(?contdraw_mul) = 'mul') }}
+        BIND(COALESCE(?contdraw, ?contdraw_mul, "No Description Provided!") AS ?contd)
     }}
 }}
 GROUP BY ?id

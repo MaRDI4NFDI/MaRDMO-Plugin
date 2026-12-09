@@ -9,13 +9,10 @@ release) never archives a version that did not reach PyPI.
 
 - **Manual checks:** the scripts of the `dev-tests` branch (see its README),
   read-only against the MaRDI Portal.
-- **Questionnaire:** the MaRDMO-Questionnaire has its own version numbers.  If
-  this MaRDMO version needs questionnaire changes, release the questionnaire
-  first and name the MaRDMO version it is meant for in its description.  The
-  release workflow tests against the questionnaire's latest release, so a
-  missing questionnaire release stops the MaRDMO release before anything is
-  published.  A MaRDMO version without questionnaire changes needs no new
-  questionnaire release.
+- **Questionnaire:** see [Versions of MaRDMO and the questionnaire](#versions-of-mardmo-and-the-questionnaire).
+  A new series of MaRDMO needs a release of its questionnaire series first;
+  the release workflow stops before anything is published if the series has
+  no release.  A bug fix of MaRDMO (0.8.1) needs no questionnaire release.
 
 ## Release
 
@@ -33,14 +30,18 @@ The workflow then runs these jobs, each only if the ones before passed:
 
 | Job | What it does |
 |---|---|
-| Tag and version | the tag must be `v` plus the package version |
-| Latest questionnaire release | finds the questionnaire's latest published release |
-| Tests | every supported Python and RDMO version, against that questionnaire release, and the documentation |
+| Tag and version | the tag must be `v` plus the package version; the README names the series of the version (`MaRDMO 0.8.x works with MaRDMO-Questionnaire 2.5.x`) |
+| Questionnaire releases of the series | the published questionnaire releases of the series in `[tool.mardmo]`; none: the release stops |
+| Tests | every supported Python and RDMO version, against the latest release of the series, and the documentation |
+| Questionnaire vX.Y.Z | one combination (Python 3.14, RDMO 2.5.2, SQLite) against each release of the series |
 | Upload to PyPI | builds the package and uploads it (Trusted Publishing, environment `pypi`) |
 | Publish the release | publishes the draft; without a draft it creates a release with generated notes |
 
 **Dry run:** *Actions → Publish to PyPI → Run workflow* on any branch runs the
-first three jobs (without the tag check): nothing is uploaded or published.
+jobs up to the tests (without the tag and README checks): nothing is uploaded or
+published.  While the series has no questionnaire release, the dry run tests
+against the questionnaire branch of the same name, or of the integration
+branch, as every push does.
 
 ## If something fails
 
@@ -56,9 +57,12 @@ first three jobs (without the tag check): nothing is uploaded or published.
 | Event | Tests | Documentation |
 |---|---|---|
 | Push to any branch | one combination (Python 3.14, RDMO 2.5.2) | built |
-| Pull request to `main` | every combination | built |
-| Merge into `main` | one combination | built and published |
-| Release (tag push) | every combination, against the questionnaire release | built |
+| Pull request to `main` or the integration branch | every combination, also on PostgreSQL and MariaDB | built |
+| Merge into `main` | one combination; besides, one combination against each questionnaire release of the series (`series.yml`) | built and published |
+| Release (tag push) | every combination, against the latest questionnaire release of the series; one combination against each of its other releases | built |
+
+See [Run and Update the Tests](tests.md) for the combinations and for
+running the tests locally.
 
 ## Requirements
 
@@ -67,5 +71,50 @@ first three jobs (without the tag check): nothing is uploaded or published.
   the workflow needs the entry to be updated.
 - **GitHub environment `pypi`:** deployments only from tags `v*`.
 - **Zenodo:** the repository's webhook for releases (*Settings → Webhooks*).
-- **Rulesets:** `main` needs pull requests and the tests; tags `v*` may only be
+- **Rulesets:** `main` and the integration branch need pull requests and the tests; tags `v*` may only be
   created, moved or deleted by maintainers.
+
+## Versions of MaRDMO and the questionnaire
+
+From MaRDMO 0.8.0 and MaRDMO-Questionnaire 2.5.0 on, a series of MaRDMO works
+with a series of the questionnaire: every release of the one with every
+release of the other.  Nothing is checked inside RDMO; the READMEs say which
+series belong together, and the tests show it.
+
+| MaRDMO | MaRDMO-Questionnaire |
+|---|---|
+| 0.8.x | 2.5.x |
+
+**Which version a change needs:**
+
+| Change | Questionnaire | MaRDMO |
+|---|---|---|
+| Wording, help texts, translations of the questionnaire | patch (2.5.1), no MaRDMO release | — |
+| New questions or URIs MaRDMO uses, renamed or removed URIs | minor (2.6.0) | new series (0.9.0), released together |
+| A bug fix of MaRDMO that needs no questionnaire change | — | patch (0.8.1); works with every 2.5.x |
+
+**Where the pair is written:** `[tool.mardmo] questionnaire` in `pyproject.toml`
+(the questionnaire series of this MaRDMO series) is the source; the README says
+`MaRDMO 0.8.x works with MaRDMO-Questionnaire 2.5.x` (a static test compares it
+with `pyproject.toml`, the release with the version); the questionnaire's
+`ci/series.json` and README say the same from its side; the release notes of
+both name the other series.  A new series adds a row to the table above.
+
+**What is tested:** the release and every merge into `main` test against every
+questionnaire release of the series (the latest with every combination, each
+with one); the questionnaire's checks on `main` test against every MaRDMO
+release of its series, besides the MaRDMO branch.  Whether an old release of a
+series still works with a newer one of the other is promised by the rule, and
+tested where it is a release of the questionnaire.
+
+**Order of a new series** (e.g. MaRDMO 0.9.0 with MaRDMO-Questionnaire 2.6.0):
+
+1. Both repositories develop on their integration branches; `pyproject.toml`
+   names the new questionnaire series (`"2.6"`), `ci/series.json` of the
+   questionnaire both series.  The checks pair the branches by name.
+2. **Questionnaire first:** merge its integration branch into `main`, release
+   2.6.0.  Its checks on `main` test against the MaRDMO branch of its series
+   (the integration branch `0.9.0` while MaRDMO's `main` is still 0.8.x).
+3. **MaRDMO:** the version bump, the release (it tests against 2.6.0), then the
+   merge into `main`.
+

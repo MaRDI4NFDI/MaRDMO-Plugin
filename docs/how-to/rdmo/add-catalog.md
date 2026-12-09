@@ -35,3 +35,39 @@ catalog.  The numbered fields are explained in the sections that follow.
 ```
 
 **⑥ Sections** — Add existing sections to this catalog or create new ones (see [How to Create a New Section](add-section.md)).
+
+## In MaRDMO
+
+A catalog is a package of MaRDMO (`model`, `algorithm`, `workflow`,
+`search`), and the shared code names none of them: each package declares
+itself in its module `catalog.py` (`REGISTRATION`, a
+`MaRDMO.core.catalogs.Registration`), and the registry finds the packages listed
+in `CATALOG_PACKAGES` (`MaRDMO/core/catalogs.py`), as Django finds the apps of
+`INSTALLED_APPS`.  A new catalog is therefore a new package with its
+`catalog.py`, one line in `CATALOG_PACKAGES`, and its name in the catalog layer
+of the layers in `pyproject.toml` (`model | algorithm | workflow | search`, see
+[Architecture](../../concepts/architecture.md#what-is-checked)).
+
+The declaration holds:
+
+| Field | What |
+|---|---|
+| `catalogs` | its catalog entries (`Catalog`): the name (the URI path), the kind (model, algorithm, workflow or search), the question set, the template of its preview, the class that prepares its export (`worker.py`), the class that checks it (`checks.py`), and whether it has only part of the questions of its question set (as the model basics) |
+| `questions` | its question set and the path of its `questions.json` |
+| `information` | its handler class (`handlers.py`): fills in an item selected in the interview |
+| `handlers` | the questions with a handler of that class |
+| `relations` | the relation questions, handled by the general relation handler |
+| `validators` | the pre-save validators of its questions |
+| `targets`, `fills` | where related items go, and how an item of the MaRDI Portal or Wikidata is filled in |
+| `routing` | the relations a publication of the catalog can have |
+
+The questions are named by `(question set, question)` of its `questions.json`,
+classes and functions by their import path.  What several catalogs share
+lives outside the packages: the publications, the markers of the portal's
+item kinds (`core/markers.py`), the export of algorithms and software
+(`export/worker.py`) and the shared checks (`export/checks.py`).
+
+`tests/unit/test_catalogs.py` names what is missing: a catalog of the
+questionnaire without declaration, a template or class that does not exist,
+or a declaration without a required part.  `tests/db/test_one_catalog.py` runs
+MaRDMO with each package of `CATALOG_PACKAGES` alone, the new one included.

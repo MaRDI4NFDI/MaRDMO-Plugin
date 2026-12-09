@@ -1,0 +1,44 @@
+name: Coverage badge
+
+# The coverage badge of the README: after a test run of a push to main, its
+# total (artifact coverage-total of tests.yml) goes as coverage.json
+# (shields.io's endpoint format) to the branch "badges".  A workflow of its
+# own, as the only one that writes: tests.yml stays read-only, since the
+# release calls it with read permissions only.  It runs no code of the
+# repository.
+on:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  badge:
+    name: Coverage badge
+    if: github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Write the badge to the branch "badges"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          gh run download "$RUN" --repo "$GITHUB_REPOSITORY" --name coverage-total --dir total
+          COVERAGE=$(tr -dc '0-9' < total/coverage-total.txt)
+          [ -n "$COVERAGE" ]
+          git init -q badges && cd badges
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 origin badges; then git checkout -q -b badges FETCH_HEAD; else git checkout -q --orphan badges; fi
+          if [ "$COVERAGE" -ge 90 ]; then COLOR=brightgreen; elif [ "$COVERAGE" -ge 80 ]; then COLOR=green; elif [ "$COVERAGE" -ge 70 ]; then COLOR=yellow; else COLOR=red; fi
+          printf '{"schemaVersion": 1, "label": "coverage", "message": "%s %%", "color": "%s"}\n' "$COVERAGE" "$COLOR" > coverage.json
+          git add coverage.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Coverage ${COVERAGE} %"
+          git push -q origin badges

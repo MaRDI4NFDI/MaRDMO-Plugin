@@ -1,0 +1,260 @@
+{% load i18n mardmo_tags %}
+
+<h1 id="MathematicalModel"> {% translate "Mathematical Models" %} </h1>
+{% for values in answers.model.values %}
+    
+    {# Include Mathematical Model Name #}
+    {% include "MaRDMO/partials/_name.html" with class="MATHEMATICAL MODEL" name=values.Name %}
+
+    {# Include Mathematical Model Short Description #}
+    {% include "MaRDMO/partials/_short_description.html" with class="MATHEMATICAL MODEL" description=values.Description name=values.Name %}
+
+    {# Include Mathematical Model Aliases #}
+    {% include "MaRDMO/partials/_alias.html" with aliases=values.Alias %}
+
+    {# Include Mathematical Model Detailed Description #}
+    {% include "MaRDMO/partials/_detailed_description.html" with detailed_descriptions=values.descriptionLong %}
+
+    {# Include Mathematical Model ID #}
+    {% include "MaRDMO/partials/_id.html" with class="MATHEMATICAL MODEL" id=values.ID %}
+    
+    {# Include Mathematical Model Properties #}
+    {% include "MaRDMO/partials/_properties.html" with properties=values.Properties_Check %}
+
+    {# Include Block for single Relation between Model and Problem #}
+    {% include "MaRDMO/partials/_relation_block_single.html" with anchor="MM2RP" title=_("Research Problems") relation=_("models") relatants=values.RelationRP class="RESEARCH PROBLEM" field="RelationRP" %}
+
+    {# Include Block for multiple Relations between Model and Formulation #}
+    {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="MM2MF" title=_("Formulas") relations=values.RelationMF class="FORMULA" field="RelationMF" %}
+
+    {# Include Block for single Relation between Model and Task #}
+    {% include "MaRDMO/partials/_relation_block_single.html" with anchor="MM2CT" title=_("Computational Tasks") relation=_("used by") relatants=values.RelationT class="COMPUTATIONAL TASK"%}
+
+    {# Include Block for multiple Relations between Model and Model #}
+    {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="MM2MM" title=_("Mathematical Models") relations=values.RelationMM class="MATHEMATICAL MODEL"%}
+    {% remaining_marks values %}
+
+
+{% empty %}
+    <strong class="mardmo-empty">{% translate "NO MODEL DOCUMENTED" %}</strong>
+{% endfor %}
+
+<h1 id="Task"> {% translate "Computational Tasks" %} </h1> 
+{% for values in answers.task.values %}
+
+    {# Include Computational Task Name #}
+    {% include "MaRDMO/partials/_name.html" with class="COMPUTATIONAL TASK" name=values.Name %}
+
+    {# Include Computational Task Short Description #}
+    {% include "MaRDMO/partials/_short_description.html" with class="COMPUTATIONAL TASK" description=values.Description name=values.Name %}
+
+    {# Include Computational Task Aliases #}
+    {% include "MaRDMO/partials/_alias.html" with aliases=values.Alias %}
+
+    {# Include Computational Task Detailed Description #}
+    {% include "MaRDMO/partials/_detailed_description.html" with detailed_descriptions=values.descriptionLong %}
+
+    {# Include Computational Task ID #}
+    {% include "MaRDMO/partials/_id.html" with class="COMPUTATIONAL TASK" id=values.ID %}
+
+    {# Include Computational Task Properties #}
+    {% include "MaRDMO/partials/_properties.html" with properties=values.Properties_Check %}
+
+    {# Include Block for multiple Relations between Task and Formulation #}
+    {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="CT2MF" title=_("Formulas") relations=values.RelationMF class="FORMULA" field="RelationMF" %}
+
+    {# Include Block for multiple Relations between Task and Quantity #}
+    {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="CT2QQK" title=_("Quantities / Quantity Kinds") relations=values.RelationQQK class="QUANTITY / QUANTITY KIND" field="RelationQQK" %}
+
+    {# Include Block for multiple Relations between Task and Task #}
+    {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="CT2CT" title=_("Computational Tasks") relations=values.RelationT class="COMPUTATIONAL TASK" field="RelationT" %}
+    {% remaining_marks values %}
+
+
+ {% empty %}
+    <strong class="mardmo-empty">{% translate "NO TASK DOCUMENTED" %}</strong>
+{% endfor %}
+
+<h1 id="MathematicalFormulations"> {% translate "Formulas" %} </h1>
+{% for values in answers.formulation.values %}
+
+    {# Include Formula Name #}
+    {% include "MaRDMO/partials/_name.html" with class="FORMULA" name=values.Name %}
+
+    {# Include Formula Short Description #}
+    {% include "MaRDMO/partials/_short_description.html" with class="FORMULA" description=values.Description name=values.Name %}
+
+    {# Include Formula Aliases #}
+    {% include "MaRDMO/partials/_alias.html" with aliases=values.Alias %}
+
+    {# Include Formula Detailed Description #}
+    {% include "MaRDMO/partials/_detailed_description.html" with detailed_descriptions=values.descriptionLong %}
+
+    {# Include Formula ID #}
+    {% include "MaRDMO/partials/_id.html" with class="FORMULA" id=values.ID %}
+
+    {# Include Formulation Properties #}
+    {% include "MaRDMO/partials/_properties.html" with properties=values.Properties_Check %}
+
+    {# Include Formulation Defining Formulas #}
+    {% include "MaRDMO/partials/_defining_formula.html" with formula=values.Formula formula_check=values.FormulaCheck definition="False" %}
+
+    {# Include Formulation In Defining Formulas #}
+    {% include "MaRDMO/partials/_in_defining_formula.html" with element=values.element %}
+
+    {# Include Block for multiple Relations between Formulation and Formulation #}
+    {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="MF2MF" title=_("Formulas") relations=values.RelationMF class="FORMULA" field="RelationMF" %}
+    {% remaining_marks values %}
+
+
+{% empty %}
+    <strong class="mardmo-empty">{% translate "NO FORMULA DOCUMENTED" %}</strong>
+{% endfor %}
+    
+<h1 id="Publication"> {% translate "Publications" %} </h1>
+{% for values in answers.publication.values %}
+
+    {# Include Publication Name #}
+    {% publication_name values as name %}{% include "MaRDMO/partials/_name.html" with class="PUBLICATION" name=name %}
+
+    {# Include Publication Short Description #}
+    {% include "MaRDMO/partials/_short_description.html" with class="PUBLICATION" description=values.Description name=values.Name %}
+    
+    {# Include Publication DOI, Citation, Authors and Journal #}
+    {% include "MaRDMO/partials/_publication.html" with values=values %}
+
+    {# Include Publication ID #}
+    {% include "MaRDMO/partials/_id.html" with id=values.ID %}
+
+    {# Include Block for multiple Relations between Publication and Model Entity #}
+    {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="P2E" title=_("Entities of the Mathematical Models") relations=values.RelationP class="MATHEMATICAL MODEL ENTITY" field="RelationP" %}
+    {% remaining_marks values %}
+
+
+{% empty %}
+    <strong class="mardmo-empty">{% translate "NO PUBLICATION DOCUMENTED" %}</strong>
+{% endfor %}
+
+<h1 id="ResearchField"> {% translate "Academic Disciplines" %} </h1>
+{% for values in answers.field.values %}
+    
+    {# Include Academic Discipline Name #}
+    {% include "MaRDMO/partials/_name.html" with class="ACADEMIC DISCIPLINE" name=values.Name %}
+
+    {# Include Academic Discipline Short Description #}
+    {% include "MaRDMO/partials/_short_description.html" with class="ACADEMIC DISCIPLINE" description=values.Description name=values.Name %}
+
+    {# Include Academic Discipline Aliases #}
+    {% include "MaRDMO/partials/_alias.html" with aliases=values.Alias %}
+
+    {# Include Academic Discipline Detailed Description #}
+    {% include "MaRDMO/partials/_detailed_description.html" with detailed_descriptions=values.descriptionLong %}
+
+    {# Include Academic Discipline ID #}
+    {% include "MaRDMO/partials/_id.html" with class="ACADEMIC DISCIPLINE" id=values.ID %}
+
+    {# Include Block for multiple Relations between Discipline and Discipline #}
+    {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="AD2AD" title=_("other Academic Disciplines") relations=values.RelationRF class="ACADEMIC DISCIPLINE" field="RelationRF" %}
+    {% remaining_marks values %}
+
+
+{% empty %}
+    <strong class="mardmo-empty">{% translate "NO ACADEMIC DISCIPLINE DOCUMENTED" %}</strong>
+{% endfor %}
+
+<h1 id="ResearchProblem"> {% translate "Research Problems" %} </h1>
+{% for values in answers.problem.values %}
+    
+    {# Include Research Problem Name #}
+    {% include "MaRDMO/partials/_name.html" with class="RESEARCH PROBLEM" name=values.Name %}
+
+    {# Include Research Problem Short Description #}
+    {% include "MaRDMO/partials/_short_description.html" with class="RESEARCH PROBLEM" description=values.Description name=values.Name %}
+
+    {# Include Research Problem Aliases #}
+    {% include "MaRDMO/partials/_alias.html" with aliases=values.Alias %}
+
+    {# Include Research Problem Detailed Description #}
+    {% include "MaRDMO/partials/_detailed_description.html" with detailed_descriptions=values.descriptionLong %}
+
+    {# Include Research Problem ID #}
+    {% include "MaRDMO/partials/_id.html" with class="RESEARCH PROBLEM" id=values.ID %}
+
+    {# Include Block for single Relation between Problem and Discipline #}
+    {% include "MaRDMO/partials/_relation_block_single.html" with anchor="RP2AD" title=_("Academic Disciplines") relation=_("contained in Field") relatants=values.RelationRF class="ACADEMIC DISCIPLINE" field="RelationRF" %}
+
+    {# Include Block for multiple Relations between Problem and Problem #}
+    {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="RP2RP" title=_("other Research Problems") relations=values.RelationRP class="RESEARCH PROBLEM"%}
+    {% remaining_marks values %}
+
+
+{% empty %}
+    <strong class="mardmo-empty">{% translate "NO RESEARCH PROBLEM DOCUMENTED" %}</strong>
+{% endfor %}
+
+<h1 id="QuantityQuantityKind"> {% translate "Quantities / Quantity Kinds" %} </h1>
+{% for values in answers.quantity.values %}
+    
+    {# Include Quantity [Kind] Name #}
+    {% include "MaRDMO/partials/_name.html" with class="QUANTITY / QUANTITY KIND" name=values.Name %}
+
+    {# Include Quantity [Kind] Short Description #}
+    {% include "MaRDMO/partials/_short_description.html" with class="QUANTITY / QUANTITY KIND" description=values.Description name=values.Name %}
+
+    {# Include Quantity [Kind] Aliases #}
+    {% include "MaRDMO/partials/_alias.html" with aliases=values.Alias %}
+
+    {# Include Quantity [Kind] Detailed Description #}
+    {% include "MaRDMO/partials/_detailed_description.html" with detailed_descriptions=values.descriptionLong %}
+
+    <b>{% translate "Class" %}</b>: {{ values.QorQK|default:"-" }}{% marks values "QorQK" before=" " %} <br>
+
+    {% for reference in values.reference.values %}
+        {% if reference.0 == option.qudt_quantitykind_id %}
+            <b>{% translate "QUDT Quantity Kind ID" %}</b>: {{ reference.1|default:"-" }} <br>
+        {% elif reference.0 == option.qudt_constant_id %}
+            <b>{% translate "QUDT Constant ID" %}</b>: {{ reference.1|default:"-" }} <br>
+        {% endif %}
+    {% endfor %}
+    {% marks values "reference" as reference_marks %}{% if reference_marks %}{{ reference_marks }} <br>{% endif %}
+
+    {# Include Quantity [Kind] ID #}
+    {% include "MaRDMO/partials/_id.html" with class="QUANTITY / QUANTITY KIND" id=values.ID %}
+        
+    {# Include Quantity / Quantity Kind Properties #}
+    {% include "MaRDMO/partials/_properties.html" with properties=values.Properties_Check %}
+
+    {% if values.Formula %}
+    
+        <h3 id="QuantityOrQuantityKindDefinition"> {% blocktranslate trimmed with kind=values.QorQK %}Definition of {{ kind }}{% endblocktranslate %} </h3>
+        
+        {# Include Quantity / Quantity Kind Formulas #}
+        {% include "MaRDMO/partials/_defining_formula.html" with formula=values.Formula formula_check=values.FormulaCheck definition="True" %}
+        
+        {# Include Quantity / Quantity Kind In Defining Formulas #}
+        {% include "MaRDMO/partials/_in_defining_formula.html" with element=values.element %}
+    
+    {% endif %}
+
+    {% if values.QorQK == "Quantity" %}
+        
+        {# Include Block for multiple Relations between Quantity and Quantity #}
+        {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="Q2Q" title=_("other Quantities") relations=values.RelationQQ class="QUANTITY" field="RelationQQ" %}
+        
+        {# Include Block for multiple Relations between Quantity and Quantity Kind #}
+        {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="Q2QK" title=_("Quantity Kinds") relations=values.RelationQQK class="QUANTITY KIND" field="RelationQQK" %}
+
+    {% elif values.QorQK == "Quantity Kind" %}
+
+        {# Include Block for multiple Relations between Quantity Kind and Quantity Kind #}
+        {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="QK2QK" title=_("other Quantity Kinds") relations=values.RelationQKQK class="QUANTITY KIND" field="RelationQKQK" %}
+
+        {# Include Block for multiple Relations between Quantity Kind and Quantity #}
+        {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="QK2Q" title=_("Quantities") relations=values.RelationQKQ class="QUANTITY" field="RelationQKQ" %}
+
+     {% endif %}
+    {% remaining_marks values %}
+
+{% empty %}
+    <strong class="mardmo-empty">{% translate "NO QUANTITY / QUANTITY KIND DOCUMENTED" %}</strong>
+{% endfor %}

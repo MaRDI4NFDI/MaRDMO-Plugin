@@ -76,3 +76,61 @@ def test_actions_are_kept_up_to_date():
     '''An outdated action (pypi-publish 1.12.4) once carried a critical security alert.'''
     config = yaml.safe_load((WORKFLOWS.parent / 'dependabot.yml').read_text(encoding='utf-8'))
     assert {'package-ecosystem': 'github-actions', 'directory': '/'}.items() <= config['updates'][0].items()
+
+
+def test_the_live_check_runs_at_night_or_by_hand_and_writes_only_issues():
+    '''It sends requests to the portal: never for pushes or pull requests (#93).'''
+    live = load('live-check.yml')
+    assert live['on'].keys() == {'schedule', 'workflow_dispatch'}
+    assert live['permissions'] == {'contents': 'read', 'issues': 'write'}
+    assert any('LIVE' in step.get('env', {}) for step in live['jobs']['live']['steps'])
+
+
+def test_the_tests_stay_read_only_for_the_release():
+    """The release calls tests.yml with read permissions; GitHub refuses to start it if a job
+    of tests.yml asks for more, even one that would be skipped (#292, found in a dry run)."""
+    tests = load('tests.yml')
+    assert all('permissions' not in job for job in tests['jobs'].values())
+    total = next(step for step in tests['jobs']['tests']['steps'] if step.get('name') == 'Keep the total for the badge')
+    assert total['if'] == "github.event_name == 'push' && github.ref == 'refs/heads/main' && !inputs.questionnaire_ref"
+    assert 'badges' in tests['on']['push']['branches-ignore']
+
+
+def test_only_the_coverage_badge_writes_and_only_after_tests_of_a_push_to_main():
+    """The badge of the README (branch "badges"), from the total of the test run."""
+    badge = load('coverage-badge.yml')
+    assert badge['on'] == {'workflow_run': {'workflows': ['Tests'], 'types': ['completed'], 'branches': ['main']}}
+    assert badge['permissions'] == {'contents': 'read'}
+    job = badge['jobs']['badge']
+    assert job['permissions'] == {'contents': 'write', 'actions': 'read'}
+    assert "workflow_run.event == 'push'" in job['if'] and "conclusion == 'success'" in job['if']
+    assert not any('uses' in step for step in job['steps'])
+
+
+def test_the_release_tests_every_questionnaire_release_of_the_series(publish):
+    """The full matrix against the latest release of the series, one quick combination
+    against each of its releases; PyPI waits for both (#294)."""
+    questionnaire = publish['jobs']['questionnaire']
+    step = questionnaire['steps'][-1]
+    assert step['run'] == 'python3 .github/scripts/questionnaire_series.py'
+    assert step['env']['REQUIRE'] == "${{ github.event_name == 'push' }}"
+    series = publish['jobs']['series']
+    assert series['uses'] == './.github/workflows/tests.yml'
+    assert series['strategy']['matrix'] == {'tag': '${{ fromJSON(needs.questionnaire.outputs.releases) }}'}
+    assert series['with'] == {'quick': True, 'questionnaire_ref': '${{ matrix.tag }}'}
+    assert needs(publish['jobs']['pypi']) >= {'tests', 'series'}
+
+
+def test_every_merge_into_main_tests_the_questionnaire_series():
+    series = load('series.yml')
+    assert series['on'] == {'push': {'branches': ['main']}, 'workflow_dispatch': None}
+    assert series['permissions'] == {'contents': 'read'}
+    tests = series['jobs']['tests']
+    assert tests['with'] == {'quick': True, 'questionnaire_ref': '${{ matrix.tag }}'}
+    # A call per release: groups of their own, so that they do not cancel each other
+    assert 'inputs.questionnaire_ref' in load('tests.yml')['concurrency']['group']
+
+
+def test_quick_is_one_combination():
+    matrix = load('tests.yml')['jobs']['tests']['strategy']['matrix']
+    assert all(matrix[key].startswith('${{ (inputs.quick ||') for key in ('python', 'rdmo', 'include'))

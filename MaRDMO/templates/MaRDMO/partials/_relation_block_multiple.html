@@ -1,45 +1,16 @@
-<h3 id="{{ anchor }}">Relations to {{ title }}</h3>
+{% load i18n mardmo_tags %}
+<h3 id="{{ anchor }}">{% blocktranslate trimmed %}Relations to {{ title }}{% endblocktranslate %}</h3>
 {% for relation in relations.values %}
-    {# Add Relation - Relatant Statements #}
-    {% if not relation.relation %}
-        <strong class="mardmo-error">MISSING RELATION TYPE</strong>:
-        {% if relation.relatant == 'MISSING OBJECT ITEM' %}
-            <strong class="mardmo-error">{{ relation.relatant }}</strong>
-        {% elif relation.relatant == 'not found' %}
-            <strong class="mardmo-error">SELECTED {{ class }} NOT FOUND IN {{ class }} SECTION</strong>
-        {% else %}
-            {{ relation.relatant }}
-        {% endif %}
-    {% elif relation.relatant == 'MISSING OBJECT ITEM' %}
-        {{ relation.relation.label }}: <strong class="mardmo-error">{{ relation.relatant }}</strong>
-    {% elif relation.relatant == 'not found' %}
-        {{ relation.relation.label }}: <strong class="mardmo-error">SELECTED {{ class }} NOT FOUND IN {{ class }} SECTION</strong>
-    {% else %}
-        {{ relation.relation.label }}: {{ relation.relatant }}
-    {% endif %}
-    {# Add Assumption Qualifiers #}
-    {% if relation.relation.key == 'specialized_by' or relation.relation.key == 'specializes' %}
-        {% if anchor == 'MM2MM' or anchor == 'CT2CT' or anchor == 'MF2MF_2' %}
-            - assumptions (general to special): 
-            {% for val in relation.assumption.values %} 
-                {% if val == 'not found' %} 
-                    <strong class="mardmo-error">SELECTED MATHEMATICAL EXPRESSION NOT FOUND IN MATHEMATICAL EXPRESSION SECTION</strong> 
-                {% else %} 
-                    {{ val }} 
-                {% endif %} 
-                {% if not forloop.last %}
-                    , 
-                {% endif %}
-            {% empty %} 
-                <strong class="mardmo-error">MISSING ASSUMPTIONS</strong> 
-            {% endfor %}
+    {% if relation.relation %}{% translate relation.relation.label %}{% else %}-{% endif %}: {% relatant relation.relatant %}
+    {# Assumptions of an approximation (required) or a specialization (optional), #283 #}
+    {% if relation.relation.key == 'approximated_by' or relation.relation.key == 'approximates' or relation.relation.key == 'specialized_by' or relation.relation.key == 'specializes' %}
+        {% if anchor == 'MM2MM' or anchor == 'CT2CT' or anchor == 'MF2MF' or anchor == 'Q2Q' %}
+            - {% translate "assumptions" %}:
+            {% for val in relation.assumption.values %}{% relatant val %}{% if not forloop.last %}, {% endif %}{% empty %}-{% endfor %}
         {% endif %}
     {% endif %}
     <br>
 {% empty %}
-    {% if empty_msg == "True" %}
-        <strong class="mardmo-error">MISSING {{ class }}</strong>
-    {% else %}
-        <strong class="mardmo-empty">NOT DOCUMENTED</strong>
-    {% endif %}
+    {% if not values|has_marks:field %}<strong class="mardmo-empty">{% translate "NOT DOCUMENTED" %}</strong> <br>{% endif %}
 {% endfor %}
+{% marks values field %}

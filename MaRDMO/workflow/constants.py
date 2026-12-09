@@ -8,32 +8,25 @@ and then referenced by handlers, providers, and workers.
 Provides:
 
 - ``get_uri_prefix_map()`` — returns the ``{prefix: URI}`` map used to expand compact IDs
-- ``order_to_publish()``   — returns the ordered list of workflow attributes for portal export
 - Module-level constants built from the above
 '''
 
-from ..constants import BASE_URI
-from ..getters import get_mathmoddb, get_options, get_properties, get_questions
-from ..publication.constants import get_publication_relations
+from ..core.constants import BASE_URI
+from django.utils.translation import gettext_noop as N_
+from ..core.properties import get_mathmoddb
+from ..core.config import get_properties, get_questions
+from ..components.publication.constants import get_publication_relations
 
 SECTION_MAP = {
-    'workflow':    'Interdisciplinary Workflow',
-    'processstep': 'Process Step',
-    'algorithm':   'Algorithm',
-    'software':    'Software',
-    'hardware':    'Hardware',
-    'dataset':     'Data Set',
-    'publication': 'Publication',
+    'workflow':    N_('Interdisciplinary Workflow'),
+    'processstep': N_('Process Step'),
+    'algorithm':   N_('Algorithm'),
+    'software':    N_('Software'),
+    'hardware':    N_('Hardware'),
+    'dataset':     N_('Data Set'),
+    'publication': N_('Publication'),
 }
 
-# Same order as the options in the questionnaire: the list position is
-# used as collection_index when imported references are stored
-software_reference_ids = [
-    'DOI',
-    'SWMATH',
-    'DESCRIPTION_URL',
-    'SOURCECODE_URL',
-]
 
 # URI PREFIX Map
 def get_uri_prefix_map():
@@ -123,40 +116,6 @@ PROPS = {
     'IW2IW':  ['contains_workflow', 'contained_in_workflow'],
 }
 
-# Order of toPublish Answers
-def order_to_publish():
-    '''Build an ordered mapping of publishing option keys to ``(rank, option_value)`` tuples.
-
-    Returns:
-        Dict ``{"Yes": (0, …), "doi": (1, …), "url": (2, …), "No": (3, …)}``
-        where values are resolved RDMO option strings.
-    '''
-    options = get_options()
-    order = {
-        'Yes': (0, options['Yes']),
-        'doi': (1, options['DOI']),
-        'url': (2, options['URL']),
-        'No': (3, options['No'])
-        }
-    return order
-
-#Dictionary For Reproducibility
-REPRODUCIBILITY = {
-    'mathematical':    'mathematically reproducible research workflow',
-    'runtime':         'runtime reproducible research workflow',
-    'result':          'result reproducible research workflow',
-    'originalplatform': 'original platform reproducible research workflow',
-    'otherplatform':   'cross-platform reproducible research workflow',
-}
-
-IRREPRODUCIBILITY = {
-    'mathematical':    'mathematically irreproducible research workflow',
-    'runtime':         'runtime irreproducible research workflow',
-    'result':          'result irreproducible research workflow',
-    'originalplatform': 'original platform irreproducible research workflow',
-    'otherplatform':   'cross-platform irreproducible research workflow',
-}
-
 # Parameter for Entity relations
 preview_relations = [
     {
@@ -165,7 +124,6 @@ preview_relations = [
         "relation":  "IntraClassRelation",
         "old_name":  "IntraClassElement",
         "new_name":  "RelationWF",
-        "encryption": "IW",
         "assumption":  False,
         "grouped":     False,
         "mapping":     "mathmoddb",
@@ -176,7 +134,6 @@ preview_relations = [
         "relation": None,
         "old_name": "PSRelatant",
         "new_name": "RelationPS",
-        "encryption": "PS",
         "assumption": False,
         "grouped": False,
     },
@@ -186,7 +143,6 @@ preview_relations = [
         "relation": None,
         "old_name": "IDSRelatant",
         "new_name": "RelationIDS",
-        "encryption": "DS",
         "assumption": False,
         "grouped": False,
     },
@@ -196,7 +152,6 @@ preview_relations = [
         "relation": None,
         "old_name": "ODSRelatant",
         "new_name": "RelationODS",
-        "encryption": "DS",
         "assumption": False,
         "grouped": False,
     },
@@ -206,7 +161,6 @@ preview_relations = [
         "relation": None,
         "old_name": "ARelatant",
         "new_name": "RelationA",
-        "encryption": "A",
         "assumption": False,
         "grouped": True,
     },
@@ -216,7 +170,6 @@ preview_relations = [
         "relation": None,
         "old_name": "SRelatant",
         "new_name": "RelationS",
-        "encryption": "S",
         "assumption": False,
         "grouped": True,
     },
@@ -226,7 +179,6 @@ preview_relations = [
         "relation": None,
         "old_name": "MRelatant",
         "new_name": "RelationM",
-        "encryption": "M",
         "assumption": False,
         "grouped": True,
     },
@@ -236,7 +188,6 @@ preview_relations = [
         "relation": None,
         "old_name": "IRelatant",
         "new_name": "RelationI",
-        "encryption": "I",
         "assumption": False,
         "grouped": True,
     },
@@ -246,7 +197,6 @@ preview_relations = [
         "relation": None,
         "old_name": "HRelatant",
         "new_name": "RelationH",
-        "encryption": "HW",
         "assumption": False,
         "grouped": True,
     },
@@ -256,7 +206,6 @@ preview_relations = [
         "relation": None,
         "old_name": "SRelatant",
         "new_name": "RelationS",
-        "encryption": "S",
         "assumption": False,
         "grouped": False,
     },
@@ -266,7 +215,6 @@ preview_relations = [
         "relation": None,
         "old_name": "dependency",
         "new_name": "RelationS",
-        "encryption": "S",
         "assumption": False,
         "grouped": False,
     },
@@ -276,7 +224,6 @@ preview_relations = [
         "relation": "P2A",
         "old_name": "ARelatant",
         "new_name": "RelationA",
-        "encryption": "A",
         "mapping": "publication",
     },
     {
@@ -287,7 +234,6 @@ preview_relations = [
         "relation": "P2BS",
         "old_name": "HSRelatant",
         "new_name": "RelationHS",
-        "encryption": ["HW", "S"],
         "mapping": "publication",
     },
     {
@@ -298,7 +244,6 @@ preview_relations = [
         "relation": "P2E",
         "old_name": "EntityRelatant",
         "new_name": "RelationP",
-        "encryption": ["IW", "PS", "DS"],
         "assumption": False,
         "mapping": "publication",
     },

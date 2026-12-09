@@ -1,0 +1,5635 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-01-01T00:00:00+00:00" required="2.1.0" version="2.5.2">
+	<title>synthetic algorithm</title>
+	<description/>
+	<catalog dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/mardmo-algorithm-catalog"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>A1</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm"/>
+			<set_prefix/>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>A2</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm"/>
+			<set_prefix/>
+			<set_index>2</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>A3</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm"/>
+			<set_prefix/>
+			<set_index>3</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>A4</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:5668578d-1992-557e-aad9-4befe0b1758e</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:5668578d-1992-557e-aad9-4befe0b1758e</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>2</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Quicksort: in-place partition-based divide-and-conquer comparison sorting algorithm (Hoare partition scheme) (Recursively partitions the array around a pivot and sorts subarrays in place; average-case O(n log n) with small constant factors. Performance hinges on pivot selection and handling of equal keys; randomized and three-way variants mitigate worst cases.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825489</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>3</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:5668578d-1992-557e-aad9-4befe0b1758e</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>4</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:5668578d-1992-557e-aad9-4befe0b1758e</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relatant"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Algorithm Class: Work per iteration ~ O(nnz) (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825687</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relatant"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>Algorithm Class: Handles sparse matrices (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825756</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relatant"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>2</collection_index>
+			<text>Algorithm Class: Handles SPD matrices (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825911</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relatant"/>
+			<set_prefix>2</set_prefix>
+			<set_index>1</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Algorithm Class: Krylov subspace iterative solvers (CG, BiCG, BiCGSTAB, GMRES) (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825514</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relation"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/has-component"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relation"/>
+			<set_prefix>0</set_prefix>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/component-of"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relation"/>
+			<set_prefix>0</set_prefix>
+			<set_index>2</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/has-subclass"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relation"/>
+			<set_prefix>0</set_prefix>
+			<set_index>3</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/subclass-of"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relation"/>
+			<set_prefix>0</set_prefix>
+			<set_index>4</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/related-to"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relation"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/has-subclass"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/algorithm-relation"/>
+			<set_prefix>2</set_prefix>
+			<set_index>1</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/subclass-of"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/description"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>synthetic algorithm A of the MaRDMO tests</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/description"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>synthetic algorithm B of the MaRDMO tests</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/description"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Krylov subspace method minimizing the A-norm of the error; per-iteration cost is O(nnz) and convergence depends on κ(A) and preconditioning quality. Cornerstone solver for large SPD problems arising from PDEs.</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/description"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>algorithm for calculating determinants</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/id"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>new item</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:4cc73cb2-f227-53c3-8c43-5d0031b9fbc8</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/id"/>
+			<set_prefix/>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>new item</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:5668578d-1992-557e-aad9-4befe0b1758e</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/id"/>
+			<set_prefix/>
+			<set_index>2</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Conjugate Gradient (CG) for sparse symmetric positive definite systems (Krylov subspace method minimizing the A-norm of the error; per-iteration cost is O(nnz) and convergence depends on κ(A) and preconditioning quality. Cornerstone solver for large SPD problems arising from PDEs.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825529</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/id"/>
+			<set_prefix/>
+			<set_index>3</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Bareiss algorithm (algorithm for calculating determinants) [wikidata]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>wikidata:Q4860404</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithm A</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/name"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithm B</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/name"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Conjugate Gradient (CG) for sparse symmetric positive definite systems</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/name"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Bareiss algorithm</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/problem-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithmic task A (synthetic algorithmic task A of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:cfc2a60d-f0be-59a7-8107-3685a9f30eec</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/problem-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>Linear system of equations (Ax=b) (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825573</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/problem-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>bin packing problem (operations research problem of packing items into the fewest bins) [wikidata]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>wikidata:Q814581</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/problem-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>MaRDMO synthetic algorithmic task typed (synthetic algorithmic task typed into a relation) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:240c94dc-3b00-5bb2-bff9-a481e1f87d43</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/problem-relatant"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithmic task B (synthetic algorithmic task B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:309e04e9-72f4-5ff8-91fe-ad372d2cf235</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/problem-relatant"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Problem Class: Symmetric positive definite (SPD) linear systems (Systems Ax=b where A is Hermitian/symmetric positive definite, admitting Cholesky factorization and specialized Krylov solvers such as Conjugate Gradient.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825781</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/problem-relatant"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithmic task B (synthetic algorithmic task B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:309e04e9-72f4-5ff8-91fe-ad372d2cf235</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/software-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic software A (synthetic software A of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:200eafb2-2133-5ddc-8bbd-c28d987b47e7</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/software-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>SciPy (Python) — wrappers and algorithms (dense/sparse) (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825551</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/software-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>matplotlib-inline (Python library) [wikidata]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>wikidata:Q107380685</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/software-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>MaRDMO synthetic software typed again (synthetic software typed into a relation of an algorithm) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:36f7d52b-af13-5328-aaa6-6f0912b944ed</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/software-relatant"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic software B (synthetic software B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:52fc8d76-8b56-5ac6-b3cd-6f70b087c4e9</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/software-relatant"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>SciPy (Python) — wrappers and algorithms (dense/sparse) (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825551</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/software-relatant"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>PETSc — scalable Krylov and preconditioning framework (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825671</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/software-relatant"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>2</collection_index>
+			<text>Trilinos — suite of sparse solvers and preconditioners (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825738</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/software-relatant"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>3</collection_index>
+			<text>NVIDIA cuSOLVER — GPU dense/sparse direct solvers (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826026</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/algorithm/software-relatant"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic software B (synthetic software B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:52fc8d76-8b56-5ac6-b3cd-6f70b087c4e9</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>B1</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark"/>
+			<set_prefix/>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>B2</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark"/>
+			<set_prefix/>
+			<set_index>2</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>B3</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark"/>
+			<set_prefix/>
+			<set_index>3</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>B4</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark"/>
+			<set_prefix/>
+			<set_index>4</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>B5</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark"/>
+			<set_prefix/>
+			<set_index>5</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>B6</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark"/>
+			<set_prefix/>
+			<set_index>6</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>B7</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark"/>
+			<set_prefix/>
+			<set_index>7</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>B8</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/description"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>synthetic benchmark A of the MaRDMO tests</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/description"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>synthetic benchmark B of the MaRDMO tests</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/description"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>No Description Provided!</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/description"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>synthetic benchmark for evaluating the performance of computers</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/description"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>synthetic benchmark typed into a relation</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/description"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>No Description Provided!</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/description"/>
+			<set_prefix>6</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>synthetic benchmark typed into a relation of an algorithmic task</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/description"/>
+			<set_prefix>7</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>No Description Provided!</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/id"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>new item</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:b6028d35-ec68-52b9-bc87-a9217451b45d</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/id"/>
+			<set_prefix/>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>new item</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:a93374f4-1de1-52ce-88e0-c99cc3c6caee</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/id"/>
+			<set_prefix/>
+			<set_index>2</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>HPL (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826014</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/id"/>
+			<set_prefix/>
+			<set_index>3</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Whetstone (synthetic benchmark for evaluating the performance of computers) [wikidata]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>wikidata:Q608140</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/id"/>
+			<set_prefix/>
+			<set_index>4</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>new item</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:2ce2c556-412c-5f54-be7f-9da7340fbb33</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/id"/>
+			<set_prefix/>
+			<set_index>5</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>MIPLIB 2017 benchmark set for mixed-integer programming (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826034</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/id"/>
+			<set_prefix/>
+			<set_index>6</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>new item</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:67ab3bb1-98ff-5c7b-b245-85294b540c51</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/id"/>
+			<set_prefix/>
+			<set_index>7</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>High Performance Conjugate Gradient (HPCG) benchmark (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826047</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic benchmark A</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/name"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic benchmark B</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/name"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>HPL</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/name"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Whetstone</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/name"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic benchmark typed</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/name"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>MIPLIB 2017 benchmark set for mixed-integer programming</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/name"/>
+			<set_prefix>6</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic benchmark typed again</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/name"/>
+			<set_prefix>7</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>High Performance Conjugate Gradient (HPCG) benchmark</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/reference"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>10.5281/zenodo.4011111</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/doi"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/reference"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>Steel_Profile</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/morwiki"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/reference"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>https://www.mardi4nfdi.de/</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/described-at-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/reference"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>https://github.com/MaRDI4NFDI/MaRDMO-Plugin</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/source-code-repository-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/reference"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>https://portal.mardi4nfdi.de/</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/described-at-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/reference"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>2</collection_index>
+			<text>https://www.netlib.org/benchmark/</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/described-at-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/reference"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>https://portal.mardi4nfdi.de/</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/described-at-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/reference"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>Flow_Meter</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/morwiki"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/reference"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>2</collection_index>
+			<text>https://miplib.zib.de/</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/described-at-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/reference"/>
+			<set_prefix>6</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>https://www.mardi4nfdi.de/</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/described-at-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/benchmark/reference"/>
+			<set_prefix>7</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>2</collection_index>
+			<text>http://www.hpcg-benchmark.org/</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/described-at-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>AT1</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem"/>
+			<set_prefix/>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>AT2</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem"/>
+			<set_prefix/>
+			<set_index>2</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>AT3</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem"/>
+			<set_prefix/>
+			<set_index>3</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>AT4</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem"/>
+			<set_prefix/>
+			<set_index>4</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>AT5</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem"/>
+			<set_prefix/>
+			<set_index>5</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>AT6</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem"/>
+			<set_prefix/>
+			<set_index>6</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>AT7</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/benchmark-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic benchmark A (synthetic benchmark A of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:b6028d35-ec68-52b9-bc87-a9217451b45d</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/benchmark-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>HPL (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826014</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/benchmark-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>Whetstone (synthetic benchmark for evaluating the performance of computers) [wikidata]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>wikidata:Q608140</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/benchmark-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>MaRDMO synthetic benchmark typed again (synthetic benchmark typed into a relation of an algorithmic task) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:67ab3bb1-98ff-5c7b-b245-85294b540c51</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/benchmark-relatant"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic benchmark B (synthetic benchmark B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:a93374f4-1de1-52ce-88e0-c99cc3c6caee</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/benchmark-relatant"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>HPL (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826014</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/benchmark-relatant"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>High Performance Conjugate Gradient (HPCG) benchmark (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826047</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/description"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>synthetic algorithmic task A of the MaRDMO tests</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/description"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>synthetic algorithmic task B of the MaRDMO tests</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/description"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/description"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>operations research problem of packing items into the fewest bins</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/description"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Systems Ax=b where A is Hermitian/symmetric positive definite, admitting Cholesky factorization and specialized Krylov solvers such as Conjugate Gradient.</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/description"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>No Description Provided!</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/description"/>
+			<set_prefix>6</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>synthetic algorithmic task typed into a relation</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/id"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>new item</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:cfc2a60d-f0be-59a7-8107-3685a9f30eec</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/id"/>
+			<set_prefix/>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>new item</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:309e04e9-72f4-5ff8-91fe-ad372d2cf235</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/id"/>
+			<set_prefix/>
+			<set_index>2</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825656</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/id"/>
+			<set_prefix/>
+			<set_index>3</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>bin packing problem (operations research problem of packing items into the fewest bins) [wikidata]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>wikidata:Q814581</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/id"/>
+			<set_prefix/>
+			<set_index>4</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Problem Class: Symmetric positive definite (SPD) linear systems (Systems Ax=b where A is Hermitian/symmetric positive definite, admitting Cholesky factorization and specialized Krylov solvers such as Conjugate Gradient.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825781</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/id"/>
+			<set_prefix/>
+			<set_index>5</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Linear system of equations (Ax=b) (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825573</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/id"/>
+			<set_prefix/>
+			<set_index>6</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>new item</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:240c94dc-3b00-5bb2-bff9-a481e1f87d43</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithmic task A</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/name"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithmic task B</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/name"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Problem Class: Sorting items under a total order (internal memory)</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/name"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>bin packing problem</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/name"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Problem Class: Symmetric positive definite (SPD) linear systems</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/name"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Linear system of equations (Ax=b)</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/name"/>
+			<set_prefix>6</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithmic task typed</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/problem-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithmic task B (synthetic algorithmic task B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:309e04e9-72f4-5ff8-91fe-ad372d2cf235</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/problem-relatant"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithmic task A (synthetic algorithmic task A of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:cfc2a60d-f0be-59a7-8107-3685a9f30eec</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/problem-relatant"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>1</collection_index>
+			<text>Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825656</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/problem-relatant"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Symmetric Linear Problem (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825352</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/problem-relatant"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>Preconditioning a Distributed Linear Problem (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825650</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/problem-relatant"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>2</collection_index>
+			<text>Symmetric Positive-Definite Linear Problem (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825744</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/problem-relatant"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>3</collection_index>
+			<text>Saddle Point Problem (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825764</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/problem-relatant"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>4</collection_index>
+			<text>Preconditioning a Linear Problem (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826110</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/problem-relation"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/specialized-by"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/problem-relation"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/specializes"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/problem/problem-relation"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/specialized-by"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>P1</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication"/>
+			<set_prefix/>
+			<set_index>1</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>P2</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication"/>
+			<set_prefix/>
+			<set_index>2</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>P3</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication"/>
+			<set_prefix/>
+			<set_index>3</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>P4</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication"/>
+			<set_prefix/>
+			<set_index>4</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>P5</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication"/>
+			<set_prefix/>
+			<set_index>5</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>P6</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication"/>
+			<set_prefix/>
+			<set_index>6</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>P7</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication"/>
+			<set_prefix/>
+			<set_index>7</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>P8</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>P9</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication"/>
+			<set_prefix/>
+			<set_index>9</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>P10</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>P11</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>BiCGSTAB (stabilized BiCG) for improved smooth convergence on nonsymmetric systems (Enhances BiCG by introducing a stabilization (minimal residual) step to reduce oscillatory behavior; widely used with ILU-type preconditioners.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825326</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>Cholesky (LL^T) factorization for SPD matrices (For SPD matrices A=LL^T (or A=R^TR), enabling fast solves and log-determinants; numerically stable and halves the floating-point work compared to LU for SPD problems. Forms the basis of many preconditioners.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825339</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>2</collection_index>
+			<text>Gaussian/LU factorization specialized to band-diagonal matrices (Stores only the populated diagonals and performs band-aware elimination with reduced fill and operation count proportional to the bandwidth. Common in PDE discretizations where the bandwidth is modest relative to n.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825417</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>3</collection_index>
+			<text>LU decomposition with (partial) pivoting for solving Ax=b and computing determinants (Factorizes a nonsingular matrix A into PA = LU with a permutation P, unit-lower L, and upper-triangular U. Once factored, multiple right-hand sides and determinants are efficient, and the factorization is more stable than naive Gauss-Jordan.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825507</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>4</collection_index>
+			<text>Conjugate Gradient (CG) for sparse symmetric positive definite systems (Krylov subspace method minimizing the A-norm of the error; per-iteration cost is O(nnz) and convergence depends on κ(A) and preconditioning quality. Cornerstone solver for large SPD problems arising from PDEs.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825529</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>5</collection_index>
+			<text>Generalized Minimal Residual (Builds an orthonormal Krylov basis via Arnoldi and chooses the iterate with minimal residual over the subspace; restarted and flexible variants control memory and cost. Robust and widely applicable with suitable preconditioning.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825578</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>6</collection_index>
+			<text>Björck-Pereyra O(n^2) algorithm for solving Vandermonde systems (Exploits the special structure of Vandermonde matrices to reduce work and improve numerical behavior compared to naive Gaussian elimination; useful in polynomial interpolation contexts.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825600</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>7</collection_index>
+			<text>Thomas algorithm (tridiagonal matrix algorithm) for O(n) solution of tridiagonal systems (Performs a forward sweep eliminating subdiagonal entries followed by back substitution, exploiting the tridiagonal pattern for linear-time work and storage. Stable for diagonally dominant or SPD problems; otherwise pivoting may be needed.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825618</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>8</collection_index>
+			<text>Classical Gaussian elimination with pivoting plus back-substitution for dense linear systems (Forward elimination transforms A to an upper-triangular U using row operations and (usually) partial pivoting; back-substitution then solves Ux=b. This is the workhorse of dense linear algebra and forms the basis for LU factorization used by LAPACK and most libraries.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825760</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>9</collection_index>
+			<text>Gauss-Jordan elimination to compute reduced row-echelon form and matrix inverses (Row-reduction with both forward elimination and full back-elimination to produce RREF and, optionally, A^{-1} by augmenting with the identity. Robust pivoting strategies are essential; numerical stability is generally inferior to LU with partial pivoting for solving Ax=b. This method is pedagogically transparent but rarely used in production solvers for dense systems.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825773</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>10</collection_index>
+			<text>BiConjugate Gradient (BiCG) for nonsymmetric sparse linear systems (Extends CG to nonsymmetric matrices by building polynomial approximations in bi-orthogonal Krylov subspaces; may suffer irregular convergence, often superseded by stabilized variants like BiCGSTAB.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825862</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>11</collection_index>
+			<text>Cyclic tridiagonal solver via Sherman-Morrison rank-1 update (Reduces a cyclic tridiagonal system to a standard tridiagonal solve plus a low-rank correction using the Sherman-Morrison formula; retains O(n) structure while handling periodic boundary conditions.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825953</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Conjugate Gradient (CG) for sparse symmetric positive definite systems (Krylov subspace method minimizing the A-norm of the error; per-iteration cost is O(nnz) and convergence depends on κ(A) and preconditioning quality. Cornerstone solver for large SPD problems arising from PDEs.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825529</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>conjugate gradient (cg) for spd linear systems and as a nonlinear cg optimizer (In optimization, nonlinear CG uses conjugacy with line searches; linear CG solves spd systems in Newton/LM subproblems.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825536</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>5</set_prefix>
+			<set_index>1</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Conjugate Gradients (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825434</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>7</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithm A (synthetic algorithm A of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:4cc73cb2-f227-53c3-8c43-5d0031b9fbc8</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>7</set_prefix>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Thomas algorithm (tridiagonal matrix algorithm) for O(n) solution of tridiagonal systems (Performs a forward sweep eliminating subdiagonal entries followed by back substitution, exploiting the tridiagonal pattern for linear-time work and storage. Stable for diagonally dominant or SPD problems; otherwise pivoting may be needed.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825618</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>7</set_prefix>
+			<set_index>2</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:5668578d-1992-557e-aad9-4befe0b1758e</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>7</set_prefix>
+			<set_index>3</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithm A (synthetic algorithm A of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:4cc73cb2-f227-53c3-8c43-5d0031b9fbc8</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>7</set_prefix>
+			<set_index>4</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Quicksort: in-place partition-based divide-and-conquer comparison sorting algorithm (Hoare partition scheme) (Recursively partitions the array around a pivot and sorts subarrays in place; average-case O(n log n) with small constant factors. Performance hinges on pivot selection and handling of equal keys; randomized and three-way variants mitigate worst cases.) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825489</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>8</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:5668578d-1992-557e-aad9-4befe0b1758e</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relatant"/>
+			<set_prefix>9</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic algorithm A (synthetic algorithm A of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:4cc73cb2-f227-53c3-8c43-5d0031b9fbc8</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relation"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/analyzes"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relation"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/analyzes"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relation"/>
+			<set_prefix>5</set_prefix>
+			<set_index>1</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/invents"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relation"/>
+			<set_prefix>7</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/analyzes"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relation"/>
+			<set_prefix>7</set_prefix>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/applies"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relation"/>
+			<set_prefix>7</set_prefix>
+			<set_index>2</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/invents"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relation"/>
+			<set_prefix>7</set_prefix>
+			<set_index>3</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/studies"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relation"/>
+			<set_prefix>7</set_prefix>
+			<set_index>4</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/surveys"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relation"/>
+			<set_prefix>8</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/applies"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/algorithm-relation"/>
+			<set_prefix>9</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/invents"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/description"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>researcher ORCID ID = 0000-0003-3662-7203</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/description"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>No Description Provided!</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/description"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>2</collection_index>
+			<text>scientist</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/description"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scientist (ORCID iD 0000-0001-9948-7119)</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/description"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>No Description Provided!</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/id"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>wikidata:Q61088351</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/id"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>mardi:Q1890089</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/id"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>2</collection_index>
+			<text>user:c8a119d6-739c-5709-8bdc-77cb95ee7d6c</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/id"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>user:a507ba3c-6a4e-5eb9-b6fc-761bdafc99ad</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/id"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>mardi:Q615138</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/name"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Mathew Schwartz</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/name"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>Todd C. Pataky</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/name"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>2</collection_index>
+			<text>Cyril Donnelly</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/name"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Jan Janssen</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/name"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>Jörg Neugebauer</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/orcid"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>0000-0003-3662-7203</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/orcid"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>0000-0002-8292-7189</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/orcid"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>2</collection_index>
+			<text/>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/orcid"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>0000-0001-9948-7119</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/orcid"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>0000-0002-7903-2472</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/wikidata"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/wikidata"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text/>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/wikidata"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>2</collection_index>
+			<text/>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/wikidata"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/wikidata"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text/>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/zbmath"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/zbmath"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text/>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/zbmath"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>2</collection_index>
+			<text/>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/zbmath"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/author/zbmath"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text/>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/benchmark-or-software-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>HPL (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826014</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/benchmark-or-software-relatant"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>HPL (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826014</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/benchmark-or-software-relatant"/>
+			<set_prefix>10</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic software B (synthetic software B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:52fc8d76-8b56-5ac6-b3cd-6f70b087c4e9</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/benchmark-or-software-relatant"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825400</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/benchmark-or-software-relatant"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>ScaLAPACK - Scalable Linear Algebra PACKage (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825571</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/benchmark-or-software-relatant"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>SUITESPARSE: A Suite Of Sparse Matrix Software (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825373</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/benchmark-or-software-relatant"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825400</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/benchmark-or-software-relatant"/>
+			<set_prefix>6</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>High Performance Conjugate Gradient (HPCG) benchmark (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826047</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/benchmark-or-software-relatant"/>
+			<set_prefix>7</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic software A (synthetic software A of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:200eafb2-2133-5ddc-8bbd-c28d987b47e7</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/benchmark-or-software-relatant"/>
+			<set_prefix>7</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>1</collection_index>
+			<text>LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825400</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/benchmark-or-software-relatant"/>
+			<set_prefix>7</set_prefix>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic benchmark A (synthetic benchmark A of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:b6028d35-ec68-52b9-bc87-a9217451b45d</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/benchmark-or-software-relatant"/>
+			<set_prefix>7</set_prefix>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>1</collection_index>
+			<text>HPL (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826014</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/date"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>2020-08-21T00:00:00Z</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/date"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>2026-09-10T00:00:00Z</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/description"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>book chapter</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/description"/>
+			<set_prefix/>
+			<set_index>1</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scientific article</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/description"/>
+			<set_prefix/>
+			<set_index>2</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scientific article; zbMATH DE number 1546560</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/description"/>
+			<set_prefix/>
+			<set_index>3</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scientific article; zbMATH DE number 1372110</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/description"/>
+			<set_prefix/>
+			<set_index>4</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>academic book</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/description"/>
+			<set_prefix/>
+			<set_index>5</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scientific article</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/description"/>
+			<set_prefix/>
+			<set_index>6</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>report</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/description"/>
+			<set_prefix/>
+			<set_index>7</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scientific article; zbMATH DE number 5182347</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/description"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scientific article published on 21 August 2020</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/description"/>
+			<set_prefix/>
+			<set_index>9</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>No Description Provided!</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/description"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scientific article (doi: 10.21105/joss.10961)</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/documents-uses-relation"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/documents"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/documents-uses-relation"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/documents"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/documents-uses-relation"/>
+			<set_prefix>10</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/documents"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/documents-uses-relation"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/documents"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/documents-uses-relation"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/documents"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/documents-uses-relation"/>
+			<set_prefix>6</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/documents"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/documents-uses-relation"/>
+			<set_prefix>7</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/documents"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/documents-uses-relation"/>
+			<set_prefix>7</set_prefix>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mardmo/uses"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/entry-type"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>chapter</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/entry-type"/>
+			<set_prefix/>
+			<set_index>1</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scholarly article</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/entry-type"/>
+			<set_prefix/>
+			<set_index>2</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scholarly article</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/entry-type"/>
+			<set_prefix/>
+			<set_index>3</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scholarly article</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/entry-type"/>
+			<set_prefix/>
+			<set_index>4</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>book</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/entry-type"/>
+			<set_prefix/>
+			<set_index>5</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scholarly article</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/entry-type"/>
+			<set_prefix/>
+			<set_index>6</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>report</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/entry-type"/>
+			<set_prefix/>
+			<set_index>7</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scholarly article</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/entry-type"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scholarly article</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/entry-type"/>
+			<set_prefix/>
+			<set_index>9</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scholarly article</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/entry-type"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>scholarly article</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/id"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>The LINPACK Benchmark: An explanation (book chapter) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6824988</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/id"/>
+			<set_prefix/>
+			<set_index>1</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>The LINPACK Benchmark: past, present and future (scientific article) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825078</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/id"/>
+			<set_prefix/>
+			<set_index>2</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Numerical linear algebra algorithms and software (scientific article; zbMATH DE number 1546560) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q1591199</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/id"/>
+			<set_prefix/>
+			<set_index>3</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>LAPACK Users' Guide (scientific article; zbMATH DE number 1372110) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q3835990</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/id"/>
+			<set_prefix/>
+			<set_index>4</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Matrix Computations (academic book) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6824614</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/id"/>
+			<set_prefix/>
+			<set_index>5</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Methods of conjugate gradients for solving linear systems (scientific article) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6824795</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/id"/>
+			<set_prefix/>
+			<set_index>6</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Toward a New Metric for Ranking High Performance Computing Systems (report) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6824410</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/id"/>
+			<set_prefix/>
+			<set_index>7</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Heroin epidemics, treatment and ODE modelling (scientific article; zbMATH DE number 5182347) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q2643268</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/id"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>seg1d: A Python package for Automated segmentation of one-dimensional (1D) data (scientific article published on 21 August 2020) [wikidata]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>wikidata:Q106245557</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/id"/>
+			<set_prefix/>
+			<set_index>9</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Structure-Preserving Integrators for Locally Conformally Symplectic Systems: Variational Methods and Globalization (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q7433372</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/id"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>doi:10.21105/joss.10961 [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:6aecf941-036a-52a5-a3c4-895fa4a1dffc</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/issue"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>52</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/issue"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>125</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/journal/description"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>academic journal published by Open Journals, covering computer software</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/journal/description"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>academic journal published by Open Journals, covering computer software</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/journal/id"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>wikidata:Q50817797</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/journal/id"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>wikidata:Q50817797</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/journal/issn"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>2475-9066</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/journal/issn"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>2475-9066</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/journal/name"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Journal of Open Source Software</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/journal/name"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Journal of Open Source Software</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/name"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>The LINPACK Benchmark: An explanation</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/name"/>
+			<set_prefix/>
+			<set_index>1</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>The LINPACK Benchmark: past, present and future</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/name"/>
+			<set_prefix/>
+			<set_index>2</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Numerical linear algebra algorithms and software</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/name"/>
+			<set_prefix/>
+			<set_index>3</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>LAPACK Users' Guide</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/name"/>
+			<set_prefix/>
+			<set_index>4</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Matrix Computations</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/name"/>
+			<set_prefix/>
+			<set_index>5</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Methods of conjugate gradients for solving linear systems</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/name"/>
+			<set_prefix/>
+			<set_index>6</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Toward a New Metric for Ranking High Performance Computing Systems</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/name"/>
+			<set_prefix/>
+			<set_index>7</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Heroin epidemics, treatment and ODE modelling</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/name"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>seg1d: A Python package for Automated segmentation of one-dimensional (1D) data</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/name"/>
+			<set_prefix/>
+			<set_index>9</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Structure-Preserving Integrators for Locally Conformally Symplectic Systems: Variational Methods and Globalization</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/name"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>pysqa - Python Simple Queuing System Adapter</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/page"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>2404</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/page"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>10961</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/reference"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>10.1007/3-540-18991-2_27</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/doi"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/reference"/>
+			<set_prefix/>
+			<set_index>1</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>10.1002/cpe.728</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/doi"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/reference"/>
+			<set_prefix/>
+			<set_index>2</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>10.1016/S0377-0427(00)00400-3</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/doi"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/reference"/>
+			<set_prefix/>
+			<set_index>3</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>10.1137/1.9780898719604</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/doi"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/reference"/>
+			<set_prefix/>
+			<set_index>4</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>/10.56021/9781421407944</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/doi"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/reference"/>
+			<set_prefix/>
+			<set_index>5</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>10.6028/jres.049.044</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/doi"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/reference"/>
+			<set_prefix/>
+			<set_index>6</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>10.2172/1089988</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/doi"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/reference"/>
+			<set_prefix/>
+			<set_index>7</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>10.1016/J.MBS.2006.10.008</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/doi"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/reference"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>10.21105/JOSS.02404</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/doi"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/reference"/>
+			<set_prefix/>
+			<set_index>9</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>10.48550/ARXIV.2611.17256</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/doi"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/reference"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>10.21105/joss.10961</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/doi"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/title"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>seg1d: A Python package for Automated segmentation of one-dimensional (1D) data</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/title"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>pysqa - Python Simple Queuing System Adapter</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/volume"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>5</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/publication/volume"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>11</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>S1</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software"/>
+			<set_prefix/>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>S2</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software"/>
+			<set_prefix/>
+			<set_index>2</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>S3</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software"/>
+			<set_prefix/>
+			<set_index>3</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>S4</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software"/>
+			<set_prefix/>
+			<set_index>4</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>S5</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software"/>
+			<set_prefix/>
+			<set_index>5</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>S6</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software"/>
+			<set_prefix/>
+			<set_index>6</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>S7</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software"/>
+			<set_prefix/>
+			<set_index>7</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>S8</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>S9</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software"/>
+			<set_prefix/>
+			<set_index>9</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>S10</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>S11</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/benchmark-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic benchmark A (synthetic benchmark A of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:b6028d35-ec68-52b9-bc87-a9217451b45d</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/benchmark-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>HPL (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826014</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/benchmark-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>Whetstone (synthetic benchmark for evaluating the performance of computers) [wikidata]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>wikidata:Q608140</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/benchmark-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>MaRDMO synthetic benchmark typed (synthetic benchmark typed into a relation) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:2ce2c556-412c-5f54-be7f-9da7340fbb33</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/benchmark-relatant"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic benchmark B (synthetic benchmark B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:a93374f4-1de1-52ce-88e0-c99cc3c6caee</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/benchmark-relatant"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>MIPLIB 2017 benchmark set for mixed-integer programming (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826034</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/dependency-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic software B (synthetic software B of the MaRDMO tests) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:52fc8d76-8b56-5ac6-b3cd-6f70b087c4e9</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/dependency-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825400</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/dependency-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>matplotlib-inline (Python library) [wikidata]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>wikidata:Q107380685</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/dependency-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>MaRDMO synthetic software typed (synthetic software typed into a relation) [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:cb1fb66d-d7a9-59ec-a49b-2f4f2dee1110</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/dependency-relatant"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>traitlets (Python library) [wikidata]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>wikidata:Q107380679</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/description"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>synthetic software A of the MaRDMO tests</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/description"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>synthetic software B of the MaRDMO tests</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/description"/>
+			<set_prefix>10</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>synthetic software typed into a relation of an algorithm</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/description"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>No Description Provided!</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/description"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Python library</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/description"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Python library</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/description"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/description"/>
+			<set_prefix>6</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>synthetic software typed into a relation</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/description"/>
+			<set_prefix>7</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>No Description Provided!</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/description"/>
+			<set_prefix>8</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>No Description Provided!</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/description"/>
+			<set_prefix>9</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>No Description Provided!</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/id"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>new item</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:200eafb2-2133-5ddc-8bbd-c28d987b47e7</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/id"/>
+			<set_prefix/>
+			<set_index>1</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>new item</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:52fc8d76-8b56-5ac6-b3cd-6f70b087c4e9</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/id"/>
+			<set_prefix/>
+			<set_index>2</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>SciPy (Python) — wrappers and algorithms (dense/sparse) (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825551</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/id"/>
+			<set_prefix/>
+			<set_index>3</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>matplotlib-inline (Python library) [wikidata]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>wikidata:Q107380685</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/id"/>
+			<set_prefix/>
+			<set_index>4</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>traitlets (Python library) [wikidata]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>wikidata:Q107380679</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/id"/>
+			<set_prefix/>
+			<set_index>5</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825400</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/id"/>
+			<set_prefix/>
+			<set_index>6</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>new item</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:cb1fb66d-d7a9-59ec-a49b-2f4f2dee1110</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/id"/>
+			<set_prefix/>
+			<set_index>7</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>PETSc — scalable Krylov and preconditioning framework (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825671</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/id"/>
+			<set_prefix/>
+			<set_index>8</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Trilinos — suite of sparse solvers and preconditioners (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6825738</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/id"/>
+			<set_prefix/>
+			<set_index>9</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>NVIDIA cuSOLVER — GPU dense/sparse direct solvers (No Description Provided!) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6826026</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/id"/>
+			<set_prefix/>
+			<set_index>10</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>new item</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:36f7d52b-af13-5328-aaa6-6f0912b944ed</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic software A</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/name"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic software B</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/name"/>
+			<set_prefix>10</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic software typed again</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/name"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>SciPy (Python) — wrappers and algorithms (dense/sparse)</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/name"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>matplotlib-inline</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/name"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>traitlets</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/name"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>LAPACK - Linear Algebra PACKage</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/name"/>
+			<set_prefix>6</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>MaRDMO synthetic software typed</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/name"/>
+			<set_prefix>7</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>PETSc — scalable Krylov and preconditioning framework</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/name"/>
+			<set_prefix>8</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>Trilinos — suite of sparse solvers and preconditioners</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/name"/>
+			<set_prefix>9</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>NVIDIA cuSOLVER — GPU dense/sparse direct solvers</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/programming-language-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Python (general-purpose programming language) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q6230810</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/programming-language-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>Fortran 90 (1990 edition of the Fortran programming language standard) [wikidata]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>wikidata:Q20754790</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/programming-language-relatant"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>MaRDMO synthetic programming language [project]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>user:c65deb29-14a7-510d-b99c-b56011e45740</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/programming-language-relatant"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Fortran (general-purpose programming language) [mardi]</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id>mardi:Q56773</external_id>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/reference"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>10.5281/zenodo.4011112</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/doi"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/reference"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>4383</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/swmath"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/reference"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>https://www.mardi4nfdi.de/</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/described-at-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/reference"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>https://github.com/MaRDI4NFDI/MaRDMO-Plugin</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/source-code-repository-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/reference"/>
+			<set_prefix>1</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/source-code-repository-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/reference"/>
+			<set_prefix>10</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>4384</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/swmath"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/reference"/>
+			<set_prefix>2</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>https://scipy.org/</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/described-at-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/reference"/>
+			<set_prefix>3</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>3</collection_index>
+			<text>https://github.com/ipython/matplotlib-inline</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/source-code-repository-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/reference"/>
+			<set_prefix>4</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>https://portal.mardi4nfdi.de/</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/described-at-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/reference"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>1</collection_index>
+			<text>503</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/swmath"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/reference"/>
+			<set_prefix>5</set_prefix>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>2</collection_index>
+			<text>http://www.netlib.org/lapack/</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/described-at-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/software/reference"/>
+			<set_prefix>6</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>https://www.mardi4nfdi.de/</text>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/described-at-url"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-01-01T00:00:00+00:00</created>
+			<updated>2026-01-01T00:00:00+00:00</updated>
+		</value>
+	</values>
+	<created>2026-01-01T00:00:00+00:00</created>
+	<updated>2026-01-01T00:00:00+00:00</updated>
+</project>

@@ -1,4 +1,4 @@
-# Part 2 of 7 of the MaRDI query task_mardi.sparql (see README.md).
+# Part 2 of 8 of the MaRDI query task_mardi.sparql (see README.md).
 SELECT
 ?id
 ?is_linear

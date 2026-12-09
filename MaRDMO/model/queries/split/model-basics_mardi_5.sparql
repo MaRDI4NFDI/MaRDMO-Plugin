@@ -1,4 +1,4 @@
-# Part 5 of 9 of the MaRDI query model-basics_mardi.sparql (see README.md).
+# Part 5 of 10 of the MaRDI query model-basics_mardi.sparql (see README.md).
 SELECT
 ?id
 (GROUP_CONCAT(DISTINCT CONCAT(?rp, " || ", ?rpl, " || ", ?rpd); SEPARATOR=" <|> ") AS ?models)
@@ -20,13 +20,15 @@ WHERE {{
             ?rpraw rdfs:label ?rplraw.
             FILTER (lang(?rplraw) = 'en')
         }}
-        BIND(COALESCE(?rplraw, "No Label Provided!") AS ?rpl)
+        OPTIONAL {{ ?rpraw rdfs:label ?rplraw_mul . FILTER (lang(?rplraw_mul) = 'mul') }}
+        BIND(COALESCE(?rplraw, ?rplraw_mul, "No Label Provided!") AS ?rpl)
         
         OPTIONAL {{
             ?rpraw schema:description ?rpdraw
             FILTER (lang(?rpdraw) = 'en')
         }}
-        BIND(COALESCE(?rpdraw, "No Description Provided!") AS ?rpd)
+        OPTIONAL {{ ?rpraw schema:description ?rpdraw_mul . FILTER (lang(?rpdraw_mul) = 'mul') }}
+        BIND(COALESCE(?rpdraw, ?rpdraw_mul, "No Description Provided!") AS ?rpd)
     }}
 
     OPTIONAL {{
@@ -40,13 +42,15 @@ WHERE {{
             ?assraw rdfs:label ?asslraw.
             FILTER (lang(?asslraw) = 'en')
         }}
-        BIND(COALESCE(?asslraw, "No Label Provided!") AS ?assl)
+        OPTIONAL {{ ?assraw rdfs:label ?asslraw_mul . FILTER (lang(?asslraw_mul) = 'mul') }}
+        BIND(COALESCE(?asslraw, ?asslraw_mul, "No Label Provided!") AS ?assl)
 
         OPTIONAL {{
             ?assraw schema:description ?assdraw
             FILTER (lang(?assdraw) = 'en')
         }}
-        BIND(COALESCE(?assdraw, "No Description Provided!") AS ?assd)
+        OPTIONAL {{ ?assraw schema:description ?assdraw_mul . FILTER (lang(?assdraw_mul) = 'mul') }}
+        BIND(COALESCE(?assdraw, ?assdraw_mul, "No Description Provided!") AS ?assd)
     }}
 
     OPTIONAL {{
@@ -59,13 +63,15 @@ WHERE {{
             ?taraw rdfs:label ?talraw.
             FILTER (lang(?talraw) = 'en')
         }}
-        BIND(COALESCE(?talraw, "No Label Provided!") AS ?tal)
+        OPTIONAL {{ ?taraw rdfs:label ?talraw_mul . FILTER (lang(?talraw_mul) = 'mul') }}
+        BIND(COALESCE(?talraw, ?talraw_mul, "No Label Provided!") AS ?tal)
         
         OPTIONAL {{
             ?taraw schema:description ?tadraw
             FILTER (lang(?tadraw) = 'en')
         }}
-        BIND(COALESCE(?tadraw, "No Description Provided!") AS ?tad)
+        OPTIONAL {{ ?taraw schema:description ?tadraw_mul . FILTER (lang(?tadraw_mul) = 'mul') }}
+        BIND(COALESCE(?tadraw, ?tadraw_mul, "No Description Provided!") AS ?tad)
     }}
 
     OPTIONAL {{
@@ -78,13 +84,15 @@ WHERE {{
             ?confraw rdfs:label ?conflraw.
             FILTER (lang(?conflraw) = 'en')
         }}
-        BIND(COALESCE(?conflraw, "No Label Provided!") AS ?confl)
+        OPTIONAL {{ ?confraw rdfs:label ?conflraw_mul . FILTER (lang(?conflraw_mul) = 'mul') }}
+        BIND(COALESCE(?conflraw, ?conflraw_mul, "No Label Provided!") AS ?confl)
         
         OPTIONAL {{
             ?confraw schema:description ?confdraw
             FILTER (lang(?confdraw) = 'en')
         }}
-        BIND(COALESCE(?confdraw, "No Description Provided!") AS ?confd)
+        OPTIONAL {{ ?confraw schema:description ?confdraw_mul . FILTER (lang(?confdraw_mul) = 'mul') }}
+        BIND(COALESCE(?confdraw, ?confdraw_mul, "No Description Provided!") AS ?confd)
         
         OPTIONAL {{
             ?statement_y pq:{object has role} ?quaraw.

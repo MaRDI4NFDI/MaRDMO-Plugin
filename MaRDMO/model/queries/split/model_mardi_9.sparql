@@ -1,4 +1,4 @@
-# Part 9 of 9 of the MaRDI query model_mardi.sparql (see README.md).
+# Part 9 of 10 of the MaRDI query model_mardi.sparql (see README.md).
 SELECT
 ?id
 (GROUP_CONCAT(DISTINCT CONCAT(?hwfm, " || ", ?hwfml, " || ", ?hwfmd); SEPARATOR=" <|> ") AS ?has_weak_formulation)
@@ -20,13 +20,15 @@ WHERE {{
             ?hwfmraw rdfs:label ?hwfmlraw.
             FILTER (lang(?hwfmlraw) = 'en')
         }}
-        BIND(COALESCE(?hwfmlraw, "No Label Provided!") AS ?hwfml)
+        OPTIONAL {{ ?hwfmraw rdfs:label ?hwfmlraw_mul . FILTER (lang(?hwfmlraw_mul) = 'mul') }}
+        BIND(COALESCE(?hwfmlraw, ?hwfmlraw_mul, "No Label Provided!") AS ?hwfml)
 
         OPTIONAL {{
             ?hwfmraw schema:description ?hwfmdraw
             FILTER (lang(?hwfmdraw) = 'en')
         }}
-        BIND(COALESCE(?hwfmdraw, "No Description Provided!") AS ?hwfmd)
+        OPTIONAL {{ ?hwfmraw schema:description ?hwfmdraw_mul . FILTER (lang(?hwfmdraw_mul) = 'mul') }}
+        BIND(COALESCE(?hwfmdraw, ?hwfmdraw_mul, "No Description Provided!") AS ?hwfmd)
     }}
 
     OPTIONAL {{
@@ -39,13 +41,15 @@ WHERE {{
             ?iwfmraw rdfs:label ?iwfmlraw.
             FILTER (lang(?iwfmlraw) = 'en')
         }}
-        BIND(COALESCE(?iwfmlraw, "No Label Provided!") AS ?iwfml)
+        OPTIONAL {{ ?iwfmraw rdfs:label ?iwfmlraw_mul . FILTER (lang(?iwfmlraw_mul) = 'mul') }}
+        BIND(COALESCE(?iwfmlraw, ?iwfmlraw_mul, "No Label Provided!") AS ?iwfml)
 
         OPTIONAL {{
             ?iwfmraw schema:description ?iwfmdraw
             FILTER (lang(?iwfmdraw) = 'en')
         }}
-        BIND(COALESCE(?iwfmdraw, "No Description Provided!") AS ?iwfmd)
+        OPTIONAL {{ ?iwfmraw schema:description ?iwfmdraw_mul . FILTER (lang(?iwfmdraw_mul) = 'mul') }}
+        BIND(COALESCE(?iwfmdraw, ?iwfmdraw_mul, "No Description Provided!") AS ?iwfmd)
     }}
 
     OPTIONAL {{
@@ -58,13 +62,15 @@ WHERE {{
             ?stmraw rdfs:label ?stmlraw.
             FILTER (lang(?stmlraw) = 'en')
         }}
-        BIND(COALESCE(?stmlraw, "No Label Provided!") AS ?stml)
+         OPTIONAL {{ ?stmraw rdfs:label ?stmlraw_mul . FILTER (lang(?stmlraw_mul) = 'mul') }}
+        BIND(COALESCE(?stmlraw, ?stmlraw_mul, "No Label Provided!") AS ?stml)
         
         OPTIONAL {{
             ?stmraw schema:description ?stmdraw
             FILTER (lang(?stmdraw) = 'en')
         }}
-        BIND(COALESCE(?stmdraw, "No Description Provided!") AS ?stmd)
+        OPTIONAL {{ ?stmraw schema:description ?stmdraw_mul . FILTER (lang(?stmdraw_mul) = 'mul') }}
+        BIND(COALESCE(?stmdraw, ?stmdraw_mul, "No Description Provided!") AS ?stmd)
     }}
 
     OPTIONAL {{
@@ -78,13 +84,15 @@ WHERE {{
             ?pubraw rdfs:label ?publraw.
             FILTER (lang(?publraw) = 'en')
         }}
-        BIND(COALESCE(?publraw, "No Label Provided!") AS ?publ)
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER (lang(?publraw_mul) = 'mul') }}
+        BIND(COALESCE(?publraw, ?publraw_mul, "No Label Provided!") AS ?publ)
         
         OPTIONAL {{
             ?pubraw schema:description ?pubdraw
             FILTER (lang(?pubdraw) = 'en')
         }}
-        BIND(COALESCE(?pubdraw, "No Description Provided!") AS ?pubd)
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_mul . FILTER (lang(?pubdraw_mul) = 'mul') }}
+        BIND(COALESCE(?pubdraw, ?pubdraw_mul, "No Description Provided!") AS ?pubd)
     }}
 }}
 GROUP BY ?id

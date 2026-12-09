@@ -1,0 +1,194 @@
+SELECT
+?id
+(CONCAT("mardi:", STRAFTER(STR(?id), STR(wd:))) AS ?qid)
+(SAMPLE(COALESCE(?itemLabelEn, ?itemLabelMul)) AS ?item_label)
+(SAMPLE(COALESCE(?itemDescriptionEn, ?itemDescriptionMul)) AS ?item_description)
+(GROUP_CONCAT(DISTINCT CONCAT(?prob, " || ", ?probl, " || ", ?probd); separator=" <|> ") AS ?solved_by)
+(GROUP_CONCAT(DISTINCT CONCAT(?imple, " || ", ?implel, " || ", ?impled); separator=" <|> ") AS ?implementation_by)
+(GROUP_CONCAT(DISTINCT CONCAT(?hascomp, " || ", ?hascompl, " || ", ?hascompd); separator=" <|> ") AS ?has_parts)
+(GROUP_CONCAT(DISTINCT CONCAT(?comp, " || ", ?compl, " || ", ?compd); separator=" <|> ") AS ?part_of)
+(GROUP_CONCAT(DISTINCT CONCAT(?hassub, " || ", ?hassubl, " || ", ?hassubd); separator=" <|> ") AS ?has_subclass)
+(GROUP_CONCAT(DISTINCT CONCAT(?sub, " || ", ?subl, " || ", ?subd); separator=" <|> ") AS ?subclass_of)
+(GROUP_CONCAT(DISTINCT CONCAT(?rel, " || ", ?rell, " || ", ?reld); separator=" <|> ") AS ?similar_to)
+(GROUP_CONCAT(DISTINCT CONCAT(?pub, " || ", ?publ, " || ", ?pubd); separator=" <|> ") AS ?publication)
+
+WHERE {{
+  
+    VALUES ?id {{{0}}}
+
+    # The item's own label and description, in English, else "mul" (#229)
+    OPTIONAL {{ ?id rdfs:label ?itemLabelEn . FILTER(LANG(?itemLabelEn) = "en") }}
+    OPTIONAL {{ ?id rdfs:label ?itemLabelMul . FILTER(LANG(?itemLabelMul) = "mul") }}
+    OPTIONAL {{ ?id schema:description ?itemDescriptionEn . FILTER(LANG(?itemDescriptionEn) = "en") }}
+    OPTIONAL {{ ?id schema:description ?itemDescriptionMul . FILTER(LANG(?itemDescriptionMul) = "mul") }}
+
+    OPTIONAL {{
+        ?probraw wdt:{solved by} ?id.
+        BIND(CONCAT("mardi:", STRAFTER(STR(?probraw), STR(wd:))) AS ?prob)
+        
+        ?probraw wdt:{instance of} wd:{algorithmic task}.
+
+        OPTIONAL {{
+            ?probraw rdfs:label ?problraw.
+            FILTER (lang(?problraw) = 'en')
+        }}
+        OPTIONAL {{ ?probraw rdfs:label ?problraw_mul . FILTER (lang(?problraw_mul) = 'mul') }}
+        BIND(COALESCE(?problraw, ?problraw_mul, "No Label Provided!") AS ?probl)
+
+        OPTIONAL {{
+            ?probraw schema:description ?probdraw
+            FILTER (lang(?probdraw) = 'en')
+        }}
+        OPTIONAL {{ ?probraw schema:description ?probdraw_mul . FILTER (lang(?probdraw_mul) = 'mul') }}
+        BIND(COALESCE(?probdraw, ?probdraw_mul, "No Description Provided!") AS ?probd)
+    }}
+
+    OPTIONAL {{
+        ?id wdt:{implemented by} ?impleraw.
+        BIND(CONCAT("mardi:", STRAFTER(STR(?impleraw), STR(wd:))) AS ?imple)
+
+        ?impleraw wdt:{instance of} wd:{software}.
+
+        OPTIONAL {{
+            ?impleraw rdfs:label ?implelraw.
+            FILTER (lang(?implelraw) = 'en')
+        }}
+        OPTIONAL {{ ?impleraw rdfs:label ?implelraw_mul . FILTER (lang(?implelraw_mul) = 'mul') }}
+        BIND(COALESCE(?implelraw, ?implelraw_mul, "No Label Provided!") AS ?implel)
+
+        OPTIONAL {{
+            ?impleraw schema:description ?impledraw
+            FILTER (lang(?impledraw) = 'en')
+        }}
+        OPTIONAL {{ ?impleraw schema:description ?impledraw_mul . FILTER (lang(?impledraw_mul) = 'mul') }}
+        BIND(COALESCE(?impledraw, ?impledraw_mul, "No Description Provided!") AS ?impled)
+    }}
+
+    OPTIONAL {{
+        ?id wdt:{has part(s)} ?hascompraw.
+        BIND(CONCAT("mardi:", STRAFTER(STR(?hascompraw), STR(wd:))) AS ?hascomp)
+
+        ?hascompraw wdt:{instance of} wd:{algorithm}.
+
+        OPTIONAL {{
+            ?hascompraw rdfs:label ?hascomplraw.
+            FILTER (lang(?hascomplraw) = 'en')
+        }}
+        OPTIONAL {{ ?hascompraw rdfs:label ?hascomplraw_mul . FILTER (lang(?hascomplraw_mul) = 'mul') }}
+        BIND(COALESCE(?hascomplraw, ?hascomplraw_mul, "No Label Provided!") AS ?hascompl)
+
+        OPTIONAL {{
+            ?hascompraw schema:description ?hascompdraw
+            FILTER (lang(?hascompdraw) = 'en')
+        }}
+        OPTIONAL {{ ?hascompraw schema:description ?hascompdraw_mul . FILTER (lang(?hascompdraw_mul) = 'mul') }}
+        BIND(COALESCE(?hascompdraw, ?hascompdraw_mul, "No Description Provided!") AS ?hascompd)
+    }}
+
+    OPTIONAL {{
+        ?compraw wdt:{has part(s)} ?id.
+        BIND(CONCAT("mardi:", STRAFTER(STR(?compraw), STR(wd:))) AS ?comp)
+
+        ?compraw wdt:{instance of} wd:{algorithm}.
+
+        OPTIONAL {{
+            ?compraw rdfs:label ?complraw.
+            FILTER (lang(?complraw) = 'en')
+        }}
+        OPTIONAL {{ ?compraw rdfs:label ?complraw_mul . FILTER (lang(?complraw_mul) = 'mul') }}
+        BIND(COALESCE(?complraw, ?complraw_mul, "No Label Provided!") AS ?compl)
+
+        OPTIONAL {{
+            ?compraw schema:description ?compdraw
+            FILTER (lang(?compdraw) = 'en')
+        }}
+        OPTIONAL {{ ?compraw schema:description ?compdraw_mul . FILTER (lang(?compdraw_mul) = 'mul') }}
+        BIND(COALESCE(?compdraw, ?compdraw_mul, "No Description Provided!") AS ?compd)
+    }}
+
+    OPTIONAL {{
+        ?hassubraw wdt:{subclass of} ?id.
+        BIND(CONCAT("mardi:", STRAFTER(STR(?hassubraw), STR(wd:))) AS ?hassub)
+
+        ?hassubraw wdt:{instance of} wd:{algorithm}.
+
+        OPTIONAL {{
+            ?hassubraw rdfs:label ?hassublraw.
+            FILTER (lang(?hassublraw) = 'en')
+        }}
+        OPTIONAL {{ ?hassubraw rdfs:label ?hassublraw_mul . FILTER (lang(?hassublraw_mul) = 'mul') }}
+        BIND(COALESCE(?hassublraw, ?hassublraw_mul, "No Label Provided!") AS ?hassubl)
+
+        OPTIONAL {{
+            ?hassubraw schema:description ?hassubdraw
+            FILTER (lang(?hassubdraw) = 'en')
+        }}
+        OPTIONAL {{ ?hassubraw schema:description ?hassubdraw_mul . FILTER (lang(?hassubdraw_mul) = 'mul') }}
+        BIND(COALESCE(?hassubdraw, ?hassubdraw_mul, "No Description Provided!") AS ?hassubd)
+    }}
+
+    OPTIONAL {{
+        ?id wdt:{subclass of} ?subraw.
+        BIND(CONCAT("mardi:", STRAFTER(STR(?subraw), STR(wd:))) AS ?sub)
+
+        ?subraw wdt:{instance of} wd:{algorithm}.
+
+        OPTIONAL {{
+            ?subraw rdfs:label ?sublraw.
+            FILTER (lang(?sublraw) = 'en')
+        }}
+        OPTIONAL {{ ?subraw rdfs:label ?sublraw_mul . FILTER (lang(?sublraw_mul) = 'mul') }}
+        BIND(COALESCE(?sublraw, ?sublraw_mul, "No Label Provided!") AS ?subl)
+
+        OPTIONAL {{
+            ?subraw schema:description ?subdraw
+            FILTER (lang(?subdraw) = 'en')
+        }}
+        OPTIONAL {{ ?subraw schema:description ?subdraw_mul . FILTER (lang(?subdraw_mul) = 'mul') }}
+        BIND(COALESCE(?subdraw, ?subdraw_mul, "No Description Provided!") AS ?subd)
+    }}
+
+    OPTIONAL {{
+      ?id wdt:{similar to} ?relraw.
+      BIND(CONCAT("mardi:", STRAFTER(STR(?relraw), STR(wd:))) AS ?rel)
+                   
+      ?relraw wdt:{instance of} wd:{algorithm}.
+
+      OPTIONAL {{
+            ?relraw rdfs:label ?rellraw.
+            FILTER (lang(?rellraw) = 'en')
+        }}
+      OPTIONAL {{ ?relraw rdfs:label ?rellraw_mul . FILTER (lang(?rellraw_mul) = 'mul') }}
+        BIND(COALESCE(?rellraw, ?rellraw_mul, "No Label Provided!") AS ?rell)
+
+        OPTIONAL {{
+            ?relraw schema:description ?reldraw
+            FILTER (lang(?reldraw) = 'en')
+        }}
+        OPTIONAL {{ ?relraw schema:description ?reldraw_mul . FILTER (lang(?reldraw_mul) = 'mul') }}
+        BIND(COALESCE(?reldraw, ?reldraw_mul, "No Description Provided!") AS ?reld)
+    }}
+
+    OPTIONAL {{
+        ?id p:{described by source} ?statement_p .
+        ?statement_p ps:{described by source} ?pubraw .
+        ?statement_p pq:{object has role} ?role .
+        VALUES ?role {{ wd:{analysis} wd:{application} wd:{invention} wd:{review} wd:{study} }}
+        BIND(CONCAT("mardi:", STRAFTER(STR(?pubraw), STR(wd:))) AS ?pub)
+
+        OPTIONAL {{
+            ?pubraw rdfs:label ?publraw .
+            FILTER (lang(?publraw) = 'en')
+        }}
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER (lang(?publraw_mul) = 'mul') }}
+        BIND(COALESCE(?publraw, ?publraw_mul, "No Label Provided!") AS ?publ)
+
+        OPTIONAL {{
+            ?pubraw schema:description ?pubdraw .
+            FILTER (lang(?pubdraw) = 'en')
+        }}
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_mul . FILTER (lang(?pubdraw_mul) = 'mul') }}
+        BIND(COALESCE(?pubdraw, ?pubdraw_mul, "No Description Provided!") AS ?pubd)
+    }}
+}}
+GROUP BY ?id

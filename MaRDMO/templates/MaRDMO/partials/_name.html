@@ -1,5 +1,4 @@
-{% if name %}
-    <h2 id="{{ prefix }}{{ counter }}"> {{ prefix }}{{ counter }}: {{ name }} </h2>
-{% else %}
-    <h2 id="{{ prefix }}{{ counter }}"> {{ prefix }}{{ counter }}: <strong class="mardmo-error">MISSING {{ class }} NAME</strong> </h2>
-{% endif %}
+{% load mardmo_tags %}
+{# A page's heading: its tab (the name in the interview) and its item's name (#152) #}
+<h2 id="{{ values.Anchor }}">{% if values.Tab %}{{ values.Tab }}: {% endif %}{{ name }}</h2>
+{% marks values "Name" as name_marks %}{% if name_marks %}{{ name_marks }} <br>{% endif %}

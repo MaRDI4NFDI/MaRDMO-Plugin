@@ -1,6 +1,8 @@
 SELECT
 ?id
 (REPLACE(STR(?id), "http://www.wikidata.org/entity/", "wikidata:") AS ?qid)
+(SAMPLE(COALESCE(?itemLabelEn, ?itemLabelMul)) AS ?item_label)
+(SAMPLE(COALESCE(?itemDescriptionEn, ?itemDescriptionMul)) AS ?item_description)
 ?size_value ?size_unit ?size_record ?file_format
 ?DOI ?end_time
 (GROUP_CONCAT(DISTINCT CONCAT(?pub, " || ", ?publ, " || ", ?pubd); separator=" <|> ") AS ?publication)
@@ -12,6 +14,12 @@ SELECT
 WHERE {{
 
     VALUES ?id {{{0}}}
+
+    # The item's own label and description, in English, else "mul" (#229)
+    OPTIONAL {{ ?id rdfs:label ?itemLabelEn . FILTER(LANG(?itemLabelEn) = "en") }}
+    OPTIONAL {{ ?id rdfs:label ?itemLabelMul . FILTER(LANG(?itemLabelMul) = "mul") }}
+    OPTIONAL {{ ?id schema:description ?itemDescriptionEn . FILTER(LANG(?itemDescriptionEn) = "en") }}
+    OPTIONAL {{ ?id schema:description ?itemDescriptionMul . FILTER(LANG(?itemDescriptionMul) = "mul") }}
 
     OPTIONAL {{
         ?id p:P3575 ?statementNode.
@@ -60,11 +68,12 @@ WHERE {{
             wd:Q1298668 wd:Q265158 wd:Q788790 wd:Q1724915
         }}
         BIND(REPLACE(STR(?pubraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?pub)
-        SERVICE wikibase:label {{
-            bd:serviceParam wikibase:language "en,[AUTO_LANGUAGE],mul" .
-            ?pubraw rdfs:label ?publraw .
-            ?pubraw schema:description ?pubdraw .
-        }}
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_en . FILTER(LANG(?publraw_en) = "en") }}
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER(LANG(?publraw_mul) = "mul") }}
+        BIND(COALESCE(?publraw_en, ?publraw_mul, STRAFTER(STR(?pubraw), "http://www.wikidata.org/entity/")) AS ?publraw)
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_en . FILTER(LANG(?pubdraw_en) = "en") }}
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_mul . FILTER(LANG(?pubdraw_mul) = "mul") }}
+        BIND(COALESCE(?pubdraw_en, ?pubdraw_mul) AS ?pubdraw)
         BIND(COALESCE(?publraw, "No Label Provided!") AS ?publ)
         BIND(COALESCE(?pubdraw, "No Description Provided!") AS ?pubd)
     }}

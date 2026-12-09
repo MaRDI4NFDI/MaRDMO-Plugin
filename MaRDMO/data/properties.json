@@ -1,5 +1,6 @@
 {
     "approximated by": "P1655",
+    "arXiv ID": "P21",
     "assumes": "P1674",
     "author": "P16",
     "author name string": "P43",
@@ -28,7 +29,6 @@
     "issue": "P25",
     "language of work or name": "P34",
     "linearized by": "P1657",
-    "location": "P365",
     "mandates": "P1563",
     "manifestation of": "P930",
     "MaRDI profile type": "P1460",
@@ -50,7 +50,6 @@
     "quantity_property": "P149",
     "QUDT quantity kind ID": "P1654",
     "QUDT constant ID": "P1693",
-    "series ordinal": "P146",
     "similar to": "P1691",
     "solved by": "P1578",
     "source code repository URL": "P339",
@@ -65,5 +64,8 @@
     "uses": "P557",
     "volume": "P26",
     "Wikidata QID": "P12",
-    "zbMATH author ID": "P676"
+    "zbMATH author ID": "P676",
+    "zbMATH DE Number": "P1451",
+    "zbMATH Open document ID": "P225",
+    "Zenodo ID": "P227"
 }

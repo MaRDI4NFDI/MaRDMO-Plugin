@@ -8,12 +8,13 @@ import pytest
 from django.template.loader import render_to_string
 
 import MaRDMO.model.handlers as handlers
-from MaRDMO.checks import Checks
-from MaRDMO.models import Relatant
+from MaRDMO.model.checks import ModelChecks
+from MaRDMO.project.pages import PageRef
+from MaRDMO.export.problems import attach
+from MaRDMO.core.entities import Relatant
 from MaRDMO.model.utils import map_entity_quantity
-from MaRDMO.payload import GeneratePayload
-from MaRDMO.templatetags.mardmo_tags import element_problems
-from MaRDMO.validators import element_symbol_problems
+from MaRDMO.export.payload import GeneratePayload
+from MaRDMO.components.validators import element_symbol_problems
 
 VELOCITY = {'ID': 'mardi:Q10', 'Name': 'velocity', 'Description': 'speed in a direction'}
 PRESSURE = {'ID': 'mardi:Q11', 'Name': 'pressure', 'Description': 'force per area'}
@@ -61,8 +62,8 @@ def test_missing_symbol_or_quantity_is_left_to_the_other_checks():
 
 
 def checks_for(page):
-    checks = Checks()
-    checks._check_element_symbols(page, 'Formula', 'F1')
+    checks = ModelChecks()
+    checks._check_element_symbols(page, 'Formula', PageRef('formulation', 0, 'f', 'F1'))
     return checks.err
 
 
@@ -81,26 +82,19 @@ def test_symbol_used_in_two_formula_fields_counts_once():
 
 # --- preview
 
-def render(elements):
-    return render_to_string('MaRDMO/partials/_in_defining_formula.html', {'element': elements})
-
-
-def test_preview_marks_the_symbols():
-    elements = {
+def test_preview_shows_the_symbols_problems_of_the_check():
+    '''The marks under the symbol table are the check's problems (#152).'''
+    page = {'Tab': 'F1', 'Anchor': 'page-formulation-0', 'element': {
         0: {'symbol': 'a', 'quantity': VELOCITY, 'Info': {'Type': 'Quantity', 'Name': 'velocity', 'ID': 'mardi:Q10',
                                                          'Description': 'speed'}},
         1: {'symbol': 'a', 'quantity': PRESSURE, 'Info': {'Type': 'Quantity', 'Name': 'pressure', 'ID': 'mardi:Q11',
                                                          'Description': 'force'}},
-        2: {'symbol': 'b'},
-    }
-    html = render(elements)
-    assert html.count('SYMBOL STANDS FOR SEVERAL QUANTITIES') == 2
-    assert 'MISSING QUANTITY OR QUANTITY KIND' in html
-
-
-def test_preview_filter():
-    assert element_problems({0: element('a', VELOCITY), 1: element('a', dict(VELOCITY))}) == {
-        1: 'SYMBOL APPEARS TWICE WITH THE SAME QUANTITY'}
+        2: {'symbol': 'b'}}}
+    checks = ModelChecks()
+    checks._check_element_symbols(page, 'Formula', PageRef('formulation', 0, '', 'F1'))
+    attach({'formulation': {0: page}}, checks.err)
+    html = render_to_string('MaRDMO/partials/_in_defining_formula.html', {'element': page['element'], 'values': page})
+    assert html.count('stands for several quantities') == 1 and 'mardmo-error' in html
 
 
 def test_element_without_quantity_does_not_match_a_page_without_name():
@@ -131,6 +125,18 @@ def test_symbol_without_quantity_is_written_without_one(monkeypatch):
     assert not any('No Label Provided!' in str(info) for _, info in written)
 
 
+def test_only_the_first_of_several_formulas_is_written(monkeypatch, caplog):
+    '''An item has one defining formula; should the portal have two, the first is used and the second logged.'''
+    written = []
+    monkeypatch.setattr(handlers, 'value_editor', lambda project, uri, info: written.append((uri, info)))
+    page = {name: {'uri': f'domain/formulation/{name}'} for name in ('Formula', 'Element Symbol', 'Element Quantity')}
+    data = FormulaData()
+    data.formulas = ['a = b', 'b = a']
+    handlers.write_defining_formula(None, page, data, 3)
+    assert [info['text'] for uri, info in written if uri.endswith('Formula')] == ['a = b']
+    assert 'has 2 defining formulas' in caplog.text
+
+
 # --- export: the symbols of the item on the portal
 
 IN_FORMULA, REPRESENTS = 'P983', 'P984'
@@ -155,7 +161,7 @@ def symbol(payload, value='a', quantity=QUANTITY):
     payload.add_answer(IN_FORMULA, [value, 'math'], subject=FORMULA,
                        qualifier=payload.add_qualifier(REPRESENTS, 'wikibase-item', quantity))
     key = f'RELATION{payload.state.counter - 1}'
-    payload.state.dictionary[key]['exists'] = 'false'    # as the math check finds it
+    payload.state.dictionary[key]['exists'] = 'false'    # as the existence check finds it
     return key
 
 
@@ -166,6 +172,27 @@ def portal(payload, *statements):
          'qualifiers': {REPRESENTS: [{'datavalue': {'value': {'id': q}}} for q in quantities]} if quantities else {}}
         for sid, value, quantities in statements
     ]}}
+
+
+def test_a_portal_formula_with_a_symbol_without_quantity_is_exported(payload):
+    """A portal formula whose symbol has no quantity there (hydrated so): the statement is the portal's own."""
+    payload.state.subject_item, payload.state.subject = FORMULA, {'element': {0: {'symbol': 'a'}}}
+    payload.add_in_defining_formula()
+    key = f'RELATION{payload.state.counter - 1}'
+    statement = payload.state.dictionary[key]['payload']['statement']
+    assert statement['value']['content'] == 'a' and statement.get('qualifiers', []) == []
+    payload._claims = {'Q1': {IN_FORMULA: [{'id': 'Q1$a', 'mainsnak': {'datavalue': {'value': 'a'}}}]}}
+    payload._fetch_claims = lambda qids, api_url, deadline, what: payload._claims
+    payload.check_existing_relations('https://portal.example.org/w/api.php')
+    assert payload.state.dictionary[key]['exists'] == 'true'
+
+
+def test_a_symbol_without_quantity_adds_nothing_to_a_new_formula(payload):
+    payload.state.dictionary['Item0000000003'] = {'id': '', 'label': 'new', 'description': 'a new formula',
+                                                  'statements': []}
+    payload.state.subject_item, payload.state.subject = 'Item0000000003', {'element': {0: {'symbol': 'a'}}}
+    payload.add_in_defining_formula()
+    assert payload.state.dictionary['Item0000000003']['statements'] == []
 
 
 def test_symbol_without_quantity_on_the_portal_is_completed(payload):

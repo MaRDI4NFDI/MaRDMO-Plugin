@@ -2,11 +2,12 @@
 
 The portal's claims are put into the payload's claims cache, so no request
 is made.  Statements are built with add_answer/add_qualifier as the workers
-do; "exists" is set as the SPARQL existence check would.
+do; "exists" is set as the existence check would.
 '''
 import pytest
 
-from MaRDMO.payload import GeneratePayload
+from MaRDMO.export.payload import GeneratePayload
+from MaRDMO.export.payload.claims import same_meaning
 
 CONTAINS, USES, ROLE, SYMBOL, PLATFORM, ASSUMES = 'P1', 'P2', 'P10', 'P11', 'P12', 'P20'
 SUBJECT, OBJECT = 'Item0000000001', 'Item0000000002'
@@ -93,7 +94,7 @@ def test_no_role_is_a_meaning_too(payload):
 
 
 def test_existing_statement_found_by_sparql_with_other_meaning_is_new(payload):
-    '''The SPARQL check does not look at missing qualifiers: a plain "contains" matches one with a role.'''
+    '''The existence check does not look at missing qualifiers: a plain "contains" matches one with a role.'''
     key = relation(payload, exists='true')
     relation(payload, (ROLE, 'Q9'), exists='true')
     portal(payload, claim('Q1$a', 'Q2', **{ROLE: ['Q9']}))
@@ -155,7 +156,7 @@ def test_role_referring_to_a_new_item_is_a_new_statement(payload):
 def test_claims_that_cannot_be_fetched_stop_the_export(payload, monkeypatch):
     import requests
 
-    import MaRDMO.payload as module
+    import MaRDMO.sources.wikibase as module
 
     def unreachable(*args, **kwargs):
         raise requests.exceptions.ConnectionError('offline')
@@ -166,8 +167,7 @@ def test_claims_that_cannot_be_fetched_stop_the_export(payload, monkeypatch):
         payload.merge_qualifiers('https://portal.example.org/w/api.php')
 
 
-
-# --- plain statements found by the SPARQL check (it also finds statements with a qualifier)
+# --- plain statements found by the existence check (it also finds statements with a qualifier)
 
 def test_only_a_plain_statement_against_one_with_a_role(payload):
     '''The export holds only "contains A"; the portal has "contains A as initial condition".'''
@@ -185,7 +185,7 @@ def test_plain_statement_that_is_on_the_portal_stays(payload):
 
 
 def test_statement_with_a_role_against_a_plain_one_is_new(payload):
-    '''The SPARQL check asks for the role, so it does not find the plain statement.'''
+    '''The existence check asks for the role, so it does not find the plain statement.'''
     key = relation(payload, (ROLE, 'Q9'))
     portal(payload, claim('Q1$a', 'Q2'))
     payload.merge_qualifiers('https://portal.example.org/w/api.php')
@@ -280,4 +280,4 @@ def test_one_of_two_platforms_is_another_usage(payload):
     ({(PLATFORM, 'Q40')}, {(PLATFORM, 'Q40'), (PLATFORM, 'Q41')}, False),
 ])
 def test_same_meaning(entry, portal_statement, same):
-    assert GeneratePayload._same_meaning(entry, portal_statement, ROLE) is same
+    assert same_meaning(entry, portal_statement, ROLE) is same

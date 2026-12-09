@@ -16,7 +16,9 @@ license-files = ["LICENSE.md"]
 requires-python = ">=3.10"
 
 dependencies = [
-    "rdmo>=2.5.1"
+    # Below RDMO 3: the interview scripts rely on how RDMO 2 draws the
+    # interview (React components, the save of a typed answer, the tab form)
+    "rdmo>=2.5.1,<3"
 ]
 
 classifiers = [
@@ -31,6 +33,13 @@ classifiers = [
 [project.urls]
 homepage = "https://github.com/MaRDI4NFDI/MaRDMO-Plugin"
 
+[tool.mardmo]
+# The release series of the MaRDMO-Questionnaire this series of MaRDMO works
+# with (#294): MaRDMO 0.8.x with MaRDMO-Questionnaire 2.5.x.  The README says
+# so (tests/static), and the release and every merge into main test against
+# every questionnaire release of the series (.github/scripts/questionnaire_series.py)
+questionnaire = "2.5"
+
 [tool.setuptools.dynamic]
 version = {attr = "MaRDMO.__version__"}
 
@@ -39,7 +48,7 @@ where = ["."]
 include = ["MaRDMO*"]
 
 [tool.setuptools.package-data]
-"MaRDMO" = ["templates/MaRDMO/*.html", "templates/MaRDMO/partials/*.html", "data/*.json", "static/MaRDMO/css/*.css", "static/MaRDMO/images/*.png", "static/MaRDMO/js/**/*", "algorithm/data/*.json", "model/data/*.json", "publication/data/*.json", "search/data/*.json", "workflow/data/*.json", "model/queries/*.sparql", "model/queries/split/*.sparql", "algorithm/queries/*.sparql", "publication/queries/*.sparql", "workflow/queries/*.sparql", "queries/*.sparql"]
+"MaRDMO" = ["templates/MaRDMO/*.html", "templates/MaRDMO/partials/*.html", "data/*.json", "static/MaRDMO/css/*.css", "static/MaRDMO/images/*.png", "static/MaRDMO/js/**/*", "algorithm/data/*.json", "model/data/*.json", "components/publication/data/*.json", "search/data/*.json", "workflow/data/*.json", "model/queries/*.sparql", "model/queries/split/*.sparql", "algorithm/queries/*.sparql", "components/publication/queries/*.sparql", "workflow/queries/*.sparql", "components/fill/queries/*.sparql", "locale/*/LC_MESSAGES/django.po", "locale/*/LC_MESSAGES/django.mo"]
 
 [project.optional-dependencies]
 # pip install -e ".[test]"; the tests and CI use these
@@ -51,7 +60,19 @@ test = [
     "pyyaml>=6",
     "coverage[toml]>=7",
     "ruff>=0.6",
+    # The layers of MaRDMO (lint-imports, see [tool.importlinter]); 2.15 is
+    # the last for Python 3.10 and knows every part of the contracts
+    "import-linter>=2.15,<3",
+    # tests/static/test_package_data.py reads pyproject.toml (tomllib from 3.11)
+    "tomli>=2; python_version < '3.11'",
     "build>=1",
+    # tools/messages.py: the German catalog (tests/static/test_translations.py)
+    "babel>=2.14",
+    "polib>=1.2",
+]
+# pip install -e ".[browser]" && playwright install chromium; tests/browser (BROWSER=1)
+browser = [
+    "playwright>=1.48",
 ]
 
 [tool.pytest.ini_options]
@@ -72,10 +93,65 @@ filterwarnings = [
 [tool.coverage.run]
 source = ["MaRDMO"]
 
+[tool.coverage.report]
+# The floor CI holds the coverage to (93-94 % in every job on 2026-11-23, a
+# little room for the jobs that skip some tests); raise it with the coverage,
+# never lower it
+fail_under = 91
+
 [tool.ruff]
 extend-exclude = ["dev-tests"]
 
 [tool.ruff.lint]
-# Errors only (pyflakes, syntax); style rules can be added later
-select = ["F", "E9"]
+# Errors (pyflakes, syntax) and the blank lines between definitions (PEP 8).
+# The blank-line rules are still preview rules of ruff: preview is on for
+# them only (explicit-preview-rules).  Besides: the syntax of the oldest
+# Python MaRDMO supports (UP: "str | None", not "Optional[str]"), likely bugs
+# (B: zip with strict=), trailing whitespace (W), needless code (PIE, C4) and
+# exceptions swallowed silently (S110) or caught blindly without traceback (BLE).
+# Not TRY400 ("logger.exception" in every except): a source that does not
+# answer is expected and logged without traceback; an unexpected error
+# is logged with it (logger.exception).
+select = ["F", "E9", "E301", "E302", "E303", "E304", "E305", "E306",
+          "UP", "B", "W", "PIE", "C4", "S110", "BLE"]
+preview = true
+explicit-preview-rules = true
 
+# The layers of MaRDMO (docs: Concepts, Architecture), checked by lint-imports
+[tool.importlinter]
+root_package = "MaRDMO"
+# The forbidden contract names packages outside MaRDMO
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Each layer uses only the layers below it; the catalogs are independent of each other"
+type = "layers"
+containers = ["MaRDMO"]
+# ":" siblings may use each other, "|" siblings may not; every module of
+# MaRDMO must be in a layer (exhaustive)
+layers = [
+    "urls : views : main : apps : router : builders : providers : optionsets : templatetags : middleware : checks",
+    "model | algorithm | workflow | search",
+    "export",
+    "components",
+    "project | sources",
+    # MaRDMO's own tables (the baseline of portal items, #241): RDMO's models, nothing of MaRDMO
+    "models",
+    "core",
+]
+exhaustive = true
+exhaustive_ignores = ["locale", "static", "templates", "data", "migrations"]
+ignore_imports = [
+    # The one exception: sources/ commits MaRDMO's pending writes before a
+    # request, so no transaction stays open while waiting for the answer
+    "MaRDMO.sources.* -> MaRDMO.project.writes",
+]
+
+[[tool.importlinter.contracts]]
+# core uses no database and sends no requests: no RDMO, no requests here;
+# django.db is checked by tests/static/test_architecture.py (an outside
+# package's part cannot be forbidden here)
+name = "core uses neither RDMO nor requests"
+type = "forbidden"
+source_modules = ["MaRDMO.core"]
+forbidden_modules = ["rdmo", "requests"]

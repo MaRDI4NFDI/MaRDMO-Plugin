@@ -12,9 +12,12 @@ Provides:
 - Module-level constants built from the above (``RELATIONS``, ``URI_PREFIX_MAP``, etc.)
 '''
 
-from ..constants import BASE_URI, SECTION_MAP_BASE
-from ..getters import get_items, get_mathmoddb, get_properties, get_questions
-from ..publication.constants import get_publication_relations
+from django.utils.translation import gettext_noop as N_
+
+from ..core.constants import BASE_URI, SECTION_MAP_BASE
+from ..core.config import get_items, get_properties, get_questions
+from ..core.properties import get_mathmoddb
+from ..components.publication.constants import get_publication_relations
 
 # Data Properties Check
 data_properties_check = [
@@ -60,33 +63,6 @@ data_properties_per_class = {
     ]
 }
 
-# Key-Item Map for Class-Independent Data Properties
-INDEPENDENT_PROPERTIES = [
-    ('is_ordinary_differential_equation',   'ordinary differential equation'),
-    ('is_partial_differential_equation',    'partial differential equation'),
-    ('is_stochastic_differential_equation', 'stochastic differential equation'),
-    ('is_integro_differential_equation',    'integro-differential equation'),
-    ('is_chemical_constant',                'chemical constant'),
-    ('is_mathematical_constant',            'mathematical constant'),
-    ('is_physical_constant',                'physical constant'),
-]
-
-# Key-Item Map for Class-Dependent Data Properties
-DEPENDENT_PROPERTIES = [
-    ('is_deterministic',     'deterministic'),
-    ('is_stochastic',        'probabilistic'),
-    ('is_dimensional',       'dimensional'),
-    ('is_dimensionless',     'dimensionless'),
-    ('is_dynamic',           'dynamic'),
-    ('is_static',            'static'),
-    ('is_linear',            'linear'),
-    ('is_not_linear',        'nonlinear'),
-    ('is_space_continuous',  'continuous-space'),
-    ('is_space_discrete',    'discrete-space'),
-    ('is_time_continuous',   'continuous-time'),
-    ('is_time_discrete',     'discrete-time'),
-]
-
 # QUDT Reference IDs
 qudt_reference_ids = [
     'qudt_quantitykind_id',
@@ -94,7 +70,7 @@ qudt_reference_ids = [
 ]
 
 # Dictionary for internal / external section names
-SECTION_MAP = {**SECTION_MAP_BASE, 'problem': 'Research Problem'}
+SECTION_MAP = {**SECTION_MAP_BASE, 'problem': N_('Research Problem')}
 
 # Dictionary with list of property names
 props = {
@@ -109,6 +85,7 @@ props = {
         'contains_boundary_condition',
         'contains_constraint_condition',
         'contains_coupling_condition',
+        'contains_definition',
         'contains_initial_condition',
         'contains_final_condition'
     ],
@@ -139,6 +116,7 @@ props = {
         'contains_boundary_condition',
         'contains_constraint_condition',
         'contains_coupling_condition',
+        'contains_definition',
         'contains_initial_condition',
         'contains_final_condition'
     ],
@@ -219,6 +197,9 @@ props = {
     ],
 }
 
+# Relations between quantities that carry assumptions ("assumes" qualifiers, #283)
+QUANTITY_WITH_ASSUMPTION = ['specialized_by', 'specializes', 'approximated_by', 'approximates']
+
 # URI mappings for quantity relations
 relation_uris = {
     ("Quantity", "Quantity"): "Q2Q",
@@ -234,6 +215,7 @@ relatant_uris = {
     ("Quantity", "QuantityKind"): "QQKRelatant",
     ("QuantityKind", "Quantity"): "QKQRelatant",
 }
+
 
 # Relations
 def get_relations():
@@ -267,6 +249,10 @@ def get_relations():
         mathmoddb.get(key='contains_coupling_condition')['url']: [
             properties['contains'],
             items['coupling condition']
+        ],
+        mathmoddb.get(key='contains_definition')['url']: [
+            properties['contains'],
+            items['definition']
         ],
         mathmoddb.get(key='contains_initial_condition')['url']: [
             properties['contains'],
@@ -380,6 +366,7 @@ def get_relations():
     }
     return relations
 
+
 # Parameter for Entity relations
 preview_relations = [
     {
@@ -388,7 +375,6 @@ preview_relations = [
         "relation": None,
         "old_name": "RPRelatant",
         "new_name": "RelationRP",
-        "encryption": "RP",
         "assumption": False,
     },
     {
@@ -397,7 +383,6 @@ preview_relations = [
         "relation": "MM2MF",
         "old_name": "MFRelatant",
         "new_name": "RelationMF",
-        "encryption": "F",
         "assumption": False,
     },
     {
@@ -406,7 +391,6 @@ preview_relations = [
         "relation": None,
         "old_name": "TRelatant",
         "new_name": "RelationT",
-        "encryption": "CT",
         "assumption": False,
     },
     {
@@ -415,7 +399,6 @@ preview_relations = [
         "relation": "IntraClassRelation",
         "old_name": "IntraClassElement",
         "new_name": "RelationMM",
-        "encryption": "MM",
         "assumption": True,
     },
     {
@@ -424,7 +407,6 @@ preview_relations = [
         "relation": "T2MF",
         "old_name": "MFRelatant",
         "new_name": "RelationMF",
-        "encryption": "F",
         "assumption": False,
     },
     {
@@ -433,7 +415,6 @@ preview_relations = [
         "relation": "T2Q",
         "old_name": "QRelatant",
         "new_name": "RelationQQK",
-        "encryption": "QQK",
         "assumption": False,
     },
     {
@@ -442,25 +423,14 @@ preview_relations = [
         "relation": "IntraClassRelation",
         "old_name": "IntraClassElement",
         "new_name": "RelationT",
-        "encryption": "CT",
         "assumption": True,
-    },
-    {
-        "from_idx": "formulation",
-        "to_idx": "formulation",
-        "relation": "MF2MF",
-        "old_name": "MFRelatant",
-        "new_name": "RelationMF1",
-        "encryption": "F",
-        "assumption": False,
     },
     {
         "from_idx": "formulation",
         "to_idx": "formulation",
         "relation": "IntraClassRelation",
         "old_name": "IntraClassElement",
-        "new_name": "RelationMF2",
-        "encryption": "F",
+        "new_name": "RelationMF",
         "assumption": True,
     },
     {
@@ -469,8 +439,7 @@ preview_relations = [
         "relation": "Q2Q",
         "old_name": "QRelatant-Q",
         "new_name": "RelationQQ",
-        "encryption": "QQK",
-        "assumption": False,
+        "assumption": True,
     },
     {
         "from_idx": "quantity",
@@ -478,7 +447,6 @@ preview_relations = [
         "relation": "QK2QK",
         "old_name": "QKRelatant-QK",
         "new_name": "RelationQKQK",
-        "encryption": "QQK",
         "assumption": False,
     },
     {
@@ -487,7 +455,6 @@ preview_relations = [
         "relation": "Q2QK",
         "old_name": "QKRelatant-Q",
         "new_name": "RelationQQK",
-        "encryption": "QQK",
         "assumption": False,
     },
     {
@@ -496,7 +463,6 @@ preview_relations = [
         "relation": "QK2Q",
         "old_name": "QRelatant-QK",
         "new_name": "RelationQKQ",
-        "encryption": "QQK",
         "assumption": False,
     },
     {
@@ -505,7 +471,6 @@ preview_relations = [
         "relation": "IntraClassRelation",
         "old_name": "IntraClassElement",
         "new_name": "RelationRF",
-        "encryption": "AD",
         "assumption": False,
     },
     {
@@ -514,7 +479,6 @@ preview_relations = [
         "relation": None,
         "old_name": "RFRelatant",
         "new_name": "RelationRF",
-        "encryption": "AD",
         "assumption": False,
     },
     {
@@ -523,7 +487,6 @@ preview_relations = [
         "relation": "IntraClassRelation",
         "old_name": "IntraClassElement",
         "new_name": "RelationRP",
-        "encryption": "RP",
         "assumption": False,
     },
     {
@@ -535,17 +498,17 @@ preview_relations = [
         "relation": "P2E",
         "old_name": "EntityRelatant",
         "new_name": "RelationP",
-        "encryption": ["AD", "RP", "MM", "F", "QQK", "CT"],
         "assumption": False,
         "mapping": "publication",
     },
 ]
 
 preview_map_general = [
-    # fromIDX, toIDX, entityOld, entityNew, enc
-    ('model', 'formulation', 'assumption', 'assumptionMapped', 'F'),
-    ('task', 'formulation', 'assumption', 'assumptionMapped', 'F'),
-    ('formulation', 'formulation', 'assumption', 'assumptionMapped', 'F'),
+    # fromIDX, toIDX, entityOld, entityNew
+    ('model', 'formulation', 'assumption', 'assumptionMapped'),
+    ('task', 'formulation', 'assumption', 'assumptionMapped'),
+    ('formulation', 'formulation', 'assumption', 'assumptionMapped'),
+    ('quantity', 'formulation', 'assumption', 'assumptionMapped'),
 ]
 
 preview_map_quantity = [
@@ -553,6 +516,7 @@ preview_map_quantity = [
     ('formulation'),
     ('quantity'),
 ]
+
 
 # URI PREFIX Map (I)
 def get_uri_prefix_map():
@@ -609,7 +573,12 @@ def get_uri_prefix_map():
             "question_id": f'{BASE_URI}{questions["Mathematical Formulation"]["ID"]["uri"]}',
             "prefix": "F"
         },
-        f'{BASE_URI}{questions["Mathematical Formulation"]["MFRelatant"]["uri"]}': {
+        f'{BASE_URI}{questions["Quantity"]["QQAssumption"]["uri"]}': {
+            "question_set": f'{BASE_URI}{questions["Mathematical Formulation"]["uri"]}',
+            "question_id": f'{BASE_URI}{questions["Mathematical Formulation"]["ID"]["uri"]}',
+            "prefix": "F"
+        },
+        f'{BASE_URI}{questions["Mathematical Formulation"]["IntraClassElement"]["uri"]}': {
             "question_set": f'{BASE_URI}{questions["Mathematical Formulation"]["uri"]}',
             "question_id": f'{BASE_URI}{questions["Mathematical Formulation"]["ID"]["uri"]}',
             "prefix": "F"

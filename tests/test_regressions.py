@@ -12,10 +12,12 @@ from pathlib import Path
 
 import pytest
 
-import MaRDMO.queries as queries
-from MaRDMO.getters import get_items, get_mathmoddb, get_properties
-from MaRDMO.model.models import MathematicalModel
-from MaRDMO.payload import GeneratePayload
+import MaRDMO.components.dropdowns as dropdowns
+from MaRDMO.sources.portal import PortalItems
+from MaRDMO.core.config import get_items, get_properties
+from MaRDMO.core.properties import get_mathmoddb
+from MaRDMO.model.entities import MathematicalModel
+from MaRDMO.export.payload import GeneratePayload
 from MaRDMO.templatetags.mardmo_tags import publication_info
 
 PACKAGE = Path(__file__).parents[1] / 'MaRDMO'
@@ -36,17 +38,17 @@ def search_results(monkeypatch):
             {'id': 'Q102', 'display': {'label': {'value': 'Heat Equation'}}},
         ],
     }
-    monkeypatch.setattr(queries, '_cached_search', lambda source, search, item_class, func: results[source])
+    monkeypatch.setattr(dropdowns, '_cached_search', lambda source, search, item_class, func, failed=None: results[source])
 
 
 def test_wikidata_duplicate_of_a_mardi_item_is_left_out(search_results):
-    ids = {option['id'] for option in queries.query_sources('Navier-Stokes', not_found=False)}
+    ids = {option['id'] for option in dropdowns.query_sources('Navier-Stokes', not_found=False)}
     assert ids == {'mardi:Q1', 'mardi:Q2', 'wikidata:Q101', 'wikidata:Q102'}
 
 
 def test_label_without_description_does_not_make_items_the_same(search_results):
     '''"Heat Equation" without description on both sides: both are offered.'''
-    ids = {option['id'] for option in queries.query_sources('Heat', not_found=False)}
+    ids = {option['id'] for option in dropdowns.query_sources('Heat', not_found=False)}
     assert {'mardi:Q2', 'wikidata:Q102'} <= ids
 
 
@@ -64,21 +66,20 @@ def test_model_properties_are_numbered_from_zero():
 # --- Export: new authors and journals
 
 @pytest.fixture
-def new_publication_items():
+def new_publication_items(monkeypatch):
     payload = GeneratePayload(
         url='https://portal.example.org',
         user_items={
-            'Item0000000001': {'ID': 'no journal found', 'Name': 'New Journal', 'Description': 'scientific journal',
-                               'issn': '1234-5678'},
-            'Item0000000002': {'ID': 'no author found', 'Name': 'A. Author', 'Description': 'scientist',
-                               'orcid': '0000-0001-0000-0001', 'zbmath': ''},
+            'Item0000000001': {'ID': 'user:journal', 'Name': 'New Journal', 'Description': 'scientific journal',
+                               'issn': '1234-5678', 'kind': 'journal'},
+            'Item0000000002': {'ID': 'user:author', 'Name': 'A. Author', 'Description': 'scientist',
+                               'orcid': '0000-0001-0000-0001', 'zbmath': '', 'kind': 'author'},
         },
         wikibase={'items': get_items(), 'properties': get_properties(), 'relations': {}},
         dependency={'Item0000000001': set(), 'Item0000000002': set()},
     )
-    # No duplicate search on the portal: neither item exists there
-    payload._check_duplicates = lambda items: None
-    payload._duplicates = {('New Journal', 'scientific journal'): None, ('A. Author', 'scientist'): None}
+    # Neither item exists on the portal
+    monkeypatch.setattr('MaRDMO.export.duplicates.find_portal_items', lambda **kwargs: PortalItems())
     payload.process_items()
     return payload.state.dictionary
 
@@ -112,7 +113,7 @@ def test_statements_with_several_roles_are_not_written_again():
                                 'Item0000000002': {'id': 'Q7395013', 'label': 'initial number of susceptibles'}}
     payload.add_answer(contains, ['Item0000000002', 'wikibase-item'], subject='Item0000000001',
                        qualifier=payload.add_qualifier(role, 'wikibase-item', 'Q6480341'))
-    payload.state.dictionary['RELATION0']['exists'] = 'true'    # the SPARQL check finds the role
+    payload.state.dictionary['RELATION0']['exists'] = 'true'    # the existence check finds the role
     payload._claims = {'Q7395018': {contains: [{
         'id': 'Q7395018$x',
         'mainsnak': {'datavalue': {'value': {'id': 'Q7395013'}}},
@@ -137,8 +138,8 @@ def test_data_sets_are_looked_up_by_doi_only(name):
 
 def test_research_field_relatant_prefix_is_ad():
     '''Research fields are academic disciplines: "AD", not "RF".'''
-    from MaRDMO.constants import BASE_URI
-    from MaRDMO.getters import get_questions
+    from MaRDMO.core.constants import BASE_URI
+    from MaRDMO.core.config import get_questions
     from MaRDMO.model.constants import get_uri_prefix_map
     questions = get_questions('model')
     assert get_uri_prefix_map()[f'{BASE_URI}{questions["Research Problem"]["RFRelatant"]["uri"]}']['prefix'] == 'AD'
@@ -148,17 +149,17 @@ def test_research_field_relatant_prefix_is_ad():
 
 def test_publication_info_counts_what_the_export_creates():
     values = {
-        'ID': 'not found',
+        'ID': 'user:paper',
         'title': 'A Title',
         'date': '2020-05-01',
         'volume': '5', 'issue': '2', 'page': '1-10',
         'author': {
             0: {'Name': 'On Portal', 'ID': 'mardi:Q1'},
-            1: {'Name': 'With ORCID', 'ID': 'no author found', 'orcid': '0000-0001'},
-            2: {'Name': 'Name Only', 'ID': 'no author found'},
+            1: {'Name': 'With ORCID', 'ID': 'user:a1', 'orcid': '0000-0001'},
+            2: {'Name': 'Name Only', 'ID': 'user:a2'},
             3: {'Name': 'Fourth', 'ID': 'wikidata:Q5'},
         },
-        'journal': {0: {'Name': 'New Journal', 'ID': 'no journal found', 'issn': '1234-5678'}},
+        'journal': {0: {'Name': 'New Journal', 'ID': 'user:j', 'issn': '1234-5678'}},
     }
     info = publication_info(values)
     assert info['new'] == ['publication', 'journal', '2 authors']
@@ -182,11 +183,11 @@ def test_publication_on_the_portal_creates_nothing():
 # --- Search results deduplication needs the description
 
 def test_label_description_ignores_options_without_description():
-    assert queries._label_description({'text': 'Heat (No Description Provided!) [wikidata]'}) is None
-    assert queries._label_description({'text': 'Heat Equation (a PDE) [mardi]'}) == ('heat equation', 'a PDE')
+    assert dropdowns._label_description({'text': 'Heat (No Description Provided!) [wikidata]'}) is None
+    assert dropdowns._label_description({'text': 'Heat Equation (a PDE) [mardi]'}) == ('heat equation', 'a PDE')
 
 
 def test_publication_name_is_stored_as_label():
-    from MaRDMO.publication.constants import ITEMINFOS
+    from MaRDMO.components.publication.constants import ITEMINFOS
     assert ITEMINFOS['Name'] == 'label'
 

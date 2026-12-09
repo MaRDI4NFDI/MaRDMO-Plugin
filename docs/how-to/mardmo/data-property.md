@@ -46,9 +46,9 @@ See [How to Create a New Option](../rdmo/add-option.md)
 and [How to Create a New Optionset](../rdmo/add-optionset.md)
 for further information.
 
-### Step 1b — Register the Option in `model/data/mapping.json`
+### Step 1b — Register the Option in `data/mathmoddb.json`
 
-Add an entry to `model/data/mapping.json`.  This file maps MathModDB property
+Add an entry to `data/mathmoddb.json`.  This file maps MathModDB property
 keys to their RDMO option URIs and human-readable labels:
 
 ```json
@@ -57,25 +57,14 @@ keys to their RDMO option URIs and human-readable labels:
 
 ### Step 2 — Register MaRDI Portal QIDs
 
-Add one entry per entity class to `data/items.json` (productive portal) and
-`data/items_staging.json` (staging portal, for testing purposes):
+Add one entry per entity class to `data/items.json`:
 
-**data/items.json:**
 
 ```json
 "dimensional model":         "Q6775551",
 "dimensional formula":       "Q6775550",
 "dimensional quantity":      "Q6775552",
 "dimensional quantity kind": "Q6775553"
-```
-
-**data/items_staging.json:**
-
-```json
-"dimensional model":         "Q13324",
-"dimensional formula":       "Q13323",
-"dimensional quantity":      "Q13325",
-"dimensional quantity kind": "Q13326"
 ```
 
 ### Step 3 — `model/constants.py`
@@ -101,7 +90,7 @@ data_properties_per_class = {
 }
 ```
 
-**3c** — Register as class-dependent.  The second element is the item name
+**3c** (`core/markers.py`, the item kinds shared by the catalogs) — Register as class-dependent.  The second element is the item name
 prefix; MaRDMO appends the entity class name automatically to look up the
 correct Wikibase item ("dimensional model", "dimensional formula", etc.):
 
@@ -170,7 +159,7 @@ See [How to Create a New Option](../rdmo/add-option.md)
 and [How to Create a New Optionset](../rdmo/add-optionset.md)
 for further information.
 
-### Step 1b — Register the Option in `model/data/mapping.json`
+### Step 1b — Register the Option in `data/mathmoddb.json`
 
 ```json
 {"key": "is_physical_constant", "url": "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-physical-constant", "label": "is physical constant"}
@@ -178,18 +167,10 @@ for further information.
 
 ### Step 2 — Register MaRDI Portal QIDs
 
-A single item is shared across all entity classes:
-
-**data/items.json:**
+A single item is shared across all entity classes (`data/items.json`):
 
 ```json
 "physical constant": "Q6534290"
-```
-
-**data/items_staging.json:**
-
-```json
-"physical constant": "Q1777"
 ```
 
 ### Step 3 — `model/constants.py`
@@ -214,7 +195,7 @@ data_properties_per_class = {
 }
 ```
 
-**3c** — Register as class-independent.  The second element is the full item
+**3c** (`core/markers.py`, the item kinds shared by the catalogs) — Register as class-independent.  The second element is the full item
 name used for all entity classes:
 
 ```python

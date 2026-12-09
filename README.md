@@ -3,6 +3,22 @@
   <p>MaRDMO Logo by <a href="https://www.mardi4nfdi.de/about/mission" target="_blank" style="color: grey;">MaRDI</a>, licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" style="color: grey;">CC BY-NC-ND 4.0</a>.</p>
 </div>
 
+<p align="center">
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/tests.yml?query=branch%3Amain"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/tests.yml?branch=main&label=tests"></a>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/e2e-local-wikibase.yml?query=event%3Aschedule"><img alt="e2e (nightly)" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/e2e-local-wikibase.yml?event=schedule&label=e2e%20(nightly)"></a>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/live-check.yml?query=event%3Aschedule"><img alt="live check (nightly)" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/live-check.yml?event=schedule&label=live%20check%20(nightly)"></a>
+  <a href="https://mardi4nfdi.github.io/MaRDMO-Plugin/"><img alt="Documentation" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/docs.yml?branch=main&label=docs"></a>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/tests.yml?query=branch%3Amain"><img alt="Coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMaRDI4NFDI%2FMaRDMO-Plugin%2Fbadges%2Fcoverage.json&label=coverage"></a>
+</p>
+<p align="center">
+  <a href="https://pypi.org/project/MaRDMO/"><img alt="PyPI" src="https://img.shields.io/pypi/v/MaRDMO"></a>
+  <a href="https://pypi.org/project/MaRDMO/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/MaRDMO"></a>
+  <a href="https://rdmorganiser.github.io/"><img alt="RDMO 2.5.1 or later" src="https://img.shields.io/badge/RDMO-%E2%89%A5%202.5.1-blue"></a>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire/releases/latest"><img alt="MaRDMO-Questionnaire release" src="https://img.shields.io/github/v/release/MaRDI4NFDI/MaRDMO-Questionnaire?label=questionnaire"></a>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/blob/main/LICENSE.md"><img alt="License" src="https://img.shields.io/github/license/MaRDI4NFDI/MaRDMO-Plugin"></a>
+  <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
+</p>
+
 
 # MaRDMO Plugin
 
@@ -29,7 +45,9 @@ In addition to documentation, MaRDMO provides a dedicated interview for searchin
 ## MaRDMO Plugin Installation
 
 <!-- --8<-- [start:requirements] -->
-MaRDMO requires Python 3.10 or later and RDMO 2.5.1 or later. Follow the installation / update instructions of [RDMO](https://rdmo.readthedocs.io/en/latest/installation) if required.
+MaRDMO requires Python 3.10 or later and RDMO 2.5.1 or later, not RDMO 3 yet. Follow the installation / update instructions of [RDMO](https://rdmo.readthedocs.io/en/latest/installation) if required.
+
+MaRDMO 0.8.x works with MaRDMO-Questionnaire 2.5.x: every release of the one with every release of the other.
 <!-- --8<-- [end:requirements] -->
 
 <!-- --8<-- [start:install] -->
@@ -57,15 +75,26 @@ PROJECT_EXPORTS += [
 # All option set providers of MaRDMO (the questionnaire's option sets name them by key)
 OPTIONSET_PROVIDERS += MARDMO_OPTIONSET_PROVIDERS
 
+# MaRDMO's scripts in the interview of MaRDMO projects: rendered formulas, dropdown layout, spinner, tabs made at once
+MIDDLEWARE += ['MaRDMO.middleware.MaRDMOInterview']
+
 ```
 
-Up to MaRDMO 0.6 the settings listed the providers one by one (`MaRDMO.model.providers.MathematicalModel` and so on); these classes no longer exist, so replace such a list by the import and the line `OPTIONSET_PROVIDERS += MARDMO_OPTIONSET_PROVIDERS` above. Providers of later MaRDMO versions then need no change of the settings.
+Without the `MIDDLEWARE` line the interview does not render formulas and symbols, and a filled dropdown shows its stored text (e.g. "Euler method (numerical method) [mardi]") instead of the layout of its option, no spinner shows while MaRDMO fills in the documentation, and RDMO asks for a name for every new tab (MaRDMO names the tab anyway); `python manage.py check` then warns (MaRDMO.W001). The middleware changes only the interview of projects of a MaRDMO catalog. Up to MaRDMO 0.6 the settings listed the providers one by one (`MaRDMO.model.providers.MathematicalModel` and so on); these classes no longer exist, so replace such a list by the import and the line `OPTIONSET_PROVIDERS += MARDMO_OPTIONSET_PROVIDERS` above. Providers of later MaRDMO versions then need no change of the settings.
 
 In addition add the following urlpattern to `config/urls.py`:
 
 ```python
 path('services/', include("MaRDMO.urls")),
 ```
+
+MaRDMO keeps tables of its own in RDMO's database (since MaRDMO 0.8.0: what it loaded from the MaRDI Portal for a project). Create them, and update them after every update of MaRDMO:
+
+```bash
+python manage.py migrate
+```
+
+If this is forgotten, MaRDMO works without recording what it loaded, and `python manage.py check` warns (MaRDMO.W002).
 
 Thereby, the MaRDMO Plugin is installed and "Export to MaRDI Portal" and "Query MaRDI Portal" buttons are added in the project view.
 <!-- --8<-- [end:install] -->
@@ -91,13 +120,15 @@ MARDMO_PROVIDER = {
 ``` 
 Contact the MaRDI consortium for the individual credentials. Wikidata needs no configuration; its endpoints are built into MaRDMO.
 
-Formulas entered in the questionnaires are checked with the TeX checker of the MaRDI Portal before the export, so the RDMO server needs to be able to reach the MaRDI Portal. No credentials are needed for this check.
+`items` and `properties` are paths relative to the MaRDMO package. An absolute path uses your own files instead, e.g. the IDs of another Wikibase; they need the same names as MaRDMO's files.
+
+Formulas entered in the questionnaires are checked with the TeX checker of the MaRDI Portal before the export, so the RDMO server needs to be able to reach the MaRDI Portal. No credentials are needed for this check. Another Wikibase's TeX checker can be used instead, with its address in `MARDMO_PROVIDER['mardi']`, e.g. `'tex_check': 'https://wikibase.example.org/w/rest.php/math/v0/check/tex'`.
 <!-- --8<-- [end:connection] -->
 
 ## MaRDMO-Questionnaire        
 
 <!-- --8<-- [start:questionnaire] -->
-The MaRDMO Plugin requires the [MaRDMO-Questionnaire](https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire), download its latest release [![Latest Release](https://img.shields.io/github/v/release/MaRDI4NFDI/MaRDMO-Questionnaire)](https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire/releases/latest).
+The MaRDMO Plugin requires the [MaRDMO-Questionnaire](https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire), download its latest 2.5.x release [![Latest Release](https://img.shields.io/github/v/release/MaRDI4NFDI/MaRDMO-Questionnaire)](https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire/releases/latest).
 
 Integrate the MaRDMO Questionnaire into your RDMO instance through the user interface of your RDMO instance (`Management -> Import -> attributes.xml/optionsets.xml/conditions.xml/catalogs.xml`) or via 
 
@@ -115,5 +146,8 @@ python manage.py import /path/to/MaRDMO-Questionnaire/catalog/mardmo-algorithm-c
 
 ## Usage of MaRDMO Plugin
 
-Once the MaRDMO Plugin is set up, the Questionnaires can be used to document and query interdisciplinary workflows, mathematical models, and algorithms. Therefore, select "Create New Project" in RDMO, choose a proper project name (for interdisciplinary workflow the project name will the workflow name), assign one of the MaRDMO Catalogs and select "Create Project". The project is created. Choose "Answer Questions" to start the Interview. Once the Interview is completed, return to the Project Page. On the right hand side in the "Export" section the "Export to MaRDI Portal" and "Query MaRDI Portal" buttons are located to process and subsequently export the completed Questionnaires or query the MaRDI Portal.     
+Once the MaRDMO Plugin is set up, the Questionnaires can be used to document and query interdisciplinary workflows, mathematical models, and algorithms. Therefore, select "Create New Project" in RDMO, choose a proper project name (for interdisciplinary workflow the project name will the workflow name), assign one of the MaRDMO Catalogs and select "Create Project". The project is created. Choose "Answer Questions" to start the Interview. Once the Interview is completed, return to the Project Page. On the right hand side in the "Export" section the "Export to MaRDI Portal" and "Query MaRDI Portal" buttons are located to process and subsequently export the completed Questionnaires or query the MaRDI Portal.
 
+## Citation
+
+Please cite the MaRDMO Plugin with its Zenodo DOI [10.5281/zenodo.13765510](https://doi.org/10.5281/zenodo.13765510), which always points to the latest release; the citation metadata are in [`CITATION.cff`](CITATION.cff) (GitHub: "Cite this repository").

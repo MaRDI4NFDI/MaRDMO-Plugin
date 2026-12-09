@@ -1,0 +1,40 @@
+name: Questionnaire series
+
+# After a merge into main: one quick combination (Python 3.14, RDMO 2.5.2,
+# SQLite) against every questionnaire release of the series this MaRDMO works
+# with ([tool.mardmo] in pyproject.toml, #294).  The release does the same
+# (pypi-publish.yml).  Nothing to do while the series has no release.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  questionnaire:
+    name: Questionnaire releases of the series
+    runs-on: ubuntu-latest
+    outputs:
+      releases: ${{ steps.series.outputs.releases }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: series
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/questionnaire_series.py
+
+  tests:
+    name: Questionnaire ${{ matrix.tag }}
+    needs: questionnaire
+    if: needs.questionnaire.outputs.releases != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: ${{ fromJSON(needs.questionnaire.outputs.releases) }}
+    uses: ./.github/workflows/tests.yml
+    with:
+      quick: true
+      questionnaire_ref: ${{ matrix.tag }}

@@ -11,32 +11,37 @@ Provides:
 '''
 
 
+from .symbols import derive_symbols
 from .constants import (
     data_properties_check,
-    DEPENDENT_PROPERTIES,
-    INDEPENDENT_PROPERTIES,
     preview_relations,
     preview_map_general,
     preview_map_quantity,
     get_relations,
 )
-from .utils import get_data_properties, map_entity_quantity
+from .utils import map_entity_quantity
+from ..core.markers import DEPENDENT_PROPERTIES, INDEPENDENT_PROPERTIES, get_data_properties
 
-from ..getters import get_items, get_mathmoddb, get_properties, get_publication_mapping, get_url
-from ..helpers import entity_relations, map_entity, unique_items
-from ..payload import GeneratePayload
+from ..core.config import get_items, get_properties, get_url
+from ..core.properties import get_mathmoddb, get_publication_mapping
+from ..export.items import unique_items
+from ..export.relations import map_entity, resolve_relations
+from ..export.payload import GeneratePayload
 
-from ..publication.worker import PublicationExport
-from ..tex_check import annotate_formulas
+from ..export.worker import CatalogExport
+from ..components.tex_check import annotate_formulas
 
-class PrepareModel(PublicationExport):
+
+class PrepareModel(CatalogExport):
     '''Prepare Mathematical Model answers for preview rendering and MaRDI Portal export.
 
-    Inherits publication export helpers from
-    :class:`~MaRDMO.publication.worker.PublicationExport` and extends them
+    Inherits the exports all catalogs share from
+    :class:`~MaRDMO.export.worker.CatalogExport` and extends them
     with model-specific relation mapping, property conflict detection, and
     Wikibase payload generation.
     '''
+    catalog = 'model'
+
     def __init__(self):
         '''Initialise with Wikibase vocabulary and the MathModDB ontology registry.'''
         super().__init__()
@@ -67,36 +72,20 @@ class PrepareModel(PublicationExport):
                 },
                 entity = {
                     'old_name': mapping[2],
-                    'new_name': mapping[3],
-                    'encryption': mapping[4]
+                    'new_name': mapping[3]
                 }
             )
 
         # Prepare Relations for Preview
-        for relation in preview_relations:
-            entity_relations(
-                data = answers,
-                idx = {
-                    'from': relation['from_idx'],
-                    'to': relation['to_idx']
-                },
-                entity = {
-                    'relation': relation['relation'],
-                    'old_name': relation['old_name'],
-                    'new_name': relation['new_name'],
-                    'encryption': relation['encryption']
-                },
-                assumption = relation['assumption'],
-                mapping = (
-                    self.publication_mapping if relation.get('mapping') == 'publication'
-                    else self.mathmoddb
-                )
-            )
+        resolve_relations(answers, preview_relations, {'publication': self.publication_mapping}, self.mathmoddb)
 
         # Quantity Type as Label
         for quantity in answers.get("quantity", {}).values():
             if quantity.get("QorQK"):
                 quantity['QorQK'] = self.mathmoddb.get(url=quantity["QorQK"])['label']
+
+        # The symbols defined once complete the tables of the other formulas (#179)
+        derive_symbols(answers)
 
         # Prepare Quantity Mapping
         for mapping in preview_map_quantity:
@@ -140,7 +129,7 @@ class PrepareModel(PublicationExport):
     def export(self, data, url):
         '''Assemble and return the complete Wikibase payload for a Model documentation export.
 
-        Creates a :class:`~MaRDMO.payload.GeneratePayload` instance, processes
+        Creates a :class:`~MaRDMO.export.payload.GeneratePayload` instance, processes
         all unique items, then delegates each entity section (fields, problems,
         models, formulations, quantities, tasks, publications) to dedicated
         helper methods.
@@ -151,7 +140,7 @@ class PrepareModel(PublicationExport):
 
         Returns:
             Tuple ``(payload_dict, dependency_order)`` ready for
-            :meth:`~MaRDMO.oauth2.OauthProviderMixin.post`.
+            :meth:`~MaRDMO.export.oauth2.OauthProviderMixin.post`.
         '''
 
         items, dependency = unique_items(data)
@@ -213,12 +202,8 @@ class PrepareModel(PublicationExport):
         # Construct Item Payloads
         payload.add_item_payload()
 
-        # Reject malformed DOIs (publications), then mark existing Relations
-        payload.validate_identifiers()
-        payload.check_existing_relations(
-            sparql_endpoint = get_url('mardi', 'sparql'),
-            api_url = get_url('mardi', 'api'),
-        )
+        # Invalid values, existing statements and symbols: all problems at once
+        payload.final_checks(get_url('mardi', 'api'))
         return payload.get_dictionary(), payload.dependency
 
     # ---------------------------
@@ -227,6 +212,20 @@ class PrepareModel(PublicationExport):
     # ---------------------------
     # Entity export helpers
     # ---------------------------
+    def _marked_entries(self, data):
+        for section in ('field', 'problem', 'model', 'task', 'formulation'):
+            for entry in data.get(section, {}).values():
+                yield section, entry
+        for entry in data.get('quantity', {}).values():
+            if self._quantity_section(entry):
+                yield self._quantity_section(entry), entry
+        yield from self._publication_entries(data)
+
+    def _quantity_section(self, entry):
+        '''``quantity`` or ``quantity kind`` (the section of the markers), or ``None``.'''
+        return {self.mathmoddb.get(key='Quantity')['label']: 'quantity',
+                self.mathmoddb.get(key='QuantityKind')['label']: 'quantity kind'}.get(entry.get('QorQK'))
+
     def _export_fields(self, payload, fields: dict):
         for entry in fields.values():
             if not entry.get("ID"):
@@ -237,13 +236,7 @@ class PrepareModel(PublicationExport):
             )
             payload.set_class('Academic Discipline')
 
-            self._add_common_metadata(
-                payload = payload,
-                community = self.items["MathModDB"],
-                description_long = True,
-                qclass =self.items["academic discipline"],
-                profile_type = "MaRDI research field profile",
-            )
+            self._add_common_metadata(payload, 'field', description_long=True)
 
             payload.add_aliases(
                 aliases_dict = entry.get('Alias')
@@ -266,13 +259,7 @@ class PrepareModel(PublicationExport):
             )
             payload.set_class('Research Problem')
 
-            self._add_common_metadata(
-                payload = payload,
-                community = self.items["MathModDB"],
-                description_long = True,
-                qclass =self.items["research problem"],
-                profile_type = "MaRDI research problem profile",
-            )
+            self._add_common_metadata(payload, 'problem', description_long=True)
 
             payload.add_aliases(
                 aliases_dict = entry.get('Alias')
@@ -303,13 +290,7 @@ class PrepareModel(PublicationExport):
             )
             payload.set_class('Mathematical Model')
 
-            self._add_common_metadata(
-                payload = payload,
-                community = self.items["MathModDB"],
-                description_long = True,
-                qclass =self.items["mathematical model"],
-                profile_type = "MaRDI model profile",
-            )
+            self._add_common_metadata(payload, 'model', description_long=True)
 
             payload.add_aliases(
                 aliases_dict = entry.get('Alias')
@@ -359,13 +340,7 @@ class PrepareModel(PublicationExport):
             )
             payload.set_class('Computational Task')
 
-            self._add_common_metadata(
-                payload = payload,
-                community = self.items["MathModDB"],
-                description_long = True,
-                qclass =self.items["computational task"],
-                profile_type = "MaRDI task profile",
-            )
+            self._add_common_metadata(payload, 'task', description_long=True)
 
             payload.add_aliases(
                 aliases_dict = entry.get('Alias')
@@ -407,13 +382,7 @@ class PrepareModel(PublicationExport):
             )
             payload.set_class('Formula')
 
-            self._add_common_metadata(
-                payload = payload,
-                community = self.items["MathModDB"],
-                description_long = True,
-                qclass =self.items["formula"],
-                profile_type = "MaRDI formula profile",
-            )
+            self._add_common_metadata(payload, 'formulation', description_long=True)
 
             payload.add_aliases(
                 aliases_dict = entry.get('Alias')
@@ -439,13 +408,6 @@ class PrepareModel(PublicationExport):
 
             payload.add_multiple_relation(
                 statement = {
-                    'relation': "MF2MF",
-                    'relatant': "MFRelatant"
-                }
-            )
-
-            payload.add_multiple_relation(
-                statement = {
                     'relation': "IntraClassRelation",
                     'relatant': "IntraClassElement"
                 },
@@ -462,26 +424,10 @@ class PrepareModel(PublicationExport):
             )
             payload.set_class('Quantity')
 
-            if entry.get("QorQK") == self.mathmoddb.get(key='Quantity')['label']:
-                self._add_common_metadata(
-                    payload = payload,
-                    community = self.items["MathModDB"],
-                    qclass = self.items["quantity"],
-                    profile_type = "MaRDI quantity profile",
-                )
-                qtype = "quantity"
-
-            elif entry.get("QorQK") == self.mathmoddb.get(key='QuantityKind')['label']:
-                self._add_common_metadata(
-                    payload = payload,
-                    community = self.items["MathModDB"],
-                    qclass = self.items["kind of quantity"],
-                    profile_type = "MaRDI quantity profile",
-                )
-                qtype = "quantity kind"
-
-            else:
+            qtype = self._quantity_section(entry)
+            if not qtype:
                 continue
+            self._add_common_metadata(payload, qtype)
 
             payload.add_aliases(
                 aliases_dict = entry.get('Alias')
@@ -514,11 +460,13 @@ class PrepareModel(PublicationExport):
             payload.add_in_defining_formula()
 
             if qtype == "quantity":
+                # Between quantities with their assumptions (#283)
                 payload.add_multiple_relation(
                     statement = {
                         'relation': "Q2Q",
                         'relatant': "QRelatant-Q"
-                    }
+                    },
+                    optional_qualifier = ['assumes']
                 )
 
                 payload.add_multiple_relation(

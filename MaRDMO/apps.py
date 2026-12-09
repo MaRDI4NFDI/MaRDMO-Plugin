@@ -8,6 +8,7 @@ during the ``ready()`` phase and registers the signal router.
 from django.apps import AppConfig
 from django.conf import settings
 
+
 class MaRDMOConfig(AppConfig):
     '''MaRDMO Configuration'''
 
@@ -30,6 +31,21 @@ class MaRDMOConfig(AppConfig):
         self.items = None
         self.properties = None
 
+    def load_questions(self):
+        '''The questions of the publication and of every registered catalog, by question set.
+
+        The publication's questions belong to every catalog; the others are the
+        catalogs' own (``questions`` of their declarations,
+        :func:`~MaRDMO.core.catalogs.registrations`).
+        '''
+        from .core.catalogs import registrations
+        from .core.config import get_data
+
+        questions = {'publication': get_data('components/publication/data/questions.json')}
+        for registration in registrations():
+            questions.update({key: get_data(path) for key, path in registration.questions.items()})
+        return questions
+
     def ready(self):
         '''Load static JSON data into app-config attributes and register signal handlers.
 
@@ -39,20 +55,21 @@ class MaRDMOConfig(AppConfig):
         lookups throughout the plugin.
         '''
 
-        from .getters import get_data
+        from .core.config import get_data
 
-        self.questions = {
-            'algorithm': get_data('algorithm/data/questions.json'),
-            'model': get_data('model/data/questions.json'),
-            'publication': get_data('publication/data/questions.json'),
-            'workflow': get_data('workflow/data/questions.json'),
-            'search': get_data('search/data/questions.json'),
-        }
-        self.mathmoddb          = get_data('model/data/mapping.json')
-        self.mathalgodb         = get_data('algorithm/data/mapping.json')
-        self.publication_mapping = get_data('publication/data/mapping.json')
+        self.questions = self.load_questions()
+        self.mathmoddb          = get_data('data/mathmoddb.json')
+        self.mathalgodb         = get_data('data/mathalgodb.json')
+        self.publication_mapping = get_data('components/publication/data/mapping.json')
         self.options = get_data('data/options.json')
         self.items = get_data(settings.MARDMO_PROVIDER['mardi']['items'])
         self.properties = get_data(settings.MARDMO_PROVIDER['mardi']['properties'])
 
         from . import router  # noqa: F401  (registers the signal receivers)
+        from django.core import checks
+        from .checks import check_migrations
+        from .middleware import check_middleware
+        # manage.py check warns when the settings lack the middleware of the interview,
+        # and when MaRDMO's tables are missing or not up to date (#241)
+        checks.register(check_middleware)
+        checks.register(check_migrations)

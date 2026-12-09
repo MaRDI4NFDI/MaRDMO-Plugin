@@ -14,13 +14,15 @@ WHERE {{
         ?taraw rdfs:label ?talraw.
         FILTER (lang(?talraw) = 'en')
     }}
+    OPTIONAL {{ ?taraw rdfs:label ?talraw_mul . FILTER (lang(?talraw_mul) = 'mul') }}
 
-    BIND(COALESCE(?talraw, "No Label Provided!") AS ?tal)
+    BIND(COALESCE(?talraw, ?talraw_mul, "No Label Provided!") AS ?tal)
 
     OPTIONAL {{
         ?taraw schema:description ?tadraw
         FILTER (lang(?tadraw) = 'en')
     }}
+    OPTIONAL {{ ?taraw schema:description ?tadraw_mul . FILTER (lang(?tadraw_mul) = 'mul') }}
 
-    BIND(COALESCE(?tadraw, "No Description Provided!") AS ?tad)
+    BIND(COALESCE(?tadraw, ?tadraw_mul, "No Description Provided!") AS ?tad)
 }}

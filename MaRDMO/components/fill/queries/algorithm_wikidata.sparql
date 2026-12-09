@@ -1,0 +1,148 @@
+SELECT
+?id
+(REPLACE(STR(?id), "http://www.wikidata.org/entity/", "wikidata:") AS ?qid)
+(SAMPLE(COALESCE(?itemLabelEn, ?itemLabelMul)) AS ?item_label)
+(SAMPLE(COALESCE(?itemDescriptionEn, ?itemDescriptionMul)) AS ?item_description)
+(GROUP_CONCAT(DISTINCT CONCAT(?prob, " || ", ?probl, " || ", ?probd); separator=" <|> ") AS ?solved_by)
+(GROUP_CONCAT(DISTINCT CONCAT(?hascomp, " || ", ?hascompl, " || ", ?hascompd); separator=" <|> ") AS ?has_parts)
+(GROUP_CONCAT(DISTINCT CONCAT(?comp, " || ", ?compl, " || ", ?compd); separator=" <|> ") AS ?part_of)
+(GROUP_CONCAT(DISTINCT CONCAT(?hassub, " || ", ?hassubl, " || ", ?hassubd); separator=" <|> ") AS ?has_subclass)
+(GROUP_CONCAT(DISTINCT CONCAT(?sub, " || ", ?subl, " || ", ?subd); separator=" <|> ") AS ?subclass_of)
+(GROUP_CONCAT(DISTINCT CONCAT(?pub, " || ", ?publ, " || ", ?pubd); separator=" <|> ") AS ?publication)
+
+WHERE {{
+
+    VALUES ?id {{{0}}}
+
+    # The item's own label and description, in English, else "mul" (#229)
+    OPTIONAL {{ ?id rdfs:label ?itemLabelEn . FILTER(LANG(?itemLabelEn) = "en") }}
+    OPTIONAL {{ ?id rdfs:label ?itemLabelMul . FILTER(LANG(?itemLabelMul) = "mul") }}
+    OPTIONAL {{ ?id schema:description ?itemDescriptionEn . FILTER(LANG(?itemDescriptionEn) = "en") }}
+    OPTIONAL {{ ?id schema:description ?itemDescriptionMul . FILTER(LANG(?itemDescriptionMul) = "mul") }}
+
+    OPTIONAL {{
+        ?probraw wdt:P1136 ?id.
+        BIND(REPLACE(STR(?probraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?prob)
+
+        OPTIONAL {{
+            ?probraw rdfs:label ?problraw.
+            FILTER (lang(?problraw) = 'en')
+        }}
+        OPTIONAL {{ ?probraw rdfs:label ?problraw_mul . FILTER (lang(?problraw_mul) = 'mul') }}
+        BIND(COALESCE(?problraw, ?problraw_mul, "No Label Provided!") AS ?probl)
+
+        OPTIONAL {{
+            ?probraw schema:description ?probdraw
+            FILTER (lang(?probdraw) = 'en')
+        }}
+        OPTIONAL {{ ?probraw schema:description ?probdraw_mul . FILTER (lang(?probdraw_mul) = 'mul') }}
+        BIND(COALESCE(?probdraw, ?probdraw_mul, "No Description Provided!") AS ?probd)
+    }}
+
+    OPTIONAL {{
+        ?id wdt:P527 ?hascompraw.
+        BIND(REPLACE(STR(?hascompraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?hascomp)
+
+        ?hascompraw wdt:P31 wd:Q8366.
+
+        OPTIONAL {{
+            ?hascompraw rdfs:label ?hascomplraw.
+            FILTER (lang(?hascomplraw) = 'en')
+        }}
+        OPTIONAL {{ ?hascompraw rdfs:label ?hascomplraw_mul . FILTER (lang(?hascomplraw_mul) = 'mul') }}
+        BIND(COALESCE(?hascomplraw, ?hascomplraw_mul, "No Label Provided!") AS ?hascompl)
+
+        OPTIONAL {{
+            ?hascompraw schema:description ?hascompdraw
+            FILTER (lang(?hascompdraw) = 'en')
+        }}
+        OPTIONAL {{ ?hascompraw schema:description ?hascompdraw_mul . FILTER (lang(?hascompdraw_mul) = 'mul') }}
+        BIND(COALESCE(?hascompdraw, ?hascompdraw_mul, "No Description Provided!") AS ?hascompd)
+    }}
+
+    OPTIONAL {{
+        ?compraw wdt:P527 ?id.
+        BIND(REPLACE(STR(?compraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?comp)
+
+        ?compraw wdt:P31 wd:Q8366.
+
+        OPTIONAL {{
+            ?compraw rdfs:label ?complraw.
+            FILTER (lang(?complraw) = 'en')
+        }}
+        OPTIONAL {{ ?compraw rdfs:label ?complraw_mul . FILTER (lang(?complraw_mul) = 'mul') }}
+        BIND(COALESCE(?complraw, ?complraw_mul, "No Label Provided!") AS ?compl)
+
+        OPTIONAL {{
+            ?compraw schema:description ?compdraw
+            FILTER (lang(?compdraw) = 'en')
+        }}
+        OPTIONAL {{ ?compraw schema:description ?compdraw_mul . FILTER (lang(?compdraw_mul) = 'mul') }}
+        BIND(COALESCE(?compdraw, ?compdraw_mul, "No Description Provided!") AS ?compd)
+    }}
+
+    OPTIONAL {{
+        ?hassubraw wdt:P279 ?id.
+        BIND(REPLACE(STR(?hassubraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?hassub)
+
+        ?hassubraw wdt:P31 wd:Q8366.
+
+        OPTIONAL {{
+            ?hassubraw rdfs:label ?hassublraw.
+            FILTER (lang(?hassublraw) = 'en')
+        }}
+        OPTIONAL {{ ?hassubraw rdfs:label ?hassublraw_mul . FILTER (lang(?hassublraw_mul) = 'mul') }}
+        BIND(COALESCE(?hassublraw, ?hassublraw_mul, "No Label Provided!") AS ?hassubl)
+
+        OPTIONAL {{
+            ?hassubraw schema:description ?hassubdraw
+            FILTER (lang(?hassubdraw) = 'en')
+        }}
+        OPTIONAL {{ ?hassubraw schema:description ?hassubdraw_mul . FILTER (lang(?hassubdraw_mul) = 'mul') }}
+        BIND(COALESCE(?hassubdraw, ?hassubdraw_mul, "No Description Provided!") AS ?hassubd)
+    }}
+
+    OPTIONAL {{
+        ?id wdt:P279 ?subraw.
+        BIND(REPLACE(STR(?subraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?sub)
+
+        ?subraw wdt:P31 wd:Q8366.
+
+        OPTIONAL {{
+            ?subraw rdfs:label ?sublraw.
+            FILTER (lang(?sublraw) = 'en')
+        }}
+        OPTIONAL {{ ?subraw rdfs:label ?sublraw_mul . FILTER (lang(?sublraw_mul) = 'mul') }}
+        BIND(COALESCE(?sublraw, ?sublraw_mul, "No Label Provided!") AS ?subl)
+
+        OPTIONAL {{
+            ?subraw schema:description ?subdraw
+            FILTER (lang(?subdraw) = 'en')
+        }}
+        OPTIONAL {{ ?subraw schema:description ?subdraw_mul . FILTER (lang(?subdraw_mul) = 'mul') }}
+        BIND(COALESCE(?subdraw, ?subdraw_mul, "No Description Provided!") AS ?subd)
+    }}
+
+    OPTIONAL {{
+        ?id p:P1343 ?statement_p .
+        ?statement_p ps:P1343 ?pubraw .
+        ?statement_p pq:P3831 ?role .
+        VALUES ?role {{ wd:Q217602 wd:Q166142 wd:Q12579633 wd:Q265158 wd:Q1298668 }}
+        BIND(REPLACE(STR(?pubraw), "http://www.wikidata.org/entity/", "wikidata:") AS ?pub)
+
+        OPTIONAL {{
+            ?pubraw rdfs:label ?publraw .
+            FILTER (lang(?publraw) = 'en')
+        }}
+        OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER (lang(?publraw_mul) = 'mul') }}
+        BIND(COALESCE(?publraw, ?publraw_mul, "No Label Provided!") AS ?publ)
+
+        OPTIONAL {{
+            ?pubraw schema:description ?pubdraw .
+            FILTER (lang(?pubdraw) = 'en')
+        }}
+        OPTIONAL {{ ?pubraw schema:description ?pubdraw_mul . FILTER (lang(?pubdraw_mul) = 'mul') }}
+        BIND(COALESCE(?pubdraw, ?pubdraw_mul, "No Description Provided!") AS ?pubd)
+    }}
+}}
+GROUP BY ?id

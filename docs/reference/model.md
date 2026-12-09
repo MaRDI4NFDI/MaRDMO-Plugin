@@ -2,11 +2,17 @@
 
 ::: MaRDMO.model
 
+## Declaration
+::: MaRDMO.model.catalog
+
 ## Handlers
 ::: MaRDMO.model.handlers
 
-## Models
-::: MaRDMO.model.models
+## Entities
+::: MaRDMO.model.entities
+
+## Validators
+::: MaRDMO.model.validators
 
 ## Workers
 ::: MaRDMO.model.worker
@@ -16,3 +22,7 @@
 
 ## Utils
 ::: MaRDMO.model.utils
+
+## Symbols
+
+::: MaRDMO.model.symbols
