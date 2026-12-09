@@ -45,7 +45,7 @@ In addition to documentation, MaRDMO provides a dedicated interview for searchin
 ## MaRDMO Plugin Installation
 
 <!-- --8<-- [start:requirements] -->
-MaRDMO requires Python 3.10 or later and RDMO 2.5.1 or later. Follow the installation / update instructions of [RDMO](https://rdmo.readthedocs.io/en/latest/installation) if required.
+MaRDMO requires Python 3.10 or later and RDMO 2.5.1 or later, not RDMO 3 yet. Follow the installation / update instructions of [RDMO](https://rdmo.readthedocs.io/en/latest/installation) if required.
 
 MaRDMO 0.8.x works with MaRDMO-Questionnaire 2.5.x: every release of the one with every release of the other.
 <!-- --8<-- [end:requirements] -->
