@@ -16,7 +16,9 @@ license-files = ["LICENSE.md"]
 requires-python = ">=3.10"
 
 dependencies = [
-    "rdmo>=2.5.1"
+    # Below RDMO 3: the interview scripts rely on how RDMO 2 draws the
+    # interview (React components, the save of a typed answer, the tab form)
+    "rdmo>=2.5.1,<3"
 ]
 
 classifiers = [
