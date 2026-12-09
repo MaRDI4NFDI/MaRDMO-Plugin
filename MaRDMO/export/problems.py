@@ -14,7 +14,6 @@ it is translated where it is shown.  The message is translated by the check
 that finds it, in the language of the request.
 '''
 from dataclasses import dataclass
-from typing import Optional
 
 from django.utils.translation import gettext as _, gettext_lazy
 
@@ -37,9 +36,9 @@ class Problem:
         hint:    Only a hint: the portal item could be completed (#167).
     '''
     section: str
-    page: Optional[PageRef]
+    page: PageRef | None
     message: str
-    field: Optional[str] = None
+    field: str | None = None
     hint: bool = False
 
     def __str__(self):

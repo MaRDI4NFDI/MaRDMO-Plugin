@@ -109,7 +109,7 @@ def failure_hint(tex):
 
 def _digest(tex):
     '''*tex* with the configured check (:func:`~MaRDMO.core.config.get_url`), hashed: a verdict belongs to its check.'''
-    return hashlib.sha1(f"{get_url('mardi', 'tex_check')}\n{tex}".encode('utf-8')).hexdigest()
+    return hashlib.sha1(f"{get_url('mardi', 'tex_check')}\n{tex}".encode()).hexdigest()
 
 
 def _cache_key(tex):
@@ -194,7 +194,7 @@ def check_formulas(formulas):
     commit_writes()
     with ThreadPool(processes=min(len(unique), _MAX_THREADS)) as pool:
         verdicts = pool.map(_check_one, unique)
-    return dict(zip(unique, verdicts))
+    return dict(zip(unique, verdicts, strict=True))
 
 
 VALID, INVALID, UNVERIFIED = 'valid', 'invalid', 'unverified'

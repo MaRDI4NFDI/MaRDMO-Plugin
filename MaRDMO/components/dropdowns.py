@@ -195,7 +195,7 @@ def find_publications(scheme, identifier, failed=None):
         found = dict(zip(sources, pool.map(
             lambda source: _cached_search(source, text, scheme,
                                           lambda _: _items_with_statement(source, statements[source]), failed),
-            sources)))
+            sources), strict=True))
     mardi = found.get('mardi', [])
     if not mardi and scheme == 'zbmath' and zbmath_kind(identifier) == 'zbl' and 'mardi' not in (failed or []):
         mardi = _cached_search('mardi', f'{text} (DE number)', scheme, lambda _: _items_by_de_number(identifier),
@@ -377,7 +377,7 @@ def query_sources(search, item_class=None, sources=None, not_found=True, roots=N
     # Runs on every autocomplete search; close the pool so threads do not pile up
     with ThreadPool(processes=len(source_functions)) as pool:
         results = pool.map(lambda func: func(search), source_functions.values())
-    results_dict = dict(zip(source_functions.keys(), results))
+    results_dict = dict(zip(source_functions.keys(), results, strict=True))
     if 'mardi-profiles' in results_dict:
         # Taken in turns, so that the first 25 have hits of both searches
         merged = {}
@@ -473,16 +473,22 @@ def query_sources_with_user_additions(search, project, setup):
             exclude=setup.get('exclude'),
             failed=failed,
         )
-    except (requests.exceptions.RequestException, KeyError, ValueError, TypeError) as e:
+    except requests.exceptions.RequestException as e:
+        # A source that does not answer: expected now and then, no traceback
         logger.error("Query sources failed: %s", e)
+        options = []
+        failed += setup['sources']
+    except (KeyError, ValueError, TypeError):
+        # An answer MaRDMO does not understand, or a mistake of its own: with the traceback
+        logger.exception("Query sources failed")
         options = []
         failed += setup['sources']
 
     if setup.get('query_attributes'):
         try:
             options_user = query_user_entries(project, setup)
-        except Exception as e:
-            logger.error("User entries query failed: %s", e)
+        except Exception:
+            logger.exception("User entries query failed")
             options_user = []
 
         # Filter and merge options

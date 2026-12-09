@@ -82,7 +82,7 @@ def test_a_missing_item_or_a_failed_lookup_offers_nothing(portal):
 def matches(monkeypatch):
     def use(answer):
         def wikidata_matches(items, roots=None, noise=None, deadline=None):
-            return None if answer is None else {item: answer for item in items}
+            return None if answer is None else dict.fromkeys(items, answer)
         monkeypatch.setattr(dropdowns, 'wikidata_matches', wikidata_matches)
     return use
 

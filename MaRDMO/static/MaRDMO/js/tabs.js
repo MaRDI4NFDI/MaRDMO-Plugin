@@ -30,18 +30,6 @@ script then fills and submits it again.
   var PLACEHOLDER = '…'
   var pending = null // {kind: 'create' | 'copy', since}
 
-  function addStyle() {
-    if (document.getElementById(ID + '-style')) return
-    var style = document.createElement('style')
-    style.id = ID + '-style'
-    style.textContent =
-      // A tab keeps its name: no "Edit tab"
-      '.interview-page-tabs-buttons .fa-pencil { display: none !important; }' +
-      // RDMO's form while the script fills it in
-      'html.' + ID + '-busy .modal, html.' + ID + '-busy .modal-backdrop { opacity: 0 !important; }'
-    document.head.appendChild(style)
-  }
-
   function busy(on) {
     document.documentElement.classList.toggle(ID + '-busy', on)
   }
@@ -118,7 +106,8 @@ script then fills and submits it again.
     }, STEP)
   }
 
-  addStyle()
+  // The look (no "Edit tab", the hidden form): css/interview.css
+  document.documentElement.classList.add(ID)
 
   document.addEventListener('click', function (event) {
     var kind = kindOf(event.target)

@@ -357,7 +357,7 @@ def zbmath_citation(number):
             if parsed.label or not any(publication.get(source) for source in CITATION_SOURCE_KEYS):
                 publication['zbmath'] = parsed
             return publication
-    publication = {source: None for source in CITATION_SOURCE_KEYS}
+    publication = dict.fromkeys(CITATION_SOURCE_KEYS)
     publication['zbmath'] = parsed
     _enrich(publication)
     cache.set(key, publication, CITATION_CACHE_TIMEOUT)
@@ -534,7 +534,7 @@ def _enrich(publication, doi=None):
                 additional_queries,
                 publication,
                 choice,
-                'authors', 
+                'authors',
                 {
                     'mardi': [
                         orcid_id,

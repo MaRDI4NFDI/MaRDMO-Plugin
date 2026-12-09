@@ -15,7 +15,6 @@ Provides:
 '''
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 from .utils import get_option_text_pair, get_size
 
@@ -33,7 +32,7 @@ class ProcessStepUsage(Usage):
     Parsed from a fixed-position 11-field ``||``-delimited main block followed
     by an optional ``>|<``-separated parameters section.
     '''
-    parameters: Optional[str]
+    parameters: str | None
     doi: list
     url: list
 
@@ -103,10 +102,10 @@ class ProcessStep(QueryBatch):
 @dataclass
 class CpuEntry:
     '''One CPU type on a hardware entity, with count information.'''
-    id: Optional[str]
-    label: Optional[str]
-    description: Optional[str]
-    count: Optional[str]
+    id: str | None
+    label: str | None
+    description: str | None
+    count: str | None
 
     @classmethod
     def from_query(cls, raw: str) -> 'CpuEntry':
@@ -133,7 +132,7 @@ def _whole_number(text):
 @dataclass
 class Cpu:
     '''Number of processor cores for a CPU entity.'''
-    cores: Optional[str] = None
+    cores: str | None = None
 
     @classmethod
     def from_query_batch(cls, raw_data: list) -> 'dict[str, Cpu]':
@@ -151,7 +150,7 @@ class Cpu:
 class Hardware(QueryBatch):
     '''Node/core counts and CPU relations of a Hardware entity.'''
 
-    nodes: Optional[str] = None
+    nodes: str | None = None
     cpu: list[CpuEntry] = field(default_factory=list)
     publications: list[Relatant] = field(default_factory=list)
 
@@ -173,17 +172,17 @@ class Workflow(QueryBatch):
 
     research_objective: list[str] = field(default_factory=list)
     procedure: list[str] = field(default_factory=list)
-    mathematical: Optional[str] = None
-    mathematical_comment: Optional[str] = None
-    runtime: Optional[str] = None
-    runtime_comment: Optional[str] = None
-    result: Optional[str] = None
-    result_comment: Optional[str] = None
-    originalplatform: Optional[str] = None
-    originalplatform_comment: Optional[str] = None
-    otherplatform: Optional[str] = None
-    otherplatform_comment: Optional[str] = None
-    transferable: Optional[str] = None
+    mathematical: str | None = None
+    mathematical_comment: str | None = None
+    runtime: str | None = None
+    runtime_comment: str | None = None
+    result: str | None = None
+    result_comment: str | None = None
+    originalplatform: str | None = None
+    originalplatform_comment: str | None = None
+    otherplatform: str | None = None
+    otherplatform_comment: str | None = None
+    transferable: str | None = None
     transferable_comment: list[str] = field(default_factory=list)
     uses_model: list[str] = field(default_factory=list)
     contains_process_step: list[Relatant] = field(default_factory=list)
@@ -237,9 +236,9 @@ class DataSet(QueryBatch):
     '''Metadata and relations of a Data Set entity from MaRDI/Wikidata.'''
 
     size: list = field(default_factory=list)
-    file_format: Optional[str] = None
-    binary_or_text: Optional[str] = None
-    proprietary: Optional[str] = None
+    file_format: str | None = None
+    binary_or_text: str | None = None
+    proprietary: str | None = None
     to_publish: list = field(default_factory=list)
     to_archive: list = field(default_factory=list)
     publications: list[Relatant] = field(default_factory=list)

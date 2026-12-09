@@ -105,8 +105,15 @@ extend-exclude = ["dev-tests"]
 [tool.ruff.lint]
 # Errors (pyflakes, syntax) and the blank lines between definitions (PEP 8).
 # The blank-line rules are still preview rules of ruff: preview is on for
-# them only (explicit-preview-rules)
-select = ["F", "E9", "E301", "E302", "E303", "E304", "E305", "E306"]
+# them only (explicit-preview-rules).  Besides: the syntax of the oldest
+# Python MaRDMO supports (UP: "str | None", not "Optional[str]"), likely bugs
+# (B: zip with strict=), trailing whitespace (W), needless code (PIE, C4) and
+# exceptions swallowed silently (S110) or caught blindly without traceback (BLE).
+# Not TRY400 ("logger.exception" in every except): a source that does not
+# answer is expected and logged without traceback; an unexpected error
+# is logged with it (logger.exception).
+select = ["F", "E9", "E301", "E302", "E303", "E304", "E305", "E306",
+          "UP", "B", "W", "PIE", "C4", "S110", "BLE"]
 preview = true
 explicit-preview-rules = true
 

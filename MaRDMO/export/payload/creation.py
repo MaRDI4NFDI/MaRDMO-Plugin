@@ -315,7 +315,7 @@ class CreationMixin:
         def postpone(key, closing):
             '''Move the statements of *key* that refer to an item of *closing* into RELATION entries.'''
             kept, kept_references = [], []
-            for statement, refs in zip(dictionary[key]['statements'], references[key]):
+            for statement, refs in zip(dictionary[key]['statements'], references[key], strict=True):
                 if refs & closing:
                     self._add_relation(
                         item=key,

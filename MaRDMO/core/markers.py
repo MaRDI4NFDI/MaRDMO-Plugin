@@ -13,7 +13,7 @@ class of another MaRDMO family; classes MaRDMO does not use (e.g. *open
 source software*) do not count.
 '''
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import cache
 
 from .config import get_items
 from .properties import get_mathmoddb
@@ -239,7 +239,7 @@ def contradictions(markers, portal):
     return [kind for kind, value in markers.qids().items() if value and not allowed(kind, value, portal)]
 
 
-@lru_cache(maxsize=None)
+@cache
 def class_families():
     '''``{class QID: names of the families it belongs to}`` for every MaRDMO class.
 

@@ -70,7 +70,6 @@ layout back where it is gone.
   function line() {
     var element = document.createElement('span')
     element.className = LAYOUT + '-line'
-    element.setAttribute('style', 'display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap')
     return element
   }
 
@@ -79,37 +78,19 @@ layout back where it is gone.
     var element = document.createElement('span')
     element.className = LAYOUT
     element.setAttribute('aria-hidden', 'true')
-    element.setAttribute('style', 'display:block;min-width:0;max-width:100%')
     element.dataset.source = item.source
     var colours = badges[item.source] || ['#eee', '#333']
     var first = line()
-    first.appendChild(span(item.source, 'badge', 'display:inline-block;background:' + colours[0] + ';color:' +
-      colours[1] + ';border-radius:3px;padding:0 5px;margin-right:6px;font-size:80%;vertical-align:1px'))
-    first.appendChild(span(item.label, 'label', 'font-weight:600'))
+    // The look: css/interview.css; the badge's colours are those of the open dropdown
+    first.appendChild(span(item.source, 'badge', 'background:' + colours[0] + ';color:' + colours[1]))
+    first.appendChild(span(item.label, 'label'))
     element.appendChild(first)
     if (item.description) {
       var second = line()
-      second.appendChild(span(item.description, 'description',
-        'color:#6c757d;font-style:italic;font-size:90%;margin-left:2px'))
+      second.appendChild(span(item.description, 'description'))
       element.appendChild(second)
     }
     return element
-  }
-
-  function addStyle() {
-    if (document.getElementById(LAYOUT + '-style')) return
-    var style = document.createElement('style')
-    style.id = LAYOUT + '-style'
-    // Hidden for the eye only: screen readers read the stored text
-    style.textContent =
-      '.' + HIDDEN + ' { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;' +
-      ' overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }' +
-      // RDMO wraps the value in an inline-flex span that grows with its content: kept to the
-      // field's width, so that a long line of the layout ends with "…" inside the field
-      '.react-select__value-container > span:has(.' + LAYOUT + '),' +
-      ' .react-select__value-container > span:has(.' + LAYOUT + ') .react-select__single-value' +
-      ' { max-width: 100%; min-width: 0; }'
-    document.head.appendChild(style)
   }
 
   // The stored text of a filled dropdown: the first span of RDMO's option (OptionText)
@@ -130,7 +111,6 @@ layout back where it is gone.
       text.classList.remove(HIDDEN)
       return
     }
-    addStyle()
     var element = layout(item)
     element.dataset.text = shown
     text.classList.add(HIDDEN)

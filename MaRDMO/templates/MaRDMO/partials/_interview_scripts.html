@@ -11,7 +11,10 @@ MaRDMO.middleware.InterviewMathPreview:
 - tabs made at once with MaRDMO's name, no "Edit tab" (MaRDMO/js/tabs.js),
   in the catalogs with tab names (MaRDMO.core.tabs; tab_names).
 Only the interview of a project of a MaRDMO catalog gets them (MaRDMO.middleware).
+Their look is in MaRDMO/css/interview.css, linked before the scripts: it is
+loaded before they run.
 {% endcomment %}
+<link rel="stylesheet" href="{% static 'MaRDMO/css/interview.css' %}?v={{ mardmo_version }}">
 {% include "MaRDMO/partials/_math_preview.html" %}
 <script src="{% static 'MaRDMO/js/selected-layout.js' %}" data-badges="{{ badges }}" defer></script>
 <script src="{% static 'MaRDMO/js/fill-indicator.js' %}"

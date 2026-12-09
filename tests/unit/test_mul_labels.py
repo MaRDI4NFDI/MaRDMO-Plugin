@@ -32,7 +32,7 @@ def test_every_english_label_and_description_falls_back_to_mul(path):
     for variable in ENGLISH.findall(text):
         if ENGLISH_ONLY.search(variable):
             continue
-        assert re.search(r'COALESCE\([^;]*\?%s\b[^;]*?\?\w*mul\w*' % variable, text, re.I | re.S), variable
+        assert re.search(rf'COALESCE\([^;]*\?{variable}\b[^;]*?\?\w*mul\w*', text, re.I | re.S), variable
 
 
 def test_the_placeholders_are_not_provided():

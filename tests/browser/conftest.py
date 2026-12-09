@@ -71,7 +71,7 @@ class OneRequestAtATime(ThreadedWSGIServer):
     def process_request(self, request, client_address):
         try:
             self.finish_request(request, client_address)
-        except Exception:  # pylint: disable=broad-exception-caught
+        except Exception:  # noqa: BLE001  # pylint: disable=broad-exception-caught
             self.handle_error(request, client_address)
         finally:
             self.shutdown_request(request)

@@ -66,7 +66,7 @@ def _add(found, msgid, plural, context, where, flags=()):
 
 
 def _extract_source(found, source, method, where_of):
-    for lineno, message, comments, context in extract(method, io.BytesIO(source.encode('utf-8')),
+    for lineno, message, _comments, context in extract(method, io.BytesIO(source.encode('utf-8')),
                                                        keywords=KEYWORDS, comment_tags=('Translators',)):
         msgid, plural = (message[0], message[1]) if isinstance(message, tuple) else (message, None)
         if msgid:

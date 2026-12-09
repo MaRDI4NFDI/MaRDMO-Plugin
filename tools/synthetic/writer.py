@@ -20,7 +20,6 @@ stops the build.
 '''
 import time
 from dataclasses import dataclass, field
-from typing import Optional
 
 import requests
 from rdmo.core.plugins import get_plugin
@@ -49,7 +48,7 @@ class Portal:
     '''An item of the MaRDI Portal.'''
     qid: str
     label: str
-    search: Optional[str] = None     # what to type into the dropdown, if not the label
+    search: str | None = None     # what to type into the dropdown, if not the label
 
     @property
     def id(self):
@@ -61,7 +60,7 @@ class Wikidata:
     '''An item of Wikidata.'''
     qid: str
     label: str
-    search: Optional[str] = None     # what to type into the dropdown, if not the label
+    search: str | None = None     # what to type into the dropdown, if not the label
 
     @property
     def id(self):
@@ -77,9 +76,9 @@ class Doi:
     itself).
     '''
     doi: str
-    found: Optional[str] = None
+    found: str | None = None
     # The identifier as the user types it, if not ``doi:<doi>``: ``arxiv:…``, ``zbmath:…``, ``zenodo:…`` (#219, #225)
-    typed: Optional[str] = None
+    typed: str | None = None
 
     @property
     def search(self):
@@ -98,7 +97,7 @@ class Typed:
     After the selection :attr:`id` is the ``user:`` ID it got.
     '''
     label: str
-    id: Optional[str] = None
+    id: str | None = None
 
 
 # --- Being polite to the services -------------------------------------------------------

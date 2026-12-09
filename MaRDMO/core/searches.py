@@ -10,7 +10,6 @@ they are looked up when searching, so the provider's Wikibase is used.
 Wikidata hits are filtered by the classes of :data:`WIKIDATA_ROOTS` (#170).
 '''
 from dataclasses import dataclass
-from typing import Optional, Union
 
 
 # The Wikidata classes of each item class (#170): a dropdown offers only the
@@ -209,11 +208,11 @@ class Search:
                     label (publications: ``doi:10.…``, #158).
     '''
     label: str
-    item_class: Union[str, list]
-    answers: Optional[list] = None
-    answer_class: Optional[str] = None
+    item_class: str | list
+    answers: list | None = None
+    answer_class: str | None = None
     creation: bool = False
-    sources: Optional[list] = None
+    sources: list | None = None
     not_found: bool = True
     refresh: bool = False
     min_search: int = 3

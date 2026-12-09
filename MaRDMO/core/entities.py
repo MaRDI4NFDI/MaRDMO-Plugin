@@ -23,7 +23,6 @@ from different data sources.
 '''
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 from .constants import software_reference_ids
 from .config import get_options
@@ -33,9 +32,9 @@ from .values import split_value
 @dataclass
 class Relatant:
     '''Data Class For Relatant Items'''
-    id: Optional[str]
-    label: Optional[str]
-    description: Optional[str]
+    id: str | None
+    label: str | None
+    description: str | None
 
     @classmethod
     def from_query(cls, raw: str) -> 'Relatant':
@@ -82,24 +81,24 @@ class Usage:
     (:func:`~MaRDMO.core.values.process_qualifier`).  The workflow's process steps
     use it (:class:`~MaRDMO.workflow.entities.ProcessStepUsage`).
     '''
-    id: Optional[str]
-    label: Optional[str]
-    description: Optional[str]
-    qualifier: Optional[str]
-    qualifier_label: Optional[str]
-    qualifier_description: Optional[str]
-    hardware: Optional[str]
-    hardware_label: Optional[str]
-    hardware_description: Optional[str]
+    id: str | None
+    label: str | None
+    description: str | None
+    qualifier: str | None
+    qualifier_label: str | None
+    qualifier_description: str | None
+    hardware: str | None
+    hardware_label: str | None
+    hardware_description: str | None
 
 
 @dataclass
 class RelatantWithClass:
     '''Data Class For Relatant Items With Class'''
-    id: Optional[str]
-    label: Optional[str]
-    description: Optional[str]
-    item_class: Optional[str]
+    id: str | None
+    label: str | None
+    description: str | None
+    item_class: str | None
 
     @classmethod
     def from_query(cls, raw: str) -> 'RelatantWithClass':
@@ -133,10 +132,10 @@ class RelatantWithQualifier:
     The ``qualifier`` field holds the ID of a qualifier entity (e.g. a platform
     or formulation type).
     '''
-    id: Optional[str]
-    label: Optional[str]
-    description: Optional[str]
-    qualifier: Optional[str]
+    id: str | None
+    label: str | None
+    description: str | None
+    qualifier: str | None
 
     @classmethod
     def from_query(cls, raw: str) -> 'RelatantWithQualifier':
@@ -170,11 +169,11 @@ class RelatantWithClassAndQualifier:
     questionnaire (quantity or kind of quantity), the qualifier holds the
     assumptions of an approximation or specialization (#283).
     '''
-    id: Optional[str]
-    label: Optional[str]
-    description: Optional[str]
-    item_class: Optional[str]
-    qualifier: Optional[str]
+    id: str | None
+    label: str | None
+    description: str | None
+    item_class: str | None
+    qualifier: str | None
 
     @classmethod
     def from_query(cls, raw: str) -> 'RelatantWithClassAndQualifier':

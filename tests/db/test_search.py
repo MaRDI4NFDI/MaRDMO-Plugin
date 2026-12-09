@@ -45,8 +45,7 @@ def test_workflows_by_data_set(portal):
 
 def test_models_by_formula(portal):
     portal('search_model')
-    result = worker.search(answers('MathematicalModel', **{
-        'formula': {0: item('Q6674293', 'rate of change of infectious in the SIS model')}}), OPTIONS)
+    result = worker.search(answers('MathematicalModel', formula={0: item('Q6674293', 'rate of change of infectious in the SIS model')}), OPTIONS)
     assert SIS_MODEL in links(result)
 
 
@@ -125,7 +124,7 @@ def test_items_without_portal_id_are_left_out(sent):
 
 def test_a_failed_query_is_not_zero_results(sent):
     sent['rows'] = None
-    result = worker.search(answers('Algorithm', **{'software': {0: item('Q302', 'software')}}), OPTIONS)
+    result = worker.search(answers('Algorithm', software={0: item('Q302', 'software')}), OPTIONS)
     assert result['search_failed'] and result['links'] == [] and result['no_results'] == '0'
 
 
@@ -142,7 +141,7 @@ def rows(count):
 
 
 def test_the_results_come_by_label_one_more_than_shown(sent):
-    worker.search(answers('Algorithm', **{'software': {0: item('Q302', 'software')}}), OPTIONS)
+    worker.search(answers('Algorithm', software={0: item('Q302', 'software')}), OPTIONS)
     query, = sent['queries']
     assert query.endswith(f'}}\nORDER BY LCASE(?label)\nLIMIT {SEARCH_LIMIT + 1}')
 
@@ -151,7 +150,7 @@ def test_the_results_come_by_label_one_more_than_shown(sent):
                                                  (SEARCH_LIMIT, SEARCH_LIMIT, False), (3, 3, False)])
 def test_more_results_than_shown_are_told(sent, count, shown, more):
     sent['rows'] = rows(count)
-    result = worker.search(answers('Algorithm', **{'software': {0: item('Q302', 'software')}}), OPTIONS)
+    result = worker.search(answers('Algorithm', software={0: item('Q302', 'software')}), OPTIONS)
     assert len(result['links']) == shown and result['no_results'] == str(shown) and result['more'] is more
     assert result['links'][0] == {'label': 'model 000', 'description': 'the model number 0',
                                   'url': 'https://portal.mardi4nfdi.de/wiki/Item:Q0'}
@@ -159,12 +158,12 @@ def test_more_results_than_shown_are_told(sent, count, shown, more):
 
 def test_an_item_without_description(sent):
     sent['rows'] = [{'label': {'value': 'found'}, 'qid': {'value': 'Q1'}}]
-    result = worker.search(answers('Algorithm', **{'software': {0: item('Q302', 'software')}}), OPTIONS)
+    result = worker.search(answers('Algorithm', software={0: item('Q302', 'software')}), OPTIONS)
     assert result['links'][0]['description'] == ''
 
 
 def test_the_mode_names_the_class_of_its_results(sent):
-    result = worker.search(answers('Algorithm', **{'software': {0: item('Q302', 'software')}}), OPTIONS)
+    result = worker.search(answers('Algorithm', software={0: item('Q302', 'software')}), OPTIONS)
     assert result['kind'] == 'Algorithm'
 
 

@@ -41,7 +41,7 @@ def summary(name):
     lines = [f'# {name}', '', f'{len(data["messages"])} messages; {len(data["written"])} items in the write order.', '']
     new = [(key, item) for key, item in payload.items() if key.startswith('Item') and not item.get('id')]
     lines += [f'## New items ({len(new)})', '']
-    for key, item in sorted(new, key=lambda pair: (pair[1].get('class', ''), pair[1].get('label', ''))):
+    for _key, item in sorted(new, key=lambda pair: (pair[1].get('class', ''), pair[1].get('label', ''))):
         lines.append(f'### {item.get("label", "")} ({item.get("class", "")})')
         if item.get('description'):
             lines.append(f'*{item["description"]}*')

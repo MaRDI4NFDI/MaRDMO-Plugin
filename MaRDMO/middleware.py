@@ -25,6 +25,7 @@ from django.conf import settings
 from django.core.checks import Warning as CheckWarning
 from django.template.loader import render_to_string
 
+from . import VERSION
 from .components.dropdowns import BADGES
 from .core.catalogs import catalog_of
 from .core.tabs import TAB_PREFIXES
@@ -47,7 +48,7 @@ class InterviewMathPreview:
         catalog = mardmo_catalog(request.resolver_match.kwargs.get('pk')) if self.applies(request, response) else None
         if catalog:
             position = response.content.rfind(_BODY_END)
-            context = {'badges': json.dumps(BADGES), 'tab_names': catalog in TAB_PREFIXES}
+            context = {'badges': json.dumps(BADGES), 'tab_names': catalog in TAB_PREFIXES, 'mardmo_version': VERSION}
             scripts = render_to_string(SCRIPTS, context, request=request).encode(response.charset)
             response.content = response.content[:position] + scripts + response.content[position:]
             if response.has_header('Content-Length'):

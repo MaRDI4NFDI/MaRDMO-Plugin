@@ -60,20 +60,6 @@ redraws its fields; a MutationObserver puts the rendering back where it is gone.
     return mathjax
   }
 
-  function addStyle() {
-    if (document.getElementById(PREVIEW + '-style')) return
-    var style = document.createElement('style')
-    style.id = PREVIEW + '-style'
-    // RDMO lays out a field and its buttons in a row: the rendering goes into a line of its own
-    style.textContent =
-      '.interview-input:has(> .' + PREVIEW + ') { flex-wrap: wrap; }' +
-      '.' + PREVIEW + ' { flex: 0 0 100%; max-width: 100%; margin-top: 4px; overflow-x: auto; overflow-y: hidden; }' +
-      '.' + PREVIEW + ' mjx-container[display="true"] { margin: 0.25em 0 !important; text-align: left !important; }' +
-      '.' + PREVIEW + '-stale { opacity: 0.4; }' +
-      '.' + PREVIEW + '-hint { display: block; color: #8a6d3b; font-size: 90%; }'
-    document.head.appendChild(style)
-  }
-
   function marked(element) {
     var question = element.closest && element.closest('.interview-question')
     return question && question.querySelector(MARKER) ? question : null
@@ -277,7 +263,6 @@ redraws its fields; a MutationObserver puts the rendering back where it is gone.
   // A field without its rendering (on loading, a new tab, page or value, after React redrew it)
   function scan() {
     var found = inputs()
-    if (found.length) addStyle()
     found.forEach(function (input) {
       var preview = previewOf(input)
       if (!preview) return

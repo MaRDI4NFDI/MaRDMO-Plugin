@@ -35,35 +35,6 @@ using fetch, there is no overlay and nothing else changes.
       'MaRDMO is filling in the documentation from ' + (source === 'wikidata' ? 'Wikidata' : 'the MaRDI Portal') + '…'
   }
 
-  function addStyle() {
-    if (document.getElementById(ID + '-style')) return
-    var style = document.createElement('style')
-    style.id = ID + '-style'
-    style.textContent =
-      '.' + ID + ' { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center;' +
-      ' justify-content: center; background: rgba(255, 255, 255, 0.6); cursor: progress; }' +
-      '.' + ID + '-box { display: flex; flex-direction: column; align-items: center; gap: 12px;' +
-      ' padding: 20px 28px; background: #fff; color: #333; border-radius: 8px;' +
-      ' box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); max-width: 90vw; text-align: center; }' +
-      '.' + ID + '-spinner { width: 56px; height: 56px; }' +
-      '.' + ID + '-outer { transform-origin: 25px 25px; animation: ' + ID + '-turn 1.6s linear infinite; }' +
-      '.' + ID + '-inner { transform-origin: 25px 25px; animation: ' + ID + '-turn 1.2s linear infinite reverse; }' +
-      '.' + ID + '-outer circle { stroke-dasharray: 1 126; animation: ' + ID + '-grow-outer 1.6s ease-in-out infinite; }' +
-      '.' + ID + '-inner circle { stroke-dasharray: 1 82; animation: ' + ID + '-grow-inner 1.2s ease-in-out infinite; }' +
-      '@keyframes ' + ID + '-turn { to { transform: rotate(360deg); } }' +
-      '@keyframes ' + ID + '-grow-outer { 0% { stroke-dasharray: 1 126; stroke-dashoffset: 0; }' +
-      ' 50% { stroke-dasharray: 80 126; stroke-dashoffset: -20; } 100% { stroke-dasharray: 1 126; stroke-dashoffset: -125; } }' +
-      '@keyframes ' + ID + '-grow-inner { 0% { stroke-dasharray: 1 82; stroke-dashoffset: 0; }' +
-      ' 50% { stroke-dasharray: 52 82; stroke-dashoffset: -13; } 100% { stroke-dasharray: 1 82; stroke-dashoffset: -81; } }' +
-      // Reduced motion: the arcs stand still and the spinner pulses gently
-      '@media (prefers-reduced-motion: reduce) {' +
-      ' .' + ID + '-outer, .' + ID + '-inner, .' + ID + '-outer circle, .' + ID + '-inner circle { animation: none; }' +
-      ' .' + ID + '-outer circle { stroke-dasharray: 80 126; } .' + ID + '-inner circle { stroke-dasharray: 52 82; }' +
-      ' .' + ID + '-spinner { animation: ' + ID + '-pulse 2s ease-in-out infinite; } }' +
-      '@keyframes ' + ID + '-pulse { 50% { opacity: 0.4; } }'
-    document.head.appendChild(style)
-  }
-
   function spinner() {
     var svg = 'http://www.w3.org/2000/svg'
     var element = document.createElementNS(svg, 'svg')
@@ -88,7 +59,6 @@ using fetch, there is no overlay and nothing else changes.
   }
 
   function show(source) {
-    addStyle()
     if (!overlay) {
       overlay = document.createElement('div')
       overlay.className = ID
