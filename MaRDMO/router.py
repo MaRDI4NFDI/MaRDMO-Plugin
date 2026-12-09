@@ -131,6 +131,32 @@ def _forget_request_path(sender, **kwargs):  # pylint: disable=unused-argument
         give_copies_their_ids(project.pk)
 
 
+# RDMO's import of a project file, into a new project or an existing one
+_IMPORT_VIEWS = {'project_create_import', 'project_update_import'}
+
+
+def _view_name():
+    '''The name of the view of the current request, or ``None`` (no request, or not one of a view).'''
+    path = _request_path.get()
+    if not path:
+        return None
+    try:
+        return resolve(path).view_name
+    except Resolver404:
+        return None
+
+
+def _is_project_import():
+    '''Return ``True`` if the current request is RDMO importing a project file.
+
+    Its answers are saved as the file has them: a project made before 0.8.0
+    keeps "not found" as the ID of its own items, and the preview reports it
+    (export.checks.OLD_PROJECT) instead of the relations that new IDs would
+    break; a project of 0.8.0 has no "not found".
+    '''
+    return _view_name() in _IMPORT_VIEWS
+
+
 def _is_interview_save():
     '''Return ``True`` if the current request is the interview saving an answer.
 
@@ -139,14 +165,7 @@ def _is_interview_save():
     preview, checks and export), so an old project with values that newer
     rules reject can still be imported.
     '''
-    path = _request_path.get()
-    if not path:
-        return False
-    try:
-        match = resolve(path)
-    except Resolver404:
-        return False
-    return match.view_name in _INTERVIEW_VALUE_VIEWS
+    return _view_name() in _INTERVIEW_VALUE_VIEWS
 
 
 def _is_snapshot_rollback(instance):
@@ -249,9 +268,10 @@ def mardmo_router_pre_save(sender, instance=None, **kwargs):  # pylint: disable=
 
     Connected to Django's ``pre_save`` signal on ``Value``.
     Every saved answer of a MaRDMO catalog that holds an item gets a real ID
-    (:func:`~MaRDMO.project.identity.assign_id`), and every tab its name
-    (:func:`~MaRDMO.core.tabs.tab_name`): from the interview, imports and MaRDMO's
-    own writes alike.  Only answers saved through the interview are
+    (:func:`~MaRDMO.project.identity.assign_id`), from the interview and
+    MaRDMO's own writes, but not from RDMO's import of a project file (see
+    :func:`_is_project_import`); every tab gets its name
+    (:func:`~MaRDMO.core.tabs.tab_name`), whoever saves it.  Only answers saved through the interview are
     validated; skips fixture loads, snapshots, non-MaRDMO catalogs,
     attributes with no registered validator, and every other save (see
     :func:`_is_interview_save`).  Calls the matching validator from
@@ -280,7 +300,8 @@ def mardmo_router_pre_save(sender, instance=None, **kwargs):  # pylint: disable=
     if not attr_uri:
         return
 
-    assign_id(instance)
+    if not _is_project_import():
+        assign_id(instance)
     # A tab is called by its section's prefix and its number, whoever saves it (core.tabs)
     name = tab_name(catalog_name, attr_uri, instance.set_prefix, instance.set_index)
     if name:

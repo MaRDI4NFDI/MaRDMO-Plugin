@@ -93,13 +93,15 @@ from MaRDMO.components.publication.types import (  # noqa: E402
     ({'type': 'edited-book'}, BOOK), ({'type': 'monograph'}, MONOGRAPH),
     ({'type': 'proceedings'}, PROCEEDINGS), ({'type': 'report-component'}, REPORT),
     ({'type': 'dissertation'}, DISSERTATION), ({'type': 'journal-issue'}, PUBLICATION),
+    # A standard is a publication (ASTM, BSI)
+    ({'type': 'standard'}, PUBLICATION),
 ])
 def test_crossref_types_give_the_class(data, kind):
     assert crossref_kind(data) == kind
 
 
 @pytest.mark.parametrize('kind', ['dataset', 'database', 'component', 'grant', 'peer-review', 'journal', 'book-series',
-                                  'report-series', 'proceedings-series', 'standard', 'other', 'a-new-type', None])
+                                  'report-series', 'proceedings-series', 'other', 'a-new-type', None])
 def test_crossref_types_that_are_not_publications(kind):
     assert isinstance(crossref_kind({'type': kind}), NotPublication)
 
@@ -124,6 +126,8 @@ def test_crossref_posted_content_of_another_subtype_is_not_a_publication():
     # Any other Text is a publication (#275)
     ('Text', '', PUBLICATION), ('Text', 'Other', PUBLICATION), ('Text', 'other text', PUBLICATION),
     ('Text', 'Text', PUBLICATION), ('Text', 'Digital copy', PUBLICATION), ('Text', 'Book Review', PUBLICATION),
+    # Other is a publication if its resourceType is a kind of publication (OPUS: "article")
+    ('Other', 'article', ARTICLE), ('Other', 'Conference Paper', CONFERENCE_PAPER), ('Other', 'Thesis', DISSERTATION),
 ])
 def test_datacite_types_give_the_class(general, specific, kind):
     assert datacite_kind({'types': {'resourceTypeGeneral': general, 'resourceType': specific}}) == kind
@@ -133,7 +137,7 @@ def test_datacite_types_give_the_class(general, specific, kind):
     ('Software', '', 'Software'), ('ComputationalNotebook', '', 'ComputationalNotebook'),
     ('Dataset', '', 'Dataset'), ('Image', 'Photo', 'Image'), ('Audiovisual', '', 'Audiovisual'),
     ('Journal', '', 'Journal'), ('Collection', '', 'Collection'), ('PeerReview', '', 'PeerReview'),
-    ('Other', '', 'Other'), (None, '', 'no type'),
+    ('Other', '', 'Other'), ('Other', 'lecture', 'Other'), (None, '', 'no type'),
     # Text that is clearly not a publication (#275)
     ('Text', 'Taxonomic treatment', 'Text (Taxonomic treatment)'), ('Text', 'post', 'Text (post)'),
     ('Text', 'ProjectComponent', 'Text (ProjectComponent)'),
