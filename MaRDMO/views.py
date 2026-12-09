@@ -160,6 +160,8 @@ def show_success(request, job_id):
             "counts": job_data.get("counts", {}),
             "mardi_uri": mardi_uri,
             "graph_data": graph_data,
+            # Appended to the stylesheet's URL: a new version is loaded, not the cached one
+            "mardmo_version": VERSION,
             # The graph's texts, for its script
             "graph_texts": {
                 'classes': {name: _(name) for name in CLASS_ORDER},

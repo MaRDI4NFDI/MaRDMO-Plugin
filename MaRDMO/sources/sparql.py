@@ -9,7 +9,7 @@ through :func:`~MaRDMO.sources.http.request_with_retry`.
 import logging
 import os
 import re
-from functools import lru_cache
+from functools import cache
 from multiprocessing.pool import ThreadPool
 
 import requests
@@ -31,7 +31,7 @@ SPARQL_TIMEOUT = 30
 PACKAGE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-@lru_cache(maxsize=None)
+@cache
 def get_sparql_query(file_name):
     '''Load and return the contents of a SPARQL query file.
 
@@ -45,11 +45,11 @@ def get_sparql_query(file_name):
         Query string (may contain ``{}`` format placeholders).
     '''
     path = os.path.join(PACKAGE_DIR, file_name)
-    with open(path, "r", encoding="utf-8") as sparql_file:
+    with open(path, encoding="utf-8") as sparql_file:
         return sparql_file.read()
 
 
-@lru_cache(maxsize=None)
+@cache
 def get_sparql_query_optional(file_name):
     '''Load a SPARQL query file, returning ``None`` if the file does not exist.
 
@@ -64,11 +64,11 @@ def get_sparql_query_optional(file_name):
     path = os.path.join(PACKAGE_DIR, file_name)
     if not os.path.exists(path):
         return None
-    with open(path, "r", encoding="utf-8") as sparql_file:
+    with open(path, encoding="utf-8") as sparql_file:
         return sparql_file.read()
 
 
-@lru_cache(maxsize=None)
+@cache
 def get_sparql_query_parts(file_name):
     '''Load the split parts of a SPARQL query file, or return ``None`` if it has none.
 
@@ -101,7 +101,7 @@ def get_sparql_query_parts(file_name):
     parts = []
     for number in numbers:
         path = os.path.join(split_dir, f'{stem}_{number}.sparql')
-        with open(path, "r", encoding="utf-8") as sparql_file:
+        with open(path, encoding="utf-8") as sparql_file:
             parts.append(sparql_file.read())
     return tuple(parts)
 
@@ -251,5 +251,5 @@ def query_sparql_pool(query_input):
     commit_writes()
     with ThreadPool(processes = len(query_input)) as pool:
         results = pool.map(lambda args: query_sparql(*args), query_input.values())
-    data = dict(zip(query_input.keys(), results))
+    data = dict(zip(query_input.keys(), results, strict=True))
     return data

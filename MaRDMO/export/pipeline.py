@@ -9,7 +9,6 @@ since the documentation or the portal may have changed in between.
 import copy
 from contextlib import nullcontext
 from dataclasses import dataclass, field
-from typing import Optional
 
 from django.utils.translation import gettext as _, gettext_noop as N_
 
@@ -44,11 +43,11 @@ class Gate:
     '''
     problems: list = field(default_factory=list)
     hints: list = field(default_factory=list)
-    unreachable: Optional[str] = None
+    unreachable: str | None = None
     duplicates: bool = False
     internal: bool = False
-    payload: Optional[dict] = None
-    dependency: Optional[dict] = None
+    payload: dict | None = None
+    dependency: dict | None = None
 
     @property
     def clear(self):

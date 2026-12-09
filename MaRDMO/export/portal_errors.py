@@ -190,7 +190,7 @@ def extract_error_message(response):
 
     Returns:
         Error message string; falls back to the raw response text (up to
-        200 characters) or ``"Error details unavailable"`` if parsing fails.
+        200 characters), or ``"No error details available"`` without one.
     """
     try:
         error_data = response.json()
@@ -209,21 +209,15 @@ def extract_error_message(response):
             if 'context' in error_data:
                 context = error_data['context']
                 if isinstance(context, dict):
-                    try:
-                        context_str = ', '.join(f"{k}: {v}" for k, v in context.items())
-                        error_msg = f"{error_msg} ({context_str})"
-                    except Exception:
-                        pass
+                    context_str = ', '.join(f"{k}: {v}" for k, v in context.items())
+                    error_msg = f"{error_msg} ({context_str})"
         else:
             error_msg = str(error_data)[:500]
 
         return error_msg
     except (ValueError, AttributeError, TypeError, KeyError):
         # If response is not JSON or has unexpected structure
-        try:
-            return response.text[:200] if response.text else "No error details available"
-        except Exception:
-            return "Error details unavailable"
+        return response.text[:200] if response.text else "No error details available"
 
 
 def handle_policy_violation(response, key, jsons):

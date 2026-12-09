@@ -32,7 +32,7 @@ class Condition:
     key: str
     source: str
     relation: str
-    option: Optional[str]
+    option: str | None
     text: str
 
 
@@ -48,7 +48,7 @@ class Element:
     '''A page, question set or question.'''
     kind: str                       # 'page', 'questionset', 'question'
     uri: str
-    attribute: Optional[str]        # attribute key below domain/ ("formulation/name"), or None
+    attribute: str | None        # attribute key below domain/ ("formulation/name"), or None
     is_collection: bool
     parent: Optional['Element'] = None
     children: list = field(default_factory=list)

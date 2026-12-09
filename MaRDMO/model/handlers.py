@@ -171,7 +171,7 @@ def add_properties(project, data, uri, set_prefix):
 
 
 # A quantity's QUDT references are written only in their exact form
-_QUDT_FORMATS = {key: QUDT_ID_STRICT_RE for key in qudt_reference_ids}
+_QUDT_FORMATS = dict.fromkeys(qudt_reference_ids, QUDT_ID_STRICT_RE)
 
 
 class Information(BaseInformation):

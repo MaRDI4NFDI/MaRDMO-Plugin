@@ -19,7 +19,6 @@ Provides:
 import logging
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 from .constants import data_properties_per_class, qudt_reference_ids
 
@@ -544,7 +543,7 @@ class QuantityOrQuantityKind(QueryBatch):
     aliases: list[str] = field(default_factory=list)
     description_long: list[str] = field(default_factory=list)
     reference: dict[int, list[str]] = field(default_factory=dict)
-    qclass: Optional[str] = None
+    qclass: str | None = None
     properties: dict[int, str] = field(default_factory=dict)
     formulas: list[str] = field(default_factory=list)
     symbols: list[str] = field(default_factory=list)
@@ -671,7 +670,7 @@ class QuantityOrQuantityKind(QueryBatch):
 @dataclass  # pylint: disable=too-many-instance-attributes
 class MathematicalFormulation(QueryBatch):
     '''Data Class For Formulation Item'''
-    reference: Optional[str] = None
+    reference: str | None = None
     aliases: list[str] = field(default_factory=list)
     description_long: list[str] = field(default_factory=list)
     properties: dict[int, str] = field(default_factory=dict)

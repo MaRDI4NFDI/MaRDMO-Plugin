@@ -9,7 +9,7 @@ ontology registries (MathModDB, MathAlgoDB) are in
 '''
 import json
 import os
-from functools import lru_cache
+from functools import cache
 
 from django.apps import apps
 from django.conf import settings
@@ -130,7 +130,7 @@ def get_item_url(source):
     return f"{settings.MARDMO_PROVIDER[source]['uri']}/wiki/Item:"
 
 
-@lru_cache(maxsize=None)
+@cache
 def get_data(file_name):
     '''Load and return JSON data from a file relative to the MaRDMO package root.
 
@@ -143,7 +143,7 @@ def get_data(file_name):
         Parsed JSON value (typically a dict or list).
     '''
     path = os.path.join(PACKAGE_DIR, file_name)
-    with open(path, "r", encoding="utf-8") as json_file:
+    with open(path, encoding="utf-8") as json_file:
         data = json.load(json_file)
     return data
 

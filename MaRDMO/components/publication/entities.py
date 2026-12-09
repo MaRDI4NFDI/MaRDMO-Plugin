@@ -13,7 +13,7 @@ Provides:
 '''
 
 from dataclasses import dataclass, field
-from typing import Optional, ClassVar
+from typing import ClassVar
 
 from ...core.config import get_items, get_options
 from ...core.values import date_format, provided, split_value
@@ -139,12 +139,12 @@ def _datacite_person_name(raw):
 @dataclass
 class Author:
     '''Data Class For Authors'''
-    id: Optional[str]
-    label: Optional[str]
-    description: Optional[str]
-    orcid_id: Optional[str]
-    zbmath_id: Optional[str]
-    wikidata_id: Optional[str]
+    id: str | None
+    label: str | None
+    description: str | None
+    orcid_id: str | None
+    zbmath_id: str | None
+    wikidata_id: str | None
 
     def __post_init__(self):
         '''A new author (a name, no item of the MaRDI Portal or Wikidata) gets its ``user:`` ID (#118).'''
@@ -399,7 +399,7 @@ class Journal:
     label: str
     description: str
     # Wikidata QID of a MaRDI Portal journal (from journal.sparql)
-    wikidata_id: Optional[str] = None
+    wikidata_id: str | None = None
 
     def __post_init__(self):
         '''A new journal (a title, no item of the MaRDI Portal or Wikidata) gets its ``user:`` ID (#118).'''
@@ -608,16 +608,16 @@ class Journal:
 @dataclass
 class Publication:
     '''Data Class For Publications'''
-    id: Optional[str] = None
-    label: Optional[str] = None
-    description: Optional[str] = None
-    entrytype: Optional[str] = None
-    title: Optional[str] = None
-    date: Optional[str] = None
-    volume: Optional[str] = None
-    issue: Optional[str] = None
-    page: Optional[str] = None
-    reference: Optional[str] = None
+    id: str | None = None
+    label: str | None = None
+    description: str | None = None
+    entrytype: str | None = None
+    title: str | None = None
+    date: str | None = None
+    volume: str | None = None
+    issue: str | None = None
+    page: str | None = None
+    reference: str | None = None
     journal: list[Journal] = field(default_factory=list)
     authors: list[Author] = field(default_factory=list)
     language: list[Relatant] = field(default_factory=list)
@@ -629,7 +629,7 @@ class Publication:
     surveys: list[RelatantWithClass] = field(default_factory=list)
     uses: list[RelatantWithClass] = field(default_factory=list)
 
-    options: ClassVar[Optional[dict]] = None
+    options: ClassVar[dict | None] = None
 
     @classmethod
     def get_options(cls) -> dict:
@@ -701,7 +701,7 @@ class Publication:
                 if data.get(prop, {}).get('value')
             },
             # Get Journal
-            'journal': 
+            'journal':
                 [
                     Journal.from_query(
                         data.get('journalInfo', {}).get('value')
@@ -709,7 +709,7 @@ class Publication:
                 ]
                 if 'journalInfo' in data else [],
             # Get Authors
-            'authors': 
+            'authors':
                 [
                     Author.from_query(
                         author
@@ -834,7 +834,7 @@ class Publication:
                 ]
                 if 'ISSN' in data or 'container-title' in data else [],
             # Get Authors
-            'authors': 
+            'authors':
                 [
                     Author.from_crossref(
                         author
@@ -906,7 +906,7 @@ class Publication:
             # Get Reference: the DOI, the arXiv ID of an arXiv paper (#219)
             'reference': _references(options, [('DOI', data.get('doi')), ('ARXIV', _datacite_arxiv_id(data))]),
             # Get Journal
-            'journal': 
+            'journal':
                 [
                     Journal.from_datacite(
                         data.get('relatedIdentifiers') or [{}],
@@ -1085,7 +1085,7 @@ class Publication:
                 ('ZBMATH_ZBL', _zbmath_numbers(data)[1]),
             ]),
             # Get Journal
-            'journal': 
+            'journal':
                 [
                     Journal.from_zbmath(
                         data.get('source', {})

@@ -7,7 +7,8 @@ basic entries of the answer routing (:func:`basic_dict`, :func:`basic_list`).
 '''
 import re
 
-from typing import Any, Callable, Optional
+from typing import Any
+from collections.abc import Callable
 
 from .ids import TAG_RE, is_own_item
 
@@ -71,8 +72,8 @@ def date_precision(date_str: str) -> int | None:
 def split_value(
     data: dict,
     key: str,
-    transform: Optional[Callable[[str], Any]] = None,
-    object_role: Optional[Callable[[Any], bool]] = None,
+    transform: Callable[[str], Any] | None = None,
+    object_role: Callable[[Any], bool] | None = None,
 ) -> list:
     """
     Split ``data[key]['value']`` on ``' <|> '``. Optionally apply a transform

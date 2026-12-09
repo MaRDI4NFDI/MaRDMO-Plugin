@@ -198,7 +198,7 @@ def build_qualifier(identifier, data_type, content):
     qualifier = [{"property":
                     {"id": identifier,
                      "data_type": data_type},
-                     "value": 
+                     "value":
                         {"type": "value",
                          "content": content}
                 }]

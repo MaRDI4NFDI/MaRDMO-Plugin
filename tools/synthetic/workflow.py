@@ -43,12 +43,12 @@ def describe(doc):
     # --- Data sets: every format, size and archiving answer ---------------------------------
     datasets = {letter: doc.tab('dataset', f'DS{number}', synthetic('data set', letter))
                 for number, letter in enumerate('ABCDE', start=1)}
-    for (letter, dataset), (binary, proprietary, size, publish, archive) in zip(datasets.items(), (
+    for (_letter, dataset), (binary, proprietary, size, publish, archive) in zip(datasets.items(), (
             ('binary', 'yes', ('kilobyte', '12'), ('yes', '10.5281/zenodo.4011113'), ('yes', '2030')),
             ('text', 'no', ('megabyte', '3.5'), ('no', ''), ('no', '')),
             ('binary', 'no', ('gigabyte', '7'), ('no', ''), ('no', '')),
             ('text', 'yes', ('terabyte', '1'), ('no', ''), ('yes', '2040')),
-            ('text', 'no', ('items', '60000'), ('no', ''), ('no', '')))):
+            ('text', 'no', ('items', '60000'), ('no', ''), ('no', ''))), strict=True):
         dataset.answer('binary-or-text', binary)
         dataset.answer('proprietary', proprietary)
         dataset.answer('file-format', 'CSV' if binary == 'text' else 'HDF5')

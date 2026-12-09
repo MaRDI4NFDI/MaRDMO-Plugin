@@ -14,9 +14,8 @@ router and the provider settings import this module early, before the
 workers can be imported.
 '''
 from dataclasses import dataclass, field
-from functools import cached_property, lru_cache
+from functools import cached_property, cache
 from importlib import import_module
-from typing import Optional
 
 from .constants import BASE_URI
 
@@ -51,7 +50,7 @@ class Catalog:
     '''
     name: str
     kind: str
-    questions: Optional[str]
+    questions: str | None
     template: str
     worker: str = ''
     check: str = ''
@@ -131,7 +130,7 @@ class Registration:
         return _imported(self.targets)
 
 
-@lru_cache(maxsize=None)
+@cache
 def registrations():
     '''The :class:`Registration` of every package of :data:`CATALOG_PACKAGES`, loaded when first needed.'''
     return tuple(import_module(f'MaRDMO.{package}.catalog').REGISTRATION for package in CATALOG_PACKAGES)

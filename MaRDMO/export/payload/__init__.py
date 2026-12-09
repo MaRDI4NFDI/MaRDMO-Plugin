@@ -30,7 +30,6 @@ Key methods: :meth:`~GeneratePayload.add_data_properties`,
 '''
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 from django.utils.translation import gettext as _
 
@@ -50,7 +49,7 @@ class PayloadState:
     counter: int = 0
     dictionary: dict = field(default_factory=dict)
     subject: dict = field(default_factory=dict)
-    subject_item: Optional[str] = None
+    subject_item: str | None = None
 
 
 class GeneratePayload(StatementsMixin, CreationMixin, VerifyMixin):

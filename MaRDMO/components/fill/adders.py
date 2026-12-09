@@ -588,13 +588,13 @@ def relation_exists(value, set_prefix_red, info, relation_id=None):
     if relation_id and "rels" in info:
         return any(
             vid == value.id and int(sid) == set_prefix_red and rel == relation_id
-            for vid, sid, rel in zip(info['value_ids'], info['set_prefix_ids'], info['rels'])
+            for vid, sid, rel in zip(info['value_ids'], info['set_prefix_ids'], info['rels'], strict=True)
         )
 
     # Case: only value + set check
     return any(
         vid == value.id and int(sid) == set_prefix_red
-        for vid, sid in zip(info['value_ids'], info['set_prefix_ids'])
+        for vid, sid in zip(info['value_ids'], info['set_prefix_ids'], strict=True)
     )
 
 
@@ -610,7 +610,7 @@ def relevant_set_ids(info, set_prefix_red):
         List of matching set-index integers.
     '''
     relevant_set_ids_list = []
-    for set_index, set_prefix in zip(info['set_index_ids'], info['set_prefix_ids']):
+    for set_index, set_prefix in zip(info['set_index_ids'], info['set_prefix_ids'], strict=True):
         # Stored prefixes are strings ('3'), written ones integers
         if set_prefix not in (None, '') and reduce_prefix(set_prefix) == set_prefix_red:
             relevant_set_ids_list.append(set_index)

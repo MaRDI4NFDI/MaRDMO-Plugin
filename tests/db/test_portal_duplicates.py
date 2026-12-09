@@ -50,7 +50,7 @@ def portal(monkeypatch):
     def use(**found):
         monkeypatch.setattr('MaRDMO.export.duplicates.find_portal_items', lambda **kwargs: PortalItems(**found))
         monkeypatch.setattr('MaRDMO.export.duplicates.portal_labels',
-                            lambda qids, waits=(), deadline=None: {qid: ('ecology', 'branch of biology') for qid in qids})
+                            lambda qids, waits=(), deadline=None: dict.fromkeys(qids, ('ecology', 'branch of biology')))
     return use
 
 

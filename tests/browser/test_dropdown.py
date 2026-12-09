@@ -30,7 +30,7 @@ def interview(project, django_user_model, monkeypatch):
     '''The quantity page of a model documentation with one tab; the searches are given, nothing is filled.'''
     monkeypatch.setattr(dropdowns, '_cached_search', lambda source, *args: FOUND[source])
     # The Wikidata hit is a quantity (class check, #170)
-    monkeypatch.setattr(dropdowns, 'wikidata_matches', lambda items, **kwargs: {item: True for item in items})
+    monkeypatch.setattr(dropdowns, 'wikidata_matches', lambda items, **kwargs: dict.fromkeys(items, True))
     monkeypatch.setitem(router.HANDLER_MAP['mardmo-model-catalog'], f'{BASE_URI}domain/quantity/id',
                         lambda instance: None)
     documentation = project('mardmo-model-catalog')

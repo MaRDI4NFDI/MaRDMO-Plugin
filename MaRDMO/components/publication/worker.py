@@ -292,4 +292,4 @@ class PublicationRetriever:
         commit_writes()
         with ThreadPool(min(CITATION_LOOKUPS_IN_PARALLEL, len(identifiers))) as pool:
             results = pool.starmap(citation_of, identifiers.values())
-        return dict(zip(identifiers, results))
+        return dict(zip(identifiers, results, strict=True))

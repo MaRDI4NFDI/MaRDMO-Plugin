@@ -117,8 +117,7 @@ def lookup(monkeypatch):
     '''Run the lookup in the test's thread, keeping the test's database connection.'''
     monkeypatch.setattr(handlers, 'connection', SimpleNamespace(close=lambda: None))
     sources = {'crossref': SEG1D}
-    monkeypatch.setattr(handlers, 'citation_of', lambda scheme, identifier: {**{source: None for source in (
-        'mardi', 'wikidata', 'crossref', 'datacite', 'zbmath', 'doi')}, **sources})
+    monkeypatch.setattr(handlers, 'citation_of', lambda scheme, identifier: {**dict.fromkeys(('mardi', 'wikidata', 'crossref', 'datacite', 'zbmath', 'doi')), **sources})
     return sources
 
 

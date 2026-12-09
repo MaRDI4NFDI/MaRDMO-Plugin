@@ -13,14 +13,15 @@ window.MathJax = {
 {% include "MaRDMO/partials/_mathjax_safe_config.html" %}
 <script type="text/javascript" id="MathJax-script" async
         src="{% static 'MaRDMO/js/mathjax/es5/tex-svg.js' %}"></script>
-<div align='center'>
+<link rel="stylesheet" href="{% static 'MaRDMO/css/result.css' %}?v={{ mardmo_version }}">
+<div align='center' class="mardmo-result">
     {% include "MaRDMO/partials/_result_header.html" with graph_credits=True %}
 
     {% if export_error %}
-        <div style="width:90%;margin:0 auto 30px auto;padding:16px 20px;text-align:left;border:2px solid darkred;border-radius:6px;background:#fdecea;">
-            <p style="color:darkred;font-size:24px;font-weight:bold;margin:0 0 8px 0">{% translate "Upload incomplete" %}</p>
-            <p style="color:darkred;font-size:15px;margin:0 0 8px 0">{{ export_error }}</p>
-            <p style="color:#333;font-size:15px;margin:0">
+        <div class="result-error">
+            <p class="result-error-title">{% translate "Upload incomplete" %}</p>
+            <p>{{ export_error }}</p>
+            <p class="result-error-counts">
                 {% blocktranslate trimmed with items_created=counts.items_created items_planned=counts.items_planned relations_created=counts.relations_created relations_planned=counts.relations_planned %}
                 Created {{ items_created }} of {{ items_planned }} new items
                 and {{ relations_created }} of {{ relations_planned }} statements on existing items
@@ -34,91 +35,84 @@ window.MathJax = {
     {% if grouped_ids or relation_stmts %}
 
         <!-- Tab buttons -->
-        <div style="margin-bottom:30px;">
-            <button id="tab-list-btn" onclick="switchTab('list')"
-                    style="padding:8px 28px;font-size:16px;font-weight:bold;cursor:pointer;background:#333;color:white;border:none;border-radius:4px 0 0 4px;">
+        <div class="result-tabs">
+            <button id="tab-list-btn" class="result-tab active" onclick="switchTab('list')">
                 {% translate "List" %}
             </button>
-            <button id="tab-graph-btn" onclick="switchTab('graph')"
-                    style="padding:8px 28px;font-size:16px;font-weight:bold;cursor:pointer;background:#ddd;color:#555;border:none;border-radius:0 4px 4px 0;">
+            <button id="tab-graph-btn" class="result-tab" onclick="switchTab('graph')">
                 {% translate "Graph" %}
             </button>
         </div>
 
         <!-- LIST VIEW (default) -->
-        <div id="view-list" style="width:90%;margin:0 auto;text-align:left;">
+        <div id="view-list">
 
             {% if grouped_ids %}
-                <p style="color:Black;font-size:40px;font-weight:bold;margin:0 0 4px 0">{% translate "Entities added to MaRDI Portal!" %}</p>
-                <p style="color:#555555;font-size:15px;font-style:italic;margin:0 0 20px 0">{% translate "Questionnaire entries updated with new MaRDI identifiers." %}</p>
+                <p class="result-title result-title-entities">{% translate "Entities added to MaRDI Portal!" %}</p>
+                <p class="result-subtitle">{% translate "Questionnaire entries updated with new MaRDI identifiers." %}</p>
                 {% for class_name, items in grouped_ids %}
-                    <p style="color:Black;font-size:22px;font-weight:bold;margin:16px 0 4px 0">{% translate class_name %}</p>
+                    <p class="result-class">{% translate class_name %}</p>
                     {% for item in items %}
-                        <p style="color:grey;font-size:18px;font-weight:bold;margin:4px 0 2px 20px">
-                            <a href="{{mardi_uri}}{{item.qid}}" style="color:dodgerblue;">{{item.name}}</a>
+                        <p class="result-item">
+                            <a href="{{mardi_uri}}{{item.qid}}">{{item.name}}</a>
                         </p>
                         {% for s in item.stmts %}
-                            <p style="color:#666;font-size:14px;margin:1px 0 1px 40px">
+                            <p class="result-statement">
                                 <em>{{s.prop}}</em> &rarr;
-                                {% if s.obj_url %}<a href="{{s.obj_url}}" target="_blank" style="color:dodgerblue;">{{s.obj}}</a>{% elif s.obj_qid %}<a href="{{mardi_uri}}{{s.obj_qid}}" style="color:dodgerblue;">{{s.obj}}</a>{% else %}{{s.obj}}{% endif %}{% if s.unit_qid %} <a href="{{mardi_uri}}{{s.unit_qid}}" style="color:dodgerblue;">{{s.unit_label}}</a>{% endif %}
+                                {% if s.obj_url %}<a href="{{s.obj_url}}" target="_blank">{{s.obj}}</a>{% elif s.obj_qid %}<a href="{{mardi_uri}}{{s.obj_qid}}">{{s.obj}}</a>{% else %}{{s.obj}}{% endif %}{% if s.unit_qid %} <a href="{{mardi_uri}}{{s.unit_qid}}">{{s.unit_label}}</a>{% endif %}
                             </p>
                             {% for q in s.qualifiers %}
-                                <p style="color:#999;font-size:12px;margin:0 0 0 60px">
+                                <p class="result-qualifier">
                                     <em>{{q.prop}}</em> &rarr;
-                                    {% if q.obj_url %}<a href="{{q.obj_url}}" target="_blank" style="color:dodgerblue;">{{q.obj}}</a>{% elif q.obj_qid %}<a href="{{mardi_uri}}{{q.obj_qid}}" style="color:dodgerblue;">{{q.obj}}</a>{% else %}{{q.obj}}{% endif %}
+                                    {% if q.obj_url %}<a href="{{q.obj_url}}" target="_blank">{{q.obj}}</a>{% elif q.obj_qid %}<a href="{{mardi_uri}}{{q.obj_qid}}">{{q.obj}}</a>{% else %}{{q.obj}}{% endif %}
                                 </p>
                             {% endfor %}
                         {% endfor %}
                     {% endfor %}
                 {% endfor %}
             {% else %}
-                <p style="color:Black;font-size:30px;font-weight:bold">{% translate "No new Entities added to MaRDI Portal!" %}</p>
+                <p class="result-none">{% translate "No new Entities added to MaRDI Portal!" %}</p>
             {% endif %}
 
             {% if relation_stmts %}
-                <p style="color:Black;font-size:40px;font-weight:bold;margin:32px 0 8px 0">{% translate "Relations added to MaRDI Portal!" %}</p>
+                <p class="result-title result-title-relations">{% translate "Relations added to MaRDI Portal!" %}</p>
                 {% for r in relation_stmts %}
-                    <p style="color:grey;font-size:16px;margin:3px 0 3px 20px">
-                        {% if r.subject_qid %}<a href="{{mardi_uri}}{{r.subject_qid}}" style="color:dodgerblue;">{{r.subject}}</a>{% else %}{{r.subject}}{% endif %}
-                        &nbsp;<em style="color:#888">{{r.prop}}</em>&nbsp;
-                        {% if r.obj_url %}<a href="{{r.obj_url}}" target="_blank" style="color:dodgerblue;">{{r.obj}}</a>{% elif r.obj_qid %}<a href="{{mardi_uri}}{{r.obj_qid}}" style="color:dodgerblue;">{{r.obj}}</a>{% else %}{{r.obj}}{% endif %}{% if r.unit_qid %} <a href="{{mardi_uri}}{{r.unit_qid}}" style="color:dodgerblue;">{{r.unit_label}}</a>{% endif %}
-                        {% if r.qualifiers_added %}&nbsp;<em style="color:#888">({% translate "existing statement, qualifiers added:" %})</em>{% endif %}
+                    <p class="result-relation">
+                        {% if r.subject_qid %}<a href="{{mardi_uri}}{{r.subject_qid}}">{{r.subject}}</a>{% else %}{{r.subject}}{% endif %}
+                        &nbsp;<em>{{r.prop}}</em>&nbsp;
+                        {% if r.obj_url %}<a href="{{r.obj_url}}" target="_blank">{{r.obj}}</a>{% elif r.obj_qid %}<a href="{{mardi_uri}}{{r.obj_qid}}">{{r.obj}}</a>{% else %}{{r.obj}}{% endif %}{% if r.unit_qid %} <a href="{{mardi_uri}}{{r.unit_qid}}">{{r.unit_label}}</a>{% endif %}
+                        {% if r.qualifiers_added %}&nbsp;<em>({% translate "existing statement, qualifiers added:" %})</em>{% endif %}
                     </p>
                     {% for q in r.qualifiers %}
-                        <p style="color:#999;font-size:13px;margin:0 0 0 40px">
+                        <p class="result-relation-qualifier">
                             <em>{{q.prop}}</em> &rarr;
-                            {% if q.obj_url %}<a href="{{q.obj_url}}" target="_blank" style="color:dodgerblue;">{{q.obj}}</a>{% elif q.obj_qid %}<a href="{{mardi_uri}}{{q.obj_qid}}" style="color:dodgerblue;">{{q.obj}}</a>{% else %}{{q.obj}}{% endif %}
+                            {% if q.obj_url %}<a href="{{q.obj_url}}" target="_blank">{{q.obj}}</a>{% elif q.obj_qid %}<a href="{{mardi_uri}}{{q.obj_qid}}">{{q.obj}}</a>{% else %}{{q.obj}}{% endif %}
                         </p>
                     {% endfor %}
                 {% endfor %}
             {% endif %}
             {% if standard_added %}
-                <p style="color:grey;font-size:16px;margin:16px 0 0 20px">{% include "MaRDMO/partials/_standard_added.html" %}</p>
+                <p class="result-standard">{% include "MaRDMO/partials/_standard_added.html" %}</p>
             {% endif %}
 
         </div><!-- end view-list -->
 
         <!-- GRAPH VIEW -->
-        <div id="view-graph" style="display:none;">
-            <div id="cy-wrapper" style="width:90%;margin:0 auto;text-align:left;position:relative;">
-                <div id="cy" style="width:100%;height:680px;border:1px solid #ddd;border-radius:6px;background:#fafafa;"></div>
-                <div style="position:absolute;top:10px;right:10px;z-index:10;display:flex;flex-direction:column;gap:4px;">
-                    <button id="btn-zoom-in"  style="width:30px;height:30px;font-size:18px;font-weight:bold;line-height:1;cursor:pointer;background:white;border:1px solid #ccc;border-radius:4px;">+</button>
-                    <button id="btn-zoom-out" style="width:30px;height:30px;font-size:18px;font-weight:bold;line-height:1;cursor:pointer;background:white;border:1px solid #ccc;border-radius:4px;">&minus;</button>
-                    <button id="btn-fit"      style="width:30px;height:30px;font-size:13px;line-height:1;cursor:pointer;background:white;border:1px solid #ccc;border-radius:4px;" title="{% translate 'Fit all' %}">&#x26F6;</button>
-                    <button id="btn-fullscreen" style="width:30px;height:30px;font-size:14px;line-height:1;cursor:pointer;background:white;border:1px solid #ccc;border-radius:4px;" title="{% translate 'Fullscreen' %}">&#x2922;</button>
+        <div id="view-graph" hidden>
+            <div id="cy-wrapper">
+                <div id="cy"></div>
+                <div class="result-graph-buttons">
+                    <button id="btn-zoom-in">+</button>
+                    <button id="btn-zoom-out">&minus;</button>
+                    <button id="btn-fit" title="{% translate 'Fit all' %}">&#x26F6;</button>
+                    <button id="btn-fullscreen" title="{% translate 'Fullscreen' %}">&#x2922;</button>
                 </div>
-                <div id="cy-legend" style="margin-top:10px;font-size:12px;"></div>
+                <div id="cy-legend"></div>
             </div>
         </div>
 
         <!-- Qualifier tooltip (shared, fixed position) -->
-        <div id="cy-tooltip"
-             style="display:none;position:fixed;background:white;border:1px solid #ccc;
-                    padding:7px 11px;border-radius:4px;font-size:12px;z-index:9999;
-                    max-width:280px;box-shadow:0 2px 6px rgba(0,0,0,0.18);
-                    text-align:left;line-height:1.6;">
-        </div>
+        <div id="cy-tooltip" hidden></div>
 
         {{ graph_data|json_script:"graph-data" }}
         {{ graph_texts|json_script:"graph-texts" }}
@@ -127,14 +121,10 @@ window.MathJax = {
         var MARDI_URI = "{{ mardi_uri }}";
         function switchTab(tab) {
             var isList = tab === 'list';
-            document.getElementById('view-list').style.display = isList ? '' : 'none';
-            document.getElementById('view-graph').style.display = isList ? 'none' : '';
-            var lb = document.getElementById('tab-list-btn');
-            var gb = document.getElementById('tab-graph-btn');
-            lb.style.background = isList ? '#333' : '#ddd';
-            lb.style.color      = isList ? 'white' : '#555';
-            gb.style.background = isList ? '#ddd' : '#333';
-            gb.style.color      = isList ? '#555' : 'white';
+            document.getElementById('view-list').hidden = !isList;
+            document.getElementById('view-graph').hidden = isList;
+            document.getElementById('tab-list-btn').classList.toggle('active', isList);
+            document.getElementById('tab-graph-btn').classList.toggle('active', !isList);
             if (!isList && !window._cyInitialized) {
                 window._cyInitialized = true;
                 requestAnimationFrame(initGraph);
@@ -340,7 +330,7 @@ window.MathJax = {
                     numIter:       1000
                 }
             });
-            // The graph, for the browser tests (tests/browser/test_result.py)
+            // The graph, for the browser tests (tests/browser/test_progress.py)
             window.mardmoGraph = cy;
 
             // Defer resize/fit until after the browser has painted the container at its real size
@@ -369,26 +359,11 @@ window.MathJax = {
 
             // Fullscreen toggle — elevate #view-graph to a fixed full-viewport overlay so
             // Cytoscape measures the correct width regardless of the surrounding page layout
-            var _fsActive = false;
+            // (result.css: #view-graph.fullscreen)
             document.getElementById('btn-fullscreen').addEventListener('click', function() {
-                var viewGraph = document.getElementById('view-graph');
-                var wrapper   = document.getElementById('cy-wrapper');
-                var cyDiv     = document.getElementById('cy');
-                _fsActive = !_fsActive;
-                if (_fsActive) {
-                    viewGraph.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;'
-                        + 'z-index:99999;background:white;overflow:hidden;box-sizing:border-box;';
-                    wrapper.style.cssText   = 'width:100%;height:100%;text-align:left;position:relative;';
-                    cyDiv.style.height      = 'calc(100vh - 80px)';
-                    this.innerHTML = '&#x2715;';
-                    this.title = T.exit_fullscreen;
-                } else {
-                    viewGraph.style.cssText = '';
-                    wrapper.style.cssText   = 'width:90%;margin:0 auto;text-align:left;position:relative;';
-                    cyDiv.style.height      = '680px';
-                    this.innerHTML = '&#x2922;';
-                    this.title = T.fullscreen;
-                }
+                var active = document.getElementById('view-graph').classList.toggle('fullscreen');
+                this.innerHTML = active ? '&#x2715;' : '&#x2922;';
+                this.title = active ? T.exit_fullscreen : T.fullscreen;
                 requestAnimationFrame(function() {
                     requestAnimationFrame(function() {
                         cy.resize();
@@ -412,16 +387,14 @@ window.MathJax = {
                 a.href = href;
                 a.target = '_blank';
                 a.rel = 'noopener';
-                a.style.color = 'dodgerblue';
                 a.textContent = text;
                 return a;
             }
             cy.on('tap', 'edge', function(evt) {
                 var quals = evt.target.data('qualifiers') || [];
-                if (!quals.length) { tooltip.style.display = 'none'; return; }
+                if (!quals.length) { tooltip.hidden = true; return; }
                 tooltip.replaceChildren();
                 var heading = document.createElement('strong');
-                heading.style.fontSize = '13px';
                 heading.textContent = T.qualifiers;
                 tooltip.append(heading, document.createElement('br'));
                 quals.forEach(function(q) {
@@ -437,7 +410,7 @@ window.MathJax = {
                     }
                     tooltip.append(prop, ' → ', obj, document.createElement('br'));
                 });
-                tooltip.style.display = 'block';
+                tooltip.hidden = false;
                 var e = evt.originalEvent;
                 tooltip.style.left = (e.clientX + 14) + 'px';
                 tooltip.style.top  = (e.clientY + 14) + 'px';
@@ -445,7 +418,7 @@ window.MathJax = {
 
             // Click on background → hide tooltip
             cy.on('tap', function(evt) {
-                if (evt.target === cy) tooltip.style.display = 'none';
+                if (evt.target === cy) tooltip.hidden = true;
             });
 
             // ── Filter state ──────────────────────────────────────────────
@@ -499,49 +472,40 @@ window.MathJax = {
                     return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
                 });
             }
-            var lh = '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:8px;">';
+            // The look: result.css (.legend-*, .filter-*); only a class's colour is set here
+            function _entry(attribute, swatch, label) {
+                return '<span class="legend-entry" ' + attribute + ' title="' + _esc(T.toggle) + '">'
+                    + swatch + _esc(label) + '</span>';
+            }
+            var lh = '<div class="legend-entries">';
             Object.keys(presentClasses).forEach(function(cls) {
-                lh += '<span data-cls="' + _esc(cls) + '" title="' + _esc(T.toggle) + '"'
-                    + ' style="display:inline-flex;align-items:center;cursor:pointer;user-select:none;">'
-                    + '<span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:'
-                    + _esc(presentClasses[cls]) + ';margin-right:5px;flex-shrink:0;"></span>'
-                    + _esc(T.new_class.replace('{class}', T.classes[cls] || cls)) + '</span>';
+                lh += _entry('data-cls="' + _esc(cls) + '"',
+                    '<span class="legend-swatch" style="background:' + _esc(presentClasses[cls]) + '"></span>',
+                    T.new_class.replace('{class}', T.classes[cls] || cls));
             });
             if (hasExisting) {
-                lh += '<span data-type="existing" title="' + _esc(T.toggle) + '"'
-                    + ' style="display:inline-flex;align-items:center;cursor:pointer;user-select:none;">'
-                    + '<span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:#bbb;'
-                    + 'border:2px solid #999;margin-right:5px;flex-shrink:0;"></span>' + _esc(T.existing_item) + '</span>';
+                lh += _entry('data-type="existing"', '<span class="legend-swatch existing"></span>', T.existing_item);
             }
             if (hasLiteral) {
-                lh += '<span data-type="literal" title="' + _esc(T.toggle) + '"'
-                    + ' style="display:inline-flex;align-items:center;cursor:pointer;user-select:none;">'
-                    + '<span style="display:inline-block;width:15px;height:9px;background:#e8e8e8;'
-                    + 'border:2px solid #4a4a4a;margin-right:5px;flex-shrink:0;"></span>' + _esc(T.new_literal) + '</span>';
+                lh += _entry('data-type="literal"', '<span class="legend-swatch literal"></span>', T.new_literal);
             }
             lh += '</div>';
 
             // ── Build filter panel HTML ────────────────────────────────────
-            lh += '<div style="text-align:center;margin-bottom:4px;">'
-                + '<button id="btn-filter-toggle" style="font-size:11px;padding:3px 12px;cursor:pointer;'
-                + 'background:#f0f0f0;border:1px solid #ccc;border-radius:4px;">' + _esc(T.filters) + ' &#9660;</button></div>'
-                + '<div id="cy-filter-panel" style="display:none;border:1px solid #ddd;border-radius:4px;'
-                + 'padding:10px 16px;background:#fafafa;font-size:12px;margin-bottom:6px;text-align:left;">'
-                + '<div style="font-weight:bold;font-size:11px;color:#666;text-transform:uppercase;'
-                + 'letter-spacing:.05em;margin-bottom:6px;">' + _esc(T.node_types) + '</div>'
-                + '<div style="display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:10px;">'
-                + '<label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">'
-                + '<input type="checkbox" id="flt-literals" checked> ' + _esc(T.literal_values) + '</label>'
-                + '<label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">'
-                + '<input type="checkbox" id="flt-existing" checked> ' + _esc(T.existing_items) + '</label>'
+            lh += '<div class="filter-toggle">'
+                + '<button id="btn-filter-toggle">' + _esc(T.filters) + ' &#9660;</button></div>'
+                + '<div id="cy-filter-panel" hidden>'
+                + '<div class="filter-heading">' + _esc(T.node_types) + '</div>'
+                + '<div class="filter-group">'
+                + '<label><input type="checkbox" id="flt-literals" checked> ' + _esc(T.literal_values) + '</label>'
+                + '<label><input type="checkbox" id="flt-existing" checked> ' + _esc(T.existing_items) + '</label>'
                 + '</div>';
             if (allProps.length) {
-                lh += '<div style="font-weight:bold;font-size:11px;color:#666;text-transform:uppercase;'
-                    + 'letter-spacing:.05em;margin-bottom:6px;">' + _esc(T.properties) + '</div>'
-                    + '<div style="display:flex;flex-wrap:wrap;gap:4px 18px;">';
+                lh += '<div class="filter-heading">' + _esc(T.properties) + '</div>'
+                    + '<div class="filter-group">';
                 allProps.forEach(function(p) {
                     var pid = 'flt-p-' + p.replace(/[^a-zA-Z0-9]/g, '_');
-                    lh += '<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">'
+                    lh += '<label>'
                         + '<input type="checkbox" class="flt-prop" data-prop="' + _esc(p) + '" id="' + pid + '" checked> '
                         + _esc(p) + '</label>';
                 });
@@ -554,8 +518,7 @@ window.MathJax = {
 
             // ── Wire up legend click-toggles ───────────────────────────────
             function _setLegendActive(el, active) {
-                el.style.opacity      = active ? '' : '0.35';
-                el.style.textDecoration = active ? '' : 'line-through';
+                el.classList.toggle('off', !active);
             }
 
             legendDiv.querySelectorAll('[data-cls]').forEach(function(el) {
@@ -589,8 +552,8 @@ window.MathJax = {
             // ── Wire up filter panel ───────────────────────────────────────
             document.getElementById('btn-filter-toggle').addEventListener('click', function() {
                 var panel = document.getElementById('cy-filter-panel');
-                var open  = panel.style.display !== 'none';
-                panel.style.display = open ? 'none' : '';
+                var open  = !panel.hidden;
+                panel.hidden = open;
                 this.innerHTML = _esc(T.filters) + ' ' + (open ? '&#9660;' : '&#9650;');
             });
 
@@ -616,12 +579,12 @@ window.MathJax = {
         </script>
 
     {% else %}
-        <p style="color:Black;font-size:40px;font-weight:bold">{% translate "Export complete — no new items or relations." %}</p>
+        <p class="result-title">{% translate "Export complete — no new items or relations." %}</p>
         {% if standard_added %}
-            <p style="color:Black;font-size:20px">{% include "MaRDMO/partials/_standard_added.html" %}</p>
+            <p class="result-note">{% include "MaRDMO/partials/_standard_added.html" %}</p>
         {% endif %}
         <br>
-        <p style="color:Black;font-size:20px;font-weight:bold">{% translate "Checkout" %} <a href="{{mardi_uri|cut:"wiki/Item:"}}" style="color:dodgerblue;">MaRDI Portal</a>&#x1F517;</p>
+        <p class="result-checkout">{% translate "Checkout" %} <a href="{{mardi_uri|cut:"wiki/Item:"}}">MaRDI Portal</a>&#x1F517;</p>
     {% endif %}
 
 </div>
