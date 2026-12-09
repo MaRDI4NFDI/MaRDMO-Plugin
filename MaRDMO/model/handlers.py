@@ -49,6 +49,25 @@ def _sparql_file(template, catalog):
     return template
 
 
+def _add_formula_data(items, data_by_id):
+    '''Give each fetched item of *items* its formulas, symbols and quantities, from the API of its source.
+
+    The MaRDI Portal's and Wikidata's items are asked for in one request
+    each (``fetch_formula_data``, ``fetch_formula_data_wikidata``); an item
+    without formula data keeps what its query gave.
+    '''
+    fetch = {'mardi': entities.fetch_formula_data, 'wikidata': entities.fetch_formula_data_wikidata}
+    for source, fetch_data in fetch.items():
+        ids = [eid for _, eid, _ in items if eid.startswith(f'{source}:') and eid in data_by_id]
+        formula_data = fetch_data([eid.split(':')[-1] for _, eid, _ in items if eid.startswith(f'{source}:')])
+        for external_id in ids:
+            found = formula_data.get(external_id.split(':')[-1])
+            if found:
+                data = data_by_id[external_id]
+                data.formulas, data.symbols, data.contains_quantity = (
+                    found['formulas'], found['symbols'], found['contains_quantity'])
+
+
 def write_defining_formula(project, page, data, set_index):
     """Write the formula and the symbol table of a formula or quantity into its page.
 
@@ -378,29 +397,8 @@ class Information(BaseInformation):
         if not data_by_id:
             return
 
-        # Fetch formula data via API for mardi items
-        mardi_qids = [eid.split(':')[-1] for _, eid, _ in items if eid.startswith('mardi:')]
-        formula_data = entities.fetch_formula_data(mardi_qids)
-        for _, external_id, _ in items:
-            if external_id.startswith('mardi:') and external_id in data_by_id:
-                qid = external_id.split(':')[-1]
-                if qid in formula_data:
-                    fd = formula_data[qid]
-                    data_by_id[external_id].formulas          = fd['formulas']
-                    data_by_id[external_id].symbols           = fd['symbols']
-                    data_by_id[external_id].contains_quantity = fd['contains_quantity']
-
-        # Fetch formula data via API for wikidata items
-        wikidata_qids = [eid.split(':')[-1] for _, eid, _ in items if eid.startswith('wikidata:')]
-        wikidata_formula_data = entities.fetch_formula_data_wikidata(wikidata_qids)
-        for _, external_id, _ in items:
-            if external_id.startswith('wikidata:') and external_id in data_by_id:
-                qid = external_id.split(':')[-1]
-                if qid in wikidata_formula_data:
-                    fd = wikidata_formula_data[qid]
-                    data_by_id[external_id].formulas          = fd['formulas']
-                    data_by_id[external_id].symbols           = fd['symbols']
-                    data_by_id[external_id].contains_quantity = fd['contains_quantity']
+        # The formulas, symbols and quantities of each item (API of the portal and Wikidata)
+        _add_formula_data(items, data_by_id)
 
         # Portal twins instead of Wikidata items (#166)
         use_portal_twins(data_by_id.values(), twin_fields('model', TWINS['quantity']), visited)
@@ -524,30 +522,8 @@ class Information(BaseInformation):
             return
 
         # The basics catalog has no notation and no quantities (#168): no formula data
-        basics = 'basics' in catalog
-        # Fetch formula data via API for mardi items
-        mardi_qids = [] if basics else [eid.split(':')[-1] for _, eid, _ in items if eid.startswith('mardi:')]
-        formula_data = entities.fetch_formula_data(mardi_qids)
-        for _, external_id, _ in items:
-            if external_id.startswith('mardi:') and external_id in data_by_id:
-                qid = external_id.split(':')[-1]
-                if qid in formula_data:
-                    fd = formula_data[qid]
-                    data_by_id[external_id].formulas          = fd['formulas']
-                    data_by_id[external_id].symbols           = fd['symbols']
-                    data_by_id[external_id].contains_quantity = fd['contains_quantity']
-
-        # Fetch formula data via API for wikidata items
-        wikidata_qids = [] if basics else [eid.split(':')[-1] for _, eid, _ in items if eid.startswith('wikidata:')]
-        wikidata_formula_data = entities.fetch_formula_data_wikidata(wikidata_qids)
-        for _, external_id, _ in items:
-            if external_id.startswith('wikidata:') and external_id in data_by_id:
-                qid = external_id.split(':')[-1]
-                if qid in wikidata_formula_data:
-                    fd = wikidata_formula_data[qid]
-                    data_by_id[external_id].formulas          = fd['formulas']
-                    data_by_id[external_id].symbols           = fd['symbols']
-                    data_by_id[external_id].contains_quantity = fd['contains_quantity']
+        if 'basics' not in catalog:
+            _add_formula_data(items, data_by_id)
 
         # Portal twins instead of Wikidata items (#166)
         use_portal_twins(data_by_id.values(), twin_fields('model', TWINS['formulation']), visited)
