@@ -4667,13 +4667,13 @@
   },
   "Item0000000015": {
    "class": "Formula",
-   "description": "sound and infected prey together equal the carrying capacity",
+   "description": "limit of fast prey growth, in which sound and infected prey together equal the carrying capacity",
    "id": "",
    "label": "total prey at carrying capacity",
    "payload": {
     "item": {
      "descriptions": {
-      "en": "sound and infected prey together equal the carrying capacity"
+      "en": "limit of fast prey growth, in which sound and infected prey together equal the carrying capacity"
      },
      "labels": {
       "en": "total prey at carrying capacity"
@@ -4730,7 +4730,7 @@
          "id": "P31"
         },
         "value": {
-         "content": "Q6672079",
+         "content": "Q6775550",
          "type": "value"
         }
        }
@@ -4801,6 +4801,28 @@
          "content": "i",
          "type": "value"
         }
+       },
+       {
+        "property": {
+         "data_type": "math",
+         "id": "P983"
+        },
+        "qualifiers": [
+         {
+          "property": {
+           "data_type": "wikibase-item",
+           "id": "P984"
+          },
+          "value": {
+           "content": "Item0000000019",
+           "type": "value"
+          }
+         }
+        ],
+        "value": {
+         "content": "r",
+         "type": "value"
+        }
        }
       ],
       "P989": [
@@ -4810,7 +4832,7 @@
          "id": "P989"
         },
         "value": {
-         "content": "k = s + i",
+         "content": "\\begin{cases} r \\to \\infty \\\\ s + i = k \\end{cases}",
          "type": "value"
         }
        }
@@ -4846,13 +4868,13 @@
     [
      "P31",
      "wikibase-item",
-     "Q6672079",
+     "Q6775550",
      []
     ],
     [
      "P989",
      "math",
-     "k = s + i",
+     "\\begin{cases} r \\to \\infty \\\\ s + i = k \\end{cases}",
      []
     ],
     [
@@ -4901,6 +4923,23 @@
        },
        "value": {
         "content": "Item0000000017",
+        "type": "value"
+       }
+      }
+     ]
+    ],
+    [
+     "P983",
+     "math",
+     "r",
+     [
+      {
+       "property": {
+        "data_type": "wikibase-item",
+        "id": "P984"
+       },
+       "value": {
+        "content": "Item0000000019",
         "type": "value"
        }
       }
