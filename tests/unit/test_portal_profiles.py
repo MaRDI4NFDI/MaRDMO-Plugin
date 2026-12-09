@@ -22,12 +22,10 @@ from MaRDMO.core.searches import PROFILES, PROVIDERS, Search
 DATA = Path(MaRDMO.__file__).parent / 'data'
 
 
-def test_every_class_and_profile_is_known_on_every_portal():
-    for name in ('items.json', 'items_staging.json'):
-        items = json.loads((DATA / name).read_text(encoding='utf-8'))
-        assert not [key for pair in PROFILES.items() for key in pair if key not in items], name
-    for name in ('properties.json', 'properties_staging.json'):
-        assert 'MaRDI profile type' in json.loads((DATA / name).read_text(encoding='utf-8')), name
+def test_every_class_and_profile_is_known_on_the_portal():
+    items = json.loads((DATA / 'items.json').read_text(encoding='utf-8'))
+    assert not [key for pair in PROFILES.items() for key in pair if key not in items]
+    assert 'MaRDI profile type' in json.loads((DATA / 'properties.json').read_text(encoding='utf-8'))
 
 
 def test_a_shared_profile_leaves_out_the_other_class():

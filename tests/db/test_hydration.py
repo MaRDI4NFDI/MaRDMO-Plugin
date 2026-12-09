@@ -22,6 +22,9 @@ CASES = {  # recording: (catalog, questions, page, ID, label, description)
                  'and infectious individuals'),
     'action_potential_model': ('mardmo-model-catalog', 'model', 'Mathematical Model', 'mardi:Q6674954',
                                'action potential propagation model', 'propagation of the action potential'),
+    # A computational task: its formulas, quantities, the models that use it
+    'free_fall_task': ('mardmo-model-catalog', 'model', 'Task', 'mardi:Q7401963', 'free fall trajectory (vacuum)',
+                       'analytical solution for a free falling object in vacuum'),
     'wikidata_quantity': ('mardmo-model-catalog', 'model', 'Quantity', 'wikidata:Q3686031', 'concentration',
                           'type of physical property; the abundance of a constituent divided by the total '
                           'volume of a mixture'),
@@ -48,6 +51,14 @@ PAGES = {
         'model': {'mardi:Q6674954'}, 'formulation': {'mardi:Q6674596'}, 'publication': {'mardi:Q6668629'},
         'quantity': {'mardi:Q6674060', 'mardi:Q6674035', 'mardi:Q6674069', 'mardi:Q6673938', 'mardi:Q6534304',
                      'mardi:Q6674117', 'mardi:Q6673702', 'mardi:Q7360709'}},
+    # The task contains 6 formulas and 6 quantities; the other pages come from the formulas
+    'free_fall_task': {
+        'task': {'mardi:Q7401963'},
+        'formulation': {'mardi:Q6674365', 'mardi:Q6674366', 'mardi:Q6674367', 'mardi:Q6674368', 'mardi:Q6775754',
+                        'mardi:Q7401965', 'mardi:Q7401967', 'mardi:Q7402100'},
+        'quantity': {'mardi:Q6534304', 'mardi:Q6673916', 'mardi:Q6673930', 'mardi:Q6673935', 'mardi:Q6673936',
+                     'mardi:Q6673987', 'mardi:Q6673988', 'mardi:Q6673989', 'mardi:Q6673991', 'mardi:Q6673994',
+                     'mardi:Q6673997'}},
     'wikidata_quantity': {'quantity': {'wikidata:Q3686031'}},
     'publication': {'publication': {'mardi:Q2643268'}},
     'thomas_algorithm': {

@@ -139,19 +139,6 @@ def publication_identifier(text):
     return 'zbmath', clean_zbmath_number(rest)
 
 
-def publication_doi(text):
-    '''The DOI of the identifier *text* typed for a publication (``doi:10.1000/x``), or ``None``.
-
-    An arXiv DOI too (:func:`publication_identifier` takes it for the arXiv
-    ID), and a Zenodo record (its DOI); ``None`` for a zbMATH number or a
-    Zenodo record ID that is no number.
-    '''
-    identifier = publication_identifier(text)
-    if identifier is None or identifier[0] in ('zbmath', 'zenodo'):
-        return None
-    return arxiv_doi(identifier[1]) if identifier[0] == 'arxiv' else identifier[1]
-
-
 def clean_doi(text):
     '''*text* without spaces around and without a link (``https://doi.org/…``); a link's DOI is decoded.
 

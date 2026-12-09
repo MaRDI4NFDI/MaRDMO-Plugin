@@ -27,6 +27,15 @@ def minimum(specifier):
     return match.group(1)
 
 
+def bounds(specifier):
+    '''(minimum, upper bound or None) of a specifier such as ``>=2.5.1,<3`` (in any order).'''
+    parts = [part.strip() for part in specifier.split(',')]
+    upper = [part[1:].strip() for part in parts if part.startswith('<')]
+    [low] = [part for part in parts if part.startswith('>=')]
+    assert len(parts) == 1 + len(upper) and len(upper) <= 1, f'expected >=x.y and at most <z, got {specifier!r}'
+    return minimum(low), (upper[0] if upper else None)
+
+
 def test_python_version():
     version = minimum(metadata('MaRDMO')['Requires-Python'])
     assert f'Python {version} or later' in section('requirements')
@@ -34,8 +43,10 @@ def test_python_version():
 
 def test_rdmo_version():
     [rdmo] = [r for r in requires('MaRDMO') if re.match(r'rdmo\b', r, re.I) and 'extra' not in r]
-    version = minimum(re.sub(r'^rdmo', '', rdmo, flags=re.I))
+    version, upper = bounds(re.sub(r'^rdmo', '', rdmo, flags=re.I))
     assert f'RDMO {version} or later' in section('requirements')
+    if upper:
+        assert f'not RDMO {upper}' in section('requirements')
     # and in the badge
     assert f'RDMO-%E2%89%A5%20{version}-blue' in README
 
