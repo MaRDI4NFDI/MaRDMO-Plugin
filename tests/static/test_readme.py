@@ -74,8 +74,8 @@ def test_option_set_providers_come_from_mardmo():
 
 def test_the_middleware_of_the_interview_is_named():
     install = section('install')
-    assert "MIDDLEWARE += ['MaRDMO.middleware.InterviewMathPreview']" in install
-    assert hasattr(importlib.import_module('MaRDMO.middleware'), 'InterviewMathPreview')
+    assert "MIDDLEWARE += ['MaRDMO.middleware.MaRDMOInterview']" in install
+    assert hasattr(importlib.import_module('MaRDMO.middleware'), 'MaRDMOInterview')
 
 
 def test_questionnaire_files_are_imported(questionnaire):

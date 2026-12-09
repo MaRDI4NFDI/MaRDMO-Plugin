@@ -76,7 +76,7 @@ PROJECT_EXPORTS += [
 OPTIONSET_PROVIDERS += MARDMO_OPTIONSET_PROVIDERS
 
 # MaRDMO's scripts in the interview of MaRDMO projects: rendered formulas, dropdown layout, spinner, tabs made at once
-MIDDLEWARE += ['MaRDMO.middleware.InterviewMathPreview']
+MIDDLEWARE += ['MaRDMO.middleware.MaRDMOInterview']
 
 ```
 

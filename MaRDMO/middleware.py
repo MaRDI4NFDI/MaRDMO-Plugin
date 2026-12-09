@@ -11,7 +11,7 @@ its own: MaRDMO replaces no template of RDMO, so it does not depend on the
 order of ``INSTALLED_APPS``, and another plugin may replace the interview's
 template.  Every other response stays as it is.  The settings name it::
 
-    MIDDLEWARE += ['MaRDMO.middleware.InterviewMathPreview']
+    MIDDLEWARE += ['MaRDMO.middleware.MaRDMOInterview']
 
 Without that line ``manage.py check`` warns (:func:`check_middleware`).
 
@@ -30,15 +30,15 @@ from .components.dropdowns import BADGES
 from .core.catalogs import catalog_of
 from .core.tabs import TAB_PREFIXES
 
-PATH = 'MaRDMO.middleware.InterviewMathPreview'
+PATH = 'MaRDMO.middleware.MaRDMOInterview'
 # RDMO's interview page (rdmo.projects.urls)
 INTERVIEW = 'project_interview'
 SCRIPTS = 'MaRDMO/partials/_interview_scripts.html'
 _BODY_END = b'</body>'
 
 
-class InterviewMathPreview:
-    '''Add MaRDMO's scripts to RDMO's interview page (see the module); the name is the settings'.'''
+class MaRDMOInterview:
+    '''Add MaRDMO's scripts to RDMO's interview page of MaRDMO projects (see the module).'''
 
     def __init__(self, get_response):
         self.get_response = get_response

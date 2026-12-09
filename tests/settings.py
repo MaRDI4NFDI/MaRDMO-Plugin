@@ -65,7 +65,7 @@ else:
 INSTALLED_APPS = ['MaRDMO'] + INSTALLED_APPS
 
 # MaRDMO's rendering of LaTeX in the interview
-MIDDLEWARE = MIDDLEWARE + ['MaRDMO.middleware.InterviewMathPreview']
+MIDDLEWARE = MIDDLEWARE + ['MaRDMO.middleware.MaRDMOInterview']
 
 ROOT_URLCONF = 'tests.urls'
 

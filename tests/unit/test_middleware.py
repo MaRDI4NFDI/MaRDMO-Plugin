@@ -12,7 +12,7 @@ from django.http import HttpResponse, HttpResponseRedirect, JsonResponse, Stream
 from django.test import override_settings
 
 from MaRDMO.components.dropdowns import BADGES
-from MaRDMO.middleware import PATH, InterviewMathPreview, check_middleware
+from MaRDMO.middleware import PATH, MaRDMOInterview, check_middleware
 
 PAGE = b'<html><head></head><body><div id="interview"></div></body></html>'
 
@@ -26,7 +26,7 @@ def mardmo_project(monkeypatch):
 def respond(rf, response, url_name='project_interview', method='get', pk=1):
     request = getattr(rf, method)(f'/projects/{pk}/interview/')
     request.resolver_match = SimpleNamespace(url_name=url_name, kwargs={'pk': pk}) if url_name else None
-    return InterviewMathPreview(lambda request: response)(request)
+    return MaRDMOInterview(lambda request: response)(request)
 
 
 def test_the_scripts_come_before_the_end_of_the_interview_page(rf):

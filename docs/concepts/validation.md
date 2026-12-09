@@ -209,7 +209,7 @@ render are shown the same way instead of MathJax's error box.
 below their fields while it is typed (`MaRDMO/js/math-preview.js`, with
 MaRDMO's MathJax).  The questionnaire marks these questions by an
 empty `<span class="mardmo-math">` in their help.  MaRDMO's middleware
-(`MaRDMO.middleware.InterviewMathPreview`, named in the settings) adds the
+(`MaRDMO.middleware.MaRDMOInterview`, named in the settings) adds the
 script, with the layout of filled dropdowns (`MaRDMO/js/selected-layout.js`; see [Providers](providers.md)) and a spinner while MaRDMO fills the
 documentation from the MaRDI Portal or Wikidata (`MaRDMO/js/fill-indicator.js`:
 a save of a `mardi:` or `wikidata:` item that takes longer than 400 ms covers the
