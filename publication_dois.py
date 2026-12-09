@@ -35,7 +35,7 @@ from MaRDMO.components import dropdowns as queries
 from MaRDMO.components.fill.base import publication_twins
 from MaRDMO.components.publication.utils import get_citation
 from MaRDMO.components.publication.worker import CITATION_SOURCES, best_citation
-from MaRDMO.core.ids import NEW_DOI, publication_doi
+from MaRDMO.core.ids import NEW_DOI, arxiv_doi, publication_identifier
 from MaRDMO.core.entities import Relatant
 from MaRDMO.sources.portal import find_publications_by_doi
 from tests.conftest import questionnaire  # noqa: F401
@@ -43,6 +43,17 @@ from tests.db.conftest import django_db_setup  # noqa: F401
 from tools.synthetic.writer import SENT, polite
 
 HERE = Path(__file__).parent
+
+
+def publication_doi(text):
+    '''The DOI of the identifier *text* (an arXiv ID's DOI, a Zenodo record's), or ``None``.
+
+    Was ``MaRDMO.core.ids.publication_doi``, which the package no longer uses (#219).
+    '''
+    identifier = publication_identifier(text)
+    if identifier is None or identifier[0] in ('zbmath', 'zenodo'):
+        return None
+    return arxiv_doi(identifier[1]) if identifier[0] == 'arxiv' else identifier[1]
 OUT = HERE / 'results' / 'publication-dois.json'
 SLOW = 3  # seconds: a dropdown search slower than this is reported
 
