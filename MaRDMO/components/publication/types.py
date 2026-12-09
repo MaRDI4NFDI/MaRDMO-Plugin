@@ -11,13 +11,16 @@ preprint").
 What is not a publication, or not clearly one, is not given a class: its
 ``entrytype`` says so (:func:`not_publication`), and the checks stop its
 export.  That is software, data sets, peer reviews, journals and series,
-and the vague types (DataCite *Other*; Crossref *other*, *standard*).  A
-type no table has is not a publication either.
+and the vague types (DataCite *Other* without a kind of publication;
+Crossref *other*).  A type no table has is not a publication either.
+A standard (Crossref *standard*) is a publication.
 
 DataCite's *Text* is the exception (#275): its ``resourceType`` (any case)
 gives the class if :data:`DATACITE_TEXT` has it; what is clearly not a
 publication (:data:`DATACITE_TEXT_NOT_PUBLICATION`) is not one; every other
-*Text*, with or without a ``resourceType``, is a publication.
+*Text*, with or without a ``resourceType``, is a publication.  DataCite's
+*Other* is a publication only if its ``resourceType`` is one of
+:data:`DATACITE_TEXT` (repositories of the DINI types, as OPUS: "article").
 '''
 from dataclasses import dataclass
 
@@ -53,6 +56,7 @@ CROSSREF = {
     'report': REPORT, 'report-component': REPORT,
     'dissertation': DISSERTATION,
     'journal-issue': PUBLICATION, 'journal-volume': PUBLICATION, 'reference-entry': PUBLICATION,
+    'standard': PUBLICATION,
 }
 # Crossref's subtypes of posted-content; without one a preprint, as before
 POSTED_CONTENT = {
@@ -141,6 +145,8 @@ def datacite_kind(data):
         if key in DATACITE_TEXT_NOT_PUBLICATION or key.startswith(DATACITE_TEXT_NOT_PUBLICATION_PREFIXES):
             return NotPublication(f'Text ({specific})', 'DataCite')
         return DATACITE_TEXT.get(key, PUBLICATION)
+    if general == 'Other' and specific.lower() in DATACITE_TEXT:
+        return DATACITE_TEXT[specific.lower()]
     return NotPublication(general or 'no type', 'DataCite')
 
 
