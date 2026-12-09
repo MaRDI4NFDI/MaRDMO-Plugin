@@ -279,8 +279,6 @@ class PrepareWorkflow(CatalogExport):
         with computational-task (used-by) qualifiers, contains process steps,
         and workflow-to-workflow intra-class relations.
         '''
-        options = get_options()
-
         for entry in data.get('workflow', {}).values():
             if not entry.get('ID'):
                 continue
@@ -297,63 +295,20 @@ class PrepareWorkflow(CatalogExport):
                     object_and_type = [entry['objective'], "string"],
                 )
 
-            # Reproducibility aspects
-            for key in REPRODUCIBILITY:
-                for val in entry.get(key, {}).values():
-                    if not val:
-                        continue
-                    if val[0] == options['YesLargeText']:
-                        qualifiers = []
-                        if val[1]:
-                            qualifiers += payload.add_qualifier(
-                                self.properties["comment"], "string", val[1]
-                            )
-                        payload.add_answer(
-                            verb            = self.properties["instance of"],
-                            object_and_type = [self.items[REPRODUCIBILITY[key]], "wikibase-item"],
-                            qualifier       = qualifiers,
-                        )
-                    elif val[0] == options['No']:
-                        payload.add_answer(
-                            verb            = self.properties["instance of"],
-                            object_and_type = [self.items[IRREPRODUCIBILITY[key]], "wikibase-item"],
-                        )
-
-            # Transferability
-            transferability = entry.get('transferability', {})
-            if transferability:
-                qualifiers = []
-                for coll_dict in transferability.values():
-                    for val in coll_dict.values():
-                        if val:
-                            qualifiers += payload.add_qualifier(
-                                self.properties["comment"], "string", val
-                            )
-                payload.add_answer(
-                    verb            = self.properties["instance of"],
-                    object_and_type = [
-                        self.items["transferable research workflow"], "wikibase-item",
-                    ],
-                    qualifier       = qualifiers,
-                )
+            self._add_reproducibility(payload, entry)
 
             # Mathematical model → uses, with computational task qualifiers
             for set_idx, model_item in entry.get('model', {}).items():
-                if not model_item.get('ID'):
-                    continue
-                model_key = payload.get_item_key(model_item, 'object')
-                if model_key not in payload.get_dictionary():
+                model_key = self._object_key(payload, model_item)
+                if not model_key:
                     continue
                 qualifiers = []
                 for task_item in entry.get('task', {}).get(set_idx, {}).values():
-                    if not task_item.get('ID'):
-                        continue
-                    task_key = payload.get_item_key(task_item, 'object')
-                    if task_key not in payload.get_dictionary():
-                        continue
-                    qualifiers += payload.add_qualifier(
-                        self.properties["used by"], "wikibase-item", task_key
-                    )
+                    task_key = self._object_key(payload, task_item)
+                    if task_key:
+                        qualifiers += payload.add_qualifier(
+                            self.properties["used by"], "wikibase-item", task_key
+                        )
                 payload.add_answer(
                     verb            = self.properties["uses"],
                     object_and_type = [model_key, "wikibase-item"],
@@ -370,18 +325,57 @@ class PrepareWorkflow(CatalogExport):
                 statement = {'relation': "IntraClassRelation", 'relatant': "IntraClassElement"}
             )
 
+    def _add_reproducibility(self, payload, entry):
+        '''The reproducibility aspects of the workflow *entry* (each a class, with a comment) and its transferability.'''
+        options = get_options()
+        # Reproducibility aspects
+        for key in REPRODUCIBILITY:
+            for val in entry.get(key, {}).values():
+                if not val:
+                    continue
+                if val[0] == options['YesLargeText']:
+                    qualifiers = []
+                    if val[1]:
+                        qualifiers += payload.add_qualifier(
+                            self.properties["comment"], "string", val[1]
+                        )
+                    payload.add_answer(
+                        verb            = self.properties["instance of"],
+                        object_and_type = [self.items[REPRODUCIBILITY[key]], "wikibase-item"],
+                        qualifier       = qualifiers,
+                    )
+                elif val[0] == options['No']:
+                    payload.add_answer(
+                        verb            = self.properties["instance of"],
+                        object_and_type = [self.items[IRREPRODUCIBILITY[key]], "wikibase-item"],
+                    )
+
+        # Transferability
+        transferability = entry.get('transferability', {})
+        if transferability:
+            qualifiers = []
+            for coll_dict in transferability.values():
+                for val in coll_dict.values():
+                    if val:
+                        qualifiers += payload.add_qualifier(
+                            self.properties["comment"], "string", val
+                        )
+            payload.add_answer(
+                verb            = self.properties["instance of"],
+                object_and_type = [
+                    self.items["transferable research workflow"], "wikibase-item",
+                ],
+                qualifier       = qualifiers,
+            )
+
     def _export_processsteps(self, payload, processsteps: dict):
         '''Export each process step item.
 
-        Sets instance of: process step, then adds input/output data-set
-        relations, applied methods with parameter qualifiers, software
-        environment (platform relation with object-has-role: software
-        qualifier) and instrument environment (platform relation with
-        object-has-role: research tool qualifier), and field-of-work using
-        a Wikibase item for each discipline.
+        Sets instance of: process step, then adds the input and output data
+        sets, the algorithms and methods it uses (:meth:`_add_uses`: their
+        platforms, parameters and documentation as qualifiers) and its fields
+        of work.
         '''
-        options = get_options()
-
         for entry in processsteps.values():
             if not entry.get("ID"):
                 continue
@@ -402,101 +396,62 @@ class PrepareWorkflow(CatalogExport):
                 }
             )
 
-            # Algorithms: one 'uses' statement per (set_idx, collection_idx)
-            for set_idx, algo_items in entry.get('ARelatant', {}).items():
-                qualifiers = []
-
-                sw = entry.get('SRelatant', {}).get(set_idx)
-                if sw and sw.get('ID'):
-                    sw_key = payload.get_item_key(sw, 'object')
-                    if sw_key in payload.get_dictionary():
-                        qualifiers += payload.add_qualifier(
-                            self.properties["platform"], "wikibase-item", sw_key
-                        )
-
-                hw = entry.get('HRelatant', {}).get(set_idx)
-                if hw and hw.get('ID'):
-                    hw_key = payload.get_item_key(hw, 'object')
-                    if hw_key in payload.get_dictionary():
-                        qualifiers += payload.add_qualifier(
-                            self.properties["platform"], "wikibase-item", hw_key
-                        )
-
-                for param in entry.get('algorithm-parameter', {}).get(set_idx, {}).values():
-                    if param:
-                        qualifiers += payload.add_qualifier(
-                            self.properties["comment"], "string", param
-                        )
-
-                for doc in entry.get('software-documentation', {}).get(set_idx, {}).values():
-                    text = (doc[1] or '').strip() if doc and len(doc) > 1 else ''
-                    if text:
-                        if doc[0] == options['DOI']:
-                            qualifiers += payload.add_qualifier(
-                                self.properties["DOI"], "external-id", text
-                            )
-                        elif doc[0] == options['URL']:
-                            qualifiers += payload.add_qualifier(
-                                self.properties["URL"], "url", text
-                            )
-
-                for algo_item in algo_items.values():
-                    if not algo_item.get('ID'):
-                        continue
-                    algo_key = payload.get_item_key(algo_item, 'object')
-                    if algo_key not in payload.get_dictionary():
-                        continue
-                    payload.add_answer(
-                        verb = self.properties["uses"],
-                        object_and_type = [algo_key, "wikibase-item"],
-                        qualifier = qualifiers,
-                    )
-
-            # Methods: one 'uses' statement per (set_idx, collection_idx)
-            for set_idx, meth_items in entry.get('MRelatant', {}).items():
-                qualifiers = []
-
-                instr = entry.get('IRelatant', {}).get(set_idx)
-                if instr and instr.get('ID'):
-                    instr_key = payload.get_item_key(instr, 'object')
-                    if instr_key in payload.get_dictionary():
-                        qualifiers += payload.add_qualifier(
-                            self.properties["platform"], "wikibase-item", instr_key
-                        )
-
-                for param in entry.get('method-parameter', {}).get(set_idx, {}).values():
-                    if param:
-                        qualifiers += payload.add_qualifier(
-                            self.properties["comment"], "string", param
-                        )
-
-                for doc in entry.get('method-documentation', {}).get(set_idx, {}).values():
-                    text = (doc[1] or '').strip() if doc and len(doc) > 1 else ''
-                    if text:
-                        if doc[0] == options['DOI']:
-                            qualifiers += payload.add_qualifier(
-                                self.properties["DOI"], "external-id", text
-                            )
-                        elif doc[0] == options['URL']:
-                            qualifiers += payload.add_qualifier(
-                                self.properties["URL"], "url", text
-                            )
-
-                for meth_item in meth_items.values():
-                    if not meth_item.get('ID'):
-                        continue
-                    meth_key = payload.get_item_key(meth_item, 'object')
-                    if meth_key not in payload.get_dictionary():
-                        continue
-                    payload.add_answer(
-                        verb = self.properties["uses"],
-                        object_and_type = [meth_key, "wikibase-item"],
-                        qualifier = qualifiers,
-                    )
+            # Algorithms (with the software and hardware they run on) and methods (with
+            # their instrument): one 'uses' statement each
+            self._add_uses(payload, entry, 'ARelatant', ('SRelatant', 'HRelatant'),
+                           'algorithm-parameter', 'software-documentation')
+            self._add_uses(payload, entry, 'MRelatant', ('IRelatant',),
+                           'method-parameter', 'method-documentation')
 
             payload.add_single_relation(
                 statement = {'relation': self.properties["field of work"], 'relatant': "RFRelatant"}
             )
+
+    @staticmethod
+    def _object_key(payload, item):
+        '''The payload key of the related *item*, or ``None`` without ID or when it is not in the payload.'''
+        if not (item and item.get('ID')):
+            return None
+        key = payload.get_item_key(item, 'object')
+        return key if key in payload.get_dictionary() else None
+
+    def _documentation_qualifiers(self, payload, documentation):
+        '''The qualifiers of *documentation* (``{index: [DOI or URL option, text]}``): DOI or URL.'''
+        options = get_options()
+        kinds = {options['DOI']: (self.properties['DOI'], 'external-id'),
+                 options['URL']: (self.properties['URL'], 'url')}
+        qualifiers = []
+        for doc in documentation.values():
+            text = (doc[1] or '').strip() if doc and len(doc) > 1 else ''
+            if text and doc[0] in kinds:
+                qualifiers += payload.add_qualifier(*kinds[doc[0]], text)
+        return qualifiers
+
+    def _add_uses(self, payload, entry, relatant, platforms, parameters, documentation):
+        '''A 'uses' statement for each item of *relatant* of the process step *entry*, per set.
+
+        Its qualifiers: the *platforms* of the set (software, hardware or
+        instrument), its *parameters* as comments and its *documentation* (DOI
+        or URL), the same for every item of the set.
+        '''
+        for set_idx, items in entry.get(relatant, {}).items():
+            qualifiers = []
+            for platform in platforms:
+                key = self._object_key(payload, entry.get(platform, {}).get(set_idx))
+                if key:
+                    qualifiers += payload.add_qualifier(self.properties["platform"], "wikibase-item", key)
+            for param in entry.get(parameters, {}).get(set_idx, {}).values():
+                if param:
+                    qualifiers += payload.add_qualifier(self.properties["comment"], "string", param)
+            qualifiers += self._documentation_qualifiers(payload, entry.get(documentation, {}).get(set_idx, {}))
+            for item in items.values():
+                key = self._object_key(payload, item)
+                if key:
+                    payload.add_answer(
+                        verb = self.properties["uses"],
+                        object_and_type = [key, "wikibase-item"],
+                        qualifier = qualifiers,
+                    )
 
     def _export_hardwares(self, payload, hardwares: dict):
         '''Export each hardware item.
@@ -617,28 +572,14 @@ class PrepareWorkflow(CatalogExport):
                     object_and_type = [entry["FileFormat"], "string"],
                 )
 
-            if entry.get("BinaryText"):
-                if entry["BinaryText"] == options["binary"]:
+            # Binary or text data, proprietary or open data: a class each
+            for answer, classes in (('BinaryText', {'binary': 'binary data', 'text': 'text data'}),
+                                    ('Proprietary', {'Yes': 'proprietary information', 'No': 'open data'})):
+                chosen = [item for option, item in classes.items() if entry.get(answer) == options[option]]
+                if entry.get(answer) and chosen:
                     payload.add_answer(
                         verb = self.properties["instance of"],
-                        object_and_type = [self.items["binary data"], "wikibase-item"],
-                    )
-                elif entry["BinaryText"] == options["text"]:
-                    payload.add_answer(
-                        verb = self.properties["instance of"],
-                        object_and_type = [self.items["text data"], "wikibase-item"],
-                    )
-
-            if entry.get("Proprietary"):
-                if entry["Proprietary"] == options["Yes"]:
-                    payload.add_answer(
-                        verb = self.properties["instance of"],
-                        object_and_type = [self.items["proprietary information"], "wikibase-item"],
-                    )
-                elif entry["Proprietary"] == options["No"]:
-                    payload.add_answer(
-                        verb = self.properties["instance of"],
-                        object_and_type = [self.items["open data"], "wikibase-item"],
+                        object_and_type = [self.items[chosen[0]], "wikibase-item"],
                     )
 
             if entry.get("ToPublish"):
