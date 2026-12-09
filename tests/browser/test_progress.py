@@ -8,7 +8,7 @@ import re
 import pytest
 from playwright.sync_api import expect
 
-from MaRDMO.export.store import get_progress_data, set_progress_data
+from MaRDMO.export.store import clear_progress, get_progress_data, set_progress_data
 from tests.browser.conftest import screenshot
 
 JOB = 'job-1'
@@ -145,6 +145,22 @@ def test_a_failing_status_request_is_reported(user, page_as):
     page.route(f'**/services/progress/{JOB}/status/', lambda route: route.fulfill(status=500, body='failed'))
     expect(page.locator('#status')).to_contain_text('Upload failed')
     expect(page.locator('#status')).to_contain_text('Could not retrieve the upload progress.')
+
+
+@pytest.mark.parametrize('language, heading, message', [
+    ('en', 'Upload status unknown', 'MaRDMO no longer knows how this upload went'),
+    ('de', 'Status des Uploads unbekannt', 'MaRDMO weiß nicht mehr, wie dieser Upload verlaufen ist'),
+])
+def test_a_lost_upload_is_reported(user, page_as, language, heading, message):
+    '''The job is gone while the page waits (cache expired, server restarted): the page says so.'''
+    progress(progress=30, phase='items')
+    page = page_as(user, jobs=[JOB], language=language)
+    page.goto(f'/services/progress/{JOB}/')
+    status = page.locator('#status')
+    expect(status.locator('.dots')).to_have_count(1)
+    clear_progress(JOB)
+    expect(status).to_contain_text(heading)
+    expect(status).to_contain_text(message)
 
 
 def test_someone_elses_job_is_not_found(user, page_as):

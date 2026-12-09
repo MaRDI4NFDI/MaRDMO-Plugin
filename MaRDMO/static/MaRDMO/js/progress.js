@@ -56,6 +56,12 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      // The job is gone (cache expired, server restarted): say so instead of waiting
+      if (data.phase === "lost") {
+        showError(`⚠️ ${text.textLost}`, text.textLostMessage);
+        return;
+      }
+
       // Failed after some entities were created: show what exists on the portal
       if (data.phase === "partial") {
         showError(

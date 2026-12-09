@@ -482,43 +482,43 @@ msgstr "Ein neues Item hat keinen Namen ({details}): jedes neue Item braucht ein
 msgid "The new item \"{name}\" has no description: every new item needs a name and a description"
 msgstr "Das neue Item „{name}“ hat keine Beschreibung: jedes neue Item braucht einen Namen und eine Beschreibung"
 
-#: MaRDMO/export/payload/__init__.py:989
+#: MaRDMO/export/payload/__init__.py:991
 msgid "Could not check which Wikidata items already exist on the MaRDI Portal (the portal did not answer). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Wikidata-Items es auf dem MaRDI Portal schon gibt (das Portal hat nicht geantwortet). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/__init__.py:994
+#: MaRDMO/export/payload/__init__.py:996
 msgid "Could not check which publications already exist on the MaRDI Portal by their DOI, arXiv ID or zbMATH number (the portal did not answer). Nothing was exported; please try again later."
 msgstr "Es konnte nicht über ihre DOI, arXiv-ID oder zbMATH-Nummer geprüft werden, welche Publikationen es auf dem MaRDI Portal schon gibt (das Portal hat nicht geantwortet). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/__init__.py:1007
+#: MaRDMO/export/payload/__init__.py:1009
 msgid "'{name}' ({description}) has the label and description of the Wikidata item {qid} of this documentation; the MaRDI Portal takes only one item per label and description. Rename yours, or select the Wikidata item."
 msgstr "'{name}' ({description}) hat das Label und die Beschreibung des Wikidata-Items {qid} dieser Dokumentation; das MaRDI Portal nimmt nur ein Item pro Label und Beschreibung an. Benennen Sie Ihres um oder wählen Sie das Wikidata-Item."
 
-#: MaRDMO/export/payload/__init__.py:1014
+#: MaRDMO/export/payload/__init__.py:1016
 msgid "'{name}' has the {identifier} {value}, which the MaRDI Portal has as {portal_qid}: it is this publication. Use the portal item (in the preview), or correct the {identifier}."
 msgstr "'{name}' hat die {identifier} {value}, die das MaRDI Portal als {portal_qid} hat: Es ist diese Publikation. Verwenden Sie das Portal-Item (in der Vorschau), oder korrigieren Sie die {identifier}."
 
-#: MaRDMO/export/payload/__init__.py:1020
+#: MaRDMO/export/payload/__init__.py:1022
 msgid "'{name}' ({description}) is the Wikidata item {qid}, which exists on the MaRDI Portal as {portal_qid}. Use the portal item, or choose another item or make it a new item."
 msgstr "'{name}' ({description}) ist das Wikidata-Item {qid}, das es auf dem MaRDI Portal als {portal_qid} gibt. Verwenden Sie das Portal-Item, oder wählen Sie ein anderes Item oder machen Sie es zu einem neuen Item."
 
-#: MaRDMO/export/payload/__init__.py:1026
+#: MaRDMO/export/payload/__init__.py:1028
 msgid "An item ({qid}) with the label '{name}' and description '{description}' already exists on the MaRDI Portal. Use the portal item, or rename yours."
 msgstr "Ein Item ({qid}) mit dem Label '{name}' und der Beschreibung '{description}' gibt es auf dem MaRDI Portal schon. Verwenden Sie das Portal-Item oder benennen Sie Ihres um."
 
-#: MaRDMO/export/payload/claims.py:54
+#: MaRDMO/export/payload/claims.py:55
 msgid "Could not check which statements already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Aussagen es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:56
+#: MaRDMO/export/payload/claims.py:57
 msgid "Could not check which formulas already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Formeln es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:77
+#: MaRDMO/export/payload/claims.py:78
 msgid "Could not check which aliases already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Aliasse es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:369
+#: MaRDMO/export/payload/claims.py:436
 msgid "\"{label}\" ({qid}): on the MaRDI Portal the symbol {symbol} already stands for {other}. MaRDMO cannot change this: use that quantity for the symbol, or correct it on the MaRDI Portal."
 msgstr "\"{label}\" ({qid}): Auf dem MaRDI Portal steht das Symbol {symbol} schon für {other}. MaRDMO kann das nicht ändern: Verwenden Sie diese Quantität für das Symbol oder korrigieren Sie es auf dem MaRDI Portal."
 
@@ -957,87 +957,87 @@ msgid_plural "{count} authors"
 msgstr[0] "{count} Autor/in"
 msgstr[1] "{count} Autor/innen"
 
-#: MaRDMO/views.py:131
+#: MaRDMO/views.py:136
 msgid "Not ready"
 msgstr "Noch nicht fertig"
 
-#: MaRDMO/views.py:132
+#: MaRDMO/views.py:137
 msgid "Job not found."
 msgstr "Der Export wurde nicht gefunden."
 
-#: MaRDMO/views.py:161
+#: MaRDMO/views.py:166
 msgid "New {class}"
 msgstr "Neu: {class}"
 
-#: MaRDMO/views.py:162
+#: MaRDMO/views.py:167
 msgid "Existing item"
 msgstr "Vorhandenes Item"
 
-#: MaRDMO/views.py:163
+#: MaRDMO/views.py:168
 msgid "New Literal Value"
 msgstr "Neuer Literalwert"
 
-#: MaRDMO/views.py:164
+#: MaRDMO/views.py:169
 msgid "Click to toggle"
 msgstr "Zum Ein- und Ausblenden klicken"
 
-#: MaRDMO/views.py:165
+#: MaRDMO/views.py:170
 msgid "Filters"
 msgstr "Filter"
 
-#: MaRDMO/views.py:166
+#: MaRDMO/views.py:171
 msgid "Node types"
 msgstr "Knotentypen"
 
-#: MaRDMO/views.py:167
+#: MaRDMO/views.py:172
 msgid "Literal values"
 msgstr "Literalwerte"
 
-#: MaRDMO/views.py:168
+#: MaRDMO/views.py:173
 msgid "Existing items"
 msgstr "Vorhandene Items"
 
-#: MaRDMO/views.py:169 MaRDMO/templates/MaRDMO/partials/_properties.html:2
+#: MaRDMO/views.py:174 MaRDMO/templates/MaRDMO/partials/_properties.html:2
 msgid "Properties"
 msgstr "Eigenschaften"
 
-#: MaRDMO/views.py:170
+#: MaRDMO/views.py:175
 msgid "Qualifiers"
 msgstr "Qualifikatoren"
 
-#: MaRDMO/views.py:171 MaRDMO/templates/MaRDMO/export_result.html:109
+#: MaRDMO/views.py:176 MaRDMO/templates/MaRDMO/export_result.html:109
 msgid "Fullscreen"
 msgstr "Vollbild"
 
-#: MaRDMO/views.py:172
+#: MaRDMO/views.py:177
 msgid "Exit fullscreen"
 msgstr "Vollbild verlassen"
 
-#: MaRDMO/views.py:180
+#: MaRDMO/views.py:185
 msgid "The portal item cannot be used"
 msgstr "Das Portal-Item kann nicht verwendet werden"
 
-#: MaRDMO/views.py:200
+#: MaRDMO/views.py:205
 msgid "Permission denied"
 msgstr "Zugriff verweigert"
 
-#: MaRDMO/views.py:201
+#: MaRDMO/views.py:206
 msgid "You may not change the answers of this project."
 msgstr "Sie dürfen die Antworten dieses Projekts nicht ändern."
 
-#: MaRDMO/views.py:207
+#: MaRDMO/views.py:212
 msgid "This export cannot use portal items."
 msgstr "Dieser Export kann keine Portal-Items verwenden."
 
-#: MaRDMO/views.py:215
+#: MaRDMO/views.py:220
 msgid "The item is not, or no longer, a duplicate of this portal item."
 msgstr "Das Item ist kein Duplikat dieses Portal-Items (mehr)."
 
-#: MaRDMO/views.py:217 MaRDMO/templates/MaRDMO/partials/_before_export.html:85
+#: MaRDMO/views.py:222 MaRDMO/templates/MaRDMO/partials/_before_export.html:85
 msgid "This item cannot become the portal item."
 msgstr "Dieses Item kann nicht zum Portal-Item werden."
 
-#: MaRDMO/views.py:219
+#: MaRDMO/views.py:224
 msgid "The label of the portal item could not be looked up; please try again."
 msgstr "Das Label des Portal-Items konnte nicht abgefragt werden; bitte versuchen Sie es erneut."
 
@@ -1617,11 +1617,11 @@ msgstr "Nicht relevant"
 msgid "Research Objective"
 msgstr "Forschungsziel"
 
-#: MaRDMO/templates/MaRDMO/partials/_result_header.html:8 MaRDMO/templates/MaRDMO/progress.html:39
+#: MaRDMO/templates/MaRDMO/partials/_result_header.html:8 MaRDMO/templates/MaRDMO/progress.html:41
 msgid "MaRDMO Logo by"
 msgstr "MaRDMO-Logo von"
 
-#: MaRDMO/templates/MaRDMO/partials/_result_header.html:8 MaRDMO/templates/MaRDMO/progress.html:39
+#: MaRDMO/templates/MaRDMO/partials/_result_header.html:8 MaRDMO/templates/MaRDMO/progress.html:41
 msgid "licensed under"
 msgstr "lizenziert unter"
 
@@ -2005,7 +2005,15 @@ msgstr "Weiterleitung"
 msgid "Could not retrieve the upload progress."
 msgstr "Der Fortschritt des Uploads konnte nicht abgerufen werden."
 
-#: MaRDMO/templates/MaRDMO/progress.html:46
+#: MaRDMO/templates/MaRDMO/progress.html:18
+msgid "Upload status unknown"
+msgstr "Status des Uploads unbekannt"
+
+#: MaRDMO/templates/MaRDMO/progress.html:19
+msgid "MaRDMO no longer knows how this upload went, e.g. because the server was restarted. Check your items on the MaRDI Portal and the preview before you export again."
+msgstr "MaRDMO weiß nicht mehr, wie dieser Upload verlaufen ist, z. B. weil der Server neu gestartet wurde. Prüfen Sie Ihre Einträge im MaRDI Portal und die Vorschau, bevor Sie erneut exportieren."
+
+#: MaRDMO/templates/MaRDMO/progress.html:48
 msgid "Starting..."
 msgstr "Start..."
 

@@ -52,9 +52,10 @@ def test_someone_elses_job_is_not_found(user_client, url):
     assert user_client.get(url).status_code == 404
 
 
-def test_a_job_without_progress_yet(user_client):
+def test_a_job_without_data_was_lost(user_client):
+    '''The export writes its job before the upload starts: without data, the job is gone (cache, restart).'''
     started(user_client, 'job')
-    assert user_client.get('/services/progress/job/status/').json() == {'progress': 0, 'done': False}
+    assert user_client.get('/services/progress/job/status/').json() == {'progress': 0, 'done': True, 'phase': 'lost'}
     page = text(user_client.get('/services/success/job/').content.decode())
     assert 'Not ready' in page and 'Job not found' in page
 
