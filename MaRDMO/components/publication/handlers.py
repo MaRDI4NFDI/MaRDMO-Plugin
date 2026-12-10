@@ -311,28 +311,45 @@ def lookup_publication(project_id, set_index, external_id, identifier):
     '''
     scheme, typed = identifier
     try:
-        citations = citation_of(scheme, typed)
-        data = with_entrytype(best_citation(citations)) if citations else None
-        if data is None:
-            logger.info('No source knows the publication %s:%s', scheme, typed)
-            return
-        project = Project.objects.filter(pk=project_id).first()
-        publication = get_questions('publication')["Publication"]
-        unchanged = project is not None and Value.objects.filter(
-            project=project, snapshot=None, attribute__uri=f'{BASE_URI}{publication["ID"]["uri"]}',
-            set_prefix='', set_index=set_index, external_id=external_id,
-        ).exists() and Value.objects.filter(
-            project=project, snapshot=None, attribute__uri=f'{BASE_URI}{publication["Reference"]["uri"]}',
-            set_index=set_index, text=typed,
-        ).exists()
-        if not unchanged:
-            return
-        clean_background_data(key_dict=BACKGROUND_DATA, questions=publication, project=project,
-                              snapshot=None, set_index=set_index)
-        write_citation(project, set_index, data)
-        write_identifiers(project, set_index, merged_identifiers(typed_identifiers(scheme, typed), citations))
+        def unchanged(project):
+            publication = get_questions('publication')["Publication"]
+            return Value.objects.filter(
+                project=project, snapshot=None, attribute__uri=f'{BASE_URI}{publication["ID"]["uri"]}',
+                set_prefix='', set_index=set_index, external_id=external_id,
+            ).exists() and Value.objects.filter(
+                project=project, snapshot=None, attribute__uri=f'{BASE_URI}{publication["Reference"]["uri"]}',
+                set_index=set_index, text=typed,
+            ).exists()
+        look_up_citation(project_id, set_index, identifier, unchanged)
     except Exception:  # pylint: disable=broad-exception-caught
         # A thread of its own: nobody would see the error otherwise
         logger.exception('Could not look up the publication %s:%s', scheme, typed)
     finally:
         connection.close()
+
+
+def look_up_citation(project_id, set_index, identifier, still=None):
+    '''Look up the citation of the publication *set_index* by its identifier and write it; ``True`` if written.
+
+    What :func:`lookup_publication` does, in the calling thread: asks every
+    source (:func:`~.utils.citation_of`) and writes the citation of the most
+    trusted one and the identifiers the sources know into the publication's
+    hidden answers.  *still*, if given, is asked with the project just
+    before the writing: if it says no, nothing is written.  Used by
+    :func:`MaRDMO.services.publication` too.
+    '''
+    scheme, typed = identifier
+    citations = citation_of(scheme, typed)
+    data = with_entrytype(best_citation(citations)) if citations else None
+    if data is None:
+        logger.info('No source knows the publication %s:%s', scheme, typed)
+        return False
+    project = Project.objects.filter(pk=project_id).first()
+    if project is None or (still is not None and not still(project)):
+        return False
+    publication = get_questions('publication')["Publication"]
+    clean_background_data(key_dict=BACKGROUND_DATA, questions=publication, project=project,
+                          snapshot=None, set_index=set_index)
+    write_citation(project, set_index, data)
+    write_identifiers(project, set_index, merged_identifiers(typed_identifiers(scheme, typed), citations))
+    return True

@@ -211,7 +211,7 @@ def _items_by_de_number(zbl):
     return _items_with_statement('mardi', publication_statements('zbmath', de_number)['mardi'])
 
 
-def publication_options(search):
+def publication_options(search, failed=None):
     '''The options of the publication dropdown for *search*, the identifier with its prefix (#158, #219).
 
     Only an identifier is searched for (``doi:10.1000/x``, ``arxiv:2301.01234``,
@@ -223,7 +223,8 @@ def publication_options(search):
     offered too, without asking anyone: saving it is refused with the reason
     (the pre-save validator), which the user would not learn from an empty
     dropdown.  If the portal or Wikidata did not answer, the first option
-    says so (:func:`with_notice`, #223).
+    says so (:func:`with_notice`, #223); with *failed*, a list, the sources
+    whose search failed are added to it instead.
     '''
     identifier = publication_identifier(search)
     if not identifier or not identifier[1]:
@@ -234,7 +235,8 @@ def publication_options(search):
     new = [{'id': new_id, 'text': text, 'help': option_help(new_id, text)}]
     if identifier_problem(scheme, value):
         return new
-    failed = []
+    notice = failed is None
+    failed = [] if failed is None else failed
     mardi, wikidata = find_publications(scheme, value, failed)
     found, other = only_publications(mardi or wikidata)
     if found:
@@ -244,7 +246,7 @@ def publication_options(search):
         options = [{**new[0], 'help': new[0]['help'] + _not_publication_notice(*other)}]
     else:
         options = new
-    return with_notice(options, failed)
+    return with_notice(options, failed) if notice else options
 
 
 # The notice of a publication dropdown whose identifier only an item that is not a publication has (#224)
@@ -422,7 +424,7 @@ def query_sources(search, item_class=None, sources=None, not_found=True, roots=N
     return with_notice(options, failed) if notice else options
 
 
-def query_sources_with_user_additions(search, project, setup):
+def query_sources_with_user_additions(search, project, setup, failed=None):
     '''Fetch KG options, prepend matching user-defined entries, and optionally allow creation.
 
     Combines external source results (via :func:`query_sources`) with entries
@@ -452,6 +454,10 @@ def query_sources_with_user_additions(search, project, setup):
                  * ``profiles``, ``exclude`` – MaRDI profiles whose items the
                    portal search finds too, classes whose items it leaves out
 
+        failed:  A list the sources whose search failed are added to; the
+                 caller then adds the notice.  Without it, the options get
+                 the notice here.
+
     Returns:
         List of ``{"id": …, "text": …}`` option dicts; if the search of a
         source failed, the first one says so (:func:`with_notice`, #223).
@@ -460,7 +466,8 @@ def query_sources_with_user_additions(search, project, setup):
         setup['sources'] = ['mardi', 'wikidata']
 
     # Query external sources
-    failed = []
+    notice = failed is None
+    failed = [] if failed is None else failed
     try:
         options = query_sources(
             search=search,
@@ -484,7 +491,8 @@ def query_sources_with_user_additions(search, project, setup):
         options = []
         failed += setup['sources']
 
-    if setup.get('query_attributes'):
+    # Without a project (the service API) there are no items of its own
+    if setup.get('query_attributes') and project is not None:
         try:
             options_user = query_user_entries(project, setup)
         except Exception:
@@ -500,7 +508,7 @@ def query_sources_with_user_additions(search, project, setup):
         if not any(option['id'] == NOT_FOUND and option['text'] == search for option in options):
             options.insert(0, {'id': NOT_FOUND, 'text': search, 'help': option_help(NOT_FOUND, search)})
 
-    return with_notice(options, failed)
+    return with_notice(options, failed) if notice else options
 
 
 def query_user_entries(project, setup):

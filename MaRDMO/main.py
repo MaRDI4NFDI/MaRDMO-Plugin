@@ -47,6 +47,75 @@ def _documenting(project):
     return catalog if catalog and catalog.documents else None
 
 
+def documentation_answers(project, mode = 'submit'):
+    '''Collect and pre-process user answers for the documentation catalogs.
+
+    Reads all RDMO project values, names the pages by their tabs, gives
+    relations the name and description of their page, applies the
+    catalog's preview step, and returns the structured answers dict
+    alongside the global options dict.
+
+    Supports the model, algorithm, and workflow documentation catalogs;
+    callers check the catalog beforehand.  The search catalog is handled
+    by :class:`MaRDMOQueryProvider`.
+
+    Args:
+        project: The RDMO project, of a documenting catalog.
+        mode: ``'preview'`` first looks up the citation data of the
+              publications and stores it in the project; ``'submit'``
+              (default) reads what is stored.
+
+    Returns:
+        Tuple ``(answers, options)`` where *answers* is a nested dict
+        organised by entity type (e.g. ``{"field": {...}, "model": {...}}``)
+        and *options* maps RDMO option URIs to their string values.
+    '''
+    options = get_options()
+
+    catalog = catalog_of(project)
+    questions = get_questions(catalog.questions) | get_questions('publication')
+    if catalog.subset:
+        # The basics catalog shares the model's questions but has fewer (#168)
+        questions = catalog_questions(questions, project.catalog)
+    answers = process_question_dict(
+        project=project,
+        questions=questions,
+        get_answer=get_answers
+    )
+
+    if mode == 'preview':
+        publication = PublicationRetriever()
+        # MaRDMO always works on the current values, also when the export
+        # was opened from a snapshot
+        with batched_writes():
+            answers = publication.get_information(
+                project=project,
+                snapshot=None,
+                answers=answers,
+            )
+        # The export reads the citation data (title, authors, journal, ...)
+        # from the project; read the answers again so the preview shows it too
+        answers = process_question_dict(
+            project=project,
+            questions=questions,
+            get_answer=get_answers
+        )
+
+    # Pages are named by their tab (#152); relations show their page's
+    # name and description (IDs, #100), own items without page a generic
+    # one (#129)
+    add_tab_names(project, answers)
+    # Publications with the name and description of another one get their DOI in it (#183)
+    distinguish_publications(answers)
+    link_to_pages(answers)
+    describe_items_without_page(answers)
+
+    prepare = catalog.prepare_class()
+    answers = prepare.preview(answers)
+
+    return answers, options
+
+
 def render_preview(provider, template, answers, option, submit_label, duplicates=None, gate=None):
     """Render the documentation preview page.
 
@@ -296,71 +365,8 @@ class MaRDMOExportProvider(BaseMaRDMOExportProvider):
         return self.post(self.request, gate.payload, topological_order(gate.dependency))
 
     def get_post_data(self, mode = 'submit'):
-        '''Collect and pre-process user answers for the documentation catalogs.
-
-        Reads all RDMO project values, names the pages by their tabs, gives
-        relations the name and description of their page, applies the
-        catalog's preview step, and returns the structured answers dict
-        alongside the global options dict.
-
-        Supports the model, algorithm, and workflow documentation catalogs;
-        callers check the catalog beforehand.  The search catalog is handled
-        by :class:`MaRDMOQueryProvider`.
-
-        Args:
-            mode: ``'preview'`` first looks up the citation data of the
-                  publications and stores it in the project; ``'submit'``
-                  (default) reads what is stored.
-
-        Returns:
-            Tuple ``(answers, options)`` where *answers* is a nested dict
-            organised by entity type (e.g. ``{"field": {...}, "model": {...}}``)
-            and *options* maps RDMO option URIs to their string values.
-        '''
-        options = get_options()
-
-        catalog = catalog_of(self.project)
-        questions = get_questions(catalog.questions) | get_questions('publication')
-        if catalog.subset:
-            # The basics catalog shares the model's questions but has fewer (#168)
-            questions = catalog_questions(questions, self.project.catalog)
-        answers = process_question_dict(
-            project=self.project,
-            questions=questions,
-            get_answer=get_answers
-        )
-
-        if mode == 'preview':
-            publication = PublicationRetriever()
-            # MaRDMO always works on the current values, also when the export
-            # was opened from a snapshot
-            with batched_writes():
-                answers = publication.get_information(
-                    project=self.project,
-                    snapshot=None,
-                    answers=answers,
-                )
-            # The export reads the citation data (title, authors, journal, ...)
-            # from the project; read the answers again so the preview shows it too
-            answers = process_question_dict(
-                project=self.project,
-                questions=questions,
-                get_answer=get_answers
-            )
-
-        # Pages are named by their tab (#152); relations show their page's
-        # name and description (IDs, #100), own items without page a generic
-        # one (#129)
-        add_tab_names(self.project, answers)
-        # Publications with the name and description of another one get their DOI in it (#183)
-        distinguish_publications(answers)
-        link_to_pages(answers)
-        describe_items_without_page(answers)
-
-        prepare = catalog.prepare_class()
-        answers = prepare.preview(answers)
-
-        return answers, options
+        '''The answers of the project as the preview and the export read them (:func:`documentation_answers`).'''
+        return documentation_answers(self.project, mode)
 
 
 class MaRDMOQueryProvider(Export):
