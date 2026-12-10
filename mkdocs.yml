@@ -44,6 +44,7 @@ nav:
           - Create a New Question Set: how-to/rdmo/add-questionset.md
           - Create a New Section: how-to/rdmo/add-section.md
       - MaRDMO:
+          - Contribute: how-to/mardmo/contribute.md
           - Add a Data Property: how-to/mardmo/data-property.md
           - Add a Question: how-to/mardmo/register-question.md
           - Extend the Export: how-to/mardmo/extend-export.md

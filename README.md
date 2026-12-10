@@ -153,6 +153,10 @@ python manage.py import /path/to/MaRDMO-Questionnaire/catalog/mardmo-algorithm-c
 
 Once the MaRDMO Plugin is set up, the Questionnaires can be used to document and query interdisciplinary workflows, mathematical models, and algorithms. Therefore, select "Create New Project" in RDMO, choose a proper project name (for interdisciplinary workflow the project name will the workflow name), assign one of the MaRDMO Catalogs and select "Create Project". The project is created. Choose "Answer Questions" to start the Interview. Once the Interview is completed, return to the Project Page. On the right hand side in the "Export" section the "Export to MaRDI Portal" and "Query MaRDI Portal" buttons are located to process and subsequently export the completed Questionnaires or query the MaRDI Portal.
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to report a bug, suggest an enhancement or contribute a change, and [`SECURITY.md`](SECURITY.md) for security problems.
+
 ## Citation
 
 Please cite the MaRDMO Plugin with its Zenodo DOI [10.5281/zenodo.13765510](https://doi.org/10.5281/zenodo.13765510), which always points to the latest release; the citation metadata are in [`CITATION.cff`](CITATION.cff) (GitHub: "Cite this repository").
