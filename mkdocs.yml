@@ -32,6 +32,7 @@ nav:
       - Curating Portal Items: concepts/curation.md
       - Export Pipeline: concepts/export.md
       - Validation: concepts/validation.md
+      - Exchange Format: concepts/exchange-format.md
   - How to:
       - RDMO:
           - Create a New Attribute: how-to/rdmo/add-attribute.md
@@ -63,6 +64,7 @@ nav:
           - Export: reference/export.md
           - Checks: reference/checks.md
           - Payload: reference/payload.md
+      - Exchange: reference/exchange.md
       - Components:
           - Components: reference/components.md
           - Publication: reference/publication.md

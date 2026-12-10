@@ -58,6 +58,8 @@ test = [
     "pytest-socket>=0.7",
     "rdflib>=7",
     "pyyaml>=6",
+    # tests/db/test_exchange.py: documents match the JSON Schema of their catalog
+    "jsonschema>=4.18",
     "coverage[toml]>=7",
     "ruff>=0.6",
     # The layers of MaRDMO (lint-imports, see [tool.importlinter]); 2.15 is
@@ -132,7 +134,7 @@ containers = ["MaRDMO"]
 layers = [
     "urls : views : main : apps : router : builders : providers : optionsets : templatetags : middleware : checks",
     "model | algorithm | workflow | search",
-    "export",
+    "export | exchange",
     "components",
     "project | sources",
     # MaRDMO's own tables (the baseline of portal items, #241): RDMO's models, nothing of MaRDMO

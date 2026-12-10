@@ -1,0 +1,233 @@
+'''Where the answers of a catalog are stored: the layout of the exchange format (#319).
+
+MaRDMO reads a documentation with the questions of ``questions.json``
+(:mod:`MaRDMO.project.answers`); their flags say which RDMO indices of a
+value are the page, the block and the position in a list.  How deep a
+value lies (its set prefix ``"3|0"``) is the questionnaire's: the
+questionsets between the page and the question.  :func:`layout` joins both
+into a :class:`Section` per section of the catalog with a :class:`Field` per
+question, from which :mod:`MaRDMO.exchange.document` reads and writes
+documents and :mod:`MaRDMO.exchange.schema` makes the JSON Schema.  New
+questions need no code: their ``questions.json`` entry is enough.
+'''
+from dataclasses import dataclass, field
+
+from django.utils import translation
+from django.utils.html import strip_tags
+from rdmo.options.models import Option
+from rdmo.questions.models import QuestionSet
+
+from ..core.catalogs import catalog_of
+from ..core.config import catalog_questions, get_questions
+from ..core.constants import BASE_URI
+from ..project.rules import flags
+
+
+@dataclass(frozen=True)
+class Field:
+    '''A question of a section, as the exchange format has it.
+
+    Attributes:
+        title:      Its title in ``questions.json`` (``"Name"``, ``"MFRelatant"``), the key in the document.
+        uri:        Its attribute's URI.
+        key2:       ``key2`` of ``questions.json``: the name of a group of fields with ``key3``.
+        key3:       ``key3`` of ``questions.json``: its key within that group.
+        set_prefix, set_index, collection_index, external_id, option_text: Its flags.
+        depth:      The questionsets between page and question (0: in the page itself).
+        block:      The collection questionset it is repeated in (``"formulation-to-formulation"``), or ``None``.
+        text:       The text of its question in English (``''`` for answers stored without a question).
+        checkbox:   Its question is a checkbox: RDMO stores each option at its position (collection index).
+        options:    ``{slug: option URI}`` of its options (none for search dropdowns).  The slug is the
+                    last part of the option's URI (``"is-deterministic"``); answers stored without a
+                    question (a publication's references) take every option of MaRDMO, by the
+                    path of its URI (``"doi"``, ``"mathmoddb/is-deterministic"``).
+    '''
+    title: str
+    uri: str
+    key2: str
+    key3: str | None
+    set_prefix: bool
+    set_index: bool
+    collection_index: bool
+    external_id: bool
+    option_text: bool
+    depth: int
+    block: str | None
+    options: dict = field(default_factory=dict, compare=False)
+    checkbox: bool = False
+    text: str = field(default='', compare=False)
+
+    def slug(self, uri):
+        '''The slug of the option *uri* (``None`` for none).'''
+        if not uri:
+            return None
+        return next((slug for slug, option in self.options.items() if option == uri), uri.rsplit('/', 1)[1])
+
+    @property
+    def is_id(self):
+        '''The ID of the page: the item itself.'''
+        return self.external_id and self.set_index and not (self.set_prefix or self.collection_index)
+
+    @property
+    def group(self):
+        '''The name of the group it belongs to (authors, journal), or ``None``.'''
+        return self.key2 if self.key3 and not self.block else None
+
+    def index_of(self, position, slug):
+        '''The collection index of the *position*-th answer, the option *slug*, of the list.'''
+        if self.checkbox and slug in self.options:
+            return list(self.options).index(slug)
+        return position
+
+    def storage(self, page, block=0):
+        '''The ``(set_prefix, set_index, set_collection)`` of its value on *page* (in *block*).'''
+        if not self.depth:
+            return '', page, True
+        prefix = '|'.join([str(page)] + ['0'] * (self.depth - 1))
+        return prefix, block if self.block else 0, bool(self.block)
+
+    def position(self, value):
+        '''The ``(page, block, index)`` of the stored *value*, read as MaRDMO reads it (:func:`~MaRDMO.project.rules.route`).'''
+        if self.set_prefix and value.set_prefix:
+            page = int(value.set_prefix.split('|')[0])
+        elif self.set_prefix:
+            page = None                         # no page: MaRDMO does not read it either
+        else:
+            page = value.set_index
+        block = value.set_index if self.block else None
+        index = value.collection_index if self.collection_index else None
+        return page, block, index
+
+
+@dataclass(frozen=True)
+class Section:
+    '''A section of a catalog: its items are the pages (tabs) of the section.
+
+    Attributes:
+        title:  Its title in ``questions.json`` (``"Mathematical Formulation"``).
+        key:    Its ``key1`` (``"formulation"``).
+        uri:    The attribute of its pages.
+        fields: Its questions, :class:`Field`, in the order of ``questions.json``.
+    '''
+    title: str
+    key: str
+    uri: str
+    fields: tuple
+
+    @property
+    def id_field(self):
+        '''The :class:`Field` that holds the item's ID.'''
+        return next(item for item in self.fields if item.is_id)
+
+    def blocks(self):
+        '''``{block: [fields]}`` of the questions repeated in blocks.'''
+        result = {}
+        for item in self.fields:
+            if item.block:
+                result.setdefault(item.block, []).append(item)
+        return result
+
+
+def _chains(catalog):
+    '''``{attribute URI: [questionsets from page to question]}`` of *catalog* (an RDMO catalog).'''
+    chains = {}
+
+    def walk(element, chain):
+        for child in element.elements:
+            if isinstance(child, QuestionSet):
+                walk(child, chain + [child])
+            elif child.attribute is not None:
+                chains.setdefault(child.attribute.uri, chain)
+
+    for section in catalog.elements:
+        for page in section.elements:
+            walk(page, [])
+    return chains
+
+
+def _questions(catalog):
+    '''``{attribute URI: question}`` of *catalog* (the first question of each attribute).'''
+    result = {}
+    for question in catalog.questions:
+        if question.attribute is not None:
+            result.setdefault(question.attribute.uri, question)
+    return result
+
+
+def _text(question):
+    '''The English text of *question*, without markup (``''`` for none).'''
+    if question is None:
+        return ''
+    with translation.override('en'):
+        return strip_tags(question.text or '').strip()
+
+
+def _options(catalog):
+    '''``{attribute URI: {slug: option URI}}`` of the questions of *catalog*, see :class:`Field`.'''
+    result = {}
+    for question in catalog.questions:
+        if question.attribute is None:
+            continue
+        uris = result.setdefault(question.attribute.uri, [])
+        for optionset in question.optionsets.all():
+            uris.extend(option.uri for option in optionset.elements if option.uri not in uris)
+    return {attribute: _slugs(uris, lambda uri: uri.rsplit('/', 1)[1]) for attribute, uris in result.items()}
+
+
+def _slugs(uris, slug):
+    '''``{slug: URI}`` of *uris*; where two have the same *slug*, their paths.'''
+    slugs = [slug(uri) for uri in uris]
+    return {(name if slugs.count(name) == 1 else _path(uri)): uri for name, uri in zip(slugs, uris, strict=True)}
+
+
+def _path(uri):
+    return uri.split('/options/', 1)[1]
+
+
+def _all_options():
+    '''``{path: option URI}`` of every option of MaRDMO.'''
+    return {_path(uri): uri for uri in Option.objects.filter(uri__startswith=f'{BASE_URI}options/')
+            .values_list('uri', flat=True)}
+
+
+def layout(catalog):
+    '''The :class:`Section` of every section of *catalog* (an RDMO catalog of MaRDMO), by title.
+
+    The questions are the ones MaRDMO reads the catalog with: its question
+    set and the publication's; the model basics only the questions it has.
+
+    Raises:
+        ValueError: If *catalog* is not one of MaRDMO's, or a question is repeated
+            in a collection that is not its last questionset (no question is).
+    '''
+    entry = catalog_of(catalog)
+    if entry is None or not entry.questions:
+        raise ValueError(f'{catalog}: not a catalog MaRDMO documents with')
+    questions = get_questions(entry.questions) | get_questions('publication')
+    if entry.subset:
+        questions = catalog_questions(questions, catalog)
+    chains, options, asked = _chains(catalog), _options(catalog), _questions(catalog)
+    sections, everything = {}, None
+    for title, config in questions.items():
+        fields = []
+        for name, question in config.items():
+            if not isinstance(question, dict) or not (question.get('key1') or question.get('key2')):
+                continue
+            uri = f'{BASE_URI}{question["uri"]}'
+            chain, own = chains.get(uri), options.get(uri, {})
+            if chain is None:
+                # Stored without a question (a publication's citation data): as its flags say
+                chain = [None] if question.get('set_prefix') else []
+                if question.get('option_text'):
+                    own = everything = everything or _all_options()
+            if any(qs is not None and qs.is_collection for qs in chain[:-1]):
+                raise ValueError(f'{uri}: repeated in a collection that is not its last questionset')
+            last = chain[-1] if chain else None
+            block = last.uri_path.rsplit('/', 1)[1] if last is not None and last.is_collection else None
+            fields.append(Field(name, uri, question.get('key2'), question.get('key3'),
+                                *flags(question), depth=len(chain), block=block, options=own,
+                                checkbox=getattr(asked.get(uri), 'widget_type', '') == 'checkbox',
+                                text=_text(asked.get(uri))))
+        sections[title] = Section(title, next(f for f in config.values() if isinstance(f, dict))['key1'],
+                                  f'{BASE_URI}{config["uri"]}', tuple(fields))
+    return sections

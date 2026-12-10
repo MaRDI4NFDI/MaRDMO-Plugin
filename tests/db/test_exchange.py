@@ -1,0 +1,125 @@
+'''A documentation in the exchange format, and back (#319).
+
+The documentations of tests/data/projects are read as documents
+(:func:`~MaRDMO.exchange.document.read_document`), written into an empty
+project (:func:`~MaRDMO.exchange.document.write_document`) and read again:
+both documents are the same, they match the JSON Schema of their catalog,
+and the copy exports as the documentation (tests/data/golden).  A document
+written by hand, as a program would write it, uses names of its own as IDs
+and leaves out the texts of its references.
+'''
+import json
+import os
+
+import jsonschema
+import pytest
+from rdmo.questions.models import Catalog
+
+from MaRDMO.core.catalogs import catalog_of
+from MaRDMO.core.constants import BASE_URI
+from MaRDMO.core.ids import is_user_id
+from MaRDMO.exchange.document import FORMAT, DocumentError, check_document, read_document, write_document
+from MaRDMO.exchange.schema import json_schema
+from tests.db.test_export import DOCUMENTATIONS, compare, export, imported
+
+
+@pytest.mark.parametrize('name', DOCUMENTATIONS)
+def test_a_documentation_goes_into_the_format_and_back(project, name):
+    documentation = imported(project, name)
+    document = read_document(documentation)
+    if os.environ.get('EXCHANGE_OUT'):
+        with open(os.path.join(os.environ['EXCHANGE_OUT'], f'{name}.json'), 'w', encoding='utf-8') as file:
+            json.dump(document, file, indent=1, ensure_ascii=False)
+    jsonschema.validate(document, json_schema(documentation.catalog))
+    assert check_document(document, documentation.catalog) == []
+    copy = project(document['catalog'])
+    write_document(copy, document)
+    assert read_document(copy) == document
+
+
+@pytest.mark.parametrize('name', DOCUMENTATIONS)
+def test_the_copy_exports_as_the_documentation(project, portal, name):
+    '''MaRDMO reads the same from the written document: the export is the stored one.'''
+    portal(f'export_{name}')
+    copy = project(catalog_of(imported(project, name).catalog).name)
+    write_document(copy, read_document(imported(project, name)))
+    compare(name, export(copy))
+
+
+def handwritten():
+    '''A model with a formulation and a quantity of its own, and a portal quantity, as a program writes it.'''
+    return {
+        'format': FORMAT,
+        'catalog': 'mardmo-model-catalog',
+        'items': [
+            {'id': 'model', 'section': 'Mathematical Model',
+             'answers': {'Name': 'logistic growth model', 'Description': 'model of a growing population',
+                         'Properties': ['is-deterministic']},
+             'blocks': {'model-to-formulation': [
+                 {'MM2MF': 'contains-governing-equation', 'MFRelatant': ['equation']}]}},
+            {'id': 'equation', 'section': 'Mathematical Formulation',
+             'answers': {'Name': 'logistic equation', 'Description': 'growth limited by a capacity',
+                         'Formula': [r'\frac{dN}{dt} = r N \left(1 - \frac{N}{K}\right)']},
+             'blocks': {'element': [
+                 {'Element Symbol': 'N',
+                  'Element Quantity': {'id': 'mardi:Q6673795', 'text': 'total population size (countable quantity)'}},
+                 {'Element Symbol': 'K', 'Element Quantity': 'capacity'}]}},
+            {'id': 'capacity', 'section': 'Quantity',
+             'answers': {'Name': 'carrying capacity', 'Description': 'largest population the environment holds',
+                         'QorQK': 'quantity'}},
+        ],
+    }
+
+
+def test_a_handwritten_document_gets_ids_and_texts(project):
+    documentation = project('mardmo-model-catalog')
+    document = handwritten()
+    jsonschema.validate(document, json_schema(documentation.catalog))
+    renamed = write_document(documentation, document)
+    assert set(renamed) == {'model', 'equation', 'capacity'} and all(map(is_user_id, renamed.values()))
+    model, equation, _ = read_document(documentation)['items']
+    assert model['id'] == renamed['model'] and model['answers']['Properties'] == ['is-deterministic']
+    # A reference without text gets the text of its item
+    assert model['blocks']['model-to-formulation'][0]['MFRelatant'] == [
+        {'id': renamed['equation'], 'text': 'logistic equation (growth limited by a capacity) [project]'}]
+    assert [row['Element Quantity']['id'] for row in equation['blocks']['element']] == [
+        'mardi:Q6673795', renamed['capacity']]
+    # The tabs get their names
+    tabs = documentation.values.filter(attribute__uri=f'{BASE_URI}domain/quantity', set_prefix='')
+    assert list(tabs.values_list('text', flat=True)) == ['QQK1']
+
+
+def test_what_keeps_a_document_from_being_written(project):
+    documentation = project('mardmo-model-catalog')
+    document = handwritten()
+    model, equation = document['items'][0], document['items'][1]
+    model['answers'].update({'Name': ['one', 'two'], 'Colour': 'blue', 'Properties': ['is-blue']})
+    model['blocks']['model-to-formulation'][0]['MFRelatant'] = ['nowhere']
+    equation['blocks']['element'][0]['Element Quantity'] = 'mardi:Q6673795'
+    document['items'].append({'id': 'capacity', 'section': 'Algorithm'})
+    assert check_document(document, documentation.catalog) == [
+        "item 1 (model): Mathematical Model has no question 'Colour'",
+        "item 4 (capacity): no section 'Algorithm' in the catalog",
+        'item model, Name: one answer, not a list',
+        "item model, Properties: no option 'is-blue'",
+        "item model, MFRelatant: 'nowhere' is no item of the document",
+        "item equation, Element Quantity: 'mardi:Q6673795' is no item of the document and has no text",
+    ]
+    with pytest.raises(DocumentError):
+        write_document(documentation, document)
+    assert not documentation.values.exists()
+
+
+def test_a_document_is_written_only_into_an_empty_project_of_its_catalog(project):
+    documentation = project('mardmo-model-catalog')
+    write_document(documentation, handwritten())
+    with pytest.raises(DocumentError, match='has answers already'):
+        write_document(documentation, handwritten())
+    with pytest.raises(DocumentError, match='catalog is'):
+        write_document(project('mardmo-algorithm-catalog'), handwritten())
+
+
+@pytest.mark.parametrize('name', ['mardmo-model-catalog', 'mardmo-model-basics-catalog',
+                                  'mardmo-algorithm-catalog', 'mardmo-interdisciplinary-workflow-catalog'])
+def test_every_catalog_has_a_schema(db, name):
+    jsonschema.Draft202012Validator.check_schema(json_schema(Catalog.objects.get(uri__endswith=name)))
