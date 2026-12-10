@@ -69,7 +69,8 @@ def test_tests_take_the_inputs_of_the_release():
     matrix = tests['jobs']['tests']['strategy']['matrix']
     assert all('!inputs.full_matrix' in matrix[key] for key in ('python', 'rdmo'))
     step = next(s for s in tests['jobs']['tests']['steps'] if s.get('id') == 'questionnaire')
-    assert 'inputs.questionnaire_ref' in step['run']
+    assert step['env']['QUESTIONNAIRE_REF'] == '${{ inputs.questionnaire_ref }}'
+    assert '$QUESTIONNAIRE_REF' in step['run']
 
 
 def test_actions_are_kept_up_to_date():
@@ -90,10 +91,47 @@ def test_the_tests_stay_read_only_for_the_release():
     """The release calls tests.yml with read permissions; GitHub refuses to start it if a job
     of tests.yml asks for more, even one that would be skipped (#292, found in a dry run)."""
     tests = load('tests.yml')
+    assert tests['permissions'] == {'contents': 'read'}
     assert all('permissions' not in job for job in tests['jobs'].values())
     total = next(step for step in tests['jobs']['tests']['steps'] if step.get('name') == 'Keep the total for the badge')
     assert total['if'] == "github.event_name == 'push' && github.ref == 'refs/heads/main' && !inputs.questionnaire_ref"
     assert 'badges' in tests['on']['push']['branches-ignore']
+
+
+# Expressions a stranger can choose: the name of a pull request's branch, the
+# inputs of a call, the event's texts.  In the text of a script they would be
+# run as shell code ("script injection"); scripts read them from env instead.
+UNTRUSTED = ('github.head_ref', 'github.ref_name', 'github.event.', 'inputs.', 'matrix.target.ref')
+
+
+@pytest.mark.parametrize('name', sorted(path.name for path in WORKFLOWS.glob('*.yml')))
+def test_scripts_take_no_untrusted_expression_into_their_text(name):
+    for job_name, job in load(name)['jobs'].items():
+        for step in job.get('steps', []):
+            script = step.get('run', '')
+            for expression in script.split('${{')[1:]:
+                expression = expression.split('}}')[0]
+                assert not any(untrusted in expression for untrusted in UNTRUSTED), \
+                    f'{name}, job {job_name}, step {step.get("name")}: ${{{{{expression}}}}} in run, use env'
+
+
+@pytest.mark.parametrize('name', sorted(path.name for path in WORKFLOWS.glob('*.yml')))
+def test_every_workflow_reads_only_unless_a_job_asks_for_more(name):
+    """Write permissions only in the job that needs them (OpenSSF Scorecard, Token-Permissions)."""
+    permissions = load(name).get('permissions')
+    assert permissions is not None, f'{name} declares no permissions'
+    assert permissions.get('contents') in ('read', None), f'{name} writes contents for every job'
+
+
+def test_scorecard_may_publish_its_results():
+    '''api.scorecard.dev publishes (README badge) only for a job of allowed actions without run steps.'''
+    scorecard = load('scorecard.yml')
+    assert scorecard['permissions'] == {'contents': 'read'}
+    steps = scorecard['jobs']['analysis']['steps']
+    assert not any('run' in step for step in steps)
+    assert {step['uses'].split('@')[0] for step in steps} <= {
+        'actions/checkout', 'ossf/scorecard-action', 'github/codeql-action/upload-sarif', 'actions/upload-artifact'}
+    assert next(step for step in steps if step['uses'].startswith('ossf/'))['with']['publish_results'] is True
 
 
 def test_only_the_coverage_badge_writes_and_only_after_tests_of_a_push_to_main():

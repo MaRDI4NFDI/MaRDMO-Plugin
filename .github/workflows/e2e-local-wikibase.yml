@@ -112,8 +112,11 @@ jobs:
       # of the integration branch (e.g. 0.8.0) this branch shares commits with, else main
       - name: Find the questionnaire branch
         id: questionnaire
+        # The branch name through the environment, never as ${{ }} in the script
+        env:
+          BRANCH: ${{ matrix.target.ref || github.head_ref || github.ref_name }}
         run: |
-          branch="${{ matrix.target.ref || github.head_ref || github.ref_name }}"
+          branch="$BRANCH"
           ref=main
           if git ls-remote --exit-code --heads "$QUESTIONNAIRE_REPOSITORY" "$branch" > /dev/null; then
             ref="$branch"

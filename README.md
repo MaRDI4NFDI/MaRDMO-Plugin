@@ -18,6 +18,11 @@
   <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/blob/main/LICENSE.md"><img alt="License" src="https://img.shields.io/github/license/MaRDI4NFDI/MaRDMO-Plugin"></a>
   <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
 </p>
+<p align="center">
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/codeql.yml?query=branch%3Amain"><img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/codeql.yml?branch=main&label=CodeQL"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/MaRDI4NFDI/MaRDMO-Plugin"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/MaRDI4NFDI/MaRDMO-Plugin/badge"></a>
+  <a href="https://fair-software.eu"><img alt="fair-software.eu" src="https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B-yellow"></a>
+</p>
 
 
 # MaRDMO Plugin

@@ -6,11 +6,14 @@ on:
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # gh-deploy pushes the site to the branch gh-pages
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repo

@@ -88,7 +88,7 @@ def test_the_badges_show_workflows_that_exist():
     '''Every workflow badge of the README names a workflow of the repository.'''
     workflows = Path(__file__).parents[2] / '.github' / 'workflows'
     named = set(re.findall(r'actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/([\w-]+\.yml)\?', README))
-    assert named == {'tests.yml', 'e2e-local-wikibase.yml', 'live-check.yml', 'docs.yml'}
+    assert named == {'tests.yml', 'e2e-local-wikibase.yml', 'live-check.yml', 'docs.yml', 'codeql.yml'}
     assert all((workflows / name).exists() for name in named)
     assert 'MaRDMO-Plugin%2Fbadges%2Fcoverage.json' in README
 
