@@ -6580,7 +6580,7 @@
    "url": "https://portal.mardi4nfdi.de/w/rest.php/wikibase/v1/entities/items/Item0000000024/statements"
   },
   "RELATION46": {
-   "exists": "false",
+   "exists": "true",
    "id": "",
    "payload": {
     "statement": {
