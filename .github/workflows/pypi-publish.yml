@@ -8,6 +8,9 @@ name: Publish to PyPI
 # never archives a version that is not on PyPI.
 # "Run workflow" (workflow_dispatch) is a dry run on any branch: version,
 # questionnaire and tests, no upload and no release.
+# Only this repository releases: in a fork (rdmorganiser/rdmo-plugins-mardmo
+# gets the tags pushed when it is synced) a tag starts nothing, and a dry run
+# never uploads or publishes.
 on:
   push:
     tags: ['v*']
@@ -23,6 +26,7 @@ concurrency:
 jobs:
   check:
     name: Tag and version
+    if: github.repository == 'MaRDI4NFDI/MaRDMO-Plugin' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -63,6 +67,7 @@ jobs:
 
   questionnaire:
     name: Questionnaire releases of the series
+    if: github.repository == 'MaRDI4NFDI/MaRDMO-Plugin' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.series.outputs.tag }}
@@ -103,7 +108,7 @@ jobs:
   pypi:
     name: Upload to PyPI
     needs: [check, tests, series]
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && github.repository == 'MaRDI4NFDI/MaRDMO-Plugin'
     runs-on: ubuntu-latest
     # Trusted Publishing: PyPI trusts this workflow in the environment "pypi"
     # (deployments only from tags v*), no token
@@ -128,6 +133,7 @@ jobs:
   release:
     name: Publish the release
     needs: pypi
+    if: github.repository == 'MaRDI4NFDI/MaRDMO-Plugin'
     runs-on: ubuntu-latest
     permissions:
       contents: write

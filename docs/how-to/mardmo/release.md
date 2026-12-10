@@ -76,6 +76,11 @@ running the tests locally.
   be deleted; repository admins bypass it only for pull requests.  "Protect
   release tags": tags `v*` may only be created, moved or deleted by repository
   admins.
+- **Forks:** the workflow releases only from `MaRDI4NFDI/MaRDMO-Plugin`.  In a
+  fork, such as `rdmorganiser/rdmo-plugins-mardmo`, a pushed tag starts
+  nothing, and a manual dry run never uploads or publishes.  A fork's sync
+  does not copy tags: push them to the fork
+  (`git push <fork URL> refs/tags/vX.Y.Z`).
 
 ## Versions of MaRDMO and the questionnaire
 
