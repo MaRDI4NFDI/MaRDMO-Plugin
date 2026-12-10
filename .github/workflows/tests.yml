@@ -26,6 +26,11 @@ on:
         type: boolean
         default: false
 
+# Read only: the release calls this workflow with read permissions, and a
+# job asking for more would stop it (tests/static/test_workflows.py)
+permissions:
+  contents: read
+
 concurrency:
   # A call per questionnaire release (pypi-publish.yml, series.yml) has a group of its own
   group: tests-${{ github.workflow }}-${{ github.ref }}-${{ inputs.questionnaire_ref }}-${{ inputs.quick }}
@@ -74,14 +79,19 @@ jobs:
       # branch (e.g. 0.8.0) this branch shares commits with, else main.
       # Delete the integration branches in both repositories after their
       # release.
+      # Branch names come from whoever opens a pull request: into the script
+      # only through the environment, never as ${{ }} in its text
       - name: Find the questionnaire branch
         id: questionnaire
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          QUESTIONNAIRE_REF: ${{ inputs.questionnaire_ref }}
         run: |
           questionnaire=https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire
-          branch="${{ github.head_ref || github.ref_name }}"
+          branch="$BRANCH"
           ref=main
-          if [ -n "${{ inputs.questionnaire_ref }}" ]; then
-            ref="${{ inputs.questionnaire_ref }}"
+          if [ -n "$QUESTIONNAIRE_REF" ]; then
+            ref="$QUESTIONNAIRE_REF"
           elif git ls-remote --exit-code --heads "$questionnaire" "$branch" > /dev/null; then
             ref="$branch"
           else
