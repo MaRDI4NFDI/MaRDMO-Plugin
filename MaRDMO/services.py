@@ -274,23 +274,22 @@ def check(document, duplicates=True):
     already (with *duplicates*) and the export's own checks.  These ask the
     MaRDI Portal and Wikidata.
 
+    The result is a dict with four keys.  ``problems`` is what prevents the
+    export, ``[{'item', 'number', 'section', 'field', 'message'}]``: *item*
+    is the item's ID in the document, *number* its place in ``items`` (from
+    1), both ``None`` for a problem of the whole documentation.  ``hints``
+    is what portal items of the document could have, as ``problems``.
+    ``duplicates`` are the items that are on the MaRDI Portal already,
+    ``[{'item', 'number', 'rule', 'portal', 'action', 'reasons'}]``: *rule*
+    is the same ``wikidata`` QID, the same ``doi``, the same ``label`` and
+    description, or another item of the ``documentation``; *action* is
+    ``reuse``, ``rename``, ``replace`` or ``unknown``.  ``unreachable`` says
+    why the MaRDI Portal could not be asked, or is ``None``.  A document
+    that cannot be written has only the problems of
+    :func:`~MaRDMO.exchange.document.check_document`, without item.
+
     Returns:
-        A dict:
-
-        - ``problems``: what prevents the export, ``[{'item', 'number',
-          'section', 'field', 'message'}]``; *item* is the item's ID in the
-          document, *number* its place in ``items`` (from 1), both ``None``
-          for a problem of the whole documentation
-        - ``hints``: what portal items of the document could have, as ``problems``
-        - ``duplicates``: items that are on the MaRDI Portal already,
-          ``[{'item', 'number', 'rule', 'portal', 'action', 'reasons'}]``
-          (*rule*: same ``wikidata`` QID, same ``doi``, same ``label`` and
-          description, or another item of the ``documentation``; *action*:
-          ``reuse``, ``rename``, ``replace`` or ``unknown``)
-        - ``unreachable``: why the MaRDI Portal could not be asked, or ``None``
-
-        A document that cannot be written has only the problems of
-        :func:`~MaRDMO.exchange.document.check_document`, without item.
+        ``{'problems', 'hints', 'duplicates', 'unreachable'}``, as above.
     '''
     try:
         catalog = _catalog(document.get('catalog'))
