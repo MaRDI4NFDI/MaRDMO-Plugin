@@ -71,8 +71,11 @@ running the tests locally.
   the workflow needs the entry to be updated.
 - **GitHub environment `pypi`:** deployments only from tags `v*`.
 - **Zenodo:** the repository's webhook for releases (*Settings → Webhooks*).
-- **Rulesets:** `main` and the integration branch need pull requests and the tests; tags `v*` may only be
-  created, moved or deleted by maintainers.
+- **Rulesets:** "Protect main and release branch": `main` and the
+  integration branches (`x.y.z`) need pull requests and the tests, and cannot
+  be deleted; repository admins bypass it only for pull requests.  "Protect
+  release tags": tags `v*` may only be created, moved or deleted by repository
+  admins.
 
 ## Versions of MaRDMO and the questionnaire
 
@@ -115,6 +118,13 @@ tested where it is a release of the questionnaire.
 2. **Questionnaire first:** merge its integration branch into `main`, release
    2.6.0.  Its checks on `main` test against the MaRDMO branch of its series
    (the integration branch `0.9.0` while MaRDMO's `main` is still 0.8.x).
-3. **MaRDMO:** the version bump, the release (it tests against 2.6.0), then the
-   merge into `main`.
+3. **MaRDMO:** the version bump on the integration branch, then its merge into
+   `main`, then the release from `main` (it tests against 2.6.0).  GitHub
+   closes issues only by pull requests into `main`, so the body of this pull
+   request lists `Fixes #n` for every issue of the milestone.
+4. **Delete the integration branches** of both repositories.  The ruleset
+   forbids it even to admins: in *Settings → Rules → Rulesets → Protect main
+   and release branch*, set the bypass of *Repository admin* to *Always*,
+   delete the branch (`git push origin --delete 0.9.0`), and set the bypass
+   back to *For pull requests only*.
 
