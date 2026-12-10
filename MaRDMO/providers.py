@@ -36,61 +36,78 @@ class MaRDMOProvider(Provider):
             user:    Requesting user (unused).
             site:    Current site (unused).
         '''
-        config = self.config
-        # Opening a filled dropdown searches its stored text: without its source tag (#226)
-        search = without_tag(search)
-        if not search or len(search) < config.min_search:
-            return []
-        if config.by_identifier:
-            return publication_options(search)
+        return search_options(self.config, search, project)
 
-        items = get_items()
-        # On the portal, the classes with a MaRDI profile are searched by it
-        # (most software has no class), the others by class (#170)
-        without_profile = config.classes_without_profile
-        item_class = ([items[name] for name in without_profile] if isinstance(config.item_class, list)
-                      else items[without_profile[0]]) if without_profile else None
-        profiles = [items[name] for name in config.profiles] or None
-        exclude = [items[name] for name in config.excluded_classes] or None
-        sources = config.search_sources
-        # The Wikidata hits must be at or below these classes, or not of these (#170)
-        on_wikidata = 'wikidata' in (sources or ['wikidata'])
-        roots = config.wikidata_roots if on_wikidata else None
-        noise = config.wikidata_noise if on_wikidata else None
-        # mardi:Q… or wikidata:Q…: that item, if it fits the dropdown (#170)
-        typed = typed_item_id(search)
-        if typed:
-            source, qid = typed
-            if source not in (sources or ['mardi', 'wikidata']):
-                return []
-            return item_by_id(source, qid, classes=[items[name] for name in config.classes], profiles=profiles,
-                              exclude=exclude, roots=roots, noise=noise)
-        if config.with_answers:
-            return query_sources_with_user_additions(
-                search = search,
-                project = project,
-                setup = define_setup(
-                    query_attributes = config.answers,
-                    creation = config.creation,
-                    sources = sources,
-                    item_class = item_class,
-                    answer_class = config.answer_class,
-                    roots = roots,
-                    noise = noise,
-                    profiles = profiles,
-                    exclude = exclude,
-                ),
-            )
-        return query_sources(
+
+def search_options(config, search, project=None, failed=None):
+    '''The options of the search *config* (a row of :data:`~MaRDMO.core.searches.PROVIDERS`) for *search*.
+
+    What :meth:`MaRDMOProvider.get_options` returns; also used by
+    :func:`MaRDMO.services.search`, without a project.
+
+    Args:
+        config:  The :class:`~MaRDMO.core.searches.Search`.
+        search:  Search text, as typed.
+        project: RDMO project whose own items are offered too (``None``: none).
+        failed:  A list the sources whose search failed are added to; the
+                 options then have no notice (:func:`~MaRDMO.components.dropdowns.with_notice`).
+    '''
+    # Opening a filled dropdown searches its stored text: without its source tag (#226)
+    search = without_tag(search)
+    if not search or len(search) < config.min_search:
+        return []
+    if config.by_identifier:
+        return publication_options(search, failed)
+
+    items = get_items()
+    # On the portal, the classes with a MaRDI profile are searched by it
+    # (most software has no class), the others by class (#170)
+    without_profile = config.classes_without_profile
+    item_class = ([items[name] for name in without_profile] if isinstance(config.item_class, list)
+                  else items[without_profile[0]]) if without_profile else None
+    profiles = [items[name] for name in config.profiles] or None
+    exclude = [items[name] for name in config.excluded_classes] or None
+    sources = config.search_sources
+    # The Wikidata hits must be at or below these classes, or not of these (#170)
+    on_wikidata = 'wikidata' in (sources or ['wikidata'])
+    roots = config.wikidata_roots if on_wikidata else None
+    noise = config.wikidata_noise if on_wikidata else None
+    # mardi:Q… or wikidata:Q…: that item, if it fits the dropdown (#170)
+    typed = typed_item_id(search)
+    if typed:
+        source, qid = typed
+        if source not in (sources or ['mardi', 'wikidata']):
+            return []
+        return item_by_id(source, qid, classes=[items[name] for name in config.classes], profiles=profiles,
+                          exclude=exclude, roots=roots, noise=noise)
+    if config.with_answers:
+        return query_sources_with_user_additions(
             search = search,
-            item_class = item_class,
-            sources = sources,
-            not_found = config.not_found,
-            roots = roots,
-            noise = noise,
-            profiles = profiles,
-            exclude = exclude,
+            project = project,
+            setup = define_setup(
+                query_attributes = config.answers,
+                creation = config.creation,
+                sources = sources,
+                item_class = item_class,
+                answer_class = config.answer_class,
+                roots = roots,
+                noise = noise,
+                profiles = profiles,
+                exclude = exclude,
+            ),
+            failed = failed,
         )
+    return query_sources(
+        search = search,
+        item_class = item_class,
+        sources = sources,
+        not_found = config.not_found,
+        roots = roots,
+        noise = noise,
+        profiles = profiles,
+        exclude = exclude,
+        failed = failed,
+    )
 
 
 def define_setup(query_attributes, creation=False, query_id='', sources=None, item_class=None,

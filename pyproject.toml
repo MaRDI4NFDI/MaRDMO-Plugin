@@ -132,7 +132,7 @@ containers = ["MaRDMO"]
 # ":" siblings may use each other, "|" siblings may not; every module of
 # MaRDMO must be in a layer (exhaustive)
 layers = [
-    "urls : views : main : apps : router : builders : providers : optionsets : templatetags : middleware : checks",
+    "urls : views : main : apps : router : builders : providers : optionsets : templatetags : middleware : checks : services",
     "model | algorithm | workflow | search",
     "export | exchange",
     "components",

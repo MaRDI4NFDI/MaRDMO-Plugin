@@ -11,7 +11,7 @@ CI checks (see [What Is Checked](#what-is-checked)).
 
 | Layer | Holds | Uses |
 |---|---|---|
-| **Entry points** (top level) | What Django and RDMO call: the app (`apps`), the export provider and its pages (`main`, `views`, `urls`), the signals of saved answers (`router`, with the handlers and validators by question from `builders`), the option set provider (`providers`, with the setting in `optionsets`), the template tags | everything below |
+| **Entry points** (top level) | What Django and RDMO call: the app (`apps`), the export provider and its pages (`main`, `views`, `urls`), the signals of saved answers (`router`, with the handlers and validators by question from `builders`), the option set provider (`providers`, with the setting in `optionsets`), the template tags, the service API for other tools (`services`: search, fill-in, checks on documents of the exchange format) | everything below |
 | **Catalogs** (`model/`, `algorithm/`, `workflow/`, `search/`) | One package per catalog: its declaration (`catalog.py`), handlers, checks, the preparation of its export (`worker.py`), its data | `export/` and below |
 | **`export/`** | The way from the answers to the MaRDI Portal: the checks and the preview (`pipeline`, `checks`, `problems`, `duplicates`), the payload, the upload with the OAuth flow, the new IDs written back (`items`), the result page | `components/` and below |
 | **`exchange/`** | The exchange format (see [Exchange Format](exchange-format.md)): where the answers of a catalog are stored (`layout`), a project as a document and back (`document`), the JSON Schema of a catalog's documents (`schema`); independent of `export/` | `components/` and below |

@@ -1,0 +1,359 @@
+'''MaRDMO's service API (#319): what a tool needs to write documentations, without MaRDMO's insides.
+
+Every service takes and returns plain data (strings, lists, dicts) that
+can be written as JSON; a documentation is a document of the exchange
+format (:mod:`MaRDMO.exchange`, ``docs/concepts/exchange-format.md``).
+Catalogs are named as in a document: ``mardmo-model-catalog``,
+``mardmo-model-basics-catalog``, ``mardmo-algorithm-catalog``,
+``mardmo-interdisciplinary-workflow-catalog``.
+
+- :func:`search`: the options of a section's dropdown for a text
+- :func:`item`: what the interview fills in for an item of the MaRDI Portal or Wikidata
+- :func:`publication`: a publication by its identifier (DOI, arXiv ID, zbMATH number, Zenodo record)
+- :func:`check`: what the preview finds in a document
+- :func:`check_tex`: the TeX check of a formula
+- :func:`read`, :func:`write`, :func:`schema`: a project as a document, a
+  document into a project (with the fill-in), the JSON Schema of a catalog
+
+:func:`item`, :func:`publication` and :func:`check` work on a temporary
+project of the catalog, which is deleted when they return: they run what
+the interview and the preview run, without a project of the user's.
+'''
+from contextlib import contextmanager
+
+from django.contrib.sites.models import Site
+from rdmo.options.models import OptionSet
+from rdmo.projects.models import Project
+from rdmo.questions.models import Catalog as RDMOCatalog
+
+from .components.publication.handlers import look_up_citation
+from .components.publication.worker import typed_identifiers, write_identifiers
+from .components.tex_check import check_formula
+from .core.catalogs import catalog_of, catalogs
+from .core.ids import NOT_FOUND, is_portal_item, publication_identifier
+from .core.searches import PROVIDERS
+from .core.values import extract_parts
+from .exchange.document import (
+    ANSWERS, BLOCKS, FORMAT, ID, SECTION, DocumentError, check_document, read_document, write_document,
+)
+from .exchange.layout import layout
+from .exchange.schema import json_schema
+from .export import pipeline
+from .export.duplicates import item_ids, preview_duplicates
+from .main import documentation_answers
+from .project.baseline import recording
+from .project.writes import batched_writes
+from .providers import search_options
+from .router import HANDLER_MAP
+
+__all__ = ['DocumentError', 'check', 'check_tex', 'item', 'publication', 'read', 'schema', 'search', 'write']
+
+SCRATCH_TITLE = 'MaRDMO service (temporary)'
+'''The title of the temporary projects of :func:`item`, :func:`publication` and :func:`check`.'''
+
+PUBLICATION = 'Publication'
+
+
+def _catalog(name):
+    '''The RDMO catalog of MaRDMO's documenting catalog *name*.
+
+    Raises:
+        ValueError: If *name* is not one of them, or not in the database.
+    '''
+    entry = catalogs().get(name)
+    if entry is None or not entry.documents:
+        names = ', '.join(sorted(key for key, value in catalogs().items() if value.documents))
+        raise ValueError(f'no catalog {name!r}; the catalogs are {names}')
+    catalog = RDMOCatalog.objects.filter(uri=entry.uri).first()
+    if catalog is None:
+        raise ValueError(f'the catalog {name!r} is not imported')
+    return catalog
+
+
+def _section(catalog, section):
+    '''The :class:`~MaRDMO.exchange.layout.Section` *section* of the RDMO catalog *catalog*.'''
+    sections = layout(catalog)
+    if section not in sections:
+        raise ValueError(f'no section {section!r}; the sections are {", ".join(sections)}')
+    return sections[section]
+
+
+@contextmanager
+def _scratch(catalog):
+    '''A new project of *catalog* (a name), deleted at the end of the block.'''
+    project = Project.objects.create(title=SCRATCH_TITLE, catalog=_catalog(catalog), site=Site.objects.get_current())
+    try:
+        yield project
+    finally:
+        project.delete()
+
+
+def _sources(failed):
+    '''The sources whose search failed (``mardi``, ``wikidata``), from the names of :func:`query_sources`.'''
+    return sorted({name.split('-', 1)[0] for name in failed})
+
+
+# Search
+
+def search(catalog, section, text, project=None):
+    '''The options of the dropdown of *section*'s pages for *text*, as the interview offers them.
+
+    The MaRDI Portal (by the section's classes and profile types) and
+    Wikidata, as the section searches them; ``mardi:Q…`` or ``wikidata:Q…``
+    finds that item, if it fits.  Publications are searched by identifier
+    with its prefix (``doi:10.…``, ``arxiv:…``, ``zbmath:…``, ``zenodo:…``):
+    the portal or Wikidata item, else the new publication (ID ``new:doi:…``).
+
+    Args:
+        catalog: The catalog's name (``mardmo-model-catalog``).
+        section: The section (``Mathematical Model``).
+        text:    The search text.
+        project: An RDMO project whose items of its own are offered too,
+                 where the dropdown offers them (``None``: none).
+
+    Returns:
+        ``{'items': [{'id', 'label', 'description', 'source'}], 'failed': [source]}``,
+        sorted by relevance; *source* is the ID's prefix (``mardi``,
+        ``wikidata``, ``user``, ``new``); *failed* the sources that did not
+        answer (an item may be missing then).
+
+    Raises:
+        ValueError: An unknown catalog or section.
+    '''
+    rdmo_catalog = _catalog(catalog)
+    uri = _section(rdmo_catalog, section).id_field.uri
+    key = OptionSet.objects.filter(questions__attribute__uri=uri, provider_key__in=list(PROVIDERS)) \
+        .values_list('provider_key', flat=True).first()
+    if key is None:
+        raise ValueError(f'{section!r} has no search')
+    failed = []
+    items = []
+    for option in search_options(PROVIDERS[key], text, project, failed):
+        if option['id'] == NOT_FOUND:
+            continue
+        label, description, _ = extract_parts(option['text'])
+        items.append({'id': option['id'], 'label': label, 'description': description,
+                      'source': option['id'].split(':', 1)[0]})
+    return {'items': items, 'failed': _sources(failed)}
+
+
+# Items
+
+def _fill(project, document):
+    '''Fill in the items of the MaRDI Portal and Wikidata of *document* (written into *project*) without answers.
+
+    As the interview does when such an item is selected: its handler
+    (``router.HANDLER_MAP``) writes its answers and adds the pages of its
+    related items.
+    '''
+    handlers = HANDLER_MAP.get(catalog_of(project).name, {})
+    sections = layout(project.catalog)
+    for entry in document.get('items', []):
+        identifier = entry.get(ID)
+        if not is_portal_item(identifier) or entry.get(ANSWERS) or entry.get(BLOCKS):
+            continue
+        uri = sections[entry[SECTION]].id_field.uri
+        handler = handlers.get(uri)
+        value = project.values.filter(snapshot=None, attribute__uri=uri, set_prefix='',
+                                      external_id=identifier).first()
+        if handler and value:
+            with batched_writes(), recording():
+                handler(value)
+
+
+def write(project, document, fill=True):
+    '''Write *document* into *project*, an empty project of its catalog, as the interview would have it.
+
+    :func:`~MaRDMO.exchange.document.write_document`; then, with *fill*,
+    every item of the MaRDI Portal or Wikidata without answers is filled
+    in from there, as when it is selected in the interview (its answers,
+    the pages of its related items).
+
+    Returns:
+        ``{ID in the document: ID in the project}`` of the items whose ID changed.
+
+    Raises:
+        DocumentError: If the document cannot be written.
+    '''
+    renamed = write_document(project, document)
+    if fill:
+        _fill(project, document)
+    return renamed
+
+
+def read(project):
+    '''The project *project* as a document of the exchange format (:func:`~MaRDMO.exchange.document.read_document`).'''
+    return read_document(project)
+
+
+def schema(catalog):
+    '''The JSON Schema of the documents of *catalog* (its name).'''
+    return json_schema(_catalog(catalog))
+
+
+def item(catalog, section, identifier):
+    '''What the interview fills in for the item *identifier* of *section*: a document.
+
+    The item of the MaRDI Portal or Wikidata (``mardi:Q…``, ``wikidata:Q…``)
+    with its answers, and the items it refers to (a model's formulas and
+    their quantities, …) with theirs, as a document of *catalog*.
+
+    Raises:
+        ValueError: An unknown catalog or section, or *identifier* is no
+            item of the MaRDI Portal or Wikidata.
+    '''
+    _section(_catalog(catalog), section)
+    if not is_portal_item(identifier):
+        raise ValueError(f'{identifier!r} is no item of the MaRDI Portal or Wikidata')
+    with _scratch(catalog) as project:
+        write(project, {'format': FORMAT, 'catalog': catalog, 'items': [{ID: identifier, SECTION: section}]})
+        return read_document(project)
+
+
+def publication(identifier, catalog='mardmo-model-catalog'):
+    '''The publication *identifier* with its citation: a document of one publication (and its authors, journal).
+
+    *identifier* has its prefix, as in the publication dropdown:
+    ``doi:10.1007/BF01386390``, ``arxiv:2301.01234``, ``zbmath:0092.16002``,
+    ``zenodo:1234567``.  A publication of the MaRDI Portal or Wikidata is
+    that item, filled in as by :func:`item`; another is a new publication
+    (ID ``new:<scheme>:…``) with the citation of the most trusted source
+    that knows it (Crossref, DataCite, zbMATH, doi.org), or without one.
+
+    Returns:
+        ``{'document': …, 'failed': [source]}``; *failed* are the sources
+        that did not answer the search (the publication may be on the
+        portal although it is new here).
+
+    Raises:
+        ValueError: *identifier* is no identifier of a publication.
+    '''
+    typed = publication_identifier(identifier)
+    if not typed or not typed[1]:
+        raise ValueError(f'{identifier!r} is no identifier with its prefix (doi:, arxiv:, zbmath:, zenodo:)')
+    found = search(catalog, PUBLICATION, identifier)
+    first = found['items'][0]['id'] if found['items'] else None
+    if is_portal_item(first):
+        return {'document': item(catalog, PUBLICATION, first), 'failed': found['failed']}
+    with _scratch(catalog) as project:
+        renamed = write(project, {'format': FORMAT, 'catalog': catalog,
+                                  'items': [{ID: first, SECTION: PUBLICATION}]}, fill=False)
+        own = renamed[first]
+        with batched_writes():
+            write_identifiers(project, 0, typed_identifiers(*typed))
+            look_up_citation(project.pk, 0, typed)
+        document = read_document(project)
+    for entry in document['items']:
+        if entry[ID] == own:
+            entry[ID] = first
+    return {'document': document, 'failed': found['failed']}
+
+
+# Checks
+
+def _place(problem, numbers):
+    '''The item of the document a problem of the preview is about: ``(ID, number)``, ``(None, None)`` for none.'''
+    page = problem.page
+    if page is None or not page.item:
+        return None, None
+    return numbers.get(page.item, (page.item, None))
+
+
+def _problem(problem, numbers):
+    identifier, number = _place(problem, numbers)
+    return {'item': identifier, 'number': number, 'section': problem.section, 'field': problem.field,
+            'message': str(problem.message)}
+
+
+def check(document, duplicates=True):
+    '''What the preview finds in *document*: what keeps it from being exported, and the hints.
+
+    The document is written into a temporary project of its catalog (with
+    the fill-in of :func:`write`), and the preview's checks run on it:
+    the checks of the catalog, the TeX check, the items on the MaRDI Portal
+    already (with *duplicates*) and the export's own checks.  These ask the
+    MaRDI Portal and Wikidata.
+
+    The result is a dict with four keys.  ``problems`` is what prevents the
+    export, ``[{'item', 'number', 'section', 'field', 'message'}]``: *item*
+    is the item's ID in the document, *number* its place in ``items`` (from
+    1), both ``None`` for a problem of the whole documentation.  ``hints``
+    is what portal items of the document could have, as ``problems``.
+    ``duplicates`` are the items that are on the MaRDI Portal already,
+    ``[{'item', 'number', 'rule', 'portal', 'action', 'reasons'}]``: *rule*
+    is the same ``wikidata`` QID, the same ``doi``, the same ``label`` and
+    description, or another item of the ``documentation``; *action* is
+    ``reuse``, ``rename``, ``replace`` or ``unknown``.  ``unreachable`` says
+    why the MaRDI Portal could not be asked, or is ``None``.  A document
+    that cannot be written has only the problems of
+    :func:`~MaRDMO.exchange.document.check_document`, without item.
+
+    Returns:
+        ``{'problems', 'hints', 'duplicates', 'unreachable'}``, as above.
+    '''
+    try:
+        catalog = _catalog(document.get('catalog'))
+    except ValueError as error:
+        return _result(problems=[_plain(str(error))])
+    problems = check_document(document, catalog)
+    if problems:
+        return _result(problems=[_plain(problem) for problem in problems])
+    # Items without ID get a name no other item has, so that their problems name them
+    given = document.get('items', [])
+    taken = {entry.get(ID) for entry in given}
+    names = [entry.get(ID) if entry.get(ID) is not None else _free(f'#{number}', taken)
+             for number, entry in enumerate(given, 1)]
+    document = {**document, 'items': [{**entry, ID: name} for entry, name in zip(given, names, strict=True)]}
+    with _scratch(document['catalog']) as project:
+        renamed = write(project, document)
+        numbers = {renamed.get(name, name): (entry.get(ID), number)
+                   for number, (entry, name) in enumerate(zip(given, names, strict=True), 1)}
+        answers, __ = documentation_answers(project, 'preview')
+        declared = catalog_of(project)
+        report = preview_duplicates(project, answers, declared.prepare_class()) if duplicates else None
+        gate = pipeline.run(project, answers, declared.prepare_class, declared.checks_class, preview=True,
+                            duplicates=report)
+    return _result(
+        problems=[_problem(problem, numbers) for problem in gate.problems],
+        hints=[_problem(problem, numbers) for problem in gate.hints],
+        duplicates=[_duplicate(row, numbers) for row in (report.rows if report else [])],
+        unreachable=str(gate.unreachable) if gate.unreachable else None,
+    )
+
+
+def _free(name, taken):
+    '''*name*, or with ``#`` added until no item has it.'''
+    while name in taken:
+        name = f'{name}#'
+    return name
+
+
+def _plain(message):
+    return {'item': None, 'number': None, 'section': None, 'field': None, 'message': message}
+
+
+def _duplicate(row, numbers):
+    duplicate = row.duplicate
+    identifier, number = next((numbers[own] for own in item_ids(duplicate.item) if own in numbers),
+                              (duplicate.item.get('ID'), None))
+    qid = duplicate.qid
+    return {'item': identifier, 'number': number, 'rule': duplicate.rule,
+            'portal': f'mardi:{qid}' if qid and ':' not in qid else qid or None,
+            'action': row.action, 'reasons': [str(reason) for reason in row.reasons]}
+
+
+def _result(problems=(), hints=(), duplicates=(), unreachable=None):
+    return {'problems': list(problems), 'hints': list(hints), 'duplicates': list(duplicates),
+            'unreachable': unreachable}
+
+
+def check_tex(latex):
+    '''The TeX check of the MaRDI Portal for the formula *latex*, as the interview shows it.
+
+    Returns:
+        ``{'state', 'message', 'checked'}``: *state* ``valid`` (with the
+        checker's form of the formula in *checked*), ``invalid`` (with the
+        checker's message), or ``unverified`` (the checker could not be
+        reached or failed on the formula).
+    '''
+    return check_formula(latex)
