@@ -1,0 +1,351 @@
+'''A documentation as a document of the exchange format, and back (#319).
+
+:func:`read_document` writes a project as a ``mardmo-documentation/1``
+document, :func:`write_document` writes a document into an empty project
+of its catalog, and :func:`check_document` says what keeps a document from
+being written.  The layout of both is the catalog's
+(:mod:`MaRDMO.exchange.layout`); the format is described in
+``docs/concepts/exchange-format.md``.
+
+A document holds what MaRDMO reads of a project: answers that MaRDMO does
+not read (no text and no option, a gap's leftovers) are not in it; the
+pages are numbered anew and get their tab names (:func:`~MaRDMO.core.tabs.tab_name`).
+'''
+from django.db import transaction
+from django.utils import timezone
+from rdmo.domain.models import Attribute
+from rdmo.options.models import Option
+from rdmo.projects.models import Value
+
+from ..core.catalogs import catalog_of
+from ..core.ids import is_item_id, item_text, new_user_id
+from ..core.tabs import tab_name
+from .layout import layout
+
+FORMAT = 'mardmo-documentation/1'
+'''The name and version of the format.'''
+
+ID, SECTION, ANSWERS, BLOCKS = 'id', 'section', 'answers', 'blocks'
+
+
+class DocumentError(ValueError):
+    '''A document that cannot be written; :attr:`problems` says why.'''
+
+    def __init__(self, problems):
+        super().__init__('; '.join(problems))
+        self.problems = problems
+
+
+# Reading
+
+def _entry(item, value):
+    '''The entry of the stored *value* of the field *item* in a document.'''
+    if item.option_text:
+        return {'option': item.slug(value.option_uri), 'text': value.text or ''}
+    if item.external_id:
+        return {'id': value.external_id, 'text': value.text or ''}
+    if value.option_id:
+        return item.slug(value.option_uri)
+    return value.text
+
+
+def _ordered(entries):
+    '''The entries ``{index: entry}`` as a list in the order of their indices.'''
+    return [entries[index] for index in sorted(entries)]
+
+
+def read_document(project):
+    '''The project *project* (of a MaRDMO catalog) as a document of the exchange format.'''
+    sections = layout(project.catalog)
+    values = {}
+    for value in project.values.filter(snapshot=None).select_related('attribute', 'option'):
+        if value.attribute is not None:
+            values.setdefault(value.attribute.uri, []).append(value)
+    items = []
+    for section in sections.values():
+        pages = _pages(section, values)
+        items.extend(_item(section, pages[index]) for index in sorted(pages))
+    return {'format': FORMAT, 'catalog': catalog_of(project.catalog).name, 'items': items}
+
+
+def _pages(section, values):
+    '''``{page index: page}`` of *section* in the stored *values* (``{attribute URI: [values]}``).
+
+    A page has the item's ``id`` and its answers by place: ``fields``,
+    ``groups`` and ``blocks``, lists as ``{index: entry}``.
+    '''
+    pages = {}
+
+    def page(index):
+        return pages.setdefault(index, {'fields': {}, 'blocks': {}, 'groups': {}})
+
+    for value in values.get(section.uri, []):
+        if not value.set_prefix:
+            page(value.set_index)
+    for item in section.fields:
+        for value in values.get(item.uri, []):
+            if not (value.option_id or value.text):
+                continue                    # MaRDMO does not read it (answers.get_answers)
+            index, block, position = item.position(value)
+            if index is None:
+                continue
+            if item.is_id:
+                page(index)['id'] = value.external_id
+                continue
+            entry = _entry(item, value)
+            if item.block:
+                target = page(index)['blocks'].setdefault(item.block, {}).setdefault(block, {})
+                key = item.title
+            elif item.group:
+                target = page(index)['groups'].setdefault(item.group, {}).setdefault(position, {})
+                key, position = item.key3, None
+            else:
+                target, key = page(index)['fields'], item.title
+            if position is None:
+                target[key] = entry
+            else:
+                target.setdefault(key, {})[position] = entry
+    return pages
+
+
+def _item(section, page):
+    '''The item of a page read by :func:`read_document`.'''
+    def plain(entries):
+        return {key: _ordered(entry) if isinstance(entry, dict) and _indexed(entry) else entry
+                for key, entry in entries.items()}
+
+    answers = plain(page['fields'])
+    for group, rows in page['groups'].items():
+        answers[group] = _ordered(rows)
+    blocks = {name: [plain(row) for row in _ordered(rows)] for name, rows in page['blocks'].items()}
+    item = {ID: page.get('id'), SECTION: section.title}
+    if answers:
+        item[ANSWERS] = answers
+    if blocks:
+        item[BLOCKS] = blocks
+    return item
+
+
+def _indexed(entry):
+    return all(isinstance(key, int) for key in entry)
+
+
+# Checking
+
+def fields_of(section):
+    '''``(answers, groups, blocks)`` of *section*: ``{title: field}``, ``{group: {key3: field}}``, ``{block: {title: field}}``.'''
+    answers, groups, blocks = {}, {}, {}
+    for item in section.fields:
+        if item.is_id:
+            continue
+        if item.block:
+            blocks.setdefault(item.block, {})[item.title] = item
+        elif item.group:
+            groups.setdefault(item.group, {})[item.key3] = item
+        else:
+            answers[item.title] = item
+    return answers, groups, blocks
+
+
+def _references(item, entry):
+    '''The item IDs *entry* (of the field *item*) refers to.'''
+    if not item.external_id:
+        return []
+    entries = entry if isinstance(entry, list) else [entry]
+    return [e if isinstance(e, str) else (e or {}).get('id') for e in entries]
+
+
+def _walk(document, sections):
+    '''Every ``(item, field, entry)`` of *document* whose section and keys the catalog has.'''
+    for item in document.get('items', []):
+        section = sections.get(item.get(SECTION))
+        if section is None:
+            continue
+        answers, groups, blocks = fields_of(section)
+        for key, entry in (item.get(ANSWERS) or {}).items():
+            if key in answers:
+                yield item, answers[key], entry
+            elif key in groups:
+                for row in entry or []:
+                    for key3, value in (row or {}).items():
+                        if key3 in groups[key]:
+                            yield item, groups[key][key3], value
+        for name, rows in (item.get(BLOCKS) or {}).items():
+            for row in rows or []:
+                for key, entry in (row or {}).items():
+                    if key in blocks.get(name, {}):
+                        yield item, blocks[name][key], entry
+
+
+def check_document(document, catalog):
+    '''What keeps *document* from being written into a project of *catalog* (an RDMO catalog).
+
+    Returns:
+        List of problems, as sentences; empty if it can be written.
+    '''
+    problems = []
+    if document.get('format') != FORMAT:
+        problems.append(f'format is {document.get("format")!r}, not {FORMAT!r}')
+    if document.get('catalog') != catalog_of(catalog).name:
+        problems.append(f'catalog is {document.get("catalog")!r}, not {catalog_of(catalog).name!r}')
+    sections = layout(catalog)
+    ids = {}
+    for number, item in enumerate(document.get('items', []), 1):
+        where = f'item {number} ({item.get(ID)})'
+        section = sections.get(item.get(SECTION))
+        if section is None:
+            problems.append(f'{where}: no section {item.get(SECTION)!r} in the catalog')
+            continue
+        if item.get(ID) is not None:
+            if item[ID] in ids:
+                problems.append(f'{where}: ID {item[ID]!r} also has item {ids[item[ID]]}')
+            ids.setdefault(item[ID], number)
+        answers, groups, blocks = fields_of(section)
+        for key in item.get(ANSWERS) or {}:
+            if key not in answers and key not in groups:
+                problems.append(f'{where}: {section.title} has no question {key!r}')
+            elif key in groups:
+                for row in item[ANSWERS][key] or []:
+                    for key3 in set(row or {}) - set(groups[key]):
+                        problems.append(f'{where}: {key} has no field {key3!r}')
+        for name, rows in (item.get(BLOCKS) or {}).items():
+            if name not in blocks:
+                problems.append(f'{where}: {section.title} has no block {name!r}')
+                continue
+            for row in rows or []:
+                for key in set(row or {}) - set(blocks[name]):
+                    problems.append(f'{where}: block {name} has no question {key!r}')
+    for item, question, entry in _walk(document, sections):
+        where = f'item {item.get(ID)}, {question.title}'
+        if isinstance(entry, list) and not question.collection_index:
+            problems.append(f'{where}: one answer, not a list')
+            continue
+        entries = entry if isinstance(entry, list) else [entry]
+        for single in entries:
+            if question.option_text or (question.options and not question.external_id):
+                slug = single.get('option') if isinstance(single, dict) else single
+                if slug not in question.options:
+                    problems.append(f'{where}: no option {slug!r}')
+            if question.external_id:
+                identifier = single if isinstance(single, str) else (single or {}).get('id')
+                if not identifier:
+                    problems.append(f'{where}: a reference without ID')
+                elif identifier not in ids and not is_item_id(identifier):
+                    problems.append(f'{where}: {identifier!r} is no item of the document')
+                elif identifier not in ids and not (isinstance(single, dict) and single.get('text')):
+                    problems.append(f'{where}: {identifier!r} is no item of the document and has no text')
+    return problems
+
+
+# Writing
+
+def write_document(project, document):
+    '''Write *document* into *project*, an empty project of the document's catalog.
+
+    The answers are saved as they are, without signals: MaRDMO's handlers,
+    which fill in items from the portal, do not run.  IDs that are no item
+    ID (:func:`~MaRDMO.core.ids.is_item_id`), and missing ones, become new
+    ``user:`` IDs.  A reference without text gets the text of the item it
+    refers to (:func:`~MaRDMO.core.ids.item_text`).
+
+    Returns:
+        ``{ID in the document: ID in the project}`` of the items whose ID changed.
+
+    Raises:
+        DocumentError: If the document cannot be written (:func:`check_document`),
+            or *project* has answers already.
+    '''
+    problems = check_document(document, project.catalog)
+    if project.values.exists():
+        problems.append(f'project {project.pk} has answers already')
+    if problems:
+        raise DocumentError(problems)
+    sections = layout(project.catalog)
+    catalog = catalog_of(project.catalog).name
+    items = document.get('items', [])
+    renamed = {}
+    for item in items:
+        if not is_item_id(item.get(ID)):
+            renamed[item.get(ID) if item.get(ID) is not None else id(item)] = new_user_id()
+
+    def identifier(item):
+        key = item.get(ID) if item.get(ID) is not None else id(item)
+        return renamed.get(key, key)
+
+    texts = {}
+    for item in items:
+        answers = item.get(ANSWERS) or {}
+        texts[item.get(ID)] = item_text(answers.get('Name', ''), answers.get('Description', ''), identifier(item))
+
+    attributes = {a.uri: a for a in Attribute.objects.filter(uri__in=_uris(sections))}
+    options = {o.uri: o for o in Option.objects.filter(uri__in=_option_uris(sections))}
+    values = []
+
+    def add(uri, set_prefix, set_index, set_collection, collection_index=0, text='', option=None, external_id=''):
+        values.append(Value(project=project, attribute=attributes[uri], set_prefix=set_prefix,
+                            set_index=set_index, set_collection=set_collection, collection_index=collection_index,
+                            text=text or '', option=options[option] if option else None,
+                            external_id=external_id or '', value_type='text'))
+
+    def put(question, entry, page, block=0):
+        set_prefix, set_index, set_collection = question.storage(page, block)
+        entries = entry if question.collection_index and isinstance(entry, list) else [entry]
+        for position, single in enumerate(entries):
+            text, option, external_id = _stored(question, single, renamed, texts)
+            slug = single.get('option') if isinstance(single, dict) else single
+            add(question.uri, set_prefix, set_index, set_collection, question.index_of(position, slug),
+                text, option, external_id)
+
+    counters = {}
+    for item in items:
+        section = sections[item[SECTION]]
+        page = counters.setdefault(section.title, 0)
+        counters[section.title] += 1
+        add(section.uri, '', page, True, text=tab_name(catalog, section.uri, '', page))
+        own = identifier(item)
+        add(section.id_field.uri, '', page, True, text=texts[item.get(ID)], external_id=own)
+        answers, groups, blocks = fields_of(section)
+        for key, entry in (item.get(ANSWERS) or {}).items():
+            if key in answers:
+                put(answers[key], entry, page)
+                continue
+            for position, row in enumerate(entry or []):
+                for key3, single in row.items():
+                    question = groups[key][key3]
+                    set_prefix, set_index, set_collection = question.storage(page)
+                    text, option, external_id = _stored(question, single, renamed, texts)
+                    add(question.uri, set_prefix, set_index, set_collection, position, text, option, external_id)
+        for name, rows in (item.get(BLOCKS) or {}).items():
+            for block, row in enumerate(rows):
+                for key, entry in row.items():
+                    put(blocks[name][key], entry, page, block)
+    now = timezone.now()
+    for value in values:
+        value.created = value.updated = now
+    with transaction.atomic():
+        Value.objects.bulk_create(values)
+    return {key: value for key, value in renamed.items() if isinstance(key, str)}
+
+
+def _stored(question, entry, renamed, texts):
+    '''``(text, option URI, external ID)`` of *entry* of the field *question*.'''
+    if question.option_text:
+        return entry.get('text', ''), question.options[entry['option']], ''
+    if question.external_id:
+        if isinstance(entry, str):
+            entry = {'id': entry}
+        identifier = entry['id']
+        text = entry.get('text') or texts.get(identifier, '')
+        return text, None, renamed.get(identifier, identifier)
+    if question.options and entry in question.options:
+        return '', question.options[entry], ''
+    return entry, None, ''
+
+
+def _uris(sections):
+    return {s.uri for s in sections.values()} | {f.uri for s in sections.values() for f in s.fields}
+
+
+def _option_uris(sections):
+    return {uri for s in sections.values() for f in s.fields for uri in f.options.values()}
+

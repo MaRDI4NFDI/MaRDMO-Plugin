@@ -1,0 +1,94 @@
+# Exchange Format
+
+A MaRDMO documentation can be written to and read from a JSON document,
+`mardmo-documentation/1`. It holds what MaRDMO reads of the RDMO project,
+but in terms of the catalog (items, answers, blocks), not of RDMO values
+(attributes, set prefixes, indices). Programs that write or read
+documentations use it, for example an import from papers (#319). Its
+layout is derived from the catalog, so a new question needs no code.
+
+The code is in `MaRDMO/exchange/`:
+
+| Function | Does |
+|---|---|
+| `document.read_document(project)` | The project as a document. |
+| `document.check_document(document, catalog)` | What keeps the document from being written, as a list of sentences. |
+| `document.write_document(project, document)` | Writes the document into an empty project of its catalog. |
+| `schema.json_schema(catalog)` | The JSON Schema of the documents of a catalog. |
+
+## Document
+
+```json
+{
+  "format": "mardmo-documentation/1",
+  "catalog": "mardmo-model-catalog",
+  "items": [ ... ]
+}
+```
+
+`catalog` is the name of the RDMO catalog. A document holds the items of
+every section, publications included.
+
+## Items
+
+An item is a page of a section, a tab in the interview.
+
+```json
+{
+  "id": "user:05752fd0-e021-5707-b679-b60a1726ed32",
+  "section": "Mathematical Formulation",
+  "answers": {
+    "Name": "opiate-using career ODE system",
+    "Description": "system of ordinary differential equations describing the opiate-using career",
+    "Properties": ["is-deterministic", "is-dynamic", "is-ordinary-differential-equation"],
+    "Formula": ["\\frac{dS}{dt} = \\Lambda - \\frac{\\beta_1 U_1 S}{N} - \\mu S"]
+  },
+  "blocks": {
+    "element": [
+      {"Element Symbol": "S", "Element Quantity": {"id": "mardi:Q6673882", "text": "number of susceptible individuals (number)"}}
+    ],
+    "formulation-to-formulation": [
+      {"IntraClassRelation": "contains", "IntraClassElement": [{"id": "user:9161c805-…", "text": "susceptibles in …"}]}
+    ]
+  }
+}
+```
+
+| Key | Meaning |
+|---|---|
+| `id` | `mardi:Q…`, `wikidata:Q…` or `user:<uuid>` (see [Item IDs](ids.md)). Any other string is a name of the item within the document; it gets a new `user:` ID when the document is written. |
+| `section` | The section's title in `questions.json` (`Research Problem` in the model catalogs, `Problem` in the algorithm catalog). |
+| `answers` | The answers of the page, by question title in `questions.json`. |
+| `blocks` | The answers of the questionsets that are repeated on a page, by the questionset's name in the catalog: the relations, the elements of a formula. |
+
+An answer is:
+
+| Question | Answer |
+|---|---|
+| text | `"…"` |
+| options | the option's name, the last part of its URI: `"is-deterministic"` |
+| options with text | `{"option": "doi", "text": "10.1016/J.MBS.2006.10.008"}` |
+| an item | `{"id": "mardi:Q…", "text": "Label (Description)"}`, or only the ID |
+| several answers | a list of these |
+| the authors, journal, language of a publication | a list of objects, by the fields of `questions.json` (`key3`) |
+
+The text of a reference to an item of the document may be left out. It
+is then taken from the item's name and description. A reference to an
+item that is not in the document needs its text.
+
+The tab names are not in the document. The pages are numbered when the
+document is written and get their names then (`F1`, `QQK12`).
+
+## Writing
+
+- The project must be empty and of the document's catalog.
+- The answers are saved as they are, without RDMO's signals. MaRDMO's
+  handlers, which fill in items from the portal, do not run.
+- A document that `check_document` objects to is not written.
+
+## Round Trip
+
+Every documentation of `tests/data/projects` is read, written into an
+empty project and read again; both documents are the same, and they
+match the JSON Schema. The copy exports exactly as the documentation
+(`tests/db/test_exchange.py`).
