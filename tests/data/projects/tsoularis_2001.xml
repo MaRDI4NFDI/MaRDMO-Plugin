@@ -18180,6 +18180,96 @@
 			<updated>2026-12-06T10:00:00.000000+01:00</updated>
 		</value>
 		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/formulation"/>
+			<set_prefix/>
+			<set_index>34</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>F35</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-10T12:00:00.000000+01:00</created>
+			<updated>2026-12-10T12:00:00.000000+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/formulation"/>
+			<set_prefix/>
+			<set_index>35</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>F36</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-10T12:00:00.000000+01:00</created>
+			<updated>2026-12-10T12:00:00.000000+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/formulation"/>
+			<set_prefix/>
+			<set_index>36</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>F37</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-10T12:00:00.000000+01:00</created>
+			<updated>2026-12-10T12:00:00.000000+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/formulation"/>
+			<set_prefix/>
+			<set_index>37</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>F38</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-10T12:00:00.000000+01:00</created>
+			<updated>2026-12-10T12:00:00.000000+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/formulation"/>
+			<set_prefix/>
+			<set_index>38</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>F39</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-10T12:00:00.000000+01:00</created>
+			<updated>2026-12-10T12:00:00.000000+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/formulation"/>
+			<set_prefix/>
+			<set_index>39</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>F40</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-10T12:00:00.000000+01:00</created>
+			<updated>2026-12-10T12:00:00.000000+01:00</updated>
+		</value>
+		<value>
 			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/formulation/id"/>
 			<set_prefix/>
 			<set_index>33</set_index>
