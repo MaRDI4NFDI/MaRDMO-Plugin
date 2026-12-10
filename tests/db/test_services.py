@@ -1,0 +1,233 @@
+'''MaRDMO's service API (#319): search, item, publication, check, check_tex, and writing with the fill-in.
+
+The services run what the interview and the preview run; the answers of
+the portal and the other services are recorded (si_model as in
+tests/db/test_hydration.py, the publications as in
+tests/db/test_publication_dropdown.py and tests/db/test_citation_lookup.py,
+the rest in ``services``).  The temporary projects of item, publication and
+check are gone afterwards.
+'''
+import jsonschema
+import pytest
+import requests
+from django.core.cache import cache
+from rdmo.projects.models import Project
+from rdmo.questions.models import Catalog
+
+from MaRDMO import services
+from MaRDMO.core.ids import is_user_id
+from MaRDMO.exchange.document import FORMAT, check_document, read_document
+from MaRDMO.exchange.schema import json_schema
+from MaRDMO.export.duplicates import Duplicate, Report, Row
+from MaRDMO.sources.portal import PortalItems
+from tests.db.conftest import select
+from tests.db.test_exchange import handwritten
+from tests.db.test_export import imported
+from tests.db.test_hydration import CASES
+
+MODEL = 'mardmo-model-catalog'
+DIJKSTRA = '10.1007/BF01386390'           # on the portal (Q78129)
+NOWHERE = '10.9999/mardmo.tests.nowhere'  # nowhere
+SI_MODEL = 'mardi:Q6675167'
+
+
+@pytest.fixture(autouse=True)
+def no_projects_left(db):
+    '''No temporary project stays.'''
+    cache.clear()
+    yield
+    cache.clear()
+    assert not Project.objects.filter(title=services.SCRATCH_TITLE).exists()
+
+
+def valid(document, catalog=MODEL):
+    '''*document* matches the schema of its catalog and can be written.'''
+    rdmo_catalog = Catalog.objects.get(uri__endswith=catalog)
+    jsonschema.validate(document, json_schema(rdmo_catalog))
+    assert check_document(document, rdmo_catalog) == []
+    return document
+
+
+# item, write
+
+def test_an_item_is_what_the_interview_fills_in(project, portal):
+    portal('si_model')
+    document = valid(services.item(MODEL, 'Mathematical Model', SI_MODEL))
+    catalog, qkey, page, external_id, label, description = CASES['si_model']
+    selected = project(catalog)
+    select(selected, qkey, page, external_id, f'{label} ({description}) [mardi]')
+    assert document == read_document(selected)
+    model = next(entry for entry in document['items'] if entry['section'] == 'Mathematical Model')
+    assert model['id'] == SI_MODEL and model['answers']['Name'] == label
+    assert {entry['section'] for entry in document['items']} == {
+        'Mathematical Model', 'Research Field', 'Research Problem', 'Mathematical Formulation', 'Quantity',
+        'Publication'}
+
+
+def test_writing_fills_in_portal_items_without_answers(project, portal):
+    portal('si_model')
+    document = {'format': FORMAT, 'catalog': MODEL, 'items': [{'id': SI_MODEL, 'section': 'Mathematical Model'}]}
+    filled, plain = project(MODEL), project(MODEL)
+    services.write(filled, document)
+    services.write(plain, document, fill=False)
+    assert len(services.read(filled)['items']) == 13  # tests/db/test_hydration.py's PAGES
+    assert services.read(plain)['items'] == [{'id': SI_MODEL, 'section': 'Mathematical Model'}]
+
+
+def test_a_portal_item_with_answers_is_written_as_it_is(project, monkeypatch):
+    '''A document read from a project has the answers of its portal items: nothing is asked.'''
+    monkeypatch.setattr('MaRDMO.model.handlers.Information.model', lambda self, value: pytest.fail('filled'))
+    documentation = imported(project, 'white_2006')
+    copy = project(MODEL)
+    services.write(copy, services.read(documentation))
+    assert services.read(copy) == services.read(documentation)
+
+
+def test_only_portal_items_are_items(db):
+    with pytest.raises(ValueError, match='no item of the MaRDI Portal'):
+        services.item(MODEL, 'Mathematical Model', 'user:1')
+    with pytest.raises(ValueError, match='no section'):
+        services.item(MODEL, 'Algorithm', SI_MODEL)
+    with pytest.raises(ValueError, match='no catalog'):
+        services.item('model', 'Mathematical Model', SI_MODEL)
+
+
+def test_the_temporary_project_goes_when_the_fill_in_fails(monkeypatch):
+    class Failing(dict):
+        def get(self, key, default=None):
+            def fail(value):
+                raise RuntimeError('portal')
+            return fail
+    monkeypatch.setattr(services, 'HANDLER_MAP', {MODEL: Failing()})
+    with pytest.raises(RuntimeError, match='portal'):
+        services.item(MODEL, 'Mathematical Model', SI_MODEL)
+
+
+# search, publication
+
+def test_the_search_of_a_section(portal):
+    portal('services')
+    found = services.search(MODEL, 'Mathematical Model', 'susceptible infectious model')
+    assert found['failed'] == []
+    first = found['items'][0]
+    assert first == {'id': SI_MODEL, 'label': 'susceptible infectious model', 'source': 'mardi',
+                     'description': CASES['si_model'][5]}
+    assert all(set(entry) == {'id', 'label', 'description', 'source'} for entry in found['items'])
+
+
+def test_a_typed_id_is_that_item(portal):
+    portal('services')
+    assert [entry['id'] for entry in services.search(MODEL, 'Mathematical Model', SI_MODEL)['items']] == [SI_MODEL]
+
+
+def test_a_source_that_does_not_answer_is_named(monkeypatch):
+    def fails(*args, **kwargs):
+        raise requests.ConnectionError('down')
+    monkeypatch.setattr('MaRDMO.components.dropdowns.query_api_per_profile', fails)
+    monkeypatch.setattr('MaRDMO.components.dropdowns.query_api_per_class', fails)
+    monkeypatch.setattr('MaRDMO.components.dropdowns.query_api', fails)
+    found = services.search(MODEL, 'Mathematical Model', 'susceptible')
+    assert found == {'items': [], 'failed': ['mardi', 'wikidata']}
+
+
+def test_publications_are_searched_by_identifier(portal):
+    portal('publication_dropdown')
+    found = services.search(MODEL, 'Publication', f'doi:{DIJKSTRA}')['items']
+    assert [(entry['id'], entry['source']) for entry in found] == [('mardi:Q78129', 'mardi')]
+    assert 'two problems in connexion with graphs' in found[0]['label']
+    assert services.search(MODEL, 'Publication', f'doi:{NOWHERE}')['items'] == [
+        {'id': f'new:doi:{NOWHERE}', 'label': f'doi:{NOWHERE}', 'description': '', 'source': 'new'}]
+
+
+def test_a_publication_of_the_portal(portal):
+    portal('publication_dropdown', 'services')
+    found = services.publication(f'doi:{DIJKSTRA}')
+    document = valid(found['document'])
+    publication = document['items'][0]
+    assert publication['id'] == 'mardi:Q78129' and publication['section'] == 'Publication'
+    assert 'two problems in connexion with graphs' in publication['answers']['Name']
+
+
+def test_a_new_publication_has_the_citation_of_its_source(portal):
+    portal('citation_lookup', 'services')
+    new = '10.21105/JOSS.08200'                # only Crossref and doi.org know it
+    document = valid(services.publication(f'doi:{new}')['document'])
+    publication = document['items'][0]
+    assert publication['id'] == f'new:doi:{new}'
+    assert publication['answers']['Name']
+    assert not any(is_user_id(entry['id']) and entry['section'] == 'Publication' for entry in document['items'])
+
+
+def test_a_publication_needs_its_identifier(db):
+    with pytest.raises(ValueError, match='prefix'):
+        services.publication(DIJKSTRA)
+
+
+# check, check_tex
+
+@pytest.fixture
+def offline(monkeypatch, portal):
+    '''The preview's requests answered as tests/db/conftest.py's white fixture answers them.'''
+    monkeypatch.setattr('MaRDMO.components.tex_check.check_formulas', lambda formulas: {})
+    monkeypatch.setattr('MaRDMO.model.checks.check_formulas', lambda formulas: {})
+    monkeypatch.setattr('MaRDMO.components.publication.worker.PublicationRetriever.get_information',
+                        lambda self, project, snapshot, answers: answers)
+    monkeypatch.setattr('MaRDMO.export.duplicates.find_portal_items', lambda **kwargs: PortalItems())
+    portal('export_white_2006')
+
+
+def test_a_documentation_without_problems(project, offline):
+    document = services.read(imported(project, 'white_2006'))
+    assert services.check(document) == {'problems': [], 'hints': [], 'duplicates': [], 'unreachable': None}
+
+
+def test_the_problems_name_their_item(project, offline):
+    document = services.read(imported(project, 'white_2006'))
+    number, formulation = next((number, entry) for number, entry in enumerate(document['items'], 1)
+                               if entry['section'] == 'Mathematical Formulation')
+    del formulation['answers']['Description']
+    problems = services.check(document)['problems']
+    assert problems and {(problem['item'], problem['number']) for problem in problems} == {
+        (formulation['id'], number)}
+    assert all(problem['message'] for problem in problems)
+
+
+def test_items_without_id_are_named_by_their_number(offline):
+    document = handwritten()
+    model = document['items'][0]
+    model['id'] = None
+    del model['answers']['Description']
+    problems = services.check(document, duplicates=False)['problems']
+    assert (None, 1, 'Description') in {(problem['item'], problem['number'], problem['field']) for problem in problems}
+
+
+def test_a_document_that_cannot_be_written(db):
+    document = handwritten()
+    document['items'].append({'id': 'x', 'section': 'Algorithm'})
+    assert services.check(document)['problems'] == [
+        {'item': None, 'number': None, 'section': None, 'field': None,
+         'message': "item 4 (x): no section 'Algorithm' in the catalog"}]
+    assert 'no catalog' in services.check({**document, 'catalog': 'x'})['problems'][0]['message']
+
+
+def test_the_tex_check(portal):
+    portal('tex_check_view')
+    assert services.check_tex(r'x \in \R')['state'] == 'valid'
+    invalid = services.check_tex(r'\begin{gather} a \end{gather}')
+    assert invalid['state'] == 'invalid' and 'gather' in invalid['message']
+
+
+def test_the_schema_of_a_catalog(db):
+    jsonschema.Draft202012Validator.check_schema(services.schema(MODEL))
+    with pytest.raises(ValueError):
+        services.schema('mardmo-search-catalog')
+
+
+def test_items_on_the_portal_already(offline, monkeypatch):
+    def duplicates(project, answers, prepare):
+        model = next(iter(answers['model'].values()))
+        return Report(rows=[Row(duplicate=Duplicate(item={'ID': model['ID']}, source='user', qid='Q42', rule='label'),
+                                action='reuse')])
+    monkeypatch.setattr(services, 'preview_duplicates', duplicates)
+    assert services.check(handwritten())['duplicates'] == [
+        {'item': 'model', 'number': 1, 'rule': 'label', 'portal': 'mardi:Q42', 'action': 'reuse', 'reasons': []}]

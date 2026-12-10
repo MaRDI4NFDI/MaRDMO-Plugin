@@ -85,6 +85,30 @@ document is written and get their names then (`F1`, `QQK12`).
 - The answers are saved as they are, without RDMO's signals. MaRDMO's
   handlers, which fill in items from the portal, do not run.
 - A document that `check_document` objects to is not written.
+- `MaRDMO.services.write` writes a document and then fills in every item
+  of the MaRDI Portal or Wikidata that has no answers in it, as the
+  interview does when the item is selected. A document read from a
+  project has the answers of its portal items, so writing it back asks
+  the portal nothing.
+
+## Services
+
+`MaRDMO.services` is the API for tools that write documentations
+(#319). It takes and returns plain data, and documentations are
+documents of this format:
+
+| Service | Returns |
+|---|---|
+| `search(catalog, section, text)` | The options of the section's dropdown: ID, label, description, source |
+| `item(catalog, section, id)` | A document of what the interview fills in for a portal or Wikidata item, with its related items |
+| `publication(identifier)` | A document of the publication `doi:…`, `arxiv:…`, `zbmath:…` or `zenodo:…`: the portal item, or a new publication with its citation |
+| `check(document)` | What the preview finds: problems, hints and duplicates, each with the item's ID and number in the document |
+| `check_tex(latex)` | The TeX check of a formula |
+| `read`, `write`, `schema` | A project as a document, a document into a project (with the fill-in), the JSON Schema |
+
+`item`, `publication` and `check` run what the interview and the
+preview run on a temporary project of the catalog. The project is
+deleted when they return.
 
 ## Round Trip
 
