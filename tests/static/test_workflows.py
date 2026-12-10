@@ -10,6 +10,7 @@ import pytest
 import yaml
 
 WORKFLOWS = Path(__file__).parents[2] / '.github' / 'workflows'
+UPSTREAM = "github.repository == 'MaRDI4NFDI/MaRDMO-Plugin'"
 
 
 def load(name):
@@ -44,12 +45,24 @@ def test_tests_run_every_combination_against_the_questionnaire_release(publish):
 def test_pypi_after_the_tests_only_for_tags_with_trusted_publishing(publish):
     pypi = publish['jobs']['pypi']
     assert needs(pypi) >= {'check', 'tests'}
-    assert pypi['if'] == "github.event_name == 'push'"
+    assert pypi['if'] == f"github.event_name == 'push' && {UPSTREAM}"
     assert pypi['environment'] == 'pypi'
     assert pypi['permissions'] == {'id-token': 'write'}
     upload = pypi['steps'][-1]['uses']
     assert upload.startswith('pypa/gh-action-pypi-publish@v')
     assert 'secrets.' not in (WORKFLOWS / 'pypi-publish.yml').read_text(encoding='utf-8')
+
+
+def test_only_this_repository_releases(publish):
+    '''A tag pushed to a fork (rdmorganiser/rdmo-plugins-mardmo) starts nothing; a dry run there publishes nothing.'''
+    jobs = publish['jobs']
+    for name in ('check', 'questionnaire'):
+        assert jobs[name]['if'] == f"{UPSTREAM} || github.event_name == 'workflow_dispatch'"
+    # every other job needs one of them, so it is skipped with them
+    assert all(needs(job) & {'check', 'questionnaire'} or name == 'release' for name, job in jobs.items()
+               if name not in ('check', 'questionnaire'))
+    assert needs(jobs['release']) == {'pypi'} and jobs['release']['if'] == UPSTREAM
+    assert UPSTREAM in jobs['pypi']['if']
 
 
 def test_release_is_published_last(publish):
