@@ -1,17 +1,21 @@
 '''Read-only check of the MaRDI Portal and Wikidata: do they still answer as recorded? (#93)
 
 The recordings (tests/support/recordings.py) hold the requests MaRDMO sends: entity
-searches, SPARQL queries, TeX checks, the citation services.  Each is sent again, one per second,
-and its answer is compared with the recorded one by structure, not by value,
-so that ordinary edits on the portal do not count:
+searches, SPARQL queries, TeX checks, the citation services.  Each is sent again, with a pause
+before it (PAUSES: longer for the SPARQL services, which limit their rate), and its answer is
+compared with the recorded one by structure, not by value, so that ordinary edits on the portal
+do not count:
 
 - the same status code;
-- the keys of every recorded object are still there;
+- the keys of every recorded object are still there, except in maps whose keys are data
+  (search hits by page ID, statements by property ID): there a map with entries still has entries;
 - a list with entries (search hits, SPARQL rows) still has entries;
 - the same SPARQL result variables, and the same result of a TeX check.
 
 A recorded error that now succeeds is not a failure but a note: record
-again.  The dropdown searches, which the tests replace, are run live too.
+again.  An answer "too many requests" or "unavailable" (RETRY_STATUS) is sent again after the
+service's Retry-After or WAITS; if it stays, the request is not checked but noted.  Only a
+service that answers none of its requests that way fails (test_every_service_answered).  The dropdown searches, which the tests replace, are run live too.
 Only reading requests are sent (READ_ONLY)::
 
     LIVE=1 pytest tests/live --force-enable-socket
@@ -34,10 +38,20 @@ from tests.support.recordings import FOLDER, REAL_REQUEST
 
 pytestmark = pytest.mark.skipif(os.environ.get('LIVE') != '1', reason='live check: LIVE=1 (see module docstring)')
 
+# Seconds before each request, by host; the SPARQL services limit their rate
 PAUSE = 1
+PAUSES = {'qlever.dev': 10, 'query.portal.mardi4nfdi.de': 2, 'query-next.wikidata.org': 2}
+# Answers sent again after a pause (or the answer's Retry-After, at most MAX_WAIT): WAITS
+RETRY_STATUS = (429, 502, 503, 504)
+WAITS = (30, 120)
+MAX_WAIT = 300
+# Keys of these maps are data (page IDs of search hits, property IDs of statements)
+DATA_KEYS = ('/query/pages', '/claims')
 API_ACTIONS = {'wbsearchentities', 'wbgetentities', 'query'}
 # Problems and notes of this run, for LIVE_REPORT (tests/live/conftest.py)
 REPORT = {'problems': [], 'notes': []}
+# Per host: requests answered and requests not checked (RETRY_STATUS to the end)
+ANSWERED, UNCHECKED = {}, {}
 
 
 def recorded():
@@ -64,11 +78,30 @@ def read_only(url, request):
     return url.endswith('/sparql') or url in (TEX_CHECK_URL, WIKIDATA['qlever'])
 
 
+def host(url):
+    return url.split('/')[2]
+
+
+def send(request, url):
+    '''Send *request* again; an answer with RETRY_STATUS once more after each of WAITS.'''
+    data = request['data'].encode('utf-8') if isinstance(request['data'], str) else request['data']
+    for wait in (*WAITS, None):
+        response = REAL_REQUEST(requests.Session(), request['method'], url, params=request['params'] or None,
+                                data=data, headers=request.get('headers') or {}, timeout=60)
+        if wait is None or response.status_code not in RETRY_STATUS:
+            return response
+        retry_after = response.headers.get('Retry-After', '')
+        time.sleep(min(max(wait, int(retry_after) if retry_after.isdigit() else 0), MAX_WAIT))
+    return response
+
+
 def compare(recorded_value, live_value, path=''):
     '''What changed in the structure of *live_value* against *recorded_value*.'''
     if isinstance(recorded_value, dict):
         if not isinstance(live_value, dict):
             return [f'{path or "/"}: an object became {type(live_value).__name__}']
+        if path.endswith(DATA_KEYS):
+            return compare_map(recorded_value, live_value, path)
         problems = []
         for name, value in recorded_value.items():
             if name not in live_value:
@@ -90,6 +123,19 @@ def compare(recorded_value, live_value, path=''):
     return []
 
 
+def compare_map(recorded_value, live_value, path):
+    '''Compare a map whose keys are data: entries still there, each like a recorded one.'''
+    if recorded_value and not live_value:
+        return [f'{path}: no entries any more ({len(recorded_value)} recorded)']
+    pairs = [(recorded_value[name], live_value[name], name) for name in recorded_value if name in live_value]
+    if not pairs and recorded_value:
+        pairs = [(next(iter(recorded_value.values())), value, name) for name, value in list(live_value.items())[:1]]
+    problems = []
+    for recorded_entry, live_entry, name in pairs:
+        problems += compare(recorded_entry, live_entry, f'{path}/{name}')
+    return problems
+
+
 def describe(recording, entry):
     request = entry['request']
     url = entry['url']
@@ -106,10 +152,14 @@ def test_the_portal_answers_as_recorded(recording, entry):
     assert 'request' in entry, f'{recording}: recorded without the request; record again (tests/support/recordings.py)'
     request, url = entry['request'], entry['url']
     assert read_only(url, request), f'{describe(recording, entry)}: not a reading request, not sent'
-    time.sleep(PAUSE)
-    data = request['data'].encode('utf-8') if isinstance(request['data'], str) else request['data']
-    response = REAL_REQUEST(requests.Session(), request['method'], url, params=request['params'] or None,
-                            data=data, headers=request.get('headers') or {}, timeout=60)
+    time.sleep(PAUSES.get(host(url), PAUSE))
+    response = send(request, url)
+    if response.status_code in RETRY_STATUS and response.status_code != entry['status']:
+        UNCHECKED[host(url)] = UNCHECKED.get(host(url), 0) + 1
+        REPORT['notes'].append(f'{describe(recording, entry)}: not checked, answered {response.status_code} '
+                               f'also after {len(WAITS)} retries')
+        pytest.skip(f'answered {response.status_code}')
+    ANSWERED[host(url)] = ANSWERED.get(host(url), 0) + 1
     if response.status_code != entry['status']:
         if entry['status'] >= 400 and response.status_code == 200:
             REPORT['notes'].append(f'{describe(recording, entry)}: now answers (was {entry["status"]}); '
@@ -126,6 +176,14 @@ def test_the_portal_answers_as_recorded(recording, entry):
     if problems:
         REPORT['problems'].append(f'{describe(recording, entry)}: ' + '; '.join(problems))
     assert not problems, problems
+
+
+def test_every_service_answered():
+    '''A service that answered none of its requests (only RETRY_STATUS) is down or blocks us.'''
+    silent = sorted(name for name in UNCHECKED if not ANSWERED.get(name))
+    if silent:
+        REPORT['problems'].append('no answer at all from ' + ', '.join(silent))
+    assert not silent, silent
 
 
 # The dropdown searches the provider tests replace: (search, item classes)

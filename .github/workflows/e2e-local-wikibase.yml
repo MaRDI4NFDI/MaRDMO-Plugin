@@ -43,6 +43,8 @@ env:
 jobs:
   # What to test: the event's own commit, or at night the branches that changed
   targets:
+    # The nightly run not in forks
+    if: github.event_name != 'schedule' || github.repository == 'MaRDI4NFDI/MaRDMO-Plugin'
     runs-on: ubuntu-latest
     outputs:
       targets: ${{ steps.targets.outputs.targets }}

@@ -19,6 +19,8 @@ permissions:
 jobs:
   analysis:
     name: Scorecard analysis
+    # Not in forks
+    if: github.repository == 'MaRDI4NFDI/MaRDMO-Plugin'
     runs-on: ubuntu-latest
     permissions:
       contents: read
