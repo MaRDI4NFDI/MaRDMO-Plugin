@@ -6,8 +6,12 @@ catalog (e.g. a documentation of ``tests/data/projects``):
 
 1. **Items** are matched per section, one to one: the same item of the
    MaRDI Portal or Wikidata, the same identifier (a publication's DOI), the
-   same formula, or a similar name, best first (:data:`THRESHOLD`).  Each
-   match says how it was made, so that it can be checked by hand.
+   same formula, or a similar name, best first (:data:`THRESHOLD`).  Then
+   items still without match are matched by their symbols: two quantities
+   that stand for the same symbol in formulas already matched are the same
+   quantity, whatever their names (``natural death rate`` and ``rate
+   constant (natural death)``).  Each match says how it was made, so that
+   it can be checked by hand.
 2. **Facts** are what an item says beyond its texts: an option
    (``Properties: is-deterministic``), a reference to an item, a field of
    a group, and every row of a relation block with its type and
@@ -26,6 +30,7 @@ Items, facts and symbols are counted as correct, extracted and expected,
 with precision, recall and F1.  Neither document is changed, nothing is
 asked of the portal.
 '''
+from collections import Counter
 from difflib import SequenceMatcher
 import re
 
@@ -129,7 +134,10 @@ def _likeness(truth, extraction, expected, extracted):
 
 
 def match(truth, extraction, threshold=THRESHOLD):
-    '''``[(truth ID, extraction ID, how, similarity)]``: the items matched one to one per section, best first.'''
+    '''``[(truth ID, extraction ID, how, similarity)]``: the items matched one to one per section, best first.
+
+    Items still without match are then matched by symbol (:func:`_by_symbol`).
+    '''
     pairs = []
     for expected in truth.items.items():
         for extracted in extraction.items.items():
@@ -146,7 +154,52 @@ def match(truth, extraction, threshold=THRESHOLD):
         used.add(expected)
         taken.add(extracted)
         matched.append((expected, extracted, how, round(likeness, 4)))
-    return matched
+    return matched + _by_symbol(truth, extraction, matched)
+
+
+def _by_symbol(truth, extraction, matched):
+    '''``[(truth ID, extraction ID, 'symbol', similarity)]``: items matched by the symbols of matched items.
+
+    A symbol that stands for the item *a* in a matched item of the truth and
+    for *b* in its counterpart is a vote for *a* = *b* (both without match,
+    of the same section).  Pairs are taken one to one, most votes first, the
+    similarity of their names deciding a tie; new pairs can bring new votes
+    (a quantity with a defining formula), so this repeats until none is
+    left.  The similarity reported is that of the names.
+    '''
+    rows = {side: {} for side in ('truth', 'extraction')}
+    for side, document in (('truth', truth), ('extraction', extraction)):
+        for identifier, symbol, quantity in _rows(document):
+            rows[side].setdefault(identifier, {}).setdefault(symbol, set()).add(quantity)
+    used = {expected for expected, _, _, _ in matched}
+    taken = {extracted for _, extracted, _, _ in matched}
+    pairs, found = list(matched), []
+    while True:
+        votes = Counter()
+        for expected, extracted, _, _ in pairs:
+            theirs = rows['extraction'].get(extracted, {})
+            for symbol, mine in rows['truth'].get(expected, {}).items():
+                for first in mine:
+                    for second in theirs.get(symbol, ()):
+                        if (first in used or second in taken or first not in truth.items
+                                or second not in extraction.items
+                                or truth.items[first][SECTION] != extraction.items[second][SECTION]):
+                            continue
+                        votes[(first, second)] += 1
+        if not votes:
+            return found
+        ranked = sorted(votes, key=lambda pair: (-votes[pair], -similarity(truth.name(truth.items[pair[0]]),
+                                                                            extraction.name(extraction.items[pair[1]]))))
+        new = []
+        for first, second in ranked:
+            if first in used or second in taken:
+                continue
+            used.add(first)
+            taken.add(second)
+            likeness = similarity(truth.name(truth.items[first]), extraction.name(extraction.items[second]))
+            new.append((first, second, 'symbol', round(likeness, 4)))
+        found += new
+        pairs = new
 
 
 def _facts(document, read):
@@ -218,8 +271,8 @@ def _texts(truth, extraction, matched):
     return found
 
 
-def _symbols(document, read):
-    '''``{(formula, symbol, quantity)}`` of *document*, with the rows the rule of #179 derives.'''
+def _rows(document):
+    '''``{(item, symbol, quantity)}`` of *document*, with the rows the rule of #179 derives.'''
     rows = set()
     for identifier, item in document.items.items():
         _, _, blocks = document.fields(item)
@@ -230,7 +283,7 @@ def _symbols(document, read):
                 symbol = canonical((row or {}).get(ELEMENT_SYMBOL) or '')
                 quantity = _reference((row or {}).get(ELEMENT_QUANTITY))
                 if symbol and quantity:
-                    rows.add((read(identifier), symbol, read(quantity)))
+                    rows.add((identifier, symbol, quantity))
     meanings = {}
     for _, symbol, quantity in rows:
         meanings.setdefault(symbol, set()).add(quantity)
@@ -238,8 +291,13 @@ def _symbols(document, read):
         texts = document.formulas(item)
         for symbol, quantities in meanings.items():
             if len(quantities) == 1 and any(occurrences(symbol, text) for text in texts):
-                rows.add((read(identifier), symbol, next(iter(quantities))))
+                rows.add((identifier, symbol, next(iter(quantities))))
     return rows
+
+
+def _symbols(document, read):
+    '''``{(formula, symbol, quantity)}`` of *document* (:func:`_rows`), its IDs read by *read*.'''
+    return {(read(identifier), symbol, read(quantity)) for identifier, symbol, quantity in _rows(document)}
 
 
 def score(extraction, truth, catalog, threshold=THRESHOLD):
