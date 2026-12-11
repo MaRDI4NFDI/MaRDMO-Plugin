@@ -12,6 +12,7 @@ Catalogs are named as in a document: ``mardmo-model-catalog``,
 - :func:`publication`: a publication by its identifier (DOI, arXiv ID, zbMATH number, Zenodo record)
 - :func:`check`: what the preview finds in a document
 - :func:`check_tex`: the TeX check of a formula
+- :func:`score`: how well a document matches a ground truth (the benchmark, :mod:`MaRDMO.benchmark`)
 - :func:`read`, :func:`write`, :func:`schema`: a project as a document, a
   document into a project (with the fill-in), the JSON Schema of a catalog
 
@@ -26,6 +27,7 @@ from rdmo.options.models import OptionSet
 from rdmo.projects.models import Project
 from rdmo.questions.models import Catalog as RDMOCatalog
 
+from .benchmark import score as score_documents
 from .components.publication.handlers import look_up_citation
 from .components.publication.worker import typed_identifiers, write_identifiers
 from .components.tex_check import check_formula
@@ -46,7 +48,7 @@ from .project.writes import batched_writes
 from .providers import search_options
 from .router import HANDLER_MAP
 
-__all__ = ['DocumentError', 'check', 'check_tex', 'item', 'publication', 'read', 'schema', 'search', 'write']
+__all__ = ['DocumentError', 'check', 'check_tex', 'item', 'publication', 'read', 'schema', 'score', 'search', 'write']
 
 SCRATCH_TITLE = 'MaRDMO service (temporary)'
 '''The title of the temporary projects of :func:`item`, :func:`publication` and :func:`check`.'''
@@ -357,3 +359,16 @@ def check_tex(latex):
         reached or failed on the formula).
     '''
     return check_formula(latex)
+
+
+# Benchmark
+
+def score(extraction, truth):
+    '''How well the document *extraction* matches the document *truth* of the same catalog (:func:`MaRDMO.benchmark.score`).
+
+    Raises:
+        ValueError: The documents are of different or unknown catalogs.
+    '''
+    if extraction.get('catalog') != truth.get('catalog'):
+        raise ValueError(f'the extraction is of {extraction.get("catalog")!r}, the truth of {truth.get("catalog")!r}')
+    return score_documents(extraction, truth, _catalog(truth.get('catalog')))
