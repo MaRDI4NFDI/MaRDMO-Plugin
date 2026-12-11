@@ -1,0 +1,2725 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../vocabulary/">
+      
+      
+        <link rel="next" href="../../concepts/architecture/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Documenting Items - MaRDMO Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#documenting-items" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MaRDMO Documentation" class="md-header__button md-logo" aria-label="MaRDMO Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MaRDMO Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Documenting Items
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MaRDMO Documentation" class="md-nav__button md-logo" aria-label="MaRDMO Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MaRDMO Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vocabulary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vocabulary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using MaRDMO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Using MaRDMO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documenting Items
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documenting Items
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#adding-an-item-on-its-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding an item on its tab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adding an item on its tab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if-the-item-is-not-in-the-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If the item is not in the list
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formulas-and-symbols" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formulas and symbols
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changing-the-name-or-short-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing the name or short description
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#linking-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linking items
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Linking items">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#items-from-wikidata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Items from Wikidata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#items-without-a-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Items without a tab
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-tab-is-the-item" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A tab is the item
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-an-item-as-a-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using an item as a template
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#copying-and-deleting-tabs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Copying and deleting tabs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switching-an-item-to-another-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching an item to another one
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#publications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#items-that-are-already-on-the-mardi-portal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Items that are already on the MaRDI Portal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#after-the-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After the export
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentations-made-before-mardmo-080" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentations made before MaRDMO 0.8.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you export
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/handlers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handlers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/publication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Item IDs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/curation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curating Portal Items
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    How to
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RDMO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RDMO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-attribute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Attribute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-condition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Condition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-option/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Option
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-optionset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Optionset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-question/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Question
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-questionset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Question Set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-section/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Section
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaRDMO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MaRDMO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/contribute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/data-property/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add a Data Property
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/register-question/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add a Question
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/extend-export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extend the Export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/validate-field/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validate a New Field
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run and Update the Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/translate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translate MaRDMO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/release/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make a Release
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/mardmo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entry Points
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Catalogs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Export
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/payload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Components
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/publication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Question Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#adding-an-item-on-its-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding an item on its tab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adding an item on its tab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if-the-item-is-not-in-the-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If the item is not in the list
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formulas-and-symbols" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formulas and symbols
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changing-the-name-or-short-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing the name or short description
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#linking-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linking items
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Linking items">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#items-from-wikidata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Items from Wikidata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#items-without-a-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Items without a tab
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-tab-is-the-item" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A tab is the item
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-an-item-as-a-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using an item as a template
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#copying-and-deleting-tabs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Copying and deleting tabs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switching-an-item-to-another-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching an item to another one
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#publications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#items-that-are-already-on-the-mardi-portal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Items that are already on the MaRDI Portal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#after-the-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After the export
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentations-made-before-mardmo-080" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentations made before MaRDMO 0.8.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you export
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="documenting-items">Documenting Items</h1>
+<p>A documentation consists of <strong>items</strong>: models, formulas, quantities, tasks,
+algorithms, software, publications, and so on.  Each item has its own tab in
+the interview, and the items are linked to each other by <strong>relations</strong>
+("the model contains the formula").  This page explains how to add items,
+where to change them, and how MaRDMO keeps the links between them.</p>
+<h2 id="adding-an-item-on-its-tab">Adding an item on its tab</h2>
+<p>Every tab starts with a question for the item itself.  Type a few characters
+to search the MaRDI Portal and Wikidata:</p>
+<ul>
+<li><strong>The item exists</strong>: select it and <strong>wait</strong> until MaRDMO has filled in what
+  the MaRDI Portal knows about it.  If that takes a moment, a spinner in the
+  MaRDI colours covers the page until it is done.</li>
+<li><strong>The item does not exist</strong>: select <strong>new item</strong>.  Then enter its <strong>Name</strong>
+  and <strong>Short Description</strong> in the questions below.</li>
+</ul>
+<p>The list offers only items of the kind the question asks for: software in
+a software question, formulas in a formula question, and so on, from the
+MaRDI Portal and from Wikidata.  Research problems are an exception: no
+Wikidata class fits them, so the list offers everything from Wikidata that
+is not plainly something else (a person, a publication, a film, a place,
+...).  Process steps are searched on the MaRDI Portal only.</p>
+<h3 id="if-the-item-is-not-in-the-list">If the item is not in the list</h3>
+<p>Type its ID with the prefix of its source: <code>mardi:Q123</code> for an item of the
+MaRDI Portal, <code>wikidata:Q42</code> for one of Wikidata.  The list then offers that
+item only, if it is of the kind the question asks for; otherwise it offers
+nothing.  An item that was merged into another one is offered as that item.</p>
+<h2 id="formulas-and-symbols">Formulas and symbols</h2>
+<p>Formulas and symbols are entered in LaTeX, without <code>$...$</code> or <code>\(...\)</code>.
+What you type is shown rendered below the field, so you can see whether it
+reads as intended.  When you stop typing, MaRDMO asks the MaRDI Portal
+whether it accepts the formula; a note below the field means it does not
+(it accepts less than LaTeX, e.g. not <code>gather</code> or <code>align*</code>), or that the
+formula cannot be shown at all.  What you typed is never changed.</p>
+<p>A formula or quantity has <strong>one</strong> defining formula; a system of equations
+is one formula (e.g. in an <code>align</code> environment).</p>
+<p>Below the formula, its symbols and the quantities they stand for.  A symbol
+that stands for the <strong>same quantity in all formulas</strong> of the documentation
+is entered <strong>once</strong>, in any formula or quantity definition: every other
+formula that uses it gets it from there, and the preview shows such a row
+with <em>cf. page …</em>, the page it comes from.  A symbol that stands for
+<strong>different quantities</strong> (<code>h</code> the hormone level in one model, the insulin
+level in another) is entered in <strong>every</strong> formula that uses it; a formula
+that uses it without its own row cannot be exported until it has one.  The
+preview also names letters of a formula that no symbol table defines, in
+case they stand for quantities.</p>
+<h2 id="changing-the-name-or-short-description">Changing the name or short description</h2>
+<p>Name and short description are always changed in their own questions on
+the item's tab.  A change shows up everywhere the item is used: every
+relation to it gets the new name, also on other tabs (open them again to
+see it).</p>
+<p>Changing the name renames the item; MaRDMO cannot tell a typo fix from a
+different item.  <strong>To document another item, add a new tab</strong> instead of
+renaming an existing one.</p>
+<h2 id="linking-items">Linking items</h2>
+<p>In a relation question ("contains formula", "uses software", ...) type a few
+characters and choose from the list, or type an item's ID as above.  A
+coloured tag in the open list shows where each entry comes from:</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>[mardi]</strong></td>
+<td>an item of the MaRDI Portal</td>
+</tr>
+<tr>
+<td><strong>[wikidata]</strong></td>
+<td>an item of Wikidata</td>
+</tr>
+<tr>
+<td><strong>[project]</strong></td>
+<td>an item of this documentation (it has a tab)</td>
+</tr>
+<tr>
+<td><strong>[new]</strong></td>
+<td>what you typed: a new item</td>
+</tr>
+</tbody>
+</table>
+<p>A filled field shows the same tag, name and description as the open list.
+RDMO's own answer overview and exports show the stored text, e.g. "Euler
+method (numerical method) [mardi]"; answers saved before MaRDMO 0.8.0 show
+their text without tag until they change.</p>
+<p>Selecting <strong>[new]</strong> creates the item: what you typed is its name, as typed
+(it is not split into name and description).  MaRDMO adds a tab for it;
+enter its short description there.  Choosing [new] again always creates
+another item, also with the same name; to link an item you already added,
+choose its [project] entry.</p>
+<p>A selected item from the MaRDI Portal or Wikidata gets its own tab too,
+filled in by MaRDMO.</p>
+<h3 id="assumptions">Assumptions</h3>
+<p>An approximation (<em>approximated by</em>, <em>approximates</em>) of a mathematical
+model, computational task, formula or quantity holds under assumptions:
+choose at least one formula in the question <strong>Assumption under which the
+relation holds</strong> next to it, e.g. "total prey at carrying capacity" for a
+model of rapidly growing prey.  A
+specialization may have assumptions too, but does not need any.  Each
+formula you choose gets a tab, like any related item.</p>
+<h3 id="items-from-wikidata">Items from Wikidata</h3>
+<p>An item you select from Wikidata is filled completely, and it brings the
+items it relates to: the quantities of its defining formula, the
+dependencies and programming languages of a software, the research problem
+and tasks of a model, the algorithms and software of a process step, ...
+For each of these:</p>
+<ul>
+<li><strong>The MaRDI Portal has the item already</strong> (as the same Wikidata item, and
+  of the kind the relation asks for, e.g. software for a dependency): MaRDMO
+  uses the portal's item, with its name and description.  An item with a tab
+  is filled from the MaRDI Portal.</li>
+<li><strong>Otherwise</strong> the item stays a Wikidata item.  If it has a tab, the tab
+  gets its name and short description only: MaRDMO does not follow its
+  relations on Wikidata, which often form long chains (Ohm's law alone would
+  bring almost 70 quantities, a software its whole dependency tree).
+  Complete such an item yourself if you need more of it, e.g. the class and
+  definition of a quantity (written with <code>\equiv</code>).</li>
+</ul>
+<p>An item that has a tab in your documentation already keeps it, also when it
+is from Wikidata.  A Wikidata publication also becomes the MaRDI Portal's if
+the portal has it by its DOI; one without DOI stays a Wikidata publication.</p>
+<h3 id="items-without-a-tab">Items without a tab</h3>
+<p>Some items are entered only where they are used and have no tab of their
+own: programming languages, CPU models, methods and instruments, and in the
+workflow documentation research fields and algorithmic tasks.  For these,
+type the name only; MaRDMO adds a short description of their kind (e.g.
+<em>programming language</em>).  Use the most specific name (e.g. the model of an
+instrument); a generic name such as <em>microscope</em> stands for any item of its
+kind.  The same name is the same item: if it is on the MaRDI Portal
+already, the export asks you to select it.</p>
+<h2 id="a-tab-is-the-item">A tab is the item</h2>
+<p>Every relation you make links to a tab, and it stays with that tab whatever
+you later choose as its item: a new item, a MaRDI Portal item or a Wikidata
+item.</p>
+<h2 id="using-an-item-as-a-template">Using an item as a template</h2>
+<p>To start from an existing item of the MaRDI Portal: select it on a new tab,
+wait until it is filled in, then select <strong>new item</strong>.  The tab becomes a new
+item with the copied content; change its name and short description.  The
+relations to the tab stay with it, now with the new item.  To keep the
+portal item as it is and make a new one from it, copy its tab first and
+change the copy (see below).</p>
+<p>Publications cannot be used as templates: a publication is selected by its
+identifier.</p>
+<h2 id="copying-and-deleting-tabs">Copying and deleting tabs</h2>
+<p>MaRDMO names every tab by its section and number: <code>MM1</code> for a mathematical
+model, <code>F4</code> for a formula, <code>QQK12</code> for a quantity, <code>IW2</code> for an
+interdisciplinary workflow.  <strong>+</strong> (e.g. <strong>+ Add quantity</strong>) and <strong>Copy tab</strong>
+make the tab at once, without asking for a name, and a tab keeps its name:
+there is no <strong>Edit tab</strong>.  To take answers from a similar tab of another
+project, use <strong>Reuse answers</strong> on the new tab.</p>
+<ul>
+<li><strong>Copy tab</strong> makes a new item from the tab: change the copy's name and
+  short description (the preview and the checks report a copy whose name
+  and short description are still the original's).  The relations stay
+  with the original.  A copy of a MaRDI Portal or Wikidata item is still
+  that item ("Same Item as Page ..."): make the copy a new item, or choose
+  another item for it.  Until you open the copy's page again, its first
+  question still shows the original's ID; that changes nothing.</li>
+<li><strong>Delete tab</strong> removes the item and every relation to it.  A relation
+  question that was only filled with this item is emptied.  Delete the copy,
+  not the original, if you want to keep the relations; the copy is the tab
+  added last.  A copy of a portal item that is left after deleting its
+  original takes the relations over.</li>
+</ul>
+<h2 id="switching-an-item-to-another-one">Switching an item to another one</h2>
+<p>Selecting a different item in the first question of a tab takes the
+relations to the tab along: they now refer to the new item.  This also holds
+for relations on tabs of MaRDI Portal items: the export adds them to those
+portal items.  If two tabs have the same item, the relations belong to the
+first of them.  While the first question of a tab is empty, its relations
+wait for the next item chosen there; the checks report the tab without ID
+meanwhile.</p>
+<p>The content of the tab stays, and what the newly chosen item brings is
+added.  If you picked the wrong item, delete the tab and add a new one
+rather than choosing another item on it: the wrong item's content and the
+tabs MaRDMO added for it would stay.</p>
+<h2 id="publications">Publications</h2>
+<p>A publication is selected by its identifier, not by its title: type it with
+its prefix,</p>
+<ul>
+<li><code>doi:</code> and the DOI (<code>doi:10.1007/BF01386390</code>),</li>
+<li><code>arxiv:</code> and the arXiv ID (<code>arxiv:2301.01234</code>, old style <code>arxiv:math/0601001</code>),</li>
+<li><code>zbmath:</code> and its Zbl number (<code>zbmath:1406.35106</code>) or its zbMATH DE number
+  (<code>zbmath:7000289</code>),</li>
+<li><code>zenodo:</code> and the number of its Zenodo record (<code>zenodo:10720944</code>); that is
+  the same as its DOI <code>doi:10.5281/zenodo.10720944</code>.</li>
+</ul>
+<p>A pasted link after the prefix works too (<code>https://doi.org/…</code>,
+<code>https://arxiv.org/abs/…</code>, <code>https://zbmath.org/…</code>, <code>https://zenodo.org/records/…</code>), and so do <code>arXiv:</code>, a
+version (<code>v2</code>) or <code>Zbl</code> in front of the number: MaRDMO keeps the identifier
+only.  An arXiv DOI (<code>doi:10.48550/arXiv.…</code>) is the arXiv ID.  On Zenodo
+every version of a record has a DOI of its own: any of them finds the
+publication on the MaRDI Portal.  The dropdown
+offers</p>
+<ul>
+<li>the publication of the MaRDI Portal, if the portal has the identifier;</li>
+<li>otherwise the publication of Wikidata, if Wikidata has it;</li>
+<li>otherwise the identifier itself, marked <strong>new</strong>: a publication the export
+  creates.</li>
+</ul>
+<p>A preprint and its journal article are two publications: the arXiv ID
+selects the preprint, the DOI of the journal or the zbMATH number the
+article.  An invalid identifier is offered as well, so that saving it says
+what is wrong with it; it is not saved.  For a new publication the field
+keeps what you selected (<code>doi:…</code>, <code>arxiv:…</code>, <code>zbmath:…</code>), and MaRDMO looks
+up its citation (title, authors, journal, …) in the background from the
+MaRDI Portal, Wikidata, Crossref, DataCite, zbMATH and doi.org; you can go
+on with the interview meanwhile.  The export gives the new publication every
+identifier the sources know of it: its DOI, its arXiv ID, its zbMATH
+numbers.  If no citation was found, the preview says why: if a source did
+not answer, it names that source (open the preview again later); if all
+answered and none knows the identifier, check the identifier.  A publication whose
+citation has no title (zbMATH has some) is named by its identifier in the
+preview; the export creates it without name, with its identifier in the
+short description ("scientific article (zbMATH DE number …)"), as the
+MaRDI Portal has such publications already.  The
+preview shows what the export creates.  Authors and journals that are not
+on the MaRDI Portal are created by the export; an author is created only
+with an ORCID iD or a zbMATH author ID.</p>
+<p>The name and short description of a publication are those of its citation;
+you cannot change them.</p>
+<p>A publication keeps the kind its source gives it: a journal article, a
+preprint, a book or a chapter, a conference paper, a report, a thesis, a
+presentation or a poster; the export creates it as such.  A more specific
+kind counts as the one it belongs to (an academic journal article or a
+meta-analysis is a journal article, a master's thesis a thesis, an edited
+volume a book); editorials, errata, reviews and book reviews are
+publications without one of these kinds.  Software, data
+sets, peer reviews, journals and the like are not publications: the
+dropdown does not offer them (an identifier only they have is offered as
+new, with a note saying what it is), and if one is selected anyway, the
+preview reports "Not a publication: …" at its identifier and the export
+stops.  Document software and data sets on their own pages.</p>
+<h2 id="items-that-are-already-on-the-mardi-portal">Items that are already on the MaRDI Portal</h2>
+<p>The dropdowns offer only MaRDI Portal items of the kind a question asks for.
+An item may exist on the portal anyway: with another class and profile or
+none (e.g. imported from Wikidata), or not among the results, e.g. because the
+portal did not answer in time (the dropdown then says so in its first option;
+type again in a moment to search again).  The export would create
+it a second time, so the preview lists such items at the top, in the box
+<strong>Before you export</strong> under <strong>Items already on the MaRDI Portal</strong>, and
+the export button stays disabled until none is left.  Each item shows its
+source (<em>new</em> or <em>Wikidata</em>), name and short description; below it where you
+entered it (page and tab, linked to the interview), the portal item to check
+(linked to the MaRDI Portal), and your decision.  Nothing is chosen at first;
+a choice shows its button next to it (hover over a choice to read what it
+does):</p>
+<ul>
+<li><strong>Use this item</strong>, then <strong>Apply</strong>: your item becomes the portal item, and
+  the preview opens again without it.  Every answer that
+  refers to it then refers to the portal item, and its tab gets the portal
+  item's name and short description.  The export adds what you documented to
+  the portal item.  This can be chosen if the portal item is not another kind
+  of item (another class, community or profile type than MaRDMO would give
+  it); otherwise it is greyed out, and hovering over it or the small <strong>i</strong>
+  next to it says why.</li>
+<li><strong>Redefine</strong>, then <strong>To interview</strong> (opens in a new window): give
+  your item another name or short description on its tab.  For an item you
+  selected from Wikidata, choose another item or make it a new item there: a
+  new name would not change the Wikidata item.  An item of your own with the
+  name and short description of a Wikidata item you selected elsewhere (the
+  MaRDI Portal takes only one): rename yours, or select the Wikidata item.
+  Then open the preview again.</li>
+</ul>
+<p>A publication with an identifier of a portal publication (its DOI, arXiv ID
+or zbMATH number) is that publication: it can only become the portal item
+(<strong>Use this item</strong>; its tab then shows the portal item, without the citation
+looked up before).  If its identifier is wrong, correct it on its tab.  A
+publication with the name and short description of a portal publication
+with other identifiers is another publication: the portal takes only one
+item per name and description, so the export creates it with its identifier
+in the short description ("… (DOI 10.…)", without DOI "… (arXiv ID …)" or
+"… (zbMATH DE number …)"), and the preview says so at the publication.  The
+same holds for two publications of your documentation with the same name
+and short description: every one but the first gets its identifier in it (a
+Wikidata publication without any its Wikidata QID).  Two tabs with the same
+identifier are one publication: delete one of them.</p>
+<p>Authors and journals of publications are not listed: MaRDMO takes them from
+the citation and decides for them itself.</p>
+<p>If the MaRDI Portal gets such an item between the preview and the export,
+the export stops at it and says what to do: open the preview again, decide,
+and export again.  What was created until then stays on the MaRDI Portal and
+in your documentation.</p>
+<h2 id="after-the-export">After the export</h2>
+<p>Every new item is created on the MaRDI Portal, and the documentation now
+refers to it: its tab and all relations to it show the MaRDI Portal item.</p>
+<h2 id="documentations-made-before-mardmo-080">Documentations made before MaRDMO 0.8.0</h2>
+<p>MaRDMO 0.8.0 links items by their ID instead of their name.  Documentations
+made with earlier versions are not supported: the checks report
+"Made with MaRDMO before 0.8.0, not supported (enter it in a new
+project)", and the export stops.  Ask the administrators of your RDMO
+instance whether they can convert it.</p>
+<h2 id="before-you-export">Before you export</h2>
+<p>The preview checks everything the export checks, also against the MaRDI
+Portal (for example a symbol that stands for another quantity there).  What
+it finds is listed at the top, in the box <strong>Before you export</strong> under
+<strong>Errors, inconsistencies and incomplete documentation</strong>, by tab, each linked
+to the tab's place in the preview and to its page in the interview.  In the
+preview itself a missing answer is marked in red where it belongs (instead
+of <em>NOT DOCUMENTED</em>, which marks only what may be left out).  The export button is disabled
+(hover over it to read why; <strong>To the top</strong> next to it leads back to the box)
+until the list is empty: fix the points in the interview and open the
+preview again.  If the MaRDI Portal does not answer, the preview says so;
+try again shortly with <strong>Check again</strong>.</p>
+<p>Items of the MaRDI Portal are not created by the export, so what they lack
+does not stop it: a reference of a portal software, the size of a portal
+data set, or an invalid value the portal item has already.  The box lists
+these under <strong>Portal items you could complete (optional)</strong>, marked in blue,
+and the export button stays enabled.  If you complete them in the interview,
+the export adds what you entered to the portal item.  What you add to a
+portal item must be complete and valid, as everything MaRDMO writes: a
+relation you add needs what a relation of a new item needs (e.g. the
+assumption of an approximation), and an invalid value is red.  Both stop
+the export.  What the portal item came with stays a blue hint.</p>
+<p>The export checks once more.  If something changed since the preview (in
+your documentation, or on the MaRDI Portal), it stops before anything is
+exported and lists what changed.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

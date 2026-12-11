@@ -1,0 +1,2819 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../validate-field/">
+      
+      
+        <link rel="next" href="../translate/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Run and Update the Tests - MaRDMO Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#run-and-update-the-tests" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="MaRDMO Documentation" class="md-header__button md-logo" aria-label="MaRDMO Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MaRDMO Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Run and Update the Tests
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="MaRDMO Documentation" class="md-nav__button md-logo" aria-label="MaRDMO Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MaRDMO Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../vocabulary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vocabulary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using MaRDMO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Using MaRDMO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usage/items/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documenting Items
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/handlers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handlers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/publication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Item IDs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/curation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curating Portal Items
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    How to
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RDMO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RDMO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rdmo/add-attribute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Attribute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rdmo/add-catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rdmo/add-condition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Condition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rdmo/add-option/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Option
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rdmo/add-optionset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Optionset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rdmo/add-page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rdmo/add-question/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Question
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rdmo/add-questionset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Question Set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rdmo/add-section/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Section
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaRDMO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MaRDMO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contribute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-property/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add a Data Property
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../register-question/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add a Question
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extend-export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extend the Export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validate-field/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validate a New Field
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run and Update the Tests
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run and Update the Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#run-the-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the tests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run the tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reading-a-page-in-a-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading a page in a test
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-them-on-postgresql-or-mariadb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run them on PostgreSQL or MariaDB
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-runs-in-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What runs in CI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-layers-when-lint-imports-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The layers: when lint-imports fails
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#golden-files-when-the-export-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Golden files: when the export changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cycles-of-new-items-the-order-of-creation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cycles of new items: the order of creation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#red-marks-the-preview-shows-the-problems-of-the-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red marks: the preview shows the problems of the checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synthetic-documentations-every-question-option-and-relation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synthetic documentations: every question, option and relation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Synthetic documentations: every question, option and relation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#build-them-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build them again
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recordings-when-the-requests-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recordings: when the requests change
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#live-check-does-the-portal-still-answer-as-recorded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Live check: does the portal still answer as recorded?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#end-to-end-tests-a-local-mardi-wikibase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        End-to-end tests: a local MaRDI Wikibase
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../translate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translate MaRDMO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make a Release
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/mardmo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entry Points
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Catalogs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Export
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/payload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Components
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/publication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Question Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#run-the-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the tests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run the tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reading-a-page-in-a-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading a page in a test
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-them-on-postgresql-or-mariadb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run them on PostgreSQL or MariaDB
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-runs-in-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What runs in CI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-layers-when-lint-imports-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The layers: when lint-imports fails
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#golden-files-when-the-export-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Golden files: when the export changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cycles-of-new-items-the-order-of-creation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cycles of new items: the order of creation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#red-marks-the-preview-shows-the-problems-of-the-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red marks: the preview shows the problems of the checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synthetic-documentations-every-question-option-and-relation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synthetic documentations: every question, option and relation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Synthetic documentations: every question, option and relation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#build-them-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build them again
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recordings-when-the-requests-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recordings: when the requests change
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#live-check-does-the-portal-still-answer-as-recorded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Live check: does the portal still answer as recorded?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#end-to-end-tests-a-local-mardi-wikibase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        End-to-end tests: a local MaRDI Wikibase
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="run-and-update-the-tests">Run and Update the Tests</h1>
+<p>The tests run offline: the network is blocked (pytest-socket), and the
+answers of the MaRDI Portal, Wikidata and the citation services come from
+recordings in <code>tests/data/recorded</code>.  CI runs exactly the same tests.</p>
+<h2 id="run-the-tests">Run the tests</h2>
+<pre><code class="language-bash">pip install -e &quot;.[test]&quot;
+QUESTIONNAIRE=../MaRDMO-Questionnaire/catalog pytest
+</code></pre>
+<p><code>QUESTIONNAIRE</code> is the <code>catalog</code> folder of a MaRDMO-Questionnaire checkout.
+The tests in <code>tests/db</code> import it into the test database once per run, as an
+admin would import it; other tests compare the plugin with it.  Without
+<code>QUESTIONNAIRE</code>, these tests are skipped locally (in CI they fail instead).</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What it tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/static</code></td>
+<td>files only: data files, SPARQL queries, templates, workflows, README, questionnaire</td>
+</tr>
+<tr>
+<td><code>tests/unit</code></td>
+<td>single functions, without database</td>
+</tr>
+<tr>
+<td><code>tests/db</code></td>
+<td>with a database and the questionnaire: providers, handlers, hydration, preview, export</td>
+</tr>
+<tr>
+<td><code>tests/browser</code></td>
+<td>pages in a real browser (opt-in locally, see <a href="#browser-tests-pages-in-a-real-browser">Browser tests</a>)</td>
+</tr>
+<tr>
+<td><code>tests/live</code></td>
+<td>the recordings against the real portal (opt-in, see <a href="#live-check-does-the-portal-still-answer-as-recorded">Live check</a>)</td>
+</tr>
+<tr>
+<td><code>tests/support</code></td>
+<td>helpers, no tests: reading pages (<code>html.py</code>), recordings, the providers' calls</td>
+</tr>
+</tbody>
+</table>
+<p>Every test starts in English with an empty cache (<code>tests/conftest.py</code>), so
+a test does not depend on the language or the answers of the tests before.</p>
+<h3 id="reading-a-page-in-a-test">Reading a page in a test</h3>
+<p>A test checks what the user sees, not the exact markup, so a change of the
+look does not break it.  <code>tests/support/html.py</code> parses a page and finds its
+parts by ID, class or tag:</p>
+<pre><code class="language-python">from tests.support.html import element, export_button, links, preview_page, text
+
+page = preview_page(client, documentation)          # GET the export page; language='de'
+assert export_button(page) == 'disabled'
+problems = element(page, id='export-problems')
+assert 'Missing Short Description' in text(problems)
+assert ('To interview', f'/projects/{documentation.pk}/interview/12/') in links(problems)
+</code></pre>
+<p><code>rendered_preview(project)</code> renders the catalog's template without request
+and checks.  Compare HTML literally only where the markup itself is tested
+(e.g. <code>PageRef</code> in <code>tests/unit/test_pages.py</code>).</p>
+<h2 id="run-them-on-postgresql-or-mariadb">Run them on PostgreSQL or MariaDB</h2>
+<p>SQLite in memory is the default.  <code>TEST_DB=postgresql</code> or <code>TEST_DB=mysql</code>
+(MySQL or MariaDB) runs the tests on a local server, reached by its Unix
+socket as the user running the tests.  pytest-django creates the test
+database <code>test_mardmo_tests</code> and drops it afterwards.</p>
+<pre><code class="language-bash">TEST_DB=postgresql QUESTIONNAIRE=../MaRDMO-Questionnaire/catalog pytest
+TEST_DB=mysql QUESTIONNAIRE=../MaRDMO-Questionnaire/catalog pytest
+</code></pre>
+<p>The drivers are those of RDMO's extras (<code>pip install "rdmo[postgres]"</code> or
+<code>"rdmo[mysql]"</code>); for MariaDB, PyMySQL works too and needs no compiler.  The
+user needs, once:</p>
+<ul>
+<li><strong>PostgreSQL:</strong> permission to create databases:
+  <code>sudo -u postgres createuser --createdb &lt;user&gt;</code></li>
+<li><strong>MariaDB:</strong> a login by socket and rights on the test database:</li>
+</ul>
+<p><code>bash
+  sudo mariadb -e "CREATE USER IF NOT EXISTS '&lt;user&gt;'@'localhost' IDENTIFIED VIA unix_socket;
+    GRANT ALL PRIVILEGES ON \`test_mardmo_tests\`.* TO '&lt;user&gt;'@'localhost';"</code></p>
+<p><code>TEST_DB_USER</code>, <code>TEST_DB_PASSWORD</code>, <code>TEST_DB_HOST</code> and <code>TEST_DB_PORT</code> connect
+to another server; a server reached by TCP must be allowed with
+<code>--allow-hosts</code> (CI does this for its database containers).</p>
+<h2 id="what-runs-in-ci">What runs in CI</h2>
+<p><code>tests.yml</code> runs ruff, the layers (<code>lint-imports</code>), the tests with coverage,
+and builds the package.  The
+tests use the MaRDMO-Questionnaire branch with the same name as the plugin
+branch; without one, the questionnaire branch of the integration branch the
+plugin branch shares commits with that <code>main</code> has not (e.g. <code>0.8.0</code>; also
+when the branch goes on after its pull request was merged), else <code>main</code>.  A plugin change that
+needs a questionnaire change gets a questionnaire branch of the same name.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Combinations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Push to any branch</td>
+<td>Python 3.14, RDMO 2.5.2, SQLite</td>
+</tr>
+<tr>
+<td>Pull request to <code>main</code> or the integration branch, release</td>
+<td>Python 3.10, 3.13, 3.14 × RDMO 2.5.1, 2.5.2 on SQLite; Python 3.14, RDMO 2.5.2 on PostgreSQL 16 and on MariaDB 11; the browser tests on Python 3.14, RDMO 2.5.2, SQLite</td>
+</tr>
+</tbody>
+</table>
+<p>A test of the database jobs fails if the tests did not run on the database
+asked for, so a database job cannot pass on SQLite unnoticed.</p>
+<p>Every job fails if the coverage falls below <code>fail_under</code> in <code>pyproject.toml</code>
+(91 %; every job reached 93–94 %).  Raise the floor when the coverage rises; never
+lower it to make a pull request pass.  Locally:
+<code>coverage run -m pytest &amp;&amp; coverage report</code>.</p>
+<p>After a push to <code>main</code>, <code>tests.yml</code> keeps the total as the artifact
+<code>coverage-total</code>, and <code>coverage-badge.yml</code> (started by the finished test run)
+writes it as <code>coverage.json</code> to the branch <code>badges</code>, which the coverage badge
+of the README reads (shields.io).  <code>coverage-badge.yml</code> is the only workflow
+that writes; <code>tests.yml</code> must stay read-only, since the release calls it with
+read permissions and GitHub refuses to start it otherwise.</p>
+<p>Besides, <code>live-check.yml</code> checks the MaRDI Portal and Wikidata every night
+(see <a href="#live-check-does-the-portal-still-answer-as-recorded">Live check</a>), and
+<code>e2e-local-wikibase.yml</code> runs the end-to-end tests against a local MaRDI
+Wikibase (see <a href="#end-to-end-tests-a-local-mardi-wikibase">End-to-end tests</a>).</p>
+<h2 id="the-layers-when-lint-imports-fails">The layers: when lint-imports fails</h2>
+<pre><code class="language-bash">lint-imports
+</code></pre>
+<p>checks the layers of MaRDMO (contracts in <code>pyproject.toml</code>, see
+<a href="../../../concepts/architecture/#what-is-checked">Architecture</a>).  A broken
+contract names the import, with file and line:</p>
+<pre><code>MaRDMO.components is not allowed to import MaRDMO.export:
+
+- MaRDMO.components.validators -&gt; MaRDMO.export.items (l.619)
+</code></pre>
+<p>Move the code to the layer it belongs to — what the lower layer needs goes
+down, not the import up — instead of naming the import as another exception.
+A new folder or module at the top level of <code>MaRDMO/</code> must be put into a layer
+of the contract (it is exhaustive); a new catalog goes into the catalog layer.</p>
+<h2 id="golden-files-when-the-export-changes">Golden files: when the export changes</h2>
+<p><code>tests/db/test_export.py</code> builds the export of fixed projects, as it would be
+handed to the upload, and compares the check messages, the payload and the
+written items with <code>tests/data/golden/&lt;project&gt;.json</code>.  A failing test lists
+what changed, e.g.
+<code>/payload/Item0000000058/description: '' -&gt; 'No Description Provided!'</code>.</p>
+<p>After an intended change of the export, write the files again and review
+their diff in the pull request like code:</p>
+<pre><code class="language-bash">GOLDEN=1 QUESTIONNAIRE=../MaRDMO-Questionnaire/catalog pytest tests/db/test_export.py
+</code></pre>
+<p>The order of the writes is not stored: items that do not need each other come
+in any order.  The test checks instead that every item comes after the items
+it needs.</p>
+<p>To review a golden file (or its change), read it as text: every item the
+export creates with its statements, the statements it adds to portal items,
+and the aliases:</p>
+<pre><code class="language-bash">python -m tools.synthetic.summary synthetic_model &gt; synthetic_model.md
+</code></pre>
+<h2 id="cycles-of-new-items-the-order-of-creation">Cycles of new items: the order of creation</h2>
+<p>The export creates new items after the items they refer to and breaks cycles
+(see the export pipeline, <em>Order of Creation</em>).  Three kinds of tests check it:</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/unit/test_cycles.py</code></td>
+<td>hand-made cases and seeded random graphs of up to 1000 items and 10000 references: no cycle left, every item after the items it refers to, every statement arrives exactly once (in its item or afterwards), only statements that closed a cycle come afterwards, the same result for every order of the items, and the time</td>
+</tr>
+<tr>
+<td><code>tests/db/test_upload.py</code></td>
+<td>for every project of <code>tests/data/projects</code>: every reference of a new item (also in qualifiers) is a dependency, and the real upload (<code>Upload.run</code>) against a fake portal that rejects any <code>Item…</code> placeholder left writes every statement</td>
+</tr>
+<tr>
+<td><code>tests/unit/test_cycles_real.py</code></td>
+<td>the checks of <code>test_cycles</code> on the relation graphs of real portal models, algorithms and the workflow, every item made new (<code>tests/data/cycles</code>, written by <code>dev-tests/cycles_real.py</code>, which hydrates them read-only from the portal)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="red-marks-the-preview-shows-the-problems-of-the-checks">Red marks: the preview shows the problems of the checks</h2>
+<p><code>tests/db/test_marks.py</code> deletes (and blanks) one answer of every question of a
+project of each catalog, one at a time, and renders the preview: every problem
+of the checks must be red on its page, and nothing else may be red.  It fails
+when a template marks something itself (only <code>{% marks %}</code> and
+<code>{% remaining_marks %}</code> may), or when a check problem cannot be shown.  A
+failure names the answer, the page and the message, e.g.
+<code>delete quantity/name: page-quantity-1: not shown: Missing Name</code>.  With the
+<a href="#synthetic-documentations-every-question-option-and-relation">synthetic documentations</a>
+every question of each catalog is deleted once.  white_2006 runs once more in
+German; there a problem whose section has no German name fails as well (see <a href="../translate/">How to Translate MaRDMO</a>).</p>
+<h2 id="synthetic-documentations-every-question-option-and-relation">Synthetic documentations: every question, option and relation</h2>
+<p><code>tests/data/projects/synthetic_*.xml</code> are one documentation per catalog
+(model, model basics, algorithm, workflow) that use everything the catalog
+has: every question, every fixed option (relation types, properties,
+reproducibility, data set sizes, ...), options with their text, and in every
+dropdown of items an item of each source it offers: own new items, items of
+the MaRDI Portal, of Wikidata, and new items typed into a relation (MaRDMO
+gives them a page).  Each section has two or more new items, a portal item
+and a Wikidata item as page items (MaRDMO fills their pages and adds the
+pages of their relations), and new publications whose citation the preview
+looks up (Crossref, DataCite, ORCID, zbMATH).</p>
+<p><code>synthetic_publications</code> (model catalog, <code>tools/synthetic/publications.py</code>)
+uses instead every way a publication gets into MaRDMO: new ones from
+Crossref (journal article, chapter, conference paper, monograph, preprint),
+from DataCite (Zenodo by its DOI and by <code>zenodo:</code>, arXiv by <code>arxiv:</code>), from
+the MaRDI Portal (by DOI, zbMATH DE and Zbl number, the Zenodo importer's item
+by a version's DOI) and from Wikidata (the subclasses of MaRDI's classes,
+edited volume, book review, authors ordered by their series ordinals), with
+authors and journals of every source.  <code>test_synthetic.py</code> checks that it has
+each of them (<code>COMPLETE</code> names the four that use every question).</p>
+<p><code>synthetic_large_model</code>, <code>synthetic_large_algorithm</code> and
+<code>synthetic_large_workflow</code> (<code>tools/synthetic/large_*.py</code>) are about size:
+fifty new main items each (models, algorithms, workflows) with what they
+need.  The models each have a formula of their own, with tasks, research
+problems, academic disciplines, quantities and quantity kinds; the
+algorithms have algorithmic tasks, software and benchmarks; the workflows
+have process steps (computational and experimental), data sets, hardware,
+software and algorithms.  Cycles run through all main items and further
+sections (formulas, tasks, quantities, software dependencies, the data sets
+the steps read and write); specializations, subclasses and definitions form
+chains; every symbol stands for one quantity in the whole documentation.
+The preview and the export check them as the others; the end-to-end round
+trip exports them at night only (and on pushes to <code>feature/e2e-large*</code>
+branches), as they take long.</p>
+<p>They are made by a generator, not by hand: <code>tools/synthetic/&lt;catalog&gt;.py</code>
+describes the documentation, <code>tools/synthetic/writer.py</code> writes it as the
+interview does (each answer where the interview puts it, validated, saved,
+announced with RDMO's <code>value_created</code>, so MaRDMO's handlers run; items are
+selected from the options their dropdown offers).  Then the preview runs as
+the user opens it: items on the portal already are reused ("Use this item"),
+and nothing may be left that prevents the export.  <code>tools/synthetic/complete.py</code>
+answers what MaRDMO asks of the pages of created items it filled (Wikidata
+items with name and description only, items typed into a relation) before
+that; pages of portal items keep their gaps, which are hints (#167).</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/static/test_synthetic.py</code></td>
+<td>every question answered, every option chosen, options with text used with a text, every source of every dropdown (exceptions with reason in <code>UNAVAILABLE</code>); every relation of the documentation is a statement of the export, in the direction MaRDMO's <code>get_relations()</code> gives</td>
+</tr>
+<tr>
+<td><code>tests/db/test_export.py</code></td>
+<td>the export as stored (golden files), as for every project in <code>tests/data/projects</code></td>
+</tr>
+<tr>
+<td><code>tests/db/test_synthetic_preview.py</code></td>
+<td>the preview as the user opens it: every page shown, the citations of the new publications looked up (recorded <code>preview_synthetic_*</code>), nothing that prevents the export</td>
+</tr>
+<tr>
+<td><code>tests/db/test_marks.py</code></td>
+<td>the red marks and the blue hints, for every question</td>
+</tr>
+</tbody>
+</table>
+<h3 id="build-them-again">Build them again</h3>
+<p>When the questionnaire gets a question or option, <code>test_synthetic.py</code> names
+it: add it to the description and build again.  The build asks the MaRDI
+Portal, Wikidata and the citation services (read-only, a pause before each
+request; a few hundred requests per documentation):</p>
+<pre><code class="language-bash">BUILD=1 QUESTIONNAIRE=../MaRDMO-Questionnaire/catalog \
+    pytest tests/db/test_synthetic_build.py --force-enable-socket -s -k synthetic_model
+RECORD=1 GOLDEN=1 QUESTIONNAIRE=../MaRDMO-Questionnaire/catalog \
+    pytest tests/db/test_export.py tests/db/test_synthetic_preview.py --force-enable-socket -k synthetic_model
+</code></pre>
+<p>The new items get IDs from the documentation's name and a counter, and the
+answers one fixed time (<code>BUILD_TIME</code>), so the same description and portal data
+give the same XML: a rebuild's diff shows only what changed.  A build stops with what
+is wrong: an item the dropdown does not offer (the error lists what it
+offers), an answer stored twice, a check problem (<code>BUILD_PAGES=1</code> lists the
+pages of the sections concerned), an item on the portal that cannot be
+reused, or an internal error of the export.  Things learned:</p>
+<ul>
+<li>New items may need each other both ways: the export breaks such cycles
+  (#164).  The synthetic documentations have some on purpose (formulas,
+  quantities, tasks, models, algorithms); relations stored on the other item
+  ("approximates" is stored as "approximated by" there, see <code>get_relations()</code>)
+  close them.</li>
+<li>An approximation needs an assumption (#283), also between quantities: give
+  each one a formula, otherwise the build stops at the checks.  The
+  assumptions of the quantities in the model documentation use an item of
+  each source (<code>tests/static/test_synthetic.py</code>).</li>
+<li>Choose Wikidata items without a twin on the portal and without a long chain
+  of defining formulas (MaRDMO adds a page for every quantity of a Wikidata
+  formula, recursively).</li>
+<li>New publications need DOIs that are on neither the portal nor Wikidata
+  (recent ones); otherwise the dropdown offers that item.  The descriptions
+  select publications by their DOI (<code>Doi('10.…', 'mardi:Q…')</code>, or without an
+  item for a new one), as the user types it.</li>
+</ul>
+<h2 id="recordings-when-the-requests-change">Recordings: when the requests change</h2>
+<p>A test that sends a request that is not recorded fails, also where MaRDMO
+catches the error.  Every test starts with an empty cache, so it sends (and
+records) all its requests itself, whichever tests ran before.  Record again when a test is new, when MaRDMO sends other
+requests, or when the portal data changed.  Recording only reads, with a
+pause before every request:</p>
+<pre><code class="language-bash">RECORD=1 QUESTIONNAIRE=../MaRDMO-Questionnaire/catalog pytest --force-enable-socket tests/db/test_hydration.py
+RECORD=1 GOLDEN=1 QUESTIONNAIRE=../MaRDMO-Questionnaire/catalog pytest --force-enable-socket tests/db/test_export.py
+</code></pre>
+<p>Recording replaces the recordings the tests use.  <code>RECORD=missing</code> (with
+<code>--force-enable-socket</code>) replays instead and sends only the requests a
+recording does not have, adding them to it (the last recording a test
+names): for a change that asks a little more, without recording everything
+again.  When portal data changed,
+also check the expected pages in <code>tests/db/test_hydration.py</code> (<code>PAGES</code>) and
+the diff of the golden files: they show what changed on the portal.</p>
+<p>A test can combine recordings, e.g. <code>portal('si_model', 'export_portal_si_model')</code>:
+it is answered from all of them, and recording stores only the requests the
+earlier ones do not have, in the last one.  So the export of a portal item
+reuses the requests of its hydration.</p>
+<h2 id="live-check-does-the-portal-still-answer-as-recorded">Live check: does the portal still answer as recorded?</h2>
+<p>Every night, <code>.github/workflows/live-check.yml</code> sends every recorded request
+again to the MaRDI Portal and Wikidata (one per second, about four minutes)
+and runs the dropdown searches live (<code>tests/live/test_portal.py</code>).  It
+compares the answers by structure, not by value, so ordinary edits on the
+portal do not count: the same status code, the keys of every recorded
+object, lists with entries (search hits, SPARQL rows) that still have
+entries, the same SPARQL result variables and the same TeX check results.
+Only reading requests are sent (searches, SPARQL queries, TeX checks); a
+recording keeps each request as sent for this.</p>
+<p>The live check is not required for pull requests.  A failure opens an issue
+"Live check failed" with what changed, or comments on the open one; a
+recorded error that now succeeds (the portal fixed it) is a note in the
+run's summary.  When the data changed, record again (above); when the API
+changed, adapt MaRDMO.  To run it locally:</p>
+<pre><code class="language-bash">LIVE=1 pytest tests/live --force-enable-socket
+</code></pre>
+<p>Scheduled workflows run on the default branch only; GitHub turns the
+schedule off after 60 days without commits (it says so by email), and a run
+started by hand ("Run workflow") turns it on again.</p>
+<h2 id="end-to-end-tests-a-local-mardi-wikibase">End-to-end tests: a local MaRDI Wikibase</h2>
+<p>The other tests replay recorded answers; the end-to-end tests (<code>tests/e2e</code>,</p>
+<h1 id="242-run-mardmo-against-a-real-mardi-wikibase-that-ci-starts-for-them">242) run MaRDMO against a real MaRDI Wikibase that CI starts for them</h1>
+<p>(<code>.github/workflows/e2e-local-wikibase.yml</code>).  The action
+<code>.github/actions/local-wikibase</code> starts the Wikibase stack of MaRDI's
+<code>portal-compose</code> (its dev setup, at a pinned commit, public images only) and
+makes it ready with <code>tools/local_wikibase/bootstrap.py</code>:</p>
+<ul>
+<li>the search indices, with a higher field limit than MaRDI's 5000, which a
+  new index exceeds;</li>
+<li>an owner-only OAuth 2 consumer with <code>client_credentials</code> and its token,
+  so the tests edit as the export does, without the browser;</li>
+<li>MaRDMO's vocabulary, created from <code>tests/data/local_wikibase/vocabulary.json</code>
+  (labels, descriptions, datatypes as on the MaRDI Portal); the local IDs as
+  <code>items_local.json</code> and <code>properties_local.json</code>;</li>
+<li>a job runner, which keeps the search index up to date;</li>
+<li>the query service's prefixes for the local concept URI, so MaRDMO's
+  queries with bare <code>wd:</code> and <code>wdt:</code> work.</li>
+</ul>
+<p><code>tests/settings_e2e.py</code> points MaRDMO to the local Wikibase: its API, query
+service, TeX check and vocabulary.  New items are found by the search and the
+query service after a few seconds, so the tests wait for them (<code>eventually</code>).</p>
+<ul>
+<li><code>test_local_wikibase.py</code>: a publication created as the export creates
+  items, found by its DOI, label and class.</li>
+<li><code>test_round_trip.py</code>: each synthetic documentation exported to the local
+  Wikibase as the export does it (<code>export.pipeline.run</code>, then
+  <code>export.upload.Upload.run</code> with the token, which writes the new IDs into
+  the project), then exported again: nothing may be created and every
+  statement must be there.  Then its main items (models, algorithms,
+  workflows) are selected again in a new project, as in the interview: MaRDMO
+  fills in their pages from the local Wikibase, and exporting that project
+  posts nothing either, so what the fill-in writes is what the export finds
+  on the portal.  Then a user's additions are made to that project
+  (<code>tests/e2e/additions.py</code>: new items, relations between existing ones, an
+  alias, a publication selected by its DOI), and the export must post
+  exactly them, compared by name (labels, MaRDMO's property names); exported
+  again, and selected again once more, nothing.  New items' markers are left
+  out of the comparison: the round trip checks them.  Between the first export
+  and the second, someone else edits the first main item
+  (<code>tests/e2e/foreign.py</code>: a statement of a property MaRDMO does not know,
+  with a qualifier and a reference; a German label and description; an
+  alias; on a model a <em>similar to</em> another model, with a reference); after
+  everything, all of it must be on the Wikibase as they left it.  The documentations'
+  MaRDI Portal items are not on the local
+  Wikibase: the test creates minimal copies of them from what the
+  documentation knows (<code>tests/e2e/portal_copies.py</code>), and the documentations
+  use the items earlier ones created, as the preview's "Use this item" does.</li>
+</ul>
+<p>Only the local Wikibase is asked; Wikidata and the citation services are
+answered from recordings (<code>e2e_&lt;name&gt;.json</code> after those of the other tests;
+the live check sends their requests for real).  Pull requests reach nothing
+but the local Wikibase (<code>--allow-hosts</code>).  A push to a branch named
+<code>feature/e2e-*</code> records the requests not recorded yet (<code>RECORD=missing</code>) and
+hands the recordings over as the artifact <code>e2e-recordings</code>: commit them, and
+the pull request finds them all.</p>
+<p>Every night (02:30 UTC) the workflow tests <code>main</code> and every integration
+branch (<code>X.Y.Z</code>) that changed: whose commit, or the commit of its
+questionnaire branch, has no successful nightly run yet.  A successful run
+leaves an entry in the Actions cache (<code>e2e-nightly-&lt;branch&gt;-&lt;commit&gt;-&lt;questionnaire
+commit&gt;</code>); GitHub removes entries unused for seven days, so an unchanged
+branch is tested about once a week.  A branch without the end-to-end tests is
+skipped.  At night Wikidata and the citation services are asked for real
+(<code>RECORD=1</code>), so a change of their answers shows; the new recordings come as
+the artifact <code>e2e-recordings-&lt;branch&gt;</code>.  A schedule runs from the workflow
+file of the default branch only, so the nightly run starts once the workflow
+is on <code>main</code>; a push to the branch <code>feature/e2e-nightly</code> runs as the nightly
+run does, to try it.  The nightly run also exports the
+<code>synthetic_large_*</code> documentations (<code>MARDMO_E2E_LARGE</code>), as does a push to a
+branch named <code>feature/e2e-large*</code>.</p>
+<p>When MaRDMO's vocabulary changes (<code>MaRDMO/data/properties.json</code>,
+<code>items.json</code>), make the snapshot again (read-only, about six requests to
+the portal); <code>tests/static/test_local_wikibase.py</code> fails until then:</p>
+<pre><code class="language-bash">python -m tools.local_wikibase.snapshot
+</code></pre>
+<p>The workflow runs for pull requests to <code>main</code> and the integration branch, as
+<code>tests.yml</code>, and by hand ("Run workflow", from the default branch).  The tests are
+skipped without <code>MARDMO_E2E=1</code>; to run them against a Wikibase of your own
+(started as the action does):</p>
+<pre><code class="language-bash">MARDMO_E2E=1 MARDMO_E2E_OUT=&lt;dir&gt; pytest tests/e2e --ds=tests.settings_e2e --allow-hosts=127.0.0.1,::1
+</code></pre>
+<h2 id="browser-tests-pages-in-a-real-browser">Browser tests: pages in a real browser</h2>
+<p><code>tests/browser</code> opens MaRDMO's pages in Chromium (Playwright): what only a
+browser shows, i.e. what CSS and JavaScript do.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_dropdown.py</code></td>
+<td>a dropdown of RDMO's interview: source badge, label and description in the open list, not the plain text (fails if RDMO stops rendering an option's help as HTML); the stored answer with its source tag, and the same layout in the filled field (#226: a project item with <code>()</code>, an open bracket in a label, no layout without tag)</td>
+</tr>
+<tr>
+<td><code>test_duplicates.py</code></td>
+<td>the preview's box "Before you export": the items already on the MaRDI Portal, the decision ("Use this item", "Redefine", the <strong>i</strong>), "Apply"</td>
+</tr>
+<tr>
+<td><code>test_fill_indicator.py</code></td>
+<td>the spinner over the interview while MaRDMO fills in a selected portal or Wikidata item (<code>fill-indicator.js</code>): shown for a slow fill-in until the page is reloaded, not for a quick save or a new item</td>
+</tr>
+<tr>
+<td><code>test_formulas.py</code></td>
+<td>formulas in the preview rendered by MathJax; one it cannot render shown as TeX</td>
+</tr>
+<tr>
+<td><code>test_hints.py</code></td>
+<td>the preview's hints for portal items (#167): blue, not a warning, the export stays possible</td>
+</tr>
+<tr>
+<td><code>test_math_preview.py</code></td>
+<td>the formula and symbol questions of RDMO's interview: the TeX typed rendered below the field (also with a TeX extension MathJax loads on demand), the portal's verdict (answered by the browser): its message, the checker's form for a shorthand such as <code>\R</code>, nothing without a verdict; MathJax's message for TeX it cannot render; no error while typing, the error after a pause or on leaving the field, no request per key; nothing for other questions</td>
+</tr>
+<tr>
+<td><code>test_progress.py</code></td>
+<td>the progress page following an upload (<code>progress.js</code>, also in German, errors as text), an upload that stopped partway (its reason, then the result page with what was created), one without result page, a failing status request; the result page and its graph (cytoscape: nodes, filters, fullscreen), someone else's job</td>
+</tr>
+<tr>
+<td><code>test_tabs.py</code></td>
+<td>new and copied tabs made at once with MaRDMO's name, without RDMO's form (<code>tabs.js</code>), also when RDMO empties the form or ignores a submit; the interview shown again when RDMO opens no form, the form shown when RDMO keeps it open</td>
+</tr>
+</tbody>
+</table>
+<p>The pages come from a live server on the test database; the portal and the
+upload are faked (the progress tests write what the upload's thread writes).
+RDMO's interview sends several requests at once, which would share the
+test's database connection in parallel threads: interview tests use
+<code>interview_as</code>, whose server (<code>OneRequestAtATime</code>) answers one request after
+another and closes each connection.
+Locally they are opt-in:</p>
+<pre><code class="language-bash">pip install -e &quot;.[test,browser]&quot; &amp;&amp; playwright install chromium
+BROWSER=1 pytest tests/browser --allow-hosts=127.0.0.1,::1,localhost
+</code></pre>
+<p><code>--allow-hosts</code> lets the tests reach the local test server, nothing else.
+<code>SCREENSHOTS=&lt;folder&gt;</code> saves pictures of what the tests look at.  In CI they
+run for every pull request and release (see <a href="#what-runs-in-ci">What runs in CI</a>),
+and the pictures are uploaded as the artifact <em>screenshots</em> of the run, to
+look at the pages of a pull request without running it.  The result graph
+is reachable for the tests as <code>window.mardmoGraph</code>.</p>
+<h2 id="add-a-documentation-as-a-test-project">Add a documentation as a test project</h2>
+<p>An RDMO project export (XML) of a documentation made with MaRDMO becomes a
+golden test.  Add one when it covers something the others do not (another
+catalog, other kinds of formulas, conditions or relations); similar projects
+add test time and data, but no coverage.</p>
+<ol>
+<li>Copy the XML to <code>tests/data/projects/&lt;name&gt;.xml</code>.  A documentation made with
+   a MaRDMO before 0.8.0 has <code>not found</code> as the ID of its new items: convert its
+   copy to item IDs first (relations then name the ID of their item's page):
+   <code>PYTHONPATH=. python dev-tests/convert_old_project.py ../MaRDMO-Questionnaire/catalog tests/data/projects/&lt;name&gt;.xml</code>.</li>
+<li>Record its export requests and write its golden file:
+   <code>RECORD=1 GOLDEN=1 QUESTIONNAIRE=../MaRDMO-Questionnaire/catalog pytest --force-enable-socket tests/db/test_export.py -k &lt;name&gt;</code></li>
+<li>Review <code>tests/data/golden/&lt;name&gt;.json</code>: the check messages should be empty
+   and the new items and statements as documented.</li>
+<li>Commit the XML, <code>tests/data/recorded/export_&lt;name&gt;.json</code> and the golden file.</li>
+</ol>
+<p>The copy is frozen: a later change of the documentation reaches the test only
+when the XML is copied again and the golden file written again.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

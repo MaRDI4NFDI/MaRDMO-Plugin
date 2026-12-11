@@ -1,0 +1,2345 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../providers/">
+      
+      
+        <link rel="next" href="../publication/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Handlers - MaRDMO Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#handlers" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MaRDMO Documentation" class="md-header__button md-logo" aria-label="MaRDMO Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MaRDMO Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Handlers
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MaRDMO Documentation" class="md-nav__button md-logo" aria-label="MaRDMO Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MaRDMO Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vocabulary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vocabulary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using MaRDMO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Using MaRDMO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/items/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documenting Items
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handlers
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Handlers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#signal-wiring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signal Wiring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-not-django-signals-for-the-cascade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Not Django Signals for the Cascade?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#handler-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handler Flow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Handler Flow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#names-of-the-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names of the pages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#portal-twins-and-wikidata-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Portal twins and Wikidata items
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-gets-a-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What gets a page
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#split-queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Split Queries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wikidatas-query-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wikidata's Query Service
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#database-writes-and-network-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Writes and Network Requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pre-save-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-Save Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../publication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Item IDs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../curation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curating Portal Items
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    How to
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RDMO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RDMO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-attribute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Attribute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-condition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Condition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-option/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Option
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-optionset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Optionset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-question/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Question
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-questionset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Question Set
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/rdmo/add-section/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create a New Section
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaRDMO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MaRDMO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/contribute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/data-property/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add a Data Property
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/register-question/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add a Question
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/extend-export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extend the Export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/validate-field/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validate a New Field
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run and Update the Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/translate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translate MaRDMO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/mardmo/release/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make a Release
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/mardmo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entry Points
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Catalogs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Export
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/payload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Components
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/publication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Question Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#signal-wiring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signal Wiring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-not-django-signals-for-the-cascade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Not Django Signals for the Cascade?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#handler-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handler Flow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Handler Flow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#names-of-the-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names of the pages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#portal-twins-and-wikidata-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Portal twins and Wikidata items
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-gets-a-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What gets a page
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#split-queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Split Queries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wikidatas-query-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wikidata's Query Service
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#database-writes-and-network-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Writes and Network Requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pre-save-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-Save Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="handlers">Handlers</h1>
+<p>When a user selects an existing item from the MaRDI Portal or Wikidata in a questionnaire field, MaRDMO retrieves and fills in its metadata — labels, descriptions, relations, and linked sub-entities — without any manual copying.  This is the job of the <em>handlers</em>.</p>
+<h2 id="signal-wiring">Signal Wiring</h2>
+<p>RDMO emits <code>value_created</code> or <code>value_updated</code> every time the user saves an answer, and Django's <code>post_delete</code> when a value is removed.  MaRDMO's receivers are in <code>router.py</code>; at startup it builds its maps with <code>builders.py</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Map</th>
+<th>Built by</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HANDLER_MAP</code></td>
+<td><code>build_post_save_handler_set()</code></td>
+<td><code>{catalog name: {attribute URI: handler}}</code>: the handlers each catalog declares, the general relation handler for its relations, and the citation lookup of the publication ID</td>
+</tr>
+<tr>
+<td><code>DELETE_HANDLER_MAP</code></td>
+<td><code>build_post_delete_handler_set()</code></td>
+<td>one entry per catalog: deleting a publication page cleans up its citation values</td>
+</tr>
+<tr>
+<td><code>PRESAVE_VALIDATOR_MAP</code></td>
+<td><code>build_presave_validator_map()</code></td>
+<td>the validators of <a href="#pre-save-validation">Pre-Save Validation</a></td>
+</tr>
+</tbody>
+</table>
+<p>Besides the maps, the router applies three rules to every value itself:</p>
+<ul>
+<li>a saved name or description is shown in the relations that point to its item (<code>sync_text</code>);</li>
+<li>a tab is the item: when its ID changes, the links to it follow (<code>follow_tab</code>, see <a href="../ids/">Item IDs</a>);</li>
+<li>a deleted page takes the answers that refer to its item along (<code>remove_references</code>).</li>
+</ul>
+<h2 id="why-not-django-signals-for-the-cascade">Why Not Django Signals for the Cascade?</h2>
+<p><code>value_editor()</code> — the helper that writes answers back into the project — saves values directly to the database.  If these writes triggered the handlers, every programmatic fill would re-activate them, creating runaway cascades.</p>
+<p>More critically, during an RDMO project import all values are written to the database in bulk while Django signals are already active.  Using signals for the fill cascade would make handlers fire out of order against a partially-loaded project.  MaRDMO therefore uses <strong>direct function calls</strong> for all handler-to-handler cascading, so that fills only happen in response to genuine user interactions.</p>
+<h2 id="handler-flow">Handler Flow</h2>
+<p>The sequence when a user picks a <em>Mathematical Model</em> from the portal:</p>
+<ol>
+<li>RDMO emits <code>value_created</code> / <code>value_updated</code> for the model ID field.</li>
+<li>The router dispatches to <code>Information.model(instance)</code>.</li>
+<li><code>model()</code> calls <code>_entry()</code>, which collects the selected QID and calls <code>_fill_model_batch()</code>.</li>
+<li><code>_fetch_by_source()</code> sends a SPARQL query (to the MaRDI Portal, and optionally Wikidata) for the model's metadata; the large MaRDI queries run in parts (see <a href="#split-queries">Split Queries</a>).</li>
+<li><code>_fill_model_batch()</code> writes labels, descriptions, aliases, properties, and relations into the questionnaire pages via <code>value_editor()</code>.</li>
+<li>For each related sub-entity type (Research Problems, Mathematical Formulations, Computational Tasks, …), <code>_fill_model_batch()</code> calls <code>_hydrate_relatants()</code>, which calls the matching <code>_fill_*_batch()</code> method <strong>directly</strong> — no signal is emitted.</li>
+<li>Each <code>_fill_*_batch()</code> call fetches <strong>all</strong> entities of its type in one query: ten formulas of a model are one query, not ten.  The fill-in goes <strong>level by level</strong> (<code>components.fill.base.level_batch</code>): while a batch method fills its items, the pages of their relatives are made, but their batches are only collected, one per kind, and sent after the last item, at most 50 items each.  The tabs of a section get their numbers in this order, the items of a level before the items they lead to.</li>
+<li>A <code>visited</code> set is passed through the entire call tree, so entities that refer to each other do not loop.</li>
+</ol>
+<p>So the number of queries grows with the number of entity types and levels, not with the number of entities.</p>
+<h3 id="names-of-the-pages">Names of the pages</h3>
+<p>Every page gets its name and description once, right after the batch query of its item (<code>components.fill.base.name_pages</code>): the item's own label and description from the query, in English, else "mul".  Every batch query selects them as <code>?item_label</code> and <code>?item_description</code> (a split portal query in its first part), and <code>QueryBatch.from_query_batch</code> hands them to the instance.  A new batch query therefore selects both, and its batch method calls <code>name_pages()</code> right after <code>_fetch_by_source()</code>.</p>
+<p>Where the query has no name for the item, has no row for it or fails, the page gets the item's fallback: the label and description of the related item that leads to it, or the parts of the selected text.  So the item tuples of the batch methods are <code>(fallback, external_id, set_index)</code>, with the fallback <code>(label, description)</code>.  Publications are named after their citation query.</p>
+<p>Labels and descriptions of related items, authors and journals fall back to "mul" as well, as Wikidata gives many names, of people especially, only in "mul": every lookup is <code>COALESCE(?en, ?mul, "No Label Provided!")</code>, and <code>wbgetentities</code> asks with <code>languagefallback</code>.  Only aliases, the portal's class labels and the units of a data set's size stay English, because MaRDMO compares them with its own English ones (<code>tests/unit/test_mul_labels.py</code> checks every query).  The placeholders are never taken for a name (<code>core.values.provided</code>): an author or journal without description gets the one MaRDMO makes, and a Wikidata item without a name is a problem of the export.</p>
+<h3 id="portal-twins-and-wikidata-items">Portal twins and Wikidata items</h3>
+<p>Hydration ends at Wikidata relatants.  Each <code>_fill_*_batch</code> first calls <code>components.fill.base.use_portal_twins()</code> on the fetched data: a Wikidata relatant whose twin on the MaRDI Portal (same Wikidata QID, P12) fits becomes the portal item, with the portal's label and description — for relations with a page (dependencies, quantities, formulas, …) and without one (programming languages, CPUs, research fields of process steps, the models and tasks of a workflow).  So the preview shows no Wikidata duplicate of a portal item.</p>
+<ul>
+<li>The attributes, and the sections whose markers a twin must fit, are the <code>TWINS</code> tables (<code>model.handlers</code>, <code>workflow.handlers</code>, <code>ALGORITHM_TWINS</code> and <code>SOFTWARE_TWINS</code> in <code>components.fill.base</code>; <code>twin_fields()</code> turns them into markers).  Qualifier entities are addressed as <code>'uses_algorithm.qualifier'</code>.</li>
+<li>A twin fits by the rule of the preview's "Use this item" (<code>markers.contradictions</code>): one with classes MaRDMO does not know fits as well, as an unknown class contradicts nothing.</li>
+<li>One lookup per batch (<code>_twin_lookup()</code>, cached by <code>sources.portal.find_portal_items</code>); a failed lookup keeps the Wikidata items, and the preview then lists those on the portal.  A Wikidata item already on a page (<code>visited</code>) keeps its ID.</li>
+<li>Publications have their own rule (<code>publication_twins()</code>): the twin with the Wikidata QID that is a publication, else the portal publication with the Wikidata item's DOI (<code>sources.portal.portal_publications_by_doi</code>).  Without DOI, or not on the portal, a Wikidata publication stays one.</li>
+</ul>
+<p><code>_hydrate_relatants</code> and <code>_hydrate_qualifier_entities</code> then give every new page the name and description of its relatant and fill portal items only: a Wikidata page is not filled, so no chain of Wikidata items follows.  A Wikidata item the user selects is filled completely (<code>_fill</code>); its relatants follow the rule above.</p>
+<h3 id="what-gets-a-page">What gets a page</h3>
+<p>Every related item that has a section of its own gets its page, as when the user selects it in the interview: research problems, formulas, tasks, quantities, assumptions (<code>_hydrate_qualifier_entities</code>), algorithms, software and its dependencies, benchmarks, process steps, data sets, and the software and hardware of an algorithm in a process step.  Items without a section stay answers of the relation: programming languages, CPU models, methods with their instruments, and in the workflow catalog the models and tasks of a workflow.</p>
+<p>The <strong>model basics catalog</strong> shares the questions of the model catalog (<code>questions.json</code>) but has no quantities, academic disciplines and formula notation.  Its hydration uses the basics queries (<code>_sparql_file</code>) and fetches no formula data (<code>_fill_formulation_batch</code>).  The export reads only answers to the catalog's own questions (<code>core.config.catalog_questions()</code>; the citation data of publications is kept).</p>
+<h2 id="split-queries">Split Queries</h2>
+<p>The MaRDI Portal answers queries with many <code>OPTIONAL</code> blocks slowly: the cost grows faster than the number of blocks, and blocks with several values each (aliases, relations, publications) multiply each other's rows before they are grouped.  The MaRDI queries for models, formulations, tasks and quantities (and their basics variants) therefore exist only as parts, in <code>model/queries/split/</code> (<code>task_mardi_1.sparql</code>, <code>task_mardi_2.sparql</code>, …), each with about four blocks.  The handlers still name the query by its path (<code>model/queries/task_mardi.sparql</code>), and <code>_fetch_by_source()</code> runs its parts instead; every other query, including all Wikidata queries, is a single file.</p>
+<p><code>query_sparql_parts()</code> runs the parts and merges their rows:</p>
+<ul>
+<li>the first part contains the required patterns and decides which items exist and how many rows each has; it runs first, and if it finds nothing, the other parts are not run;</li>
+<li>every further part returns one row per item with its own columns, which are added to that item's rows; they do not depend on each other and run at the same time, at most <code>MaRDMO.sources.sparql.PARTS_IN_PARALLEL</code> (4) at once;</li>
+<li>if any part fails, no item of the batch is filled.</li>
+</ul>
+<p>The merged rows have the shape of a single query's rows, so the parsing in <code>model/entities.py</code> does not depend on the split.  Which part requests which column, and the rules for changing the parts, are in the <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/blob/main/MaRDMO/model/queries/split/README.md">README of the split queries</a>.</p>
+<h2 id="wikidatas-query-service">Wikidata's Query Service</h2>
+<p>MaRDMO queries Wikidata's query service in its QLever version (WDQS v2, <code>MaRDMO.core.constants.WIKIDATA</code>): <code>query-next.wikidata.org</code> for the main graph and <code>query-scholarly-next.wikidata.org</code> for the scholarly articles, which Wikidata keeps in a graph of their own.  A query of the main graph reaches them by federation, <code>SERVICE &lt;https://query-scholarly-next.wikidata.org/sparql&gt;</code> (the service allows only this exact address).  When Wikidata moves v2 to <code>query.wikidata.org</code>, only the constants change.</p>
+<p>The queries are plain SPARQL 1.1:</p>
+<ul>
+<li><strong>Labels and descriptions</strong> are read with <code>rdfs:label</code> and <code>schema:description</code> in English, else <code>mul</code>; Wikidata's label service is not used.</li>
+<li><strong>No query hints</strong> (<code>hint:Prior …</code>): v2 ignores them.</li>
+<li><strong>Numbers</strong> may come as <code>"6.0"</code>: counts are read as whole numbers (<code>MaRDMO.workflow.entities.Cpu</code>).</li>
+</ul>
+<p>Unauthenticated, the service takes about 4 queries per second and 240 per minute per IP address or user agent, with a timeout of 60 seconds; a MaRDMO request sends at most three Wikidata queries at once.</p>
+<h2 id="database-writes-and-network-requests">Database Writes and Network Requests</h2>
+<p>Selecting a large item writes hundreds of values.  The router therefore runs every handler inside <code>writes.batched_writes()</code>:</p>
+<ul>
+<li>On PostgreSQL and MySQL, the writes of <code>value_editor()</code> are collected in one transaction, which is committed before every request to an external service and at the end.  The database is never locked while MaRDMO waits for the network.  If a handler fails, only the writes since the last commit are rolled back.</li>
+<li>On SQLite, every value is committed on its own.  SQLite locks the whole database, and a longer transaction that reads before it writes fails with <em>database is locked</em> when another user saves at the same time.</li>
+<li>Attributes looked up by URI are remembered until the handler finishes.</li>
+</ul>
+<p>All requests to external services go through <code>sources.http.http_session()</code>, which commits the pending writes and reuses one HTTP session per thread.</p>
+<p>A handler runs inside the request that saves the answer, so a struggling portal must not hold it for minutes:</p>
+<ul>
+<li>A SPARQL query is given up after 30 seconds and retried once on a timeout, a connection error, or the answers 429, 502, 503 and 504, after the portal's <code>Retry-After</code> (at most 10 seconds) or 2 seconds.  If it fails again, the items of that query are not filled and the failure is logged.</li>
+<li><code>wbgetentities</code> (<code>sources.wikibase.get_entities</code>, resilient mode) retries with backoff, caps every wait (including <code>Retry-After</code>) at 20 seconds and stops after 45 seconds per batch.  A chunk that keeps timing out is bisected to isolate one unresponsive item, and after three dead chunks in a row the portal is skipped for two minutes (circuit breaker); what resolved is filled in.</li>
+<li>The same rule (<code>sources.http.request_with_retry()</code>) retries the portal's TeX check once; the checks before an export retry twice (see <a href="../export/">Export</a>).</li>
+</ul>
+<p>A new publication, selected by its identifier, is saved at once: its handler (<code>publication.handlers.new_publication</code>) stores the identifier as the page's hidden reference (an arXiv ID with its DOI) and starts the citation lookup in a background thread once the answer is committed (<code>transaction.on_commit</code>), so the interview does not wait for the citation services.  The thread (<code>lookup_publication</code>) writes the citation and the identifiers its sources know into the page's hidden answers only if the page still has this publication and identifier, logs a failure, and closes its database connection.  What it does not find, the preview looks up again (<code>PublicationRetriever.get_information</code>).</p>
+<p>RDMO copies a tab without signals, so a handler never sees the copy.  The router acts when the copy request has finished (<code>request_finished</code>, by the request path it remembers): copies of own items get IDs of their own (see <a href="../ids/">Item IDs</a>).</p>
+<p>The portal returns the values of a list column (relations, aliases, publications, …) in no fixed order.  <code>values.split_value()</code> sorts them, relatants by ID, so adding the same item twice fills the same pages in the same order.</p>
+<h2 id="pre-save-validation">Pre-Save Validation</h2>
+<p>Before an answer is written to the database, the <code>pre_save</code> receiver looks up its attribute URI in <code>PRESAVE_VALIDATOR_MAP</code> and calls the matching validator.  A validator raises <code>rest_framework.exceptions.ValidationError</code> to reject the value; RDMO then shows the message below the question.</p>
+<p>Only answers saved through the interview are validated.  Writes made by the handlers run inside <code>writes.internal_write()</code> and skip these validators, so importing an item never fails because of a pre-save rule; imported data is checked before the export instead.  The rules, where they apply, and their exceptions are in <a href="../validation/">Validation</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
