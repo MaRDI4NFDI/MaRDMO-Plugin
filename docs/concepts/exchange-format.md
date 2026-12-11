@@ -105,10 +105,22 @@ documents of this format:
 | `check(document)` | What the preview finds: problems, hints and duplicates, each with the item's ID and number in the document |
 | `check_tex(latex)` | The TeX check of a formula |
 | `read`, `write`, `schema` | A project as a document, a document into a project (with the fill-in), the JSON Schema |
+| `score(extraction, truth)` | How well a document matches a ground truth: items, facts, symbols, texts and reuse of portal items |
 
 `item`, `publication` and `check` run what the interview and the
 preview run on a temporary project of the catalog. The project is
 deleted when they return.
+
+## Benchmark
+
+`score` compares an extraction with a ground truth of the same catalog,
+for example a documentation of `tests/data/projects`. Items are matched
+per section: the same portal item, the same identifier, the same formula
+or a similar name. Their facts (options, references, relation rows with
+type and assumptions) and their symbols are counted with precision,
+recall and F1; texts are compared by similarity. The symbols are
+compared after the rule "a symbol is entered once" on both sides, so an
+extraction that enters a symbol once loses nothing.
 
 ## Round Trip
 
