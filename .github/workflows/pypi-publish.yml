@@ -23,6 +23,8 @@ concurrency:
 jobs:
   check:
     name: Tag and version
+    # Releases only from MaRDI4NFDI, not from forks
+    if: github.repository == 'MaRDI4NFDI/MaRDMO-Plugin'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -63,6 +65,7 @@ jobs:
 
   questionnaire:
     name: Questionnaire releases of the series
+    if: github.repository == 'MaRDI4NFDI/MaRDMO-Plugin'
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.series.outputs.tag }}

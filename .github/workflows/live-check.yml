@@ -21,6 +21,8 @@ permissions:
 jobs:
   live:
     name: MaRDI Portal and Wikidata
+    # Not in forks: they inherit the workflow but must not send these requests
+    if: github.repository == 'MaRDI4NFDI/MaRDMO-Plugin'
     runs-on: ubuntu-latest
     steps:
       - name: Check out MaRDMO

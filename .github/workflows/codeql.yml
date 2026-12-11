@@ -17,6 +17,8 @@ permissions:
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
+    # The weekly run not in forks
+    if: github.event_name != 'schedule' || github.repository == 'MaRDI4NFDI/MaRDMO-Plugin'
     runs-on: ubuntu-latest
     permissions:
       contents: read
