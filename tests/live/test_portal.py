@@ -13,9 +13,11 @@ do not count:
 - the same SPARQL result variables, and the same result of a TeX check.
 
 A recorded error that now succeeds is not a failure but a note: record
-again.  An answer "too many requests" or "unavailable" (RETRY_STATUS) is sent again after the
-service's Retry-After or WAITS; if it stays, the request is not checked but noted.  Only a
-service that answers none of its requests that way fails (test_every_service_answered).  The dropdown searches, which the tests replace, are run live too.
+again.  An answer "too many requests", "unavailable" or a timeout
+(RETRY_STATUS) is sent again after the service's Retry-After or WAITS; if
+it stays, the request is not checked but noted.  Only a service that
+answers none of its requests that way fails (test_every_service_answered).
+The dropdown searches, which the tests replace, are run live too.
 Only reading requests are sent (READ_ONLY)::
 
     LIVE=1 pytest tests/live --force-enable-socket
@@ -41,8 +43,9 @@ pytestmark = pytest.mark.skipif(os.environ.get('LIVE') != '1', reason='live chec
 # Seconds before each request, by host; the SPARQL services limit their rate
 PAUSE = 1
 PAUSES = {'qlever.dev': 10, 'query.portal.mardi4nfdi.de': 2, 'query-next.wikidata.org': 2}
-# Answers sent again after a pause (or the answer's Retry-After, at most MAX_WAIT): WAITS
-RETRY_STATUS = (429, 502, 503, 504)
+# Answers sent again after a pause (or the answer's Retry-After, at most MAX_WAIT): WAITS.
+# 500: Wikidata's answer to a query that ran into its time limit (a broken query gets 400)
+RETRY_STATUS = (429, 500, 502, 503, 504)
 WAITS = (30, 120)
 MAX_WAIT = 300
 # Keys of these maps are data (page IDs of search hits, property IDs of statements)
