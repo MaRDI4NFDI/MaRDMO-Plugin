@@ -47,6 +47,7 @@ from .project.baseline import recording
 from .project.writes import batched_writes
 from .providers import search_options
 from .router import HANDLER_MAP
+from .sources.portal import find_portal_items, portal_labels
 
 __all__ = ['DocumentError', 'check', 'check_tex', 'item', 'publication', 'read', 'schema', 'score', 'search', 'write']
 
@@ -363,12 +364,48 @@ def check_tex(latex):
 
 # Benchmark
 
-def score(extraction, truth):
+def score(extraction, truth, lookup=True):
     '''How well the document *extraction* matches the document *truth* of the same catalog (:func:`MaRDMO.benchmark.score`).
+
+    With *lookup*, the MaRDI Portal is asked (read only) for the portal items
+    of the Wikidata items of both documents (their twins) and for the names
+    of portal items entered only by their ID, so that a Wikidata item and
+    its portal item, or two portal items of the same title (a preprint and
+    its article), are matched.  What was looked up is in the result's
+    ``lookup``: ``{'twins', 'names', 'failed'}``.
 
     Raises:
         ValueError: The documents are of different or unknown catalogs.
     '''
     if extraction.get('catalog') != truth.get('catalog'):
         raise ValueError(f'the extraction is of {extraction.get("catalog")!r}, the truth of {truth.get("catalog")!r}')
-    return score_documents(extraction, truth, _catalog(truth.get('catalog')))
+    twins, names, failed = _known((extraction, truth)) if lookup else ({}, {}, False)
+    result = score_documents(extraction, truth, _catalog(truth.get('catalog')), twins=twins, names=names)
+    result['lookup'] = {'twins': twins, 'names': names, 'failed': failed}
+    return result
+
+
+def _ids(value):
+    '''Every string of *value* (a document's items) that is the ID of a portal or Wikidata item.'''
+    if isinstance(value, str):
+        return {value} if is_portal_item(value) else set()
+    if isinstance(value, dict):
+        return set().union(*(_ids(single) for single in value.values())) if value else set()
+    if isinstance(value, list):
+        return set().union(*(_ids(single) for single in value)) if value else set()
+    return set()
+
+
+def _known(documents):
+    '''``(twins, names, failed)`` of the items of *documents* (:func:`score`); *failed* if a lookup failed.'''
+    wikidata = sorted(identifier for identifier in _ids([document.get('items', []) for document in documents])
+                      if identifier.startswith('wikidata:'))
+    found = find_portal_items(wikidata_qids=wikidata) if wikidata else None
+    twins = {f'wikidata:{qid}': f'mardi:{twin}' for qid, twin in (found.by_wikidata if found else {}).items() if twin}
+    bare = sorted({twins.get(item.get('id'), item.get('id')) for document in documents
+                   for item in document.get('items', [])
+                   if not (item.get('answers') or {}).get('Name')
+                   and twins.get(item.get('id'), item.get('id') or '').startswith('mardi:')})
+    labels = portal_labels([identifier.split(':', 1)[1] for identifier in bare]) if bare else {}
+    names = {f'mardi:{qid}': label for qid, (label, _) in (labels or {}).items() if label}
+    return twins, names, bool(found and found.wikidata_failed) or labels is None

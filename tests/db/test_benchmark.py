@@ -11,11 +11,26 @@ import json
 import pytest
 
 from MaRDMO import services
-from MaRDMO.benchmark import counts, formula_similarity, similarity
+from MaRDMO.benchmark import counts, formula_similarity, lines, similarity
 from MaRDMO.core.ids import is_user_id
 from MaRDMO.model.symbols import canonical
+from MaRDMO.sources.portal import PortalItems
 from tests.db.test_export import imported
 from tests.db.test_symbols_once import DOCUMENTATIONS
+
+
+LOOK_UP = services._known  # before the fixture below replaces it
+
+
+@pytest.fixture(autouse=True)
+def offline(monkeypatch):
+    '''No portal: no twins, no names (tests that want some set them, :func:`known`).'''
+    monkeypatch.setattr('MaRDMO.services._known', lambda documents: ({}, {}, False))
+
+
+def known(monkeypatch, twins=None, names=None):
+    '''The portal answers *twins* and *names* to :func:`MaRDMO.services.score`.'''
+    monkeypatch.setattr('MaRDMO.services._known', lambda documents: (twins or {}, names or {}, False))
 
 
 @pytest.fixture
@@ -183,3 +198,156 @@ def test_no_symbol_match_without_a_matched_formula(truth):
     extraction['items'] = [item for item in extraction['items'] if not stands_for({'items': [item]}, 'my quantity')]
     result = services.score(extraction, document)
     assert identifier in result['missing'] and 'my quantity' in result['extra']
+
+
+# The rules of the hand judgment (2026-12-12)
+
+def test_a_wikidata_item_is_its_portal_twin(truth, monkeypatch):
+    document = truth('white_2006')
+    extraction = json.loads(json.dumps(document).replace('"mardi:Q6673795"', '"wikidata:Q1"'))
+    known(monkeypatch, twins={'wikidata:Q1': 'mardi:Q6673795'})
+    result = services.score(extraction, document)
+    assert next(match for match in result['matches'] if match['truth'] == 'mardi:Q6673795')['by'] == 'twin'
+    assert perfect(result) and result['reuse']['reused'] == result['reuse']['portal']
+
+
+def test_an_item_entered_by_its_id_has_its_name_from_the_portal(truth, monkeypatch):
+    document = truth('mendez_2022')
+    publication = next(item for item in document['items'] if item['section'] == 'Publication')
+    extraction = copy.deepcopy(document)
+    for item in extraction['items']:
+        if item['id'] == publication['id']:
+            item['id'], item['answers'] = 'mardi:Q1', {}   # the preprint of the article, by its ID only
+    extraction = json.loads(json.dumps(extraction).replace(json.dumps(publication['id']), '"mardi:Q1"'))
+    known(monkeypatch, names={'mardi:Q1': publication['answers']['Name']})
+    result = services.score(extraction, document)
+    assert next(match for match in result['matches'] if match['truth'] == publication['id'])['by'] == 'name'
+    assert result['items']['total']['f1'] == 1.0
+
+
+def optional(result):
+    return {match['truth'] for match in result['matches'] if match['optional']}
+
+
+@pytest.mark.parametrize('name', ['mendez_2022', 'tsoularis_2001'])
+def test_optional_items_count_for_nothing(truth, name):
+    document = truth(name)
+    left_out = optional(services.score(document, document))
+    assert left_out, 'the documentation has optional items'
+    extraction = {**document, 'items': [item for item in document['items'] if item['id'] not in left_out]}
+    result = services.score(extraction, document)
+    assert result['items']['total']['f1'] == 1.0 and result['facts']['total']['f1'] == 1.0
+    assert result['optional'] == {'expected': len(left_out), 'found': 0} and result['missing'] == []
+
+
+def test_a_model_of_another_name_is_matched_by_its_links(truth):
+    document = truth('white_2006')
+    extraction = copy.deepcopy(document)
+    model = next(item for item in extraction['items'] if item['section'] == 'Mathematical Model')
+    model['answers']['Name'], model['id'] = 'xyz', 'my model'
+    extraction = json.loads(json.dumps(extraction).replace(json.dumps(model['id']), '"my model"'))
+    extraction = json.loads(json.dumps(extraction).replace(
+        json.dumps(next(item['id'] for item in document['items'] if item['section'] == 'Mathematical Model')),
+        '"my model"'))
+    result = services.score(extraction, document)
+    assert next(match for match in result['matches'] if match['extraction'] == 'my model')['by'] == 'link'
+    assert result['items']['total']['f1'] == 1.0
+
+
+def formula(item):
+    '''The (first) formula of *item*.'''
+    entry = item['answers']['Formula']
+    return entry[0] if isinstance(entry, list) else entry
+
+
+def test_formulations_written_as_one_are_found_by_their_parts(truth):
+    document = truth('mendez_2022')
+    first, second = (item for item in document['items'] if item['section'] == 'Mathematical Formulation'
+                     and 'initial' in item['answers']['Name'])
+    extraction = copy.deepcopy(document)
+    merged = next(item for item in extraction['items'] if item['id'] == first['id'])
+    merged['answers']['Formula'] = f"{formula(first)}, \\quad {formula(second)}"
+    extraction['items'] = [item for item in extraction['items'] if item['id'] != second['id']]
+    extraction = json.loads(json.dumps(extraction).replace(json.dumps(second['id']), json.dumps(first['id'])))
+    result = services.score(extraction, document)
+    assert next(match for match in result['matches'] if match['truth'] == second['id'])['by'] == 'part'
+    assert result['items']['total']['recall'] == 1.0 and result['items']['total']['precision'] == 1.0
+
+
+def test_a_definition_may_stand_in_a_formulation(truth):
+    document = truth('tsoularis_2001')
+    quantity = next(item for item in document['items'] if item['section'] == 'Quantity'
+                    and item['answers'].get('Formula'))
+    extraction = copy.deepcopy(document)
+    mine = next(item for item in extraction['items'] if item['id'] == quantity['id'])
+    defining = formula(mine)
+    del mine['answers']['Formula']
+    mine.get('blocks', {}).pop('element', None)
+    extraction['items'].append({'id': 'my definition', 'section': 'Mathematical Formulation',
+                                'answers': {'Name': 'definition', 'Formula': defining.replace('\\equiv', '=')}})
+    result = services.score(extraction, document)
+    assert result['neutral']['my definition'] == 'definition'
+    assert result['items']['total']['f1'] == 1.0 and result['symbols']['f1'] == 1.0
+
+
+def test_only_properties_the_truth_has_or_contradicts_count(truth):
+    document = truth('white_2006')
+    extraction = copy.deepcopy(document)
+    model = next(item for item in extraction['items'] if item['section'] == 'Mathematical Model')
+    model['answers']['Properties'] = []
+    # A property of which the truth says nothing, neither it nor its opposite
+    other = next(item for item in extraction['items'] if item is not model and item['answers'].get('Properties')
+                 and not {'is-space-continuous', 'is-space-discrete'} & set(item['answers']['Properties']))
+    other['answers']['Properties'] = [*other['answers']['Properties'], 'is-space-continuous']
+    result = services.score(extraction, document)
+    assert 'Properties' not in result['facts']['keys'] or result['facts']['keys']['Properties']['f1'] == 1.0
+    assert result['facts']['total']['f1'] == 1.0
+
+
+def test_relations_of_one_kind_count_where_both_have_them(truth):
+    document = truth('tsoularis_2001')
+    extraction = copy.deepcopy(document)
+    for item in extraction['items']:
+        item.get('blocks', {}).pop('model-to-model', None)
+    extraction['items'].append(copy.deepcopy(next(item for item in extraction['items']
+                                                  if item['section'] == 'Mathematical Model')))
+    result = services.score(extraction, document)
+    assert result['facts']['total']['f1'] == 1.0
+
+
+def test_a_portal_item_for_an_own_item_of_the_truth_is_doubtful(truth):
+    document = truth('white_2006')
+    extraction, identifier = renamed_quantity(document)
+    extraction = json.loads(json.dumps(extraction).replace('"my quantity"', '"mardi:Q1"'))
+    result = services.score(extraction, document)
+    assert result['reuse']['doubtful'] == [{'truth': identifier, 'extraction': 'mardi:Q1', 'by': 'symbol'}]
+
+
+def test_short_lines_of_formulas():
+    assert lines(r'\begin{align} a &= b \\ c &= d \end{align}') == ['a = b', 'c = d']
+    assert lines(r'T(0) = T_0, \quad C(0) = C_0') == ['T(0) = T_0', 'C(0) = C_0']
+    assert lines(r'\beta(t) \equiv \begin{cases} a, & t < 1 \\ b, & t \geq 1 \end{cases}') == [
+        r'\beta(t) = \begin{cases} a, t < 1 \\ b, t \geq 1 \end{cases}']
+
+
+def test_the_portal_is_asked_for_twins_and_names(monkeypatch):
+    asked = {}
+
+    def find(wikidata_qids=()):
+        asked['twins'] = list(wikidata_qids)
+        return PortalItems(by_wikidata={'Q1': 'Q78652', 'Q2': None})
+
+    def labels(qids):
+        asked['names'] = sorted(qids)
+        return {'Q78652': ('climatology', 'study of climate'), 'Q5': ('A paper', '')}
+
+    monkeypatch.setattr('MaRDMO.services.find_portal_items', find)
+    monkeypatch.setattr('MaRDMO.services.portal_labels', labels)
+    documents = ({'items': [{'id': 'wikidata:Q1', 'section': 'Research Field'},
+                            {'id': 'mardi:Q5', 'section': 'Publication', 'answers': {}}]},
+                 {'items': [{'id': 'wikidata:Q2', 'section': 'Research Field', 'answers': {'Name': 'x'}},
+                            {'id': 'user:a', 'section': 'Task', 'blocks': {'b': [{'r': 'wikidata:Q3'}]}}]})
+    twins, names, failed = LOOK_UP(documents)
+    assert asked == {'twins': ['wikidata:Q1', 'wikidata:Q2', 'wikidata:Q3'], 'names': ['Q5', 'Q78652']}
+    assert twins == {'wikidata:Q1': 'mardi:Q78652'} and not failed
+    assert names == {'mardi:Q78652': 'climatology', 'mardi:Q5': 'A paper'}
