@@ -151,6 +151,11 @@ def clean_doi(text):
     return doi
 
 
+def is_arxiv_link(text):
+    '''Whether *text* is a link to an arXiv record (``https://arxiv.org/abs/…``, ``…/pdf/…``), at its start.'''
+    return bool(_ARXIV_LINK_RE.match((text or '').strip()))
+
+
 def clean_arxiv_id(text):
     '''The arXiv ID in *text*, as the MaRDI Portal has it: without link, ``arXiv:``, version and subject class.
 

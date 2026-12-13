@@ -4,6 +4,8 @@ Only "not reachable" asks to try again; a check that fails on a formula
 (e.g. HTTP 500 for valid TeX, which the portal saves and renders) lets the
 formula pass as not verified, as trying again would not help.
 '''
+import time
+
 import pytest
 import requests
 
@@ -163,3 +165,15 @@ def test_a_verdict_belongs_to_its_check(portal, settings):
     tex_check.check_formulas(['x'])
     # Another check is asked again: its verdict is its own
     assert sent == ['x', 'x']
+
+
+def test_unsupported_environments_are_named():
+    assert 'multline' in tex_check.environment_hint(r'\begin{multline} a \end{multline}')
+    assert tex_check.environment_hint(r'\begin{cases} a \end{cases}') is None
+
+
+def test_many_unclosed_environments_are_read_in_linear_time():
+    '''CodeQL py/polynomial-redos: "\\begin{" many times without "}" (some ms; quadratic, minutes).'''
+    started = time.perf_counter()
+    assert tex_check.environment_hint('\\begin{' * 100_000) is None
+    assert time.perf_counter() - started < 2
