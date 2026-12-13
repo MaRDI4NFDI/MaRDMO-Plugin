@@ -32,7 +32,7 @@ from .components.publication.handlers import look_up_citation
 from .components.publication.worker import typed_identifiers, write_identifiers
 from .components.tex_check import check_formula
 from .core.catalogs import catalog_of, catalogs
-from .core.ids import NOT_FOUND, is_portal_item, publication_identifier
+from .core.ids import NOT_FOUND, is_portal_item, new_publication, publication_identifier
 from .core.searches import PROVIDERS
 from .core.values import extract_parts
 from .exchange.document import (
@@ -164,13 +164,39 @@ def _fill(project, document):
                 handler(value)
 
 
+def _publications(project, document, fill):
+    '''Give the new publications of *document* (written into *project*) their identifiers; with *fill* their citation.
+
+    A publication of the document with the ID ``new:<scheme>:…`` (as
+    :func:`search` offers it) is a new one: its identifier becomes its
+    reference (an arXiv ID with its DOI), as when it is selected in the
+    interview, unless the document gives references of its own.  With
+    *fill*, one without answers gets the citation of the most trusted
+    source that knows it, looked up now (the interview looks it up in the
+    background); none knows it: no citation.  Its relations (blocks) stay.
+    '''
+    pages = [entry for entry in document.get('items', []) if entry.get(SECTION) == PUBLICATION]
+    for page, entry in enumerate(pages):
+        typed = new_publication(entry.get(ID))
+        if not typed:
+            continue
+        answers = entry.get(ANSWERS) or {}
+        with batched_writes():
+            if not answers.get('Reference'):
+                write_identifiers(project, page, typed_identifiers(*typed))
+            if fill and not answers:
+                look_up_citation(project.pk, page, typed)
+
+
 def write(project, document, fill=True):
     '''Write *document* into *project*, an empty project of its catalog, as the interview would have it.
 
-    :func:`~MaRDMO.exchange.document.write_document`; then, with *fill*,
-    every item of the MaRDI Portal or Wikidata without answers is filled
-    in from there, as when it is selected in the interview (its answers,
-    the pages of its related items).
+    :func:`~MaRDMO.exchange.document.write_document`; a new publication
+    (``new:doi:…``) gets its identifier.  Then, with *fill*, every item of
+    the MaRDI Portal or Wikidata without answers is filled in from there, as
+    when it is selected in the interview (its answers, the pages of its
+    related items), and every new publication without answers gets its
+    citation (:func:`_publications`).
 
     Returns:
         ``{ID in the document: ID in the project}`` of the items whose ID changed.
@@ -179,6 +205,7 @@ def write(project, document, fill=True):
         DocumentError: If the document cannot be written.
     '''
     renamed = write_document(project, document)
+    _publications(project, document, fill)
     if fill:
         _fill(project, document)
     return renamed
@@ -239,12 +266,8 @@ def publication(identifier, catalog='mardmo-model-catalog'):
     if is_portal_item(first):
         return {'document': item(catalog, PUBLICATION, first), 'failed': found['failed']}
     with _scratch(catalog) as project:
-        renamed = write(project, {'format': FORMAT, 'catalog': catalog,
-                                  'items': [{ID: first, SECTION: PUBLICATION}]}, fill=False)
+        renamed = write(project, {'format': FORMAT, 'catalog': catalog, 'items': [{ID: first, SECTION: PUBLICATION}]})
         own = renamed[first]
-        with batched_writes():
-            write_identifiers(project, 0, typed_identifiers(*typed))
-            look_up_citation(project.pk, 0, typed)
         document = read_document(project)
     for entry in document['items']:
         if entry[ID] == own:

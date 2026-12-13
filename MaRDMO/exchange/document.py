@@ -18,7 +18,7 @@ from rdmo.options.models import Option
 from rdmo.projects.models import Value
 
 from ..core.catalogs import catalog_of
-from ..core.ids import is_item_id, item_text, new_user_id
+from ..core.ids import is_item_id, item_text, new_publication, new_user_id
 from ..core.tabs import tab_name
 from .layout import layout
 
@@ -246,7 +246,9 @@ def write_document(project, document):
     which fill in items from the portal, do not run.  IDs that are no item
     ID (:func:`~MaRDMO.core.ids.is_item_id`), and missing ones, become new
     ``user:`` IDs.  A reference without text gets the text of the item it
-    refers to (:func:`~MaRDMO.core.ids.item_text`).
+    refers to (:func:`~MaRDMO.core.ids.item_text`); a new publication
+    (``new:doi:…``) without name is named by its identifier (``doi:…``), as
+    the interview names it.
 
     Returns:
         ``{ID in the document: ID in the project}`` of the items whose ID changed.
@@ -275,7 +277,8 @@ def write_document(project, document):
     texts = {}
     for item in items:
         answers = item.get(ANSWERS) or {}
-        texts[item.get(ID)] = item_text(answers.get('Name', ''), answers.get('Description', ''), identifier(item))
+        name = answers.get('Name', '') or _identifier_label(item.get(ID))
+        texts[item.get(ID)] = item_text(name, answers.get('Description', ''), identifier(item))
 
     attributes = {a.uri: a for a in Attribute.objects.filter(uri__in=_uris(sections))}
     options = {o.uri: o for o in Option.objects.filter(uri__in=_option_uris(sections))}
@@ -325,6 +328,12 @@ def write_document(project, document):
     with transaction.atomic():
         Value.objects.bulk_create(values)
     return {key: value for key, value in renamed.items() if isinstance(key, str)}
+
+
+def _identifier_label(identifier):
+    '''The label of the new publication *identifier* (``new:doi:10.1/x`` → ``doi:10.1/x``), else ``''``.'''
+    typed = new_publication(identifier)
+    return f'{typed[0]}:{typed[1]}' if typed else ''
 
 
 def _stored(question, entry, renamed, texts):
