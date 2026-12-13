@@ -98,6 +98,19 @@ def _sources(failed):
 
 # Search
 
+def _provider(catalog, uri):
+    '''The key of the search of the ID question *uri* in *catalog* (an RDMO catalog), ``None`` if it has none.
+
+    The question of *catalog*, not another one of the attribute: catalogs
+    share attributes (a research problem's and an algorithmic problem's ID)
+    with other searches.
+    '''
+    questions = [question for question in catalog.questions
+                 if question.attribute is not None and question.attribute.uri == uri]
+    return OptionSet.objects.filter(questions__in=questions, provider_key__in=list(PROVIDERS)) \
+        .order_by('provider_key').values_list('provider_key', flat=True).first()
+
+
 def search(catalog, section, text, project=None):
     '''The options of the dropdown of *section*'s pages for *text*, as the interview offers them.
 
@@ -124,9 +137,7 @@ def search(catalog, section, text, project=None):
         ValueError: An unknown catalog or section.
     '''
     rdmo_catalog = _catalog(catalog)
-    uri = _section(rdmo_catalog, section).id_field.uri
-    key = OptionSet.objects.filter(questions__attribute__uri=uri, provider_key__in=list(PROVIDERS)) \
-        .values_list('provider_key', flat=True).first()
+    key = _provider(rdmo_catalog, _section(rdmo_catalog, section).id_field.uri)
     if key is None:
         raise ValueError(f'{section!r} has no search')
     failed = []
