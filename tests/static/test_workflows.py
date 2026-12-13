@@ -4,6 +4,7 @@ Zenodo archives every published GitHub release, so the release must be the
 last step.  A tag push is a "push" event, so tests.yml is told explicitly to
 run every combination.
 '''
+import re
 from pathlib import Path
 
 import pytest
@@ -49,7 +50,7 @@ def test_pypi_after_the_tests_only_for_tags_with_trusted_publishing(publish):
     assert pypi['environment'] == 'pypi'
     assert pypi['permissions'] == {'id-token': 'write'}
     upload = pypi['steps'][-1]['uses']
-    assert upload.startswith('pypa/gh-action-pypi-publish@v')
+    assert re.fullmatch(r'pypa/gh-action-pypi-publish@[0-9a-f]{40}', upload)
     assert 'secrets.' not in (WORKFLOWS / 'pypi-publish.yml').read_text(encoding='utf-8')
 
 
@@ -90,6 +91,17 @@ def test_actions_are_kept_up_to_date():
     '''An outdated action (pypi-publish 1.12.4) once carried a critical security alert.'''
     config = yaml.safe_load((WORKFLOWS.parent / 'dependabot.yml').read_text(encoding='utf-8'))
     assert {'package-ecosystem': 'github-actions', 'directory': '/'}.items() <= config['updates'][0].items()
+
+
+def test_actions_are_pinned_by_their_commit():
+    '''A tag can be moved to other code; a commit hash cannot (Scorecard: pinned dependencies).
+    The comment after the hash names the version, so Dependabot updates both.'''
+    files = [*WORKFLOWS.glob('*.yml'), *(WORKFLOWS.parent / 'actions').rglob('*.yml')]
+    lines = [line.strip() for path in files for line in path.read_text(encoding='utf-8').splitlines()]
+    uses = [line.removeprefix('- ').removeprefix('uses: ') for line in lines
+            if line.removeprefix('- ').startswith('uses: ') and './' not in line]
+    assert uses
+    assert all(re.fullmatch(r'[\w.-]+/[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+', use) for use in uses), uses
 
 
 def test_the_live_check_runs_at_night_or_by_hand_and_writes_only_issues():

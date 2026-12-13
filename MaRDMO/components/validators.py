@@ -52,6 +52,7 @@ from ..core.ids import (
     clean_arxiv_id,
     clean_doi,
     clean_zbmath_number,
+    is_arxiv_link,
     is_own_item,
     publication_identifier,
     zbmath_kind,
@@ -286,7 +287,7 @@ def other_identifier(scheme, identifier):
     '''
     text = (identifier or '').strip()
     candidates = []
-    if text.lower().startswith('arxiv:') or 'arxiv.org/' in text.lower():
+    if text.lower().startswith('arxiv:') or is_arxiv_link(text):
         candidates.append(('arxiv', clean_arxiv_id(text)))
     if _ZBMATH_MARK_RE.search(text):
         candidates.append(('zbmath', clean_zbmath_number(text)))
