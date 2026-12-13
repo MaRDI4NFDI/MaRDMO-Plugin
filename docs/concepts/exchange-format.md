@@ -90,6 +90,13 @@ document is written and get their names then (`F1`, `QQK12`).
   interview does when the item is selected. A document read from a
   project has the answers of its portal items, so writing it back asks
   the portal nothing.
+- A new publication, with the ID `new:doi:…`, `new:arxiv:…` or `new:zbmath:…`
+  as `search` offers it (a Zenodo record by its DOI), gets a `user:` ID. It is named by
+  its identifier (`doi:…`) unless it has a name, and the identifier becomes
+  its reference unless it has references. With the fill-in, one without
+  answers gets the citation of the most trusted source that knows it, looked
+  up while `write` runs (the interview looks it up in the background). Its
+  relations stay as they are.
 
 ## Services
 

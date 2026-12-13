@@ -28,6 +28,7 @@ from tests.db.test_hydration import CASES
 MODEL = 'mardmo-model-catalog'
 DIJKSTRA = '10.1007/BF01386390'           # on the portal (Q78129)
 NOWHERE = '10.9999/mardmo.tests.nowhere'  # nowhere
+JOSS = '10.21105/JOSS.08200'               # only Crossref and doi.org know it
 SI_MODEL = 'mardi:Q6675167'
 
 
@@ -150,12 +151,79 @@ def test_a_publication_of_the_portal(portal):
 
 def test_a_new_publication_has_the_citation_of_its_source(portal):
     portal('citation_lookup', 'services')
-    new = '10.21105/JOSS.08200'                # only Crossref and doi.org know it
-    document = valid(services.publication(f'doi:{new}')['document'])
+    document = valid(services.publication(f'doi:{JOSS}')['document'])
     publication = document['items'][0]
-    assert publication['id'] == f'new:doi:{new}'
+    assert publication['id'] == f'new:doi:{JOSS}'
     assert publication['answers']['Name']
     assert not any(is_user_id(entry['id']) and entry['section'] == 'Publication' for entry in document['items'])
+
+
+def new_publications(*answers):
+    '''A document of the new publications JOSS (only Crossref and doi.org know it) and NOWHERE.'''
+    return {'format': FORMAT, 'catalog': MODEL, 'items': [
+        {'id': f'new:doi:{JOSS}', 'section': 'Publication', **(answers[0] if answers else {}), 'blocks': {
+            'publication-to-entity': [{'P2ME': 'invents', 'ModelEntityRelatant': [{'id': 'user:model'}]}]}},
+        {'id': f'new:doi:{NOWHERE}', 'section': 'Publication'},
+        {'id': 'user:model', 'section': 'Mathematical Model', 'answers': {'Name': 'model', 'Description': 'a model'}}]}
+
+
+def references(document):
+    '''``{name or None: [(option, text)]}`` of the publications of *document*.'''
+    return {entry['answers'].get('Name'): [(reference['option'], reference['text'])
+                                           for reference in entry['answers'].get('Reference', [])]
+            for entry in document['items'] if entry['section'] == 'Publication'}
+
+
+def test_writing_gives_new_publications_their_identifier_and_citation(project, portal):
+    portal('citation_lookup', 'services')
+    written = project(MODEL)
+    renamed = services.write(written, new_publications())
+    assert set(renamed) == {f'new:doi:{JOSS}', f'new:doi:{NOWHERE}'}
+    document = read_document(written)
+    found = references(document)
+    joss = next(name for name in found if name)
+    assert joss.startswith('spike: A Tool to Drizzle') and found[joss] == [('doi', JOSS)]
+    assert found[None] == [('doi', NOWHERE)]             # no source knows it: its identifier only
+    relation = next(entry for entry in document['items'] if entry['answers'].get('Name') == joss)['blocks']
+    assert relation['publication-to-entity'][0]['ModelEntityRelatant'][0]['id'] == 'user:model'
+
+
+def test_a_new_publication_is_named_by_its_identifier_as_in_the_interview(project, monkeypatch):
+    monkeypatch.setattr(services, 'look_up_citation', lambda *args: pytest.fail('looked up'))
+    written = project(MODEL)
+    renamed = services.write(written, new_publications(), fill=False)
+    texts = set(written.values.filter(external_id__in=[*renamed.values(), 'user:model']).values_list('text', flat=True))
+    assert texts == {f'doi:{JOSS} [project]', f'doi:{NOWHERE} [project]', 'model (a model) [project]'}
+    found = [entry['answers'] for entry in read_document(written)['items'] if entry['section'] == 'Publication']
+    assert found == [{'Reference': [{'option': 'doi', 'text': JOSS}]},     # fill=False: no citation
+                     {'Reference': [{'option': 'doi', 'text': NOWHERE}]}]
+
+
+def test_a_new_publication_with_answers_is_written_as_it_is(project, monkeypatch):
+    looked_up = []
+    monkeypatch.setattr(services, 'look_up_citation', lambda project_id, page, typed: looked_up.append(typed))
+    written = project(MODEL)
+    services.write(written, new_publications({'answers': {'Name': 'as written', 'Description': 'article'}}))
+    assert looked_up == [('doi', NOWHERE)]                   # the one without answers
+    found = references(read_document(written))
+    assert found['as written'] == [('doi', JOSS)] and found[None] == [('doi', NOWHERE)]
+
+
+def test_the_references_of_a_new_publication_stay(project, monkeypatch):
+    monkeypatch.setattr(services, 'look_up_citation', lambda *args: pytest.fail('looked up'))
+    written = project(MODEL)
+    own = [{'option': 'doi', 'text': JOSS}, {'option': 'arxiv-id', 'text': '2103.01068'}]
+    services.write(written, new_publications({'answers': {'Name': 'as written', 'Reference': own}}), fill=False)
+    assert references(read_document(written))['as written'] == [('doi', JOSS), ('arxiv-id', '2103.01068')]
+
+
+def test_an_arxiv_paper_gets_its_doi_too(project, monkeypatch):
+    monkeypatch.setattr(services, 'look_up_citation', lambda *args: pytest.fail('looked up'))
+    written = project(MODEL)
+    services.write(written, {'format': FORMAT, 'catalog': MODEL, 'items': [
+        {'id': 'new:arxiv:2103.01068', 'section': 'Publication'}]}, fill=False)
+    assert references(read_document(written)) == {
+        None: [('doi', '10.48550/arXiv.2103.01068'), ('arxiv-id', '2103.01068')]}
 
 
 def test_a_publication_needs_its_identifier(db):
