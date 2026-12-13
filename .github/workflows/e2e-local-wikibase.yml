@@ -105,7 +105,7 @@ jobs:
       QUESTIONNAIRE: questionnaire/catalog
     steps:
       # The history, to find the integration branch this commit is based on
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ matrix.target.ref }}
           fetch-depth: 0
@@ -134,14 +134,14 @@ jobs:
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
       - name: Check out the questionnaire (${{ steps.questionnaire.outputs.ref }})
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: MaRDI4NFDI/MaRDMO-Questionnaire
           ref: ${{ steps.questionnaire.outputs.ref }}
           path: questionnaire
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
 
@@ -164,7 +164,7 @@ jobs:
 
       - name: The recordings made
         if: always() && env.RECORD != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: e2e-recordings${{ matrix.target.ref && format('-{0}', matrix.target.ref) || '' }}
           path: tests/data/recorded/e2e_*.json
@@ -176,7 +176,7 @@ jobs:
 
       - name: Save the entry of the tested commits
         if: success() && matrix.target.key != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: e2e-nightly
           key: ${{ matrix.target.key }}
