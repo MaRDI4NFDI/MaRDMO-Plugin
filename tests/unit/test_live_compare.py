@@ -1,5 +1,8 @@
 '''The live check compares answers by structure, and sends only reading requests (tests/live, #93).'''
 from MaRDMO.core.constants import TEX_CHECK_URL, WIKIDATA
+from unittest.mock import patch
+
+import tests.live.test_portal as live
 from tests.live.test_portal import compare, read_only, recorded
 
 API = 'https://portal.mardi4nfdi.de/w/api.php'
@@ -14,6 +17,34 @@ def test_values_may_change_keys_may_not():
 def test_hits_and_rows_may_not_disappear():
     assert compare({'search': [{'id': 'Q1'}]}, {'search': []}) == ['/search: no entries any more (1 recorded)']
     assert compare({'search': []}, {'search': [{'id': 'Q1'}]}) == []
+
+
+def test_keys_that_are_data_may_change():
+    '''Search hits by page ID and statements by property ID change with the portal's data.'''
+    pages = {'query': {'pages': {'14622595': {'title': 'Item:Q1', 'pageid': 1}}}}
+    assert compare(pages, {'query': {'pages': {'7': {'title': 'Item:Q7', 'pageid': 7}}}}) == []
+    assert compare(pages, {'query': {'pages': {'7': {'pageid': 7}}}}) == ['/query/pages/7/title: missing']
+    assert compare(pages, {'query': {'pages': {}}}) == ['/query/pages: no entries any more (1 recorded)']
+    claims = {'entities': {'Q1': {'claims': {'P1684': [{'mainsnak': {}}], 'P31': [{'mainsnak': {}}]}}}}
+    assert compare(claims, {'entities': {'Q1': {'claims': {'P1655': [{'mainsnak': {}}],
+                                                           'P31': [{'mainsnak': {}}]}}}}) == []
+    assert compare(claims, {'entities': {'Q1': {'claims': {}}}}) == [
+        '/entities/Q1/claims: no entries any more (2 recorded)']
+    assert compare(claims, {'entities': {}}) == ['/entities/Q1: missing']
+
+
+class Answer:
+    def __init__(self, status, retry_after=None):
+        self.status_code, self.headers = status, ({'Retry-After': retry_after} if retry_after else {})
+
+
+def test_too_many_requests_are_sent_again():
+    answers = iter([Answer(429, '45'), Answer(503), Answer(200)])
+    request = {'method': 'POST', 'params': {}, 'data': 'q', 'headers': {}}
+    with patch.object(live, 'REAL_REQUEST', lambda *args, **kwargs: next(answers)), \
+            patch.object(live.time, 'sleep') as sleep:
+        assert live.send(request, 'https://qlever.dev/api/wikidata').status_code == 200
+    assert [call.args[0] for call in sleep.call_args_list] == [45, 120]
 
 
 def test_sparql_variables_and_tex_results_are_compared():
