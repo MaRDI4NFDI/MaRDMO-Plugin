@@ -16,7 +16,9 @@ from rdmo.questions.models import Catalog
 
 from MaRDMO import services
 from MaRDMO.core.ids import is_user_id
+from MaRDMO.core.searches import PROVIDERS
 from MaRDMO.exchange.document import FORMAT, check_document, read_document
+from MaRDMO.exchange.layout import layout
 from MaRDMO.exchange.schema import json_schema
 from MaRDMO.export.duplicates import Duplicate, Report, Row
 from MaRDMO.sources.portal import PortalItems
@@ -129,6 +131,42 @@ def test_a_source_that_does_not_answer_is_named(monkeypatch):
     monkeypatch.setattr('MaRDMO.components.dropdowns.query_api', fails)
     found = services.search(MODEL, 'Mathematical Model', 'susceptible')
     assert found == {'items': [], 'failed': ['mardi', 'wikidata']}
+
+
+@pytest.mark.parametrize(('catalog', 'section', 'key'), [
+    (MODEL, 'Research Problem', 'ResearchProblem'),
+    ('mardmo-model-basics-catalog', 'Research Problem', 'ResearchProblem'),
+    ('mardmo-algorithm-catalog', 'Problem', 'AlgorithmicProblem'),
+])
+def test_a_section_is_searched_as_in_its_catalog(db, catalog, section, key):
+    '''Research and algorithmic problems share the ID attribute, not the search.'''
+    rdmo_catalog = services._catalog(catalog)
+    assert services._provider(rdmo_catalog, services._section(rdmo_catalog, section).id_field.uri) == key
+
+
+@pytest.mark.parametrize(('catalog', 'section', 'key'), [
+    (MODEL, 'Research Problem', 'ResearchProblem'),
+    ('mardmo-algorithm-catalog', 'Problem', 'AlgorithmicProblem'),
+])
+def test_problems_are_searched_as_in_the_interview(db, monkeypatch, catalog, section, key):
+    '''Research problems not with the algorithmic problems' Wikidata roots, which leave out
+    "climate change", nor the other way round: the two share the ID attribute.'''
+    used = []
+    monkeypatch.setattr(services, 'search_options', lambda config, *args: used.append(config) or [])
+    services.search(catalog, section, 'climate change')
+    assert used == [PROVIDERS[key]]
+
+
+def test_every_section_is_searched_by_its_own_question(db):
+    for name in (MODEL, 'mardmo-model-basics-catalog', 'mardmo-algorithm-catalog',
+                 'mardmo-interdisciplinary-workflow-catalog'):
+        rdmo_catalog = services._catalog(name)
+        for section in layout(rdmo_catalog).values():
+            key = services._provider(rdmo_catalog, section.id_field.uri)
+            own = {optionset.provider_key for question in rdmo_catalog.questions
+                   if question.attribute is not None and question.attribute.uri == section.id_field.uri
+                   for optionset in question.optionsets.all()}
+            assert key is None or key in own, (name, section.title, key, own)
 
 
 def test_publications_are_searched_by_identifier(portal):
