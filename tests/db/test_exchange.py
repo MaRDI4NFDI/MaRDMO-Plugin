@@ -19,6 +19,7 @@ from MaRDMO.core.catalogs import catalog_of
 from MaRDMO.core.constants import BASE_URI
 from MaRDMO.core.ids import is_user_id
 from MaRDMO.exchange.document import FORMAT, DocumentError, check_document, read_document, write_document
+from MaRDMO.exchange.layout import layout
 from MaRDMO.exchange.schema import json_schema
 from tests.db.test_export import DOCUMENTATIONS, compare, export, imported
 
@@ -35,6 +36,28 @@ def test_a_documentation_goes_into_the_format_and_back(project, name):
     copy = project(document['catalog'])
     write_document(copy, document)
     assert read_document(copy) == document
+
+
+@pytest.mark.parametrize('name', DOCUMENTATIONS)
+def test_the_ids_of_the_pages_have_the_texts_of_the_interview(project, name):
+    '''"new item" for an item of the project's own, a publication's identifier for one selected by it.
+
+    The items of the project's own: the texts of the portal's items differ
+    in projects exported before the source tags (#226).
+    '''
+    def page_ids(documentation):
+        uris = {section.id_field.uri for section in layout(documentation.catalog).values()}
+        return {(uri, identifier): text for uri, identifier, text in documentation.values.filter(
+            attribute__uri__in=uris, set_prefix='', snapshot=None, external_id__startswith='user:',
+        ).values_list('attribute__uri', 'external_id', 'text')}
+    documentation = imported(project, name)
+    copy = project(catalog_of(documentation.catalog).name)
+    write_document(copy, read_document(documentation))
+    original, written = page_ids(documentation), page_ids(copy)
+    assert original.keys() == written.keys()
+    # "not found": stored before #226
+    assert {key: text for key, text in written.items() if original[key] != 'not found'} == {
+        key: text for key, text in original.items() if text != 'not found'}
 
 
 @pytest.mark.parametrize('name', DOCUMENTATIONS)
@@ -78,6 +101,9 @@ def test_a_handwritten_document_gets_ids_and_texts(project):
     renamed = write_document(documentation, document)
     assert set(renamed) == {'model', 'equation', 'capacity'} and all(map(is_user_id, renamed.values()))
     model, equation, _ = read_document(documentation)['items']
+    # The page of an item of its own: "new item", as in the interview
+    assert set(documentation.values.filter(external_id__in=renamed.values(), attribute__uri__endswith='/id',
+                                           set_prefix='').values_list('text', flat=True)) == {'new item'}
     assert model['id'] == renamed['model'] and model['answers']['Properties'] == ['is-deterministic']
     # A reference without text gets the text of its item
     assert model['blocks']['model-to-formulation'][0]['MFRelatant'] == [

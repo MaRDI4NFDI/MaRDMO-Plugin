@@ -18,7 +18,7 @@ from rdmo.options.models import Option
 from rdmo.projects.models import Value
 
 from ..core.catalogs import catalog_of
-from ..core.ids import is_item_id, item_text, new_publication, new_user_id
+from ..core.ids import NEW_ITEM, is_item_id, is_user_id, item_text, new_publication, new_user_id
 from ..core.tabs import tab_name
 from .layout import layout
 
@@ -248,7 +248,8 @@ def write_document(project, document):
     ``user:`` IDs.  A reference without text gets the text of the item it
     refers to (:func:`~MaRDMO.core.ids.item_text`); a new publication
     (``new:doi:…``) without name is named by its identifier (``doi:…``), as
-    the interview names it.
+    the interview names it.  The ID of an item of the project's own has the
+    text "new item", as in the interview, a new publication its identifier.
 
     Returns:
         ``{ID in the document: ID in the project}`` of the items whose ID changed.
@@ -306,7 +307,7 @@ def write_document(project, document):
         counters[section.title] += 1
         add(section.uri, '', page, True, text=tab_name(catalog, section.uri, '', page))
         own = identifier(item)
-        add(section.id_field.uri, '', page, True, text=texts[item.get(ID)], external_id=own)
+        add(section.id_field.uri, '', page, True, text=_page_text(item, own, texts), external_id=own)
         answers, groups, blocks = fields_of(section)
         for key, entry in (item.get(ANSWERS) or {}).items():
             if key in answers:
@@ -328,6 +329,48 @@ def write_document(project, document):
     with transaction.atomic():
         Value.objects.bulk_create(values)
     return {key: value for key, value in renamed.items() if isinstance(key, str)}
+
+
+def _page_text(item, own, texts):
+    '''The text of the ID answer of *item*'s page, whose ID in the project is *own*.
+
+    As the interview stores it: the text of an item of the portal or
+    Wikidata; for a publication of the project's own the identifier it was
+    selected by (``doi:… [project]``: of a new publication, else from its
+    references, :func:`_selected_by`); "new item" for any other item of the
+    project's own (its page has its name).
+    '''
+    if not is_user_id(own):
+        return texts[item.get(ID)]
+    label = _identifier_label(item.get(ID))
+    if not label and item.get(SECTION) == 'Publication':
+        label = _selected_by((item.get(ANSWERS) or {}).get('Reference') or [])
+    return item_text(label, '', own) if label else NEW_ITEM
+
+
+# The schemes of a publication's references (option slugs), in the order a
+# publication is most likely selected by: an arXiv paper by its arXiv ID, not
+# by its DataCite DOI
+_SCHEMES = {'arxiv-id': 'arxiv', 'zbmath-zbl-number': 'zbmath', 'zbmath-de-number': 'zbmath'}
+
+
+def _selected_by(references):
+    '''``scheme:identifier`` of the publication with *references*, as its dropdown names it, or ``''``.
+
+    A DOI (not an arXiv paper's), else the arXiv ID, the zbMATH number, the
+    arXiv paper's DOI.
+    '''
+    found = {}
+    for reference in references:
+        if isinstance(reference, dict) and reference.get('text'):
+            found.setdefault(reference.get('option'), reference['text'])
+    doi = found.get('doi', '')
+    if doi and not doi.lower().startswith('10.48550/arxiv.'):
+        return f'doi:{doi}'
+    for option, scheme in _SCHEMES.items():
+        if option in found:
+            return f'{scheme}:{found[option]}'
+    return f'doi:{doi}' if doi else ''
 
 
 def _identifier_label(identifier):

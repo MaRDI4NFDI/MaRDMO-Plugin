@@ -231,7 +231,8 @@ def test_a_new_publication_is_named_by_its_identifier_as_in_the_interview(projec
     written = project(MODEL)
     renamed = services.write(written, new_publications(), fill=False)
     texts = set(written.values.filter(external_id__in=[*renamed.values(), 'user:model']).values_list('text', flat=True))
-    assert texts == {f'doi:{JOSS} [project]', f'doi:{NOWHERE} [project]', 'model (a model) [project]'}
+    # the model's page "new item", the publication's relation to it the model's text
+    assert texts == {f'doi:{JOSS} [project]', f'doi:{NOWHERE} [project]', 'new item', 'model (a model) [project]'}
     found = [entry['answers'] for entry in read_document(written)['items'] if entry['section'] == 'Publication']
     assert found == [{'Reference': [{'option': 'doi', 'text': JOSS}]},     # fill=False: no citation
                      {'Reference': [{'option': 'doi', 'text': NOWHERE}]}]

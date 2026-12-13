@@ -90,6 +90,12 @@ document is written and get their names then (`F1`, `QQK12`).
   interview does when the item is selected. A document read from a
   project has the answers of its portal items, so writing it back asks
   the portal nothing.
+- The ID question of an item's page holds what the interview stores
+  there: the item's text for an item of the MaRDI Portal or Wikidata,
+  "new item" for an item of the project's own, and for a publication of
+  the project's own the identifier it is selected by (`doi:… [project]`,
+  taken from its references). Answers that refer to an item of the
+  project's own have its text, `Label (Description) [project]`.
 - A new publication, with the ID `new:doi:…`, `new:arxiv:…` or `new:zbmath:…`
   as `search` offers it (a Zenodo record by its DOI), gets a `user:` ID. It is named by
   its identifier (`doi:…`) unless it has a name, and the identifier becomes
