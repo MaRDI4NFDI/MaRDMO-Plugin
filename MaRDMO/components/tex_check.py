@@ -66,7 +66,9 @@ SUPPORTED_ENVIRONMENTS = (
     'aligned', 'alignedat', 'align', 'cases', 'array',
     'matrix', 'pmatrix', 'bmatrix', 'Bmatrix', 'vmatrix', 'Vmatrix', 'smallmatrix',
 )
-_ENVIRONMENT_RE = re.compile(r'\\begin\s*\{([^}]*)\}')
+# [^{}]: a name ends at the next brace, so a text of many "\begin{" without "}" is read in
+# linear time, not in quadratic (CodeQL py/polynomial-redos)
+_ENVIRONMENT_RE = re.compile(r'\\begin\s*\{([^{}]*)\}')
 
 
 def environment_hint(tex):

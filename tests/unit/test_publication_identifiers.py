@@ -13,6 +13,7 @@ from MaRDMO.components.validators import identifier_problem, validate_publicatio
 from MaRDMO.core.ids import (
     arxiv_doi,
     arxiv_id_of_doi,
+    is_arxiv_link,
     new_publication,
     new_publication_id,
     publication_identifier,
@@ -103,6 +104,8 @@ def test_other_ids_are_no_new_publications(external_id):
     ('zbmath', 'doi:10.1007/x', 'This is a DOI: type doi:10.1007/x instead'),
     ('doi', 'arXiv:2103.01068', 'This is an arXiv ID: type arxiv:2103.01068 instead'),
     ('doi', 'https://arxiv.org/abs/2103.01068v2', 'This is an arXiv ID: type arxiv:2103.01068 instead'),
+    # "arxiv.org/" elsewhere than at the start is no arXiv link (CodeQL py/incomplete-url-substring-sanitization)
+    ('doi', 'https://example.org/arxiv.org/abs/2103.01068', 'not the link'),
     ('doi', 'Zbl 1406.35106', 'This is a zbMATH number: type zbmath:1406.35106 instead'),
     ('doi', 'https://zbmath.org/?q=an:1406.35106', 'This is a zbMATH number: type zbmath:1406.35106 instead'),
     ('arxiv', '10.1007/abc', 'This is a DOI: type doi:10.1007/abc instead'),
@@ -149,3 +152,11 @@ def test_saving_a_publication_with_an_invalid_identifier_is_refused(text, refuse
         validate_publication_id(instance)
     assert refused in str(error.value.detail)
 
+
+@pytest.mark.parametrize('text, link', [
+    ('https://arxiv.org/abs/2301.01234v2', True), ('arxiv.org/pdf/2301.01234', True),
+    ('http://export.arxiv.org/abs/math/0601001', True), ('https://example.org/arxiv.org/abs/2301.01234', False),
+    ('https://arxiv.org.example.org/abs/2301.01234', False), ('arXiv:2301.01234', False), ('', False),
+])
+def test_an_arxiv_link_starts_with_arxiv(text, link):
+    assert is_arxiv_link(text) is link
