@@ -32,7 +32,7 @@ QUDT_QUANTITYKIND_URL    = 'https://qudt.org/vocab/quantitykind/'
 QUDT_CONSTANT_URL        = 'https://qudt.org/vocab/constant/'
 ORCID_BASE_URL           = 'https://orcid.org/'
 ZBMATH_AUTHOR_BASE_URL   = 'https://zbmath.org/authors/?q=ai:'
-ISSN_BASE_URL            = 'http://www.issn.cc/'
+ISSN_BASE_URL            = 'https://portal.issn.org/resource/ISSN/'   # the ISSN portal (as Wikidata); www.issn.cc is gone
 
 # The default TeX check: the production MaRDI Portal's (same texvc as the export).  The
 # check does not depend on the target portal's data; another one can be configured
