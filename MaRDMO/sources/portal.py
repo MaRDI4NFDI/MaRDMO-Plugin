@@ -390,6 +390,25 @@ def portal_identifiers(qids, waits=(SEARCH_RETRY_WAIT,), deadline=None):
                   for value in claim_values(entities.get(qid, {}), properties[name])} for qid in qids}
 
 
+# Characters of CirrusSearch's query syntax; and punctuation at the edge of a word.  Right before
+# the appended ``*`` both empty the result: "linear rotor (polar)*", "SIR model.*", "r-*"
+_SEARCH_SYNTAX = re.compile(r'[()\[\]{}<>"~^!?*:\\/|&+=]')
+_WORD_EDGES = re.compile(r'^\W+|\W+$')
+
+
+def prefix_query(search_term):
+    '''*search_term* as a prefix query of the portal's full-text search, or ``None`` if it has no word.
+
+    Characters of the query syntax become spaces, and every word loses the
+    punctuation at its edges (``r-`` -> ``r``, ``Kadane'`` -> ``Kadane``);
+    punctuation inside a word stays (``r-ghypernet``, ``Kadane's``,
+    ``v0.7.0``).  The last word is searched as a prefix (``*``).
+    '''
+    words = [_WORD_EDGES.sub('', word) for word in _SEARCH_SYNTAX.sub(' ', search_term or '').split()]
+    words = [word for word in words if word]
+    return f'{" ".join(words)}*' if words else None
+
+
 def query_api_per_class(search_term: str, item_class, raise_errors: bool = False) -> list[dict]:
     '''Search the MaRDI portal for items belonging to one or more Wikibase classes.
 
@@ -400,7 +419,7 @@ def query_api_per_class(search_term: str, item_class, raise_errors: bool = False
     the configured ``properties.json`` so it works across portals.
 
     Args:
-        search_term: Free-text search string (appended with ``*`` for prefix matching).
+        search_term: Free-text search string (as a prefix query, :func:`prefix_query`).
         item_class:  QID string or list of QID strings; e.g. ``"Q42"`` or
                      ``["Q42", "Q43"]``.
         raise_errors: Raise request errors instead of returning an empty list,
@@ -412,6 +431,9 @@ def query_api_per_class(search_term: str, item_class, raise_errors: bool = False
     '''
     if isinstance(item_class, str):
         item_class = [item_class]
+    query = prefix_query(search_term)
+    if query is None:
+        return []
 
     instance_of  = get_properties()['instance of']
     class_filter = '|'.join(f'{instance_of}={qid}' for qid in item_class)
@@ -424,7 +446,7 @@ def query_api_per_class(search_term: str, item_class, raise_errors: bool = False
             params={
                 'action':      'query',
                 'list':        'search',
-                'srsearch':    f'{search_term}* haswbstatement:{class_filter}',
+                'srsearch':    f'{query} haswbstatement:{class_filter}',
                 'srnamespace': 120,
                 'srlimit':     50,
                 'srprop':      'snippet',
@@ -455,7 +477,7 @@ def query_api_per_profile(search_term, profiles, exclude=None, raise_errors=Fals
     *exclude* (another class with the same profile) are left out.
 
     Args:
-        search_term: Free-text search string (appended with ``*`` for prefix matching).
+        search_term: Free-text search string (as a prefix query, :func:`prefix_query`).
         profiles:    QIDs of MaRDI profiles.
         exclude:     QIDs of classes whose items are left out.
         raise_errors: Raise request errors instead of returning an empty list.
@@ -463,6 +485,9 @@ def query_api_per_profile(search_term, profiles, exclude=None, raise_errors=Fals
     Returns:
         Option dicts as :func:`query_api_per_class` returns them.
     '''
+    query = prefix_query(search_term)
+    if query is None:
+        return []
     profile_type = get_properties()['MaRDI profile type']
     facets = ' '.join(f'haswbfacet:{profile_type}={qid}' for qid in profiles)
     deadline = search_deadline()
@@ -475,7 +500,7 @@ def query_api_per_profile(search_term, profiles, exclude=None, raise_errors=Fals
             params={
                 'action':       'query',
                 'generator':    'search',
-                'gsrsearch':    f'{search_term}* {facets}',
+                'gsrsearch':    f'{query} {facets}',
                 'gsrnamespace': get_profile_namespace('mardi'),
                 'gsrlimit':     50,
                 'prop':         'pageprops',
