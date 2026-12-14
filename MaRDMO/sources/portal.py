@@ -12,12 +12,13 @@
 import hashlib
 import json
 import logging
+import re
 from dataclasses import dataclass, field
 
 import requests
 from django.core.cache import cache
 
-from ..core.config import get_properties, get_url
+from ..core.config import get_profile_namespace, get_properties, get_url
 from ..core.ids import clean_arxiv_id, item_text
 from .http import SEARCH_RETRY_WAIT, SEARCH_TIMEOUT, request_with_retry, search_deadline
 from .sparql import query_sparql
@@ -43,6 +44,8 @@ PORTAL_LOOKUP_TIMEOUT = 15 * 60
 PORTAL_LOOKUP_CHUNK = 50
 # The site of the MaRDI Portal's pages in the sitelinks of its items
 PORTAL_SITE = 'mardi'
+# The page of an item of its own: "Item:Q42"
+_ITEM_PAGE_RE = re.compile(r'[^:]+:(Q[0-9]+)')
 
 
 @dataclass
@@ -330,7 +333,7 @@ def find_publications_by_identifiers(identifiers, waits=(SEARCH_RETRY_WAIT,), de
                               for form in (portal_doi_forms(value) if name == 'DOI' else [value]))
         response = request_with_retry(
             'get', get_url('mardi', 'api'), waits=waits, deadline=deadline, timeout=TWIN_TIMEOUT,
-            headers={'User-Agent': 'MaRDMO (https://zib.de; reidelbach@zib.de)'},
+            headers={'User-Agent': USER_AGENT},
             params={'action': 'query', 'list': 'search', 'srsearch': f'haswbstatement:{statements}',
                     'srnamespace': 120, 'srlimit': 50, 'srprop': '', 'format': 'json'})
         response.raise_for_status()
@@ -427,7 +430,7 @@ def query_api_per_class(search_term: str, item_class, raise_errors: bool = False
                 'srprop':      'snippet',
                 'format':      'json',
             },
-            headers={'User-Agent': 'MaRDMO (https://zib.de; reidelbach@zib.de)'},
+            headers={'User-Agent': USER_AGENT},
             timeout=SEARCH_TIMEOUT,
         )
         search_resp.raise_for_status()
@@ -473,13 +476,13 @@ def query_api_per_profile(search_term, profiles, exclude=None, raise_errors=Fals
                 'action':       'query',
                 'generator':    'search',
                 'gsrsearch':    f'{search_term}* {facets}',
-                'gsrnamespace': 0,
+                'gsrnamespace': get_profile_namespace('mardi'),
                 'gsrlimit':     50,
                 'prop':         'pageprops',
                 'ppprop':       'wikibase_item',
                 'format':       'json',
             },
-            headers={'User-Agent': 'MaRDMO (https://zib.de; reidelbach@zib.de)'},
+            headers={'User-Agent': USER_AGENT},
             timeout=SEARCH_TIMEOUT,
         )
         response.raise_for_status()
@@ -494,7 +497,8 @@ def query_api_per_profile(search_term, profiles, exclude=None, raise_errors=Fals
     # found by its title (the item's sitelink), else left out
     ranked = sorted(pages, key=lambda page: page.get('index', 0))
     unlinked = [page['title'] for page in ranked
-                if not page.get('pageprops', {}).get('wikibase_item') and page.get('title')]
+                if not page.get('pageprops', {}).get('wikibase_item') and not _item_of_page(page)
+                and page.get('title')]
     by_title = {}
     if unlinked:
         try:
@@ -506,9 +510,19 @@ def query_api_per_profile(search_term, profiles, exclude=None, raise_errors=Fals
         if by_title:
             logger.warning("Profile pages of the MaRDI Portal without their item property, found by their "
                            "title: %s", ', '.join(f'{title} ({qid})' for title, qid in by_title.items()))
-    qids = list(dict.fromkeys(page.get('pageprops', {}).get('wikibase_item') or by_title.get(page.get('title'))
-                              for page in ranked))
+    qids = list(dict.fromkeys(page.get('pageprops', {}).get('wikibase_item') or _item_of_page(page)
+                              or by_title.get(page.get('title')) for page in ranked))
     return _portal_options([qid for qid in qids if qid], raise_errors, exclude)
+
+
+def _item_of_page(page):
+    '''The QID of a search hit that is an item's own page (``Item:Q42``, outside the main namespace), else ``None``.
+
+    Where the profile search searches the items themselves
+    (:func:`~MaRDMO.core.config.get_profile_namespace`).
+    '''
+    found = _ITEM_PAGE_RE.fullmatch(page.get('title') or '')
+    return found.group(1) if found and page.get('ns', 0) != 0 else None
 
 
 def items_of_pages(titles, deadline=None):
