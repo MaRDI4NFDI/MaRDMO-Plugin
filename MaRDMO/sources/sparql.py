@@ -16,6 +16,7 @@ import requests
 
 from ..project.writes import commit_writes
 from .http import SPARQL_RETRY_WAIT, request_with_retry
+from .wikibase import USER_AGENT
 
 # The parts of a split query after the first that are sent at the same time: few,
 # so that a batch does not flood the portal's query service
@@ -158,7 +159,7 @@ def query_sparql(query, sparql_endpoint, strict=False, waits=(SPARQL_RETRY_WAIT,
             deadline=deadline,
             data=query.encode("utf-8"),
             headers={
-                "User-Agent": "MaRDMO (https://zib.de; reidelbach@zib.de)",
+                "User-Agent": USER_AGENT,
                 "Content-Type": "application/sparql-query; charset=UTF-8",
                 "Accept": "application/sparql-results+json"
             },

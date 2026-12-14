@@ -113,6 +113,26 @@ def get_url(source, url_type):
     return settings.MARDMO_PROVIDER[source][url_type]
 
 
+# The namespace of the pages the profile search finds, unless MARDMO_PROVIDER
+# names another (see get_profile_namespace)
+PROFILE_NAMESPACE = 0
+
+
+def get_profile_namespace(source):
+    '''The namespace whose pages the profile search of the Wikibase *source* searches.
+
+    ``MARDMO_PROVIDER[source]['profile_namespace']``, optional.  On the
+    MaRDI Portal (the default, ``0``) every item has a page of its own in
+    the main namespace, where the profile facet is indexed.  A Wikibase
+    whose items carry the facet themselves names the namespace of its items
+    (usually ``120``).
+
+    Args:
+        source: Provider key — a key in ``MARDMO_PROVIDER``.
+    '''
+    return settings.MARDMO_PROVIDER[source].get('profile_namespace', PROFILE_NAMESPACE)
+
+
 def get_item_url(source):
     '''Return the base URL for browsing Wikibase items on a provider's wiki.
 
