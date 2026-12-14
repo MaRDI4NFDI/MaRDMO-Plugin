@@ -34,7 +34,7 @@ page.  The numbered fields are explained in the sections that follow.
 
 <p><strong>Note:</strong> If a model is selected from the MaRDI Portal and not used as a template, its existing information <u>cannot</u> be edited or deleted via MaRDMO. Any changes or deletions made regardless will be ignored or shown alongside the original information in the MaRDI Portal.</p>
 
-<p>Check out <a href="https://www.youtube.com/watch?v=UmbBNUZJ994&t=3s">Mathematical Model</a> showcasing the documentation.</p>
+<p>Check out <a href="https://www.youtube.com/watch?v=pe3FkC3DGDw&t=64s">Mathematical Model</a> showcasing the documentation.</p>
 ```
 
 **German:**
@@ -48,7 +48,7 @@ page.  The numbered fields are explained in the sections that follow.
 
 <p><strong>Hinweis:</strong> Wird ein Modell aus dem MaRDI Portal ausgewählt und nicht als Vorlage verwendet, können bestehende Informationen über MaRDMO <u>nicht</u> editiert oder gelöscht werden. Änderungen oder Löschungen, die dennoch vorgenommen werden, werden ignoriert oder zusätzlich zu den bestehenden Informationen im MaRDI Portal angezeigt.</p>
 
-<p>Sehen Sie sich <a href="https://www.youtube.com/watch?v=UmbBNUZJ994&t=3s">Mathematical Model</a> an in dem die Dokumentation vorgestellt wird.</p>
+<p>Sehen Sie sich <a href="https://www.youtube.com/watch?v=pe3FkC3DGDw&t=64s">Mathematical Model</a> an in dem die Dokumentation vorgestellt wird.</p>
 ```
 
 **⑦ Button text** — The label of the button that adds a new instance when the page is a collection, in English and German. Here:
