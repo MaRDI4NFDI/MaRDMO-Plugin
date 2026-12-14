@@ -102,6 +102,25 @@ def test_the_profile_search_finds_the_items_of_the_profile_pages_in_their_order(
     assert labels['props'] == 'labels|descriptions'
 
 
+def test_a_wikibase_whose_items_carry_the_profile_searches_their_namespace(monkeypatch, settings):
+    '''MARDMO_PROVIDER names the namespace; the hits are the items' own pages ("Item:Q…").'''
+    settings.MARDMO_PROVIDER = {'mardi': {**settings.MARDMO_PROVIDER['mardi'], 'profile_namespace': 120}}
+    items = get_items()
+    portal = Portal(monkeypatch, {
+        '3': {'ns': 120, 'title': 'Item:Q2', 'index': 2},
+        '1': {'ns': 120, 'title': 'Item:Q1', 'index': 1}}, {'Q1': entity('lme4'), 'Q2': entity('lme4qtl')})
+    options = portal_api.query_api_per_profile('lme4', [items['MaRDI software profile']])
+    assert [option['id'] for option in options] == ['mardi:Q1', 'mardi:Q2']
+    search, labels = portal.params                 # no lookup of pages by title
+    assert search['gsrnamespace'] == 120 and labels['ids'] == 'Q1|Q2'
+
+
+def test_a_page_of_the_main_namespace_named_like_an_item_is_no_item(monkeypatch):
+    items = get_items()
+    Portal(monkeypatch, {'1': {'ns': 0, 'title': 'Note:Q7', 'index': 1}}, {}, fail_titles=True)
+    assert portal_api.query_api_per_profile('note', [items['MaRDI software profile']]) == []
+
+
 def test_a_shared_profile_leaves_out_the_items_of_the_other_class(monkeypatch):
     items = get_items()
     computational, algorithmic = items['computational task'], items['algorithmic task']
