@@ -232,7 +232,7 @@ def publication_options(search, failed=None):
     scheme, value = identifier
     text = identifier_text(scheme, value)
     new_id = new_publication_id(scheme, value)
-    new = [{'id': new_id, 'text': text, 'help': option_help(new_id, text)}]
+    new = [{'id': new_id, 'text': text, 'help': option_help(new_id, text, typed=True)}]
     if identifier_problem(scheme, value):
         return new
     notice = failed is None
@@ -509,7 +509,7 @@ def query_sources_with_user_additions(search, project, setup, failed=None):
     # Add creation option if needed
     if setup['creation']:
         if not any(option['id'] == NOT_FOUND and option['text'] == search for option in options):
-            options.insert(0, {'id': NOT_FOUND, 'text': search, 'help': option_help(NOT_FOUND, search)})
+            options.insert(0, {'id': NOT_FOUND, 'text': search, 'help': option_help(NOT_FOUND, search, typed=True)})
 
     return with_notice(options, failed) if notice else options
 
@@ -687,7 +687,7 @@ _HIDE_TEXT = ('<style>.interview-select-option:has(.mardmo-option) > span:first-
               '.interview-select-option:has(.mardmo-option) > span.ml-10 {margin-left: 0}</style>')
 
 
-def option_help(identifier, text):
+def option_help(identifier, text, typed=False):
     '''Return the help of a dropdown option for the item *identifier* with the text *text*: its layout (#142).
 
     A badge with the source (``mardi``, ``wikidata``, ``project`` for an
@@ -699,12 +699,16 @@ def option_help(identifier, text):
     ``"Label (Description)"``: it is what RDMO stores and shows in the
     filled field, and what screen readers announce.  ``''`` for an option
     without source (e.g. "new item").
+
+    With *typed*, *text* is what the user typed (a new item, a new
+    publication's identifier): all of it is label, ``"a (b)"`` too; only a
+    stored text is ``"Label (Description)"``.
     '''
     tag = _SOURCE_TAGS.get((identifier or '').split(':', 1)[0])
     if not tag or (identifier == NOT_FOUND and text == NEW_ITEM):
         return ''
     background, colour = BADGES[tag]
-    label, description, _ = extract_parts(text or '')
+    label, description, _ = (text or '', '', '') if typed else extract_parts(text or '')
     layout = (f'<span class="mardmo-option"><span style="display:inline-block;background:{background};'
               f'color:{colour};border-radius:3px;padding:0 5px;margin-right:6px;font-size:80%;'
               f'vertical-align:1px">{tag}</span><span style="font-weight:600">{html.escape(label)}</span>')
