@@ -75,6 +75,8 @@ def test_option_set_providers_come_from_mardmo():
 def test_the_middleware_of_the_interview_is_named():
     install = section('install')
     assert "MIDDLEWARE += ['MaRDMO.middleware.MaRDMOInterview']" in install
+    # The alternative for a theme (#349)
+    assert '{% mardmo_interview_scripts project %}' in install
     assert hasattr(importlib.import_module('MaRDMO.middleware'), 'MaRDMOInterview')
 
 
