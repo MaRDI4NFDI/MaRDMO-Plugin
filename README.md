@@ -87,7 +87,21 @@ MIDDLEWARE += ['MaRDMO.middleware.MaRDMOInterview']
 
 ```
 
-Without the `MIDDLEWARE` line the interview does not render formulas and symbols, and a filled dropdown shows its stored text (e.g. "Euler method (numerical method) [mardi]") instead of the layout of its option, no spinner shows while MaRDMO fills in the documentation, and RDMO asks for a name for every new tab (MaRDMO names the tab anyway); `python manage.py check` then warns (MaRDMO.W001). The middleware changes only the interview of projects of a MaRDMO catalog. Up to MaRDMO 0.6 the settings listed the providers one by one (`MaRDMO.model.providers.MathematicalModel` and so on); these classes no longer exist, so replace such a list by the import and the line `OPTIONSET_PROVIDERS += MARDMO_OPTIONSET_PROVIDERS` above. Providers of later MaRDMO versions then need no change of the settings.
+Without the `MIDDLEWARE` line the interview does not render formulas and symbols, and a filled dropdown shows its stored text (e.g. "Euler method (numerical method) [mardi]") instead of the layout of its option, no spinner shows while MaRDMO fills in the documentation, and RDMO asks for a name for every new tab (MaRDMO names the tab anyway); `python manage.py check` then warns (MaRDMO.W001). The middleware changes only the interview of projects of a MaRDMO catalog.
+
+If your instance has an RDMO theme of its own, its interview template can add MaRDMO's scripts instead of the middleware, in RDMO's block `extra_body` (`projects/project_interview.html` of the theme):
+
+```django
+{% extends 'projects/project_interview.html' %}
+{% load mardmo_tags %}
+
+{% block extra_body %}
+    {{ block.super }}
+    {% mardmo_interview_scripts project %}
+{% endblock %}
+```
+
+The tag, too, adds the scripts only to the interview of projects of a MaRDMO catalog; the `MIDDLEWARE` line can then be left out, and `python manage.py check` finds the tag. With both, the middleware leaves a page that has the scripts already as it is. Up to MaRDMO 0.6 the settings listed the providers one by one (`MaRDMO.model.providers.MathematicalModel` and so on); these classes no longer exist, so replace such a list by the import and the line `OPTIONSET_PROVIDERS += MARDMO_OPTIONSET_PROVIDERS` above. Providers of later MaRDMO versions then need no change of the settings.
 
 In addition add the following urlpattern to `config/urls.py`:
 

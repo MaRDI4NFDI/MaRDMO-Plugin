@@ -1,6 +1,8 @@
-'''MaRDMO's scripts come into RDMO's interview of a MaRDMO project by a middleware; every other response stays as it is.
+'''MaRDMO's scripts come into RDMO's interview of a MaRDMO project by a middleware or a template tag (#349).
 
-The rendering of LaTeX (#190) and the layout of filled dropdowns (#226).
+The rendering of LaTeX (#190) and the layout of filled dropdowns (#226);
+every other response stays as it is.  The tag in RDMO's real interview:
+tests/db/test_interview_page.py.
 '''
 import html
 import json
@@ -9,10 +11,12 @@ from types import SimpleNamespace
 
 import pytest
 from django.http import HttpResponse, HttpResponseRedirect, JsonResponse, StreamingHttpResponse
+from django.template import Context, Template
 from django.test import override_settings
 
 from MaRDMO.components.dropdowns import BADGES
-from MaRDMO.middleware import PATH, MaRDMOInterview, check_middleware
+from MaRDMO.core.constants import BASE_URI
+from MaRDMO.middleware import MARKER, PATH, TAG, MaRDMOInterview, check_middleware, interview_scripts, interview_uses_tag
 
 PAGE = b'<html><head></head><body><div id="interview"></div></body></html>'
 
@@ -93,4 +97,73 @@ def test_the_check_warns_without_the_middleware():
         [warning] = check_middleware()
     assert warning.id == 'MaRDMO.W001' and PATH in warning.hint
     with override_settings(MIDDLEWARE=['django.middleware.common.CommonMiddleware', PATH]):
+        assert check_middleware() == []
+
+
+def test_the_scripts_carry_the_marker():
+    assert interview_scripts('mardmo-model-catalog').count(MARKER) == 1
+
+
+def test_a_page_that_has_the_scripts_already_stays_as_it_is(rf):
+    page = PAGE.replace(b'</body>', interview_scripts('mardmo-model-catalog').encode() + b'</body>')
+    assert respond(rf, HttpResponse(page)).content == page
+
+
+def render_tag(project):
+    return Template(f'{{% load mardmo_tags %}}{{% {TAG} project %}}').render(Context({'project': project}))
+
+
+def test_the_tag_gives_the_scripts_for_a_project_of_a_mardmo_catalog():
+    project = SimpleNamespace(catalog=SimpleNamespace(uri=f'{BASE_URI}questions/mardmo-model-catalog'))
+    page = render_tag(project)
+    assert page.count('math-preview.js') == 1 and page.count(MARKER) == 1
+    assert re.search(r'tabs\.js[^"]*" data-active="true"', page)
+
+
+@pytest.mark.parametrize('project', [
+    pytest.param(SimpleNamespace(catalog=SimpleNamespace(uri='https://example.org/questions/other')), id='another catalog'),
+    pytest.param(SimpleNamespace(catalog=None), id='no catalog'),
+    pytest.param(None, id='no project'),
+])
+def test_the_tag_gives_nothing_for_another_project(project):
+    assert render_tag(project) == ''
+
+
+def theme(settings, tmp_path, templates):
+    """The settings of a theme whose templates (``{name: source}``) come before RDMO's."""
+    for name, source in templates.items():
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text(source)
+    return override_settings(TEMPLATES=[{**settings.TEMPLATES[0], 'DIRS': [tmp_path, *settings.TEMPLATES[0].get('DIRS', [])]}])
+
+
+USES_TAG = f"{{% extends 'projects/project_interview.html' %}}{{% load mardmo_tags %}}" \
+           f"{{% block extra_body %}}{{{{ block.super }}}}{{% {TAG} project %}}{{% endblock %}}"
+
+
+def test_rdmos_interview_does_not_use_the_tag():
+    assert not interview_uses_tag()
+
+
+def test_a_theme_whose_interview_uses_the_tag(settings, tmp_path):
+    with theme(settings, tmp_path, {'projects/project_interview.html': USES_TAG}):
+        assert interview_uses_tag()
+
+
+def test_a_theme_whose_base_uses_the_tag(settings, tmp_path):
+    base = "{% extends 'core/base.html' %}{% load mardmo_tags %}{% block extra_body %}" \
+           f"{{% {TAG} project %}}{{% endblock %}}"
+    with theme(settings, tmp_path, {'core/page.html': base}):
+        assert interview_uses_tag()
+
+
+def test_a_theme_without_the_tag(settings, tmp_path):
+    plain = "{% extends 'projects/project_interview.html' %}{% block extra_body %}<p>theme</p>{% endblock %}"
+    with theme(settings, tmp_path, {'projects/project_interview.html': plain}):
+        assert not interview_uses_tag()
+
+
+def test_the_check_is_silent_when_the_theme_uses_the_tag(settings, tmp_path):
+    with theme(settings, tmp_path, {'projects/project_interview.html': USES_TAG}), \
+            override_settings(MIDDLEWARE=['django.middleware.common.CommonMiddleware']):
         assert check_middleware() == []
