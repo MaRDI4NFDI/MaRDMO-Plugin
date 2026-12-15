@@ -130,6 +130,8 @@ Contact the MaRDI consortium for the individual credentials. Wikidata needs no c
 `items` and `properties` are paths relative to the MaRDMO package. An absolute path uses your own files instead, e.g. the IDs of another Wikibase; they need the same names as MaRDMO's files.
 
 Formulas entered in the questionnaires are checked with the TeX checker of the MaRDI Portal before the export, so the RDMO server needs to be able to reach the MaRDI Portal. No credentials are needed for this check. Another Wikibase's TeX checker can be used instead, with its address in `MARDMO_PROVIDER['mardi']`, e.g. `'tex_check': 'https://wikibase.example.org/w/rest.php/math/v0/check/tex'`.
+
+The dropdowns search the MaRDI Portal by the MaRDI profiles of their items. On the MaRDI Portal every item has a page of its own in the main namespace, where its profile is indexed. A Wikibase that indexes the profile on the items themselves needs the namespace of its items in `MARDMO_PROVIDER['mardi']`, e.g. `'profile_namespace': 120`.
 <!-- --8<-- [end:connection] -->
 
 ## MaRDMO-Questionnaire        
