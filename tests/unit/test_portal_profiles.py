@@ -180,7 +180,8 @@ def test_classes_with_a_profile_are_searched_by_it_only(searches):
 
 
 def test_a_dropdown_of_both_kinds_searches_both_and_takes_them_in_turns(searches):
-    options = dropdowns.query_sources('s', 'Q7', sources=['mardi'], not_found=False, profiles=['Q9'])
+    # "l" is in the labels of both searches: they match equally well
+    options = dropdowns.query_sources('l', 'Q7', sources=['mardi'], not_found=False, profiles=['Q9'])
     ids = [option['id'] for option in options]
     assert sorted(searches) == [('class', 'Q7'), ('profile', ['Q9'], None)]
     # The first 25 have hits of both searches, each once
@@ -198,3 +199,16 @@ def test_the_cache_keeps_searches_with_other_profiles_apart(searches):
     dropdowns.query_sources('s', None, sources=['mardi'], not_found=False, profiles=['Q9'], exclude=['Q8'])
     dropdowns.query_sources('s', None, sources=['mardi'], not_found=False, profiles=['Q9'])
     assert searches == [('profile', ['Q9'], None), ('profile', ['Q9'], ['Q8'])]
+
+
+def test_the_best_matches_of_all_hits_are_offered_not_the_first_25(monkeypatch):
+    '''The portal's order put an exact label behind 25 others; all hits are ranked before 25 are kept.'''
+    hits = ([{'id': f'mardi:Q{n}', 'text': f'growth curve {n} (other)'} for n in range(1, 40)]
+            + [{'id': 'mardi:Q40', 'text': 'growth (the phenomenon)'}])
+    monkeypatch.setattr(dropdowns, 'query_api_per_profile', lambda term, profiles, exclude=None, raise_errors=False: hits)
+    options = dropdowns.query_sources('growth', None, sources=['mardi'], not_found=False, profiles=['Q9'])
+    ids = [option['id'] for option in options]
+    assert len(ids) == 25
+    assert ids[0] == 'mardi:Q40'
+    # Equally good matches keep the portal's order
+    assert ids[1:] == [f'mardi:Q{n}' for n in range(1, 25)]
