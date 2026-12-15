@@ -43,4 +43,4 @@ MaRDMO provides five catalogs:
 2. Select **Answer Questions** to work through the guided interview.
 3. Once complete, return to the project page and use the **Export to MaRDI Portal** button (for documentation catalogs) or **Query MaRDI Portal** button (for the search catalog) in the Export section on the right-hand side.
 
-Demo videos are available for [model documentation](https://www.youtube.com/watch?v=UmbBNUZJ994&list=PLgoPZ7uPWbo-jqDXzx4fSm_4JyAYEMPjn) and [algorithm documentation](https://www.youtube.com/playlist?list=PLgoPZ7uPWbo-aC9pnVMYRZYM3iygBYWwn).
+Demo videos are available for [model documentation](https://www.youtube.com/watch?v=pe3FkC3DGDw) and [algorithm documentation](https://www.youtube.com/playlist?list=PLgoPZ7uPWbo-aC9pnVMYRZYM3iygBYWwn).
