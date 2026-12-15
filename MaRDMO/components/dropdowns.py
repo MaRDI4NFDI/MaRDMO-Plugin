@@ -381,7 +381,7 @@ def query_sources(search, item_class=None, sources=None, not_found=True, roots=N
         results = pool.map(lambda func: func(search), source_functions.values())
     results_dict = dict(zip(source_functions.keys(), results, strict=True))
     if 'mardi-profiles' in results_dict:
-        # Taken in turns, so that the first 25 have hits of both searches
+        # Taken in turns, so that hits of both searches that match equally well alternate
         merged = {}
         for pair in zip_longest(results_dict.get('mardi', []), results_dict.pop('mardi-profiles')):
             merged.update({option['id']: option for option in pair if option and option['id'] not in merged})
@@ -391,7 +391,7 @@ def query_sources(search, item_class=None, sources=None, not_found=True, roots=N
     for source in sources:
         if source not in results_dict:
             continue
-        raw = results_dict[source][:25]
+        raw = results_dict[source]
         if source == 'wikidata':
             # query_api returns raw Wikibase search dicts; format them here
             display_key = 'display'
@@ -405,7 +405,10 @@ def query_sources(search, item_class=None, sources=None, not_found=True, roots=N
                 for r in raw
                 if display_key in r
             ]
-        options += raw
+        # The 25 that match the text best, of all hits (up to 50): the order of the search
+        # itself buries an exact label behind 25 others (search spike of 2026-12-14); the sort
+        # is stable, so the search's order still decides among equally good matches
+        options += sorted(raw, key=lambda opt: rank_by_search_term(opt, search))[:25]
 
     # A Wikidata item with the label and description of a MaRDI item is that
     # item; offer only the MaRDI one, the export would ask to select it anyway
