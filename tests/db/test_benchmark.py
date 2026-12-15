@@ -11,7 +11,7 @@ import json
 import pytest
 
 from MaRDMO import services
-from MaRDMO.benchmark import counts, formula_similarity, lines, similarity
+from MaRDMO.benchmark import _formula_likeness, counts, formula_similarity, lines, similarity
 from MaRDMO.core.ids import is_user_id
 from MaRDMO.model.symbols import canonical
 from MaRDMO.sources.portal import PortalItems
@@ -351,3 +351,26 @@ def test_the_portal_is_asked_for_twins_and_names(monkeypatch):
     assert asked == {'twins': ['wikidata:Q1', 'wikidata:Q2', 'wikidata:Q3'], 'names': ['Q5', 'Q78652']}
     assert twins == {'wikidata:Q1': 'mardi:Q78652'} and not failed
     assert names == {'mardi:Q78652': 'climatology', 'mardi:Q5': 'A paper'}
+
+
+def test_a_formula_goes_before_a_name(truth):
+    '''An equation named like the solution of the truth is still the equation (formulas before names).'''
+    document = truth('tsoularis_2001')
+    extraction = renamed(document)
+    ode, solution = (next(number for number, item in enumerate(document['items'])
+                          if item['answers'].get('Name') == name)
+                     for name in ('Richards growth ODE', 'Richards growth equation'))
+    mine = extraction['items'][ode]
+    mine['answers']['Name'] = 'Richards growth equation'
+    mine['answers']['Formula'] = [f'{formula(mine)} \\quad t > 0']
+    extraction['items'][solution]['answers']['Name'] = 'solution of the Richards equation'
+    result = services.score(extraction, document)
+    pairs = {match['truth']: (match['extraction'], match['by']) for match in result['matches']}
+    assert pairs[document['items'][ode]['id']] == (mine['id'], 'formula')
+    assert pairs[document['items'][solution]['id']] == (extraction['items'][solution]['id'], 'formula')
+
+
+def test_short_formulas_are_alike_only_when_nearly_the_same():
+    assert _formula_likeness('a > 0', 'r > 0') == 0.0 and _formula_likeness('a > 0', 'a>0') == 1.0
+    assert 0.6 < _formula_likeness('\\frac{dN}{dt} = r N', '\\frac{dN}{dt} = r N (1 - N)') < 0.85
+    assert _formula_likeness('s + i = k', '\\begin{cases} r \\to \\infty \\\\ s + i = k \\end{cases}') > 0.6

@@ -129,7 +129,8 @@ deleted when they return.
 `score` compares an extraction with a ground truth of the same catalog,
 for example a documentation of `tests/data/projects`. Items are matched
 per section: the same portal item, the same identifier, the same formula
-or a similar name. Their facts (options, references, relation rows with
+or a similar name. A similar formula goes before a similar name, because
+an equation and its solution may have the same name. Their facts (options, references, relation rows with
 type and assumptions) and their symbols are counted with precision,
 recall and F1; texts are compared by similarity. The symbols are
 compared after the rule "a symbol is entered once" on both sides, so an

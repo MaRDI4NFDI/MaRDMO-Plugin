@@ -7,7 +7,10 @@ catalog (e.g. a documentation of ``tests/data/projects``):
 1. **Items** are matched per section, one to one: the same item of the
    MaRDI Portal or Wikidata (also a Wikidata item and the portal item with
    its Wikidata QID, *twins*), the same identifier (a publication's DOI),
-   the same formula, or a similar name, best first (:data:`THRESHOLD`).
+   the same formula, or a similar name, best first (:data:`THRESHOLD`);
+   a formula goes before a name (an equation and its solution may have
+   the same name), and two short formulas count only if nearly the same
+   (``a > 0`` is not ``r > 0``, :data:`SHORT`).
    Then items still without match are matched
 
    - by their symbols: two quantities that stand for the same symbol in
@@ -76,6 +79,9 @@ THRESHOLD = 0.6
 
 STRONG = 0.85
 '''The similarity of names or formulas that matches before symbols and links do (weaker ones after them).'''
+
+SHORT = 6
+'''The TeX tokens below which a formula is short: two short ones are alike only if at least :data:`STRONG` alike.'''
 
 LINK_VOTES = 2
 '''The weight of links to matched items an item needs at least to be matched by its links (see :func:`_weight`).'''
@@ -279,42 +285,75 @@ def _prepared(document, twins, names):
 
 
 def _likeness(truth, extraction, expected, extracted, twinned):
-    '''``(similarity, how)`` of the truth item *expected* and the extracted item *extracted*.'''
+    '''``(similarity, how, formula, name)`` of the truth item *expected* and the extracted item *extracted*.
+
+    *similarity* and *how* are the best evidence; *formula* and *name* the
+    similarity of the formulas (0 without) and of the names, for the order
+    of :func:`match`.
+    '''
     if is_portal_item(expected[0]) and expected[0] == extracted[0]:
-        return 1.0, 'twin' if expected[0] in twinned else 'id'
+        return 1.0, 'twin' if expected[0] in twinned else 'id', 1.0, 1.0
     if truth.identifiers(expected[1]) & extraction.identifiers(extracted[1]):
-        return 1.0, 'identifier'
-    best = (similarity(truth.name(expected[1]), extraction.name(extracted[1])), 'name')
-    for mine in truth.formulas(expected[1]):
-        for theirs in extraction.formulas(extracted[1]):
-            best = max(best, (formula_similarity(mine, theirs), 'formula'))
-    return best
+        return 1.0, 'identifier', 1.0, 1.0
+    name = similarity(truth.name(expected[1]), extraction.name(extracted[1]))
+    formula = max((_formula_likeness(mine, theirs) for mine in truth.formulas(expected[1])
+                   for theirs in extraction.formulas(extracted[1])), default=0.0)
+    best = max((name, 'name'), (formula, 'formula'))
+    return best[0], best[1], formula, name
+
+
+def _formula_likeness(first, second):
+    ''':func:`formula_similarity`, but 0 for two short formulas (:data:`SHORT`) less than :data:`STRONG` alike.
+
+    In two conditions or parameter values of three tokens one other token
+    is another statement, not a variant of the same (a short formula in a
+    longer one still counts: a part of it).
+    '''
+    likeness = formula_similarity(first, second)
+    if likeness < STRONG and max(len(tokens(first)), len(tokens(second))) < SHORT:
+        return 0.0
+    return likeness
+
+
+def _rank(candidate):
+    '''The order of the candidates of :func:`match`: the same item, then strong formulas, then the rest.
+
+    A formula at least :data:`STRONG` alike goes before every name: the
+    formula is what a formulation says, its name a label (an equation and
+    its solution may well have the same).  Within a rank the more alike go
+    first, and between formulas equally alike (short ones: ``\\beta = 1``)
+    the more alike name.
+    '''
+    likeness, how, formula, name = candidate[:4]
+    rank = 0 if how in ('id', 'twin', 'identifier') else 1 if formula >= STRONG else 2
+    return rank, -(formula if rank == 1 else likeness), -name
 
 
 def match(truth, extraction, threshold=THRESHOLD, twinned=frozenset()):
     '''``[(truth ID, extraction ID, how, similarity)]``: the items matched one to one per section, best first.
 
-    Strong evidence first: the same item or identifier, a formula or a name
-    at least :data:`STRONG` alike.  Then, in turns as long as new pairs are
-    found, by symbol (:func:`_by_symbol`) and by link (:func:`_by_link`);
-    only then names and formulas at least *threshold* alike, for the items
-    still without match, and symbols and links again.  So a quantity whose
-    symbol says what it is is not taken by a similar name first.
+    Strong evidence first: the same item or identifier, a formula at least
+    :data:`STRONG` alike, then a name so alike (:func:`_rank`).  Then, in
+    turns as long as new pairs are found, by symbol (:func:`_by_symbol`)
+    and by link (:func:`_by_link`); only then names and formulas at least
+    *threshold* alike, for the items still without match, and symbols and
+    links again.  So a quantity whose symbol says what it is is not taken
+    by a similar name first.
     '''
     candidates = []
     for expected in truth.items.items():
         for extracted in extraction.items.items():
             if expected[1][SECTION] != extracted[1][SECTION]:
                 continue
-            likeness, how = _likeness(truth, extraction, expected, extracted, twinned)
+            likeness, how, formula, name = _likeness(truth, extraction, expected, extracted, twinned)
             if likeness >= threshold:
-                candidates.append((likeness, how in ('id', 'twin'), expected[0], extracted[0], how))
-    candidates.sort(key=lambda pair: (-pair[0], not pair[1]))
+                candidates.append((likeness, how, formula, name, expected[0], extracted[0]))
+    candidates.sort(key=_rank)
     matched = []
     for level in (STRONG, threshold):
         used = {expected for expected, _, _, _ in matched}
         taken = {extracted for _, extracted, _, _ in matched}
-        for likeness, _, expected, extracted, how in candidates:
+        for likeness, how, _, _, expected, extracted in candidates:
             if likeness < level or expected in used or extracted in taken:
                 continue
             used.add(expected)
