@@ -1,31 +1,56 @@
 '''System checks of MaRDMO's deployment (``python manage.py check``).
 
-- ``MaRDMO.W002`` (:func:`check_migrations`): MaRDMO's tables are missing or not
-  up to date (``python manage.py migrate`` was not run after an update).  MaRDMO
-  then works without its baseline (#241): what it loaded from the MaRDI Portal
-  is not recorded.
+- ``MaRDMO.W002`` (:func:`check_old_tables`): the tables of MaRDMO 0.8.0
+  (``mardmo_portal_item``, ``mardmo_baseline_answer``) are still in the
+  database.  MaRDMO keeps the baseline as answers of the project since 0.8.1
+  (#350); the tables refer to RDMO's projects, so a project with rows in them
+  cannot be deleted by an RDMO without MaRDMO.
+- ``MaRDMO.W003`` (:func:`check_baseline_attribute`): the attribute of the
+  baseline is missing (the questionnaire of this MaRDMO version is not
+  imported).  MaRDMO then does not record what it loads from the MaRDI
+  Portal (#241, :mod:`MaRDMO.project.baseline`).
 
-(``MaRDMO.W001``, the middleware, is in :mod:`MaRDMO.middleware`.)
+Without a database (e.g. a check while an image is built) they say nothing.
+(``MaRDMO.W001``, the interview's scripts, is in :mod:`MaRDMO.middleware`.)
 '''
 from django.core.checks import Warning as CheckWarning
 from django.db import DEFAULT_DB_ALIAS, DatabaseError, connections
-from django.db.migrations.executor import MigrationExecutor
+
+from .project.baseline import ATTRIBUTE
+
+# The tables of MaRDMO 0.8.0 (its migration 0001_baseline)
+OLD_TABLES = ('mardmo_baseline_answer', 'mardmo_portal_item')
 
 
-def check_migrations(app_configs=None, **kwargs):
-    '''Warn when MaRDMO's migrations are not all applied; say nothing without a database.'''
+def check_old_tables(app_configs=None, **kwargs):
+    '''Warn while the tables of MaRDMO 0.8.0 are in the database.'''
     try:
-        executor = MigrationExecutor(connections[DEFAULT_DB_ALIAS])
-        targets = [node for node in executor.loader.graph.leaf_nodes() if node[0] == 'MaRDMO']
-        missing = executor.migration_plan(targets)
+        found = sorted(set(OLD_TABLES) & set(connections[DEFAULT_DB_ALIAS].introspection.table_names()))
     except DatabaseError:
-        # No database to ask (e.g. a check while an image is built): nothing to tell
         return []
-    if not missing:
+    if not found:
         return []
     return [CheckWarning(
-        'MaRDMO\'s tables are missing or not up to date: MaRDMO does not record what it loads from the MaRDI '
-        'Portal.',
-        hint='Run "python manage.py migrate" (after every update of MaRDMO).',
+        f'The tables of MaRDMO 0.8.0 are still in the database ({", ".join(found)}): MaRDMO no longer uses '
+        'them, and a project with rows in them cannot be deleted by an RDMO without MaRDMO.',
+        hint=f'Remove them: DROP TABLE {", ".join(found)}; and DELETE FROM django_migrations WHERE '
+             "app = 'MaRDMO'; (or, before updating, run \"python manage.py migrate MaRDMO zero\" with MaRDMO 0.8.0).",
         id='MaRDMO.W002',
+    )]
+
+
+def check_baseline_attribute(app_configs=None, **kwargs):
+    '''Warn when the attribute of the baseline is missing: the questionnaire of this version is not imported.'''
+    from rdmo.domain.models import Attribute  # noqa: PLC0415 (the app registry is ready only when checks run)
+    try:
+        present = Attribute.objects.filter(uri=ATTRIBUTE).exists()
+    except DatabaseError:
+        return []
+    if present:
+        return []
+    return [CheckWarning(
+        f'The attribute {ATTRIBUTE} is missing: MaRDMO does not record what it loads from the MaRDI Portal, so '
+        'the export cannot tell the rows the user added to a portal item from those MaRDMO loaded.',
+        hint='Import the questionnaire of this MaRDMO version (its attributes.xml or the whole catalog).',
+        id='MaRDMO.W003',
     )]

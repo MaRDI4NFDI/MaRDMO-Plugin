@@ -135,12 +135,10 @@ layers = [
     "export",
     "components",
     "project | sources",
-    # MaRDMO's own tables (the baseline of portal items, #241): RDMO's models, nothing of MaRDMO
-    "models",
     "core",
 ]
 exhaustive = true
-exhaustive_ignores = ["locale", "static", "templates", "data", "migrations"]
+exhaustive_ignores = ["locale", "static", "templates", "data"]
 ignore_imports = [
     # The one exception: sources/ commits MaRDMO's pending writes before a
     # request, so no transaction stays open while waiting for the answer

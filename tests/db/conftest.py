@@ -6,6 +6,11 @@ runs in a transaction that is rolled back.  Answers are saved without
 signals (bulk_create), so MaRDMO's handlers, which would ask the portal,
 only run where a test sends a signal itself (:func:`select`, with the
 answers of the portal from a recording, :func:`portal`).
+
+The attribute of the baseline (#350) is in the questionnaire since 2.5.1;
+for an older questionnaire of the series (the release tests against all of
+them) the test database adds it, so the tests of the baseline do not depend
+on the questionnaire's version.  Without it: tests/db/test_baseline.py.
 '''
 import os
 
@@ -22,6 +27,7 @@ from rdmo.questions.models import Catalog
 
 from MaRDMO.core.constants import BASE_URI
 from MaRDMO.core.config import get_questions
+from MaRDMO.project.baseline import ATTRIBUTE
 from MaRDMO.project.writes import value_editor
 from MaRDMO.sources.portal import PortalItems
 from tests.support.recordings import record, replay
@@ -41,6 +47,8 @@ def django_db_setup(django_db_setup, django_db_blocker, questionnaire):
                         for element in import_elements(elements)
                         if element['errors'] or element['warnings']}
             assert not problems, f'{name}: {problems}'
+        if not Attribute.objects.filter(uri=ATTRIBUTE).exists():
+            Attribute.objects.create(uri_prefix=ATTRIBUTE.split('/domain/')[0], key=ATTRIBUTE.rsplit('/', 1)[1])
 
 
 @pytest.fixture

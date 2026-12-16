@@ -1,10 +1,10 @@
-'''The baseline of the MaRDI Portal items a project loaded (#241).
+'''The baseline of the MaRDI Portal items a project loaded (#241), stored as answers of the project (#350).
 
 When MaRDMO fills in the page of a MaRDI Portal item, it records the answers
-it wrote for that page (:class:`~MaRDMO.models.PortalItem`,
-:class:`~MaRDMO.models.BaselineAnswer`).  Curating portal items compares them
-with the project's answers and the portal at the export, so that only what
-the user changed is changed on the portal.
+it wrote for that page.  Curating portal items compares them with the
+project's answers and the portal at the export, so that only what the user
+changed is changed on the portal; the export's checks already read them
+(:func:`loaded_rows`, #283).
 
 - :func:`recording`: the router records the pages its handler filled; the
   fill-in reports them (:func:`filled_page`), and at the end of the
@@ -18,24 +18,41 @@ the user changed is changed on the portal.
   (:func:`forget_page`); :func:`baseline_of` checks that the page still has
   the item.
 - Only items of the MaRDI Portal: a Wikidata item becomes a new item at the
-  export.  Copied, imported and older projects have no baseline (safe by
-  default).
+  export.
 
-The baseline never breaks the fill-in (:func:`_safely`): each access to its
-tables runs in a savepoint of its own, and a database error (e.g. the tables
-are missing because ``migrate`` was not run) is logged and otherwise ignored.
-An item without baseline is only protected, never curated.
+**Storage.**  MaRDMO has no tables of its own (#350: they tied MaRDMO to
+RDMO's project table, which broke deleting projects in a multisite
+deployment without MaRDMO).  The baseline of a page is one answer of the
+project for the attribute :data:`ATTRIBUTE`, which no question asks: its
+text is the baseline as JSON (:class:`Baseline`), its external ID names the
+page (``baseline:<section>:<page>``), and each page has a
+``collection_index`` of its own (RDMO's import tells answers apart by their
+place).  So it lives and dies with the project: snapshots, copies and RDMO's
+export and import of a project carry it, and deleting a project deletes it.
+RDMO's interview never shows it, and deleting or copying a tab does not touch
+it (RDMO's set operations take only the attributes of the catalog's
+questions): :func:`forget_page` follows the tabs.
+
+The baseline never breaks the fill-in (:func:`_safely`): each access runs in
+a savepoint of its own, and a database error is logged and otherwise
+ignored.  Without the attribute (the questionnaire of MaRDMO 0.8.1 is not
+imported) nothing is recorded, which is logged once (``manage.py check``
+warns, :func:`MaRDMO.checks.check_baseline_attribute`); a baseline that
+cannot be read counts as none.  An item without baseline is only protected,
+never curated.
 '''
+import json
 import logging
 from contextlib import contextmanager
 from contextvars import ContextVar
+from dataclasses import dataclass, field
 
 from django.db import DatabaseError, transaction
-from django.db.models import Q
+from django.db.models import Max, Q
+from rdmo.domain.models import Attribute
 from rdmo.projects.models import Value
 
 from ..core.constants import BASE_URI
-from ..models import BaselineAnswer, PortalItem
 
 logger = logging.getLogger(__name__)
 
@@ -43,8 +60,45 @@ logger = logging.getLogger(__name__)
 _FILLED = ContextVar('mardmo_baseline_filled', default=None)
 
 DOMAIN = f'{BASE_URI}domain/'
-# A missing table is logged once per process, not at every write
+# The attribute of the baseline's answers (in the questionnaire's attributes.xml, no question)
+ATTRIBUTE = f'{DOMAIN}mardmo-baseline'
+# The external ID of the answer of a page's baseline: baseline:<section>:<page>
+_KEY = 'baseline:{}:{}'
+# An error is logged once per process, not at every write
 _LOGGED = set()
+
+
+@dataclass
+class Baseline:
+    '''The baseline of a page: the item's QID, the answers as MaRDMO wrote them, and the switch for curating.
+
+    *answers* are ``(attribute, set_prefix, set_index, collection_index,
+    text, option, external_id)``; *curate* unlocks curating the item on the
+    portal (#241; off until the user switches it on).
+    '''
+
+    qid: str
+    answers: list = field(default_factory=list)
+    curate: bool = False
+
+    def dumps(self):
+        return json.dumps({'qid': self.qid, 'curate': self.curate, 'answers': self.answers}, ensure_ascii=False)
+
+    @classmethod
+    def loads(cls, text):
+        '''The baseline of the JSON *text*, or ``None`` if it cannot be read.'''
+        try:
+            data = json.loads(text or '')
+            return cls(qid=str(data['qid']), curate=bool(data.get('curate')),
+                       answers=[tuple(answer) for answer in data.get('answers', [])])
+        except (ValueError, TypeError, KeyError):
+            return None
+
+
+def _log_once(key, message, *args):
+    if key not in _LOGGED:
+        _LOGGED.add(key)
+        logger.error(message, *args)
 
 
 def _safely(action, *args):
@@ -53,11 +107,27 @@ def _safely(action, *args):
         with transaction.atomic():
             return action(*args)
     except DatabaseError as error:
-        if type(error).__name__ not in _LOGGED:
-            _LOGGED.add(type(error).__name__)
-            logger.error('MaRDMO could not record what it loaded from the MaRDI Portal (has '
-                         '"python manage.py migrate" been run?): %s', error)
+        _log_once(type(error).__name__, 'MaRDMO could not record what it loaded from the MaRDI Portal: %s', error)
         return None
+
+
+def _attribute():
+    '''The attribute of the baseline (:data:`ATTRIBUTE`), or ``None`` (logged once) if the questionnaire lacks it.'''
+    attribute = Attribute.objects.filter(uri=ATTRIBUTE).first()
+    if attribute is None:
+        _log_once('attribute', 'MaRDMO does not record what it loads from the MaRDI Portal: the attribute %s is '
+                  'missing (import the questionnaire of this MaRDMO version).', ATTRIBUTE)
+    return attribute
+
+
+def _entries(project_id):
+    '''The answers holding the baselines of the project's pages (not those of snapshots).'''
+    return Value.objects.filter(project_id=project_id, snapshot=None, attribute__uri=ATTRIBUTE)
+
+
+def _entry(project_id, section, page):
+    '''The answer holding the baseline of the page, or ``None``.'''
+    return _entries(project_id).filter(external_id=_KEY.format(section, page)).first()
 
 
 def section_of(uri):
@@ -109,33 +179,46 @@ def filled_page(project, page_uri, page, external_id):
 
 
 def record(project_id, section, page, qid):
-    '''Copy the answers of the page into its baseline, replacing an earlier one.'''
-    PortalItem.objects.filter(project_id=project_id, section=section, page=page).delete()
-    item = PortalItem.objects.create(project_id=project_id, section=section, page=page, qid=qid)
-    BaselineAnswer.objects.bulk_create([_copy(item, value) for value in
-                                        page_answers(project_id, section, page).select_related('attribute', 'option')])
-    return item
+    '''Copy the answers of the page into its baseline, replacing an earlier one; ``None`` without the attribute.'''
+    attribute = _attribute()
+    if attribute is None:
+        return None
+    answers = [_copy(value) for value in page_answers(project_id, section, page).select_related('attribute', 'option')]
+    baseline = Baseline(qid=qid, answers=sorted(answers, key=_place))
+    entry = _entry(project_id, section, page)
+    if entry is None:
+        last = _entries(project_id).aggregate(last=Max('collection_index'))['last']
+        entry = Value(project_id=project_id, snapshot=None, attribute=attribute, set_prefix='', set_index=0,
+                      collection_index=0 if last is None else last + 1, external_id=_KEY.format(section, page))
+    entry.text = baseline.dumps()
+    entry.save()
+    return baseline
 
 
-def _copy(item, value):
-    return BaselineAnswer(item=item, attribute=value.attribute.uri, set_prefix=value.set_prefix,
-                          set_index=value.set_index, collection_index=value.collection_index,
-                          text=value.text or '', option=value.option.uri if value.option else '',
-                          external_id=value.external_id or '')
+def _copy(value):
+    '''An answer of a page as the baseline holds it.'''
+    return (value.attribute.uri, value.set_prefix, value.set_index, value.collection_index, value.text or '',
+            value.option.uri if value.option else '', value.external_id or '')
+
+
+def _place(answer):
+    '''The place of a baseline answer: attribute, set_prefix, set_index, collection_index.'''
+    return answer[:4]
 
 
 def baseline_of(project, section, page):
-    '''The :class:`~MaRDMO.models.PortalItem` of the page, if the page still has its item; else ``None``.'''
+    '''The :class:`Baseline` of the page, if the page still has its item; else ``None``.'''
     return _safely(_baseline_of, project, section, page)
 
 
 def _baseline_of(project, section, page):
-    item = PortalItem.objects.filter(project=project, section=section, page=page).first()
-    if item is None:
+    entry = _entry(getattr(project, 'pk', project), section, page)
+    baseline = Baseline.loads(entry.text) if entry else None
+    if baseline is None:
         return None
     holds = Value.objects.filter(project=project, snapshot=None, attribute__uri=f'{DOMAIN}{section}/id',
-                                 set_prefix='', set_index=page, external_id=f'mardi:{item.qid}').exists()
-    return item if holds else None
+                                 set_prefix='', set_index=page, external_id=f'mardi:{baseline.qid}').exists()
+    return baseline if holds else None
 
 
 def _content(attribute, option, external_id, text):
@@ -189,12 +272,13 @@ def loaded_rows(project, section, page):
 
 
 def _loaded_rows(project, section, page):
-    item = _baseline_of(project, section, page)
-    if item is None:
+    baseline = _baseline_of(project, section, page)
+    if baseline is None:
         return None
     current = page_answers(project, section, page).values_list(
         'attribute__uri', 'set_prefix', 'set_index', 'option__uri', 'external_id', 'text')
-    recorded = item.answers.values_list('attribute', 'set_prefix', 'set_index', 'option', 'external_id', 'text')
+    recorded = [(attribute, set_prefix, set_index, option, external_id, text)
+                for attribute, set_prefix, set_index, _, text, option, external_id in baseline.answers]
     return LoadedRows(_rows(current, page), _rows(recorded, page))
 
 
@@ -209,12 +293,15 @@ def follow_internal_write(value):
 
 
 def _follow(value, section):
-    item = PortalItem.objects.filter(project_id=value.project_id, section=section, page=page_of(value)).first()
-    if item is None:
+    entry = _entry(value.project_id, section, page_of(value))
+    baseline = Baseline.loads(entry.text) if entry else None
+    if baseline is None:
         return
-    item.answers.filter(attribute=value.attribute.uri, set_prefix=value.set_prefix, set_index=value.set_index,
-                        collection_index=value.collection_index).delete()
-    _copy(item, value).save()
+    answer = _copy(value)
+    baseline.answers = sorted([kept for kept in baseline.answers if _place(kept) != _place(answer)] + [answer],
+                              key=_place)
+    entry.text = baseline.dumps()
+    entry.save()
 
 
 def forget_page(value, deleted=False):
@@ -222,8 +309,15 @@ def forget_page(value, deleted=False):
     section = section_of(value.attribute.uri)
     if not section or value.set_prefix or value.attribute.uri != f'{DOMAIN}{section}/id':
         return
-    items = PortalItem.objects.filter(project_id=value.project_id, section=section, page=value.set_index)
+    _safely(_forget, value, section, deleted)
+
+
+def _forget(value, section, deleted):
+    entry = _entry(value.project_id, section, value.set_index)
+    if entry is None:
+        return
     identifier = value.external_id or ''
-    if not deleted and identifier.startswith('mardi:'):
-        items = items.exclude(qid=identifier.split(':', 1)[1])
-    _safely(items.delete)
+    baseline = Baseline.loads(entry.text)
+    if not deleted and identifier.startswith('mardi:') and baseline and baseline.qid == identifier.split(':', 1)[1]:
+        return
+    entry.delete()
