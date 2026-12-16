@@ -67,9 +67,10 @@ class MaRDMOConfig(AppConfig):
 
         from . import router  # noqa: F401  (registers the signal receivers)
         from django.core import checks
-        from .checks import check_migrations
+        from .checks import check_baseline_attribute, check_old_tables
         from .middleware import check_middleware
-        # manage.py check warns when the settings lack the middleware of the interview,
-        # and when MaRDMO's tables are missing or not up to date (#241)
+        # manage.py check warns when nothing adds the interview's scripts, when the tables of
+        # MaRDMO 0.8.0 are still there, and when the attribute of the baseline is missing (#350)
         checks.register(check_middleware)
-        checks.register(check_migrations)
+        checks.register(check_old_tables)
+        checks.register(check_baseline_attribute)
