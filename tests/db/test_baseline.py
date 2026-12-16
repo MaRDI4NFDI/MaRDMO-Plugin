@@ -19,7 +19,7 @@ from rdmo.projects.models import Snapshot, Value
 from rdmo.projects.utils import copy_project
 
 from MaRDMO.core.constants import BASE_URI
-from MaRDMO.project.baseline import ATTRIBUTE, Baseline, baseline_of, page_answers
+from MaRDMO.project.baseline import ATTRIBUTE, Baseline, baseline_of, loaded_rows, page_answers
 from MaRDMO.project.writes import value_editor
 from tests.db.conftest import answer, save, select
 from tests.db.test_hydration import CASES, PAGES
@@ -166,6 +166,51 @@ def test_a_baseline_that_cannot_be_read_counts_as_none(project, portal):
                          external_id=f'baseline:model:{page}').update(text='{not json')
     assert baseline_of(documentation, 'model', page) is None
     assert Baseline.loads(json.dumps({'answers': []})) is None
+
+
+def test_a_baseline_of_another_shape_counts_as_none(project, portal):
+    # Valid JSON from RDMO's import or API that MaRDMO did not write: no reader breaks on it
+    documentation = selected(project, portal, 'si_model')
+    page, _ = model_page(documentation)
+    Value.objects.filter(project=documentation, attribute__uri=ATTRIBUTE,
+                         external_id=f'baseline:model:{page}').update(
+        text=json.dumps({'qid': 'Q6675167', 'answers': [['some text']]}))
+    assert baseline_of(documentation, 'model', page) is None
+    assert loaded_rows(documentation, 'model', page) is None
+
+
+ANSWER = ['attribute', '0|1', 0, 0, 'text', '', '']
+
+
+@pytest.mark.parametrize('data', [
+    None, [], {}, 'Q42',
+    {'qid': 'Q42'},
+    {'qid': 42, 'answers': []},
+    {'qid': 'mardi:Q42', 'answers': []},
+    {'qid': 'Q42', 'answers': None},
+    {'qid': 'Q42', 'answers': {}},
+    {'qid': 'Q42', 'answers': [['incomplete']]},
+    {'qid': 'Q42', 'answers': [ANSWER + ['eighth']]},
+    {'qid': 'Q42', 'answers': ['attribute']},
+    {'qid': 'Q42', 'answers': [['attribute', 123, 0, 0, 'text', '', '']]},
+    {'qid': 'Q42', 'answers': [['attribute', '0|invalid', 0, 0, 'text', '', '']]},
+    {'qid': 'Q42', 'answers': [['attribute', '0|', 0, 0, 'text', '', '']]},
+    {'qid': 'Q42', 'answers': [['attribute', '', '0', 0, 'text', '', '']]},
+    {'qid': 'Q42', 'answers': [['attribute', '', 0, True, 'text', '', '']]},
+    {'qid': 'Q42', 'answers': [['attribute', '', 0, 0, ['text'], '', '']]},
+    {'qid': 'Q42', 'answers': [['attribute', '', 0, 0, 'text', None, '']]},
+    {'qid': 'Q42', 'answers': [], 'curate': 'false'},
+])
+def test_a_baseline_of_another_shape_cannot_be_read(data):
+    assert Baseline.loads(json.dumps(data)) is None
+
+
+@pytest.mark.parametrize('curate', [False, True])
+def test_a_baseline_reads_back_as_written(curate):
+    baseline = Baseline(qid='Q42', answers=[tuple(ANSWER), ('attribute', '', 3, 1, '', 'option', 'mardi:Q1')],
+                        curate=curate)
+    assert Baseline.loads(baseline.dumps()) == baseline
+    assert Baseline.loads(json.dumps({'qid': 'Q42', 'answers': []})) == Baseline(qid='Q42')
 
 
 def test_a_project_without_baseline_has_none(project):
