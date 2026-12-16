@@ -12,7 +12,7 @@ from MaRDMO.core.constants import BASE_URI
 from MaRDMO.core.entities import RelatantWithQualifier
 from MaRDMO.model.checks import ModelChecks
 from MaRDMO.model.entities import MathematicalFormulation, QuantityOrQuantityKind
-from MaRDMO.models import PortalItem
+from MaRDMO.project.baseline import ATTRIBUTE, baseline_of
 from MaRDMO.project.baseline import LoadedRows, record
 from tests.db.conftest import answer, django_db_setup, save, select  # noqa: F401 (fixture)
 from tests.db.test_approximation_assumptions import portal_items  # noqa: F401 (fixture)
@@ -53,7 +53,7 @@ def general(project, portal_items, offline):  # noqa: F811
     portal_items[GENERAL[0]] = MathematicalFormulation(approximated_by=[RelatantWithQualifier(*SPECIAL, '')])
     documentation = project('mardmo-model-catalog')
     select(documentation, 'model', 'Mathematical Formulation', GENERAL[0], GENERAL[1])
-    assert PortalItem.objects.filter(project=documentation, section='formulation', page=0).exists()
+    assert baseline_of(documentation, 'formulation', 0) is not None
     return documentation
 
 
@@ -81,7 +81,7 @@ def test_a_loaded_row_the_user_moved_stays_a_hint(general):
 
 def test_without_baseline_a_portal_page_keeps_its_hints(general):
     relation(general, 'approximated-by', OTHER[0], OTHER[1], 5)
-    PortalItem.objects.filter(project=general).delete()
+    general.values.filter(attribute__uri=ATTRIBUTE).delete()
     assert findings(general, ASSUMPTION) == [('F1', True)]
 
 

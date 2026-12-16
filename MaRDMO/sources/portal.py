@@ -12,12 +12,13 @@
 import hashlib
 import json
 import logging
+import re
 from dataclasses import dataclass, field
 
 import requests
 from django.core.cache import cache
 
-from ..core.config import get_properties, get_url
+from ..core.config import get_profile_namespace, get_properties, get_url
 from ..core.ids import clean_arxiv_id, item_text
 from .http import SEARCH_RETRY_WAIT, SEARCH_TIMEOUT, request_with_retry, search_deadline
 from .sparql import query_sparql
@@ -43,6 +44,8 @@ PORTAL_LOOKUP_TIMEOUT = 15 * 60
 PORTAL_LOOKUP_CHUNK = 50
 # The site of the MaRDI Portal's pages in the sitelinks of its items
 PORTAL_SITE = 'mardi'
+# The page of an item of its own: "Item:Q42"
+_ITEM_PAGE_RE = re.compile(r'[^:]+:(Q[0-9]+)')
 
 
 @dataclass
@@ -330,7 +333,7 @@ def find_publications_by_identifiers(identifiers, waits=(SEARCH_RETRY_WAIT,), de
                               for form in (portal_doi_forms(value) if name == 'DOI' else [value]))
         response = request_with_retry(
             'get', get_url('mardi', 'api'), waits=waits, deadline=deadline, timeout=TWIN_TIMEOUT,
-            headers={'User-Agent': 'MaRDMO (https://zib.de; reidelbach@zib.de)'},
+            headers={'User-Agent': USER_AGENT},
             params={'action': 'query', 'list': 'search', 'srsearch': f'haswbstatement:{statements}',
                     'srnamespace': 120, 'srlimit': 50, 'srprop': '', 'format': 'json'})
         response.raise_for_status()
@@ -387,6 +390,25 @@ def portal_identifiers(qids, waits=(SEARCH_RETRY_WAIT,), deadline=None):
                   for value in claim_values(entities.get(qid, {}), properties[name])} for qid in qids}
 
 
+# Characters of CirrusSearch's query syntax; and punctuation at the edge of a word.  Right before
+# the appended ``*`` both empty the result: "linear rotor (polar)*", "SIR model.*", "r-*"
+_SEARCH_SYNTAX = re.compile(r'[()\[\]{}<>"~^!?*:\\/|&+=]')
+_WORD_EDGES = re.compile(r'^\W+|\W+$')
+
+
+def prefix_query(search_term):
+    '''*search_term* as a prefix query of the portal's full-text search, or ``None`` if it has no word.
+
+    Characters of the query syntax become spaces, and every word loses the
+    punctuation at its edges (``r-`` -> ``r``, ``Kadane'`` -> ``Kadane``);
+    punctuation inside a word stays (``r-ghypernet``, ``Kadane's``,
+    ``v0.7.0``).  The last word is searched as a prefix (``*``).
+    '''
+    words = [_WORD_EDGES.sub('', word) for word in _SEARCH_SYNTAX.sub(' ', search_term or '').split()]
+    words = [word for word in words if word]
+    return f'{" ".join(words)}*' if words else None
+
+
 def query_api_per_class(search_term: str, item_class, raise_errors: bool = False) -> list[dict]:
     '''Search the MaRDI portal for items belonging to one or more Wikibase classes.
 
@@ -397,7 +419,7 @@ def query_api_per_class(search_term: str, item_class, raise_errors: bool = False
     the configured ``properties.json`` so it works across portals.
 
     Args:
-        search_term: Free-text search string (appended with ``*`` for prefix matching).
+        search_term: Free-text search string (as a prefix query, :func:`prefix_query`).
         item_class:  QID string or list of QID strings; e.g. ``"Q42"`` or
                      ``["Q42", "Q43"]``.
         raise_errors: Raise request errors instead of returning an empty list,
@@ -409,6 +431,9 @@ def query_api_per_class(search_term: str, item_class, raise_errors: bool = False
     '''
     if isinstance(item_class, str):
         item_class = [item_class]
+    query = prefix_query(search_term)
+    if query is None:
+        return []
 
     instance_of  = get_properties()['instance of']
     class_filter = '|'.join(f'{instance_of}={qid}' for qid in item_class)
@@ -421,13 +446,13 @@ def query_api_per_class(search_term: str, item_class, raise_errors: bool = False
             params={
                 'action':      'query',
                 'list':        'search',
-                'srsearch':    f'{search_term}* haswbstatement:{class_filter}',
+                'srsearch':    f'{query} haswbstatement:{class_filter}',
                 'srnamespace': 120,
                 'srlimit':     50,
                 'srprop':      'snippet',
                 'format':      'json',
             },
-            headers={'User-Agent': 'MaRDMO (https://zib.de; reidelbach@zib.de)'},
+            headers={'User-Agent': USER_AGENT},
             timeout=SEARCH_TIMEOUT,
         )
         search_resp.raise_for_status()
@@ -452,7 +477,7 @@ def query_api_per_profile(search_term, profiles, exclude=None, raise_errors=Fals
     *exclude* (another class with the same profile) are left out.
 
     Args:
-        search_term: Free-text search string (appended with ``*`` for prefix matching).
+        search_term: Free-text search string (as a prefix query, :func:`prefix_query`).
         profiles:    QIDs of MaRDI profiles.
         exclude:     QIDs of classes whose items are left out.
         raise_errors: Raise request errors instead of returning an empty list.
@@ -460,6 +485,9 @@ def query_api_per_profile(search_term, profiles, exclude=None, raise_errors=Fals
     Returns:
         Option dicts as :func:`query_api_per_class` returns them.
     '''
+    query = prefix_query(search_term)
+    if query is None:
+        return []
     profile_type = get_properties()['MaRDI profile type']
     facets = ' '.join(f'haswbfacet:{profile_type}={qid}' for qid in profiles)
     deadline = search_deadline()
@@ -472,14 +500,14 @@ def query_api_per_profile(search_term, profiles, exclude=None, raise_errors=Fals
             params={
                 'action':       'query',
                 'generator':    'search',
-                'gsrsearch':    f'{search_term}* {facets}',
-                'gsrnamespace': 0,
+                'gsrsearch':    f'{query} {facets}',
+                'gsrnamespace': get_profile_namespace('mardi'),
                 'gsrlimit':     50,
                 'prop':         'pageprops',
                 'ppprop':       'wikibase_item',
                 'format':       'json',
             },
-            headers={'User-Agent': 'MaRDMO (https://zib.de; reidelbach@zib.de)'},
+            headers={'User-Agent': USER_AGENT},
             timeout=SEARCH_TIMEOUT,
         )
         response.raise_for_status()
@@ -494,7 +522,8 @@ def query_api_per_profile(search_term, profiles, exclude=None, raise_errors=Fals
     # found by its title (the item's sitelink), else left out
     ranked = sorted(pages, key=lambda page: page.get('index', 0))
     unlinked = [page['title'] for page in ranked
-                if not page.get('pageprops', {}).get('wikibase_item') and page.get('title')]
+                if not page.get('pageprops', {}).get('wikibase_item') and not _item_of_page(page)
+                and page.get('title')]
     by_title = {}
     if unlinked:
         try:
@@ -506,9 +535,19 @@ def query_api_per_profile(search_term, profiles, exclude=None, raise_errors=Fals
         if by_title:
             logger.warning("Profile pages of the MaRDI Portal without their item property, found by their "
                            "title: %s", ', '.join(f'{title} ({qid})' for title, qid in by_title.items()))
-    qids = list(dict.fromkeys(page.get('pageprops', {}).get('wikibase_item') or by_title.get(page.get('title'))
-                              for page in ranked))
+    qids = list(dict.fromkeys(page.get('pageprops', {}).get('wikibase_item') or _item_of_page(page)
+                              or by_title.get(page.get('title')) for page in ranked))
     return _portal_options([qid for qid in qids if qid], raise_errors, exclude)
+
+
+def _item_of_page(page):
+    '''The QID of a search hit that is an item's own page (``Item:Q42``, outside the main namespace), else ``None``.
+
+    Where the profile search searches the items themselves
+    (:func:`~MaRDMO.core.config.get_profile_namespace`).
+    '''
+    found = _ITEM_PAGE_RE.fullmatch(page.get('title') or '')
+    return found.group(1) if found and page.get('ns', 0) != 0 else None
 
 
 def items_of_pages(titles, deadline=None):

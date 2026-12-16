@@ -10,7 +10,7 @@ name typed in RDMO's form is not taken.  So this script spares the form:
   the form stays at hand as RDMO's own button on the new tab.
 - "Edit tab" is hidden: a tab keeps its name.
 
-MaRDMO's middleware adds the script only to the interview of a MaRDMO catalog with tab names
+MaRDMO (its middleware or template tag) adds the script only to the interview of a MaRDMO catalog with tab names
 (data-active).  If RDMO's form does not look as expected, or does not close, it is shown as it is.
 RDMO may empty the form's field after the script filled it (an answer saved at that moment); the
 script then fills and submits it again.

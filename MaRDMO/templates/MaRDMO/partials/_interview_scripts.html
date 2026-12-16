@@ -1,7 +1,8 @@
 {% load i18n static %}
 {% comment %}
 MaRDMO's scripts in RDMO's interview, added to the page by
-MaRDMO.middleware.MaRDMOInterview:
+MaRDMO.middleware.MaRDMOInterview or by the template tag
+mardmo_interview_scripts of an operator's theme (#349):
 - the preview of LaTeX below the formula and symbol questions (#190);
 - the layout of a filled dropdown, from the source tag at the end of its
   text (MaRDMO/js/selected-layout.js, #226), with the colours of the badges
@@ -12,9 +13,10 @@ MaRDMO.middleware.MaRDMOInterview:
   in the catalogs with tab names (MaRDMO.core.tabs; tab_names).
 Only the interview of a project of a MaRDMO catalog gets them (MaRDMO.middleware).
 Their look is in MaRDMO/css/interview.css, linked before the scripts: it is
-loaded before they run.
+loaded before they run.  Its link carries data-mardmo-interview
+(MaRDMO.middleware.MARKER): the middleware leaves a page that has it as it is.
 {% endcomment %}
-<link rel="stylesheet" href="{% static 'MaRDMO/css/interview.css' %}?v={{ mardmo_version }}">
+<link rel="stylesheet" data-mardmo-interview href="{% static 'MaRDMO/css/interview.css' %}?v={{ mardmo_version }}">
 {% include "MaRDMO/partials/_math_preview.html" %}
 <script src="{% static 'MaRDMO/js/selected-layout.js' %}" data-badges="{{ badges }}" defer></script>
 <script src="{% static 'MaRDMO/js/fill-indicator.js' %}"

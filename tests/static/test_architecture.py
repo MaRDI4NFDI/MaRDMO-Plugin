@@ -28,3 +28,12 @@ def test_core_uses_no_database():
                   for module in imported(path)
                   if module == 'django.db' or module.startswith('django.db.'))
     assert uses == []
+
+
+def test_every_request_names_mardmo_by_the_one_user_agent():
+    '''Requests send sources.wikibase.USER_AGENT, not a header text of their own.'''
+    own = [f'{path.relative_to(PACKAGE)}:{number}'
+           for path in PACKAGE.rglob('*.py')
+           for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1)
+           if ("'User-Agent':" in line or '"User-Agent":' in line) and 'USER_AGENT' not in line]
+    assert own == []

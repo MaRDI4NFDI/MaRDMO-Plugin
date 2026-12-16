@@ -1,12 +1,13 @@
 '''The data of the export result page (MaRDMO.export.success, #138): links, grouping and the graph.'''
 import pytest
 
-from MaRDMO.export.success import group_by_class, object_url, result_graph, split_statements
+from MaRDMO.export.success import OBJECT_URLS, group_by_class, object_url, result_graph, split_statements
 
 
 @pytest.mark.parametrize('prop, obj, obj_qid, url', [
     ('DOI', '10.1000/x', '', 'https://doi.org/10.1000/x'),
     ('ORCID iD', '0000-0001', '', 'https://orcid.org/0000-0001'),
+    ('ISSN', '0028-0836', '', 'https://portal.issn.org/resource/ISSN/0028-0836'),
     ('described at URL', 'https://example.org', '', 'https://example.org'),
     ('described at URL', 'javascript:alert(1)', '', ''),       # never a link
     ('DOI', '10.1000/x', 'Q5', ''),                              # a portal item needs no link
@@ -14,6 +15,10 @@ from MaRDMO.export.success import group_by_class, object_url, result_graph, spli
 ])
 def test_object_url(prop, obj, obj_qid, url):
     assert object_url(prop, obj, obj_qid) == url
+
+
+def test_every_identifier_links_by_https():
+    assert {prop: url for prop, url in OBJECT_URLS.items() if not url.startswith('https://')} == {}
 
 
 def statement(subject, subject_qid, prop, obj, obj_qid='', unit=('', '')):

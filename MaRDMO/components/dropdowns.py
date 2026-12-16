@@ -231,7 +231,7 @@ def publication_options(search):
     scheme, value = identifier
     text = identifier_text(scheme, value)
     new_id = new_publication_id(scheme, value)
-    new = [{'id': new_id, 'text': text, 'help': option_help(new_id, text)}]
+    new = [{'id': new_id, 'text': text, 'help': option_help(new_id, text, typed=True)}]
     if identifier_problem(scheme, value):
         return new
     failed = []
@@ -379,7 +379,7 @@ def query_sources(search, item_class=None, sources=None, not_found=True, roots=N
         results = pool.map(lambda func: func(search), source_functions.values())
     results_dict = dict(zip(source_functions.keys(), results, strict=True))
     if 'mardi-profiles' in results_dict:
-        # Taken in turns, so that the first 25 have hits of both searches
+        # Taken in turns, so that hits of both searches that match equally well alternate
         merged = {}
         for pair in zip_longest(results_dict.get('mardi', []), results_dict.pop('mardi-profiles')):
             merged.update({option['id']: option for option in pair if option and option['id'] not in merged})
@@ -389,7 +389,7 @@ def query_sources(search, item_class=None, sources=None, not_found=True, roots=N
     for source in sources:
         if source not in results_dict:
             continue
-        raw = results_dict[source][:25]
+        raw = results_dict[source]
         if source == 'wikidata':
             # query_api returns raw Wikibase search dicts; format them here
             display_key = 'display'
@@ -403,7 +403,10 @@ def query_sources(search, item_class=None, sources=None, not_found=True, roots=N
                 for r in raw
                 if display_key in r
             ]
-        options += raw
+        # The 25 that match the text best, of all hits (up to 50): the order of the search
+        # itself buries an exact label behind 25 others (search spike of 2026-12-14); the sort
+        # is stable, so the search's order still decides among equally good matches
+        options += sorted(raw, key=lambda opt: rank_by_search_term(opt, search))[:25]
 
     # A Wikidata item with the label and description of a MaRDI item is that
     # item; offer only the MaRDI one, the export would ask to select it anyway
@@ -498,7 +501,7 @@ def query_sources_with_user_additions(search, project, setup):
     # Add creation option if needed
     if setup['creation']:
         if not any(option['id'] == NOT_FOUND and option['text'] == search for option in options):
-            options.insert(0, {'id': NOT_FOUND, 'text': search, 'help': option_help(NOT_FOUND, search)})
+            options.insert(0, {'id': NOT_FOUND, 'text': search, 'help': option_help(NOT_FOUND, search, typed=True)})
 
     return with_notice(options, failed)
 
@@ -676,7 +679,7 @@ _HIDE_TEXT = ('<style>.interview-select-option:has(.mardmo-option) > span:first-
               '.interview-select-option:has(.mardmo-option) > span.ml-10 {margin-left: 0}</style>')
 
 
-def option_help(identifier, text):
+def option_help(identifier, text, typed=False):
     '''Return the help of a dropdown option for the item *identifier* with the text *text*: its layout (#142).
 
     A badge with the source (``mardi``, ``wikidata``, ``project`` for an
@@ -688,12 +691,16 @@ def option_help(identifier, text):
     ``"Label (Description)"``: it is what RDMO stores and shows in the
     filled field, and what screen readers announce.  ``''`` for an option
     without source (e.g. "new item").
+
+    With *typed*, *text* is what the user typed (a new item, a new
+    publication's identifier): all of it is label, ``"a (b)"`` too; only a
+    stored text is ``"Label (Description)"``.
     '''
     tag = _SOURCE_TAGS.get((identifier or '').split(':', 1)[0])
     if not tag or (identifier == NOT_FOUND and text == NEW_ITEM):
         return ''
     background, colour = BADGES[tag]
-    label, description, _ = extract_parts(text or '')
+    label, description, _ = (text or '', '', '') if typed else extract_parts(text or '')
     layout = (f'<span class="mardmo-option"><span style="display:inline-block;background:{background};'
               f'color:{colour};border-radius:3px;padding:0 5px;margin-right:6px;font-size:80%;'
               f'vertical-align:1px">{tag}</span><span style="font-weight:600">{html.escape(label)}</span>')

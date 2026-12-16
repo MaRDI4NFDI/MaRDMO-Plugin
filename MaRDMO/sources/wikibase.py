@@ -247,7 +247,7 @@ def query_api(api_url, search_term, timeout=SEARCH_TIMEOUT, raise_errors=False, 
                 'limit': limit,
                 'search': search_term
             },
-            headers={'User-Agent': 'MaRDMO (https://zib.de; reidelbach@zib.de)'},
+            headers={'User-Agent': USER_AGENT},
             timeout=timeout
         )
         response.raise_for_status()  # Raise an error on bad HTTP status codes

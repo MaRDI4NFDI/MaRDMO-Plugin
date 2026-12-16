@@ -89,19 +89,35 @@ MIDDLEWARE += ['MaRDMO.middleware.MaRDMOInterview']
 
 Without the `MIDDLEWARE` line the interview does not render formulas and symbols, and a filled dropdown shows its stored text (e.g. "Euler method (numerical method) [mardi]") instead of the layout of its option, no spinner shows while MaRDMO fills in the documentation, and RDMO asks for a name for every new tab (MaRDMO names the tab anyway); `python manage.py check` then warns (MaRDMO.W001). The middleware changes only the interview of projects of a MaRDMO catalog. Up to MaRDMO 0.6 the settings listed the providers one by one (`MaRDMO.model.providers.MathematicalModel` and so on); these classes no longer exist, so replace such a list by the import and the line `OPTIONSET_PROVIDERS += MARDMO_OPTIONSET_PROVIDERS` above. Providers of later MaRDMO versions then need no change of the settings.
 
+If your instance has an RDMO theme of its own, its interview template can add MaRDMO's scripts instead of the middleware, in RDMO's block `extra_body` (`projects/project_interview.html` of the theme):
+
+```django
+{% extends 'projects/project_interview.html' %}
+{% load mardmo_tags %}
+
+{% block extra_body %}
+    {{ block.super }}
+    {% mardmo_interview_scripts project %}
+{% endblock %}
+```
+
+The tag, too, adds the scripts only to the interview of projects of a MaRDMO catalog; the `MIDDLEWARE` line can then be left out, and `python manage.py check` finds the tag. With both, the middleware leaves a page that has the scripts already as it is.
+
 In addition add the following urlpattern to `config/urls.py`:
 
 ```python
 path('services/', include("MaRDMO.urls")),
 ```
 
-MaRDMO keeps tables of its own in RDMO's database (since MaRDMO 0.8.0: what it loaded from the MaRDI Portal for a project). Create them, and update them after every update of MaRDMO:
+MaRDMO has no tables of its own: what it loaded from the MaRDI Portal for a project is kept as answers of the project, for an attribute of the questionnaire that no question asks (`mardmo-baseline`, since MaRDMO 0.8.1 and MaRDMO-Questionnaire 2.5.1). Without it, MaRDMO works without recording what it loaded, and `python manage.py check` warns (MaRDMO.W003).
+
+**Updating from MaRDMO 0.8.0:** 0.8.0 had two tables of its own. If you ran `python manage.py migrate` with it, remove them *before* updating:
 
 ```bash
-python manage.py migrate
+python manage.py migrate MaRDMO zero
 ```
 
-If this is forgotten, MaRDMO works without recording what it loaded, and `python manage.py check` warns (MaRDMO.W002).
+Forgotten? `python manage.py check` then warns (MaRDMO.W002) and says how to remove them by hand. They refer to RDMO's projects, so with them an RDMO instance without MaRDMO that shares the database could not delete such a project.
 
 Thereby, the MaRDMO Plugin is installed and "Export to MaRDI Portal" and "Query MaRDI Portal" buttons are added in the project view.
 <!-- --8<-- [end:install] -->
@@ -130,6 +146,8 @@ Contact the MaRDI consortium for the individual credentials. Wikidata needs no c
 `items` and `properties` are paths relative to the MaRDMO package. An absolute path uses your own files instead, e.g. the IDs of another Wikibase; they need the same names as MaRDMO's files.
 
 Formulas entered in the questionnaires are checked with the TeX checker of the MaRDI Portal before the export, so the RDMO server needs to be able to reach the MaRDI Portal. No credentials are needed for this check. Another Wikibase's TeX checker can be used instead, with its address in `MARDMO_PROVIDER['mardi']`, e.g. `'tex_check': 'https://wikibase.example.org/w/rest.php/math/v0/check/tex'`.
+
+The dropdowns search the MaRDI Portal by the MaRDI profiles of their items. On the MaRDI Portal every item has a page of its own in the main namespace, where its profile is indexed. A Wikibase that indexes the profile on the items themselves needs the namespace of its items in `MARDMO_PROVIDER['mardi']`, e.g. `'profile_namespace': 120`.
 <!-- --8<-- [end:connection] -->
 
 ## MaRDMO-Questionnaire        

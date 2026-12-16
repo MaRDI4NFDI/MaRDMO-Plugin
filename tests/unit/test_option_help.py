@@ -10,6 +10,7 @@ import re
 import pytest
 
 from MaRDMO.core.ids import NEW_DOI, NEW_ITEM, NOT_FOUND
+import MaRDMO.components.dropdowns as dropdowns
 from MaRDMO.components.dropdowns import option_help
 
 
@@ -56,3 +57,18 @@ def test_the_layout_hides_the_plain_text_of_its_option():
     layout = option_help('mardi:Q1', 'alpha (first)')
     assert layout.startswith('<style>') and '.interview-select-option:has(.mardmo-option)' in layout
     assert 'class="mardmo-option"' in layout
+
+
+@pytest.mark.parametrize('identifier', [NOT_FOUND, f'{NEW_DOI}10.1000/x'])
+def test_a_typed_text_is_all_label(identifier):
+    '''What the user typed (a new item, a new identifier) is a label only, brackets and all.'''
+    assert shown(option_help(identifier, 'some problem (some specifics)', typed=True)) == (
+        'new', 'some problem (some specifics)', '')
+
+
+def test_the_option_of_a_new_item_shows_the_typed_text_as_label(monkeypatch):
+    monkeypatch.setattr(dropdowns, 'query_sources', lambda **kwargs: [])
+    setup = {'sources': ['mardi'], 'item_class': [], 'creation': True}
+    new, = dropdowns.query_sources_with_user_additions('a (b)', None, setup)
+    assert new['id'] == NOT_FOUND and new['text'] == 'a (b)'
+    assert shown(new['help']) == ('new', 'a (b)', '')

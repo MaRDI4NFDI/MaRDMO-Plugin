@@ -21,6 +21,7 @@ from django.utils.translation import gettext_lazy as _
 
 from rdmo.projects.models import Project
 
+from ..sources.wikibase import USER_AGENT
 from .store import _progress_store, _register_job_for_session
 from .upload import Upload, in_language
 
@@ -284,7 +285,7 @@ class OauthProviderMixin:
             Dict of HTTP header name → value pairs.
         '''
         return {'Accept': 'application/json',
-                'User-Agent': 'MaRDMO (https://zib.de; reidelbach@zib.de)'}
+                'User-Agent': USER_AGENT}
 
     def get_callback_params(self, request):
         '''Return URL query parameters appended to the token-exchange endpoint.
