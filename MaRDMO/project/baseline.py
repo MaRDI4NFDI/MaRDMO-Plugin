@@ -43,6 +43,7 @@ never curated.
 '''
 import json
 import logging
+import re
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
@@ -66,6 +67,9 @@ ATTRIBUTE = f'{DOMAIN}mardmo-baseline'
 _KEY = 'baseline:{}:{}'
 # An error is logged once per process, not at every write
 _LOGGED = set()
+# What a baseline's JSON holds: the item's QID and RDMO's set prefixes (numbers joined by |)
+_QID = re.compile(r'Q[0-9]+')
+_SET_PREFIX = re.compile(r'(?:[0-9]+(?:\|[0-9]+)*)?')
 
 
 @dataclass
@@ -86,13 +90,34 @@ class Baseline:
 
     @classmethod
     def loads(cls, text):
-        '''The baseline of the JSON *text*, or ``None`` if it cannot be read.'''
+        '''The baseline of the JSON *text*, or ``None`` if it cannot be read.
+
+        The baseline is an ordinary answer, so RDMO's XML import or its API
+        can bring in any text: whatever does not have the shape MaRDMO writes
+        (:func:`_copy`) counts as no baseline, so that no reader of the
+        baseline breaks on it.
+        '''
         try:
             data = json.loads(text or '')
-            return cls(qid=str(data['qid']), curate=bool(data.get('curate')),
-                       answers=[tuple(answer) for answer in data.get('answers', [])])
-        except (ValueError, TypeError, KeyError):
+        except (ValueError, TypeError):
             return None
+        if not isinstance(data, dict):
+            return None
+        qid, curate, answers = data.get('qid'), data.get('curate', False), data.get('answers')
+        if not (isinstance(qid, str) and _QID.fullmatch(qid) and isinstance(curate, bool)
+                and isinstance(answers, list) and all(map(_valid_answer, answers))):
+            return None
+        return cls(qid=qid, curate=curate, answers=[tuple(answer) for answer in answers])
+
+
+def _valid_answer(answer):
+    '''Whether *answer* (from JSON) has the shape of :func:`_copy`.'''
+    if not isinstance(answer, list) or len(answer) != 7:
+        return False
+    attribute, set_prefix, set_index, collection_index, text, option, external_id = answer
+    return (all(isinstance(part, str) for part in (attribute, set_prefix, text, option, external_id))
+            and _SET_PREFIX.fullmatch(set_prefix) is not None
+            and all(type(index) is int for index in (set_index, collection_index)))
 
 
 def _log_once(key, message, *args):
