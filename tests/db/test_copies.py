@@ -7,6 +7,7 @@ of a MaRDI Portal or Wikidata item keeps its ID: both tabs are that item,
 which the checks report until the user decides.
 '''
 import pytest
+from django.contrib.sites.models import Site
 from rdmo.domain.models import Attribute
 from rdmo.projects.models import Membership
 
@@ -74,6 +75,22 @@ def test_a_copy_of_an_own_item_gets_an_id_of_its_own(model, client):
     assert original == 'user:aaa' and copy.startswith('user:') and copy != original
     # The links stay with the original
     assert relation(model) == 'user:aaa'
+
+
+def test_with_several_sites_a_copy_on_the_current_site_gets_an_id_of_its_own(model, client, settings):
+    settings.MULTISITE = True
+    copy_tab(model, client)
+    original, copy = ids_of(model)
+    assert original == 'user:aaa' and copy.startswith('user:') and copy != original
+
+
+def test_with_several_sites_a_project_of_another_site_is_left_alone(model, client, settings):
+    # The copy request does not tell MaRDMO who sent it: it touches only projects of its own site
+    settings.MULTISITE = True
+    model.site = Site.objects.create(domain='other.example.org', name='other')
+    model.save()
+    copy_tab(model, client)
+    assert ids_of(model) == ['user:aaa', 'user:aaa']
 
 
 def test_a_copy_with_its_name_unchanged_is_reported(model, client):
