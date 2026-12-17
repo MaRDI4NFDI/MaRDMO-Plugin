@@ -28,15 +28,15 @@ sys.path.insert(0, str(Path.home() / 'Work/MaRDMO-Plugin'))
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'tests.settings')
 import django  # noqa: E402
 django.setup()
-from MaRDMO.helpers import extract_parts  # noqa: E402
-from MaRDMO.ids import part_id  # noqa: E402
-from MaRDMO.optionsets import PROVIDERS  # noqa: E402
+from MaRDMO.core.values import extract_parts  # noqa: E402
+from MaRDMO.core.ids import part_id  # noqa: E402
+from MaRDMO.core.searches import PROVIDERS  # noqa: E402
 
 DOMAIN = 'https://rdmo.mardi4nfdi.de/terms/domain/'
 DC = '{http://purl.org/dc/elements/1.1/}uri'
 PAGES = ['algorithm', 'benchmark', 'dataset', 'field', 'formulation', 'hardware', 'model',
          'problem', 'processstep', 'publication', 'quantity', 'software', 'task', 'workflow']
-VALUE = re.compile(r'<value>.*?</value>', re.S)
+VALUE = re.compile(r'<value(?: [^>]*)?>.*?</value>', re.S)
 # Answers whose own items have no page (#129)
 WITHOUT_PAGE = {'software/programming-language-relatant', 'hardware/cpu', 'processstep/method-relatant',
                 'processstep/instrument-relatant', 'processstep/field-relatant', 'algorithm/problem-relatant'}

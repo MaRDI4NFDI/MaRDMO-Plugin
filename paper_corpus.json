@@ -4555,9 +4555,9 @@
   "group": "DE number"
  },
  {
-  "typed": "zbmath:Zbl arXiv:2103.01068",
+  "typed": "arxiv:2103.01068",
   "source": "zbmath",
-  "group": "Zbl number"
+  "group": "arXiv ID (zbMATH preprint record)"
  },
  {
   "typed": "zbmath:8191512",
@@ -4835,9 +4835,9 @@
   "group": "DE number"
  },
  {
-  "typed": "zbmath:Zbl arXiv:2103.01113",
+  "typed": "arxiv:2103.01113",
   "source": "zbmath",
-  "group": "Zbl number"
+  "group": "arXiv ID (zbMATH preprint record)"
  },
  {
   "typed": "zbmath:7358274",
@@ -4855,9 +4855,9 @@
   "group": "DE number"
  },
  {
-  "typed": "zbmath:Zbl arXiv:2101.00636",
+  "typed": "arxiv:2101.00636",
   "source": "zbmath",
-  "group": "Zbl number"
+  "group": "arXiv ID (zbMATH preprint record)"
  },
  {
   "typed": "zbmath:7429754",
@@ -4885,9 +4885,9 @@
   "group": "DE number"
  },
  {
-  "typed": "zbmath:Zbl arXiv:2106.01047",
+  "typed": "arxiv:2106.01047",
   "source": "zbmath",
-  "group": "Zbl number"
+  "group": "arXiv ID (zbMATH preprint record)"
  },
  {
   "typed": "zbmath:7412900",
@@ -4925,9 +4925,9 @@
   "group": "DE number"
  },
  {
-  "typed": "zbmath:Zbl arXiv:2110.09445",
+  "typed": "arxiv:2110.09445",
   "source": "zbmath",
-  "group": "Zbl number"
+  "group": "arXiv ID (zbMATH preprint record)"
  },
  {
   "typed": "zbmath:7377928",

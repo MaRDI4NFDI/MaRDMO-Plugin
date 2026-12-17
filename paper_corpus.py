@@ -106,7 +106,8 @@ def zbmath():
             if not de or de in seen:
                 continue
             seen.add(de)
-            by_zbl = len(found) % 2 == 1 and zbl
+            # A preprint record's identifier is its arXiv ID ("arXiv:2103.01068"), not a Zbl number
+            by_zbl = len(found) % 2 == 1 and zbl and re.fullmatch(r'\d{4}\.\d{5}', zbl)
             found.append({'typed': f'zbmath:Zbl {zbl}' if by_zbl else f'zbmath:{de}', 'source': 'zbmath',
                           'group': 'Zbl number' if by_zbl else 'DE number'})
             if len(found) >= 300:
