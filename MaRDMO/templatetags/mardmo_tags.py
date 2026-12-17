@@ -1,9 +1,12 @@
-'''Template tags and filters used by the MaRDMO preview templates.
+'''Template tags and filters used by the MaRDMO preview templates, and the tag of the interview's scripts.
 
 Load with ``{% load mardmo_tags %}``.  The tags only show; what is wrong
 the checks decide (see ``marks`` below).
 
 Provides:
+
+- ``mardmo_interview_scripts`` — tag: MaRDMO's scripts for RDMO's interview of a
+  MaRDMO project, for a theme that does not use the middleware (#349)
 
 - ``option_name``           — filter: name of an RDMO option URI (e.g. ``"kilobyte"``)
 - ``get_item``              — filter: ``dict[key]`` (``None`` if absent)
@@ -32,6 +35,7 @@ from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _, gettext_noop as N_, ngettext
 
 from ..core.config import get_options
+from ..middleware import catalog_name, interview_scripts
 from ..core.ids import identifier_text, is_own_item
 from ..components.publication.worker import lookup_identifier
 from ..project.pages import PageRef
@@ -39,6 +43,25 @@ from ..components.validators import formula_comment_problem
 from ..components.tex_check import FAILED, NOT_VERIFIED, failure_hint
 
 register = template.Library()
+
+
+@register.simple_tag(takes_context=True)
+def mardmo_interview_scripts(context, project):
+    '''MaRDMO's scripts for RDMO's interview of *project*, or nothing if its catalog is not one of MaRDMO's (#349).
+
+    An alternative to MaRDMO's middleware (:mod:`MaRDMO.middleware`) for an
+    operator with an RDMO theme: the theme's interview template puts it
+    into RDMO's block ``extra_body``::
+
+        {% load mardmo_tags %}
+        {% block extra_body %}{{ block.super }}{% mardmo_interview_scripts project %}{% endblock %}
+
+    The interview has loaded the project's catalog already: no query.  The
+    middleware, if it is in the settings as well, leaves the page as it is.
+    '''
+    catalog = catalog_name(getattr(getattr(project, 'catalog', None), 'uri', None))
+    return interview_scripts(catalog, context.get('request')) if catalog else ''
+
 
 # Option names the preview shows ({% translate value|option_name %}): data size units
 OPTION_NAMES = (N_('kilobyte'), N_('megabyte'), N_('gigabyte'), N_('terabyte'), N_('items'))

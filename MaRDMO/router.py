@@ -45,6 +45,7 @@ Provides:
 
 from contextvars import ContextVar
 
+from django.conf import settings
 from django.core.signals import request_finished, request_started
 from django.db.models.signals import post_delete, pre_save
 from django.dispatch import receiver
@@ -115,6 +116,11 @@ def _forget_request_path(sender, **kwargs):  # pylint: disable=unused-argument
     After RDMO copied a tab, the copies of own items first get IDs of their
     own (:func:`~MaRDMO.project.identity.give_copies_their_ids`, #186): RDMO writes the
     copy without signals, and this is the first moment MaRDMO can act.
+
+    This signal knows neither the user nor RDMO's answer, so on an RDMO with
+    several sites only projects of the current site are touched (as RDMO
+    filters by site); a copy from another site's instance keeps its
+    original's ID.  A signal of RDMO for copied sets would replace this.
     '''
     path = _request_path.get()
     _request_path.set(None)
@@ -126,7 +132,10 @@ def _forget_request_path(sender, **kwargs):  # pylint: disable=unused-argument
         return
     if match.view_name != _COPY_SET_VIEW:
         return
-    project = Project.objects.filter(pk=match.kwargs.get('parent_lookup_project')).select_related('catalog').first()
+    projects = Project.objects.filter(pk=match.kwargs.get('parent_lookup_project'))
+    if settings.MULTISITE:
+        projects = projects.filter(site_id=settings.SITE_ID)
+    project = projects.select_related('catalog').first()
     if project is not None and getattr(catalog_of(project), 'documents', False):
         give_copies_their_ids(project.pk)
 

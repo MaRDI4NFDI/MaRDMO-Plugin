@@ -209,7 +209,9 @@ render are shown the same way instead of MathJax's error box.
 below their fields while it is typed (`MaRDMO/js/math-preview.js`, with
 MaRDMO's MathJax).  The questionnaire marks these questions by an
 empty `<span class="mardmo-math">` in their help.  MaRDMO's middleware
-(`MaRDMO.middleware.MaRDMOInterview`, named in the settings) adds the
+(`MaRDMO.middleware.MaRDMOInterview`, named in the settings), or the tag
+`mardmo_interview_scripts` in the interview template of an operator's theme
+(see the installation in the README), adds the
 script, with the layout of filled dropdowns (`MaRDMO/js/selected-layout.js`; see [Providers](providers.md)) and a spinner while MaRDMO fills the
 documentation from the MaRDI Portal or Wikidata (`MaRDMO/js/fill-indicator.js`:
 a save of a `mardi:` or `wikidata:` item that takes longer than 400 ms covers the
@@ -219,8 +221,9 @@ only for a project of a MaRDMO catalog, as the Django Debug
 Toolbar adds its own, and leaves every other response as it is.  MaRDMO
 replaces no template of RDMO: it does not depend on the order of
 `INSTALLED_APPS`, and another plugin may replace the interview's template.
-Without the middleware in the settings, `manage.py check` warns
-(MaRDMO.W001).  The script loads MathJax only on a page with a marked
+The tag adds the same scripts in RDMO's block `extra_body` without
+changing a response; the middleware leaves a page that has them as it is.
+With neither, `manage.py check` warns (MaRDMO.W001).  The script loads MathJax only on a page with a marked
 question; the field is only read.
 
 After a pause in typing (a second), the script asks MaRDMO's view
