@@ -31,23 +31,18 @@
 
 This repository contains the MaRDMO Plugin for the [Research Datamanagement Organiser](https://rdmorganiser.github.io/) (RDMO) developed within the [Mathematical Research Data Initiative](https://www.mardi4nfdi.de/about/mission) (MaRDI). 
 
-The plugin allows a standardized documentation of:
+MaRDMO documents three kinds of mathematical research data in guided interviews and turns the answers into metadata that fits the MaRDI Knowledge Graph directly:
 
-<ol>
-  <li>Algorithms</li>
-  <li>Interdisciplinary Workflows</li>
-  <li>Mathematical Models</li>
-</ol>
-
-Model documentation in MaRDMO follows the [MathModDB ontology](https://portal.mardi4nfdi.de/wiki/MathModDB). Within the plugin, users can record a model, related formulas, computational tasks, quantities or quantity kinds, research problems, academic disciplines, and publications. These inputs are gathered in a guided interview, enabling MaRDMO to produce metadata that is directly compatible with the MaRDI Knowledge Graph. A demo video showing the documentation process for a mathematical model in MaRDMO is available [here](https://www.youtube.com/watch?v=pe3FkC3DGDw).
-
-Workflow documentation follows a [standardized scheme](https://portal.mardi4nfdi.de/wiki/MD_UseCases) developed in MaRDI. Within the plugin, users can record a workflow, related models, algorithms, methods, software, hardware, experimental equipments, data sets, and publications. These inputs are gathered in a guided interview, enabling MaRDMO to produce metadata that is directly compatible with the MaRDI Knowledge Graph.
-
-Algorithm documentation in MaRDMO follows the [MathAlgoDB ontology](https://portal.mardi4nfdi.de/wiki/Service:6534228). Within the plugin, users can record an algorithm, related algorithmic tasks, implementing software, benchmarks, and publications. These inputs are gathered in a guided interview, enabling MaRDMO to produce metadata that is directly compatible with the MaRDI Knowledge Graph. A demo video showing the documentation process for an algorithm in MaRDMO is available [here](https://www.youtube.com/playlist?list=PLgoPZ7uPWbo-aC9pnVMYRZYM3iygBYWwn).
+| Documentation | Scheme | What is recorded | Video |
+|---|---|---|---|
+| Mathematical models (full) | [MathModDB ontology](https://portal.mardi4nfdi.de/wiki/MathModDB) | model, formulas, computational tasks, quantities, research problems, academic disciplines, publications | [model documentation](https://www.youtube.com/watch?v=pe3FkC3DGDw) |
+| Mathematical models (basic) | selected parts of the [MathModDB ontology](https://portal.mardi4nfdi.de/wiki/MathModDB) | model, formulas (described in words), computational tasks, research problems, publications | [basic model documentation](https://www.youtube.com/watch?v=Fi8W0s8E-x0) |
+| Algorithms | [MathAlgoDB ontology](https://portal.mardi4nfdi.de/wiki/Service:6534228) | algorithm, algorithmic tasks, software, benchmarks, publications | [algorithm documentation](https://www.youtube.com/playlist?list=PLgoPZ7uPWbo-aC9pnVMYRZYM3iygBYWwn) |
+| Interdisciplinary workflows | [MaRDI workflow scheme](https://portal.mardi4nfdi.de/wiki/MD_UseCases) | workflow, models, algorithms, methods, software, hardware, experimental equipment, data sets, publications | – |
 
 Completed documentations in MaRDMO can be exported directly from RDMO to the MaRDI Knowledge Graph via the **Export to MaRDI Portal** button. This feature generates a concise summary of the documented model, algorithm, or workflow, and - after user authentication - submits the metadata to the MaRDI Knowledge Graph. This streamlines the publication process and ensures the documentation becomes immediately discoverable within the MaRDI ecosystem. 
 
-In addition to documentation, MaRDMO provides a dedicated interview for searching existing workflows, algorithms, and models. Users can specify individual search parameters related to the underlying ontologies. The **Query MaRDI Portal** button will generate the corresponding SPARQL query based on the user input. The query results are displayed directly in RDMO, enabling researchers to discover and reuse existing knowledge - thus closing the knowledge transfer loop within the MaRDI ecosystem. A demo video showing the search of a model in MaRDMO is available [here](https://www.youtube.com/watch?v=hd3PrlPV3EA).
+In addition to documentation, MaRDMO provides a dedicated interview for searching existing workflows, algorithms, and models. Users can specify individual search parameters related to the underlying ontologies. The **Query MaRDI Portal** button will generate the corresponding SPARQL query based on the user input. The query results are displayed directly in RDMO, enabling researchers to discover and reuse existing knowledge - thus closing the knowledge transfer loop within the MaRDI ecosystem. A demo video shows the [search for a model](https://www.youtube.com/watch?v=hd3PrlPV3EA).
   
 ## MaRDMO Plugin Installation
 
