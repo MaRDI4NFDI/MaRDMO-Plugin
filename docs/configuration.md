@@ -1,0 +1,89 @@
+# Configuration
+
+The [installation](index.md#installation) covers what every instance needs.
+This page explains the parts an operator may want to know more about or
+change.  After every change, `python manage.py check` reports what is
+missing (`MaRDMO.W001` to `MaRDMO.W003`, see below).
+
+## Interview scripts: middleware or template tag
+
+MaRDMO adds scripts to the interview of projects of a MaRDMO catalog (and
+only there): formulas and symbols are rendered, a filled dropdown shows the
+layout of its option (source, label, description) instead of its stored text
+(e.g. "Euler method (numerical method) [mardi]"), a spinner shows while
+MaRDMO fills in the documentation from the MaRDI Portal or Wikidata, and new
+tabs are made at once with MaRDMO's name instead of RDMO asking for one.
+
+Either of two ways adds them:
+
+- **The middleware** (the default of the installation):
+
+    ```python
+    MIDDLEWARE += ['MaRDMO.middleware.MaRDMOInterview']
+    ```
+
+- **The template tag**, for an instance with an RDMO theme of its own that
+  would rather not add a middleware.  In the theme's interview template
+  (`projects/project_interview.html`), in RDMO's block `extra_body`:
+
+    ```django
+    {% extends 'projects/project_interview.html' %}
+    {% load mardmo_tags %}
+
+    {% block extra_body %}
+        {{ block.super }}
+        {% mardmo_interview_scripts project %}
+    {% endblock %}
+    ```
+
+With both, the scripts are added once: the middleware leaves a page that has
+them already as it is.  With neither, `python manage.py check` warns
+(`MaRDMO.W001`).  How the scripts work: [Validation](concepts/validation.md).
+
+## What MaRDMO stores
+
+MaRDMO has no database tables of its own, so it needs no `migrate`.  What it
+loaded from the MaRDI Portal for a page of a project (its baseline) is kept as
+an answer of the project, for the questionnaire's attribute `mardmo-baseline`,
+which no question asks for (MaRDMO-Questionnaire 2.5.1 or later).  Snapshots,
+copies and RDMO's project export and import carry it along, and deleting the
+project deletes it.  Details: [Curating Portal Items](concepts/curation.md).
+
+- Without the attribute (MaRDMO-Questionnaire 2.5.0), MaRDMO works but records
+  nothing, and `python manage.py check` warns (`MaRDMO.W003`).
+- MaRDMO 0.8.0 had two tables of its own; while they are still in the
+  database, `python manage.py check` warns (`MaRDMO.W002`) and says how to
+  remove them.
+
+## Another Wikibase
+
+`MARDMO_PROVIDER['mardi']` connects MaRDMO with the MaRDI Portal (see the
+[installation](index.md#portal-connection)).  A Wikibase other than the MaRDI
+Portal needs, besides its addresses:
+
+- **Its IDs:** `items` and `properties` are paths relative to the MaRDMO
+  package (`data/items.json`, `data/properties.json`).  An absolute path uses
+  your own files instead; they need the same names as MaRDMO's files.
+- **Its TeX checker:** formulas are checked with the TeX checker of the MaRDI
+  Portal before the export (no credentials needed, but the RDMO server must
+  reach the portal).  Another Wikibase's checker goes into
+  `'tex_check'`, e.g.
+  `'tex_check': 'https://wikibase.example.org/w/rest.php/math/v0/check/tex'`.
+- **The namespace of its items,** if it indexes the MaRDI profiles on the
+  items themselves: the dropdowns search by profile, and on the MaRDI Portal
+  every item has a page of its own in the main namespace, where its profile
+  is indexed.  Otherwise set `'profile_namespace'`, e.g.
+  `'profile_namespace': 120`.
+
+Wikidata needs no configuration; its endpoints are built into MaRDMO.
+
+## Updating
+
+Every [release](https://github.com/MaRDI4NFDI/MaRDMO-Plugin/releases) says in
+its notes what to do when updating, e.g. `python manage.py migrate MaRDMO zero`
+before updating from 0.8.0, or which questionnaire to import.  Skipping
+versions means following the notes of each version in between.  From MaRDMO
+0.6 or earlier, this includes the new option set providers of
+[0.7.0](https://github.com/MaRDI4NFDI/MaRDMO-Plugin/releases/tag/v0.7.0): the
+settings import MaRDMO's providers as a whole instead of listing them one by
+one.

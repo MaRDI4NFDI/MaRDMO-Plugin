@@ -20,6 +20,7 @@ plugins:
 
 nav:
   - Home: index.md
+  - Configuration: configuration.md
   - Vocabulary: vocabulary.md
   - Using MaRDMO:
       - Documenting Items: usage/items.md
