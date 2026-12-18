@@ -1,0 +1,1194 @@
+{
+ "format": "mardmo-documentation/1",
+ "catalog": "mardmo-algorithm-catalog",
+ "items": [
+  {
+   "id": "user:4cc73cb2-f227-53c3-8c43-5d0031b9fbc8",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO synthetic algorithm A",
+    "Description": "synthetic algorithm A of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:cfc2a60d-f0be-59a7-8107-3685a9f30eec",
+      "text": "MaRDMO synthetic algorithmic task A (synthetic algorithmic task A of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "mardi:Q6825573",
+      "text": "Linear system of equations (Ax=b) (No Description Provided!) [mardi]"
+     },
+     {
+      "id": "wikidata:Q814581",
+      "text": "bin packing problem (operations research problem of packing items into the fewest bins) [wikidata]"
+     },
+     {
+      "id": "user:240c94dc-3b00-5bb2-bff9-a481e1f87d43",
+      "text": "MaRDMO synthetic algorithmic task typed (synthetic algorithmic task typed into a relation) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:200eafb2-2133-5ddc-8bbd-c28d987b47e7",
+      "text": "MaRDMO synthetic software A (synthetic software A of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "mardi:Q6825551",
+      "text": "SciPy (Python) — wrappers and algorithms (dense/sparse) (No Description Provided!) [mardi]"
+     },
+     {
+      "id": "wikidata:Q107380685",
+      "text": "matplotlib-inline (Python library) [wikidata]"
+     },
+     {
+      "id": "user:36f7d52b-af13-5328-aaa6-6f0912b944ed",
+      "text": "MaRDMO synthetic software typed again (synthetic software typed into a relation of an algorithm) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:5668578d-1992-557e-aad9-4befe0b1758e",
+        "text": "MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "component-of",
+      "IntraClassElement": [
+       {
+        "id": "user:5668578d-1992-557e-aad9-4befe0b1758e",
+        "text": "MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "has-subclass",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6825489",
+        "text": "Quicksort: in-place partition-based divide-and-conquer comparison sorting algorithm (Hoare partition scheme) (Recursively partitions the array around a pivot and sorts subarrays in place; average-case O(n log n) with small constant factors. Performance hinges on pivot selection and handling of equal keys; randomized and three-way variants mitigate worst cases.) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "subclass-of",
+      "IntraClassElement": [
+       {
+        "id": "user:5668578d-1992-557e-aad9-4befe0b1758e",
+        "text": "MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "related-to",
+      "IntraClassElement": [
+       {
+        "id": "user:5668578d-1992-557e-aad9-4befe0b1758e",
+        "text": "MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:5668578d-1992-557e-aad9-4befe0b1758e",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO synthetic algorithm B",
+    "Description": "synthetic algorithm B of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:309e04e9-72f4-5ff8-91fe-ad372d2cf235",
+      "text": "MaRDMO synthetic algorithmic task B (synthetic algorithmic task B of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:52fc8d76-8b56-5ac6-b3cd-6f70b087c4e9",
+      "text": "MaRDMO synthetic software B (synthetic software B of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6825529",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "Conjugate Gradient (CG) for sparse symmetric positive definite systems",
+    "Description": "Krylov subspace method minimizing the A-norm of the error; per-iteration cost is O(nnz) and convergence depends on κ(A) and preconditioning quality. Cornerstone solver for large SPD problems arising from PDEs.",
+    "PRelatant": [
+     {
+      "id": "mardi:Q6825781",
+      "text": "Problem Class: Symmetric positive definite (SPD) linear systems (Systems Ax=b where A is Hermitian/symmetric positive definite, admitting Cholesky factorization and specialized Krylov solvers such as Conjugate Gradient.) [mardi]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "mardi:Q6825551",
+      "text": "SciPy (Python) — wrappers and algorithms (dense/sparse) (No Description Provided!) [mardi]"
+     },
+     {
+      "id": "mardi:Q6825671",
+      "text": "PETSc — scalable Krylov and preconditioning framework (No Description Provided!) [mardi]"
+     },
+     {
+      "id": "mardi:Q6825738",
+      "text": "Trilinos — suite of sparse solvers and preconditioners (No Description Provided!) [mardi]"
+     },
+     {
+      "id": "mardi:Q6826026",
+      "text": "NVIDIA cuSOLVER — GPU dense/sparse direct solvers (No Description Provided!) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-subclass",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6825687",
+        "text": "Algorithm Class: Work per iteration ~ O(nnz) (No Description Provided!) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825756",
+        "text": "Algorithm Class: Handles sparse matrices (No Description Provided!) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825911",
+        "text": "Algorithm Class: Handles SPD matrices (No Description Provided!) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "subclass-of",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6825514",
+        "text": "Algorithm Class: Krylov subspace iterative solvers (CG, BiCG, BiCGSTAB, GMRES) (No Description Provided!) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q4860404",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "Bareiss algorithm",
+    "Description": "algorithm for calculating determinants",
+    "PRelatant": [
+     {
+      "id": "user:309e04e9-72f4-5ff8-91fe-ad372d2cf235",
+      "text": "MaRDMO synthetic algorithmic task B (synthetic algorithmic task B of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:52fc8d76-8b56-5ac6-b3cd-6f70b087c4e9",
+      "text": "MaRDMO synthetic software B (synthetic software B of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:cfc2a60d-f0be-59a7-8107-3685a9f30eec",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO synthetic algorithmic task A",
+    "Description": "synthetic algorithmic task A of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:b6028d35-ec68-52b9-bc87-a9217451b45d",
+      "text": "MaRDMO synthetic benchmark A (synthetic benchmark A of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "mardi:Q6826014",
+      "text": "HPL (No Description Provided!) [mardi]"
+     },
+     {
+      "id": "wikidata:Q608140",
+      "text": "Whetstone (synthetic benchmark for evaluating the performance of computers) [wikidata]"
+     },
+     {
+      "id": "user:67ab3bb1-98ff-5c7b-b245-85294b540c51",
+      "text": "MaRDMO synthetic benchmark typed again (synthetic benchmark typed into a relation of an algorithmic task) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:309e04e9-72f4-5ff8-91fe-ad372d2cf235",
+        "text": "MaRDMO synthetic algorithmic task B (synthetic algorithmic task B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:309e04e9-72f4-5ff8-91fe-ad372d2cf235",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO synthetic algorithmic task B",
+    "Description": "synthetic algorithmic task B of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:a93374f4-1de1-52ce-88e0-c99cc3c6caee",
+      "text": "MaRDMO synthetic benchmark B (synthetic benchmark B of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:cfc2a60d-f0be-59a7-8107-3685a9f30eec",
+        "text": "MaRDMO synthetic algorithmic task A (synthetic algorithmic task A of the MaRDMO tests) [project]"
+       },
+       {
+        "id": "mardi:Q6825656",
+        "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6825656",
+   "section": "Problem",
+   "answers": {
+    "Name": "Problem Class: Sorting items under a total order (internal memory)",
+    "Description": "Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage."
+   }
+  },
+  {
+   "id": "wikidata:Q814581",
+   "section": "Problem",
+   "answers": {
+    "Name": "bin packing problem",
+    "Description": "operations research problem of packing items into the fewest bins"
+   }
+  },
+  {
+   "id": "mardi:Q6825781",
+   "section": "Problem",
+   "answers": {
+    "Name": "Problem Class: Symmetric positive definite (SPD) linear systems",
+    "Description": "Systems Ax=b where A is Hermitian/symmetric positive definite, admitting Cholesky factorization and specialized Krylov solvers such as Conjugate Gradient."
+   }
+  },
+  {
+   "id": "mardi:Q6825573",
+   "section": "Problem",
+   "answers": {
+    "Name": "Linear system of equations (Ax=b)",
+    "Description": "No Description Provided!",
+    "BRelatant": [
+     {
+      "id": "mardi:Q6826014",
+      "text": "HPL (No Description Provided!) [mardi]"
+     },
+     {
+      "id": "mardi:Q6826047",
+      "text": "High Performance Conjugate Gradient (HPCG) benchmark (No Description Provided!) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6825352",
+        "text": "Symmetric Linear Problem (No Description Provided!) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825650",
+        "text": "Preconditioning a Distributed Linear Problem (No Description Provided!) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825744",
+        "text": "Symmetric Positive-Definite Linear Problem (No Description Provided!) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825764",
+        "text": "Saddle Point Problem (No Description Provided!) [mardi]"
+       },
+       {
+        "id": "mardi:Q6826110",
+        "text": "Preconditioning a Linear Problem (No Description Provided!) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:240c94dc-3b00-5bb2-bff9-a481e1f87d43",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO synthetic algorithmic task typed",
+    "Description": "synthetic algorithmic task typed into a relation"
+   }
+  },
+  {
+   "id": "user:200eafb2-2133-5ddc-8bbd-c28d987b47e7",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO synthetic software A",
+    "Description": "synthetic software A of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.5281/zenodo.4011112"
+     },
+     {
+      "option": "swmath",
+      "text": "4383"
+     },
+     {
+      "option": "described-at-url",
+      "text": "https://www.mardi4nfdi.de/"
+     },
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/MaRDMO-Plugin"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:b6028d35-ec68-52b9-bc87-a9217451b45d",
+      "text": "MaRDMO synthetic benchmark A (synthetic benchmark A of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "mardi:Q6826014",
+      "text": "HPL (No Description Provided!) [mardi]"
+     },
+     {
+      "id": "wikidata:Q608140",
+      "text": "Whetstone (synthetic benchmark for evaluating the performance of computers) [wikidata]"
+     },
+     {
+      "id": "user:2ce2c556-412c-5f54-be7f-9da7340fbb33",
+      "text": "MaRDMO synthetic benchmark typed (synthetic benchmark typed into a relation) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     },
+     {
+      "id": "wikidata:Q20754790",
+      "text": "Fortran 90 (1990 edition of the Fortran programming language standard) [wikidata]"
+     },
+     {
+      "id": "user:c65deb29-14a7-510d-b99c-b56011e45740",
+      "text": "MaRDMO synthetic programming language [project]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:52fc8d76-8b56-5ac6-b3cd-6f70b087c4e9",
+      "text": "MaRDMO synthetic software B (synthetic software B of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "mardi:Q6825400",
+      "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
+     },
+     {
+      "id": "wikidata:Q107380685",
+      "text": "matplotlib-inline (Python library) [wikidata]"
+     },
+     {
+      "id": "user:cb1fb66d-d7a9-59ec-a49b-2f4f2dee1110",
+      "text": "MaRDMO synthetic software typed (synthetic software typed into a relation) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:52fc8d76-8b56-5ac6-b3cd-6f70b087c4e9",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO synthetic software B",
+    "Description": "synthetic software B of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:a93374f4-1de1-52ce-88e0-c99cc3c6caee",
+      "text": "MaRDMO synthetic benchmark B (synthetic benchmark B of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "mardi:Q6826034",
+      "text": "MIPLIB 2017 benchmark set for mixed-integer programming (No Description Provided!) [mardi]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q56773",
+      "text": "Fortran (general-purpose programming language) [mardi]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6825551",
+   "section": "Software",
+   "answers": {
+    "Name": "SciPy (Python) — wrappers and algorithms (dense/sparse)",
+    "Description": "No Description Provided!",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://scipy.org/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q107380685",
+   "section": "Software",
+   "answers": {
+    "Name": "matplotlib-inline",
+    "Description": "Python library",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/ipython/matplotlib-inline"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "wikidata:Q107380679",
+      "text": "traitlets (Python library) [wikidata]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q107380679",
+   "section": "Software",
+   "answers": {
+    "Name": "traitlets",
+    "Description": "Python library",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://portal.mardi4nfdi.de/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6825400",
+   "section": "Software",
+   "answers": {
+    "Name": "LAPACK - Linear Algebra PACKage",
+    "Description": "Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).",
+    "Reference": [
+     {
+      "option": "swmath",
+      "text": "503"
+     },
+     {
+      "option": "described-at-url",
+      "text": "http://www.netlib.org/lapack/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:cb1fb66d-d7a9-59ec-a49b-2f4f2dee1110",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO synthetic software typed",
+    "Description": "synthetic software typed into a relation",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://www.mardi4nfdi.de/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6825671",
+   "section": "Software",
+   "answers": {
+    "Name": "PETSc — scalable Krylov and preconditioning framework",
+    "Description": "No Description Provided!"
+   }
+  },
+  {
+   "id": "mardi:Q6825738",
+   "section": "Software",
+   "answers": {
+    "Name": "Trilinos — suite of sparse solvers and preconditioners",
+    "Description": "No Description Provided!"
+   }
+  },
+  {
+   "id": "mardi:Q6826026",
+   "section": "Software",
+   "answers": {
+    "Name": "NVIDIA cuSOLVER — GPU dense/sparse direct solvers",
+    "Description": "No Description Provided!"
+   }
+  },
+  {
+   "id": "user:36f7d52b-af13-5328-aaa6-6f0912b944ed",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO synthetic software typed again",
+    "Description": "synthetic software typed into a relation of an algorithm",
+    "Reference": [
+     {
+      "option": "swmath",
+      "text": "4384"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b6028d35-ec68-52b9-bc87-a9217451b45d",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MaRDMO synthetic benchmark A",
+    "Description": "synthetic benchmark A of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.5281/zenodo.4011111"
+     },
+     {
+      "option": "morwiki",
+      "text": "Steel_Profile"
+     },
+     {
+      "option": "described-at-url",
+      "text": "https://www.mardi4nfdi.de/"
+     },
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/MaRDMO-Plugin"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a93374f4-1de1-52ce-88e0-c99cc3c6caee",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MaRDMO synthetic benchmark B",
+    "Description": "synthetic benchmark B of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://portal.mardi4nfdi.de/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6826014",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "HPL",
+    "Description": "No Description Provided!",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://www.netlib.org/benchmark/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q608140",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "Whetstone",
+    "Description": "synthetic benchmark for evaluating the performance of computers",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://portal.mardi4nfdi.de/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:2ce2c556-412c-5f54-be7f-9da7340fbb33",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MaRDMO synthetic benchmark typed",
+    "Description": "synthetic benchmark typed into a relation",
+    "Reference": [
+     {
+      "option": "morwiki",
+      "text": "Flow_Meter"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6826034",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MIPLIB 2017 benchmark set for mixed-integer programming",
+    "Description": "No Description Provided!",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://miplib.zib.de/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:67ab3bb1-98ff-5c7b-b245-85294b540c51",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MaRDMO synthetic benchmark typed again",
+    "Description": "synthetic benchmark typed into a relation of an algorithmic task",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://www.mardi4nfdi.de/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6826047",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "High Performance Conjugate Gradient (HPCG) benchmark",
+    "Description": "No Description Provided!",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "http://www.hpcg-benchmark.org/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6824988",
+   "section": "Publication",
+   "answers": {
+    "Name": "The LINPACK Benchmark: An explanation",
+    "Description": "book chapter",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1007/3-540-18991-2_27"
+     }
+    ],
+    "Entrytype": "chapter"
+   },
+   "blocks": {
+    "publication-to-benchmark-or-software": [
+     {
+      "P2BS": "documents",
+      "BSRelatant": [
+       {
+        "id": "mardi:Q6826014",
+        "text": "HPL (No Description Provided!) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6825078",
+   "section": "Publication",
+   "answers": {
+    "Name": "The LINPACK Benchmark: past, present and future",
+    "Description": "scientific article",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1002/cpe.728"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-benchmark-or-software": [
+     {
+      "P2BS": "documents",
+      "BSRelatant": [
+       {
+        "id": "mardi:Q6826014",
+        "text": "HPL (No Description Provided!) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q1591199",
+   "section": "Publication",
+   "answers": {
+    "Name": "Numerical linear algebra algorithms and software",
+    "Description": "scientific article; zbMATH DE number 1546560",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1016/S0377-0427(00)00400-3"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-benchmark-or-software": [
+     {
+      "P2BS": "documents",
+      "BSRelatant": [
+       {
+        "id": "mardi:Q6825400",
+        "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825571",
+        "text": "ScaLAPACK - Scalable Linear Algebra PACKage (No Description Provided!) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q3835990",
+   "section": "Publication",
+   "answers": {
+    "Name": "LAPACK Users' Guide",
+    "Description": "scientific article; zbMATH DE number 1372110",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1137/1.9780898719604"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-benchmark-or-software": [
+     {
+      "P2BS": "documents",
+      "BSRelatant": [
+       {
+        "id": "mardi:Q6825373",
+        "text": "SUITESPARSE: A Suite Of Sparse Matrix Software (No Description Provided!) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825400",
+        "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6824614",
+   "section": "Publication",
+   "answers": {
+    "Name": "Matrix Computations",
+    "Description": "academic book",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "/10.56021/9781421407944"
+     }
+    ],
+    "Entrytype": "book"
+   },
+   "blocks": {
+    "publication-to-algorithm": [
+     {
+      "P2A": "analyzes",
+      "ARelatant": [
+       {
+        "id": "mardi:Q6825326",
+        "text": "BiCGSTAB (stabilized BiCG) for improved smooth convergence on nonsymmetric systems (Enhances BiCG by introducing a stabilization (minimal residual) step to reduce oscillatory behavior; widely used with ILU-type preconditioners.) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825339",
+        "text": "Cholesky (LL^T) factorization for SPD matrices (For SPD matrices A=LL^T (or A=R^TR), enabling fast solves and log-determinants; numerically stable and halves the floating-point work compared to LU for SPD problems. Forms the basis of many preconditioners.) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825417",
+        "text": "Gaussian/LU factorization specialized to band-diagonal matrices (Stores only the populated diagonals and performs band-aware elimination with reduced fill and operation count proportional to the bandwidth. Common in PDE discretizations where the bandwidth is modest relative to n.) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825507",
+        "text": "LU decomposition with (partial) pivoting for solving Ax=b and computing determinants (Factorizes a nonsingular matrix A into PA = LU with a permutation P, unit-lower L, and upper-triangular U. Once factored, multiple right-hand sides and determinants are efficient, and the factorization is more stable than naive Gauss-Jordan.) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825529",
+        "text": "Conjugate Gradient (CG) for sparse symmetric positive definite systems (Krylov subspace method minimizing the A-norm of the error; per-iteration cost is O(nnz) and convergence depends on κ(A) and preconditioning quality. Cornerstone solver for large SPD problems arising from PDEs.) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825578",
+        "text": "Generalized Minimal Residual (Builds an orthonormal Krylov basis via Arnoldi and chooses the iterate with minimal residual over the subspace; restarted and flexible variants control memory and cost. Robust and widely applicable with suitable preconditioning.) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825600",
+        "text": "Björck-Pereyra O(n^2) algorithm for solving Vandermonde systems (Exploits the special structure of Vandermonde matrices to reduce work and improve numerical behavior compared to naive Gaussian elimination; useful in polynomial interpolation contexts.) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825618",
+        "text": "Thomas algorithm (tridiagonal matrix algorithm) for O(n) solution of tridiagonal systems (Performs a forward sweep eliminating subdiagonal entries followed by back substitution, exploiting the tridiagonal pattern for linear-time work and storage. Stable for diagonally dominant or SPD problems; otherwise pivoting may be needed.) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825760",
+        "text": "Classical Gaussian elimination with pivoting plus back-substitution for dense linear systems (Forward elimination transforms A to an upper-triangular U using row operations and (usually) partial pivoting; back-substitution then solves Ux=b. This is the workhorse of dense linear algebra and forms the basis for LU factorization used by LAPACK and most libraries.) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825773",
+        "text": "Gauss-Jordan elimination to compute reduced row-echelon form and matrix inverses (Row-reduction with both forward elimination and full back-elimination to produce RREF and, optionally, A^{-1} by augmenting with the identity. Robust pivoting strategies are essential; numerical stability is generally inferior to LU with partial pivoting for solving Ax=b. This method is pedagogically transparent but rarely used in production solvers for dense systems.) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825862",
+        "text": "BiConjugate Gradient (BiCG) for nonsymmetric sparse linear systems (Extends CG to nonsymmetric matrices by building polynomial approximations in bi-orthogonal Krylov subspaces; may suffer irregular convergence, often superseded by stabilized variants like BiCGSTAB.) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825953",
+        "text": "Cyclic tridiagonal solver via Sherman-Morrison rank-1 update (Reduces a cyclic tridiagonal system to a standard tridiagonal solve plus a low-rank correction using the Sherman-Morrison formula; retains O(n) structure while handling periodic boundary conditions.) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6824795",
+   "section": "Publication",
+   "answers": {
+    "Name": "Methods of conjugate gradients for solving linear systems",
+    "Description": "scientific article",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.6028/jres.049.044"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-algorithm": [
+     {
+      "P2A": "analyzes",
+      "ARelatant": [
+       {
+        "id": "mardi:Q6825529",
+        "text": "Conjugate Gradient (CG) for sparse symmetric positive definite systems (Krylov subspace method minimizing the A-norm of the error; per-iteration cost is O(nnz) and convergence depends on κ(A) and preconditioning quality. Cornerstone solver for large SPD problems arising from PDEs.) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825536",
+        "text": "conjugate gradient (cg) for spd linear systems and as a nonlinear cg optimizer (In optimization, nonlinear CG uses conjugacy with line searches; linear CG solves spd systems in Newton/LM subproblems.) [mardi]"
+       }
+      ]
+     },
+     {
+      "P2A": "invents",
+      "ARelatant": [
+       {
+        "id": "mardi:Q6825434",
+        "text": "Conjugate Gradients (No Description Provided!) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6824410",
+   "section": "Publication",
+   "answers": {
+    "Name": "Toward a New Metric for Ranking High Performance Computing Systems",
+    "Description": "report",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.2172/1089988"
+     }
+    ],
+    "Entrytype": "report"
+   },
+   "blocks": {
+    "publication-to-benchmark-or-software": [
+     {
+      "P2BS": "documents",
+      "BSRelatant": [
+       {
+        "id": "mardi:Q6826047",
+        "text": "High Performance Conjugate Gradient (HPCG) benchmark (No Description Provided!) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q2643268",
+   "section": "Publication",
+   "answers": {
+    "Name": "Heroin epidemics, treatment and ODE modelling",
+    "Description": "scientific article; zbMATH DE number 5182347",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1016/J.MBS.2006.10.008"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-algorithm": [
+     {
+      "P2A": "analyzes",
+      "ARelatant": [
+       {
+        "id": "user:4cc73cb2-f227-53c3-8c43-5d0031b9fbc8",
+        "text": "MaRDMO synthetic algorithm A (synthetic algorithm A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "P2A": "applies",
+      "ARelatant": [
+       {
+        "id": "mardi:Q6825618",
+        "text": "Thomas algorithm (tridiagonal matrix algorithm) for O(n) solution of tridiagonal systems (Performs a forward sweep eliminating subdiagonal entries followed by back substitution, exploiting the tridiagonal pattern for linear-time work and storage. Stable for diagonally dominant or SPD problems; otherwise pivoting may be needed.) [mardi]"
+       }
+      ]
+     },
+     {
+      "P2A": "invents",
+      "ARelatant": [
+       {
+        "id": "user:5668578d-1992-557e-aad9-4befe0b1758e",
+        "text": "MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "P2A": "studies",
+      "ARelatant": [
+       {
+        "id": "user:4cc73cb2-f227-53c3-8c43-5d0031b9fbc8",
+        "text": "MaRDMO synthetic algorithm A (synthetic algorithm A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "P2A": "surveys",
+      "ARelatant": [
+       {
+        "id": "mardi:Q6825489",
+        "text": "Quicksort: in-place partition-based divide-and-conquer comparison sorting algorithm (Hoare partition scheme) (Recursively partitions the array around a pivot and sorts subarrays in place; average-case O(n log n) with small constant factors. Performance hinges on pivot selection and handling of equal keys; randomized and three-way variants mitigate worst cases.) [mardi]"
+       }
+      ]
+     }
+    ],
+    "publication-to-benchmark-or-software": [
+     {
+      "P2BS": "documents",
+      "BSRelatant": [
+       {
+        "id": "user:200eafb2-2133-5ddc-8bbd-c28d987b47e7",
+        "text": "MaRDMO synthetic software A (synthetic software A of the MaRDMO tests) [project]"
+       },
+       {
+        "id": "mardi:Q6825400",
+        "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
+       }
+      ]
+     },
+     {
+      "P2BS": "uses",
+      "BSRelatant": [
+       {
+        "id": "user:b6028d35-ec68-52b9-bc87-a9217451b45d",
+        "text": "MaRDMO synthetic benchmark A (synthetic benchmark A of the MaRDMO tests) [project]"
+       },
+       {
+        "id": "mardi:Q6826014",
+        "text": "HPL (No Description Provided!) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q106245557",
+   "section": "Publication",
+   "answers": {
+    "Name": "seg1d: A Python package for Automated segmentation of one-dimensional (1D) data",
+    "Description": "scientific article published on 21 August 2020",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.21105/JOSS.02404"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2020-08-21T00:00:00Z",
+    "Volume": "5",
+    "Issue": "52",
+    "Page": "2404",
+    "Title": "seg1d: A Python package for Automated segmentation of one-dimensional (1D) data",
+    "journal": [
+     {
+      "ID": "wikidata:Q50817797",
+      "Name": "Journal of Open Source Software",
+      "Description": "academic journal published by Open Journals, covering computer software",
+      "issn": "2475-9066"
+     }
+    ],
+    "author": [
+     {
+      "ID": "wikidata:Q61088351",
+      "Name": "Mathew Schwartz",
+      "Description": "researcher ORCID ID = 0000-0003-3662-7203",
+      "orcid": "0000-0003-3662-7203"
+     },
+     {
+      "ID": "mardi:Q1890089",
+      "Name": "Todd C. Pataky",
+      "Description": "No Description Provided!",
+      "orcid": "0000-0002-8292-7189"
+     },
+     {
+      "ID": "user:c8a119d6-739c-5709-8bdc-77cb95ee7d6c",
+      "Name": "Cyril Donnelly",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-algorithm": [
+     {
+      "P2A": "applies",
+      "ARelatant": [
+       {
+        "id": "user:5668578d-1992-557e-aad9-4befe0b1758e",
+        "text": "MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q7433372",
+   "section": "Publication",
+   "answers": {
+    "Name": "Structure-Preserving Integrators for Locally Conformally Symplectic Systems: Variational Methods and Globalization",
+    "Description": "No Description Provided!",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.48550/ARXIV.2611.17256"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-algorithm": [
+     {
+      "P2A": "invents",
+      "ARelatant": [
+       {
+        "id": "user:4cc73cb2-f227-53c3-8c43-5d0031b9fbc8",
+        "text": "MaRDMO synthetic algorithm A (synthetic algorithm A of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:6aecf941-036a-52a5-a3c4-895fa4a1dffc",
+   "section": "Publication",
+   "answers": {
+    "Name": "pysqa - Python Simple Queuing System Adapter",
+    "Description": "scientific article (doi: 10.21105/joss.10961)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.21105/joss.10961"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-09-10T00:00:00Z",
+    "Volume": "11",
+    "Issue": "125",
+    "Page": "10961",
+    "Title": "pysqa - Python Simple Queuing System Adapter",
+    "journal": [
+     {
+      "ID": "wikidata:Q50817797",
+      "Name": "Journal of Open Source Software",
+      "Description": "academic journal published by Open Journals, covering computer software",
+      "issn": "2475-9066"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:a507ba3c-6a4e-5eb9-b6fc-761bdafc99ad",
+      "Name": "Jan Janssen",
+      "Description": "scientist (ORCID iD 0000-0001-9948-7119)",
+      "orcid": "0000-0001-9948-7119"
+     },
+     {
+      "ID": "mardi:Q615138",
+      "Name": "Jörg Neugebauer",
+      "Description": "No Description Provided!",
+      "orcid": "0000-0002-7903-2472"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-benchmark-or-software": [
+     {
+      "P2BS": "documents",
+      "BSRelatant": [
+       {
+        "id": "user:52fc8d76-8b56-5ac6-b3cd-6f70b087c4e9",
+        "text": "MaRDMO synthetic software B (synthetic software B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

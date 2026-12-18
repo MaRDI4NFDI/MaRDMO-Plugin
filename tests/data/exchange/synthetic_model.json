@@ -1,0 +1,3247 @@
+{
+ "format": "mardmo-documentation/1",
+ "catalog": "mardmo-model-catalog",
+ "items": [
+  {
+   "id": "user:65a79973-b356-5771-aa7f-2b37d506627c",
+   "section": "Research Field",
+   "answers": {
+    "Name": "MaRDMO synthetic academic discipline A",
+    "Description": "synthetic academic discipline A of the MaRDMO tests",
+    "Alias": [
+     "MaRDMO synthetic academic discipline A alias one",
+     "MaRDMO synthetic academic discipline A alias two"
+    ],
+    "Long Description": [
+     "The academic discipline MaRDMO synthetic academic discipline A is made up for the tests of MaRDMO.",
+     "It uses every question of its page."
+    ]
+   },
+   "blocks": {
+    "field-to-field": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:bce9e1bf-5daa-5bff-9b62-664c01ded302",
+        "text": "MaRDMO synthetic academic discipline B (synthetic academic discipline B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:bce9e1bf-5daa-5bff-9b62-664c01ded302",
+   "section": "Research Field",
+   "answers": {
+    "Name": "MaRDMO synthetic academic discipline B",
+    "Description": "synthetic academic discipline B of the MaRDMO tests"
+   },
+   "blocks": {
+    "field-to-field": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:65a79973-b356-5771-aa7f-2b37d506627c",
+        "text": "MaRDMO synthetic academic discipline A (synthetic academic discipline A of the MaRDMO tests) [project]"
+       },
+       {
+        "id": "mardi:Q6684705",
+        "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "similar-to",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6684705",
+        "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6684705",
+   "section": "Research Field",
+   "answers": {
+    "Name": "epidemiology",
+    "Description": "study of the patterns, causes, and effects of health and disease conditions"
+   }
+  },
+  {
+   "id": "wikidata:Q120970377",
+   "section": "Research Field",
+   "answers": {
+    "Name": "scientific workflows",
+    "Description": "area of research"
+   }
+  },
+  {
+   "id": "user:0983ee3d-2fc1-5ec0-b188-203b6d80a095",
+   "section": "Research Field",
+   "answers": {
+    "Name": "MaRDMO synthetic academic discipline typed",
+    "Description": "synthetic academic discipline typed into a relation"
+   }
+  },
+  {
+   "id": "user:675c504a-177c-565e-aeec-c69b5993372d",
+   "section": "Research Problem",
+   "answers": {
+    "Name": "MaRDMO synthetic research problem A",
+    "Description": "synthetic research problem A of the MaRDMO tests",
+    "Alias": [
+     "MaRDMO synthetic research problem A alias one",
+     "MaRDMO synthetic research problem A alias two"
+    ],
+    "Long Description": [
+     "The research problem MaRDMO synthetic research problem A is made up for the tests of MaRDMO.",
+     "It uses every question of its page."
+    ],
+    "RFRelatant": [
+     {
+      "id": "user:65a79973-b356-5771-aa7f-2b37d506627c",
+      "text": "MaRDMO synthetic academic discipline A (synthetic academic discipline A of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:e4add576-4736-5d8a-8e43-f8614cfa43ca",
+        "text": "MaRDMO synthetic research problem B (synthetic research problem B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e4add576-4736-5d8a-8e43-f8614cfa43ca",
+   "section": "Research Problem",
+   "answers": {
+    "Name": "MaRDMO synthetic research problem B",
+    "Description": "synthetic research problem B of the MaRDMO tests",
+    "RFRelatant": [
+     {
+      "id": "wikidata:Q120970377",
+      "text": "scientific workflows (area of research) [wikidata]"
+     },
+     {
+      "id": "user:0983ee3d-2fc1-5ec0-b188-203b6d80a095",
+      "text": "MaRDMO synthetic academic discipline typed (synthetic academic discipline typed into a relation) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:675c504a-177c-565e-aeec-c69b5993372d",
+        "text": "MaRDMO synthetic research problem A (synthetic research problem A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "similar-to",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6684648",
+        "text": "spreading of infectious diseases (spreading of diseases) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6684648",
+   "section": "Research Problem",
+   "answers": {
+    "Name": "spreading of infectious diseases",
+    "Description": "spreading of diseases",
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q44512",
+   "section": "Research Problem",
+   "answers": {
+    "Name": "epidemic",
+    "Description": "rapid spread of infectious disease to a large number of people in a given population within a short period of time",
+    "Alias": [
+     "epidemics",
+     "outbreak"
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c1d6359e-a8a6-57c1-9156-15bb6298c2f1",
+   "section": "Research Problem",
+   "answers": {
+    "Name": "MaRDMO synthetic research problem typed",
+    "Description": "synthetic research problem typed into a relation",
+    "RFRelatant": [
+     {
+      "id": "user:bce9e1bf-5daa-5bff-9b62-664c01ded302",
+      "text": "MaRDMO synthetic academic discipline B (synthetic academic discipline B of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:563a51e6-722e-5232-91f8-a88bae2e600c",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "MaRDMO synthetic mathematical model A",
+    "Description": "synthetic mathematical model A of the MaRDMO tests",
+    "Alias": [
+     "MaRDMO synthetic mathematical model A alias one",
+     "MaRDMO synthetic mathematical model A alias two"
+    ],
+    "Long Description": [
+     "The mathematical model MaRDMO synthetic mathematical model A is made up for the tests of MaRDMO.",
+     "It uses every question of its page."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensionless",
+     "is-dynamic",
+     "is-linear",
+     "is-space-continuous",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "user:675c504a-177c-565e-aeec-c69b5993372d",
+      "text": "MaRDMO synthetic research problem A (synthetic research problem A of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:c1d6359e-a8a6-57c1-9156-15bb6298c2f1",
+      "text": "MaRDMO synthetic research problem typed (synthetic research problem typed into a relation) [project]"
+     }
+    ],
+    "TRelatant": [
+     {
+      "id": "user:1b5ba3a2-0a09-519c-b597-15545cc1d480",
+      "text": "MaRDMO synthetic computational task A (synthetic computational task A of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:f6d66a9c-3c50-50c9-a384-369f2118e7d3",
+      "text": "MaRDMO synthetic computational task typed (synthetic computational task typed into a relation) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "assumes",
+      "MFRelatant": [
+       {
+        "id": "user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba",
+        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-boundary-condition",
+      "MFRelatant": [
+       {
+        "id": "user:dda6f660-dae3-52fd-a33e-e13a0b54cd89",
+        "text": "MaRDMO synthetic formula D (synthetic formula D of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-coupling-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba",
+        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-final-condition",
+      "MFRelatant": [
+       {
+        "id": "user:dda6f660-dae3-52fd-a33e-e13a0b54cd89",
+        "text": "MaRDMO synthetic formula D (synthetic formula D of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-weak-formulation",
+      "MFRelatant": [
+       {
+        "id": "user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba",
+        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:fb59b88a-d928-56d2-9c32-362a3b2cd7af",
+        "text": "MaRDMO synthetic mathematical model B (synthetic mathematical model B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "contained-in",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "discretizes",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:15473780-8bda-57f4-a4d1-8ee5f183aa63",
+        "text": "MaRDMO synthetic mathematical model C (synthetic mathematical model C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "has-weak-formulation",
+      "IntraClassElement": [
+       {
+        "id": "user:fb59b88a-d928-56d2-9c32-362a3b2cd7af",
+        "text": "MaRDMO synthetic mathematical model B (synthetic mathematical model B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "is-weak-formulation-of",
+      "IntraClassElement": [
+       {
+        "id": "user:fb59b88a-d928-56d2-9c32-362a3b2cd7af",
+        "text": "MaRDMO synthetic mathematical model B (synthetic mathematical model B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "linearizes",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "linearized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:15473780-8bda-57f4-a4d1-8ee5f183aa63",
+        "text": "MaRDMO synthetic mathematical model C (synthetic mathematical model C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "similar-to",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "approximates",
+      "IntraClassElement": [
+       {
+        "id": "user:15473780-8bda-57f4-a4d1-8ee5f183aa63",
+        "text": "MaRDMO synthetic mathematical model C (synthetic mathematical model C of the MaRDMO tests) [project]"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "approximated-by",
+      "IntraClassElement": [
+       {
+        "id": "user:15473780-8bda-57f4-a4d1-8ee5f183aa63",
+        "text": "MaRDMO synthetic mathematical model C (synthetic mathematical model C of the MaRDMO tests) [project]"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+        "text": "MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:fb59b88a-d928-56d2-9c32-362a3b2cd7af",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "MaRDMO synthetic mathematical model B",
+    "Description": "synthetic mathematical model B of the MaRDMO tests",
+    "Properties": [
+     "is-stochastic",
+     "is-dimensional",
+     "is-static",
+     "is-not-linear",
+     "is-space-discrete",
+     "is-time-discrete"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q6684648",
+      "text": "spreading of infectious diseases (spreading of diseases) [mardi]"
+     }
+    ],
+    "TRelatant": [
+     {
+      "id": "mardi:Q6684556",
+      "text": "simulation of complex kinetic systems (study of the time-dependent behavior of complex kinetic systems) [mardi]"
+     },
+     {
+      "id": "user:dee4deaa-f38f-5318-b63e-a8d10bc8f3a0",
+      "text": "MaRDMO synthetic computational task B (synthetic computational task B of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains",
+      "MFRelatant": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-computational-domain",
+      "MFRelatant": [
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-definition",
+      "MFRelatant": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:563a51e6-722e-5232-91f8-a88bae2e600c",
+        "text": "MaRDMO synthetic mathematical model A (synthetic mathematical model A of the MaRDMO tests) [project]"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+        "text": "MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:15473780-8bda-57f4-a4d1-8ee5f183aa63",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "MaRDMO synthetic mathematical model C",
+    "Description": "synthetic mathematical model C of the MaRDMO tests",
+    "RPRelatant": [
+     {
+      "id": "wikidata:Q44512",
+      "text": "epidemic (rapid spread of infectious disease to a large number of people in a given population within a short period of time) [wikidata]"
+     },
+     {
+      "id": "user:e4add576-4736-5d8a-8e43-f8614cfa43ca",
+      "text": "MaRDMO synthetic research problem B (synthetic research problem B of the MaRDMO tests) [project]"
+     }
+    ],
+    "TRelatant": [
+     {
+      "id": "mardi:Q6684554",
+      "text": "parameter estimation of enzyme kinetics (determination of the kinetic constants for enzyme-catalyzed reactions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+        "text": "MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "wikidata:Q191785",
+        "text": "ideal gas law (equation of state of a hypothetical ideal gas) [wikidata]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+        "text": "MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-strong-formulation",
+      "MFRelatant": [
+       {
+        "id": "wikidata:Q191785",
+        "text": "ideal gas law (equation of state of a hypothetical ideal gas) [wikidata]"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:dda6f660-dae3-52fd-a33e-e13a0b54cd89",
+        "text": "MaRDMO synthetic formula D (synthetic formula D of the MaRDMO tests) [project]"
+       },
+       {
+        "id": "wikidata:Q191785",
+        "text": "ideal gas law (equation of state of a hypothetical ideal gas) [wikidata]"
+       },
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:fb59b88a-d928-56d2-9c32-362a3b2cd7af",
+        "text": "MaRDMO synthetic mathematical model B (synthetic mathematical model B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6675171",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "susceptible infectious susceptible model",
+    "Description": "continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q6684648",
+      "text": "spreading of infectious diseases (spreading of diseases) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains",
+      "MFRelatant": [
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       },
+       {
+        "id": "mardi:Q6674298",
+        "text": "rate of change of susceptibles in the SIS model (rate of change of susceptible individuals in the continuous-time SIS model) [mardi]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "mardi:Q6674410",
+        "text": "initial condition for the continuous SI model and SIS model (initial number of susceptible and infectious individuals is equal to the total population) [mardi]"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6675264",
+        "text": "discrete susceptible infectious susceptible model (discrete-time model for the spreding of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q1338307",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "Black–Scholes model",
+    "Description": "mathematical model of a financial market with options",
+    "Alias": [
+     "Black-Scholes model",
+     "Black–Scholes",
+     "Black–Scholes formula",
+     "Black–Scholes–Merton",
+     "Black–Scholes–Merton formula",
+     "Black–Scholes–Merton model"
+    ],
+    "RPRelatant": [
+     {
+      "id": "user:e4add576-4736-5d8a-8e43-f8614cfa43ca",
+      "text": "MaRDMO synthetic research problem B (synthetic research problem B of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba",
+        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "MaRDMO synthetic formula A",
+    "Description": "synthetic formula A of the MaRDMO tests",
+    "Alias": [
+     "MaRDMO synthetic formula A alias one",
+     "MaRDMO synthetic formula A alias two"
+    ],
+    "Long Description": [
+     "The formula MaRDMO synthetic formula A is made up for the tests of MaRDMO.",
+     "It uses every question of its page."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensionless",
+     "is-dynamic",
+     "is-linear",
+     "is-space-continuous",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{d a}{d t} = - c \\, a"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "a",
+      "Element Quantity": {
+       "id": "user:4a99cea3-f4a3-52a3-aaaf-47fca878489d",
+       "text": "MaRDMO synthetic quantity A (synthetic quantity A of the MaRDMO tests) [project]"
+      }
+     },
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+       "text": "MaRDMO synthetic quantity C (synthetic quantity C of the MaRDMO tests) [project]"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "user:281829fd-e5f5-5775-b6e7-51d8e7739c76",
+       "text": "MaRDMO synthetic quantity kind A (synthetic quantity kind A of the MaRDMO tests) [project]"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "assumes",
+      "IntraClassElement": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+        "text": "MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]"
+       },
+       {
+        "id": "wikidata:Q191785",
+        "text": "ideal gas law (equation of state of a hypothetical ideal gas) [wikidata]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "contains-boundary-condition",
+      "IntraClassElement": [
+       {
+        "id": "user:dda6f660-dae3-52fd-a33e-e13a0b54cd89",
+        "text": "MaRDMO synthetic formula D (synthetic formula D of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "contains-constraint-condition",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "contains-coupling-condition",
+      "IntraClassElement": [
+       {
+        "id": "user:dda6f660-dae3-52fd-a33e-e13a0b54cd89",
+        "text": "MaRDMO synthetic formula D (synthetic formula D of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "contains-initial-condition",
+      "IntraClassElement": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "contains-final-condition",
+      "IntraClassElement": [
+       {
+        "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+        "text": "MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "discretizes",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "is-weak-formulation-of",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "has-weak-formulation",
+      "IntraClassElement": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "linearized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+        "text": "MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "linearizes",
+      "IntraClassElement": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "nondimensionalized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "nondimensionalizes",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "similar-to",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6830615",
+        "text": "stationary Navier-Stokes equations (stationary limit of the Navier-Stokes equations) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "approximated-by",
+      "IntraClassElement": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:dda6f660-dae3-52fd-a33e-e13a0b54cd89",
+        "text": "MaRDMO synthetic formula D (synthetic formula D of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "approximates",
+      "IntraClassElement": [
+       {
+        "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+        "text": "MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "MaRDMO synthetic formula B",
+    "Description": "synthetic formula B of the MaRDMO tests",
+    "Properties": [
+     "is-stochastic",
+     "is-dimensional",
+     "is-static",
+     "is-not-linear",
+     "is-space-discrete",
+     "is-time-discrete",
+     "is-partial-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{\\partial b}{\\partial t} = \\Delta b + b^2"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "b",
+      "Element Quantity": {
+       "id": "user:4f40a5d9-22d7-5c07-98d2-15e27fd84759",
+       "text": "MaRDMO synthetic quantity B (synthetic quantity B of the MaRDMO tests) [project]"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "user:281829fd-e5f5-5775-b6e7-51d8e7739c76",
+       "text": "MaRDMO synthetic quantity kind A (synthetic quantity kind A of the MaRDMO tests) [project]"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+        "text": "MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:dda6f660-dae3-52fd-a33e-e13a0b54cd89",
+        "text": "MaRDMO synthetic formula D (synthetic formula D of the MaRDMO tests) [project]"
+       },
+       {
+        "id": "wikidata:Q191785",
+        "text": "ideal gas law (equation of state of a hypothetical ideal gas) [wikidata]"
+       },
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       },
+       {
+        "id": "user:22ce84eb-2272-5e90-9b14-5743d0bc9ca6",
+        "text": "MaRDMO synthetic formula typed (synthetic formula typed into an assumption) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "MaRDMO synthetic formula C",
+    "Description": "synthetic formula C of the MaRDMO tests",
+    "Properties": [
+     "is-stochastic-differential-equation"
+    ],
+    "Formula": [
+     "d a = c \\, a \\, d t + b \\, d W"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "a",
+      "Element Quantity": {
+       "id": "user:4a99cea3-f4a3-52a3-aaaf-47fca878489d",
+       "text": "MaRDMO synthetic quantity A (synthetic quantity A of the MaRDMO tests) [project]"
+      }
+     },
+     {
+      "Element Symbol": "b",
+      "Element Quantity": {
+       "id": "user:4f40a5d9-22d7-5c07-98d2-15e27fd84759",
+       "text": "MaRDMO synthetic quantity B (synthetic quantity B of the MaRDMO tests) [project]"
+      }
+     },
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+       "text": "MaRDMO synthetic quantity C (synthetic quantity C of the MaRDMO tests) [project]"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "user:281829fd-e5f5-5775-b6e7-51d8e7739c76",
+       "text": "MaRDMO synthetic quantity kind A (synthetic quantity kind A of the MaRDMO tests) [project]"
+      }
+     },
+     {
+      "Element Symbol": "W",
+      "Element Quantity": {
+       "id": "user:b0b12d80-2c61-5f4c-8257-c8252d2a2123",
+       "text": "MaRDMO synthetic quantity kind B (synthetic quantity kind B of the MaRDMO tests) [project]"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:dda6f660-dae3-52fd-a33e-e13a0b54cd89",
+        "text": "MaRDMO synthetic formula D (synthetic formula D of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:dda6f660-dae3-52fd-a33e-e13a0b54cd89",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "MaRDMO synthetic formula D",
+    "Description": "synthetic formula D of the MaRDMO tests",
+    "Properties": [
+     "is-integro-differential-equation"
+    ],
+    "Formula": [
+     "\\begin{align} \\frac{d a}{d t} &= \\int_0^t c \\, a \\, d s \\\\ q &= k + \\int_0^t c \\, a \\, d s \\end{align}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "a",
+      "Element Quantity": {
+       "id": "user:4a99cea3-f4a3-52a3-aaaf-47fca878489d",
+       "text": "MaRDMO synthetic quantity A (synthetic quantity A of the MaRDMO tests) [project]"
+      }
+     },
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+       "text": "MaRDMO synthetic quantity C (synthetic quantity C of the MaRDMO tests) [project]"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "user:281829fd-e5f5-5775-b6e7-51d8e7739c76",
+       "text": "MaRDMO synthetic quantity kind A (synthetic quantity kind A of the MaRDMO tests) [project]"
+      }
+     },
+     {
+      "Element Symbol": "s",
+      "Element Quantity": {
+       "id": "user:281829fd-e5f5-5775-b6e7-51d8e7739c76",
+       "text": "MaRDMO synthetic quantity kind A (synthetic quantity kind A of the MaRDMO tests) [project]"
+      }
+     },
+     {
+      "Element Symbol": "k",
+      "Element Quantity": {
+       "id": "wikidata:Q23696805",
+       "text": "number of infected (cumulative number of confirmed, probable and suspected occurrences) [wikidata]"
+      }
+     },
+     {
+      "Element Symbol": "q",
+      "Element Quantity": {
+       "id": "user:5d6462cb-d098-5900-b334-12e7f0e3bf23",
+       "text": "MaRDMO synthetic quantity typed (synthetic quantity typed into a formula) [project]"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+        "text": "MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6674293",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "rate of change of infectious in the SIS model",
+    "Description": "rate of change of infectious individuals in the continuous-time SIS model",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{d I}{d t} = I \\left( \\frac{\\alpha}{N} S - \\gamma \\right)"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "mardi:Q6673881",
+       "text": "number of infectious individuals (No Description Provided!) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "mardi:Q6673793",
+       "text": "contact rate (average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "mardi:Q6673878",
+       "text": "relative removal rate (probability that one infective will be removed from the infection process during a unit time interval) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future) [mardi]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q191785",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "ideal gas law",
+    "Description": "equation of state of a hypothetical ideal gas",
+    "Alias": [
+     "Mendeleev-Klapeyton equation",
+     "PV = nRT",
+     "PV=nRT",
+     "general gas equation",
+     "ideal gas equation"
+    ],
+    "Formula": [
+     "p V = n R T"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "p",
+      "Element Quantity": {
+       "id": "mardi:Q6673716",
+       "text": "pressure (force applied over an area) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "V",
+      "Element Quantity": {
+       "id": "mardi:Q56900",
+       "text": "volume (quantity of three-dimensional space) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "n",
+      "Element Quantity": {
+       "id": "wikidata:Q104946",
+       "text": "amount of substance (extensive physical property) [wikidata]"
+      }
+     },
+     {
+      "Element Symbol": "R",
+      "Element Quantity": {
+       "id": "mardi:Q6775778",
+       "text": "molar gas constant (physical constant; the molar equivalent to the Boltzmann constant) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "T",
+      "Element Quantity": {
+       "id": "mardi:Q7274159",
+       "text": "thermodynamic temperature (absolute measure of temperature) [mardi]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6830615",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "stationary Navier-Stokes equations",
+    "Description": "stationary limit of the Navier-Stokes equations",
+    "Alias": [
+     "steady-state Navier–Stokes equations"
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-partial-differential-equation"
+    ],
+    "Formula": [
+     "\\begin{aligned}\\vec u\\cdot\\nabla\\vec u-\\nu\\nabla^2\\vec u&=- \\frac{1}{\\rho} \\nabla p\\\\\\nabla\\cdot\\vec u&=0\\end{aligned}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\nu",
+      "Element Quantity": {
+       "id": "mardi:Q6673977",
+       "text": "kinematic viscosity (characteristic of a fluid in free flow) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "u",
+      "Element Quantity": {
+       "id": "mardi:Q7360710",
+       "text": "fluid velocity (vector field used to describe the motion of a fluid in a mathematical manner) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "p",
+      "Element Quantity": {
+       "id": "mardi:Q7360711",
+       "text": "fluid pressure (vector field used to describe the pressure in a fluid in a mathematical manner) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\rho",
+      "Element Quantity": {
+       "id": "mardi:Q6673976",
+       "text": "fluid mass density (measure of the mass per unit volume of a fluid) [mardi]"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "assumes",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6830684",
+        "text": "stationary flow assumption (In a stationary flow, the velocity and the pressure do not change in time) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "approximates",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6674515",
+        "text": "Navier-Stokes equations (system of nonlinear partial differential equations describing the motion of viscous fluids) [mardi]"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "mardi:Q6830684",
+        "text": "stationary flow assumption (In a stationary flow, the velocity and the pressure do not change in time) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6830684",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "stationary flow assumption",
+    "Description": "In a stationary flow, the velocity and the pressure do not change in time",
+    "Formula": [
+     "abc"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "a"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:22ce84eb-2272-5e90-9b14-5743d0bc9ca6",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "MaRDMO synthetic formula typed",
+    "Description": "synthetic formula typed into an assumption",
+    "Formula": [
+     "a = c"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "a",
+      "Element Quantity": {
+       "id": "user:4a99cea3-f4a3-52a3-aaaf-47fca878489d",
+       "text": "MaRDMO synthetic quantity A (synthetic quantity A of the MaRDMO tests) [project]"
+      }
+     },
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+       "text": "MaRDMO synthetic quantity C (synthetic quantity C of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7f797da4-11f6-57df-beb9-298acd7abe8d",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "MaRDMO synthetic formula typed into a quantity assumption",
+    "Description": "synthetic formula typed into the assumption of a quantity",
+    "Formula": [
+     "c = 0"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+       "text": "MaRDMO synthetic quantity C (synthetic quantity C of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6674298",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "rate of change of susceptibles in the SIS model",
+    "Description": "rate of change of susceptible individuals in the continuous-time SIS model",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{d S}{d t} = -\\frac{\\alpha}{N} S I + \\gamma I"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "mardi:Q6673881",
+       "text": "number of infectious individuals (No Description Provided!) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "mardi:Q6673793",
+       "text": "contact rate (average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "mardi:Q6673878",
+       "text": "relative removal rate (probability that one infective will be removed from the infection process during a unit time interval) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future) [mardi]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6674410",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "initial condition for the continuous SI model and SIS model",
+    "Description": "initial number of susceptible and infectious individuals is equal to the total population",
+    "Properties": [
+     "is-deterministic"
+    ],
+    "Formula": [
+     "S(0) + I(0) = N"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "mardi:Q6673881",
+       "text": "number of infectious individuals (No Description Provided!) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number) [mardi]"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6674411",
+        "text": "initial condition for the discrete SI model (initial number of susceptible and infectious individuals is equal to the total population) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4a99cea3-f4a3-52a3-aaaf-47fca878489d",
+   "section": "Quantity",
+   "answers": {
+    "Name": "MaRDMO synthetic quantity A",
+    "Description": "synthetic quantity A of the MaRDMO tests",
+    "Alias": [
+     "MaRDMO synthetic quantity A alias one",
+     "MaRDMO synthetic quantity A alias two"
+    ],
+    "Long Description": [
+     "The quantity MaRDMO synthetic quantity A is made up for the tests of MaRDMO.",
+     "It uses every question of its page."
+    ],
+    "Reference": [
+     {
+      "option": "qudt-constant-id",
+      "text": "SpeedOfLight_Vacuum"
+     }
+    ],
+    "QorQK": "quantity",
+    "Properties": [
+     "is-physical-constant",
+     "is-deterministic",
+     "is-dimensional",
+     "is-static",
+     "is-space-continuous",
+     "is-time-continuous"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "discretized-by",
+      "QQRelatant": [
+       {
+        "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+        "text": "MaRDMO synthetic quantity C (synthetic quantity C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "Q2Q": "discretizes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673873",
+        "text": "particle velocity (velocity of a particle in classical mechanics) [mardi]"
+       }
+      ]
+     },
+     {
+      "Q2Q": "nondimensionalized-by",
+      "QQRelatant": [
+       {
+        "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+        "text": "MaRDMO synthetic quantity C (synthetic quantity C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "Q2Q": "nondimensionalizes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673873",
+        "text": "particle velocity (velocity of a particle in classical mechanics) [mardi]"
+       }
+      ]
+     },
+     {
+      "Q2Q": "similar-to",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673873",
+        "text": "particle velocity (velocity of a particle in classical mechanics) [mardi]"
+       }
+      ]
+     },
+     {
+      "Q2Q": "specialized-by",
+      "QQRelatant": [
+       {
+        "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+        "text": "MaRDMO synthetic quantity C (synthetic quantity C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "Q2Q": "approximated-by",
+      "QQRelatant": [
+       {
+        "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+        "text": "MaRDMO synthetic quantity C (synthetic quantity C of the MaRDMO tests) [project]"
+       }
+      ],
+      "QQAssumption": [
+       {
+        "id": "user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba",
+        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
+       },
+       {
+        "id": "wikidata:Q191785",
+        "text": "ideal gas law (equation of state of a hypothetical ideal gas) [wikidata]"
+       },
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       },
+       {
+        "id": "user:7f797da4-11f6-57df-beb9-298acd7abe8d",
+        "text": "MaRDMO synthetic formula typed into a quantity assumption (synthetic formula typed into the assumption of a quantity) [project]"
+       }
+      ]
+     },
+     {
+      "Q2Q": "approximates",
+      "QQRelatant": [
+       {
+        "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+        "text": "MaRDMO synthetic quantity C (synthetic quantity C of the MaRDMO tests) [project]"
+       }
+      ],
+      "QQAssumption": [
+       {
+        "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+        "text": "MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q7360710",
+        "text": "fluid velocity (vector field used to describe the motion of a fluid in a mathematical manner) [mardi]"
+       }
+      ],
+      "QQAssumption": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "user:281829fd-e5f5-5775-b6e7-51d8e7739c76",
+        "text": "MaRDMO synthetic quantity kind A (synthetic quantity kind A of the MaRDMO tests) [project]"
+       },
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4f40a5d9-22d7-5c07-98d2-15e27fd84759",
+   "section": "Quantity",
+   "answers": {
+    "Name": "MaRDMO synthetic quantity B",
+    "Description": "synthetic quantity B of the MaRDMO tests",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-mathematical-constant",
+     "is-stochastic",
+     "is-dimensionless",
+     "is-dynamic",
+     "is-space-discrete",
+     "is-time-discrete"
+    ],
+    "Formula": [
+     "b \\equiv \\frac{a}{c} + v + n"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "b",
+      "Element Quantity": {
+       "id": "user:4f40a5d9-22d7-5c07-98d2-15e27fd84759",
+       "text": "MaRDMO synthetic quantity B (synthetic quantity B of the MaRDMO tests) [project]"
+      }
+     },
+     {
+      "Element Symbol": "v",
+      "Element Quantity": {
+       "id": "mardi:Q7360710",
+       "text": "fluid velocity (vector field used to describe the motion of a fluid in a mathematical manner) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "n",
+      "Element Quantity": {
+       "id": "wikidata:Q23696805",
+       "text": "number of infected (cumulative number of confirmed, probable and suspected occurrences) [wikidata]"
+      }
+     },
+     {
+      "Element Symbol": "a",
+      "Element Quantity": {
+       "id": "user:4a99cea3-f4a3-52a3-aaaf-47fca878489d",
+       "text": "MaRDMO synthetic quantity A (synthetic quantity A of the MaRDMO tests) [project]"
+      }
+     },
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+       "text": "MaRDMO synthetic quantity C (synthetic quantity C of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+   "section": "Quantity",
+   "answers": {
+    "Name": "MaRDMO synthetic quantity C",
+    "Description": "synthetic quantity C of the MaRDMO tests",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-chemical-constant"
+    ]
+   }
+  },
+  {
+   "id": "user:281829fd-e5f5-5775-b6e7-51d8e7739c76",
+   "section": "Quantity",
+   "answers": {
+    "Name": "MaRDMO synthetic quantity kind A",
+    "Description": "synthetic quantity kind A of the MaRDMO tests",
+    "Alias": [
+     "MaRDMO synthetic quantity kind A alias one",
+     "MaRDMO synthetic quantity kind A alias two"
+    ],
+    "Long Description": [
+     "The quantity kind MaRDMO synthetic quantity kind A is made up for the tests of MaRDMO.",
+     "It uses every question of its page."
+    ],
+    "Reference": [
+     {
+      "option": "qudt-quantitykind-id",
+      "text": "Velocity"
+     }
+    ],
+    "QorQK": "quantity-kind"
+   },
+   "blocks": {
+    "quantity-kind-to-quantity-kind": [
+     {
+      "QK2QK": "discretized-by",
+      "QKQKRelatant": [
+       {
+        "id": "user:b0b12d80-2c61-5f4c-8257-c8252d2a2123",
+        "text": "MaRDMO synthetic quantity kind B (synthetic quantity kind B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "QK2QK": "discretizes",
+      "QKQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
+       }
+      ]
+     },
+     {
+      "QK2QK": "nondimensionalized-by",
+      "QKQKRelatant": [
+       {
+        "id": "user:b0b12d80-2c61-5f4c-8257-c8252d2a2123",
+        "text": "MaRDMO synthetic quantity kind B (synthetic quantity kind B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "QK2QK": "nondimensionalizes",
+      "QKQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
+       }
+      ]
+     },
+     {
+      "QK2QK": "similar-to",
+      "QKQKRelatant": [
+       {
+        "id": "user:b0b12d80-2c61-5f4c-8257-c8252d2a2123",
+        "text": "MaRDMO synthetic quantity kind B (synthetic quantity kind B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b0b12d80-2c61-5f4c-8257-c8252d2a2123",
+   "section": "Quantity",
+   "answers": {
+    "Name": "MaRDMO synthetic quantity kind B",
+    "Description": "synthetic quantity kind B of the MaRDMO tests",
+    "QorQK": "quantity-kind"
+   },
+   "blocks": {
+    "quantity-kind-to-quantity": [
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+        "text": "MaRDMO synthetic quantity C (synthetic quantity C of the MaRDMO tests) [project]"
+       },
+       {
+        "id": "mardi:Q6673873",
+        "text": "particle velocity (velocity of a particle in classical mechanics) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q7360710",
+   "section": "Quantity",
+   "answers": {
+    "Name": "fluid velocity",
+    "Description": "vector field used to describe the motion of a fluid in a mathematical manner",
+    "QorQK": "quantity"
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specialized-by",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673788",
+        "text": "fluid velocity (free flow) (vector field used to describe the motion of a fluid in a mathematical manner in free flow) [mardi]"
+       },
+       {
+        "id": "mardi:Q6673892",
+        "text": "fluid velocity (porous medium) (vector field used to describe the motion of a fluid in a mathematical manner in porous medium) [mardi]"
+       }
+      ]
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673707",
+        "text": "velocity (rate of change of the position of an object as a function of time, and the direction of that change) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q23696805",
+   "section": "Quantity",
+   "answers": {
+    "Name": "number of infected",
+    "Description": "cumulative number of confirmed, probable and suspected occurrences",
+    "Alias": [
+     "number of cases",
+     "number of events"
+    ],
+    "QorQK": "quantity"
+   }
+  },
+  {
+   "id": "user:5d6462cb-d098-5900-b334-12e7f0e3bf23",
+   "section": "Quantity",
+   "answers": {
+    "Name": "MaRDMO synthetic quantity typed",
+    "Description": "synthetic quantity typed into a formula",
+    "QorQK": "quantity"
+   }
+  },
+  {
+   "id": "mardi:Q6673881",
+   "section": "Quantity",
+   "answers": {
+    "Name": "number of infectious individuals",
+    "Description": "No Description Provided!",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6674017",
+        "text": "infectious (general quantity for the number of infectious entities) [mardi]"
+       }
+      ]
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673795",
+   "section": "Quantity",
+   "answers": {
+    "Name": "total population size",
+    "Description": "countable quantity representing the number of individuals",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673882",
+   "section": "Quantity",
+   "answers": {
+    "Name": "number of susceptible individuals",
+    "Description": "number",
+    "Long Description": [
+     "The number of susceptible individuals. When a susceptible and an infectious individual come into infectious contact, the susceptible individual contracts the disease and transitions to the infectious compartment."
+    ],
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6674120",
+        "text": "susceptibles (general quantity for susceptible entities) [mardi]"
+       }
+      ]
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673793",
+   "section": "Quantity",
+   "answers": {
+    "Name": "contact rate",
+    "Description": "average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time",
+    "QorQK": "quantity"
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673694",
+        "text": "rate (quantity of process intensivity) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673878",
+   "section": "Quantity",
+   "answers": {
+    "Name": "relative removal rate",
+    "Description": "probability that one infective will be removed from the infection process during a unit time interval",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673694",
+        "text": "rate (quantity of process intensivity) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6534304",
+   "section": "Quantity",
+   "answers": {
+    "Name": "time",
+    "Description": "dimension in which events can be ordered from the past through the present into the future",
+    "Reference": [
+     {
+      "option": "qudt-quantitykind-id",
+      "text": "Time"
+     }
+    ],
+    "QorQK": "quantity-kind",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-kind-to-quantity": [
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673735",
+        "text": "age of a person (time elapsed since a person (an individual) was born) [mardi]"
+       },
+       {
+        "id": "mardi:Q6673794",
+        "text": "time step (incremental time step) [mardi]"
+       },
+       {
+        "id": "mardi:Q6673931",
+        "text": "duration (physical quantity for describing the temporal distance between events) [mardi]"
+       },
+       {
+        "id": "mardi:Q6673969",
+        "text": "exposure of an individual (exposure (time) of an individual at a certain age) [mardi]"
+       },
+       {
+        "id": "mardi:Q6673995",
+        "text": "free fall time (characteristic time that would take a body to collapse under its own gravitational attraction, if no other forces existed to oppose the collapse) [mardi]"
+       },
+       {
+        "id": "mardi:Q6674045",
+        "text": "period length (length of a period in time units) [mardi]"
+       },
+       {
+        "id": "mardi:Q6674046",
+        "text": "turn over time (time between two events) [mardi]"
+       },
+       {
+        "id": "mardi:Q6674052",
+        "text": "point in time (position of a particular instant in time) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673716",
+   "section": "Quantity",
+   "answers": {
+    "Name": "pressure",
+    "Description": "force applied over an area",
+    "Reference": [
+     {
+      "option": "qudt-quantitykind-id",
+      "text": "Pressure"
+     }
+    ],
+    "QorQK": "quantity-kind",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-kind-to-quantity": [
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q7360711",
+        "text": "fluid pressure (vector field used to describe the pressure in a fluid in a mathematical manner) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q56900",
+   "section": "Quantity",
+   "answers": {
+    "Name": "volume",
+    "Description": "quantity of three-dimensional space",
+    "QorQK": "quantity"
+   }
+  },
+  {
+   "id": "wikidata:Q104946",
+   "section": "Quantity",
+   "answers": {
+    "Name": "amount of substance",
+    "Description": "extensive physical property",
+    "QorQK": "quantity"
+   }
+  },
+  {
+   "id": "mardi:Q6775778",
+   "section": "Quantity",
+   "answers": {
+    "Name": "molar gas constant",
+    "Description": "physical constant; the molar equivalent to the Boltzmann constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-physical-constant",
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "similar-to",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673825",
+        "text": "Boltzmann constant (physical constant relating the average relative thermal energy with the thermodynamic temperature) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q7274159",
+   "section": "Quantity",
+   "answers": {
+    "Name": "thermodynamic temperature",
+    "Description": "absolute measure of temperature",
+    "QorQK": "quantity"
+   }
+  },
+  {
+   "id": "wikidata:Q172623",
+   "section": "Quantity",
+   "answers": {
+    "Name": "molality",
+    "Description": "amount of substance of solute divided by the mass of the solvent",
+    "Alias": [
+     "molal concentration"
+    ],
+    "QorQK": "quantity",
+    "Formula": [
+     "b_{\\mathrm{B}} \\equiv n_{\\mathrm{B}}/m_{\\mathrm{A}}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "b_{\\mathrm{B}}",
+      "Element Quantity": {
+       "id": "wikidata:Q172623",
+       "text": "molality (amount of substance of solute divided by the mass of the solvent) [wikidata]"
+      }
+     },
+     {
+      "Element Symbol": "n_{\\mathrm{B}}",
+      "Element Quantity": {
+       "id": "wikidata:Q108147201",
+       "text": "amount of substance of component (amount of substance of a given component of a mixture) [wikidata]"
+      }
+     },
+     {
+      "Element Symbol": "m_{\\mathrm{A}}",
+      "Element Quantity": {
+       "id": "wikidata:Q108132729",
+       "text": "mass of component (in a mixture, mass of a component) [wikidata]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q108147201",
+   "section": "Quantity",
+   "answers": {
+    "Name": "amount of substance of component",
+    "Description": "amount of substance of a given component of a mixture",
+    "QorQK": "quantity"
+   }
+  },
+  {
+   "id": "wikidata:Q108132729",
+   "section": "Quantity",
+   "answers": {
+    "Name": "mass of component",
+    "Description": "in a mixture, mass of a component",
+    "QorQK": "quantity"
+   }
+  },
+  {
+   "id": "mardi:Q6673977",
+   "section": "Quantity",
+   "answers": {
+    "Name": "kinematic viscosity",
+    "Description": "characteristic of a fluid in free flow",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "\\nu \\equiv \\frac{\\mu}{\\rho}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\mu",
+      "Element Quantity": {
+       "id": "mardi:Q6673786",
+       "text": "dynamic viscosity (physical property of a moving fluid) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\rho",
+      "Element Quantity": {
+       "id": "mardi:Q6673976",
+       "text": "fluid mass density (measure of the mass per unit volume of a fluid) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\nu",
+      "Element Quantity": {
+       "id": "mardi:Q6673977",
+       "text": "kinematic viscosity (characteristic of a fluid in free flow) [mardi]"
+      }
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673719",
+        "text": "viscosity (resistance of a fluid to shear deformation) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q7360711",
+   "section": "Quantity",
+   "answers": {
+    "Name": "fluid pressure",
+    "Description": "vector field used to describe the pressure in a fluid in a mathematical manner",
+    "QorQK": "quantity"
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specialized-by",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673893",
+        "text": "fluid pressure (free flow) (force exerted by a fluid (either a liquid or a gas) per unit area at any point within it in free flow) [mardi]"
+       },
+       {
+        "id": "mardi:Q6673894",
+        "text": "fluid pressure (porous medium) (force exerted by a fluid (either a liquid or a gas) per unit area at any point within it in porous medium) [mardi]"
+       }
+      ]
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673716",
+        "text": "pressure (force applied over an area) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673976",
+   "section": "Quantity",
+   "answers": {
+    "Name": "fluid mass density",
+    "Description": "measure of the mass per unit volume of a fluid",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673887",
+        "text": "particle number density (number of particles per volume) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673786",
+   "section": "Quantity",
+   "answers": {
+    "Name": "dynamic viscosity",
+    "Description": "physical property of a moving fluid",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specialized-by",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q7360761",
+        "text": "fluid dynamic viscosity (physical property of a moving fluid) [mardi]"
+       }
+      ]
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673719",
+        "text": "viscosity (resistance of a fluid to shear deformation) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1b5ba3a2-0a09-519c-b597-15545cc1d480",
+   "section": "Task",
+   "answers": {
+    "Name": "MaRDMO synthetic computational task A",
+    "Description": "synthetic computational task A of the MaRDMO tests",
+    "Alias": [
+     "MaRDMO synthetic computational task A alias one",
+     "MaRDMO synthetic computational task A alias two"
+    ],
+    "Long Description": [
+     "The computational task MaRDMO synthetic computational task A is made up for the tests of MaRDMO.",
+     "It uses every question of its page."
+    ],
+    "Properties": [
+     "is-linear",
+     "is-space-continuous",
+     "is-time-continuous"
+    ]
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "assumes",
+      "MFRelatant": [
+       {
+        "id": "user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba",
+        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+        "text": "MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-computational-domain",
+      "MFRelatant": [
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-coupling-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba",
+        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+        "text": "MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-weak-formulation",
+      "MFRelatant": [
+       {
+        "id": "user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba",
+        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "user:4a99cea3-f4a3-52a3-aaaf-47fca878489d",
+        "text": "MaRDMO synthetic quantity A (synthetic quantity A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-constant",
+      "QRelatant": [
+       {
+        "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+        "text": "MaRDMO synthetic quantity C (synthetic quantity C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-objective",
+      "QRelatant": [
+       {
+        "id": "user:4f40a5d9-22d7-5c07-98d2-15e27fd84759",
+        "text": "MaRDMO synthetic quantity B (synthetic quantity B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "user:281829fd-e5f5-5775-b6e7-51d8e7739c76",
+        "text": "MaRDMO synthetic quantity kind A (synthetic quantity kind A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-parameter",
+      "QRelatant": [
+       {
+        "id": "mardi:Q7360710",
+        "text": "fluid velocity (vector field used to describe the motion of a fluid in a mathematical manner) [mardi]"
+       }
+      ]
+     }
+    ],
+    "task-to-task": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:dee4deaa-f38f-5318-b63e-a8d10bc8f3a0",
+        "text": "MaRDMO synthetic computational task B (synthetic computational task B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "contained-in",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6684556",
+        "text": "simulation of complex kinetic systems (study of the time-dependent behavior of complex kinetic systems) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "discretizes",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6684556",
+        "text": "simulation of complex kinetic systems (study of the time-dependent behavior of complex kinetic systems) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:dee4deaa-f38f-5318-b63e-a8d10bc8f3a0",
+        "text": "MaRDMO synthetic computational task B (synthetic computational task B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "linearizes",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6684556",
+        "text": "simulation of complex kinetic systems (study of the time-dependent behavior of complex kinetic systems) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "linearized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:dee4deaa-f38f-5318-b63e-a8d10bc8f3a0",
+        "text": "MaRDMO synthetic computational task B (synthetic computational task B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "similar-to",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6684556",
+        "text": "simulation of complex kinetic systems (study of the time-dependent behavior of complex kinetic systems) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "approximates",
+      "IntraClassElement": [
+       {
+        "id": "user:dee4deaa-f38f-5318-b63e-a8d10bc8f3a0",
+        "text": "MaRDMO synthetic computational task B (synthetic computational task B of the MaRDMO tests) [project]"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
+        "text": "MaRDMO synthetic formula C (synthetic formula C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "approximated-by",
+      "IntraClassElement": [
+       {
+        "id": "user:dee4deaa-f38f-5318-b63e-a8d10bc8f3a0",
+        "text": "MaRDMO synthetic computational task B (synthetic computational task B of the MaRDMO tests) [project]"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:dda6f660-dae3-52fd-a33e-e13a0b54cd89",
+        "text": "MaRDMO synthetic formula D (synthetic formula D of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6684556",
+        "text": "simulation of complex kinetic systems (study of the time-dependent behavior of complex kinetic systems) [mardi]"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba",
+        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:dee4deaa-f38f-5318-b63e-a8d10bc8f3a0",
+   "section": "Task",
+   "answers": {
+    "Name": "MaRDMO synthetic computational task B",
+    "Description": "synthetic computational task B of the MaRDMO tests",
+    "Properties": [
+     "is-not-linear",
+     "is-space-discrete",
+     "is-time-discrete"
+    ]
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains",
+      "MFRelatant": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-boundary-condition",
+      "MFRelatant": [
+       {
+        "id": "user:dda6f660-dae3-52fd-a33e-e13a0b54cd89",
+        "text": "MaRDMO synthetic formula D (synthetic formula D of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "wikidata:Q191785",
+        "text": "ideal gas law (equation of state of a hypothetical ideal gas) [wikidata]"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-definition",
+      "MFRelatant": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-final-condition",
+      "MFRelatant": [
+       {
+        "id": "user:dda6f660-dae3-52fd-a33e-e13a0b54cd89",
+        "text": "MaRDMO synthetic formula D (synthetic formula D of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-strong-formulation",
+      "MFRelatant": [
+       {
+        "id": "wikidata:Q191785",
+        "text": "ideal gas law (equation of state of a hypothetical ideal gas) [wikidata]"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "user:4a99cea3-f4a3-52a3-aaaf-47fca878489d",
+        "text": "MaRDMO synthetic quantity A (synthetic quantity A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-constant",
+      "QRelatant": [
+       {
+        "id": "user:169bc993-3ca8-5a71-9b03-f3daad068638",
+        "text": "MaRDMO synthetic quantity C (synthetic quantity C of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-objective",
+      "QRelatant": [
+       {
+        "id": "user:4f40a5d9-22d7-5c07-98d2-15e27fd84759",
+        "text": "MaRDMO synthetic quantity B (synthetic quantity B of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "user:281829fd-e5f5-5775-b6e7-51d8e7739c76",
+        "text": "MaRDMO synthetic quantity kind A (synthetic quantity kind A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-parameter",
+      "QRelatant": [
+       {
+        "id": "mardi:Q7360710",
+        "text": "fluid velocity (vector field used to describe the motion of a fluid in a mathematical manner) [mardi]"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "wikidata:Q23696805",
+        "text": "number of infected (cumulative number of confirmed, probable and suspected occurrences) [wikidata]"
+       }
+      ]
+     }
+    ],
+    "task-to-task": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6684556",
+        "text": "simulation of complex kinetic systems (study of the time-dependent behavior of complex kinetic systems) [mardi]"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       },
+       {
+        "id": "wikidata:Q191785",
+        "text": "ideal gas law (equation of state of a hypothetical ideal gas) [wikidata]"
+       },
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6684554",
+        "text": "parameter estimation of enzyme kinetics (determination of the kinetic constants for enzyme-catalyzed reactions) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6684556",
+   "section": "Task",
+   "answers": {
+    "Name": "simulation of complex kinetic systems",
+    "Description": "study of the time-dependent behavior of complex kinetic systems"
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "user:4f40a5d9-22d7-5c07-98d2-15e27fd84759",
+        "text": "MaRDMO synthetic quantity B (synthetic quantity B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6684554",
+   "section": "Task",
+   "answers": {
+    "Name": "parameter estimation of enzyme kinetics",
+    "Description": "determination of the kinetic constants for enzyme-catalyzed reactions"
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
+        "text": "MaRDMO synthetic formula B (synthetic formula B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "user:4f40a5d9-22d7-5c07-98d2-15e27fd84759",
+        "text": "MaRDMO synthetic quantity B (synthetic quantity B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ],
+    "task-to-task": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6684553",
+        "text": "nonlinear parameter estimation of enzyme kinetics (nonlinear determination of the kinetic constants for enzyme-catalyzed reactions) [mardi]"
+       },
+       {
+        "id": "mardi:Q6684573",
+        "text": "linear parameter estimation of enzyme kinetics (linear determination of the kinetic constants for enzyme-catalyzed reactions) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f6d66a9c-3c50-50c9-a384-369f2118e7d3",
+   "section": "Task",
+   "answers": {
+    "Name": "MaRDMO synthetic computational task typed",
+    "Description": "synthetic computational task typed into a relation"
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains",
+      "MFRelatant": [
+       {
+        "id": "user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba",
+        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "user:4a99cea3-f4a3-52a3-aaaf-47fca878489d",
+        "text": "MaRDMO synthetic quantity A (synthetic quantity A of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q1340492",
+   "section": "Publication",
+   "answers": {
+    "Name": "Some discrete-time SI, SIR, and SIS epidemic models",
+    "Description": "scientific article; zbMATH DE number 703278",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1016/0025-5564(94)90025-6"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675169",
+        "text": "susceptible infectious removed model (continuous-time model for the spreading of infectious diseases considering susceptible, infectious and recovered/removed individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675231",
+        "text": "discrete susceptible infectious model (discrete model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675263",
+        "text": "discrete susceptible infectious removed model (discrete model for the spreading of infectious diseases considering susceptible, infectious and recovered/removed individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675264",
+        "text": "discrete susceptible infectious susceptible model (discrete-time model for the spreding of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675318",
+        "text": "susceptible infectious removed model with births and deaths (discrete-time SIR model with births and deaths) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675319",
+        "text": "susceptible infectious susceptible model with births and deaths (discrete-time SIS model with births and deaths) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q2643268",
+   "section": "Publication",
+   "answers": {
+    "Name": "Heroin epidemics, treatment and ODE modelling",
+    "Description": "scientific article; zbMATH DE number 5182347",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1016/J.MBS.2006.10.008"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:563a51e6-722e-5232-91f8-a88bae2e600c",
+        "text": "MaRDMO synthetic mathematical model A (synthetic mathematical model A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba",
+        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:675c504a-177c-565e-aeec-c69b5993372d",
+        "text": "MaRDMO synthetic research problem A (synthetic research problem A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:65a79973-b356-5771-aa7f-2b37d506627c",
+        "text": "MaRDMO synthetic academic discipline A (synthetic academic discipline A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:4a99cea3-f4a3-52a3-aaaf-47fca878489d",
+        "text": "MaRDMO synthetic quantity A (synthetic quantity A of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:1b5ba3a2-0a09-519c-b597-15545cc1d480",
+        "text": "MaRDMO synthetic computational task A (synthetic computational task A of the MaRDMO tests) [project]"
+       },
+       {
+        "id": "user:281829fd-e5f5-5775-b6e7-51d8e7739c76",
+        "text": "MaRDMO synthetic quantity kind A (synthetic quantity kind A of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q40923322",
+   "section": "Publication",
+   "answers": {
+    "Name": "Heroin epidemics revisited",
+    "Description": "scientific article published on January 1995",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1093/OXFORDJOURNALS.EPIREV.A036186"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "1995-01-01T00:00:00Z",
+    "Volume": "17",
+    "Issue": "1",
+    "Page": "66-73",
+    "Title": "Heroin epidemics revisited",
+    "journal": [
+     {
+      "ID": "mardi:Q5979054",
+      "Name": "Epidemiologic Reviews",
+      "Description": "scientific journal",
+      "issn": "0193-936X"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:f8bdc5ac-87d1-59d6-bc8d-304aa2c1ad10",
+      "Name": "Hughes PH",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:01a204e8-92bd-55e0-a0f8-c5a8e61214f5",
+      "Name": "Rieche O",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:fb59b88a-d928-56d2-9c32-362a3b2cd7af",
+        "text": "MaRDMO synthetic mathematical model B (synthetic mathematical model B of the MaRDMO tests) [project]"
+       },
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q106245557",
+   "section": "Publication",
+   "answers": {
+    "Name": "seg1d: A Python package for Automated segmentation of one-dimensional (1D) data",
+    "Description": "scientific article published on 21 August 2020",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.21105/JOSS.02404"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2020-08-21T00:00:00Z",
+    "Volume": "5",
+    "Issue": "52",
+    "Page": "2404",
+    "Title": "seg1d: A Python package for Automated segmentation of one-dimensional (1D) data",
+    "journal": [
+     {
+      "ID": "wikidata:Q50817797",
+      "Name": "Journal of Open Source Software",
+      "Description": "academic journal published by Open Journals, covering computer software",
+      "issn": "2475-9066"
+     }
+    ],
+    "author": [
+     {
+      "ID": "wikidata:Q61088351",
+      "Name": "Mathew Schwartz",
+      "Description": "researcher ORCID ID = 0000-0003-3662-7203",
+      "orcid": "0000-0003-3662-7203"
+     },
+     {
+      "ID": "mardi:Q1890089",
+      "Name": "Todd C. Pataky",
+      "Description": "scientist (ORCID iD 0000-0002-8292-7189)",
+      "orcid": "0000-0002-8292-7189"
+     },
+     {
+      "ID": "user:c8a119d6-739c-5709-8bdc-77cb95ee7d6c",
+      "Name": "Cyril Donnelly",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:4f40a5d9-22d7-5c07-98d2-15e27fd84759",
+        "text": "MaRDMO synthetic quantity B (synthetic quantity B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f957a3e0-2e49-546c-87e5-da32511bd954",
+   "section": "Publication",
+   "answers": {
+    "Name": "KIM: Knowledge-Informed Mapping Toolkit",
+    "Description": "scientific article (doi: 10.21105/joss.11112)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.21105/joss.11112"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-10-27T00:00:00Z",
+    "Volume": "11",
+    "Issue": "126",
+    "Page": "11112",
+    "Title": "KIM: Knowledge-Informed Mapping Toolkit",
+    "journal": [
+     {
+      "ID": "wikidata:Q50817797",
+      "Name": "Journal of Open Source Software",
+      "Description": "academic journal published by Open Journals, covering computer software",
+      "issn": "2475-9066"
+     }
+    ],
+    "author": [
+     {
+      "ID": "wikidata:Q88665585",
+      "Name": "Peishi Jiang",
+      "Description": "researcher",
+      "orcid": "0000-0003-4968-4258"
+     },
+     {
+      "ID": "user:693a0029-db41-5d9e-8e7b-990725ed991d",
+      "Name": "Aaron Wang",
+      "Description": "scientist (ORCID iD 0000-0002-9289-3234)",
+      "orcid": "0000-0002-9289-3234"
+     },
+     {
+      "ID": "wikidata:Q52822741",
+      "Name": "Susannah M. Burrows",
+      "Description": "researcher",
+      "orcid": "0000-0002-0745-7252"
+     },
+     {
+      "ID": "wikidata:Q117215957",
+      "Name": "Naser G. A. Mahfouz",
+      "Description": "researcher",
+      "orcid": "0000-0002-7097-1430"
+     },
+     {
+      "ID": "user:9e1a754c-0448-546f-ae00-aac16db469dd",
+      "Name": "Xingyuan Chen",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:15473780-8bda-57f4-a4d1-8ee5f183aa63",
+        "text": "MaRDMO synthetic mathematical model C (synthetic mathematical model C of the MaRDMO tests) [project]"
+       },
+       {
+        "id": "user:dee4deaa-f38f-5318-b63e-a8d10bc8f3a0",
+        "text": "MaRDMO synthetic computational task B (synthetic computational task B of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

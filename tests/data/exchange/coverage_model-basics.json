@@ -1,0 +1,51 @@
+{
+ "format": "mardmo-documentation/1",
+ "catalog": "mardmo-model-basics-catalog",
+ "items": [
+  {
+   "id": "user:00000000-0000-5000-8000-000000000021",
+   "section": "Publication",
+   "answers": {
+    "Name": "A synthetic publication with every citation field",
+    "Description": "scientific article",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.0000/synthetic.0001"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-01-01T00:00:00Z",
+    "Volume": "1",
+    "Issue": "2",
+    "Page": "3-4",
+    "Title": "A synthetic publication with every citation field",
+    "language": [
+     {
+      "ID": "wikidata:Q1860",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "journal": [
+     {
+      "ID": "user:00000000-0000-5000-8000-000000000022",
+      "Name": "Journal of Synthetic Examples",
+      "Description": "scientific journal",
+      "issn": "0000-0000"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:00000000-0000-5000-8000-000000000023",
+      "Name": "Ada Example",
+      "Description": "mathematician",
+      "orcid": "0000-0000-0000-0000",
+      "zbmath": "example.ada",
+      "wikidata": "Q0"
+     }
+    ]
+   }
+  }
+ ]
+}

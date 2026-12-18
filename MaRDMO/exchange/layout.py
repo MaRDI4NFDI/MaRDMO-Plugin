@@ -17,6 +17,7 @@ from django.utils.html import strip_tags
 from rdmo.options.models import Option
 from rdmo.questions.models import QuestionSet
 
+from ..components.publication.constants import routing
 from ..core.catalogs import catalog_of
 from ..core.config import catalog_questions, get_questions
 from ..core.constants import BASE_URI
@@ -190,11 +191,26 @@ def _all_options():
             .values_list('uri', flat=True)}
 
 
+def _foreign_relations(name):
+    '''The questions of the publication that relate it to the items of other catalogs, not of the catalog *name*.
+
+    The question set of the publication is shared by all catalogs; each
+    catalog asks only the relations of its own routing
+    (:attr:`~MaRDMO.core.catalogs.Registration.routing`), and the others are
+    neither asked nor read in it.
+    '''
+    rules = routing()
+    titles = {rule: {r[key] for r in rules.get(rule, ()) for key in ('relation', 'relatant')} for rule in rules}
+    return set().union(*titles.values()) - titles.get(name, set())
+
+
 def layout(catalog):
     '''The :class:`Section` of every section of *catalog* (an RDMO catalog of MaRDMO), by title.
 
     The questions are the ones MaRDMO reads the catalog with: its question
     set and the publication's; the model basics only the questions it has.
+    The publication's relations to the items of other catalogs are left out
+    (:func:`_foreign_relations`).
 
     Raises:
         ValueError: If *catalog* is not one of MaRDMO's, or a question is repeated
@@ -203,7 +219,11 @@ def layout(catalog):
     entry = catalog_of(catalog)
     if entry is None or not entry.questions:
         raise ValueError(f'{catalog}: not a catalog MaRDMO documents with')
-    questions = get_questions(entry.questions) | get_questions('publication')
+    publication = get_questions('publication')
+    foreign = _foreign_relations(entry.name)
+    publication = {title: {name: question for name, question in config.items() if name not in foreign}
+                   for title, config in publication.items()}
+    questions = get_questions(entry.questions) | publication
     if entry.subset:
         questions = catalog_questions(questions, catalog)
     chains, options, asked = _chains(catalog), _options(catalog), _questions(catalog)

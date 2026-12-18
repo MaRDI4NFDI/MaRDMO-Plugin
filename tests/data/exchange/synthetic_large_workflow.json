@@ -1,0 +1,6561 @@
+{
+ "format": "mardmo-documentation/1",
+ "catalog": "mardmo-interdisciplinary-workflow-catalog",
+ "items": [
+  {
+   "id": "user:23f515a6-ffe9-547a-9806-cc95607aac69",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 1",
+    "Description": "large synthetic workflow 1 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 1).",
+    "PSRelatant": [
+     {
+      "id": "user:668867b4-de61-57de-b8a8-02c2ab9074c7",
+      "text": "MaRDMO large process step 1 (large synthetic process step 1 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:ea61cf0d-a5cf-5e37-b345-63cf2c555abf",
+      "text": "MaRDMO large process step 2 (large synthetic process step 2 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:547da5a7-e187-51b6-9ead-10891d0cd334",
+        "text": "MaRDMO large workflow 2 (large synthetic workflow 2 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:547da5a7-e187-51b6-9ead-10891d0cd334",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 2",
+    "Description": "large synthetic workflow 2 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 2).",
+    "PSRelatant": [
+     {
+      "id": "user:ea61cf0d-a5cf-5e37-b345-63cf2c555abf",
+      "text": "MaRDMO large process step 2 (large synthetic process step 2 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:803a21f7-dbc1-58b3-a127-cb6298a1ce91",
+      "text": "MaRDMO large process step 3 (large synthetic process step 3 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:b78405f6-8532-52f2-bdd0-c211cd8067bf",
+        "text": "MaRDMO large workflow 3 (large synthetic workflow 3 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b78405f6-8532-52f2-bdd0-c211cd8067bf",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 3",
+    "Description": "large synthetic workflow 3 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 3).",
+    "PSRelatant": [
+     {
+      "id": "user:803a21f7-dbc1-58b3-a127-cb6298a1ce91",
+      "text": "MaRDMO large process step 3 (large synthetic process step 3 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:dab42486-e453-5dd5-8528-620ac9430d40",
+      "text": "MaRDMO large process step 4 (large synthetic process step 4 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:df864c3e-5fb3-590b-a686-749805e94937",
+        "text": "MaRDMO large workflow 4 (large synthetic workflow 4 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:df864c3e-5fb3-590b-a686-749805e94937",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 4",
+    "Description": "large synthetic workflow 4 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 4).",
+    "PSRelatant": [
+     {
+      "id": "user:dab42486-e453-5dd5-8528-620ac9430d40",
+      "text": "MaRDMO large process step 4 (large synthetic process step 4 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:8a9356f3-b244-5aae-a10c-0888c7830fa4",
+      "text": "MaRDMO large process step 5 (large synthetic process step 5 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:b7b38328-511a-513c-8940-ac3725ff07b4",
+        "text": "MaRDMO large workflow 5 (large synthetic workflow 5 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b7b38328-511a-513c-8940-ac3725ff07b4",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 5",
+    "Description": "large synthetic workflow 5 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 5).",
+    "PSRelatant": [
+     {
+      "id": "user:8a9356f3-b244-5aae-a10c-0888c7830fa4",
+      "text": "MaRDMO large process step 5 (large synthetic process step 5 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:a87c4989-000f-545f-a21e-a281b93b4e50",
+      "text": "MaRDMO large process step 6 (large synthetic process step 6 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:7f78ccac-7e09-50d7-b91c-4d1dfa6feb89",
+        "text": "MaRDMO large workflow 6 (large synthetic workflow 6 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7f78ccac-7e09-50d7-b91c-4d1dfa6feb89",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 6",
+    "Description": "large synthetic workflow 6 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 6).",
+    "PSRelatant": [
+     {
+      "id": "user:a87c4989-000f-545f-a21e-a281b93b4e50",
+      "text": "MaRDMO large process step 6 (large synthetic process step 6 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:7e7cdffe-c334-5525-a271-0e4e8499559b",
+      "text": "MaRDMO large process step 7 (large synthetic process step 7 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:e9a86346-4e29-5a89-bc66-771b7464a69d",
+        "text": "MaRDMO large workflow 7 (large synthetic workflow 7 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e9a86346-4e29-5a89-bc66-771b7464a69d",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 7",
+    "Description": "large synthetic workflow 7 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 7).",
+    "PSRelatant": [
+     {
+      "id": "user:7e7cdffe-c334-5525-a271-0e4e8499559b",
+      "text": "MaRDMO large process step 7 (large synthetic process step 7 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:1fd6fdc1-785a-5e60-86e1-90365dd0cf7e",
+      "text": "MaRDMO large process step 8 (large synthetic process step 8 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:7e354a70-c3b3-5545-baed-27ef86a21ab0",
+        "text": "MaRDMO large workflow 8 (large synthetic workflow 8 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7e354a70-c3b3-5545-baed-27ef86a21ab0",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 8",
+    "Description": "large synthetic workflow 8 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 8).",
+    "PSRelatant": [
+     {
+      "id": "user:1fd6fdc1-785a-5e60-86e1-90365dd0cf7e",
+      "text": "MaRDMO large process step 8 (large synthetic process step 8 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:81d9d89e-12ae-5655-ac4e-9af9d92b36e7",
+      "text": "MaRDMO large process step 9 (large synthetic process step 9 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:8d59d016-4b8c-575d-9dfa-54539f019c55",
+        "text": "MaRDMO large workflow 9 (large synthetic workflow 9 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:8d59d016-4b8c-575d-9dfa-54539f019c55",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 9",
+    "Description": "large synthetic workflow 9 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 9).",
+    "PSRelatant": [
+     {
+      "id": "user:81d9d89e-12ae-5655-ac4e-9af9d92b36e7",
+      "text": "MaRDMO large process step 9 (large synthetic process step 9 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:e61729f9-5da1-5afa-81c2-d94a07056416",
+      "text": "MaRDMO large process step 10 (large synthetic process step 10 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:b8d3f4d5-bea8-5ef8-abd4-35de6c325a6a",
+        "text": "MaRDMO large workflow 10 (large synthetic workflow 10 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b8d3f4d5-bea8-5ef8-abd4-35de6c325a6a",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 10",
+    "Description": "large synthetic workflow 10 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 10).",
+    "PSRelatant": [
+     {
+      "id": "user:e61729f9-5da1-5afa-81c2-d94a07056416",
+      "text": "MaRDMO large process step 10 (large synthetic process step 10 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:f77b1f57-a0b4-5991-8fcb-4060046cea5e",
+      "text": "MaRDMO large process step 11 (large synthetic process step 11 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:ff7cadc8-1371-5133-9c80-39c2ee1e728e",
+        "text": "MaRDMO large workflow 11 (large synthetic workflow 11 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ff7cadc8-1371-5133-9c80-39c2ee1e728e",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 11",
+    "Description": "large synthetic workflow 11 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 11).",
+    "PSRelatant": [
+     {
+      "id": "user:f77b1f57-a0b4-5991-8fcb-4060046cea5e",
+      "text": "MaRDMO large process step 11 (large synthetic process step 11 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:8d1d56ed-8933-5a77-9d1e-1b464a970445",
+      "text": "MaRDMO large process step 12 (large synthetic process step 12 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:9336d63f-f768-5482-b691-d20747b3e18c",
+        "text": "MaRDMO large workflow 12 (large synthetic workflow 12 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9336d63f-f768-5482-b691-d20747b3e18c",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 12",
+    "Description": "large synthetic workflow 12 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 12).",
+    "PSRelatant": [
+     {
+      "id": "user:8d1d56ed-8933-5a77-9d1e-1b464a970445",
+      "text": "MaRDMO large process step 12 (large synthetic process step 12 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:c646468a-e2f3-5096-916c-d153db1b89bd",
+      "text": "MaRDMO large process step 13 (large synthetic process step 13 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:a59c29a4-9279-5a97-ab67-f8d995b1b7ec",
+        "text": "MaRDMO large workflow 13 (large synthetic workflow 13 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a59c29a4-9279-5a97-ab67-f8d995b1b7ec",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 13",
+    "Description": "large synthetic workflow 13 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 13).",
+    "PSRelatant": [
+     {
+      "id": "user:c646468a-e2f3-5096-916c-d153db1b89bd",
+      "text": "MaRDMO large process step 13 (large synthetic process step 13 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:1020782c-ab30-5575-8fe6-b902cd106028",
+      "text": "MaRDMO large process step 14 (large synthetic process step 14 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:28f3c2a4-a638-5aca-aab0-eb9f5c9c84fe",
+        "text": "MaRDMO large workflow 14 (large synthetic workflow 14 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:28f3c2a4-a638-5aca-aab0-eb9f5c9c84fe",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 14",
+    "Description": "large synthetic workflow 14 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 14).",
+    "PSRelatant": [
+     {
+      "id": "user:1020782c-ab30-5575-8fe6-b902cd106028",
+      "text": "MaRDMO large process step 14 (large synthetic process step 14 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:614e3474-c7a7-5d44-b34e-1f84b694da6a",
+      "text": "MaRDMO large process step 15 (large synthetic process step 15 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:2273502e-383a-5dce-8b49-b46e6ca9fe77",
+        "text": "MaRDMO large workflow 15 (large synthetic workflow 15 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:2273502e-383a-5dce-8b49-b46e6ca9fe77",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 15",
+    "Description": "large synthetic workflow 15 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 15).",
+    "PSRelatant": [
+     {
+      "id": "user:614e3474-c7a7-5d44-b34e-1f84b694da6a",
+      "text": "MaRDMO large process step 15 (large synthetic process step 15 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:98c3d703-3d5d-5b42-95b7-aa3933df4cc9",
+      "text": "MaRDMO large process step 16 (large synthetic process step 16 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:04f204fd-5f2a-57cd-a554-ea4f92187057",
+        "text": "MaRDMO large workflow 16 (large synthetic workflow 16 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:04f204fd-5f2a-57cd-a554-ea4f92187057",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 16",
+    "Description": "large synthetic workflow 16 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 16).",
+    "PSRelatant": [
+     {
+      "id": "user:98c3d703-3d5d-5b42-95b7-aa3933df4cc9",
+      "text": "MaRDMO large process step 16 (large synthetic process step 16 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:f40ab4c3-5f71-5b14-ae64-661061814a6b",
+      "text": "MaRDMO large process step 17 (large synthetic process step 17 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:aec83910-4d87-5cd8-9b72-8e3a655157ba",
+        "text": "MaRDMO large workflow 17 (large synthetic workflow 17 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:aec83910-4d87-5cd8-9b72-8e3a655157ba",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 17",
+    "Description": "large synthetic workflow 17 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 17).",
+    "PSRelatant": [
+     {
+      "id": "user:f40ab4c3-5f71-5b14-ae64-661061814a6b",
+      "text": "MaRDMO large process step 17 (large synthetic process step 17 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:17075ddc-d477-5fe9-b9c2-b2f379984e9f",
+      "text": "MaRDMO large process step 18 (large synthetic process step 18 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:4f5f5d57-7627-52a5-8e96-111c25d09e12",
+        "text": "MaRDMO large workflow 18 (large synthetic workflow 18 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4f5f5d57-7627-52a5-8e96-111c25d09e12",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 18",
+    "Description": "large synthetic workflow 18 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 18).",
+    "PSRelatant": [
+     {
+      "id": "user:17075ddc-d477-5fe9-b9c2-b2f379984e9f",
+      "text": "MaRDMO large process step 18 (large synthetic process step 18 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:7ce47e2b-b844-510f-a1e2-a9e720febcdc",
+      "text": "MaRDMO large process step 19 (large synthetic process step 19 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:e0d10653-5d33-5f66-9e3f-6728ff79c6e7",
+        "text": "MaRDMO large workflow 19 (large synthetic workflow 19 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e0d10653-5d33-5f66-9e3f-6728ff79c6e7",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 19",
+    "Description": "large synthetic workflow 19 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 19).",
+    "PSRelatant": [
+     {
+      "id": "user:7ce47e2b-b844-510f-a1e2-a9e720febcdc",
+      "text": "MaRDMO large process step 19 (large synthetic process step 19 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:f20cbad0-c7d1-5302-a105-48469c969acc",
+      "text": "MaRDMO large process step 20 (large synthetic process step 20 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:c38237e7-34d2-5e06-b965-e3650cf2bb35",
+        "text": "MaRDMO large workflow 20 (large synthetic workflow 20 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c38237e7-34d2-5e06-b965-e3650cf2bb35",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 20",
+    "Description": "large synthetic workflow 20 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 20).",
+    "PSRelatant": [
+     {
+      "id": "user:f20cbad0-c7d1-5302-a105-48469c969acc",
+      "text": "MaRDMO large process step 20 (large synthetic process step 20 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:16160525-dc24-59a1-a1af-f068c6203611",
+      "text": "MaRDMO large process step 21 (large synthetic process step 21 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:409b4ff6-5ba4-53a3-a2a7-1d196acaf5f9",
+        "text": "MaRDMO large workflow 21 (large synthetic workflow 21 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:409b4ff6-5ba4-53a3-a2a7-1d196acaf5f9",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 21",
+    "Description": "large synthetic workflow 21 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 21).",
+    "PSRelatant": [
+     {
+      "id": "user:16160525-dc24-59a1-a1af-f068c6203611",
+      "text": "MaRDMO large process step 21 (large synthetic process step 21 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:3cd7baf3-5d7d-53de-b4fd-f40af3b8757a",
+      "text": "MaRDMO large process step 22 (large synthetic process step 22 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:aa0176ab-a875-5dd5-82fa-ca887365aff8",
+        "text": "MaRDMO large workflow 22 (large synthetic workflow 22 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:aa0176ab-a875-5dd5-82fa-ca887365aff8",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 22",
+    "Description": "large synthetic workflow 22 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 22).",
+    "PSRelatant": [
+     {
+      "id": "user:3cd7baf3-5d7d-53de-b4fd-f40af3b8757a",
+      "text": "MaRDMO large process step 22 (large synthetic process step 22 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:bbaef42d-5ded-526e-8c81-0a11dd49126a",
+      "text": "MaRDMO large process step 23 (large synthetic process step 23 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:aa826b58-90f9-5c81-92c7-34b7bba01015",
+        "text": "MaRDMO large workflow 23 (large synthetic workflow 23 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:aa826b58-90f9-5c81-92c7-34b7bba01015",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 23",
+    "Description": "large synthetic workflow 23 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 23).",
+    "PSRelatant": [
+     {
+      "id": "user:bbaef42d-5ded-526e-8c81-0a11dd49126a",
+      "text": "MaRDMO large process step 23 (large synthetic process step 23 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:e87b1558-76a3-5b5a-93dc-a590e81d087f",
+      "text": "MaRDMO large process step 24 (large synthetic process step 24 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:9e23e9f1-8ac5-52b3-9dd3-86f1cd27f717",
+        "text": "MaRDMO large workflow 24 (large synthetic workflow 24 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9e23e9f1-8ac5-52b3-9dd3-86f1cd27f717",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 24",
+    "Description": "large synthetic workflow 24 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 24).",
+    "PSRelatant": [
+     {
+      "id": "user:e87b1558-76a3-5b5a-93dc-a590e81d087f",
+      "text": "MaRDMO large process step 24 (large synthetic process step 24 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:c6e1c4e0-3dfe-5f4a-95e6-60303a3ba4ee",
+      "text": "MaRDMO large process step 25 (large synthetic process step 25 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:0728bfce-c974-528c-97ad-78599a4233bd",
+        "text": "MaRDMO large workflow 25 (large synthetic workflow 25 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:0728bfce-c974-528c-97ad-78599a4233bd",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 25",
+    "Description": "large synthetic workflow 25 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 25).",
+    "PSRelatant": [
+     {
+      "id": "user:c6e1c4e0-3dfe-5f4a-95e6-60303a3ba4ee",
+      "text": "MaRDMO large process step 25 (large synthetic process step 25 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:3f4a364b-a77d-5173-94a3-cd9931cdcee3",
+      "text": "MaRDMO large process step 26 (large synthetic process step 26 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:82f78b9c-425c-5b72-85cb-4d9cf208b241",
+        "text": "MaRDMO large workflow 26 (large synthetic workflow 26 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:82f78b9c-425c-5b72-85cb-4d9cf208b241",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 26",
+    "Description": "large synthetic workflow 26 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 26).",
+    "PSRelatant": [
+     {
+      "id": "user:3f4a364b-a77d-5173-94a3-cd9931cdcee3",
+      "text": "MaRDMO large process step 26 (large synthetic process step 26 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:e199ab5b-7c2a-55a5-90a9-2bf1984059ee",
+      "text": "MaRDMO large process step 27 (large synthetic process step 27 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:ee45d4bf-4ed8-53f1-8e67-d92c39071411",
+        "text": "MaRDMO large workflow 27 (large synthetic workflow 27 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ee45d4bf-4ed8-53f1-8e67-d92c39071411",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 27",
+    "Description": "large synthetic workflow 27 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 27).",
+    "PSRelatant": [
+     {
+      "id": "user:e199ab5b-7c2a-55a5-90a9-2bf1984059ee",
+      "text": "MaRDMO large process step 27 (large synthetic process step 27 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:4a760b12-e3d1-53f7-b746-54b5b74a45a0",
+      "text": "MaRDMO large process step 28 (large synthetic process step 28 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:cd391d1b-5d2d-5a62-af8d-95d8e161384f",
+        "text": "MaRDMO large workflow 28 (large synthetic workflow 28 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:cd391d1b-5d2d-5a62-af8d-95d8e161384f",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 28",
+    "Description": "large synthetic workflow 28 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 28).",
+    "PSRelatant": [
+     {
+      "id": "user:4a760b12-e3d1-53f7-b746-54b5b74a45a0",
+      "text": "MaRDMO large process step 28 (large synthetic process step 28 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:9217a7a5-3ccc-5bc9-acc3-9118c9542969",
+      "text": "MaRDMO large process step 29 (large synthetic process step 29 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:cb89912c-5108-552d-bb76-7721899c3604",
+        "text": "MaRDMO large workflow 29 (large synthetic workflow 29 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:cb89912c-5108-552d-bb76-7721899c3604",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 29",
+    "Description": "large synthetic workflow 29 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 29).",
+    "PSRelatant": [
+     {
+      "id": "user:9217a7a5-3ccc-5bc9-acc3-9118c9542969",
+      "text": "MaRDMO large process step 29 (large synthetic process step 29 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:705338e6-4e1e-5a12-a477-7bdfc1faaba7",
+      "text": "MaRDMO large process step 30 (large synthetic process step 30 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:4920a566-f5ca-5785-b1e6-04b9bd350add",
+        "text": "MaRDMO large workflow 30 (large synthetic workflow 30 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4920a566-f5ca-5785-b1e6-04b9bd350add",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 30",
+    "Description": "large synthetic workflow 30 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 30).",
+    "PSRelatant": [
+     {
+      "id": "user:705338e6-4e1e-5a12-a477-7bdfc1faaba7",
+      "text": "MaRDMO large process step 30 (large synthetic process step 30 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:eaae11b9-055d-5ec4-a699-a5ef4c1e2498",
+      "text": "MaRDMO large process step 31 (large synthetic process step 31 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:b3afa4c0-3548-59a3-991d-eed1d985dd35",
+        "text": "MaRDMO large workflow 31 (large synthetic workflow 31 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b3afa4c0-3548-59a3-991d-eed1d985dd35",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 31",
+    "Description": "large synthetic workflow 31 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 31).",
+    "PSRelatant": [
+     {
+      "id": "user:eaae11b9-055d-5ec4-a699-a5ef4c1e2498",
+      "text": "MaRDMO large process step 31 (large synthetic process step 31 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:c9afba43-0511-5249-92e6-0dd4fb27c4d4",
+      "text": "MaRDMO large process step 32 (large synthetic process step 32 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:004508d2-7691-5702-9ef7-ee10dbf1c810",
+        "text": "MaRDMO large workflow 32 (large synthetic workflow 32 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:004508d2-7691-5702-9ef7-ee10dbf1c810",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 32",
+    "Description": "large synthetic workflow 32 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 32).",
+    "PSRelatant": [
+     {
+      "id": "user:c9afba43-0511-5249-92e6-0dd4fb27c4d4",
+      "text": "MaRDMO large process step 32 (large synthetic process step 32 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:e5321004-9fda-5b60-a89d-cc0922599e79",
+      "text": "MaRDMO large process step 33 (large synthetic process step 33 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:13bcfdf5-346a-5249-bd86-434db70f8414",
+        "text": "MaRDMO large workflow 33 (large synthetic workflow 33 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:13bcfdf5-346a-5249-bd86-434db70f8414",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 33",
+    "Description": "large synthetic workflow 33 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 33).",
+    "PSRelatant": [
+     {
+      "id": "user:e5321004-9fda-5b60-a89d-cc0922599e79",
+      "text": "MaRDMO large process step 33 (large synthetic process step 33 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:48248b29-ee3b-5fed-bcb6-e3a4bb13db7f",
+      "text": "MaRDMO large process step 34 (large synthetic process step 34 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:1035f851-7285-5d6d-80e3-af5ddf218155",
+        "text": "MaRDMO large workflow 34 (large synthetic workflow 34 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1035f851-7285-5d6d-80e3-af5ddf218155",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 34",
+    "Description": "large synthetic workflow 34 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 34).",
+    "PSRelatant": [
+     {
+      "id": "user:48248b29-ee3b-5fed-bcb6-e3a4bb13db7f",
+      "text": "MaRDMO large process step 34 (large synthetic process step 34 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:ca52c7b9-1fb7-5919-b3c0-0472f0624ed0",
+      "text": "MaRDMO large process step 35 (large synthetic process step 35 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:9a664171-7909-5446-8127-6b08bbd1c213",
+        "text": "MaRDMO large workflow 35 (large synthetic workflow 35 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9a664171-7909-5446-8127-6b08bbd1c213",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 35",
+    "Description": "large synthetic workflow 35 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 35).",
+    "PSRelatant": [
+     {
+      "id": "user:ca52c7b9-1fb7-5919-b3c0-0472f0624ed0",
+      "text": "MaRDMO large process step 35 (large synthetic process step 35 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:3ae8c7a8-61ad-5334-a81f-25af506729c1",
+      "text": "MaRDMO large process step 36 (large synthetic process step 36 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:a8df7770-e286-52bd-9699-bbed8ebc8a5c",
+        "text": "MaRDMO large workflow 36 (large synthetic workflow 36 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a8df7770-e286-52bd-9699-bbed8ebc8a5c",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 36",
+    "Description": "large synthetic workflow 36 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 36).",
+    "PSRelatant": [
+     {
+      "id": "user:3ae8c7a8-61ad-5334-a81f-25af506729c1",
+      "text": "MaRDMO large process step 36 (large synthetic process step 36 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:bd165ba9-5211-51b0-ab53-1ee6d1baf391",
+      "text": "MaRDMO large process step 37 (large synthetic process step 37 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:e0b8206c-5856-543d-8c26-f5dea0270bbd",
+        "text": "MaRDMO large workflow 37 (large synthetic workflow 37 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e0b8206c-5856-543d-8c26-f5dea0270bbd",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 37",
+    "Description": "large synthetic workflow 37 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 37).",
+    "PSRelatant": [
+     {
+      "id": "user:bd165ba9-5211-51b0-ab53-1ee6d1baf391",
+      "text": "MaRDMO large process step 37 (large synthetic process step 37 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:133c6561-2c94-5ed0-bc7d-cadb6864a0cd",
+      "text": "MaRDMO large process step 38 (large synthetic process step 38 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:cb7175e8-e73e-55c2-b4b1-03132429f5dc",
+        "text": "MaRDMO large workflow 38 (large synthetic workflow 38 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:cb7175e8-e73e-55c2-b4b1-03132429f5dc",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 38",
+    "Description": "large synthetic workflow 38 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 38).",
+    "PSRelatant": [
+     {
+      "id": "user:133c6561-2c94-5ed0-bc7d-cadb6864a0cd",
+      "text": "MaRDMO large process step 38 (large synthetic process step 38 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:efc3ba51-3b77-592a-a042-2d4665e01cd5",
+      "text": "MaRDMO large process step 39 (large synthetic process step 39 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:aa2963b8-d1ad-5c77-a0bd-40bf137f5c37",
+        "text": "MaRDMO large workflow 39 (large synthetic workflow 39 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:aa2963b8-d1ad-5c77-a0bd-40bf137f5c37",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 39",
+    "Description": "large synthetic workflow 39 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 39).",
+    "PSRelatant": [
+     {
+      "id": "user:efc3ba51-3b77-592a-a042-2d4665e01cd5",
+      "text": "MaRDMO large process step 39 (large synthetic process step 39 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:633e86d2-4dcc-5e4b-a6ef-8077d9076867",
+      "text": "MaRDMO large process step 40 (large synthetic process step 40 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:12f0a8ca-e140-529d-ade3-b9ba0da8c9e8",
+        "text": "MaRDMO large workflow 40 (large synthetic workflow 40 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:12f0a8ca-e140-529d-ade3-b9ba0da8c9e8",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 40",
+    "Description": "large synthetic workflow 40 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 40).",
+    "PSRelatant": [
+     {
+      "id": "user:633e86d2-4dcc-5e4b-a6ef-8077d9076867",
+      "text": "MaRDMO large process step 40 (large synthetic process step 40 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:55d51e25-fb2b-57cd-bd03-aa711f582fa7",
+      "text": "MaRDMO large process step 41 (large synthetic process step 41 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:a3a86ec2-56a2-5ab5-96c4-b6c9a0e78b57",
+        "text": "MaRDMO large workflow 41 (large synthetic workflow 41 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a3a86ec2-56a2-5ab5-96c4-b6c9a0e78b57",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 41",
+    "Description": "large synthetic workflow 41 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 41).",
+    "PSRelatant": [
+     {
+      "id": "user:55d51e25-fb2b-57cd-bd03-aa711f582fa7",
+      "text": "MaRDMO large process step 41 (large synthetic process step 41 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:48abc583-c143-508d-9dcb-609739034cae",
+      "text": "MaRDMO large process step 42 (large synthetic process step 42 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:d3da3ffa-3fef-5200-8493-d4d2047c44ea",
+        "text": "MaRDMO large workflow 42 (large synthetic workflow 42 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:d3da3ffa-3fef-5200-8493-d4d2047c44ea",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 42",
+    "Description": "large synthetic workflow 42 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 42).",
+    "PSRelatant": [
+     {
+      "id": "user:48abc583-c143-508d-9dcb-609739034cae",
+      "text": "MaRDMO large process step 42 (large synthetic process step 42 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:05ec5ae2-631d-551b-b3ec-a7e630b98d18",
+      "text": "MaRDMO large process step 43 (large synthetic process step 43 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:58400fff-3c67-5dbf-a533-6362508d030b",
+        "text": "MaRDMO large workflow 43 (large synthetic workflow 43 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:58400fff-3c67-5dbf-a533-6362508d030b",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 43",
+    "Description": "large synthetic workflow 43 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 43).",
+    "PSRelatant": [
+     {
+      "id": "user:05ec5ae2-631d-551b-b3ec-a7e630b98d18",
+      "text": "MaRDMO large process step 43 (large synthetic process step 43 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:a94bf660-48d2-5deb-8ec4-c37b733584ec",
+      "text": "MaRDMO large process step 44 (large synthetic process step 44 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:1bf269fa-5de3-5da5-a147-4227e1d460b3",
+        "text": "MaRDMO large workflow 44 (large synthetic workflow 44 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1bf269fa-5de3-5da5-a147-4227e1d460b3",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 44",
+    "Description": "large synthetic workflow 44 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 44).",
+    "PSRelatant": [
+     {
+      "id": "user:a94bf660-48d2-5deb-8ec4-c37b733584ec",
+      "text": "MaRDMO large process step 44 (large synthetic process step 44 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:f0df9c2f-73c6-52d3-a0ba-050dc29b9fd6",
+      "text": "MaRDMO large process step 45 (large synthetic process step 45 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:95aebfd7-b8fa-5551-80b4-cfa6044ed889",
+        "text": "MaRDMO large workflow 45 (large synthetic workflow 45 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:95aebfd7-b8fa-5551-80b4-cfa6044ed889",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 45",
+    "Description": "large synthetic workflow 45 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 45).",
+    "PSRelatant": [
+     {
+      "id": "user:f0df9c2f-73c6-52d3-a0ba-050dc29b9fd6",
+      "text": "MaRDMO large process step 45 (large synthetic process step 45 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:19a00d60-58ae-5ce1-b22e-bca11c94d3fb",
+      "text": "MaRDMO large process step 46 (large synthetic process step 46 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:723d05e1-43d4-5c6e-899a-3f23bc9b615f",
+        "text": "MaRDMO large workflow 46 (large synthetic workflow 46 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:723d05e1-43d4-5c6e-899a-3f23bc9b615f",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 46",
+    "Description": "large synthetic workflow 46 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 46).",
+    "PSRelatant": [
+     {
+      "id": "user:19a00d60-58ae-5ce1-b22e-bca11c94d3fb",
+      "text": "MaRDMO large process step 46 (large synthetic process step 46 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:305a85d1-5f18-55c3-86c2-7069ba775af0",
+      "text": "MaRDMO large process step 47 (large synthetic process step 47 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:c47af6ad-c0c0-5516-a37d-4bde99436303",
+        "text": "MaRDMO large workflow 47 (large synthetic workflow 47 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c47af6ad-c0c0-5516-a37d-4bde99436303",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 47",
+    "Description": "large synthetic workflow 47 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 47).",
+    "PSRelatant": [
+     {
+      "id": "user:305a85d1-5f18-55c3-86c2-7069ba775af0",
+      "text": "MaRDMO large process step 47 (large synthetic process step 47 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:de234cd8-d707-50b4-80ff-290b5a62d095",
+      "text": "MaRDMO large process step 48 (large synthetic process step 48 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:931edfc6-25eb-5cdc-b0b7-05ce755ed2cd",
+        "text": "MaRDMO large workflow 48 (large synthetic workflow 48 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:931edfc6-25eb-5cdc-b0b7-05ce755ed2cd",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 48",
+    "Description": "large synthetic workflow 48 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 48).",
+    "PSRelatant": [
+     {
+      "id": "user:de234cd8-d707-50b4-80ff-290b5a62d095",
+      "text": "MaRDMO large process step 48 (large synthetic process step 48 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:4a1e9192-8d5e-5194-8476-8c9c4391143f",
+      "text": "MaRDMO large process step 49 (large synthetic process step 49 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Result": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "not_relevant",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "not_relevant",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:70a476b2-fb80-5fb4-85a9-c1ad32f5bc2a",
+        "text": "MaRDMO large workflow 49 (large synthetic workflow 49 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:70a476b2-fb80-5fb4-85a9-c1ad32f5bc2a",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 49",
+    "Description": "large synthetic workflow 49 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 49).",
+    "PSRelatant": [
+     {
+      "id": "user:4a1e9192-8d5e-5194-8476-8c9c4391143f",
+      "text": "MaRDMO large process step 49 (large synthetic process step 49 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:8baca448-4a8d-5884-9bda-c497e4352ce9",
+      "text": "MaRDMO large process step 50 (large synthetic process step 50 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Runtime": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Result": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Original Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    },
+    "Other Platform": {
+     "option": "yes",
+     "text": "Reproduced by a second run of the large synthetic tests."
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:c225e006-3def-548e-a199-f8399c5f15bc",
+        "text": "MaRDMO large workflow 50 (large synthetic workflow 50 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c225e006-3def-548e-a199-f8399c5f15bc",
+   "section": "Workflow",
+   "answers": {
+    "Name": "MaRDMO large workflow 50",
+    "Description": "large synthetic workflow 50 of the MaRDMO tests",
+    "Objective": "Test the size of the export (large workflow 50).",
+    "PSRelatant": [
+     {
+      "id": "user:8baca448-4a8d-5884-9bda-c497e4352ce9",
+      "text": "MaRDMO large process step 50 (large synthetic process step 50 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:668867b4-de61-57de-b8a8-02c2ab9074c7",
+      "text": "MaRDMO large process step 1 (large synthetic process step 1 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Mathematical": {
+     "option": "no",
+     "text": ""
+    },
+    "Runtime": {
+     "option": "no",
+     "text": ""
+    },
+    "Result": {
+     "option": "no",
+     "text": ""
+    },
+    "Original Platform": {
+     "option": "no",
+     "text": ""
+    },
+    "Other Platform": {
+     "option": "no",
+     "text": ""
+    }
+   },
+   "blocks": {
+    "workflow-to-workflow": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:23f515a6-ffe9-547a-9806-cc95607aac69",
+        "text": "MaRDMO large workflow 1 (large synthetic workflow 1 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:0c49a9ea-8682-5587-bb98-f35ad3fb2e26",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 1",
+    "Description": "large synthetic software 1 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-1"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:59847add-7be3-56ba-9000-0cc7ab0a5c7d",
+      "text": "MaRDMO large software 2 (large synthetic software 2 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:59847add-7be3-56ba-9000-0cc7ab0a5c7d",
+      "text": "MaRDMO large software 2 (large synthetic software 2 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "mardi:Q6825400",
+      "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:59847add-7be3-56ba-9000-0cc7ab0a5c7d",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 2",
+    "Description": "large synthetic software 2 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-2"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:66b6a852-14f5-5496-a5d4-5638f42ecf40",
+      "text": "MaRDMO large software 3 (large synthetic software 3 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:66b6a852-14f5-5496-a5d4-5638f42ecf40",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 3",
+    "Description": "large synthetic software 3 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-3"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:e39c7163-750a-5050-b10d-2fdb2033fd7b",
+      "text": "MaRDMO large software 4 (large synthetic software 4 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e39c7163-750a-5050-b10d-2fdb2033fd7b",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 4",
+    "Description": "large synthetic software 4 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-4"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:e9091da6-9c49-5404-8cc5-ed12d14adef5",
+      "text": "MaRDMO large software 5 (large synthetic software 5 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e9091da6-9c49-5404-8cc5-ed12d14adef5",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 5",
+    "Description": "large synthetic software 5 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-5"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:2419a317-9284-5b12-b9c1-80bdbee47b35",
+      "text": "MaRDMO large software 6 (large synthetic software 6 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:2419a317-9284-5b12-b9c1-80bdbee47b35",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 6",
+    "Description": "large synthetic software 6 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-6"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:b21a0626-8807-58be-9041-896fc388c842",
+      "text": "MaRDMO large software 7 (large synthetic software 7 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b21a0626-8807-58be-9041-896fc388c842",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 7",
+    "Description": "large synthetic software 7 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-7"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:43b49e91-6717-5d88-ac73-0d9483f49459",
+      "text": "MaRDMO large software 8 (large synthetic software 8 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:43b49e91-6717-5d88-ac73-0d9483f49459",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 8",
+    "Description": "large synthetic software 8 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-8"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:9c2c2215-19db-5103-a175-2d039279372b",
+      "text": "MaRDMO large software 9 (large synthetic software 9 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9c2c2215-19db-5103-a175-2d039279372b",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 9",
+    "Description": "large synthetic software 9 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-9"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:f287d99b-f606-5d4d-84fb-3f57f134941b",
+      "text": "MaRDMO large software 10 (large synthetic software 10 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f287d99b-f606-5d4d-84fb-3f57f134941b",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 10",
+    "Description": "large synthetic software 10 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-10"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:0c49a9ea-8682-5587-bb98-f35ad3fb2e26",
+      "text": "MaRDMO large software 1 (large synthetic software 1 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6825400",
+   "section": "Software",
+   "answers": {
+    "Name": "LAPACK - Linear Algebra PACKage",
+    "Description": "Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).",
+    "Reference": [
+     {
+      "option": "swmath",
+      "text": "503"
+     },
+     {
+      "option": "described-at-url",
+      "text": "http://www.netlib.org/lapack/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ff17eb5e-5195-510b-9eb6-f38d37048bf7",
+   "section": "Hardware",
+   "answers": {
+    "Name": "MaRDMO large hardware 1",
+    "Description": "large synthetic hardware 1 of the MaRDMO tests",
+    "Nodes": "1"
+   },
+   "blocks": {
+    "cpu-specification": [
+     {
+      "CPU": {
+       "id": "mardi:Q6487068",
+       "text": "AMD Ryzen 7 4700U (mobile processor by AMD, part of the Ryzen 4000 series, designed for ultrathin laptops) [mardi]"
+      },
+      "Number of CPU": "1",
+      "Cores": "8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c57846eb-2868-557a-a37d-c35f3681bfe3",
+   "section": "Hardware",
+   "answers": {
+    "Name": "MaRDMO large hardware 2",
+    "Description": "large synthetic hardware 2 of the MaRDMO tests",
+    "Nodes": "2"
+   },
+   "blocks": {
+    "cpu-specification": [
+     {
+      "CPU": {
+       "id": "mardi:Q6487068",
+       "text": "AMD Ryzen 7 4700U (mobile processor by AMD, part of the Ryzen 4000 series, designed for ultrathin laptops) [mardi]"
+      },
+      "Number of CPU": "1",
+      "Cores": "8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:2ad8dad6-bb9f-5804-8931-c2df09604258",
+   "section": "Hardware",
+   "answers": {
+    "Name": "MaRDMO large hardware 3",
+    "Description": "large synthetic hardware 3 of the MaRDMO tests",
+    "Nodes": "3"
+   },
+   "blocks": {
+    "cpu-specification": [
+     {
+      "CPU": {
+       "id": "mardi:Q6487068",
+       "text": "AMD Ryzen 7 4700U (mobile processor by AMD, part of the Ryzen 4000 series, designed for ultrathin laptops) [mardi]"
+      },
+      "Number of CPU": "1",
+      "Cores": "8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:3a3f856f-10e4-54d0-8c3a-1173de9e9cb3",
+   "section": "Hardware",
+   "answers": {
+    "Name": "MaRDMO large hardware 4",
+    "Description": "large synthetic hardware 4 of the MaRDMO tests",
+    "Nodes": "4"
+   },
+   "blocks": {
+    "cpu-specification": [
+     {
+      "CPU": {
+       "id": "mardi:Q6487068",
+       "text": "AMD Ryzen 7 4700U (mobile processor by AMD, part of the Ryzen 4000 series, designed for ultrathin laptops) [mardi]"
+      },
+      "Number of CPU": "1",
+      "Cores": "8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:dcb19dd5-0a4b-5fce-b45b-5292d207b9a2",
+   "section": "Hardware",
+   "answers": {
+    "Name": "MaRDMO large hardware 5",
+    "Description": "large synthetic hardware 5 of the MaRDMO tests",
+    "Nodes": "5"
+   },
+   "blocks": {
+    "cpu-specification": [
+     {
+      "CPU": {
+       "id": "mardi:Q6487068",
+       "text": "AMD Ryzen 7 4700U (mobile processor by AMD, part of the Ryzen 4000 series, designed for ultrathin laptops) [mardi]"
+      },
+      "Number of CPU": "1",
+      "Cores": "8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:6f67dd88-4b3b-51c2-a311-615afee4fec3",
+   "section": "Hardware",
+   "answers": {
+    "Name": "MaRDMO large hardware 6",
+    "Description": "large synthetic hardware 6 of the MaRDMO tests",
+    "Nodes": "6"
+   },
+   "blocks": {
+    "cpu-specification": [
+     {
+      "CPU": {
+       "id": "mardi:Q6487068",
+       "text": "AMD Ryzen 7 4700U (mobile processor by AMD, part of the Ryzen 4000 series, designed for ultrathin laptops) [mardi]"
+      },
+      "Number of CPU": "1",
+      "Cores": "8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c0a29a39-4b17-5cfa-8e2e-dfbc1d397737",
+   "section": "Hardware",
+   "answers": {
+    "Name": "MaRDMO large hardware 7",
+    "Description": "large synthetic hardware 7 of the MaRDMO tests",
+    "Nodes": "7"
+   },
+   "blocks": {
+    "cpu-specification": [
+     {
+      "CPU": {
+       "id": "mardi:Q6487068",
+       "text": "AMD Ryzen 7 4700U (mobile processor by AMD, part of the Ryzen 4000 series, designed for ultrathin laptops) [mardi]"
+      },
+      "Number of CPU": "1",
+      "Cores": "8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b02321fe-e037-5ac2-b013-2d5fce24e706",
+   "section": "Hardware",
+   "answers": {
+    "Name": "MaRDMO large hardware 8",
+    "Description": "large synthetic hardware 8 of the MaRDMO tests",
+    "Nodes": "8"
+   },
+   "blocks": {
+    "cpu-specification": [
+     {
+      "CPU": {
+       "id": "mardi:Q6487068",
+       "text": "AMD Ryzen 7 4700U (mobile processor by AMD, part of the Ryzen 4000 series, designed for ultrathin laptops) [mardi]"
+      },
+      "Number of CPU": "1",
+      "Cores": "8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:fcdeb81e-db48-5953-9583-77c1cf866efc",
+   "section": "Hardware",
+   "answers": {
+    "Name": "MaRDMO large hardware 9",
+    "Description": "large synthetic hardware 9 of the MaRDMO tests",
+    "Nodes": "9"
+   },
+   "blocks": {
+    "cpu-specification": [
+     {
+      "CPU": {
+       "id": "mardi:Q6487068",
+       "text": "AMD Ryzen 7 4700U (mobile processor by AMD, part of the Ryzen 4000 series, designed for ultrathin laptops) [mardi]"
+      },
+      "Number of CPU": "1",
+      "Cores": "8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:533e6a69-f42c-5cc6-9366-b2b8020e67a4",
+   "section": "Hardware",
+   "answers": {
+    "Name": "MaRDMO large hardware 10",
+    "Description": "large synthetic hardware 10 of the MaRDMO tests",
+    "Nodes": "10"
+   },
+   "blocks": {
+    "cpu-specification": [
+     {
+      "CPU": {
+       "id": "mardi:Q6487068",
+       "text": "AMD Ryzen 7 4700U (mobile processor by AMD, part of the Ryzen 4000 series, designed for ultrathin laptops) [mardi]"
+      },
+      "Number of CPU": "1",
+      "Cores": "8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:8d06d40f-f7f4-5070-bb7b-1994aa36526f",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 1",
+    "Description": "large synthetic data set 1 of the MaRDMO tests",
+    "Size": {
+     "option": "kilobyte",
+     "text": "12"
+    },
+    "File Format": "HDF5",
+    "Binary or Text": "binary",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "yes",
+     "text": "2040"
+    }
+   }
+  },
+  {
+   "id": "user:cdae3444-4091-59ff-ae7c-91fd88efa316",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 2",
+    "Description": "large synthetic data set 2 of the MaRDMO tests",
+    "Size": {
+     "option": "megabyte",
+     "text": "3.5"
+    },
+    "File Format": "CSV",
+    "Binary or Text": "text",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:ef510525-7906-53cf-82fc-1e7d255a2a28",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 3",
+    "Description": "large synthetic data set 3 of the MaRDMO tests",
+    "Size": {
+     "option": "gigabyte",
+     "text": "7"
+    },
+    "File Format": "HDF5",
+    "Binary or Text": "binary",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:f57a3163-d22b-5080-b16d-cd16c8bd47cc",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 4",
+    "Description": "large synthetic data set 4 of the MaRDMO tests",
+    "Size": {
+     "option": "terabyte",
+     "text": "1"
+    },
+    "File Format": "CSV",
+    "Binary or Text": "text",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:70e635e3-429a-5992-8064-40acd08a9bd6",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 5",
+    "Description": "large synthetic data set 5 of the MaRDMO tests",
+    "Size": {
+     "option": "items",
+     "text": "60000"
+    },
+    "File Format": "HDF5",
+    "Binary or Text": "binary",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:c213759d-ac8f-54d8-b1ed-d3a6d3966876",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 6",
+    "Description": "large synthetic data set 6 of the MaRDMO tests",
+    "Size": {
+     "option": "kilobyte",
+     "text": "12"
+    },
+    "File Format": "CSV",
+    "Binary or Text": "text",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "yes",
+     "text": "2040"
+    }
+   }
+  },
+  {
+   "id": "user:166b39fe-12f6-5578-a3b0-d83c215d7cb4",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 7",
+    "Description": "large synthetic data set 7 of the MaRDMO tests",
+    "Size": {
+     "option": "megabyte",
+     "text": "3.5"
+    },
+    "File Format": "HDF5",
+    "Binary or Text": "binary",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:abac7816-f088-5be1-b5f4-c01538fef9cb",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 8",
+    "Description": "large synthetic data set 8 of the MaRDMO tests",
+    "Size": {
+     "option": "gigabyte",
+     "text": "7"
+    },
+    "File Format": "CSV",
+    "Binary or Text": "text",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:8462f3a7-8058-548e-80bf-b0ab559813ea",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 9",
+    "Description": "large synthetic data set 9 of the MaRDMO tests",
+    "Size": {
+     "option": "terabyte",
+     "text": "1"
+    },
+    "File Format": "HDF5",
+    "Binary or Text": "binary",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:6dc1e4c9-bfd6-57b2-8a77-fe4eb9958756",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 10",
+    "Description": "large synthetic data set 10 of the MaRDMO tests",
+    "Size": {
+     "option": "items",
+     "text": "60000"
+    },
+    "File Format": "CSV",
+    "Binary or Text": "text",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:27bcbc01-cd10-5283-8093-29147d1103cd",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 11",
+    "Description": "large synthetic data set 11 of the MaRDMO tests",
+    "Size": {
+     "option": "kilobyte",
+     "text": "12"
+    },
+    "File Format": "HDF5",
+    "Binary or Text": "binary",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "yes",
+     "text": "2040"
+    }
+   }
+  },
+  {
+   "id": "user:bfcb4af8-baed-545c-9c73-091d6065b811",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 12",
+    "Description": "large synthetic data set 12 of the MaRDMO tests",
+    "Size": {
+     "option": "megabyte",
+     "text": "3.5"
+    },
+    "File Format": "CSV",
+    "Binary or Text": "text",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:99078fba-1e05-5501-95af-fe8fc7c6eaad",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 13",
+    "Description": "large synthetic data set 13 of the MaRDMO tests",
+    "Size": {
+     "option": "gigabyte",
+     "text": "7"
+    },
+    "File Format": "HDF5",
+    "Binary or Text": "binary",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:084540a3-c1ab-5f95-9096-05f658b9afa5",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 14",
+    "Description": "large synthetic data set 14 of the MaRDMO tests",
+    "Size": {
+     "option": "terabyte",
+     "text": "1"
+    },
+    "File Format": "CSV",
+    "Binary or Text": "text",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:c98e4c31-9a05-5d7c-adc4-83ded7c036eb",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 15",
+    "Description": "large synthetic data set 15 of the MaRDMO tests",
+    "Size": {
+     "option": "items",
+     "text": "60000"
+    },
+    "File Format": "HDF5",
+    "Binary or Text": "binary",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:98bc5156-5eb4-55ab-919c-226664ee02a3",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 16",
+    "Description": "large synthetic data set 16 of the MaRDMO tests",
+    "Size": {
+     "option": "kilobyte",
+     "text": "12"
+    },
+    "File Format": "CSV",
+    "Binary or Text": "text",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "yes",
+     "text": "2040"
+    }
+   }
+  },
+  {
+   "id": "user:3afdb294-f679-5f52-b204-3c5e2d5e08f4",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 17",
+    "Description": "large synthetic data set 17 of the MaRDMO tests",
+    "Size": {
+     "option": "megabyte",
+     "text": "3.5"
+    },
+    "File Format": "HDF5",
+    "Binary or Text": "binary",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:64865e80-aabb-53a4-89e6-9ef69d0d07af",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 18",
+    "Description": "large synthetic data set 18 of the MaRDMO tests",
+    "Size": {
+     "option": "gigabyte",
+     "text": "7"
+    },
+    "File Format": "CSV",
+    "Binary or Text": "text",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:08eaca8c-0552-59de-90db-7f0622c60c60",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 19",
+    "Description": "large synthetic data set 19 of the MaRDMO tests",
+    "Size": {
+     "option": "terabyte",
+     "text": "1"
+    },
+    "File Format": "HDF5",
+    "Binary or Text": "binary",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:e87e1ecc-a2d6-531c-9056-4579e1a42ae4",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 20",
+    "Description": "large synthetic data set 20 of the MaRDMO tests",
+    "Size": {
+     "option": "items",
+     "text": "60000"
+    },
+    "File Format": "CSV",
+    "Binary or Text": "text",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:6c049abe-e0bf-5519-be97-1165c31de920",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 21",
+    "Description": "large synthetic data set 21 of the MaRDMO tests",
+    "Size": {
+     "option": "kilobyte",
+     "text": "12"
+    },
+    "File Format": "HDF5",
+    "Binary or Text": "binary",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "yes",
+     "text": "2040"
+    }
+   }
+  },
+  {
+   "id": "user:b88e25ad-3960-5ba7-bc78-ff6ba71ae0e3",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 22",
+    "Description": "large synthetic data set 22 of the MaRDMO tests",
+    "Size": {
+     "option": "megabyte",
+     "text": "3.5"
+    },
+    "File Format": "CSV",
+    "Binary or Text": "text",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:b3f954f7-1931-534b-bc0e-65dfd5b1ad0b",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 23",
+    "Description": "large synthetic data set 23 of the MaRDMO tests",
+    "Size": {
+     "option": "gigabyte",
+     "text": "7"
+    },
+    "File Format": "HDF5",
+    "Binary or Text": "binary",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:ace12643-79de-5cbf-99a5-e02a0257c6a0",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 24",
+    "Description": "large synthetic data set 24 of the MaRDMO tests",
+    "Size": {
+     "option": "terabyte",
+     "text": "1"
+    },
+    "File Format": "CSV",
+    "Binary or Text": "text",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:cc3db2d0-6df6-5fb0-ace0-4f6ef2af09ca",
+   "section": "Data Set",
+   "answers": {
+    "Name": "MaRDMO large data set 25",
+    "Description": "large synthetic data set 25 of the MaRDMO tests",
+    "Size": {
+     "option": "items",
+     "text": "60000"
+    },
+    "File Format": "HDF5",
+    "Binary or Text": "binary",
+    "Proprietary": "no",
+    "To Publish": {
+     "option": "no",
+     "text": ""
+    },
+    "To Archive": {
+     "option": "no",
+     "text": ""
+    }
+   }
+  },
+  {
+   "id": "user:668867b4-de61-57de-b8a8-02c2ab9074c7",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 1",
+    "Description": "large synthetic process step 1 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:8d06d40f-f7f4-5070-bb7b-1994aa36526f",
+      "text": "MaRDMO large data set 1 (large synthetic data set 1 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:cdae3444-4091-59ff-ae7c-91fd88efa316",
+      "text": "MaRDMO large data set 2 (large synthetic data set 2 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:383b2ba7-6af3-55ad-8eb0-8bbd7d602186",
+        "text": "MaRDMO large algorithm 1 (large synthetic algorithm 1 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-1"
+      ],
+      "Software": {
+       "id": "user:0c49a9ea-8682-5587-bb98-f35ad3fb2e26",
+       "text": "MaRDMO large software 1 (large synthetic software 1 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-1"
+       }
+      ],
+      "Hardware": {
+       "id": "user:ff17eb5e-5195-510b-9eb6-f38d37048bf7",
+       "text": "MaRDMO large hardware 1 (large synthetic hardware 1 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ea61cf0d-a5cf-5e37-b345-63cf2c555abf",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 2",
+    "Description": "large synthetic process step 2 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:cdae3444-4091-59ff-ae7c-91fd88efa316",
+      "text": "MaRDMO large data set 2 (large synthetic data set 2 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:ef510525-7906-53cf-82fc-1e7d255a2a28",
+      "text": "MaRDMO large data set 3 (large synthetic data set 3 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:f12800bd-1e7b-5262-9dae-edcbc40a6304",
+        "text": "MaRDMO large algorithm 2 (large synthetic algorithm 2 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-2"
+      ],
+      "Software": {
+       "id": "user:59847add-7be3-56ba-9000-0cc7ab0a5c7d",
+       "text": "MaRDMO large software 2 (large synthetic software 2 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-2"
+       }
+      ],
+      "Hardware": {
+       "id": "user:c57846eb-2868-557a-a37d-c35f3681bfe3",
+       "text": "MaRDMO large hardware 2 (large synthetic hardware 2 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:803a21f7-dbc1-58b3-a127-cb6298a1ce91",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 3",
+    "Description": "large synthetic process step 3 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:ef510525-7906-53cf-82fc-1e7d255a2a28",
+      "text": "MaRDMO large data set 3 (large synthetic data set 3 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:f57a3163-d22b-5080-b16d-cd16c8bd47cc",
+      "text": "MaRDMO large data set 4 (large synthetic data set 4 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:97ced81b-2c7f-596e-abdf-a9cf30d07515",
+        "text": "MaRDMO large algorithm 3 (large synthetic algorithm 3 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-3"
+      ],
+      "Software": {
+       "id": "user:66b6a852-14f5-5496-a5d4-5638f42ecf40",
+       "text": "MaRDMO large software 3 (large synthetic software 3 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-3"
+       }
+      ],
+      "Hardware": {
+       "id": "user:2ad8dad6-bb9f-5804-8931-c2df09604258",
+       "text": "MaRDMO large hardware 3 (large synthetic hardware 3 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:dab42486-e453-5dd5-8528-620ac9430d40",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 4",
+    "Description": "large synthetic process step 4 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:f57a3163-d22b-5080-b16d-cd16c8bd47cc",
+      "text": "MaRDMO large data set 4 (large synthetic data set 4 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:70e635e3-429a-5992-8064-40acd08a9bd6",
+      "text": "MaRDMO large data set 5 (large synthetic data set 5 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:8bfca0e9-66c3-5daf-aefd-81affbc0d800",
+        "text": "MaRDMO large algorithm 4 (large synthetic algorithm 4 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-4"
+      ],
+      "Software": {
+       "id": "user:e39c7163-750a-5050-b10d-2fdb2033fd7b",
+       "text": "MaRDMO large software 4 (large synthetic software 4 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-4"
+       }
+      ],
+      "Hardware": {
+       "id": "user:3a3f856f-10e4-54d0-8c3a-1173de9e9cb3",
+       "text": "MaRDMO large hardware 4 (large synthetic hardware 4 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:8a9356f3-b244-5aae-a10c-0888c7830fa4",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 5",
+    "Description": "large synthetic process step 5 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:70e635e3-429a-5992-8064-40acd08a9bd6",
+      "text": "MaRDMO large data set 5 (large synthetic data set 5 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:c213759d-ac8f-54d8-b1ed-d3a6d3966876",
+      "text": "MaRDMO large data set 6 (large synthetic data set 6 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "experimental": [
+     {
+      "Method": [
+       {
+        "id": "mardi:Q7278483",
+        "text": "method of exhaustion (primitive way of calculating area) [mardi]"
+       }
+      ],
+      "Method-Documentation": [
+       {
+        "option": "url",
+        "text": "https://www.mardi4nfdi.de/large/method/5"
+       }
+      ],
+      "Instrument": {
+       "id": "wikidata:Q196538",
+       "text": "microscope (instrument used to see objects that are too small for the naked eye) [wikidata]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a87c4989-000f-545f-a21e-a281b93b4e50",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 6",
+    "Description": "large synthetic process step 6 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:c213759d-ac8f-54d8-b1ed-d3a6d3966876",
+      "text": "MaRDMO large data set 6 (large synthetic data set 6 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:166b39fe-12f6-5578-a3b0-d83c215d7cb4",
+      "text": "MaRDMO large data set 7 (large synthetic data set 7 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:50f86639-13c6-56db-98cb-c0a72675fafa",
+        "text": "MaRDMO large algorithm 6 (large synthetic algorithm 6 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-6"
+      ],
+      "Software": {
+       "id": "user:2419a317-9284-5b12-b9c1-80bdbee47b35",
+       "text": "MaRDMO large software 6 (large synthetic software 6 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-6"
+       }
+      ],
+      "Hardware": {
+       "id": "user:6f67dd88-4b3b-51c2-a311-615afee4fec3",
+       "text": "MaRDMO large hardware 6 (large synthetic hardware 6 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7e7cdffe-c334-5525-a271-0e4e8499559b",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 7",
+    "Description": "large synthetic process step 7 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:166b39fe-12f6-5578-a3b0-d83c215d7cb4",
+      "text": "MaRDMO large data set 7 (large synthetic data set 7 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:abac7816-f088-5be1-b5f4-c01538fef9cb",
+      "text": "MaRDMO large data set 8 (large synthetic data set 8 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:472f1d97-5e57-57fa-9bbc-d2723e7de1f8",
+        "text": "MaRDMO large algorithm 7 (large synthetic algorithm 7 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-7"
+      ],
+      "Software": {
+       "id": "user:b21a0626-8807-58be-9041-896fc388c842",
+       "text": "MaRDMO large software 7 (large synthetic software 7 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-7"
+       }
+      ],
+      "Hardware": {
+       "id": "user:c0a29a39-4b17-5cfa-8e2e-dfbc1d397737",
+       "text": "MaRDMO large hardware 7 (large synthetic hardware 7 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1fd6fdc1-785a-5e60-86e1-90365dd0cf7e",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 8",
+    "Description": "large synthetic process step 8 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:abac7816-f088-5be1-b5f4-c01538fef9cb",
+      "text": "MaRDMO large data set 8 (large synthetic data set 8 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:8462f3a7-8058-548e-80bf-b0ab559813ea",
+      "text": "MaRDMO large data set 9 (large synthetic data set 9 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:52ee3f6b-6c00-5c5a-bf47-fddebd7944f3",
+        "text": "MaRDMO large algorithm 8 (large synthetic algorithm 8 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-8"
+      ],
+      "Software": {
+       "id": "user:43b49e91-6717-5d88-ac73-0d9483f49459",
+       "text": "MaRDMO large software 8 (large synthetic software 8 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-8"
+       }
+      ],
+      "Hardware": {
+       "id": "user:b02321fe-e037-5ac2-b013-2d5fce24e706",
+       "text": "MaRDMO large hardware 8 (large synthetic hardware 8 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:81d9d89e-12ae-5655-ac4e-9af9d92b36e7",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 9",
+    "Description": "large synthetic process step 9 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:8462f3a7-8058-548e-80bf-b0ab559813ea",
+      "text": "MaRDMO large data set 9 (large synthetic data set 9 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:6dc1e4c9-bfd6-57b2-8a77-fe4eb9958756",
+      "text": "MaRDMO large data set 10 (large synthetic data set 10 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:dad469a0-1a26-5d33-9486-1e45cc4e2536",
+        "text": "MaRDMO large algorithm 9 (large synthetic algorithm 9 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-9"
+      ],
+      "Software": {
+       "id": "user:9c2c2215-19db-5103-a175-2d039279372b",
+       "text": "MaRDMO large software 9 (large synthetic software 9 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-9"
+       }
+      ],
+      "Hardware": {
+       "id": "user:fcdeb81e-db48-5953-9583-77c1cf866efc",
+       "text": "MaRDMO large hardware 9 (large synthetic hardware 9 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e61729f9-5da1-5afa-81c2-d94a07056416",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 10",
+    "Description": "large synthetic process step 10 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:6dc1e4c9-bfd6-57b2-8a77-fe4eb9958756",
+      "text": "MaRDMO large data set 10 (large synthetic data set 10 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:27bcbc01-cd10-5283-8093-29147d1103cd",
+      "text": "MaRDMO large data set 11 (large synthetic data set 11 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "experimental": [
+     {
+      "Method": [
+       {
+        "id": "mardi:Q7278483",
+        "text": "method of exhaustion (primitive way of calculating area) [mardi]"
+       }
+      ],
+      "Method-Documentation": [
+       {
+        "option": "url",
+        "text": "https://www.mardi4nfdi.de/large/method/10"
+       }
+      ],
+      "Instrument": {
+       "id": "wikidata:Q196538",
+       "text": "microscope (instrument used to see objects that are too small for the naked eye) [wikidata]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f77b1f57-a0b4-5991-8fcb-4060046cea5e",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 11",
+    "Description": "large synthetic process step 11 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:27bcbc01-cd10-5283-8093-29147d1103cd",
+      "text": "MaRDMO large data set 11 (large synthetic data set 11 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:bfcb4af8-baed-545c-9c73-091d6065b811",
+      "text": "MaRDMO large data set 12 (large synthetic data set 12 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:383b2ba7-6af3-55ad-8eb0-8bbd7d602186",
+        "text": "MaRDMO large algorithm 1 (large synthetic algorithm 1 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-1"
+      ],
+      "Software": {
+       "id": "user:0c49a9ea-8682-5587-bb98-f35ad3fb2e26",
+       "text": "MaRDMO large software 1 (large synthetic software 1 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-1"
+       }
+      ],
+      "Hardware": {
+       "id": "user:ff17eb5e-5195-510b-9eb6-f38d37048bf7",
+       "text": "MaRDMO large hardware 1 (large synthetic hardware 1 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:8d1d56ed-8933-5a77-9d1e-1b464a970445",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 12",
+    "Description": "large synthetic process step 12 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:bfcb4af8-baed-545c-9c73-091d6065b811",
+      "text": "MaRDMO large data set 12 (large synthetic data set 12 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:99078fba-1e05-5501-95af-fe8fc7c6eaad",
+      "text": "MaRDMO large data set 13 (large synthetic data set 13 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:f12800bd-1e7b-5262-9dae-edcbc40a6304",
+        "text": "MaRDMO large algorithm 2 (large synthetic algorithm 2 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-2"
+      ],
+      "Software": {
+       "id": "user:59847add-7be3-56ba-9000-0cc7ab0a5c7d",
+       "text": "MaRDMO large software 2 (large synthetic software 2 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-2"
+       }
+      ],
+      "Hardware": {
+       "id": "user:c57846eb-2868-557a-a37d-c35f3681bfe3",
+       "text": "MaRDMO large hardware 2 (large synthetic hardware 2 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c646468a-e2f3-5096-916c-d153db1b89bd",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 13",
+    "Description": "large synthetic process step 13 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:99078fba-1e05-5501-95af-fe8fc7c6eaad",
+      "text": "MaRDMO large data set 13 (large synthetic data set 13 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:084540a3-c1ab-5f95-9096-05f658b9afa5",
+      "text": "MaRDMO large data set 14 (large synthetic data set 14 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:97ced81b-2c7f-596e-abdf-a9cf30d07515",
+        "text": "MaRDMO large algorithm 3 (large synthetic algorithm 3 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-3"
+      ],
+      "Software": {
+       "id": "user:66b6a852-14f5-5496-a5d4-5638f42ecf40",
+       "text": "MaRDMO large software 3 (large synthetic software 3 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-3"
+       }
+      ],
+      "Hardware": {
+       "id": "user:2ad8dad6-bb9f-5804-8931-c2df09604258",
+       "text": "MaRDMO large hardware 3 (large synthetic hardware 3 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1020782c-ab30-5575-8fe6-b902cd106028",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 14",
+    "Description": "large synthetic process step 14 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:084540a3-c1ab-5f95-9096-05f658b9afa5",
+      "text": "MaRDMO large data set 14 (large synthetic data set 14 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:c98e4c31-9a05-5d7c-adc4-83ded7c036eb",
+      "text": "MaRDMO large data set 15 (large synthetic data set 15 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:8bfca0e9-66c3-5daf-aefd-81affbc0d800",
+        "text": "MaRDMO large algorithm 4 (large synthetic algorithm 4 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-4"
+      ],
+      "Software": {
+       "id": "user:e39c7163-750a-5050-b10d-2fdb2033fd7b",
+       "text": "MaRDMO large software 4 (large synthetic software 4 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-4"
+       }
+      ],
+      "Hardware": {
+       "id": "user:3a3f856f-10e4-54d0-8c3a-1173de9e9cb3",
+       "text": "MaRDMO large hardware 4 (large synthetic hardware 4 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:614e3474-c7a7-5d44-b34e-1f84b694da6a",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 15",
+    "Description": "large synthetic process step 15 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:c98e4c31-9a05-5d7c-adc4-83ded7c036eb",
+      "text": "MaRDMO large data set 15 (large synthetic data set 15 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:98bc5156-5eb4-55ab-919c-226664ee02a3",
+      "text": "MaRDMO large data set 16 (large synthetic data set 16 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "experimental": [
+     {
+      "Method": [
+       {
+        "id": "mardi:Q7278483",
+        "text": "method of exhaustion (primitive way of calculating area) [mardi]"
+       }
+      ],
+      "Method-Documentation": [
+       {
+        "option": "url",
+        "text": "https://www.mardi4nfdi.de/large/method/15"
+       }
+      ],
+      "Instrument": {
+       "id": "wikidata:Q196538",
+       "text": "microscope (instrument used to see objects that are too small for the naked eye) [wikidata]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:98c3d703-3d5d-5b42-95b7-aa3933df4cc9",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 16",
+    "Description": "large synthetic process step 16 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:98bc5156-5eb4-55ab-919c-226664ee02a3",
+      "text": "MaRDMO large data set 16 (large synthetic data set 16 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:3afdb294-f679-5f52-b204-3c5e2d5e08f4",
+      "text": "MaRDMO large data set 17 (large synthetic data set 17 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:50f86639-13c6-56db-98cb-c0a72675fafa",
+        "text": "MaRDMO large algorithm 6 (large synthetic algorithm 6 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-6"
+      ],
+      "Software": {
+       "id": "user:2419a317-9284-5b12-b9c1-80bdbee47b35",
+       "text": "MaRDMO large software 6 (large synthetic software 6 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-6"
+       }
+      ],
+      "Hardware": {
+       "id": "user:6f67dd88-4b3b-51c2-a311-615afee4fec3",
+       "text": "MaRDMO large hardware 6 (large synthetic hardware 6 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f40ab4c3-5f71-5b14-ae64-661061814a6b",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 17",
+    "Description": "large synthetic process step 17 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:3afdb294-f679-5f52-b204-3c5e2d5e08f4",
+      "text": "MaRDMO large data set 17 (large synthetic data set 17 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:64865e80-aabb-53a4-89e6-9ef69d0d07af",
+      "text": "MaRDMO large data set 18 (large synthetic data set 18 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:472f1d97-5e57-57fa-9bbc-d2723e7de1f8",
+        "text": "MaRDMO large algorithm 7 (large synthetic algorithm 7 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-7"
+      ],
+      "Software": {
+       "id": "user:b21a0626-8807-58be-9041-896fc388c842",
+       "text": "MaRDMO large software 7 (large synthetic software 7 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-7"
+       }
+      ],
+      "Hardware": {
+       "id": "user:c0a29a39-4b17-5cfa-8e2e-dfbc1d397737",
+       "text": "MaRDMO large hardware 7 (large synthetic hardware 7 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:17075ddc-d477-5fe9-b9c2-b2f379984e9f",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 18",
+    "Description": "large synthetic process step 18 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:64865e80-aabb-53a4-89e6-9ef69d0d07af",
+      "text": "MaRDMO large data set 18 (large synthetic data set 18 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:08eaca8c-0552-59de-90db-7f0622c60c60",
+      "text": "MaRDMO large data set 19 (large synthetic data set 19 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:52ee3f6b-6c00-5c5a-bf47-fddebd7944f3",
+        "text": "MaRDMO large algorithm 8 (large synthetic algorithm 8 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-8"
+      ],
+      "Software": {
+       "id": "user:43b49e91-6717-5d88-ac73-0d9483f49459",
+       "text": "MaRDMO large software 8 (large synthetic software 8 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-8"
+       }
+      ],
+      "Hardware": {
+       "id": "user:b02321fe-e037-5ac2-b013-2d5fce24e706",
+       "text": "MaRDMO large hardware 8 (large synthetic hardware 8 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7ce47e2b-b844-510f-a1e2-a9e720febcdc",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 19",
+    "Description": "large synthetic process step 19 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:08eaca8c-0552-59de-90db-7f0622c60c60",
+      "text": "MaRDMO large data set 19 (large synthetic data set 19 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:e87e1ecc-a2d6-531c-9056-4579e1a42ae4",
+      "text": "MaRDMO large data set 20 (large synthetic data set 20 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:dad469a0-1a26-5d33-9486-1e45cc4e2536",
+        "text": "MaRDMO large algorithm 9 (large synthetic algorithm 9 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-9"
+      ],
+      "Software": {
+       "id": "user:9c2c2215-19db-5103-a175-2d039279372b",
+       "text": "MaRDMO large software 9 (large synthetic software 9 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-9"
+       }
+      ],
+      "Hardware": {
+       "id": "user:fcdeb81e-db48-5953-9583-77c1cf866efc",
+       "text": "MaRDMO large hardware 9 (large synthetic hardware 9 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f20cbad0-c7d1-5302-a105-48469c969acc",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 20",
+    "Description": "large synthetic process step 20 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:e87e1ecc-a2d6-531c-9056-4579e1a42ae4",
+      "text": "MaRDMO large data set 20 (large synthetic data set 20 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:6c049abe-e0bf-5519-be97-1165c31de920",
+      "text": "MaRDMO large data set 21 (large synthetic data set 21 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "experimental": [
+     {
+      "Method": [
+       {
+        "id": "mardi:Q7278483",
+        "text": "method of exhaustion (primitive way of calculating area) [mardi]"
+       }
+      ],
+      "Method-Documentation": [
+       {
+        "option": "url",
+        "text": "https://www.mardi4nfdi.de/large/method/20"
+       }
+      ],
+      "Instrument": {
+       "id": "wikidata:Q196538",
+       "text": "microscope (instrument used to see objects that are too small for the naked eye) [wikidata]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:16160525-dc24-59a1-a1af-f068c6203611",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 21",
+    "Description": "large synthetic process step 21 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:6c049abe-e0bf-5519-be97-1165c31de920",
+      "text": "MaRDMO large data set 21 (large synthetic data set 21 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:b88e25ad-3960-5ba7-bc78-ff6ba71ae0e3",
+      "text": "MaRDMO large data set 22 (large synthetic data set 22 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:383b2ba7-6af3-55ad-8eb0-8bbd7d602186",
+        "text": "MaRDMO large algorithm 1 (large synthetic algorithm 1 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-1"
+      ],
+      "Software": {
+       "id": "user:0c49a9ea-8682-5587-bb98-f35ad3fb2e26",
+       "text": "MaRDMO large software 1 (large synthetic software 1 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-1"
+       }
+      ],
+      "Hardware": {
+       "id": "user:ff17eb5e-5195-510b-9eb6-f38d37048bf7",
+       "text": "MaRDMO large hardware 1 (large synthetic hardware 1 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:3cd7baf3-5d7d-53de-b4fd-f40af3b8757a",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 22",
+    "Description": "large synthetic process step 22 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:b88e25ad-3960-5ba7-bc78-ff6ba71ae0e3",
+      "text": "MaRDMO large data set 22 (large synthetic data set 22 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:b3f954f7-1931-534b-bc0e-65dfd5b1ad0b",
+      "text": "MaRDMO large data set 23 (large synthetic data set 23 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:f12800bd-1e7b-5262-9dae-edcbc40a6304",
+        "text": "MaRDMO large algorithm 2 (large synthetic algorithm 2 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-2"
+      ],
+      "Software": {
+       "id": "user:59847add-7be3-56ba-9000-0cc7ab0a5c7d",
+       "text": "MaRDMO large software 2 (large synthetic software 2 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-2"
+       }
+      ],
+      "Hardware": {
+       "id": "user:c57846eb-2868-557a-a37d-c35f3681bfe3",
+       "text": "MaRDMO large hardware 2 (large synthetic hardware 2 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:bbaef42d-5ded-526e-8c81-0a11dd49126a",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 23",
+    "Description": "large synthetic process step 23 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:b3f954f7-1931-534b-bc0e-65dfd5b1ad0b",
+      "text": "MaRDMO large data set 23 (large synthetic data set 23 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:ace12643-79de-5cbf-99a5-e02a0257c6a0",
+      "text": "MaRDMO large data set 24 (large synthetic data set 24 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:97ced81b-2c7f-596e-abdf-a9cf30d07515",
+        "text": "MaRDMO large algorithm 3 (large synthetic algorithm 3 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-3"
+      ],
+      "Software": {
+       "id": "user:66b6a852-14f5-5496-a5d4-5638f42ecf40",
+       "text": "MaRDMO large software 3 (large synthetic software 3 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-3"
+       }
+      ],
+      "Hardware": {
+       "id": "user:2ad8dad6-bb9f-5804-8931-c2df09604258",
+       "text": "MaRDMO large hardware 3 (large synthetic hardware 3 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e87b1558-76a3-5b5a-93dc-a590e81d087f",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 24",
+    "Description": "large synthetic process step 24 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:ace12643-79de-5cbf-99a5-e02a0257c6a0",
+      "text": "MaRDMO large data set 24 (large synthetic data set 24 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:cc3db2d0-6df6-5fb0-ace0-4f6ef2af09ca",
+      "text": "MaRDMO large data set 25 (large synthetic data set 25 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:8bfca0e9-66c3-5daf-aefd-81affbc0d800",
+        "text": "MaRDMO large algorithm 4 (large synthetic algorithm 4 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-4"
+      ],
+      "Software": {
+       "id": "user:e39c7163-750a-5050-b10d-2fdb2033fd7b",
+       "text": "MaRDMO large software 4 (large synthetic software 4 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-4"
+       }
+      ],
+      "Hardware": {
+       "id": "user:3a3f856f-10e4-54d0-8c3a-1173de9e9cb3",
+       "text": "MaRDMO large hardware 4 (large synthetic hardware 4 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c6e1c4e0-3dfe-5f4a-95e6-60303a3ba4ee",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 25",
+    "Description": "large synthetic process step 25 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:cc3db2d0-6df6-5fb0-ace0-4f6ef2af09ca",
+      "text": "MaRDMO large data set 25 (large synthetic data set 25 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:8d06d40f-f7f4-5070-bb7b-1994aa36526f",
+      "text": "MaRDMO large data set 1 (large synthetic data set 1 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "experimental": [
+     {
+      "Method": [
+       {
+        "id": "mardi:Q7278483",
+        "text": "method of exhaustion (primitive way of calculating area) [mardi]"
+       }
+      ],
+      "Method-Documentation": [
+       {
+        "option": "url",
+        "text": "https://www.mardi4nfdi.de/large/method/25"
+       }
+      ],
+      "Instrument": {
+       "id": "wikidata:Q196538",
+       "text": "microscope (instrument used to see objects that are too small for the naked eye) [wikidata]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:3f4a364b-a77d-5173-94a3-cd9931cdcee3",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 26",
+    "Description": "large synthetic process step 26 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:8d06d40f-f7f4-5070-bb7b-1994aa36526f",
+      "text": "MaRDMO large data set 1 (large synthetic data set 1 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:cdae3444-4091-59ff-ae7c-91fd88efa316",
+      "text": "MaRDMO large data set 2 (large synthetic data set 2 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:50f86639-13c6-56db-98cb-c0a72675fafa",
+        "text": "MaRDMO large algorithm 6 (large synthetic algorithm 6 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-6"
+      ],
+      "Software": {
+       "id": "user:2419a317-9284-5b12-b9c1-80bdbee47b35",
+       "text": "MaRDMO large software 6 (large synthetic software 6 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-6"
+       }
+      ],
+      "Hardware": {
+       "id": "user:6f67dd88-4b3b-51c2-a311-615afee4fec3",
+       "text": "MaRDMO large hardware 6 (large synthetic hardware 6 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e199ab5b-7c2a-55a5-90a9-2bf1984059ee",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 27",
+    "Description": "large synthetic process step 27 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:cdae3444-4091-59ff-ae7c-91fd88efa316",
+      "text": "MaRDMO large data set 2 (large synthetic data set 2 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:ef510525-7906-53cf-82fc-1e7d255a2a28",
+      "text": "MaRDMO large data set 3 (large synthetic data set 3 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:472f1d97-5e57-57fa-9bbc-d2723e7de1f8",
+        "text": "MaRDMO large algorithm 7 (large synthetic algorithm 7 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-7"
+      ],
+      "Software": {
+       "id": "user:b21a0626-8807-58be-9041-896fc388c842",
+       "text": "MaRDMO large software 7 (large synthetic software 7 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-7"
+       }
+      ],
+      "Hardware": {
+       "id": "user:c0a29a39-4b17-5cfa-8e2e-dfbc1d397737",
+       "text": "MaRDMO large hardware 7 (large synthetic hardware 7 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4a760b12-e3d1-53f7-b746-54b5b74a45a0",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 28",
+    "Description": "large synthetic process step 28 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:ef510525-7906-53cf-82fc-1e7d255a2a28",
+      "text": "MaRDMO large data set 3 (large synthetic data set 3 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:f57a3163-d22b-5080-b16d-cd16c8bd47cc",
+      "text": "MaRDMO large data set 4 (large synthetic data set 4 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:52ee3f6b-6c00-5c5a-bf47-fddebd7944f3",
+        "text": "MaRDMO large algorithm 8 (large synthetic algorithm 8 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-8"
+      ],
+      "Software": {
+       "id": "user:43b49e91-6717-5d88-ac73-0d9483f49459",
+       "text": "MaRDMO large software 8 (large synthetic software 8 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-8"
+       }
+      ],
+      "Hardware": {
+       "id": "user:b02321fe-e037-5ac2-b013-2d5fce24e706",
+       "text": "MaRDMO large hardware 8 (large synthetic hardware 8 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9217a7a5-3ccc-5bc9-acc3-9118c9542969",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 29",
+    "Description": "large synthetic process step 29 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:f57a3163-d22b-5080-b16d-cd16c8bd47cc",
+      "text": "MaRDMO large data set 4 (large synthetic data set 4 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:70e635e3-429a-5992-8064-40acd08a9bd6",
+      "text": "MaRDMO large data set 5 (large synthetic data set 5 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:dad469a0-1a26-5d33-9486-1e45cc4e2536",
+        "text": "MaRDMO large algorithm 9 (large synthetic algorithm 9 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-9"
+      ],
+      "Software": {
+       "id": "user:9c2c2215-19db-5103-a175-2d039279372b",
+       "text": "MaRDMO large software 9 (large synthetic software 9 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-9"
+       }
+      ],
+      "Hardware": {
+       "id": "user:fcdeb81e-db48-5953-9583-77c1cf866efc",
+       "text": "MaRDMO large hardware 9 (large synthetic hardware 9 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:705338e6-4e1e-5a12-a477-7bdfc1faaba7",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 30",
+    "Description": "large synthetic process step 30 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:70e635e3-429a-5992-8064-40acd08a9bd6",
+      "text": "MaRDMO large data set 5 (large synthetic data set 5 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:c213759d-ac8f-54d8-b1ed-d3a6d3966876",
+      "text": "MaRDMO large data set 6 (large synthetic data set 6 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "experimental": [
+     {
+      "Method": [
+       {
+        "id": "mardi:Q7278483",
+        "text": "method of exhaustion (primitive way of calculating area) [mardi]"
+       }
+      ],
+      "Method-Documentation": [
+       {
+        "option": "url",
+        "text": "https://www.mardi4nfdi.de/large/method/30"
+       }
+      ],
+      "Instrument": {
+       "id": "wikidata:Q196538",
+       "text": "microscope (instrument used to see objects that are too small for the naked eye) [wikidata]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:eaae11b9-055d-5ec4-a699-a5ef4c1e2498",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 31",
+    "Description": "large synthetic process step 31 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:c213759d-ac8f-54d8-b1ed-d3a6d3966876",
+      "text": "MaRDMO large data set 6 (large synthetic data set 6 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:166b39fe-12f6-5578-a3b0-d83c215d7cb4",
+      "text": "MaRDMO large data set 7 (large synthetic data set 7 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:383b2ba7-6af3-55ad-8eb0-8bbd7d602186",
+        "text": "MaRDMO large algorithm 1 (large synthetic algorithm 1 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-1"
+      ],
+      "Software": {
+       "id": "user:0c49a9ea-8682-5587-bb98-f35ad3fb2e26",
+       "text": "MaRDMO large software 1 (large synthetic software 1 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-1"
+       }
+      ],
+      "Hardware": {
+       "id": "user:ff17eb5e-5195-510b-9eb6-f38d37048bf7",
+       "text": "MaRDMO large hardware 1 (large synthetic hardware 1 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c9afba43-0511-5249-92e6-0dd4fb27c4d4",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 32",
+    "Description": "large synthetic process step 32 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:166b39fe-12f6-5578-a3b0-d83c215d7cb4",
+      "text": "MaRDMO large data set 7 (large synthetic data set 7 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:abac7816-f088-5be1-b5f4-c01538fef9cb",
+      "text": "MaRDMO large data set 8 (large synthetic data set 8 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:f12800bd-1e7b-5262-9dae-edcbc40a6304",
+        "text": "MaRDMO large algorithm 2 (large synthetic algorithm 2 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-2"
+      ],
+      "Software": {
+       "id": "user:59847add-7be3-56ba-9000-0cc7ab0a5c7d",
+       "text": "MaRDMO large software 2 (large synthetic software 2 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-2"
+       }
+      ],
+      "Hardware": {
+       "id": "user:c57846eb-2868-557a-a37d-c35f3681bfe3",
+       "text": "MaRDMO large hardware 2 (large synthetic hardware 2 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e5321004-9fda-5b60-a89d-cc0922599e79",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 33",
+    "Description": "large synthetic process step 33 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:abac7816-f088-5be1-b5f4-c01538fef9cb",
+      "text": "MaRDMO large data set 8 (large synthetic data set 8 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:8462f3a7-8058-548e-80bf-b0ab559813ea",
+      "text": "MaRDMO large data set 9 (large synthetic data set 9 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:97ced81b-2c7f-596e-abdf-a9cf30d07515",
+        "text": "MaRDMO large algorithm 3 (large synthetic algorithm 3 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-3"
+      ],
+      "Software": {
+       "id": "user:66b6a852-14f5-5496-a5d4-5638f42ecf40",
+       "text": "MaRDMO large software 3 (large synthetic software 3 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-3"
+       }
+      ],
+      "Hardware": {
+       "id": "user:2ad8dad6-bb9f-5804-8931-c2df09604258",
+       "text": "MaRDMO large hardware 3 (large synthetic hardware 3 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:48248b29-ee3b-5fed-bcb6-e3a4bb13db7f",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 34",
+    "Description": "large synthetic process step 34 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:8462f3a7-8058-548e-80bf-b0ab559813ea",
+      "text": "MaRDMO large data set 9 (large synthetic data set 9 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:6dc1e4c9-bfd6-57b2-8a77-fe4eb9958756",
+      "text": "MaRDMO large data set 10 (large synthetic data set 10 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:8bfca0e9-66c3-5daf-aefd-81affbc0d800",
+        "text": "MaRDMO large algorithm 4 (large synthetic algorithm 4 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-4"
+      ],
+      "Software": {
+       "id": "user:e39c7163-750a-5050-b10d-2fdb2033fd7b",
+       "text": "MaRDMO large software 4 (large synthetic software 4 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-4"
+       }
+      ],
+      "Hardware": {
+       "id": "user:3a3f856f-10e4-54d0-8c3a-1173de9e9cb3",
+       "text": "MaRDMO large hardware 4 (large synthetic hardware 4 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ca52c7b9-1fb7-5919-b3c0-0472f0624ed0",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 35",
+    "Description": "large synthetic process step 35 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:6dc1e4c9-bfd6-57b2-8a77-fe4eb9958756",
+      "text": "MaRDMO large data set 10 (large synthetic data set 10 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:27bcbc01-cd10-5283-8093-29147d1103cd",
+      "text": "MaRDMO large data set 11 (large synthetic data set 11 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "experimental": [
+     {
+      "Method": [
+       {
+        "id": "mardi:Q7278483",
+        "text": "method of exhaustion (primitive way of calculating area) [mardi]"
+       }
+      ],
+      "Method-Documentation": [
+       {
+        "option": "url",
+        "text": "https://www.mardi4nfdi.de/large/method/35"
+       }
+      ],
+      "Instrument": {
+       "id": "wikidata:Q196538",
+       "text": "microscope (instrument used to see objects that are too small for the naked eye) [wikidata]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:3ae8c7a8-61ad-5334-a81f-25af506729c1",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 36",
+    "Description": "large synthetic process step 36 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:27bcbc01-cd10-5283-8093-29147d1103cd",
+      "text": "MaRDMO large data set 11 (large synthetic data set 11 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:bfcb4af8-baed-545c-9c73-091d6065b811",
+      "text": "MaRDMO large data set 12 (large synthetic data set 12 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:50f86639-13c6-56db-98cb-c0a72675fafa",
+        "text": "MaRDMO large algorithm 6 (large synthetic algorithm 6 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-6"
+      ],
+      "Software": {
+       "id": "user:2419a317-9284-5b12-b9c1-80bdbee47b35",
+       "text": "MaRDMO large software 6 (large synthetic software 6 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-6"
+       }
+      ],
+      "Hardware": {
+       "id": "user:6f67dd88-4b3b-51c2-a311-615afee4fec3",
+       "text": "MaRDMO large hardware 6 (large synthetic hardware 6 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:bd165ba9-5211-51b0-ab53-1ee6d1baf391",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 37",
+    "Description": "large synthetic process step 37 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:bfcb4af8-baed-545c-9c73-091d6065b811",
+      "text": "MaRDMO large data set 12 (large synthetic data set 12 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:99078fba-1e05-5501-95af-fe8fc7c6eaad",
+      "text": "MaRDMO large data set 13 (large synthetic data set 13 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:472f1d97-5e57-57fa-9bbc-d2723e7de1f8",
+        "text": "MaRDMO large algorithm 7 (large synthetic algorithm 7 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-7"
+      ],
+      "Software": {
+       "id": "user:b21a0626-8807-58be-9041-896fc388c842",
+       "text": "MaRDMO large software 7 (large synthetic software 7 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-7"
+       }
+      ],
+      "Hardware": {
+       "id": "user:c0a29a39-4b17-5cfa-8e2e-dfbc1d397737",
+       "text": "MaRDMO large hardware 7 (large synthetic hardware 7 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:133c6561-2c94-5ed0-bc7d-cadb6864a0cd",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 38",
+    "Description": "large synthetic process step 38 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:99078fba-1e05-5501-95af-fe8fc7c6eaad",
+      "text": "MaRDMO large data set 13 (large synthetic data set 13 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:084540a3-c1ab-5f95-9096-05f658b9afa5",
+      "text": "MaRDMO large data set 14 (large synthetic data set 14 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:52ee3f6b-6c00-5c5a-bf47-fddebd7944f3",
+        "text": "MaRDMO large algorithm 8 (large synthetic algorithm 8 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-8"
+      ],
+      "Software": {
+       "id": "user:43b49e91-6717-5d88-ac73-0d9483f49459",
+       "text": "MaRDMO large software 8 (large synthetic software 8 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-8"
+       }
+      ],
+      "Hardware": {
+       "id": "user:b02321fe-e037-5ac2-b013-2d5fce24e706",
+       "text": "MaRDMO large hardware 8 (large synthetic hardware 8 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:efc3ba51-3b77-592a-a042-2d4665e01cd5",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 39",
+    "Description": "large synthetic process step 39 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:084540a3-c1ab-5f95-9096-05f658b9afa5",
+      "text": "MaRDMO large data set 14 (large synthetic data set 14 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:c98e4c31-9a05-5d7c-adc4-83ded7c036eb",
+      "text": "MaRDMO large data set 15 (large synthetic data set 15 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:dad469a0-1a26-5d33-9486-1e45cc4e2536",
+        "text": "MaRDMO large algorithm 9 (large synthetic algorithm 9 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-9"
+      ],
+      "Software": {
+       "id": "user:9c2c2215-19db-5103-a175-2d039279372b",
+       "text": "MaRDMO large software 9 (large synthetic software 9 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-9"
+       }
+      ],
+      "Hardware": {
+       "id": "user:fcdeb81e-db48-5953-9583-77c1cf866efc",
+       "text": "MaRDMO large hardware 9 (large synthetic hardware 9 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:633e86d2-4dcc-5e4b-a6ef-8077d9076867",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 40",
+    "Description": "large synthetic process step 40 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:c98e4c31-9a05-5d7c-adc4-83ded7c036eb",
+      "text": "MaRDMO large data set 15 (large synthetic data set 15 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:98bc5156-5eb4-55ab-919c-226664ee02a3",
+      "text": "MaRDMO large data set 16 (large synthetic data set 16 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "experimental": [
+     {
+      "Method": [
+       {
+        "id": "mardi:Q7278483",
+        "text": "method of exhaustion (primitive way of calculating area) [mardi]"
+       }
+      ],
+      "Method-Documentation": [
+       {
+        "option": "url",
+        "text": "https://www.mardi4nfdi.de/large/method/40"
+       }
+      ],
+      "Instrument": {
+       "id": "wikidata:Q196538",
+       "text": "microscope (instrument used to see objects that are too small for the naked eye) [wikidata]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:55d51e25-fb2b-57cd-bd03-aa711f582fa7",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 41",
+    "Description": "large synthetic process step 41 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:98bc5156-5eb4-55ab-919c-226664ee02a3",
+      "text": "MaRDMO large data set 16 (large synthetic data set 16 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:3afdb294-f679-5f52-b204-3c5e2d5e08f4",
+      "text": "MaRDMO large data set 17 (large synthetic data set 17 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:383b2ba7-6af3-55ad-8eb0-8bbd7d602186",
+        "text": "MaRDMO large algorithm 1 (large synthetic algorithm 1 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-1"
+      ],
+      "Software": {
+       "id": "user:0c49a9ea-8682-5587-bb98-f35ad3fb2e26",
+       "text": "MaRDMO large software 1 (large synthetic software 1 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-1"
+       }
+      ],
+      "Hardware": {
+       "id": "user:ff17eb5e-5195-510b-9eb6-f38d37048bf7",
+       "text": "MaRDMO large hardware 1 (large synthetic hardware 1 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:48abc583-c143-508d-9dcb-609739034cae",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 42",
+    "Description": "large synthetic process step 42 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:3afdb294-f679-5f52-b204-3c5e2d5e08f4",
+      "text": "MaRDMO large data set 17 (large synthetic data set 17 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:64865e80-aabb-53a4-89e6-9ef69d0d07af",
+      "text": "MaRDMO large data set 18 (large synthetic data set 18 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:f12800bd-1e7b-5262-9dae-edcbc40a6304",
+        "text": "MaRDMO large algorithm 2 (large synthetic algorithm 2 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-2"
+      ],
+      "Software": {
+       "id": "user:59847add-7be3-56ba-9000-0cc7ab0a5c7d",
+       "text": "MaRDMO large software 2 (large synthetic software 2 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-2"
+       }
+      ],
+      "Hardware": {
+       "id": "user:c57846eb-2868-557a-a37d-c35f3681bfe3",
+       "text": "MaRDMO large hardware 2 (large synthetic hardware 2 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:05ec5ae2-631d-551b-b3ec-a7e630b98d18",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 43",
+    "Description": "large synthetic process step 43 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:64865e80-aabb-53a4-89e6-9ef69d0d07af",
+      "text": "MaRDMO large data set 18 (large synthetic data set 18 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:08eaca8c-0552-59de-90db-7f0622c60c60",
+      "text": "MaRDMO large data set 19 (large synthetic data set 19 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:97ced81b-2c7f-596e-abdf-a9cf30d07515",
+        "text": "MaRDMO large algorithm 3 (large synthetic algorithm 3 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-3"
+      ],
+      "Software": {
+       "id": "user:66b6a852-14f5-5496-a5d4-5638f42ecf40",
+       "text": "MaRDMO large software 3 (large synthetic software 3 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-3"
+       }
+      ],
+      "Hardware": {
+       "id": "user:2ad8dad6-bb9f-5804-8931-c2df09604258",
+       "text": "MaRDMO large hardware 3 (large synthetic hardware 3 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a94bf660-48d2-5deb-8ec4-c37b733584ec",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 44",
+    "Description": "large synthetic process step 44 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:08eaca8c-0552-59de-90db-7f0622c60c60",
+      "text": "MaRDMO large data set 19 (large synthetic data set 19 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:e87e1ecc-a2d6-531c-9056-4579e1a42ae4",
+      "text": "MaRDMO large data set 20 (large synthetic data set 20 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:8bfca0e9-66c3-5daf-aefd-81affbc0d800",
+        "text": "MaRDMO large algorithm 4 (large synthetic algorithm 4 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-4"
+      ],
+      "Software": {
+       "id": "user:e39c7163-750a-5050-b10d-2fdb2033fd7b",
+       "text": "MaRDMO large software 4 (large synthetic software 4 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-4"
+       }
+      ],
+      "Hardware": {
+       "id": "user:3a3f856f-10e4-54d0-8c3a-1173de9e9cb3",
+       "text": "MaRDMO large hardware 4 (large synthetic hardware 4 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f0df9c2f-73c6-52d3-a0ba-050dc29b9fd6",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 45",
+    "Description": "large synthetic process step 45 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:e87e1ecc-a2d6-531c-9056-4579e1a42ae4",
+      "text": "MaRDMO large data set 20 (large synthetic data set 20 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:6c049abe-e0bf-5519-be97-1165c31de920",
+      "text": "MaRDMO large data set 21 (large synthetic data set 21 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "experimental": [
+     {
+      "Method": [
+       {
+        "id": "mardi:Q7278483",
+        "text": "method of exhaustion (primitive way of calculating area) [mardi]"
+       }
+      ],
+      "Method-Documentation": [
+       {
+        "option": "url",
+        "text": "https://www.mardi4nfdi.de/large/method/45"
+       }
+      ],
+      "Instrument": {
+       "id": "wikidata:Q196538",
+       "text": "microscope (instrument used to see objects that are too small for the naked eye) [wikidata]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:19a00d60-58ae-5ce1-b22e-bca11c94d3fb",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 46",
+    "Description": "large synthetic process step 46 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:6c049abe-e0bf-5519-be97-1165c31de920",
+      "text": "MaRDMO large data set 21 (large synthetic data set 21 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:b88e25ad-3960-5ba7-bc78-ff6ba71ae0e3",
+      "text": "MaRDMO large data set 22 (large synthetic data set 22 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:50f86639-13c6-56db-98cb-c0a72675fafa",
+        "text": "MaRDMO large algorithm 6 (large synthetic algorithm 6 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-6"
+      ],
+      "Software": {
+       "id": "user:2419a317-9284-5b12-b9c1-80bdbee47b35",
+       "text": "MaRDMO large software 6 (large synthetic software 6 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-6"
+       }
+      ],
+      "Hardware": {
+       "id": "user:6f67dd88-4b3b-51c2-a311-615afee4fec3",
+       "text": "MaRDMO large hardware 6 (large synthetic hardware 6 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:305a85d1-5f18-55c3-86c2-7069ba775af0",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 47",
+    "Description": "large synthetic process step 47 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:b88e25ad-3960-5ba7-bc78-ff6ba71ae0e3",
+      "text": "MaRDMO large data set 22 (large synthetic data set 22 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:b3f954f7-1931-534b-bc0e-65dfd5b1ad0b",
+      "text": "MaRDMO large data set 23 (large synthetic data set 23 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:472f1d97-5e57-57fa-9bbc-d2723e7de1f8",
+        "text": "MaRDMO large algorithm 7 (large synthetic algorithm 7 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-7"
+      ],
+      "Software": {
+       "id": "user:b21a0626-8807-58be-9041-896fc388c842",
+       "text": "MaRDMO large software 7 (large synthetic software 7 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-7"
+       }
+      ],
+      "Hardware": {
+       "id": "user:c0a29a39-4b17-5cfa-8e2e-dfbc1d397737",
+       "text": "MaRDMO large hardware 7 (large synthetic hardware 7 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:de234cd8-d707-50b4-80ff-290b5a62d095",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 48",
+    "Description": "large synthetic process step 48 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:b3f954f7-1931-534b-bc0e-65dfd5b1ad0b",
+      "text": "MaRDMO large data set 23 (large synthetic data set 23 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:ace12643-79de-5cbf-99a5-e02a0257c6a0",
+      "text": "MaRDMO large data set 24 (large synthetic data set 24 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:52ee3f6b-6c00-5c5a-bf47-fddebd7944f3",
+        "text": "MaRDMO large algorithm 8 (large synthetic algorithm 8 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-8"
+      ],
+      "Software": {
+       "id": "user:43b49e91-6717-5d88-ac73-0d9483f49459",
+       "text": "MaRDMO large software 8 (large synthetic software 8 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-8"
+       }
+      ],
+      "Hardware": {
+       "id": "user:b02321fe-e037-5ac2-b013-2d5fce24e706",
+       "text": "MaRDMO large hardware 8 (large synthetic hardware 8 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4a1e9192-8d5e-5194-8476-8c9c4391143f",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 49",
+    "Description": "large synthetic process step 49 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:ace12643-79de-5cbf-99a5-e02a0257c6a0",
+      "text": "MaRDMO large data set 24 (large synthetic data set 24 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:cc3db2d0-6df6-5fb0-ace0-4f6ef2af09ca",
+      "text": "MaRDMO large data set 25 (large synthetic data set 25 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "computational": [
+     {
+      "Algorithm": [
+       {
+        "id": "user:dad469a0-1a26-5d33-9486-1e45cc4e2536",
+        "text": "MaRDMO large algorithm 9 (large synthetic algorithm 9 of the MaRDMO tests) [project]"
+       }
+      ],
+      "Algorithm-Parameter": [
+       "tolerance 1e-9"
+      ],
+      "Software": {
+       "id": "user:9c2c2215-19db-5103-a175-2d039279372b",
+       "text": "MaRDMO large software 9 (large synthetic software 9 of the MaRDMO tests) [project]"
+      },
+      "Software-Documentation": [
+       {
+        "option": "url",
+        "text": "https://github.com/MaRDI4NFDI/large-9"
+       }
+      ],
+      "Hardware": {
+       "id": "user:fcdeb81e-db48-5953-9583-77c1cf866efc",
+       "text": "MaRDMO large hardware 9 (large synthetic hardware 9 of the MaRDMO tests) [project]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:8baca448-4a8d-5884-9bda-c497e4352ce9",
+   "section": "Process Step",
+   "answers": {
+    "Name": "MaRDMO large process step 50",
+    "Description": "large synthetic process step 50 of the MaRDMO tests",
+    "Input": [
+     {
+      "id": "user:cc3db2d0-6df6-5fb0-ace0-4f6ef2af09ca",
+      "text": "MaRDMO large data set 25 (large synthetic data set 25 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Output": [
+     {
+      "id": "user:8d06d40f-f7f4-5070-bb7b-1994aa36526f",
+      "text": "MaRDMO large data set 1 (large synthetic data set 1 of the MaRDMO tests) [project]"
+     }
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "experimental": [
+     {
+      "Method": [
+       {
+        "id": "mardi:Q7278483",
+        "text": "method of exhaustion (primitive way of calculating area) [mardi]"
+       }
+      ],
+      "Method-Documentation": [
+       {
+        "option": "url",
+        "text": "https://www.mardi4nfdi.de/large/method/50"
+       }
+      ],
+      "Instrument": {
+       "id": "wikidata:Q196538",
+       "text": "microscope (instrument used to see objects that are too small for the naked eye) [wikidata]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:383b2ba7-6af3-55ad-8eb0-8bbd7d602186",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 1",
+    "Description": "large synthetic algorithm 1 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "mardi:Q6825656",
+      "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:0c49a9ea-8682-5587-bb98-f35ad3fb2e26",
+      "text": "MaRDMO large software 1 (large synthetic software 1 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f12800bd-1e7b-5262-9dae-edcbc40a6304",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 2",
+    "Description": "large synthetic algorithm 2 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "mardi:Q6825656",
+      "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:59847add-7be3-56ba-9000-0cc7ab0a5c7d",
+      "text": "MaRDMO large software 2 (large synthetic software 2 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:97ced81b-2c7f-596e-abdf-a9cf30d07515",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 3",
+    "Description": "large synthetic algorithm 3 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "mardi:Q6825656",
+      "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:66b6a852-14f5-5496-a5d4-5638f42ecf40",
+      "text": "MaRDMO large software 3 (large synthetic software 3 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:8bfca0e9-66c3-5daf-aefd-81affbc0d800",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 4",
+    "Description": "large synthetic algorithm 4 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "mardi:Q6825656",
+      "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:e39c7163-750a-5050-b10d-2fdb2033fd7b",
+      "text": "MaRDMO large software 4 (large synthetic software 4 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1620c614-7e32-5251-bec7-9b7a1cbf5c29",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 5",
+    "Description": "large synthetic algorithm 5 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "mardi:Q6825656",
+      "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:e9091da6-9c49-5404-8cc5-ed12d14adef5",
+      "text": "MaRDMO large software 5 (large synthetic software 5 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:50f86639-13c6-56db-98cb-c0a72675fafa",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 6",
+    "Description": "large synthetic algorithm 6 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "mardi:Q6825656",
+      "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:2419a317-9284-5b12-b9c1-80bdbee47b35",
+      "text": "MaRDMO large software 6 (large synthetic software 6 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:472f1d97-5e57-57fa-9bbc-d2723e7de1f8",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 7",
+    "Description": "large synthetic algorithm 7 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "mardi:Q6825656",
+      "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:b21a0626-8807-58be-9041-896fc388c842",
+      "text": "MaRDMO large software 7 (large synthetic software 7 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:52ee3f6b-6c00-5c5a-bf47-fddebd7944f3",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 8",
+    "Description": "large synthetic algorithm 8 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "mardi:Q6825656",
+      "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:43b49e91-6717-5d88-ac73-0d9483f49459",
+      "text": "MaRDMO large software 8 (large synthetic software 8 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:dad469a0-1a26-5d33-9486-1e45cc4e2536",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 9",
+    "Description": "large synthetic algorithm 9 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "mardi:Q6825656",
+      "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:9c2c2215-19db-5103-a175-2d039279372b",
+      "text": "MaRDMO large software 9 (large synthetic software 9 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a723dcd6-39f2-5c17-911b-e71f7cb4bb28",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 10",
+    "Description": "large synthetic algorithm 10 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "mardi:Q6825656",
+      "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:f287d99b-f606-5d4d-84fb-3f57f134941b",
+      "text": "MaRDMO large software 10 (large synthetic software 10 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q1591199",
+   "section": "Publication",
+   "answers": {
+    "Name": "Numerical linear algebra algorithms and software",
+    "Description": "scientific article; zbMATH DE number 1546560",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1016/S0377-0427(00)00400-3"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-hardware-or-software": [
+     {
+      "P2BS": "documents",
+      "HSRelatant": [
+       {
+        "id": "mardi:Q6825400",
+        "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825571",
+        "text": "ScaLAPACK - Scalable Linear Algebra PACKage (No Description Provided!) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q3835990",
+   "section": "Publication",
+   "answers": {
+    "Name": "LAPACK Users' Guide",
+    "Description": "scientific article; zbMATH DE number 1372110",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1137/1.9780898719604"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-hardware-or-software": [
+     {
+      "P2BS": "documents",
+      "HSRelatant": [
+       {
+        "id": "mardi:Q6825373",
+        "text": "SUITESPARSE: A Suite Of Sparse Matrix Software (No Description Provided!) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825400",
+        "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
