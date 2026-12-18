@@ -186,9 +186,10 @@ def _path(uri):
 
 
 def _all_options():
-    '''``{path: option URI}`` of every option of MaRDMO, by URI: the same order on every database.'''
-    return {_path(uri): uri for uri in Option.objects.filter(uri__startswith=f'{BASE_URI}options/')
-            .order_by('uri').values_list('uri', flat=True)}
+    '''``{path: option URI}`` of every option of MaRDMO, sorted by URI in Python: the databases sort by
+    their own collation, which puts ``/`` and ``_`` in different orders.'''
+    return {_path(uri): uri for uri in sorted(Option.objects.filter(uri__startswith=f'{BASE_URI}options/')
+                                              .values_list('uri', flat=True))}
 
 
 def _foreign_relations(name):
