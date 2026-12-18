@@ -1,6 +1,7 @@
 {
  "format": "mardmo-documentation/1",
  "catalog": "mardmo-model-basics-catalog",
+ "questionnaire": "2.5",
  "items": [
   {
    "id": "user:00000000-0000-5000-8000-000000000021",

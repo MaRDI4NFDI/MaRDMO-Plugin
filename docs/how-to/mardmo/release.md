@@ -102,7 +102,9 @@ series belong together, and the tests show it.
 | A bug fix of MaRDMO that needs no questionnaire change | — | patch (0.8.1); works with every 2.5.x |
 
 **Where the pair is written:** `[tool.mardmo] questionnaire` in `pyproject.toml`
-(the questionnaire series of this MaRDMO series) is the source; the README says
+(the questionnaire series of this MaRDMO series) is the source; `QUESTIONNAIRE`
+in `MaRDMO/__init__.py` repeats it for the documents of the exchange format (a
+static test compares them); the README says
 `MaRDMO 0.8.x works with MaRDMO-Questionnaire 2.5.x` (a static test compares it
 with `pyproject.toml`, the release with the version); the questionnaire's
 `ci/series.json` and README say the same from its side; the release notes of

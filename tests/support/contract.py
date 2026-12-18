@@ -59,6 +59,14 @@ def changes(old, new):
     for field in ('format', 'catalog'):
         if old['properties'][field] != new['properties'][field]:
             breaking.append(f'{field}: {old["properties"][field]} -> {new["properties"][field]}')
+    top = {'format', 'catalog', 'items'}
+    was, now = set(old['properties']) - top, set(new['properties']) - top
+    breaking += [f'document: {key} removed' for key in sorted(was - now)]
+    additive += [f'document: {key} added' for key in sorted(now - was)]
+    breaking += [f'document: {key} changed' for key in sorted(was & now)
+                 if _shape(old['properties'][key]) != _shape(new['properties'][key])]
+    if set(new.get('required', ())) - set(old.get('required', ())):
+        breaking.append(f'document: now required {sorted(set(new["required"]) - set(old.get("required", ())))}')
     before, after = _sections(old), _sections(new)
     breaking += [f'section {title} removed' for title in sorted(before.keys() - after.keys())]
     additive += [f'section {title} added' for title in sorted(after.keys() - before.keys())]

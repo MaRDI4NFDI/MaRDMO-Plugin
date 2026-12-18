@@ -10,6 +10,11 @@
   "catalog": {
    "const": "mardmo-model-catalog"
   },
+  "questionnaire": {
+   "description": "The release series of the MaRDMO-Questionnaire the document was written for (\"2.5\"); optional",
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+$"
+  },
   "items": {
    "type": "array",
    "items": {

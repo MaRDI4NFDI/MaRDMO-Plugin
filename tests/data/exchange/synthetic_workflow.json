@@ -1,6 +1,7 @@
 {
  "format": "mardmo-documentation/1",
  "catalog": "mardmo-interdisciplinary-workflow-catalog",
+ "questionnaire": "2.5",
  "items": [
   {
    "id": "user:d305b049-8ede-5c94-a6f8-390df898cd68",

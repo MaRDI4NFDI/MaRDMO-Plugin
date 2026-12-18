@@ -18,7 +18,10 @@ from rdmo.questions.models import Catalog
 from MaRDMO.core.catalogs import catalog_of
 from MaRDMO.core.constants import BASE_URI
 from MaRDMO.core.ids import is_user_id
-from MaRDMO.exchange.document import FORMAT, DocumentError, check_document, read_document, write_document
+from MaRDMO import QUESTIONNAIRE
+from MaRDMO.exchange.document import (
+    FORMAT, VERSION, DocumentError, check_document, read_document, version_hint, write_document,
+)
 from MaRDMO.exchange.layout import layout
 from MaRDMO.exchange.schema import json_schema
 from tests.db.test_export import DOCUMENTATIONS, compare, export, imported
@@ -134,6 +137,22 @@ def test_what_keeps_a_document_from_being_written(project):
     with pytest.raises(DocumentError):
         write_document(documentation, document)
     assert not documentation.values.exists()
+
+
+def test_a_document_says_its_questionnaire_series_and_another_one_is_a_hint(project):
+    '''Read: the series of this MaRDMO; written: any series, a hint only where it differs (#358).'''
+    documentation = project('mardmo-model-catalog')
+    document = handwritten()
+    assert version_hint(document) is None
+    assert version_hint({**document, VERSION: QUESTIONNAIRE}) is None
+    older = {**document, VERSION: '1.9'}
+    assert version_hint(older).startswith('The document was written for MaRDMO-Questionnaire 1.9.x')
+    jsonschema.validate(older, json_schema(documentation.catalog))
+    assert check_document(older, documentation.catalog) == []
+    write_document(documentation, older)
+    assert read_document(documentation)[VERSION] == QUESTIONNAIRE
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate({**document, VERSION: 'two'}, json_schema(documentation.catalog))
 
 
 def test_a_document_is_written_only_into_an_empty_project_of_its_catalog(project):

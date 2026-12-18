@@ -106,6 +106,12 @@ def questionnaire_series():
     return match.group(1)
 
 
+def test_mardmo_knows_its_questionnaire_series():
+    '''MaRDMO.QUESTIONNAIRE, written into every document of the exchange format, is the series of pyproject.toml (#358).'''
+    import MaRDMO
+    assert MaRDMO.QUESTIONNAIRE == questionnaire_series()
+
+
 def test_the_readme_names_the_questionnaire_series():
     """The series of MaRDMO and of the questionnaire that work together (#294).
 
