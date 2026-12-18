@@ -1,6 +1,7 @@
 {
  "format": "mardmo-documentation/1",
  "catalog": "mardmo-model-catalog",
+ "questionnaire": "2.5",
  "items": [
   {
    "id": "wikidata:Q112309116",

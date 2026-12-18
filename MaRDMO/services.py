@@ -36,7 +36,7 @@ from .core.ids import NOT_FOUND, is_portal_item, new_publication, publication_id
 from .core.searches import PROVIDERS
 from .core.values import extract_parts
 from .exchange.document import (
-    ANSWERS, BLOCKS, FORMAT, ID, SECTION, DocumentError, check_document, read_document, write_document,
+    ANSWERS, BLOCKS, FORMAT, ID, SECTION, DocumentError, check_document, read_document, version_hint, write_document,
 )
 from .exchange.layout import layout
 from .exchange.schema import json_schema
@@ -315,7 +315,9 @@ def check(document, duplicates=True):
     export, ``[{'item', 'number', 'section', 'field', 'message'}]``: *item*
     is the item's ID in the document, *number* its place in ``items`` (from
     1), both ``None`` for a problem of the whole documentation.  ``hints``
-    is what portal items of the document could have, as ``problems``.
+    is what portal items of the document could have, as ``problems``, and
+    first, without item, whether the document was written for another
+    questionnaire series (:func:`~MaRDMO.exchange.document.version_hint`).
     ``duplicates`` are the items that are on the MaRDI Portal already,
     ``[{'item', 'number', 'rule', 'portal', 'action', 'reasons'}]``: *rule*
     is the same ``wikidata`` QID, the same ``doi``, the same ``label`` and
@@ -332,9 +334,10 @@ def check(document, duplicates=True):
         catalog = _catalog(document.get('catalog'))
     except ValueError as error:
         return _result(problems=[_plain(str(error))])
+    version = [_plain(hint) for hint in [version_hint(document)] if hint]
     problems = check_document(document, catalog)
     if problems:
-        return _result(problems=[_plain(problem) for problem in problems])
+        return _result(problems=[_plain(problem) for problem in problems], hints=version)
     # Items without ID get a name no other item has, so that their problems name them
     given = document.get('items', [])
     taken = {entry.get(ID) for entry in given}
@@ -352,7 +355,7 @@ def check(document, duplicates=True):
                             duplicates=report)
     return _result(
         problems=[_problem(problem, numbers) for problem in gate.problems],
-        hints=[_problem(problem, numbers) for problem in gate.hints],
+        hints=version + [_problem(problem, numbers) for problem in gate.hints],
         duplicates=[_duplicate(row, numbers) for row in (report.rows if report else [])],
         unreachable=str(gate.unreachable) if gate.unreachable else None,
     )

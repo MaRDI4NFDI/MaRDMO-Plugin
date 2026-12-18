@@ -22,6 +22,9 @@ layer uses only the layers below it (docs: Concepts, Architecture).
 
 __title__ = 'MaRDMO'
 __version__ = '0.8.1'
+QUESTIONNAIRE = '2.5'
+'''The release series of the MaRDMO-Questionnaire this MaRDMO works with: ``[tool.mardmo] questionnaire`` of
+pyproject.toml (a static test compares them), written into every document of the exchange format (#358).'''
 __author__ = 'Marco Reidelbach'
 __email__ = 'reidelbach@zib.de'
 __license__ = 'Apache-2.0'

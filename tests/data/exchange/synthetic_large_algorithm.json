@@ -1,6 +1,7 @@
 {
  "format": "mardmo-documentation/1",
  "catalog": "mardmo-algorithm-catalog",
+ "questionnaire": "2.5",
  "items": [
   {
    "id": "user:5faa6a6e-0b62-5802-8c45-c94351afe84d",

@@ -288,6 +288,18 @@ def test_a_documentation_without_problems(project, offline):
     assert services.check(document) == {'problems': [], 'hints': [], 'duplicates': [], 'unreachable': None}
 
 
+def test_another_questionnaire_series_is_the_first_hint(project, offline):
+    '''A document of another questionnaire series is checked as any other; the check says so first (#358).'''
+    document = {**services.read(imported(project, 'white_2006')), 'questionnaire': '1.9'}
+    result = services.check(document)
+    assert result['problems'] == [] and result['hints'][0]['item'] is None
+    assert result['hints'][0]['message'].startswith('The document was written for MaRDMO-Questionnaire 1.9.x')
+    broken = {**handwritten(), 'questionnaire': '1.9'}
+    broken['items'].append({'id': 'x', 'section': 'Algorithm'})
+    result = services.check(broken)
+    assert result['problems'] and 'MaRDMO-Questionnaire 1.9.x' in result['hints'][0]['message']
+
+
 def test_the_problems_name_their_item(project, offline):
     document = services.read(imported(project, 'white_2006'))
     number, formulation = next((number, entry) for number, entry in enumerate(document['items'], 1)

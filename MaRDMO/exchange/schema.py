@@ -8,7 +8,7 @@ references of a document point to its items says
 :func:`~MaRDMO.exchange.document.check_document`.
 '''
 from ..core.catalogs import catalog_of
-from .document import ANSWERS, BLOCKS, FORMAT, ID, SECTION, fields_of
+from .document import ANSWERS, BLOCKS, FORMAT, ID, SECTION, VERSION, fields_of
 from .layout import layout
 
 DIALECT = 'https://json-schema.org/draft/2020-12/schema'
@@ -90,6 +90,8 @@ def json_schema(catalog):
         'properties': {
             'format': {'const': FORMAT},
             'catalog': {'const': name},
+            VERSION: {'description': 'The release series of the MaRDMO-Questionnaire the document was written for '
+                                     '("2.5"); optional', 'type': 'string', 'pattern': r'^\d+\.\d+$'},
             'items': {'type': 'array', 'items': {'oneOf': [_item(section) for section in layout(catalog).values()]}},
         },
         'required': ['format', 'catalog', 'items'],

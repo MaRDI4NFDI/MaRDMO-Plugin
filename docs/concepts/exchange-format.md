@@ -22,12 +22,15 @@ The code is in `MaRDMO/exchange/`:
 {
   "format": "mardmo-documentation/1",
   "catalog": "mardmo-model-catalog",
+  "questionnaire": "2.5",
   "items": [ ... ]
 }
 ```
 
-`catalog` is the name of the RDMO catalog. A document holds the items of
-every section, publications included.
+`catalog` is the name of the RDMO catalog. `questionnaire` is the release
+series of the MaRDMO-Questionnaire the document was written for; it is
+optional. A document holds the items of every section, publications
+included.
 
 ## Items
 
@@ -148,6 +151,35 @@ Every documentation of `tests/data/projects` is read, written into an
 empty project and read again; both documents are the same, and they
 match the JSON Schema. The copy exports exactly as the documentation
 (`tests/db/test_exchange.py`).
+
+## Versions
+
+The format has a major version, the number in `format`
+(`mardmo-documentation/1`). Its keys are the titles of the catalog's
+questions, so the catalog decides what changes:
+
+- A new optional answer, block or section, or a new option, keeps the major
+  version: a document that was valid stays valid.
+- A key, section or option that is renamed or removed, or an answer whose
+  meaning or shape changes (one answer or a list, text or item), needs a new
+  major version, `mardmo-documentation/2`.
+- Such changes come only with a new series of the questionnaire, and with
+  it of MaRDMO ([Release](../how-to/mardmo/release.md)): a patch release of
+  the questionnaire changes no key. A document says the series it was
+  written for (`questionnaire`).
+- MaRDMO writes documents of the current major version. When there is a
+  second one, MaRDMO also reads the previous one, by an upgrade step that
+  comes with the new major version.
+
+A document of another questionnaire series is written and checked as any
+other; `MaRDMO.services.check` says so in its first hint. A key that the
+catalog no longer has is a problem of the check, as any unknown key.
+
+## Changelog
+
+| Version | MaRDMO | Change |
+|---|---|---|
+| `mardmo-documentation/1` | 0.9.0 | The format, its JSON Schemas per catalog and the contract (#319, #358). A catalog has only the publication relations of its own items. Documents say their questionnaire series (`questionnaire`, optional). |
 
 ## Contract
 

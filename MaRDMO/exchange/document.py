@@ -17,6 +17,7 @@ from rdmo.domain.models import Attribute
 from rdmo.options.models import Option
 from rdmo.projects.models import Value
 
+from .. import QUESTIONNAIRE
 from ..core.catalogs import catalog_of
 from ..core.ids import NEW_ITEM, is_item_id, is_user_id, item_text, new_publication, new_user_id
 from ..core.tabs import tab_name
@@ -24,6 +25,9 @@ from .layout import layout
 
 FORMAT = 'mardmo-documentation/1'
 '''The name and version of the format.'''
+
+VERSION = 'questionnaire'
+'''The key of the questionnaire series a document was written for (optional, #358).'''
 
 ID, SECTION, ANSWERS, BLOCKS = 'id', 'section', 'answers', 'blocks'
 
@@ -65,7 +69,7 @@ def read_document(project):
     for section in sections.values():
         pages = _pages(section, values)
         items.extend(_item(section, pages[index]) for index in sorted(pages))
-    return {'format': FORMAT, 'catalog': catalog_of(project.catalog).name, 'items': items}
+    return {'format': FORMAT, 'catalog': catalog_of(project.catalog).name, VERSION: QUESTIONNAIRE, 'items': items}
 
 
 def _pages(section, values):
@@ -175,6 +179,20 @@ def _walk(document, sections):
                 for key, entry in (row or {}).items():
                     if key in blocks.get(name, {}):
                         yield item, blocks[name][key], entry
+
+
+def version_hint(document):
+    '''A sentence if *document* was written for another questionnaire series than this MaRDMO's, else ``None``.
+
+    Not a problem: the keys of the catalog stay within a format version, and a
+    key the catalog no longer has is a problem of :func:`check_document`.  A
+    document without the series is not questioned.
+    '''
+    series = document.get(VERSION)
+    if series is None or series == QUESTIONNAIRE:
+        return None
+    return (f'The document was written for MaRDMO-Questionnaire {series}.x, this MaRDMO works with '
+            f'{QUESTIONNAIRE}.x: answers to questions that changed between them may be missing or differ.')
 
 
 def check_document(document, catalog):
