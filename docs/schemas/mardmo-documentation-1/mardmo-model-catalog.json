@@ -1,0 +1,1605 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://mardi4nfdi.github.io/MaRDMO-Plugin/schemas/mardmo-documentation-1/mardmo-model-catalog.json",
+ "title": "MaRDMO documentation (mardmo-model-catalog)",
+ "type": "object",
+ "properties": {
+  "format": {
+   "const": "mardmo-documentation/1"
+  },
+  "catalog": {
+   "const": "mardmo-model-catalog"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "description": "The ID of the item: mardi:Q…, wikidata:Q…, user:<uuid>, or a name of its own within the document",
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "section": {
+        "const": "Research Field"
+       },
+       "answers": {
+        "type": "object",
+        "properties": {
+         "Name": {
+          "description": "Name of the academic discipline",
+          "type": "string"
+         },
+         "Description": {
+          "description": "Short description of the academic discipline",
+          "type": "string"
+         },
+         "Alias": {
+          "description": "Alias of the academic discipline",
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "Long Description": {
+          "description": "Detailed description of the academic discipline",
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "blocks": {
+        "type": "object",
+        "properties": {
+         "field-to-field": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "IntraClassRelation": {
+             "description": "The academic discipline...",
+             "enum": [
+              "specialized-by",
+              "specializes",
+              "similar-to"
+             ]
+            },
+            "IntraClassElement": {
+             "description": "...another academic discipline.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            }
+           },
+           "additionalProperties": false
+          }
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "id",
+       "section"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "description": "The ID of the item: mardi:Q…, wikidata:Q…, user:<uuid>, or a name of its own within the document",
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "section": {
+        "const": "Research Problem"
+       },
+       "answers": {
+        "type": "object",
+        "properties": {
+         "Name": {
+          "description": "Name of the research problem",
+          "type": "string"
+         },
+         "Description": {
+          "description": "Short description of the research problem",
+          "type": "string"
+         },
+         "Alias": {
+          "description": "Alias of the research problem",
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "Long Description": {
+          "description": "Detailed description of the research problem",
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "RFRelatant": {
+          "description": "Academic disciplines that contain the research problem",
+          "type": "array",
+          "items": {
+           "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "string"
+              },
+              "text": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "id"
+             ],
+             "additionalProperties": false
+            }
+           ]
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "blocks": {
+        "type": "object",
+        "properties": {
+         "problem-to-problem": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "IntraClassRelation": {
+             "description": "The research problem...",
+             "enum": [
+              "specialized-by",
+              "specializes",
+              "similar-to"
+             ]
+            },
+            "IntraClassElement": {
+             "description": "...another research problem.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            }
+           },
+           "additionalProperties": false
+          }
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "id",
+       "section"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "description": "The ID of the item: mardi:Q…, wikidata:Q…, user:<uuid>, or a name of its own within the document",
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "section": {
+        "const": "Mathematical Model"
+       },
+       "answers": {
+        "type": "object",
+        "properties": {
+         "Name": {
+          "description": "Name of the mathematical model",
+          "type": "string"
+         },
+         "Description": {
+          "description": "Short description of the mathematical model",
+          "type": "string"
+         },
+         "Alias": {
+          "description": "Alias of the mathematical model",
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "Long Description": {
+          "description": "Detailed description of the mathematical model",
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "Properties": {
+          "description": "Properties of the mathematical model",
+          "type": "array",
+          "items": {
+           "enum": [
+            "is-deterministic",
+            "is-stochastic",
+            "is-dimensionless",
+            "is-dimensional",
+            "is-dynamic",
+            "is-static",
+            "is-linear",
+            "is-not-linear",
+            "is-space-continuous",
+            "is-space-discrete",
+            "is-time-continuous",
+            "is-time-discrete"
+           ]
+          }
+         },
+         "RPRelatant": {
+          "description": "Research problems modelled by the mathematical model",
+          "type": "array",
+          "items": {
+           "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "string"
+              },
+              "text": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "id"
+             ],
+             "additionalProperties": false
+            }
+           ]
+          }
+         },
+         "TRelatant": {
+          "description": "Computational tasks that use the mathematical model",
+          "type": "array",
+          "items": {
+           "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "string"
+              },
+              "text": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "id"
+             ],
+             "additionalProperties": false
+            }
+           ]
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "blocks": {
+        "type": "object",
+        "properties": {
+         "model-to-formulation": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "MM2MF": {
+             "description": "The mathematical model...",
+             "enum": [
+              "assumes",
+              "contains",
+              "contains-analytical-solution",
+              "contains-boundary-condition",
+              "contains-computational-domain",
+              "contains-constraint-condition",
+              "contains-coupling-condition",
+              "contains-definition",
+              "contains-initial-condition",
+              "contains-final-condition",
+              "contains-governing-equation",
+              "contains-strong-formulation",
+              "contains-weak-formulation"
+             ]
+            },
+            "MFRelatant": {
+             "description": "...a formula.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "model-to-model": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "IntraClassRelation": {
+             "description": "The mathematical model...",
+             "enum": [
+              "approximates",
+              "approximated-by",
+              "contains",
+              "contained-in",
+              "discretizes",
+              "discretized-by",
+              "has-weak-formulation",
+              "is-weak-formulation-of",
+              "linearizes",
+              "linearized-by",
+              "similar-to",
+              "specializes",
+              "specialized-by"
+             ]
+            },
+            "IntraClassElement": {
+             "description": "...another mathematical model.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            },
+            "Assumption": {
+             "description": "Assumption under which the relation holds.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            }
+           },
+           "additionalProperties": false
+          }
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "id",
+       "section"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "description": "The ID of the item: mardi:Q…, wikidata:Q…, user:<uuid>, or a name of its own within the document",
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "section": {
+        "const": "Mathematical Formulation"
+       },
+       "answers": {
+        "type": "object",
+        "properties": {
+         "Name": {
+          "description": "Name of the formula",
+          "type": "string"
+         },
+         "Description": {
+          "description": "Short description of the formula",
+          "type": "string"
+         },
+         "Alias": {
+          "description": "Alias of the formula",
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "Long Description": {
+          "description": "Detailed description of the formula",
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "Reference": {
+          "type": "string"
+         },
+         "Properties": {
+          "description": "Properties of the formula",
+          "type": "array",
+          "items": {
+           "enum": [
+            "is-deterministic",
+            "is-stochastic",
+            "is-dimensionless",
+            "is-dimensional",
+            "is-dynamic",
+            "is-static",
+            "is-linear",
+            "is-not-linear",
+            "is-space-continuous",
+            "is-space-discrete",
+            "is-time-continuous",
+            "is-time-discrete",
+            "is-ordinary-differential-equation",
+            "is-partial-differential-equation",
+            "is-stochastic-differential-equation",
+            "is-integro-differential-equation"
+           ]
+          }
+         },
+         "Formula": {
+          "description": "Defining formula",
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "blocks": {
+        "type": "object",
+        "properties": {
+         "element": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "Element Symbol": {
+             "description": "Symbol",
+             "type": "string"
+            },
+            "Element Quantity": {
+             "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "string"
+                },
+                "text": {
+                 "type": "string"
+                }
+               },
+               "required": [
+                "id"
+               ],
+               "additionalProperties": false
+              }
+             ]
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "formulation-to-formulation": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "IntraClassRelation": {
+             "description": "The formula...",
+             "enum": [
+              "assumes",
+              "contains",
+              "contains-boundary-condition",
+              "contains-constraint-condition",
+              "contains-coupling-condition",
+              "contains-initial-condition",
+              "contains-final-condition",
+              "approximated-by",
+              "approximates",
+              "discretized-by",
+              "discretizes",
+              "is-weak-formulation-of",
+              "has-weak-formulation",
+              "linearized-by",
+              "linearizes",
+              "nondimensionalized-by",
+              "nondimensionalizes",
+              "similar-to",
+              "specialized-by",
+              "specializes"
+             ]
+            },
+            "IntraClassElement": {
+             "description": "...another formula.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            },
+            "Assumption": {
+             "description": "Assumption under which the relation holds.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            }
+           },
+           "additionalProperties": false
+          }
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "id",
+       "section"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "description": "The ID of the item: mardi:Q…, wikidata:Q…, user:<uuid>, or a name of its own within the document",
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "section": {
+        "const": "Quantity"
+       },
+       "answers": {
+        "type": "object",
+        "properties": {
+         "Name": {
+          "description": "Name of the quantity",
+          "type": "string"
+         },
+         "Description": {
+          "description": "Short description of the quantity",
+          "type": "string"
+         },
+         "Alias": {
+          "description": "Alias of the quantity",
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "Long Description": {
+          "description": "Detailed description of the quantity",
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "Reference": {
+          "description": "QUDT ID",
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "option": {
+             "enum": [
+              "qudt-quantitykind-id",
+              "qudt-constant-id"
+             ]
+            },
+            "text": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "option"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "QorQK": {
+          "description": "Quantity or quantity kind?",
+          "enum": [
+           "quantity",
+           "quantity-kind"
+          ]
+         },
+         "Properties": {
+          "description": "Properties of the quantity",
+          "type": "array",
+          "items": {
+           "enum": [
+            "is-chemical-constant",
+            "is-mathematical-constant",
+            "is-physical-constant",
+            "is-deterministic",
+            "is-stochastic",
+            "is-dimensionless",
+            "is-dimensional",
+            "is-dynamic",
+            "is-static",
+            "is-space-continuous",
+            "is-space-discrete",
+            "is-time-continuous",
+            "is-time-discrete"
+           ]
+          }
+         },
+         "Formula": {
+          "description": "Defining formula",
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "blocks": {
+        "type": "object",
+        "properties": {
+         "element": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "Element Symbol": {
+             "description": "Symbol",
+             "type": "string"
+            },
+            "Element Quantity": {
+             "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "string"
+                },
+                "text": {
+                 "type": "string"
+                }
+               },
+               "required": [
+                "id"
+               ],
+               "additionalProperties": false
+              }
+             ]
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "quantity-to-quantity": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "Q2Q": {
+             "description": "The quantity...",
+             "enum": [
+              "approximated-by",
+              "approximates",
+              "discretized-by",
+              "discretizes",
+              "nondimensionalized-by",
+              "nondimensionalizes",
+              "similar-to",
+              "specialized-by",
+              "specializes"
+             ]
+            },
+            "QQRelatant": {
+             "description": "...another quantity.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            },
+            "QQAssumption": {
+             "description": "Assumption under which the relation holds.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "quantity-kind-to-quantity-kind": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "QK2QK": {
+             "description": "The quantity kind...",
+             "enum": [
+              "discretized-by",
+              "discretizes",
+              "nondimensionalized-by",
+              "nondimensionalizes",
+              "similar-to"
+             ]
+            },
+            "QKQKRelatant": {
+             "description": "...another quantity kind.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "quantity-to-quantity-kind": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "Q2QK": {
+             "description": "The quantity...",
+             "enum": [
+              "specializes"
+             ]
+            },
+            "QQKRelatant": {
+             "description": "...a quantity kind.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "quantity-kind-to-quantity": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "QK2Q": {
+             "description": "The quantity kind...",
+             "enum": [
+              "specialized-by"
+             ]
+            },
+            "QKQRelatant": {
+             "description": "...a quantity.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            }
+           },
+           "additionalProperties": false
+          }
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "id",
+       "section"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "description": "The ID of the item: mardi:Q…, wikidata:Q…, user:<uuid>, or a name of its own within the document",
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "section": {
+        "const": "Task"
+       },
+       "answers": {
+        "type": "object",
+        "properties": {
+         "Name": {
+          "description": "Name of the computational task",
+          "type": "string"
+         },
+         "Description": {
+          "description": "Short description of the computational task",
+          "type": "string"
+         },
+         "Alias": {
+          "description": "Alias of the computational task",
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "Long Description": {
+          "description": "Detailed description of the computational task",
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "Properties": {
+          "description": "Properties of the computational task",
+          "type": "array",
+          "items": {
+           "enum": [
+            "is-linear",
+            "is-not-linear",
+            "is-space-continuous",
+            "is-space-discrete",
+            "is-time-continuous",
+            "is-time-discrete"
+           ]
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "blocks": {
+        "type": "object",
+        "properties": {
+         "task-to-formulation": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "T2MF": {
+             "description": "The computational task...",
+             "enum": [
+              "assumes",
+              "contains",
+              "contains-analytical-solution",
+              "contains-boundary-condition",
+              "contains-computational-domain",
+              "contains-constraint-condition",
+              "contains-coupling-condition",
+              "contains-definition",
+              "contains-initial-condition",
+              "contains-final-condition",
+              "contains-governing-equation",
+              "contains-strong-formulation",
+              "contains-weak-formulation"
+             ]
+            },
+            "MFRelatant": {
+             "description": "...a formula.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "task-to-quantity": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "T2Q": {
+             "description": "The computational task...",
+             "enum": [
+              "contains-input",
+              "contains-constant",
+              "contains-objective",
+              "contains-output",
+              "contains-parameter"
+             ]
+            },
+            "QRelatant": {
+             "description": "...a quantity.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "task-to-task": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "IntraClassRelation": {
+             "description": "The computational task...",
+             "enum": [
+              "approximates",
+              "approximated-by",
+              "contains",
+              "contained-in",
+              "discretizes",
+              "discretized-by",
+              "linearizes",
+              "linearized-by",
+              "similar-to",
+              "specializes",
+              "specialized-by"
+             ]
+            },
+            "IntraClassElement": {
+             "description": "...another computational task.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            },
+            "Assumption": {
+             "description": "Assumption under which the relation holds.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            }
+           },
+           "additionalProperties": false
+          }
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "id",
+       "section"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "description": "The ID of the item: mardi:Q…, wikidata:Q…, user:<uuid>, or a name of its own within the document",
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "section": {
+        "const": "Publication"
+       },
+       "answers": {
+        "type": "object",
+        "properties": {
+         "Name": {
+          "type": "string"
+         },
+         "Description": {
+          "type": "string"
+         },
+         "Reference": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "option": {
+             "enum": [
+              "arxiv-id",
+              "binary-or-text/binary",
+              "binary-or-text/text",
+              "data-set-size/gigabyte",
+              "data-set-size/items",
+              "data-set-size/kilobyte",
+              "data-set-size/megabyte",
+              "data-set-size/terabyte",
+              "described-at-url",
+              "doi",
+              "mardmo/analyzes",
+              "mardmo/applies",
+              "mardmo/documents",
+              "mardmo/invents",
+              "mardmo/studies",
+              "mardmo/surveys",
+              "mardmo/uses",
+              "mathalgodb/component-of",
+              "mathalgodb/has-component",
+              "mathalgodb/has-subclass",
+              "mathalgodb/related-to",
+              "mathalgodb/specialized-by",
+              "mathalgodb/specializes",
+              "mathalgodb/subclass-of",
+              "mathmoddb/approximated-by",
+              "mathmoddb/approximates",
+              "mathmoddb/assumes",
+              "mathmoddb/contained-in",
+              "mathmoddb/contains",
+              "mathmoddb/contains-analytical-solution",
+              "mathmoddb/contains-boundary-condition",
+              "mathmoddb/contains-computational-domain",
+              "mathmoddb/contains-constant",
+              "mathmoddb/contains-constraint-condition",
+              "mathmoddb/contains-coupling-condition",
+              "mathmoddb/contains-definition",
+              "mathmoddb/contains-final-condition",
+              "mathmoddb/contains-governing-equation",
+              "mathmoddb/contains-initial-condition",
+              "mathmoddb/contains-input",
+              "mathmoddb/contains-objective",
+              "mathmoddb/contains-output",
+              "mathmoddb/contains-parameter",
+              "mathmoddb/contains-strong-formulation",
+              "mathmoddb/contains-weak-formulation",
+              "mathmoddb/discretized-by",
+              "mathmoddb/discretizes",
+              "mathmoddb/has-weak-formulation",
+              "mathmoddb/is-chemical-constant",
+              "mathmoddb/is-deterministic",
+              "mathmoddb/is-dimensional",
+              "mathmoddb/is-dimensionless",
+              "mathmoddb/is-dynamic",
+              "mathmoddb/is-integro-differential-equation",
+              "mathmoddb/is-linear",
+              "mathmoddb/is-mathematical-constant",
+              "mathmoddb/is-not-linear",
+              "mathmoddb/is-ordinary-differential-equation",
+              "mathmoddb/is-partial-differential-equation",
+              "mathmoddb/is-physical-constant",
+              "mathmoddb/is-space-continuous",
+              "mathmoddb/is-space-discrete",
+              "mathmoddb/is-static",
+              "mathmoddb/is-stochastic",
+              "mathmoddb/is-stochastic-differential-equation",
+              "mathmoddb/is-time-continuous",
+              "mathmoddb/is-time-discrete",
+              "mathmoddb/is-weak-formulation-of",
+              "mathmoddb/linearized-by",
+              "mathmoddb/linearizes",
+              "mathmoddb/nondimensionalized-by",
+              "mathmoddb/nondimensionalizes",
+              "mathmoddb/quantity",
+              "mathmoddb/quantity-kind",
+              "mathmoddb/qudt-constant-id",
+              "mathmoddb/qudt-quantitykind-id",
+              "mathmoddb/similar-to",
+              "mathmoddb/specialized-by",
+              "mathmoddb/specializes",
+              "morwiki",
+              "search-options/algorithm",
+              "search-options/interdisciplinary-workflow",
+              "search-options/mathematical-model",
+              "source-code-repository-url",
+              "swmath",
+              "url",
+              "yes_no/no",
+              "yes_no/yes",
+              "yes_no_not_relevant/not_relevant",
+              "yes_no_not_relevant/yes",
+              "zbmath-de-number",
+              "zbmath-zbl-number"
+             ]
+            },
+            "text": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "option"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "Entrytype": {
+          "type": "string"
+         },
+         "Date": {
+          "type": "string"
+         },
+         "Volume": {
+          "type": "string"
+         },
+         "Issue": {
+          "type": "string"
+         },
+         "Page": {
+          "type": "string"
+         },
+         "Title": {
+          "type": "string"
+         },
+         "language": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ID": {
+             "type": "string"
+            },
+            "Name": {
+             "type": "string"
+            },
+            "Description": {
+             "type": "string"
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "journal": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ID": {
+             "type": "string"
+            },
+            "Name": {
+             "type": "string"
+            },
+            "Description": {
+             "type": "string"
+            },
+            "issn": {
+             "type": "string"
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "author": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "ID": {
+             "type": "string"
+            },
+            "Name": {
+             "type": "string"
+            },
+            "Description": {
+             "type": "string"
+            },
+            "orcid": {
+             "type": "string"
+            },
+            "zbmath": {
+             "type": "string"
+            },
+            "wikidata": {
+             "type": "string"
+            }
+           },
+           "additionalProperties": false
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "blocks": {
+        "type": "object",
+        "properties": {
+         "publication-to-entity": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "P2ME": {
+             "description": "The publication...",
+             "enum": [
+              "documents",
+              "invents",
+              "studies",
+              "surveys",
+              "uses"
+             ]
+            },
+            "ModelEntityRelatant": {
+             "description": "...an item of this documentation.",
+             "type": "array",
+             "items": {
+              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "string"
+                 },
+                 "text": {
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id"
+                ],
+                "additionalProperties": false
+               }
+              ]
+             }
+            }
+           },
+           "additionalProperties": false
+          }
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "required": [
+       "id",
+       "section"
+      ],
+      "additionalProperties": false
+     }
+    ]
+   }
+  }
+ },
+ "required": [
+  "format",
+  "catalog",
+  "items"
+ ],
+ "additionalProperties": false
+}

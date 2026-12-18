@@ -72,6 +72,12 @@ An answer is:
 | several answers | a list of these |
 | the authors, journal, language of a publication | a list of objects, by the fields of `questions.json` (`key3`) |
 
+The publication's questions are shared by all catalogs, but each catalog
+has only the relations of its own items: the model catalogs `P2ME` and
+`ModelEntityRelatant`, the algorithm catalog `P2A`, `ARelatant`, `P2BS` and
+`BSRelatant`, the workflow catalog `P2A`, `ARelatant`, `P2BS`,
+`HSRelatant`, `P2IWE` and `IWERelatant`.
+
 The text of a reference to an item of the document may be left out. It
 is then taken from the item's name and description. A reference to an
 item that is not in the document needs its text.
@@ -142,3 +148,37 @@ Every documentation of `tests/data/projects` is read, written into an
 empty project and read again; both documents are the same, and they
 match the JSON Schema. The copy exports exactly as the documentation
 (`tests/db/test_exchange.py`).
+
+## Contract
+
+Other programs write documents of this format, so a change of the catalog
+that changes it must be a decision (#358). `tests/db/test_contract.py`
+holds it to fixed files:
+
+- `tests/data/exchange/<name>.json`: every documentation of
+  `tests/data/projects` reads as exactly this document, and the document is
+  written into an empty project and comes back unchanged. The documents
+  `coverage_<catalog>.json`, written by hand, add the answers that no
+  documentation has; together the documents use every answer and block of
+  every section.
+- `docs/schemas/mardmo-documentation-1/<catalog>.json`: the JSON Schema of
+  each catalog, published with this documentation at
+  `https://mardi4nfdi.github.io/MaRDMO-Plugin/schemas/mardmo-documentation-1/<catalog>.json`
+  (its `$id`), so that a program can check its documents without a MaRDMO
+  server.
+
+When a test fails after a change of the catalog, it says which keys were
+removed and which were added (`tests/support/contract.py`, also
+`python -m tests.support.contract OLD.json NEW.json`). Removing or
+renaming a key, a section or an option breaks the documents of other
+programs; adding one does not. After the decision,
+`GOLDEN=1 pytest tests/db/test_contract.py` writes the files anew.
+
+The published schemas are:
+
+| Catalog | Schema |
+|---|---|
+| Mathematical models | [mardmo-model-catalog.json](../schemas/mardmo-documentation-1/mardmo-model-catalog.json) |
+| Mathematical models, basics | [mardmo-model-basics-catalog.json](../schemas/mardmo-documentation-1/mardmo-model-basics-catalog.json) |
+| Algorithms | [mardmo-algorithm-catalog.json](../schemas/mardmo-documentation-1/mardmo-algorithm-catalog.json) |
+| Interdisciplinary workflows | [mardmo-interdisciplinary-workflow-catalog.json](../schemas/mardmo-documentation-1/mardmo-interdisciplinary-workflow-catalog.json) |

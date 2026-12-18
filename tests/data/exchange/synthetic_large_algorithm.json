@@ -1,0 +1,3038 @@
+{
+ "format": "mardmo-documentation/1",
+ "catalog": "mardmo-algorithm-catalog",
+ "items": [
+  {
+   "id": "user:5faa6a6e-0b62-5802-8c45-c94351afe84d",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 1",
+    "Description": "large synthetic algorithm 1 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:26fe35c1-d3b6-5354-8bf2-22dbb19d4042",
+      "text": "MaRDMO large algorithmic task 1 (large synthetic algorithmic task 1 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:f749bb9e-f69d-5d13-a473-6ec3cb29dc04",
+      "text": "MaRDMO large software 1 (large synthetic software 1 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:9e467cab-bd73-56c5-8ee3-0c7d76be7f05",
+        "text": "MaRDMO large algorithm 2 (large synthetic algorithm 2 of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "related-to",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6825489",
+        "text": "Quicksort: in-place partition-based divide-and-conquer comparison sorting algorithm (Hoare partition scheme) (Recursively partitions the array around a pivot and sorts subarrays in place; average-case O(n log n) with small constant factors. Performance hinges on pivot selection and handling of equal keys; randomized and three-way variants mitigate worst cases.) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9e467cab-bd73-56c5-8ee3-0c7d76be7f05",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 2",
+    "Description": "large synthetic algorithm 2 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:a63b3026-ce6b-5399-a205-7bdbcd910415",
+      "text": "MaRDMO large algorithmic task 2 (large synthetic algorithmic task 2 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:f04df89e-1b06-54a9-ab48-6d0346bfcde4",
+      "text": "MaRDMO large software 2 (large synthetic software 2 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:0e74d811-f353-5087-8aa5-2c380a37fdd5",
+        "text": "MaRDMO large algorithm 3 (large synthetic algorithm 3 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:0e74d811-f353-5087-8aa5-2c380a37fdd5",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 3",
+    "Description": "large synthetic algorithm 3 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:341fdb18-dd06-544b-9c81-64496b3f6131",
+      "text": "MaRDMO large algorithmic task 3 (large synthetic algorithmic task 3 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:1c6d8f13-0087-56c3-8406-7ace5375ab1d",
+      "text": "MaRDMO large software 3 (large synthetic software 3 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:b8a2f5b3-3726-54e6-9ae4-383544fdddde",
+        "text": "MaRDMO large algorithm 4 (large synthetic algorithm 4 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b8a2f5b3-3726-54e6-9ae4-383544fdddde",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 4",
+    "Description": "large synthetic algorithm 4 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:7f20fbc4-1ecd-58e7-8894-c5a10281c198",
+      "text": "MaRDMO large algorithmic task 4 (large synthetic algorithmic task 4 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:88a0b84d-bdde-5a5b-96c4-457bea25000d",
+      "text": "MaRDMO large software 4 (large synthetic software 4 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:c5d69091-32ab-50b4-81d3-359d3fa9246b",
+        "text": "MaRDMO large algorithm 5 (large synthetic algorithm 5 of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "subclass-of",
+      "IntraClassElement": [
+       {
+        "id": "user:0e74d811-f353-5087-8aa5-2c380a37fdd5",
+        "text": "MaRDMO large algorithm 3 (large synthetic algorithm 3 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c5d69091-32ab-50b4-81d3-359d3fa9246b",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 5",
+    "Description": "large synthetic algorithm 5 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:674277a4-9cd1-53ba-abe0-1c4d340b9093",
+      "text": "MaRDMO large algorithmic task 5 (large synthetic algorithmic task 5 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:4eaa7a67-7c9e-5aee-8ea2-25c65301b9eb",
+      "text": "MaRDMO large software 5 (large synthetic software 5 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:6a6f1aa2-3b5d-5f7b-83f6-615094f5edc3",
+        "text": "MaRDMO large algorithm 6 (large synthetic algorithm 6 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:6a6f1aa2-3b5d-5f7b-83f6-615094f5edc3",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 6",
+    "Description": "large synthetic algorithm 6 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:15bb3742-6fde-511b-b385-63112226235e",
+      "text": "MaRDMO large algorithmic task 6 (large synthetic algorithmic task 6 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:787ad402-7675-5bc4-818f-c3c6f9e92ef3",
+      "text": "MaRDMO large software 6 (large synthetic software 6 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:d98801c1-64f8-5bbe-b5e7-c9b76bcfac1b",
+        "text": "MaRDMO large algorithm 7 (large synthetic algorithm 7 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:d98801c1-64f8-5bbe-b5e7-c9b76bcfac1b",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 7",
+    "Description": "large synthetic algorithm 7 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:057e5a82-0d7f-5ada-8247-fde38aa7e198",
+      "text": "MaRDMO large algorithmic task 7 (large synthetic algorithmic task 7 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:5e83be3e-7e06-520c-9fde-a1aa60b2e1ef",
+      "text": "MaRDMO large software 7 (large synthetic software 7 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:cff96cd7-3ada-5c05-9bcb-0c3434b3f0f3",
+        "text": "MaRDMO large algorithm 8 (large synthetic algorithm 8 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:cff96cd7-3ada-5c05-9bcb-0c3434b3f0f3",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 8",
+    "Description": "large synthetic algorithm 8 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:5ee029b3-9d2a-5a5e-b15e-43ddf24bee88",
+      "text": "MaRDMO large algorithmic task 8 (large synthetic algorithmic task 8 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:a96b5a44-3746-5792-af2a-20ee822ab96b",
+      "text": "MaRDMO large software 8 (large synthetic software 8 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:a211acf6-f3ae-5524-a9c3-ddc5e06bdd8b",
+        "text": "MaRDMO large algorithm 9 (large synthetic algorithm 9 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a211acf6-f3ae-5524-a9c3-ddc5e06bdd8b",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 9",
+    "Description": "large synthetic algorithm 9 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:7bb447c7-8828-5505-961b-3146928055e4",
+      "text": "MaRDMO large algorithmic task 9 (large synthetic algorithmic task 9 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:a18b7432-d4fd-590f-8c54-8db7db08c6d6",
+      "text": "MaRDMO large software 9 (large synthetic software 9 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:a31edf67-7f0a-5621-bbc5-c8312afa017a",
+        "text": "MaRDMO large algorithm 10 (large synthetic algorithm 10 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a31edf67-7f0a-5621-bbc5-c8312afa017a",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 10",
+    "Description": "large synthetic algorithm 10 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:7ed3d6e8-879f-52b3-b9ea-d4d4982ec138",
+      "text": "MaRDMO large algorithmic task 10 (large synthetic algorithmic task 10 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:66d9ce3d-0447-55a5-ae21-484755730485",
+      "text": "MaRDMO large software 10 (large synthetic software 10 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:8ff1194e-cc4d-5e55-b1a5-000f9b50dbdf",
+        "text": "MaRDMO large algorithm 11 (large synthetic algorithm 11 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:8ff1194e-cc4d-5e55-b1a5-000f9b50dbdf",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 11",
+    "Description": "large synthetic algorithm 11 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:799ef6b7-f176-5d32-8ce5-52f80078a83d",
+      "text": "MaRDMO large algorithmic task 11 (large synthetic algorithmic task 11 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:7b0b191c-a9b0-53c6-a73a-043f0a0f798b",
+      "text": "MaRDMO large software 11 (large synthetic software 11 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:81935859-f62d-5d4c-a4a2-47a7efe1dcf5",
+        "text": "MaRDMO large algorithm 12 (large synthetic algorithm 12 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:81935859-f62d-5d4c-a4a2-47a7efe1dcf5",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 12",
+    "Description": "large synthetic algorithm 12 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:b3954df3-1c41-5e6f-bcbc-3f2aadd07e5c",
+      "text": "MaRDMO large algorithmic task 12 (large synthetic algorithmic task 12 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:507d2d83-10f7-5f31-950b-e3e222cd65a5",
+      "text": "MaRDMO large software 12 (large synthetic software 12 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:9f400964-9657-5324-b627-3c2981d92275",
+        "text": "MaRDMO large algorithm 13 (large synthetic algorithm 13 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9f400964-9657-5324-b627-3c2981d92275",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 13",
+    "Description": "large synthetic algorithm 13 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:0a317d0d-339a-5003-a646-782e6b1bc6d1",
+      "text": "MaRDMO large algorithmic task 13 (large synthetic algorithmic task 13 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:c4decd57-67a1-5504-aa44-1e180ce6a256",
+      "text": "MaRDMO large software 13 (large synthetic software 13 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:3ed3f0ac-6aee-5cf3-b1b6-cfadadb902d1",
+        "text": "MaRDMO large algorithm 14 (large synthetic algorithm 14 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:3ed3f0ac-6aee-5cf3-b1b6-cfadadb902d1",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 14",
+    "Description": "large synthetic algorithm 14 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:e899c644-7808-5991-9097-e85155838041",
+      "text": "MaRDMO large algorithmic task 14 (large synthetic algorithmic task 14 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:15f24e85-1f1d-5fd7-b6dd-f2ee91eb54fe",
+      "text": "MaRDMO large software 14 (large synthetic software 14 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:0cd651ab-2b68-5baf-9dd0-c5371da75656",
+        "text": "MaRDMO large algorithm 15 (large synthetic algorithm 15 of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "subclass-of",
+      "IntraClassElement": [
+       {
+        "id": "user:9f400964-9657-5324-b627-3c2981d92275",
+        "text": "MaRDMO large algorithm 13 (large synthetic algorithm 13 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:0cd651ab-2b68-5baf-9dd0-c5371da75656",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 15",
+    "Description": "large synthetic algorithm 15 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:73f81fc1-1d29-510a-923c-3c59da213711",
+      "text": "MaRDMO large algorithmic task 15 (large synthetic algorithmic task 15 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:70799e6e-55e4-5685-8e57-cbbc326354c0",
+      "text": "MaRDMO large software 15 (large synthetic software 15 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:420400ff-0f0c-5081-95ed-51650066b674",
+        "text": "MaRDMO large algorithm 16 (large synthetic algorithm 16 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:420400ff-0f0c-5081-95ed-51650066b674",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 16",
+    "Description": "large synthetic algorithm 16 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:f4aa8ad4-3884-511b-a1f8-147ca190fd23",
+      "text": "MaRDMO large algorithmic task 16 (large synthetic algorithmic task 16 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:f749bb9e-f69d-5d13-a473-6ec3cb29dc04",
+      "text": "MaRDMO large software 1 (large synthetic software 1 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:f9b70151-358b-5da9-be3f-28effdf25a47",
+        "text": "MaRDMO large algorithm 17 (large synthetic algorithm 17 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f9b70151-358b-5da9-be3f-28effdf25a47",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 17",
+    "Description": "large synthetic algorithm 17 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:6cff2bbc-323c-5063-ae50-044412ec2b33",
+      "text": "MaRDMO large algorithmic task 17 (large synthetic algorithmic task 17 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:f04df89e-1b06-54a9-ab48-6d0346bfcde4",
+      "text": "MaRDMO large software 2 (large synthetic software 2 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:1896017c-6611-5c87-9397-c5b8fa9e9394",
+        "text": "MaRDMO large algorithm 18 (large synthetic algorithm 18 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1896017c-6611-5c87-9397-c5b8fa9e9394",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 18",
+    "Description": "large synthetic algorithm 18 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:2099febe-21ea-5e10-a5b9-0065cd8c7700",
+      "text": "MaRDMO large algorithmic task 18 (large synthetic algorithmic task 18 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:1c6d8f13-0087-56c3-8406-7ace5375ab1d",
+      "text": "MaRDMO large software 3 (large synthetic software 3 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:1b47a245-fdba-5e7a-9cc3-012a9a16e51f",
+        "text": "MaRDMO large algorithm 19 (large synthetic algorithm 19 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1b47a245-fdba-5e7a-9cc3-012a9a16e51f",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 19",
+    "Description": "large synthetic algorithm 19 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:7e60ac02-f106-578b-80a8-afdd0cbd316d",
+      "text": "MaRDMO large algorithmic task 19 (large synthetic algorithmic task 19 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:88a0b84d-bdde-5a5b-96c4-457bea25000d",
+      "text": "MaRDMO large software 4 (large synthetic software 4 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:f73b38ca-ea7c-5ae5-b542-d19dc8a6a733",
+        "text": "MaRDMO large algorithm 20 (large synthetic algorithm 20 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f73b38ca-ea7c-5ae5-b542-d19dc8a6a733",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 20",
+    "Description": "large synthetic algorithm 20 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:a077224a-4bf3-55dc-a8ef-cc2c022eaf55",
+      "text": "MaRDMO large algorithmic task 20 (large synthetic algorithmic task 20 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:4eaa7a67-7c9e-5aee-8ea2-25c65301b9eb",
+      "text": "MaRDMO large software 5 (large synthetic software 5 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:ac9c86be-a22f-56b3-ab6a-a215cb1a0e5f",
+        "text": "MaRDMO large algorithm 21 (large synthetic algorithm 21 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ac9c86be-a22f-56b3-ab6a-a215cb1a0e5f",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 21",
+    "Description": "large synthetic algorithm 21 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:26fe35c1-d3b6-5354-8bf2-22dbb19d4042",
+      "text": "MaRDMO large algorithmic task 1 (large synthetic algorithmic task 1 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:787ad402-7675-5bc4-818f-c3c6f9e92ef3",
+      "text": "MaRDMO large software 6 (large synthetic software 6 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:f0d86da9-7fdc-51a5-9387-ea30d91df53e",
+        "text": "MaRDMO large algorithm 22 (large synthetic algorithm 22 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f0d86da9-7fdc-51a5-9387-ea30d91df53e",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 22",
+    "Description": "large synthetic algorithm 22 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:a63b3026-ce6b-5399-a205-7bdbcd910415",
+      "text": "MaRDMO large algorithmic task 2 (large synthetic algorithmic task 2 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:5e83be3e-7e06-520c-9fde-a1aa60b2e1ef",
+      "text": "MaRDMO large software 7 (large synthetic software 7 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:5a9e9027-6e58-5aca-a9ab-872ab47d033e",
+        "text": "MaRDMO large algorithm 23 (large synthetic algorithm 23 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:5a9e9027-6e58-5aca-a9ab-872ab47d033e",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 23",
+    "Description": "large synthetic algorithm 23 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:341fdb18-dd06-544b-9c81-64496b3f6131",
+      "text": "MaRDMO large algorithmic task 3 (large synthetic algorithmic task 3 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:a96b5a44-3746-5792-af2a-20ee822ab96b",
+      "text": "MaRDMO large software 8 (large synthetic software 8 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:f684fc71-3b24-517f-acb0-2294a5ce9169",
+        "text": "MaRDMO large algorithm 24 (large synthetic algorithm 24 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f684fc71-3b24-517f-acb0-2294a5ce9169",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 24",
+    "Description": "large synthetic algorithm 24 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:7f20fbc4-1ecd-58e7-8894-c5a10281c198",
+      "text": "MaRDMO large algorithmic task 4 (large synthetic algorithmic task 4 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:a18b7432-d4fd-590f-8c54-8db7db08c6d6",
+      "text": "MaRDMO large software 9 (large synthetic software 9 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:52ca1754-a139-5b9f-b5dc-e60115bd5956",
+        "text": "MaRDMO large algorithm 25 (large synthetic algorithm 25 of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "subclass-of",
+      "IntraClassElement": [
+       {
+        "id": "user:5a9e9027-6e58-5aca-a9ab-872ab47d033e",
+        "text": "MaRDMO large algorithm 23 (large synthetic algorithm 23 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:52ca1754-a139-5b9f-b5dc-e60115bd5956",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 25",
+    "Description": "large synthetic algorithm 25 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:674277a4-9cd1-53ba-abe0-1c4d340b9093",
+      "text": "MaRDMO large algorithmic task 5 (large synthetic algorithmic task 5 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:66d9ce3d-0447-55a5-ae21-484755730485",
+      "text": "MaRDMO large software 10 (large synthetic software 10 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:9a9ae4eb-fc8d-5769-95c6-1fc26f11ac96",
+        "text": "MaRDMO large algorithm 26 (large synthetic algorithm 26 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9a9ae4eb-fc8d-5769-95c6-1fc26f11ac96",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 26",
+    "Description": "large synthetic algorithm 26 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:15bb3742-6fde-511b-b385-63112226235e",
+      "text": "MaRDMO large algorithmic task 6 (large synthetic algorithmic task 6 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:7b0b191c-a9b0-53c6-a73a-043f0a0f798b",
+      "text": "MaRDMO large software 11 (large synthetic software 11 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:14eae965-8707-51ee-8717-00777b4642a2",
+        "text": "MaRDMO large algorithm 27 (large synthetic algorithm 27 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:14eae965-8707-51ee-8717-00777b4642a2",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 27",
+    "Description": "large synthetic algorithm 27 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:057e5a82-0d7f-5ada-8247-fde38aa7e198",
+      "text": "MaRDMO large algorithmic task 7 (large synthetic algorithmic task 7 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:507d2d83-10f7-5f31-950b-e3e222cd65a5",
+      "text": "MaRDMO large software 12 (large synthetic software 12 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:5ab709ca-8612-52b7-9be2-953aa2dd2ffd",
+        "text": "MaRDMO large algorithm 28 (large synthetic algorithm 28 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:5ab709ca-8612-52b7-9be2-953aa2dd2ffd",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 28",
+    "Description": "large synthetic algorithm 28 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:5ee029b3-9d2a-5a5e-b15e-43ddf24bee88",
+      "text": "MaRDMO large algorithmic task 8 (large synthetic algorithmic task 8 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:c4decd57-67a1-5504-aa44-1e180ce6a256",
+      "text": "MaRDMO large software 13 (large synthetic software 13 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:13711add-9423-5061-bde4-d522276ea094",
+        "text": "MaRDMO large algorithm 29 (large synthetic algorithm 29 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:13711add-9423-5061-bde4-d522276ea094",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 29",
+    "Description": "large synthetic algorithm 29 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:7bb447c7-8828-5505-961b-3146928055e4",
+      "text": "MaRDMO large algorithmic task 9 (large synthetic algorithmic task 9 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:15f24e85-1f1d-5fd7-b6dd-f2ee91eb54fe",
+      "text": "MaRDMO large software 14 (large synthetic software 14 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:8624b753-15e9-566c-9e1d-c2b8ee402f73",
+        "text": "MaRDMO large algorithm 30 (large synthetic algorithm 30 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:8624b753-15e9-566c-9e1d-c2b8ee402f73",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 30",
+    "Description": "large synthetic algorithm 30 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:7ed3d6e8-879f-52b3-b9ea-d4d4982ec138",
+      "text": "MaRDMO large algorithmic task 10 (large synthetic algorithmic task 10 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:70799e6e-55e4-5685-8e57-cbbc326354c0",
+      "text": "MaRDMO large software 15 (large synthetic software 15 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:4023b262-1f1c-55bb-87ef-69aa72a23009",
+        "text": "MaRDMO large algorithm 31 (large synthetic algorithm 31 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4023b262-1f1c-55bb-87ef-69aa72a23009",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 31",
+    "Description": "large synthetic algorithm 31 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:799ef6b7-f176-5d32-8ce5-52f80078a83d",
+      "text": "MaRDMO large algorithmic task 11 (large synthetic algorithmic task 11 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:f749bb9e-f69d-5d13-a473-6ec3cb29dc04",
+      "text": "MaRDMO large software 1 (large synthetic software 1 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:e3d957c7-04af-5aac-8adf-78f8a6f7d39d",
+        "text": "MaRDMO large algorithm 32 (large synthetic algorithm 32 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e3d957c7-04af-5aac-8adf-78f8a6f7d39d",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 32",
+    "Description": "large synthetic algorithm 32 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:b3954df3-1c41-5e6f-bcbc-3f2aadd07e5c",
+      "text": "MaRDMO large algorithmic task 12 (large synthetic algorithmic task 12 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:f04df89e-1b06-54a9-ab48-6d0346bfcde4",
+      "text": "MaRDMO large software 2 (large synthetic software 2 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:69d19eda-b502-5075-bc51-b21d667d2a32",
+        "text": "MaRDMO large algorithm 33 (large synthetic algorithm 33 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:69d19eda-b502-5075-bc51-b21d667d2a32",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 33",
+    "Description": "large synthetic algorithm 33 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:0a317d0d-339a-5003-a646-782e6b1bc6d1",
+      "text": "MaRDMO large algorithmic task 13 (large synthetic algorithmic task 13 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:1c6d8f13-0087-56c3-8406-7ace5375ab1d",
+      "text": "MaRDMO large software 3 (large synthetic software 3 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:1b58b402-ff88-5464-a04f-c10e7c4f7dea",
+        "text": "MaRDMO large algorithm 34 (large synthetic algorithm 34 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1b58b402-ff88-5464-a04f-c10e7c4f7dea",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 34",
+    "Description": "large synthetic algorithm 34 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:e899c644-7808-5991-9097-e85155838041",
+      "text": "MaRDMO large algorithmic task 14 (large synthetic algorithmic task 14 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:88a0b84d-bdde-5a5b-96c4-457bea25000d",
+      "text": "MaRDMO large software 4 (large synthetic software 4 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:1135512c-4637-5fb7-97cc-0775dbaedfcd",
+        "text": "MaRDMO large algorithm 35 (large synthetic algorithm 35 of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "subclass-of",
+      "IntraClassElement": [
+       {
+        "id": "user:69d19eda-b502-5075-bc51-b21d667d2a32",
+        "text": "MaRDMO large algorithm 33 (large synthetic algorithm 33 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1135512c-4637-5fb7-97cc-0775dbaedfcd",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 35",
+    "Description": "large synthetic algorithm 35 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:73f81fc1-1d29-510a-923c-3c59da213711",
+      "text": "MaRDMO large algorithmic task 15 (large synthetic algorithmic task 15 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:4eaa7a67-7c9e-5aee-8ea2-25c65301b9eb",
+      "text": "MaRDMO large software 5 (large synthetic software 5 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:80fdbe82-e7a6-50aa-b841-0357750aa9ae",
+        "text": "MaRDMO large algorithm 36 (large synthetic algorithm 36 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:80fdbe82-e7a6-50aa-b841-0357750aa9ae",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 36",
+    "Description": "large synthetic algorithm 36 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:f4aa8ad4-3884-511b-a1f8-147ca190fd23",
+      "text": "MaRDMO large algorithmic task 16 (large synthetic algorithmic task 16 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:787ad402-7675-5bc4-818f-c3c6f9e92ef3",
+      "text": "MaRDMO large software 6 (large synthetic software 6 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:ebf959d0-d9b4-58fc-9800-610bb3617a08",
+        "text": "MaRDMO large algorithm 37 (large synthetic algorithm 37 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ebf959d0-d9b4-58fc-9800-610bb3617a08",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 37",
+    "Description": "large synthetic algorithm 37 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:6cff2bbc-323c-5063-ae50-044412ec2b33",
+      "text": "MaRDMO large algorithmic task 17 (large synthetic algorithmic task 17 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:5e83be3e-7e06-520c-9fde-a1aa60b2e1ef",
+      "text": "MaRDMO large software 7 (large synthetic software 7 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:db087f9a-0e8d-5d38-96ad-8c6f818cc697",
+        "text": "MaRDMO large algorithm 38 (large synthetic algorithm 38 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:db087f9a-0e8d-5d38-96ad-8c6f818cc697",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 38",
+    "Description": "large synthetic algorithm 38 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:2099febe-21ea-5e10-a5b9-0065cd8c7700",
+      "text": "MaRDMO large algorithmic task 18 (large synthetic algorithmic task 18 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:a96b5a44-3746-5792-af2a-20ee822ab96b",
+      "text": "MaRDMO large software 8 (large synthetic software 8 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:6e8b3ffc-59c4-5147-b7d9-0033ad5f254e",
+        "text": "MaRDMO large algorithm 39 (large synthetic algorithm 39 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:6e8b3ffc-59c4-5147-b7d9-0033ad5f254e",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 39",
+    "Description": "large synthetic algorithm 39 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:7e60ac02-f106-578b-80a8-afdd0cbd316d",
+      "text": "MaRDMO large algorithmic task 19 (large synthetic algorithmic task 19 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:a18b7432-d4fd-590f-8c54-8db7db08c6d6",
+      "text": "MaRDMO large software 9 (large synthetic software 9 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:cb2954f8-9087-5be0-9bae-c99319ded989",
+        "text": "MaRDMO large algorithm 40 (large synthetic algorithm 40 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:cb2954f8-9087-5be0-9bae-c99319ded989",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 40",
+    "Description": "large synthetic algorithm 40 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:a077224a-4bf3-55dc-a8ef-cc2c022eaf55",
+      "text": "MaRDMO large algorithmic task 20 (large synthetic algorithmic task 20 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:66d9ce3d-0447-55a5-ae21-484755730485",
+      "text": "MaRDMO large software 10 (large synthetic software 10 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:8938b9fd-dbd7-5da5-983c-9e3d15be8f8c",
+        "text": "MaRDMO large algorithm 41 (large synthetic algorithm 41 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:8938b9fd-dbd7-5da5-983c-9e3d15be8f8c",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 41",
+    "Description": "large synthetic algorithm 41 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:26fe35c1-d3b6-5354-8bf2-22dbb19d4042",
+      "text": "MaRDMO large algorithmic task 1 (large synthetic algorithmic task 1 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:7b0b191c-a9b0-53c6-a73a-043f0a0f798b",
+      "text": "MaRDMO large software 11 (large synthetic software 11 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:fb38ec7b-3244-5b7c-be94-67310871e4ae",
+        "text": "MaRDMO large algorithm 42 (large synthetic algorithm 42 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:fb38ec7b-3244-5b7c-be94-67310871e4ae",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 42",
+    "Description": "large synthetic algorithm 42 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:a63b3026-ce6b-5399-a205-7bdbcd910415",
+      "text": "MaRDMO large algorithmic task 2 (large synthetic algorithmic task 2 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:507d2d83-10f7-5f31-950b-e3e222cd65a5",
+      "text": "MaRDMO large software 12 (large synthetic software 12 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:ed458d31-5b09-5b22-88ac-8ce6a4829c4d",
+        "text": "MaRDMO large algorithm 43 (large synthetic algorithm 43 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ed458d31-5b09-5b22-88ac-8ce6a4829c4d",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 43",
+    "Description": "large synthetic algorithm 43 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:341fdb18-dd06-544b-9c81-64496b3f6131",
+      "text": "MaRDMO large algorithmic task 3 (large synthetic algorithmic task 3 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:c4decd57-67a1-5504-aa44-1e180ce6a256",
+      "text": "MaRDMO large software 13 (large synthetic software 13 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:8629a5d8-748e-57e5-b2bf-dbfe81066e52",
+        "text": "MaRDMO large algorithm 44 (large synthetic algorithm 44 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:8629a5d8-748e-57e5-b2bf-dbfe81066e52",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 44",
+    "Description": "large synthetic algorithm 44 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:7f20fbc4-1ecd-58e7-8894-c5a10281c198",
+      "text": "MaRDMO large algorithmic task 4 (large synthetic algorithmic task 4 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:15f24e85-1f1d-5fd7-b6dd-f2ee91eb54fe",
+      "text": "MaRDMO large software 14 (large synthetic software 14 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:dca2261d-5fac-579a-bff5-7618d050f673",
+        "text": "MaRDMO large algorithm 45 (large synthetic algorithm 45 of the MaRDMO tests) [project]"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "subclass-of",
+      "IntraClassElement": [
+       {
+        "id": "user:ed458d31-5b09-5b22-88ac-8ce6a4829c4d",
+        "text": "MaRDMO large algorithm 43 (large synthetic algorithm 43 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:dca2261d-5fac-579a-bff5-7618d050f673",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 45",
+    "Description": "large synthetic algorithm 45 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:674277a4-9cd1-53ba-abe0-1c4d340b9093",
+      "text": "MaRDMO large algorithmic task 5 (large synthetic algorithmic task 5 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:70799e6e-55e4-5685-8e57-cbbc326354c0",
+      "text": "MaRDMO large software 15 (large synthetic software 15 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:e6502784-5ef5-56cb-b4fc-e699a350d8a1",
+        "text": "MaRDMO large algorithm 46 (large synthetic algorithm 46 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e6502784-5ef5-56cb-b4fc-e699a350d8a1",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 46",
+    "Description": "large synthetic algorithm 46 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:15bb3742-6fde-511b-b385-63112226235e",
+      "text": "MaRDMO large algorithmic task 6 (large synthetic algorithmic task 6 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:f749bb9e-f69d-5d13-a473-6ec3cb29dc04",
+      "text": "MaRDMO large software 1 (large synthetic software 1 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:9f74ec2e-27da-52b7-8fe7-371cbef2b3a0",
+        "text": "MaRDMO large algorithm 47 (large synthetic algorithm 47 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9f74ec2e-27da-52b7-8fe7-371cbef2b3a0",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 47",
+    "Description": "large synthetic algorithm 47 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:057e5a82-0d7f-5ada-8247-fde38aa7e198",
+      "text": "MaRDMO large algorithmic task 7 (large synthetic algorithmic task 7 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:f04df89e-1b06-54a9-ab48-6d0346bfcde4",
+      "text": "MaRDMO large software 2 (large synthetic software 2 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:1bcb19df-df77-53cb-a544-daccffc6b738",
+        "text": "MaRDMO large algorithm 48 (large synthetic algorithm 48 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1bcb19df-df77-53cb-a544-daccffc6b738",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 48",
+    "Description": "large synthetic algorithm 48 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:5ee029b3-9d2a-5a5e-b15e-43ddf24bee88",
+      "text": "MaRDMO large algorithmic task 8 (large synthetic algorithmic task 8 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:1c6d8f13-0087-56c3-8406-7ace5375ab1d",
+      "text": "MaRDMO large software 3 (large synthetic software 3 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:4bb041fb-5539-5f67-81d0-b1f4c4e22c6d",
+        "text": "MaRDMO large algorithm 49 (large synthetic algorithm 49 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4bb041fb-5539-5f67-81d0-b1f4c4e22c6d",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 49",
+    "Description": "large synthetic algorithm 49 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:7bb447c7-8828-5505-961b-3146928055e4",
+      "text": "MaRDMO large algorithmic task 9 (large synthetic algorithmic task 9 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:88a0b84d-bdde-5a5b-96c4-457bea25000d",
+      "text": "MaRDMO large software 4 (large synthetic software 4 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:5b7e56db-f0ba-536f-9731-8a26535417ef",
+        "text": "MaRDMO large algorithm 50 (large synthetic algorithm 50 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:5b7e56db-f0ba-536f-9731-8a26535417ef",
+   "section": "Algorithm",
+   "answers": {
+    "Name": "MaRDMO large algorithm 50",
+    "Description": "large synthetic algorithm 50 of the MaRDMO tests",
+    "PRelatant": [
+     {
+      "id": "user:7ed3d6e8-879f-52b3-b9ea-d4d4982ec138",
+      "text": "MaRDMO large algorithmic task 10 (large synthetic algorithmic task 10 of the MaRDMO tests) [project]"
+     }
+    ],
+    "SRelatant": [
+     {
+      "id": "user:4eaa7a67-7c9e-5aee-8ea2-25c65301b9eb",
+      "text": "MaRDMO large software 5 (large synthetic software 5 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "algorithm-to-algorithm": [
+     {
+      "IntraClassRelation": "has-component",
+      "IntraClassElement": [
+       {
+        "id": "user:5faa6a6e-0b62-5802-8c45-c94351afe84d",
+        "text": "MaRDMO large algorithm 1 (large synthetic algorithm 1 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:26fe35c1-d3b6-5354-8bf2-22dbb19d4042",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 1",
+    "Description": "large synthetic algorithmic task 1 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:ebb2a904-38f4-5a77-aac6-6cc9011072c6",
+      "text": "MaRDMO large benchmark 1 (large synthetic benchmark 1 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6825656",
+        "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a63b3026-ce6b-5399-a205-7bdbcd910415",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 2",
+    "Description": "large synthetic algorithmic task 2 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:6853106d-e5f0-58ad-b0ad-2f8a28067481",
+      "text": "MaRDMO large benchmark 2 (large synthetic benchmark 2 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:26fe35c1-d3b6-5354-8bf2-22dbb19d4042",
+        "text": "MaRDMO large algorithmic task 1 (large synthetic algorithmic task 1 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:341fdb18-dd06-544b-9c81-64496b3f6131",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 3",
+    "Description": "large synthetic algorithmic task 3 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:74a84586-9cd5-59db-94c5-9a94e88055d5",
+      "text": "MaRDMO large benchmark 3 (large synthetic benchmark 3 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:a63b3026-ce6b-5399-a205-7bdbcd910415",
+        "text": "MaRDMO large algorithmic task 2 (large synthetic algorithmic task 2 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7f20fbc4-1ecd-58e7-8894-c5a10281c198",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 4",
+    "Description": "large synthetic algorithmic task 4 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:3782e066-f053-5b6e-8c36-d9b1606d2066",
+      "text": "MaRDMO large benchmark 4 (large synthetic benchmark 4 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:341fdb18-dd06-544b-9c81-64496b3f6131",
+        "text": "MaRDMO large algorithmic task 3 (large synthetic algorithmic task 3 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:674277a4-9cd1-53ba-abe0-1c4d340b9093",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 5",
+    "Description": "large synthetic algorithmic task 5 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:4be80054-26ae-5d91-b7e6-d77f15281985",
+      "text": "MaRDMO large benchmark 5 (large synthetic benchmark 5 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:7f20fbc4-1ecd-58e7-8894-c5a10281c198",
+        "text": "MaRDMO large algorithmic task 4 (large synthetic algorithmic task 4 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:15bb3742-6fde-511b-b385-63112226235e",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 6",
+    "Description": "large synthetic algorithmic task 6 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:01c77417-13f1-5c7a-adce-0c3f8557d1d3",
+      "text": "MaRDMO large benchmark 6 (large synthetic benchmark 6 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:674277a4-9cd1-53ba-abe0-1c4d340b9093",
+        "text": "MaRDMO large algorithmic task 5 (large synthetic algorithmic task 5 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:057e5a82-0d7f-5ada-8247-fde38aa7e198",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 7",
+    "Description": "large synthetic algorithmic task 7 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:26124f8b-bdf7-5b8e-8145-e11b0b541c46",
+      "text": "MaRDMO large benchmark 7 (large synthetic benchmark 7 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:15bb3742-6fde-511b-b385-63112226235e",
+        "text": "MaRDMO large algorithmic task 6 (large synthetic algorithmic task 6 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:5ee029b3-9d2a-5a5e-b15e-43ddf24bee88",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 8",
+    "Description": "large synthetic algorithmic task 8 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:2a0aaa7f-b9ea-52de-9328-1399a10e9ab7",
+      "text": "MaRDMO large benchmark 8 (large synthetic benchmark 8 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:057e5a82-0d7f-5ada-8247-fde38aa7e198",
+        "text": "MaRDMO large algorithmic task 7 (large synthetic algorithmic task 7 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7bb447c7-8828-5505-961b-3146928055e4",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 9",
+    "Description": "large synthetic algorithmic task 9 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:ea07aeaf-b646-516f-b20d-008702d46d68",
+      "text": "MaRDMO large benchmark 9 (large synthetic benchmark 9 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:5ee029b3-9d2a-5a5e-b15e-43ddf24bee88",
+        "text": "MaRDMO large algorithmic task 8 (large synthetic algorithmic task 8 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7ed3d6e8-879f-52b3-b9ea-d4d4982ec138",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 10",
+    "Description": "large synthetic algorithmic task 10 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:7c6e0844-3a15-5677-a7bd-f5834c5f7d1e",
+      "text": "MaRDMO large benchmark 10 (large synthetic benchmark 10 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:7bb447c7-8828-5505-961b-3146928055e4",
+        "text": "MaRDMO large algorithmic task 9 (large synthetic algorithmic task 9 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:799ef6b7-f176-5d32-8ce5-52f80078a83d",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 11",
+    "Description": "large synthetic algorithmic task 11 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:ebb2a904-38f4-5a77-aac6-6cc9011072c6",
+      "text": "MaRDMO large benchmark 1 (large synthetic benchmark 1 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:7ed3d6e8-879f-52b3-b9ea-d4d4982ec138",
+        "text": "MaRDMO large algorithmic task 10 (large synthetic algorithmic task 10 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b3954df3-1c41-5e6f-bcbc-3f2aadd07e5c",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 12",
+    "Description": "large synthetic algorithmic task 12 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:6853106d-e5f0-58ad-b0ad-2f8a28067481",
+      "text": "MaRDMO large benchmark 2 (large synthetic benchmark 2 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:799ef6b7-f176-5d32-8ce5-52f80078a83d",
+        "text": "MaRDMO large algorithmic task 11 (large synthetic algorithmic task 11 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:0a317d0d-339a-5003-a646-782e6b1bc6d1",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 13",
+    "Description": "large synthetic algorithmic task 13 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:74a84586-9cd5-59db-94c5-9a94e88055d5",
+      "text": "MaRDMO large benchmark 3 (large synthetic benchmark 3 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:b3954df3-1c41-5e6f-bcbc-3f2aadd07e5c",
+        "text": "MaRDMO large algorithmic task 12 (large synthetic algorithmic task 12 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e899c644-7808-5991-9097-e85155838041",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 14",
+    "Description": "large synthetic algorithmic task 14 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:3782e066-f053-5b6e-8c36-d9b1606d2066",
+      "text": "MaRDMO large benchmark 4 (large synthetic benchmark 4 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:0a317d0d-339a-5003-a646-782e6b1bc6d1",
+        "text": "MaRDMO large algorithmic task 13 (large synthetic algorithmic task 13 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:73f81fc1-1d29-510a-923c-3c59da213711",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 15",
+    "Description": "large synthetic algorithmic task 15 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:4be80054-26ae-5d91-b7e6-d77f15281985",
+      "text": "MaRDMO large benchmark 5 (large synthetic benchmark 5 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:e899c644-7808-5991-9097-e85155838041",
+        "text": "MaRDMO large algorithmic task 14 (large synthetic algorithmic task 14 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f4aa8ad4-3884-511b-a1f8-147ca190fd23",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 16",
+    "Description": "large synthetic algorithmic task 16 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:01c77417-13f1-5c7a-adce-0c3f8557d1d3",
+      "text": "MaRDMO large benchmark 6 (large synthetic benchmark 6 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:73f81fc1-1d29-510a-923c-3c59da213711",
+        "text": "MaRDMO large algorithmic task 15 (large synthetic algorithmic task 15 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:6cff2bbc-323c-5063-ae50-044412ec2b33",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 17",
+    "Description": "large synthetic algorithmic task 17 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:26124f8b-bdf7-5b8e-8145-e11b0b541c46",
+      "text": "MaRDMO large benchmark 7 (large synthetic benchmark 7 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:f4aa8ad4-3884-511b-a1f8-147ca190fd23",
+        "text": "MaRDMO large algorithmic task 16 (large synthetic algorithmic task 16 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:2099febe-21ea-5e10-a5b9-0065cd8c7700",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 18",
+    "Description": "large synthetic algorithmic task 18 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:2a0aaa7f-b9ea-52de-9328-1399a10e9ab7",
+      "text": "MaRDMO large benchmark 8 (large synthetic benchmark 8 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:6cff2bbc-323c-5063-ae50-044412ec2b33",
+        "text": "MaRDMO large algorithmic task 17 (large synthetic algorithmic task 17 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7e60ac02-f106-578b-80a8-afdd0cbd316d",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 19",
+    "Description": "large synthetic algorithmic task 19 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:ea07aeaf-b646-516f-b20d-008702d46d68",
+      "text": "MaRDMO large benchmark 9 (large synthetic benchmark 9 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:2099febe-21ea-5e10-a5b9-0065cd8c7700",
+        "text": "MaRDMO large algorithmic task 18 (large synthetic algorithmic task 18 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a077224a-4bf3-55dc-a8ef-cc2c022eaf55",
+   "section": "Problem",
+   "answers": {
+    "Name": "MaRDMO large algorithmic task 20",
+    "Description": "large synthetic algorithmic task 20 of the MaRDMO tests",
+    "BRelatant": [
+     {
+      "id": "user:7c6e0844-3a15-5677-a7bd-f5834c5f7d1e",
+      "text": "MaRDMO large benchmark 10 (large synthetic benchmark 10 of the MaRDMO tests) [project]"
+     }
+    ]
+   },
+   "blocks": {
+    "problem-to-problem": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:7e60ac02-f106-578b-80a8-afdd0cbd316d",
+        "text": "MaRDMO large algorithmic task 19 (large synthetic algorithmic task 19 of the MaRDMO tests) [project]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f749bb9e-f69d-5d13-a473-6ec3cb29dc04",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 1",
+    "Description": "large synthetic software 1 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-1"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:ebb2a904-38f4-5a77-aac6-6cc9011072c6",
+      "text": "MaRDMO large benchmark 1 (large synthetic benchmark 1 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:ebb2a904-38f4-5a77-aac6-6cc9011072c6",
+      "text": "MaRDMO large benchmark 1 (large synthetic benchmark 1 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "mardi:Q6826014",
+      "text": "HPL (No Description Provided!) [mardi]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:f04df89e-1b06-54a9-ab48-6d0346bfcde4",
+      "text": "MaRDMO large software 2 (large synthetic software 2 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "user:f04df89e-1b06-54a9-ab48-6d0346bfcde4",
+      "text": "MaRDMO large software 2 (large synthetic software 2 of the MaRDMO tests) [project]"
+     },
+     {
+      "id": "mardi:Q6825400",
+      "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f04df89e-1b06-54a9-ab48-6d0346bfcde4",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 2",
+    "Description": "large synthetic software 2 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-2"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:6853106d-e5f0-58ad-b0ad-2f8a28067481",
+      "text": "MaRDMO large benchmark 2 (large synthetic benchmark 2 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:1c6d8f13-0087-56c3-8406-7ace5375ab1d",
+      "text": "MaRDMO large software 3 (large synthetic software 3 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1c6d8f13-0087-56c3-8406-7ace5375ab1d",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 3",
+    "Description": "large synthetic software 3 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-3"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:74a84586-9cd5-59db-94c5-9a94e88055d5",
+      "text": "MaRDMO large benchmark 3 (large synthetic benchmark 3 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:88a0b84d-bdde-5a5b-96c4-457bea25000d",
+      "text": "MaRDMO large software 4 (large synthetic software 4 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:88a0b84d-bdde-5a5b-96c4-457bea25000d",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 4",
+    "Description": "large synthetic software 4 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-4"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:3782e066-f053-5b6e-8c36-d9b1606d2066",
+      "text": "MaRDMO large benchmark 4 (large synthetic benchmark 4 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:4eaa7a67-7c9e-5aee-8ea2-25c65301b9eb",
+      "text": "MaRDMO large software 5 (large synthetic software 5 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4eaa7a67-7c9e-5aee-8ea2-25c65301b9eb",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 5",
+    "Description": "large synthetic software 5 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-5"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:4be80054-26ae-5d91-b7e6-d77f15281985",
+      "text": "MaRDMO large benchmark 5 (large synthetic benchmark 5 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:787ad402-7675-5bc4-818f-c3c6f9e92ef3",
+      "text": "MaRDMO large software 6 (large synthetic software 6 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:787ad402-7675-5bc4-818f-c3c6f9e92ef3",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 6",
+    "Description": "large synthetic software 6 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-6"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:01c77417-13f1-5c7a-adce-0c3f8557d1d3",
+      "text": "MaRDMO large benchmark 6 (large synthetic benchmark 6 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:5e83be3e-7e06-520c-9fde-a1aa60b2e1ef",
+      "text": "MaRDMO large software 7 (large synthetic software 7 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:5e83be3e-7e06-520c-9fde-a1aa60b2e1ef",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 7",
+    "Description": "large synthetic software 7 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-7"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:26124f8b-bdf7-5b8e-8145-e11b0b541c46",
+      "text": "MaRDMO large benchmark 7 (large synthetic benchmark 7 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:a96b5a44-3746-5792-af2a-20ee822ab96b",
+      "text": "MaRDMO large software 8 (large synthetic software 8 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a96b5a44-3746-5792-af2a-20ee822ab96b",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 8",
+    "Description": "large synthetic software 8 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-8"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:2a0aaa7f-b9ea-52de-9328-1399a10e9ab7",
+      "text": "MaRDMO large benchmark 8 (large synthetic benchmark 8 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:a18b7432-d4fd-590f-8c54-8db7db08c6d6",
+      "text": "MaRDMO large software 9 (large synthetic software 9 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a18b7432-d4fd-590f-8c54-8db7db08c6d6",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 9",
+    "Description": "large synthetic software 9 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-9"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:ea07aeaf-b646-516f-b20d-008702d46d68",
+      "text": "MaRDMO large benchmark 9 (large synthetic benchmark 9 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:66d9ce3d-0447-55a5-ae21-484755730485",
+      "text": "MaRDMO large software 10 (large synthetic software 10 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:66d9ce3d-0447-55a5-ae21-484755730485",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 10",
+    "Description": "large synthetic software 10 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-10"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:7c6e0844-3a15-5677-a7bd-f5834c5f7d1e",
+      "text": "MaRDMO large benchmark 10 (large synthetic benchmark 10 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:7b0b191c-a9b0-53c6-a73a-043f0a0f798b",
+      "text": "MaRDMO large software 11 (large synthetic software 11 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7b0b191c-a9b0-53c6-a73a-043f0a0f798b",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 11",
+    "Description": "large synthetic software 11 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-11"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:ebb2a904-38f4-5a77-aac6-6cc9011072c6",
+      "text": "MaRDMO large benchmark 1 (large synthetic benchmark 1 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:507d2d83-10f7-5f31-950b-e3e222cd65a5",
+      "text": "MaRDMO large software 12 (large synthetic software 12 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:507d2d83-10f7-5f31-950b-e3e222cd65a5",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 12",
+    "Description": "large synthetic software 12 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-12"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:6853106d-e5f0-58ad-b0ad-2f8a28067481",
+      "text": "MaRDMO large benchmark 2 (large synthetic benchmark 2 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:c4decd57-67a1-5504-aa44-1e180ce6a256",
+      "text": "MaRDMO large software 13 (large synthetic software 13 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c4decd57-67a1-5504-aa44-1e180ce6a256",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 13",
+    "Description": "large synthetic software 13 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-13"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:74a84586-9cd5-59db-94c5-9a94e88055d5",
+      "text": "MaRDMO large benchmark 3 (large synthetic benchmark 3 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:15f24e85-1f1d-5fd7-b6dd-f2ee91eb54fe",
+      "text": "MaRDMO large software 14 (large synthetic software 14 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:15f24e85-1f1d-5fd7-b6dd-f2ee91eb54fe",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 14",
+    "Description": "large synthetic software 14 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-14"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:3782e066-f053-5b6e-8c36-d9b1606d2066",
+      "text": "MaRDMO large benchmark 4 (large synthetic benchmark 4 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:70799e6e-55e4-5685-8e57-cbbc326354c0",
+      "text": "MaRDMO large software 15 (large synthetic software 15 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:70799e6e-55e4-5685-8e57-cbbc326354c0",
+   "section": "Software",
+   "answers": {
+    "Name": "MaRDMO large software 15",
+    "Description": "large synthetic software 15 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "source-code-repository-url",
+      "text": "https://github.com/MaRDI4NFDI/large-15"
+     }
+    ],
+    "BRelatant": [
+     {
+      "id": "user:4be80054-26ae-5d91-b7e6-d77f15281985",
+      "text": "MaRDMO large benchmark 5 (large synthetic benchmark 5 of the MaRDMO tests) [project]"
+     }
+    ],
+    "Programming Language": [
+     {
+      "id": "mardi:Q6230810",
+      "text": "Python (general-purpose programming language) [mardi]"
+     }
+    ],
+    "Dependency": [
+     {
+      "id": "user:f749bb9e-f69d-5d13-a473-6ec3cb29dc04",
+      "text": "MaRDMO large software 1 (large synthetic software 1 of the MaRDMO tests) [project]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6825400",
+   "section": "Software",
+   "answers": {
+    "Name": "LAPACK - Linear Algebra PACKage",
+    "Description": "Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).",
+    "Reference": [
+     {
+      "option": "swmath",
+      "text": "503"
+     },
+     {
+      "option": "described-at-url",
+      "text": "http://www.netlib.org/lapack/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ebb2a904-38f4-5a77-aac6-6cc9011072c6",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MaRDMO large benchmark 1",
+    "Description": "large synthetic benchmark 1 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://www.mardi4nfdi.de/large/benchmark/1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:6853106d-e5f0-58ad-b0ad-2f8a28067481",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MaRDMO large benchmark 2",
+    "Description": "large synthetic benchmark 2 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://www.mardi4nfdi.de/large/benchmark/2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:74a84586-9cd5-59db-94c5-9a94e88055d5",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MaRDMO large benchmark 3",
+    "Description": "large synthetic benchmark 3 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://www.mardi4nfdi.de/large/benchmark/3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:3782e066-f053-5b6e-8c36-d9b1606d2066",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MaRDMO large benchmark 4",
+    "Description": "large synthetic benchmark 4 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://www.mardi4nfdi.de/large/benchmark/4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4be80054-26ae-5d91-b7e6-d77f15281985",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MaRDMO large benchmark 5",
+    "Description": "large synthetic benchmark 5 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://www.mardi4nfdi.de/large/benchmark/5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:01c77417-13f1-5c7a-adce-0c3f8557d1d3",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MaRDMO large benchmark 6",
+    "Description": "large synthetic benchmark 6 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://www.mardi4nfdi.de/large/benchmark/6"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:26124f8b-bdf7-5b8e-8145-e11b0b541c46",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MaRDMO large benchmark 7",
+    "Description": "large synthetic benchmark 7 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://www.mardi4nfdi.de/large/benchmark/7"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:2a0aaa7f-b9ea-52de-9328-1399a10e9ab7",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MaRDMO large benchmark 8",
+    "Description": "large synthetic benchmark 8 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://www.mardi4nfdi.de/large/benchmark/8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ea07aeaf-b646-516f-b20d-008702d46d68",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MaRDMO large benchmark 9",
+    "Description": "large synthetic benchmark 9 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://www.mardi4nfdi.de/large/benchmark/9"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7c6e0844-3a15-5677-a7bd-f5834c5f7d1e",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "MaRDMO large benchmark 10",
+    "Description": "large synthetic benchmark 10 of the MaRDMO tests",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://www.mardi4nfdi.de/large/benchmark/10"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6826014",
+   "section": "Benchmark",
+   "answers": {
+    "Name": "HPL",
+    "Description": "No Description Provided!",
+    "Reference": [
+     {
+      "option": "described-at-url",
+      "text": "https://www.netlib.org/benchmark/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q1591199",
+   "section": "Publication",
+   "answers": {
+    "Name": "Numerical linear algebra algorithms and software",
+    "Description": "scientific article; zbMATH DE number 1546560",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1016/S0377-0427(00)00400-3"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-benchmark-or-software": [
+     {
+      "P2BS": "documents",
+      "BSRelatant": [
+       {
+        "id": "mardi:Q6825400",
+        "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825571",
+        "text": "ScaLAPACK - Scalable Linear Algebra PACKage (No Description Provided!) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q3835990",
+   "section": "Publication",
+   "answers": {
+    "Name": "LAPACK Users' Guide",
+    "Description": "scientific article; zbMATH DE number 1372110",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1137/1.9780898719604"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-benchmark-or-software": [
+     {
+      "P2BS": "documents",
+      "BSRelatant": [
+       {
+        "id": "mardi:Q6825373",
+        "text": "SUITESPARSE: A Suite Of Sparse Matrix Software (No Description Provided!) [mardi]"
+       },
+       {
+        "id": "mardi:Q6825400",
+        "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6824988",
+   "section": "Publication",
+   "answers": {
+    "Name": "The LINPACK Benchmark: An explanation",
+    "Description": "book chapter",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1007/3-540-18991-2_27"
+     }
+    ],
+    "Entrytype": "chapter"
+   },
+   "blocks": {
+    "publication-to-benchmark-or-software": [
+     {
+      "P2BS": "documents",
+      "BSRelatant": [
+       {
+        "id": "mardi:Q6826014",
+        "text": "HPL (No Description Provided!) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6825078",
+   "section": "Publication",
+   "answers": {
+    "Name": "The LINPACK Benchmark: past, present and future",
+    "Description": "scientific article",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1002/cpe.728"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-benchmark-or-software": [
+     {
+      "P2BS": "documents",
+      "BSRelatant": [
+       {
+        "id": "mardi:Q6826014",
+        "text": "HPL (No Description Provided!) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

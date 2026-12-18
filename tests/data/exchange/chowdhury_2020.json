@@ -1,0 +1,2202 @@
+{
+ "format": "mardmo-documentation/1",
+ "catalog": "mardmo-model-catalog",
+ "items": [
+  {
+   "id": "mardi:Q106331",
+   "section": "Research Field",
+   "answers": {
+    "Name": "medicine",
+    "Description": "field of study for diagnosing, treating and preventing disease",
+    "Alias": [
+     "medical",
+     "medicalism"
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q1501412",
+   "section": "Research Problem",
+   "answers": {
+    "Name": "glucose tolerance test",
+    "Description": "type of medical test",
+    "Alias": [
+     "GTT",
+     "OGTT",
+     "oral glucose tolerance test"
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q106331",
+      "text": "medicine (field of study for diagnosing, treating and preventing disease)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a3d14d4b-ca6e-55d6-bf01-c5fc5c67c21e",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "glucose-insulin dynamics in blood model",
+    "Description": "mathematical model of glucose-tolerance test",
+    "Long Description": [
+     "Mathematical model describing the glucose-insulin dynamics in the human body with a focus on blood levels."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "wikidata:Q1501412",
+      "text": "glucose tolerance test (type of medical test)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:d7bedd04-b400-5f0e-95d8-4ca845c32b86",
+        "text": "blood glucose and insulin level ODE system (system of ordinary differential equations describing the levels of glucose and insulin in the human blood)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:6b932157-c761-5bbc-b33b-ac0de376e5c0",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "glucose-hormone dynamics in blood and digestive system model",
+    "Description": "mathematical model of glucose-tolerance test with glucose ingestion via the digestive system",
+    "Long Description": [
+     "Mathematical model describing the glucose-hormone dynamics in the human body with a focus on levels in blood and digestive system. It extends the glucose-insulin dynamics in blood model by a digestive compartment; h represents the net effect of all glucose-regulating hormones instead of insulin only."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "wikidata:Q1501412",
+      "text": "glucose tolerance test (type of medical test)"
+     }
+    ],
+    "TRelatant": [
+     {
+      "id": "user:39c3f8cc-9579-5539-8920-5b9a7c98833b",
+      "text": "determine the pre-diabetic status of a person from glucose tolerance test data (non-linear fit of the blood glucose solution to glucose tolerance test data)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:71dbe632-52de-53a2-afee-a0768b05160a",
+        "text": "glucose and hormone level in blood and digestive system ODE system (system of ordinary differential equations describing the levels of glucose and hormone in the human blood and digestive system)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:26f16464-3037-5583-ad04-6e2015fb7c95",
+        "text": "initial condition for the glucose disturbance (condition for the initial glucose disturbance)"
+       },
+       {
+        "id": "user:2d171b1e-1615-5772-9552-267eb4dc3476",
+        "text": "initial condition for the blood glucose disturbance (condition for the initial blood glucose disturbance)"
+       },
+       {
+        "id": "user:25487391-51a1-5f5c-9ba7-0aa62dd32b2e",
+        "text": "initial condition for the effective hormone level (condition for the initial effective hormone level)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:66a71493-11c0-54dc-b37d-0f51573aa89b",
+        "text": "blood glucose concentration analytical solution (analytical solution for the blood glucose concentration after glucose ingestion, for the underdamped case)"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:a3d14d4b-ca6e-55d6-bf01-c5fc5c67c21e",
+        "text": "glucose-insulin dynamics in blood model (mathematical model of glucose-tolerance test)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:be26034e-9236-5252-bcf8-9966173c205d",
+        "text": "blood glucose increase rate assumption (assumption that blood glucose increases at the rate at which ingested glucose leaves the digestive system)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:d7bedd04-b400-5f0e-95d8-4ca845c32b86",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "blood glucose and insulin level ODE system",
+    "Description": "system of ordinary differential equations describing the levels of glucose and insulin in the human blood",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\begin{align} \\frac{dD_2}{dt} &= -a_1D_2-a_2h+I \\\\ \\frac{dh}{dt} &= b_1D_2-b_2h \\end{align}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "D_2",
+      "Element Quantity": {
+       "id": "user:3358eb52-c41a-5518-927f-e01d181dd672",
+       "text": "blood glucose excess (blood glucose level compared to fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "h",
+      "Element Quantity": {
+       "id": "user:4e7773ff-7e16-56b4-8272-00739d3c7701",
+       "text": "blood insulin excess (blood insulin level compared to fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "a_1",
+      "Element Quantity": {
+       "id": "user:0092c187-63b1-5800-a142-118e6f3b86f5",
+       "text": "glucose removal rate constant independent of insulin (rate constant for the glucose removal)"
+      }
+     },
+     {
+      "Element Symbol": "a_2",
+      "Element Quantity": {
+       "id": "user:e0639aae-3a36-5663-a6ce-bbaafc6de9b2",
+       "text": "glucose removal rate constant dependent of insulin (rate constant for the glucose removal)"
+      }
+     },
+     {
+      "Element Symbol": "b_1",
+      "Element Quantity": {
+       "id": "user:7e7ed2a6-d5db-5e57-9a76-8aad5885786e",
+       "text": "insulin release rate constant due to glucose (rate constant for insulin release)"
+      }
+     },
+     {
+      "Element Symbol": "b_2",
+      "Element Quantity": {
+       "id": "user:a272526a-0e1f-5cc6-bcdc-5d8f455ffa3c",
+       "text": "insulin removal rate constant independent of glucose (rate constant for insulin removal)"
+      }
+     },
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "user:d5810b84-0be6-5041-80e5-a2e4ccad0d49",
+       "text": "blood glucose increase rate (rate of increase of blood glucose due to absorption of glucose from intestines)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:68ac6e83-2232-505e-bcc6-c595090d0c57",
+        "text": "blood glucose level ODE (ordinary differential equation describing the level of glucose in the human blood)"
+       },
+       {
+        "id": "user:3ab31b8e-c806-5a69-8d89-7ffa304bfb6e",
+        "text": "blood insulin level ODE (ordinary differential equation describing the level of insulin in the human blood)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:68ac6e83-2232-505e-bcc6-c595090d0c57",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "blood glucose level ODE",
+    "Description": "ordinary differential equation describing the level of glucose in the human blood",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dD_2}{dt} = -a_1D_2-a_2h+I"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "D_2",
+      "Element Quantity": {
+       "id": "user:3358eb52-c41a-5518-927f-e01d181dd672",
+       "text": "blood glucose excess (blood glucose level compared to fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "a_1",
+      "Element Quantity": {
+       "id": "user:0092c187-63b1-5800-a142-118e6f3b86f5",
+       "text": "glucose removal rate constant independent of insulin (rate constant for the glucose removal)"
+      }
+     },
+     {
+      "Element Symbol": "a_2",
+      "Element Quantity": {
+       "id": "user:e0639aae-3a36-5663-a6ce-bbaafc6de9b2",
+       "text": "glucose removal rate constant dependent of insulin (rate constant for the glucose removal)"
+      }
+     },
+     {
+      "Element Symbol": "h",
+      "Element Quantity": {
+       "id": "user:4e7773ff-7e16-56b4-8272-00739d3c7701",
+       "text": "blood insulin excess (blood insulin level compared to fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "user:d5810b84-0be6-5041-80e5-a2e4ccad0d49",
+       "text": "blood glucose increase rate (rate of increase of blood glucose due to absorption of glucose from intestines)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:3ab31b8e-c806-5a69-8d89-7ffa304bfb6e",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "blood insulin level ODE",
+    "Description": "ordinary differential equation describing the level of insulin in the human blood",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dh}{dt} = b_1D_2-b_2h"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "h",
+      "Element Quantity": {
+       "id": "user:4e7773ff-7e16-56b4-8272-00739d3c7701",
+       "text": "blood insulin excess (blood insulin level compared to fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "b_1",
+      "Element Quantity": {
+       "id": "user:7e7ed2a6-d5db-5e57-9a76-8aad5885786e",
+       "text": "insulin release rate constant due to glucose (rate constant for insulin release)"
+      }
+     },
+     {
+      "Element Symbol": "b_2",
+      "Element Quantity": {
+       "id": "user:a272526a-0e1f-5cc6-bcdc-5d8f455ffa3c",
+       "text": "insulin removal rate constant independent of glucose (rate constant for insulin removal)"
+      }
+     },
+     {
+      "Element Symbol": "D_2",
+      "Element Quantity": {
+       "id": "user:3358eb52-c41a-5518-927f-e01d181dd672",
+       "text": "blood glucose excess (blood glucose level compared to fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:71dbe632-52de-53a2-afee-a0768b05160a",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "glucose and hormone level in blood and digestive system ODE system",
+    "Description": "system of ordinary differential equations describing the levels of glucose and hormone in the human blood and digestive system",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\begin{align} \\frac{dD_1}{dt} &= -\\frac{D_1}{\\tau} \\\\ \\frac{dD_2}{dt} &= \\frac{D_1}{\\tau}-a_1D_2-a_2h \\\\ \\frac{dh}{dt} &= b_1D_2-b_2h \\end{align}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "D_1",
+      "Element Quantity": {
+       "id": "user:06948236-fe09-5c0d-ba1e-4c99a964238c",
+       "text": "glucose disturbance level in digestive system (concentration of glucose in digestive system, expressed as blood concentration equivalent)"
+      }
+     },
+     {
+      "Element Symbol": "D_2",
+      "Element Quantity": {
+       "id": "user:328f6a65-d49e-58a2-9b6c-0f9822bae5ff",
+       "text": "glucose disturbance level in blood (concentration of glucose in blood compared to fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "h",
+      "Element Quantity": {
+       "id": "user:be438785-02d6-5dfa-8b72-9b38498c729c",
+       "text": "effective hormone level in blood (concentration of hormone in blood compared to fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "\\tau",
+      "Element Quantity": {
+       "id": "user:0f492b2e-1ed3-59a5-a0a1-768f52cb5f60",
+       "text": "time constant of decreasing glucose level in digestive system (total time to decrease glucose level to 1/e of the maximum value)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "a_1",
+      "Element Quantity": {
+       "id": "user:662f67ea-ed9d-5bab-aba5-5d1ceacb677f",
+       "text": "rate constant of the hormone independent decrease of glucose level in the blood (glucose level decrease rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "a_2",
+      "Element Quantity": {
+       "id": "user:9acf462b-7641-5dd7-a31e-ac9a4a29cdb5",
+       "text": "rate constant of the hormone dependent decrease of glucose level in the blood (glucose level decrease rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "b_1",
+      "Element Quantity": {
+       "id": "user:7af83e40-42f5-5e87-aaea-0e29d4cd6914",
+       "text": "rate constant of release of the hormone due to blood glucose disturbance (hormone release rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "b_2",
+      "Element Quantity": {
+       "id": "user:a136c3d4-cb99-5c4f-ad68-1f9fe67fceab",
+       "text": "rate constant for the removal of the hormone due to disturbance of the blood hormone level (hormone removal rate constant)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:aed77205-8b96-5567-80ef-030479ba17e4",
+        "text": "glucose disturbance level in digestive system ODE (ordinary differential equation describing the glucose disturbance level in the digestive system)"
+       },
+       {
+        "id": "user:281e73df-3f18-5cef-a4a6-9d61eaf9c69b",
+        "text": "glucose disturbance level in blood ODE (ordinary differential equation describing the glucose disturbance level in blood)"
+       },
+       {
+        "id": "user:dd62cd72-2ad8-5682-a1aa-fad3a96fcef7",
+        "text": "effective hormone level in blood ODE (ordinary differential equation describing the effective hormone level in blood)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:26f16464-3037-5583-ad04-6e2015fb7c95",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "initial condition for the glucose disturbance",
+    "Description": "condition for the initial glucose disturbance",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "D_1(0) = A_GD"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "D_1(0)",
+      "Element Quantity": {
+       "id": "user:218c73c0-ba8e-5838-9fd8-1953be981eff",
+       "text": "initial glucose disturbance level in digestive system (initial concentration of glucose in digestive system, expressed as blood concentration equivalent)"
+      }
+     },
+     {
+      "Element Symbol": "A_G",
+      "Element Quantity": {
+       "id": "user:0835ef07-bd0a-51c1-9e4f-5da25ebc4cdf",
+       "text": "glucose obtained in body from food (percentage of glucose obtained in body from food uptake, per blood distribution volume)"
+      }
+     },
+     {
+      "Element Symbol": "D",
+      "Element Quantity": {
+       "id": "user:95164513-1834-5bca-9fe3-63bb22d41063",
+       "text": "food uptake (amount of food taken up)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:2d171b1e-1615-5772-9552-267eb4dc3476",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "initial condition for the blood glucose disturbance",
+    "Description": "condition for the initial blood glucose disturbance",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "D_2(0) = 0"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "D_2",
+      "Element Quantity": {
+       "id": "user:328f6a65-d49e-58a2-9b6c-0f9822bae5ff",
+       "text": "glucose disturbance level in blood (concentration of glucose in blood compared to fasting state)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:25487391-51a1-5f5c-9ba7-0aa62dd32b2e",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "initial condition for the effective hormone level",
+    "Description": "condition for the initial effective hormone level",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "h(0) = 0"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "h",
+      "Element Quantity": {
+       "id": "user:be438785-02d6-5dfa-8b72-9b38498c729c",
+       "text": "effective hormone level in blood (concentration of hormone in blood compared to fasting state)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:aed77205-8b96-5567-80ef-030479ba17e4",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "glucose disturbance level in digestive system ODE",
+    "Description": "ordinary differential equation describing the glucose disturbance level in the digestive system",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dD_1}{dt} = -\\frac{D_1}{\\tau}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "D_1",
+      "Element Quantity": {
+       "id": "user:06948236-fe09-5c0d-ba1e-4c99a964238c",
+       "text": "glucose disturbance level in digestive system (concentration of glucose in digestive system, expressed as blood concentration equivalent)"
+      }
+     },
+     {
+      "Element Symbol": "\\tau",
+      "Element Quantity": {
+       "id": "user:0f492b2e-1ed3-59a5-a0a1-768f52cb5f60",
+       "text": "time constant of decreasing glucose level in digestive system (total time to decrease glucose level to 1/e of the maximum value)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:281e73df-3f18-5cef-a4a6-9d61eaf9c69b",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "glucose disturbance level in blood ODE",
+    "Description": "ordinary differential equation describing the glucose disturbance level in blood",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dD_2}{dt} = \\frac{D_1}{\\tau}-a_1D_2-a_2h"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "D_2",
+      "Element Quantity": {
+       "id": "user:328f6a65-d49e-58a2-9b6c-0f9822bae5ff",
+       "text": "glucose disturbance level in blood (concentration of glucose in blood compared to fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "D_1",
+      "Element Quantity": {
+       "id": "user:06948236-fe09-5c0d-ba1e-4c99a964238c",
+       "text": "glucose disturbance level in digestive system (concentration of glucose in digestive system, expressed as blood concentration equivalent)"
+      }
+     },
+     {
+      "Element Symbol": "\\tau",
+      "Element Quantity": {
+       "id": "user:0f492b2e-1ed3-59a5-a0a1-768f52cb5f60",
+       "text": "time constant of decreasing glucose level in digestive system (total time to decrease glucose level to 1/e of the maximum value)"
+      }
+     },
+     {
+      "Element Symbol": "a_1",
+      "Element Quantity": {
+       "id": "user:662f67ea-ed9d-5bab-aba5-5d1ceacb677f",
+       "text": "rate constant of the hormone independent decrease of glucose level in the blood (glucose level decrease rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "a_2",
+      "Element Quantity": {
+       "id": "user:9acf462b-7641-5dd7-a31e-ac9a4a29cdb5",
+       "text": "rate constant of the hormone dependent decrease of glucose level in the blood (glucose level decrease rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "h",
+      "Element Quantity": {
+       "id": "user:be438785-02d6-5dfa-8b72-9b38498c729c",
+       "text": "effective hormone level in blood (concentration of hormone in blood compared to fasting state)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:dd62cd72-2ad8-5682-a1aa-fad3a96fcef7",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "effective hormone level in blood ODE",
+    "Description": "ordinary differential equation describing the effective hormone level in blood",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dh}{dt} = b_1D_2-b_2h"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "h",
+      "Element Quantity": {
+       "id": "user:be438785-02d6-5dfa-8b72-9b38498c729c",
+       "text": "effective hormone level in blood (concentration of hormone in blood compared to fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "b_1",
+      "Element Quantity": {
+       "id": "user:7af83e40-42f5-5e87-aaea-0e29d4cd6914",
+       "text": "rate constant of release of the hormone due to blood glucose disturbance (hormone release rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "b_2",
+      "Element Quantity": {
+       "id": "user:a136c3d4-cb99-5c4f-ad68-1f9fe67fceab",
+       "text": "rate constant for the removal of the hormone due to disturbance of the blood hormone level (hormone removal rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "D_2",
+      "Element Quantity": {
+       "id": "user:328f6a65-d49e-58a2-9b6c-0f9822bae5ff",
+       "text": "glucose disturbance level in blood (concentration of glucose in blood compared to fasting state)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:be26034e-9236-5252-bcf8-9966173c205d",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "blood glucose increase rate assumption",
+    "Description": "assumption that blood glucose increases at the rate at which ingested glucose leaves the digestive system",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-linear",
+     "is-time-continuous"
+    ],
+    "Formula": [
+     "I(t) = \\frac{D_1}{\\tau}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "\\tau",
+      "Element Quantity": {
+       "id": "user:0f492b2e-1ed3-59a5-a0a1-768f52cb5f60",
+       "text": "time constant of decreasing glucose level in digestive system (total time to decrease glucose level to 1/e of the maximum value)"
+      }
+     },
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "user:d5810b84-0be6-5041-80e5-a2e4ccad0d49",
+       "text": "blood glucose increase rate (rate of increase of blood glucose due to absorption of glucose from intestines)"
+      }
+     },
+     {
+      "Element Symbol": "D_1",
+      "Element Quantity": {
+       "id": "user:06948236-fe09-5c0d-ba1e-4c99a964238c",
+       "text": "glucose disturbance level in digestive system (concentration of glucose in digestive system, expressed as blood concentration equivalent)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:66a71493-11c0-54dc-b37d-0f51573aa89b",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "blood glucose concentration analytical solution",
+    "Description": "analytical solution for the blood glucose concentration after glucose ingestion, for the underdamped case",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "Formula": [
+     "G(t) = G_b + e^{-\\alpha t} \\left ( -C_0 \\cos(\\omega t) + \\frac{D_1(0) + C_0 - \\alpha C_0 \\tau}{\\omega \\tau} \\sin(\\omega t) \\right ) + C_0 e^{\\frac{-t}{\\tau}}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "G",
+      "Element Quantity": {
+       "id": "user:cf0f1166-f8b7-5069-968b-790b1ce5f0b5",
+       "text": "blood glucose concentration (concentration of glucose in blood)"
+      }
+     },
+     {
+      "Element Symbol": "G_b",
+      "Element Quantity": {
+       "id": "user:b427b6b9-e3eb-5f90-85c1-84740628b653",
+       "text": "fasting blood glucose concentration (concentration of glucose in blood in fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "D_1(0)",
+      "Element Quantity": {
+       "id": "user:218c73c0-ba8e-5838-9fd8-1953be981eff",
+       "text": "initial glucose disturbance level in digestive system (initial concentration of glucose in digestive system, expressed as blood concentration equivalent)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:d5252a96-6903-5fda-b691-27dba221c856",
+       "text": "decay parameter of the glucose-hormone oscillator (exponential decay rate of the blood glucose oscillation amplitude)"
+      }
+     },
+     {
+      "Element Symbol": "C_0",
+      "Element Quantity": {
+       "id": "user:16c3232b-c1be-524b-b5ea-b18aa4992589",
+       "text": "amplitude of the ingestion-driven blood glucose disturbance (amplitude of the blood glucose disturbance component that decays with the inflow of glucose from the digestive system)"
+      }
+     },
+     {
+      "Element Symbol": "\\tau",
+      "Element Quantity": {
+       "id": "user:0f492b2e-1ed3-59a5-a0a1-768f52cb5f60",
+       "text": "time constant of decreasing glucose level in digestive system (total time to decrease glucose level to 1/e of the maximum value)"
+      }
+     },
+     {
+      "Element Symbol": "\\omega",
+      "Element Quantity": {
+       "id": "user:1c9481ec-b29d-5d77-ada3-7c098eed906d",
+       "text": "damped angular frequency of the glucose-hormone oscillator (angular frequency at which the damped blood glucose oscillation actually oscillates)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "assumes",
+      "IntraClassElement": [
+       {
+        "id": "user:f86e81b3-cf1f-59f1-a6f9-942d5963fd2a",
+        "text": "underdamped condition of the glucose-hormone oscillator (condition under which the blood glucose disturbance oscillates while decaying)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f86e81b3-cf1f-59f1-a6f9-942d5963fd2a",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "underdamped condition of the glucose-hormone oscillator",
+    "Description": "condition under which the blood glucose disturbance oscillates while decaying",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-static"
+    ],
+    "Formula": [
+     "\\alpha^2 < \\omega_0^2"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:d5252a96-6903-5fda-b691-27dba221c856",
+       "text": "decay parameter of the glucose-hormone oscillator (exponential decay rate of the blood glucose oscillation amplitude)"
+      }
+     },
+     {
+      "Element Symbol": "\\omega_0",
+      "Element Quantity": {
+       "id": "user:fe7b09e1-a128-5b3b-a882-4ac5fe7822ad",
+       "text": "natural angular frequency of the glucose-hormone oscillator (angular frequency of the blood glucose oscillation without damping)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:3358eb52-c41a-5518-927f-e01d181dd672",
+   "section": "Quantity",
+   "answers": {
+    "Name": "blood glucose excess",
+    "Description": "blood glucose level compared to fasting state",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "D_2(t) \\equiv G(t)-G_b"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "D_2",
+      "Element Quantity": {
+       "id": "user:3358eb52-c41a-5518-927f-e01d181dd672",
+       "text": "blood glucose excess (blood glucose level compared to fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "G",
+      "Element Quantity": {
+       "id": "user:cf0f1166-f8b7-5069-968b-790b1ce5f0b5",
+       "text": "blood glucose concentration (concentration of glucose in blood)"
+      }
+     },
+     {
+      "Element Symbol": "G_b",
+      "Element Quantity": {
+       "id": "user:b427b6b9-e3eb-5f90-85c1-84740628b653",
+       "text": "fasting blood glucose concentration (concentration of glucose in blood in fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673699",
+        "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4e7773ff-7e16-56b4-8272-00739d3c7701",
+   "section": "Quantity",
+   "answers": {
+    "Name": "blood insulin excess",
+    "Description": "blood insulin level compared to fasting state",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "h(t) \\equiv H(t)-H_b"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "h",
+      "Element Quantity": {
+       "id": "user:4e7773ff-7e16-56b4-8272-00739d3c7701",
+       "text": "blood insulin excess (blood insulin level compared to fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "H",
+      "Element Quantity": {
+       "id": "user:6d3cb96f-66df-58d5-9dde-f2824d2fdcf2",
+       "text": "blood insulin concentration (concentration of insulin in blood)"
+      }
+     },
+     {
+      "Element Symbol": "H_b",
+      "Element Quantity": {
+       "id": "user:b2d18e4c-0221-51ed-bad4-707c3ffd79f6",
+       "text": "fasting blood insulin concentration (concentration of insulin in blood in fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673699",
+        "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:0092c187-63b1-5800-a142-118e6f3b86f5",
+   "section": "Quantity",
+   "answers": {
+    "Name": "glucose removal rate constant independent of insulin",
+    "Description": "rate constant for the glucose removal",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673803",
+        "text": "reaction rate constant (quantifies the rate of a chemical reaction)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e0639aae-3a36-5663-a6ce-bbaafc6de9b2",
+   "section": "Quantity",
+   "answers": {
+    "Name": "glucose removal rate constant dependent of insulin",
+    "Description": "rate constant for the glucose removal",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673803",
+        "text": "reaction rate constant (quantifies the rate of a chemical reaction)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7e7ed2a6-d5db-5e57-9a76-8aad5885786e",
+   "section": "Quantity",
+   "answers": {
+    "Name": "insulin release rate constant due to glucose",
+    "Description": "rate constant for insulin release",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673803",
+        "text": "reaction rate constant (quantifies the rate of a chemical reaction)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a272526a-0e1f-5cc6-bcdc-5d8f455ffa3c",
+   "section": "Quantity",
+   "answers": {
+    "Name": "insulin removal rate constant independent of glucose",
+    "Description": "rate constant for insulin removal",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673803",
+        "text": "reaction rate constant (quantifies the rate of a chemical reaction)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:d5810b84-0be6-5041-80e5-a2e4ccad0d49",
+   "section": "Quantity",
+   "answers": {
+    "Name": "blood glucose increase rate",
+    "Description": "rate of increase of blood glucose due to absorption of glucose from intestines",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673694",
+        "text": "rate (quantity of process intensivity)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:cf0f1166-f8b7-5069-968b-790b1ce5f0b5",
+   "section": "Quantity",
+   "answers": {
+    "Name": "blood glucose concentration",
+    "Description": "concentration of glucose in blood",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673699",
+        "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b427b6b9-e3eb-5f90-85c1-84740628b653",
+   "section": "Quantity",
+   "answers": {
+    "Name": "fasting blood glucose concentration",
+    "Description": "concentration of glucose in blood in fasting state",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673699",
+        "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6534304",
+   "section": "Quantity",
+   "answers": {
+    "Name": "time",
+    "Description": "dimension in which events can be ordered from the past through the present into the future",
+    "Reference": [
+     {
+      "option": "qudt-quantitykind-id",
+      "text": "Time"
+     }
+    ],
+    "QorQK": "quantity-kind",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-kind-to-quantity": [
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6674052",
+        "text": "point in time (position of a particular instant in time)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6674046",
+        "text": "turn over time (time between two events)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6674045",
+        "text": "period length (length of a period in time units)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673995",
+        "text": "free fall time (characteristic time that would take a body to collapse under its own gravitational attraction, if no other forces existed to oppose the collapse)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673969",
+        "text": "exposure of an individual (exposure (time) of an individual at a certain age)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673931",
+        "text": "duration (physical quantity for describing the temporal distance between events)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673794",
+        "text": "time step (incremental time step)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673735",
+        "text": "age of a person (time elapsed since a person (an individual) was born)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:6d3cb96f-66df-58d5-9dde-f2824d2fdcf2",
+   "section": "Quantity",
+   "answers": {
+    "Name": "blood insulin concentration",
+    "Description": "concentration of insulin in blood",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673699",
+        "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b2d18e4c-0221-51ed-bad4-707c3ffd79f6",
+   "section": "Quantity",
+   "answers": {
+    "Name": "fasting blood insulin concentration",
+    "Description": "concentration of insulin in blood in fasting state",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673699",
+        "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:06948236-fe09-5c0d-ba1e-4c99a964238c",
+   "section": "Quantity",
+   "answers": {
+    "Name": "glucose disturbance level in digestive system",
+    "Description": "concentration of glucose in digestive system, expressed as blood concentration equivalent",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673699",
+        "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:328f6a65-d49e-58a2-9b6c-0f9822bae5ff",
+   "section": "Quantity",
+   "answers": {
+    "Name": "glucose disturbance level in blood",
+    "Description": "concentration of glucose in blood compared to fasting state",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "D_2(t) \\equiv G(t)-G_b"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "D_2",
+      "Element Quantity": {
+       "id": "user:328f6a65-d49e-58a2-9b6c-0f9822bae5ff",
+       "text": "glucose disturbance level in blood (concentration of glucose in blood compared to fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "G",
+      "Element Quantity": {
+       "id": "user:cf0f1166-f8b7-5069-968b-790b1ce5f0b5",
+       "text": "blood glucose concentration (concentration of glucose in blood)"
+      }
+     },
+     {
+      "Element Symbol": "G_b",
+      "Element Quantity": {
+       "id": "user:b427b6b9-e3eb-5f90-85c1-84740628b653",
+       "text": "fasting blood glucose concentration (concentration of glucose in blood in fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673699",
+        "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:be438785-02d6-5dfa-8b72-9b38498c729c",
+   "section": "Quantity",
+   "answers": {
+    "Name": "effective hormone level in blood",
+    "Description": "concentration of hormone in blood compared to fasting state",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "h(t) \\equiv H(t) - H_b"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "h",
+      "Element Quantity": {
+       "id": "user:be438785-02d6-5dfa-8b72-9b38498c729c",
+       "text": "effective hormone level in blood (concentration of hormone in blood compared to fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "H",
+      "Element Quantity": {
+       "id": "user:dcc3480b-5a43-5a21-88ab-c88a2261a13c",
+       "text": "hormone level in blood (concentration of hormone in blood)"
+      }
+     },
+     {
+      "Element Symbol": "H_b",
+      "Element Quantity": {
+       "id": "user:b74ac42d-b970-5149-9310-fa998b4e22c3",
+       "text": "fasting blood hormone concentration (concentration of hormone in blood in fasting state)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673699",
+        "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:0f492b2e-1ed3-59a5-a0a1-768f52cb5f60",
+   "section": "Quantity",
+   "answers": {
+    "Name": "time constant of decreasing glucose level in digestive system",
+    "Description": "total time to decrease glucose level to 1/e of the maximum value",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6534304",
+        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:662f67ea-ed9d-5bab-aba5-5d1ceacb677f",
+   "section": "Quantity",
+   "answers": {
+    "Name": "rate constant of the hormone independent decrease of glucose level in the blood",
+    "Description": "glucose level decrease rate constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673803",
+        "text": "reaction rate constant (quantifies the rate of a chemical reaction)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9acf462b-7641-5dd7-a31e-ac9a4a29cdb5",
+   "section": "Quantity",
+   "answers": {
+    "Name": "rate constant of the hormone dependent decrease of glucose level in the blood",
+    "Description": "glucose level decrease rate constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673803",
+        "text": "reaction rate constant (quantifies the rate of a chemical reaction)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7af83e40-42f5-5e87-aaea-0e29d4cd6914",
+   "section": "Quantity",
+   "answers": {
+    "Name": "rate constant of release of the hormone due to blood glucose disturbance",
+    "Description": "hormone release rate constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673803",
+        "text": "reaction rate constant (quantifies the rate of a chemical reaction)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a136c3d4-cb99-5c4f-ad68-1f9fe67fceab",
+   "section": "Quantity",
+   "answers": {
+    "Name": "rate constant for the removal of the hormone due to disturbance of the blood hormone level",
+    "Description": "hormone removal rate constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673803",
+        "text": "reaction rate constant (quantifies the rate of a chemical reaction)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:0835ef07-bd0a-51c1-9e4f-5da25ebc4cdf",
+   "section": "Quantity",
+   "answers": {
+    "Name": "glucose obtained in body from food",
+    "Description": "percentage of glucose obtained in body from food uptake, per blood distribution volume",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "wikidata:Q98690867",
+        "text": "reciprocal volume (No Description Provided!)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:95164513-1834-5bca-9fe3-63bb22d41063",
+   "section": "Quantity",
+   "answers": {
+    "Name": "food uptake",
+    "Description": "amount of food taken up",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673705",
+        "text": "mass (property of matter to resist changes of the state of motion and to attract other bodies)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:dcc3480b-5a43-5a21-88ab-c88a2261a13c",
+   "section": "Quantity",
+   "answers": {
+    "Name": "hormone level in blood",
+    "Description": "concentration of hormone in blood",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673699",
+        "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b74ac42d-b970-5149-9310-fa998b4e22c3",
+   "section": "Quantity",
+   "answers": {
+    "Name": "fasting blood hormone concentration",
+    "Description": "concentration of hormone in blood in fasting state",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673699",
+        "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q98690867",
+   "section": "Quantity",
+   "answers": {
+    "Name": "reciprocal volume",
+    "Description": "No Description Provided!",
+    "Reference": [
+     {
+      "option": "qudt-quantitykind-id",
+      "text": "InverseVolume"
+     }
+    ],
+    "QorQK": "quantity-kind",
+    "Properties": [
+     "is-dimensional"
+    ]
+   }
+  },
+  {
+   "id": "user:218c73c0-ba8e-5838-9fd8-1953be981eff",
+   "section": "Quantity",
+   "answers": {
+    "Name": "initial glucose disturbance level in digestive system",
+    "Description": "initial concentration of glucose in digestive system, expressed as blood concentration equivalent",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "user:06948236-fe09-5c0d-ba1e-4c99a964238c",
+        "text": "glucose disturbance level in digestive system (concentration of glucose in digestive system, expressed as blood concentration equivalent)"
+       }
+      ]
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673699",
+        "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:d5252a96-6903-5fda-b691-27dba221c856",
+   "section": "Quantity",
+   "answers": {
+    "Name": "decay parameter of the glucose-hormone oscillator",
+    "Description": "exponential decay rate of the blood glucose oscillation amplitude",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "\\alpha \\equiv \\frac{a_1 + b_2}{2}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:d5252a96-6903-5fda-b691-27dba221c856",
+       "text": "decay parameter of the glucose-hormone oscillator (exponential decay rate of the blood glucose oscillation amplitude)"
+      }
+     },
+     {
+      "Element Symbol": "a_1",
+      "Element Quantity": {
+       "id": "user:662f67ea-ed9d-5bab-aba5-5d1ceacb677f",
+       "text": "rate constant of the hormone independent decrease of glucose level in the blood (glucose level decrease rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "b_2",
+      "Element Quantity": {
+       "id": "user:a136c3d4-cb99-5c4f-ad68-1f9fe67fceab",
+       "text": "rate constant for the removal of the hormone due to disturbance of the blood hormone level (hormone removal rate constant)"
+      }
+     }
+    ],
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673912",
+        "text": "damping coefficient (quantifies energy dissipation in dynamic systems, inverse of the time constant of an exponentially decaying quantity)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1c9481ec-b29d-5d77-ada3-7c098eed906d",
+   "section": "Quantity",
+   "answers": {
+    "Name": "damped angular frequency of the glucose-hormone oscillator",
+    "Description": "angular frequency at which the damped blood glucose oscillation actually oscillates",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "\\omega^2 \\equiv \\omega_0^2 - \\alpha^2"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\omega",
+      "Element Quantity": {
+       "id": "user:1c9481ec-b29d-5d77-ada3-7c098eed906d",
+       "text": "damped angular frequency of the glucose-hormone oscillator (angular frequency at which the damped blood glucose oscillation actually oscillates)"
+      }
+     },
+     {
+      "Element Symbol": "\\omega_0",
+      "Element Quantity": {
+       "id": "user:fe7b09e1-a128-5b3b-a882-4ac5fe7822ad",
+       "text": "natural angular frequency of the glucose-hormone oscillator (angular frequency of the blood glucose oscillation without damping)"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:d5252a96-6903-5fda-b691-27dba221c856",
+       "text": "decay parameter of the glucose-hormone oscillator (exponential decay rate of the blood glucose oscillation amplitude)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:fe7b09e1-a128-5b3b-a882-4ac5fe7822ad",
+   "section": "Quantity",
+   "answers": {
+    "Name": "natural angular frequency of the glucose-hormone oscillator",
+    "Description": "angular frequency of the blood glucose oscillation without damping",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "\\omega_0^2 \\equiv a_1 b_2 + a_2 b_1"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\omega_0",
+      "Element Quantity": {
+       "id": "user:fe7b09e1-a128-5b3b-a882-4ac5fe7822ad",
+       "text": "natural angular frequency of the glucose-hormone oscillator (angular frequency of the blood glucose oscillation without damping)"
+      }
+     },
+     {
+      "Element Symbol": "a_1",
+      "Element Quantity": {
+       "id": "user:662f67ea-ed9d-5bab-aba5-5d1ceacb677f",
+       "text": "rate constant of the hormone independent decrease of glucose level in the blood (glucose level decrease rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "a_2",
+      "Element Quantity": {
+       "id": "user:9acf462b-7641-5dd7-a31e-ac9a4a29cdb5",
+       "text": "rate constant of the hormone dependent decrease of glucose level in the blood (glucose level decrease rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "b_1",
+      "Element Quantity": {
+       "id": "user:7af83e40-42f5-5e87-aaea-0e29d4cd6914",
+       "text": "rate constant of release of the hormone due to blood glucose disturbance (hormone release rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "b_2",
+      "Element Quantity": {
+       "id": "user:a136c3d4-cb99-5c4f-ad68-1f9fe67fceab",
+       "text": "rate constant for the removal of the hormone due to disturbance of the blood hormone level (hormone removal rate constant)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c2323119-64d8-5817-98dc-aa5309740cf1",
+   "section": "Quantity",
+   "answers": {
+    "Name": "natural time period of the glucose-hormone oscillator",
+    "Description": "time period of the undamped blood glucose oscillation, below 4 h for normal and at least 4 h for pre-diabetic persons",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "T_0 \\equiv \\frac{2\\pi}{\\omega_0}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "T_0",
+      "Element Quantity": {
+       "id": "user:c2323119-64d8-5817-98dc-aa5309740cf1",
+       "text": "natural time period of the glucose-hormone oscillator (time period of the undamped blood glucose oscillation, below 4 h for normal and at least 4 h for pre-diabetic persons)"
+      }
+     },
+     {
+      "Element Symbol": "\\omega_0",
+      "Element Quantity": {
+       "id": "user:fe7b09e1-a128-5b3b-a882-4ac5fe7822ad",
+       "text": "natural angular frequency of the glucose-hormone oscillator (angular frequency of the blood glucose oscillation without damping)"
+      }
+     }
+    ],
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6674045",
+        "text": "period length (length of a period in time units)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:16c3232b-c1be-524b-b5ea-b18aa4992589",
+   "section": "Quantity",
+   "answers": {
+    "Name": "amplitude of the ingestion-driven blood glucose disturbance",
+    "Description": "amplitude of the blood glucose disturbance component that decays with the inflow of glucose from the digestive system",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "C_0 \\equiv \\frac{D_1(0) (b_2\\tau -1)}{(\\alpha \\tau -1)^2 + \\omega^2 \\tau^2}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "C_0",
+      "Element Quantity": {
+       "id": "user:16c3232b-c1be-524b-b5ea-b18aa4992589",
+       "text": "amplitude of the ingestion-driven blood glucose disturbance (amplitude of the blood glucose disturbance component that decays with the inflow of glucose from the digestive system)"
+      }
+     },
+     {
+      "Element Symbol": "D_1(0)",
+      "Element Quantity": {
+       "id": "user:218c73c0-ba8e-5838-9fd8-1953be981eff",
+       "text": "initial glucose disturbance level in digestive system (initial concentration of glucose in digestive system, expressed as blood concentration equivalent)"
+      }
+     },
+     {
+      "Element Symbol": "b_2",
+      "Element Quantity": {
+       "id": "user:a136c3d4-cb99-5c4f-ad68-1f9fe67fceab",
+       "text": "rate constant for the removal of the hormone due to disturbance of the blood hormone level (hormone removal rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "\\tau",
+      "Element Quantity": {
+       "id": "user:0f492b2e-1ed3-59a5-a0a1-768f52cb5f60",
+       "text": "time constant of decreasing glucose level in digestive system (total time to decrease glucose level to 1/e of the maximum value)"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:d5252a96-6903-5fda-b691-27dba221c856",
+       "text": "decay parameter of the glucose-hormone oscillator (exponential decay rate of the blood glucose oscillation amplitude)"
+      }
+     },
+     {
+      "Element Symbol": "\\omega",
+      "Element Quantity": {
+       "id": "user:1c9481ec-b29d-5d77-ada3-7c098eed906d",
+       "text": "damped angular frequency of the glucose-hormone oscillator (angular frequency at which the damped blood glucose oscillation actually oscillates)"
+      }
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673699",
+        "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:39c3f8cc-9579-5539-8920-5b9a7c98833b",
+   "section": "Task",
+   "answers": {
+    "Name": "determine the pre-diabetic status of a person from glucose tolerance test data",
+    "Description": "non-linear fit of the blood glucose solution to glucose tolerance test data",
+    "Long Description": [
+     "The analytical solution of the glucose-hormone model for the blood glucose concentration is fitted to glucose tolerance test data, i.e. blood glucose measured at several times after the intake of a glucose meal, separately for each person. The fasting blood glucose concentration, the decay parameter, the damped angular frequency, the amplitude of the ingestion-driven blood glucose disturbance and the time constant of the digestive system are estimated by the fit. The natural angular frequency and the natural time period are then computed from the fitted values. A natural time period below 4 hours indicates a normal person, a natural time period of 4 hours or more a pre-diabetic person."
+    ],
+    "Properties": [
+     "is-not-linear",
+     "is-time-discrete"
+    ]
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:66a71493-11c0-54dc-b37d-0f51573aa89b",
+        "text": "blood glucose concentration analytical solution (analytical solution for the blood glucose concentration after glucose ingestion, for the underdamped case)"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "mardi:Q6534304",
+        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+       },
+       {
+        "id": "user:cf0f1166-f8b7-5069-968b-790b1ce5f0b5",
+        "text": "blood glucose concentration (concentration of glucose in blood)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-parameter",
+      "QRelatant": [
+       {
+        "id": "user:218c73c0-ba8e-5838-9fd8-1953be981eff",
+        "text": "initial glucose disturbance level in digestive system (initial concentration of glucose in digestive system, expressed as blood concentration equivalent )"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "user:b427b6b9-e3eb-5f90-85c1-84740628b653",
+        "text": "fasting blood glucose concentration (concentration of glucose in blood in fasting state)"
+       },
+       {
+        "id": "user:d5252a96-6903-5fda-b691-27dba221c856",
+        "text": "decay parameter of the glucose-hormone oscillator (exponential decay rate of the blood glucose oscillation amplitude)"
+       },
+       {
+        "id": "user:0f492b2e-1ed3-59a5-a0a1-768f52cb5f60",
+        "text": "time constant of decreasing glucose level in digestive system (total time to decrease glucose level to 1/e of the maximum value)"
+       },
+       {
+        "id": "user:1c9481ec-b29d-5d77-ada3-7c098eed906d",
+        "text": "damped angular frequency of the glucose-hormone oscillator (angular frequency at which the damped blood glucose oscillation actually oscillates)"
+       },
+       {
+        "id": "user:fe7b09e1-a128-5b3b-a882-4ac5fe7822ad",
+        "text": "natural angular frequency of the glucose-hormone oscillator (angular frequency of the blood glucose oscillation without damping)"
+       },
+       {
+        "id": "user:c2323119-64d8-5817-98dc-aa5309740cf1",
+        "text": "natural time period of the glucose-hormone oscillator (time period of the undamped blood glucose oscillation, below 4 h for normal and at least 4 h for pre-diabetic persons)"
+       },
+       {
+        "id": "user:16c3232b-c1be-524b-b5ea-b18aa4992589",
+        "text": "amplitude of the ingestion-driven blood glucose disturbance (amplitude of the blood glucose disturbance component that decays with the inflow of glucose from the digestive system)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q113824902",
+   "section": "Publication",
+   "answers": {
+    "Name": "A Mathematical Model of the Glucose-tolerance test",
+    "Description": "scientific article published in 1964",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1088/0031-9155/9/2/307"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:a3d14d4b-ca6e-55d6-bf01-c5fc5c67c21e",
+        "text": "glucose-insulin dynamics in blood model (mathematical model of glucose-tolerance test)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ab4070a1-14e5-58dd-880c-534230caaf3c",
+   "section": "Publication",
+   "answers": {
+    "Name": "Mathematical Model of ingested glucose in Glucose-Insulin Regulation",
+    "Description": "scientific article (doi: 10.48550/arxiv.2003.02573)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.48550/arXiv.2003.02573"
+     }
+    ],
+    "Entrytype": "publication",
+    "Date": "2020-00-00T00:00:00Z",
+    "Title": "Mathematical Model of ingested glucose in Glucose-Insulin Regulation",
+    "author": [
+     {
+      "ID": "user:d42b7bbb-dd95-5e4d-9d44-ee21a4136131",
+      "Name": "Sourav Chowdhury",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:24adaa79-0a2f-5e01-b421-7e426dca5983",
+      "Name": "Sourabh Kumar Manna",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:b389069a-69a3-5a74-b4d8-1ac25a8a7a52",
+      "Name": "Suparna Roychowdhury",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:e3fcdadd-bc74-5c19-b202-29da443a2faf",
+      "Name": "Indranath Chaudhuri",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:6b932157-c761-5bbc-b33b-ac0de376e5c0",
+        "text": "glucose-hormone dynamics in blood and digestive system model (mathematical model of glucose-tolerance test with glucose ingestion via the digestive system)"
+       },
+       {
+        "id": "user:39c3f8cc-9579-5539-8920-5b9a7c98833b",
+        "text": "determine the pre-diabetic status of a person from glucose tolerance test data (non-linear fit of the blood glucose solution to glucose tolerance test data)"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

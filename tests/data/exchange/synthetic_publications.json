@@ -1,0 +1,1663 @@
+{
+ "format": "mardmo-documentation/1",
+ "catalog": "mardmo-model-catalog",
+ "items": [
+  {
+   "id": "mardi:Q6684705",
+   "section": "Research Field",
+   "answers": {
+    "Name": "epidemiology",
+    "Description": "study of the patterns, causes, and effects of health and disease conditions"
+   }
+  },
+  {
+   "id": "mardi:Q6684648",
+   "section": "Research Problem",
+   "answers": {
+    "Name": "spreading of infectious diseases",
+    "Description": "spreading of diseases",
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6675171",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "susceptible infectious susceptible model",
+    "Description": "continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q6684648",
+      "text": "spreading of infectious diseases (spreading of diseases) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains",
+      "MFRelatant": [
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       },
+       {
+        "id": "mardi:Q6674298",
+        "text": "rate of change of susceptibles in the SIS model (rate of change of susceptible individuals in the continuous-time SIS model) [mardi]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "mardi:Q6674410",
+        "text": "initial condition for the continuous SI model and SIS model (initial number of susceptible and infectious individuals is equal to the total population) [mardi]"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6675264",
+        "text": "discrete susceptible infectious susceptible model (discrete-time model for the spreding of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6675167",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "susceptible infectious model",
+    "Description": "continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q6684648",
+      "text": "spreading of infectious diseases (spreading of diseases) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains",
+      "MFRelatant": [
+       {
+        "id": "mardi:Q6674290",
+        "text": "rate of change of infectious in the SI model (rate of change of infectious individuals in the continuous-time SI model) [mardi]"
+       },
+       {
+        "id": "mardi:Q6674295",
+        "text": "rate of change of susceptibles in the SI model (rate of change of susceptible individuals in the continuous-time SI model) [mardi]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "mardi:Q6674410",
+        "text": "initial condition for the continuous SI model and SIS model (initial number of susceptible and infectious individuals is equal to the total population) [mardi]"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6675231",
+        "text": "discrete susceptible infectious model (discrete model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6674293",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "rate of change of infectious in the SIS model",
+    "Description": "rate of change of infectious individuals in the continuous-time SIS model",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{d I}{d t} = I \\left( \\frac{\\alpha}{N} S - \\gamma \\right)"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "mardi:Q6673881",
+       "text": "number of infectious individuals (No Description Provided!) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "mardi:Q6673793",
+       "text": "contact rate (average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "mardi:Q6673878",
+       "text": "relative removal rate (probability that one infective will be removed from the infection process during a unit time interval) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future) [mardi]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6674298",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "rate of change of susceptibles in the SIS model",
+    "Description": "rate of change of susceptible individuals in the continuous-time SIS model",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{d S}{d t} = -\\frac{\\alpha}{N} S I + \\gamma I"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "mardi:Q6673881",
+       "text": "number of infectious individuals (No Description Provided!) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "mardi:Q6673793",
+       "text": "contact rate (average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "mardi:Q6673878",
+       "text": "relative removal rate (probability that one infective will be removed from the infection process during a unit time interval) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future) [mardi]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6674410",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "initial condition for the continuous SI model and SIS model",
+    "Description": "initial number of susceptible and infectious individuals is equal to the total population",
+    "Properties": [
+     "is-deterministic"
+    ],
+    "Formula": [
+     "S(0) + I(0) = N"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "mardi:Q6673881",
+       "text": "number of infectious individuals (No Description Provided!) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number) [mardi]"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6674411",
+        "text": "initial condition for the discrete SI model (initial number of susceptible and infectious individuals is equal to the total population) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6674290",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "rate of change of infectious in the SI model",
+    "Description": "rate of change of infectious individuals in the continuous-time SI model",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{d I}{d t}=\\frac{\\alpha}{N} S I"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "mardi:Q6673881",
+       "text": "number of infectious individuals (No Description Provided!) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "mardi:Q6673793",
+       "text": "contact rate (average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future) [mardi]"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6674291",
+        "text": "susceptibles at time step n+1 in the discrete SI model (equation for the susceptibles in the SI model) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6674295",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "rate of change of susceptibles in the SI model",
+    "Description": "rate of change of susceptible individuals in the continuous-time SI model",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{d S}{d t} = -\\frac{\\alpha}{N} S I"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "mardi:Q6673881",
+       "text": "number of infectious individuals (No Description Provided!) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "mardi:Q6673793",
+       "text": "contact rate (average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future) [mardi]"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6674296",
+        "text": "infectious at time step n+1 in the SI model (equation to define the number of infectious individuals in the SI Model) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673881",
+   "section": "Quantity",
+   "answers": {
+    "Name": "number of infectious individuals",
+    "Description": "No Description Provided!",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6674017",
+        "text": "infectious (general quantity for the number of infectious entities) [mardi]"
+       }
+      ]
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673795",
+   "section": "Quantity",
+   "answers": {
+    "Name": "total population size",
+    "Description": "countable quantity representing the number of individuals",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673882",
+   "section": "Quantity",
+   "answers": {
+    "Name": "number of susceptible individuals",
+    "Description": "number",
+    "Long Description": [
+     "The number of susceptible individuals. When a susceptible and an infectious individual come into infectious contact, the susceptible individual contracts the disease and transitions to the infectious compartment."
+    ],
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6674120",
+        "text": "susceptibles (general quantity for susceptible entities) [mardi]"
+       }
+      ]
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673793",
+   "section": "Quantity",
+   "answers": {
+    "Name": "contact rate",
+    "Description": "average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time",
+    "QorQK": "quantity"
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673694",
+        "text": "rate (quantity of process intensivity) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673878",
+   "section": "Quantity",
+   "answers": {
+    "Name": "relative removal rate",
+    "Description": "probability that one infective will be removed from the infection process during a unit time interval",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673694",
+        "text": "rate (quantity of process intensivity) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6534304",
+   "section": "Quantity",
+   "answers": {
+    "Name": "time",
+    "Description": "dimension in which events can be ordered from the past through the present into the future",
+    "Reference": [
+     {
+      "option": "qudt-quantitykind-id",
+      "text": "Time"
+     }
+    ],
+    "QorQK": "quantity-kind",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-kind-to-quantity": [
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673735",
+        "text": "age of a person (time elapsed since a person (an individual) was born) [mardi]"
+       },
+       {
+        "id": "mardi:Q6673794",
+        "text": "time step (incremental time step) [mardi]"
+       },
+       {
+        "id": "mardi:Q6673931",
+        "text": "duration (physical quantity for describing the temporal distance between events) [mardi]"
+       },
+       {
+        "id": "mardi:Q6673969",
+        "text": "exposure of an individual (exposure (time) of an individual at a certain age) [mardi]"
+       },
+       {
+        "id": "mardi:Q6673995",
+        "text": "free fall time (characteristic time that would take a body to collapse under its own gravitational attraction, if no other forces existed to oppose the collapse) [mardi]"
+       },
+       {
+        "id": "mardi:Q6674045",
+        "text": "period length (length of a period in time units) [mardi]"
+       },
+       {
+        "id": "mardi:Q6674046",
+        "text": "turn over time (time between two events) [mardi]"
+       },
+       {
+        "id": "mardi:Q6674052",
+        "text": "point in time (position of a particular instant in time) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q1340492",
+   "section": "Publication",
+   "answers": {
+    "Name": "Some discrete-time SI, SIR, and SIS epidemic models",
+    "Description": "scientific article; zbMATH DE number 703278",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1016/0025-5564(94)90025-6"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675169",
+        "text": "susceptible infectious removed model (continuous-time model for the spreading of infectious diseases considering susceptible, infectious and recovered/removed individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675231",
+        "text": "discrete susceptible infectious model (discrete model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675263",
+        "text": "discrete susceptible infectious removed model (discrete model for the spreading of infectious diseases considering susceptible, infectious and recovered/removed individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675264",
+        "text": "discrete susceptible infectious susceptible model (discrete-time model for the spreding of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675318",
+        "text": "susceptible infectious removed model with births and deaths (discrete-time SIR model with births and deaths) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675319",
+        "text": "susceptible infectious susceptible model with births and deaths (discrete-time SIS model with births and deaths) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q2209172",
+   "section": "Publication",
+   "answers": {
+    "Name": "Fractional-order susceptible-infected model: definition and applications to the study of COVID-19 main protease",
+    "Description": "scientific article; zbMATH DE number 7268196",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1515/FCA-2020-0033"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f8445f87-d3a5-55c3-9b8d-3ba9dcc25666",
+   "section": "Publication",
+   "answers": {
+    "Name": "MTGeophysics.jl: A software repository for magnetotelluric research and applications",
+    "Description": "scientific article (doi: 10.21105/joss.10921)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.21105/joss.10921"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-11-13T00:00:00Z",
+    "Volume": "11",
+    "Issue": "127",
+    "Page": "10921",
+    "Title": "MTGeophysics.jl: A software repository for magnetotelluric research and applications",
+    "journal": [
+     {
+      "ID": "wikidata:Q50817797",
+      "Name": "Journal of Open Source Software",
+      "Description": "academic journal published by Open Journals, covering computer software",
+      "issn": "2475-9066"
+     }
+    ],
+    "author": [
+     {
+      "ID": "wikidata:Q60696173",
+      "Name": "Pankaj K Mishra",
+      "Description": "researcher",
+      "orcid": "0000-0003-4907-4724"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9842cd2a-5f93-5f7a-bc6f-818474fad9bc",
+   "section": "Publication",
+   "answers": {
+    "Name": "8 How to Make Them Glad That You Are There",
+    "Description": "book chapter (doi: 10.1515/9780295804323-012)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1515/9780295804323-012"
+     }
+    ],
+    "Entrytype": "chapter",
+    "Date": "2012-12-31T00:00:00Z",
+    "Page": "56-63",
+    "Title": "8 How to Make Them Glad That You Are There",
+    "journal": [
+     {
+      "ID": "user:2af2c46c-410a-5e0b-b1fe-0498c8499faf",
+      "Name": "How to Work in Someone Else's Country",
+      "Description": "scientific journal"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c9702b41-75a0-5e64-a4f2-4e75e0a6c283",
+   "section": "Publication",
+   "answers": {
+    "Name": "EDUCATION BY ACCESS TO VISUAL INFORMATION – METHODOLOGY OF MOULDING BEHAVIOUR BASED ON INTERNATIONAL RESEARCH PROJECT EXPERIENCES",
+    "Description": "proceedings article (doi: 10.21125/iceri.2016.0535)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.21125/iceri.2016.0535"
+     }
+    ],
+    "Entrytype": "conference paper",
+    "Date": "2016-11-00T00:00:00Z",
+    "Volume": "1",
+    "Page": "6724-6729",
+    "Title": "EDUCATION BY ACCESS TO VISUAL INFORMATION – METHODOLOGY OF MOULDING BEHAVIOUR BASED ON INTERNATIONAL RESEARCH PROJECT EXPERIENCES",
+    "journal": [
+     {
+      "ID": "wikidata:Q51575437",
+      "Name": "ICERI2011 Proceedings",
+      "Description": "proceedings of 2011",
+      "issn": "2340-1095"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:193de70c-9461-5b70-9000-6d9d8a060d45",
+      "Name": "Grzegorz Sierpiński",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:fa075c38-ae1b-567d-8b3e-e15ca00c199d",
+      "Name": "Marcin Staniek",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:540cdbcc-ba38-5d6c-92c5-a082bfbfadcb",
+   "section": "Publication",
+   "answers": {
+    "Name": "Special veterinary therapy",
+    "Description": "scholarly monograph (doi: 10.5962/bhl.title.55633)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.5962/bhl.title.55633"
+     }
+    ],
+    "Entrytype": "monograph",
+    "Date": "1914-00-00T00:00:00Z",
+    "Title": "Special veterinary therapy",
+    "author": [
+     {
+      "ID": "user:18c4e1bb-3eb7-524a-8c8a-1b264a4ac51f",
+      "Name": "Mart R. Steffen",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:0d6de369-de70-5889-aa84-b5c2004f7c36",
+      "Name": "Martin Robert Steffen",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:afce1e6e-883d-565f-8ea4-bcf16235ae8e",
+   "section": "Publication",
+   "answers": {
+    "Name": "Construct validity and reliability of the Thai version of the Brief Illness Perception Questionnaire and its association with overall functioning and health in patients with ankylosing spondylitis",
+    "Description": "scientific article preprint (doi: 10.21203/rs.3.rs-4840802/v1)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.21203/rs.3.rs-4840802/v1"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2024-09-09T00:00:00Z",
+    "Title": "Construct validity and reliability of the Thai version of the Brief Illness Perception Questionnaire and its association with overall functioning and health in patients with ankylosing spondylitis",
+    "author": [
+     {
+      "ID": "user:9bfc5c39-1d69-5738-830a-30193ff20309",
+      "Name": "Praveena Chiowchanwisawakit",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:d62e5b15-7331-5737-8572-0b03b120ac13",
+      "Name": "Woraphat Ratta-apha",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:e10e9dca-e11a-5187-bb6e-721fb69de643",
+      "Name": "Nutwara Meannui",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:72f0bf36-e664-5a9b-8a00-f543da2aaee7",
+   "section": "Publication",
+   "answers": {
+    "Name": "Finite element spaces of double forms",
+    "Description": "scientific article (doi: 10.1007/s00211-026-01579-7)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1007/s00211-026-01579-7"
+     },
+     {
+      "option": "zbmath-de-number",
+      "text": "8290628"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-11-16T00:00:00Z",
+    "Volume": "158",
+    "Issue": "6",
+    "Page": "2563-2637",
+    "Title": "Finite element spaces of double forms",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "journal": [
+     {
+      "ID": "mardi:Q78127",
+      "Name": "Numerische Mathematik",
+      "Description": "scientific journal",
+      "issn": "0029-599X"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:429a86f2-9312-5b34-9e17-34a18b250a17",
+      "Name": "Yakov Berchenko-Kogan",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:2cb5bed1-af7d-53de-a510-3aeec2168666",
+      "Name": "Evan S. Gawlik",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:84cae982-156c-59f9-8d76-14d75e6d5f69",
+   "section": "Publication",
+   "answers": {
+    "Name": "A comparative study of Dark matter flow & hydrodynamic turbulence and its applications",
+    "Description": "presentation (doi: 10.5281/zenodo.6569901)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.5281/zenodo.6569901"
+     }
+    ],
+    "Entrytype": "presentation",
+    "Date": "2022-06-15T00:00:00Z",
+    "Title": "A comparative study of Dark matter flow & hydrodynamic turbulence and its applications",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "wikidata:Q51406994",
+      "Name": "Zhijie Xu",
+      "Description": "researcher (ORCID 0000-0003-0459-4531)",
+      "orcid": "0000-0003-0459-4531"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:35553ff0-c203-52f6-af8d-93c6c04b1f7d",
+   "section": "Publication",
+   "answers": {
+    "Name": "deploy2zenodo – script to deploy your data to zenodo automated via CI pipeline",
+    "Description": "poster (doi: 10.5281/zenodo.10137957)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.5281/zenodo.10137957"
+     }
+    ],
+    "Entrytype": "poster",
+    "Date": "2023-11-15T00:00:00Z",
+    "Title": "deploy2zenodo – script to deploy your data to zenodo automated via CI pipeline",
+    "author": [
+     {
+      "ID": "user:118a583d-ab3d-567e-8638-cf0aceb0a30f",
+      "Name": "Daniel Mohr",
+      "Description": "scientist (ORCID iD 0000-0002-9382-6586)",
+      "orcid": "0000-0002-9382-6586"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:01d95763-374b-5580-a37b-d2473d6f5841",
+   "section": "Publication",
+   "answers": {
+    "Name": "Matrix Factorisation Techniques for Path Signatures",
+    "Description": "scientific article preprint (doi: 10.48550/arxiv.2612.06256)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.48550/arXiv.2612.06256"
+     },
+     {
+      "option": "arxiv-id",
+      "text": "2612.06256"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-12-03T00:00:00Z",
+    "Title": "Matrix Factorisation Techniques for Path Signatures",
+    "author": [
+     {
+      "ID": "user:159e99d2-20c2-55e8-a47b-dc298cd31f77",
+      "Name": "Daniil Shmelev",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:3a330aae-9928-5c08-86c2-ba9c841db856",
+      "Name": "Cristopher Salvi",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q78129",
+   "section": "Publication",
+   "answers": {
+    "Name": "A note on two problems in connexion with graphs",
+    "Description": "scientific article; zbMATH DE number 3150490",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1007/BF01386390"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q1755889",
+   "section": "Publication",
+   "answers": {
+    "Name": "Fundamental solutions and Gegenbauer expansions of Helmholtz operators in Riemannian spaces of constant curvature",
+    "Description": "scientific article; zbMATH DE number 7000289",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.3842/SIGMA.2018.136"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q2061718",
+   "section": "Publication",
+   "answers": {
+    "Name": "Global weak solutions to the Navier-Stokes-Darcy-Boussinesq system for thermal convection in coupled free and porous media flows",
+    "Description": "scientific article; zbMATH DE number 7450054",
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6483241",
+   "section": "Publication",
+   "answers": {
+    "Name": "MATH+ Manual for publication to Zenodo",
+    "Description": "Presentation published at Zenodo repository.",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.5281/ZENODO.10684541"
+     }
+    ],
+    "Entrytype": "presentation"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q140788680",
+   "section": "Publication",
+   "answers": {
+    "Name": "SpecialFunctions: A C# package of special functions for scientific computing with MATLAB-compatible API",
+    "Description": "scientific article published in Journal of Open Source Software",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.21105/JOSS.08516"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2025-09-09T00:00:00Z",
+    "Title": "SpecialFunctions: A C# package of special functions for scientific computing with MATLAB-compatible API",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "journal": [
+     {
+      "ID": "wikidata:Q50817797",
+      "Name": "Journal of Open Source Software",
+      "Description": "academic journal published by Open Journals, covering computer software",
+      "issn": "2475-9066"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:b9a92132-a774-5079-b1c0-267cab6e98ab",
+      "Name": "Jake W. Liu",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q42427700",
+   "section": "Publication",
+   "answers": {
+    "Name": "Methotrexate and etanercept-induced primary cutaneous CD4 positive small/medium-sized pleomorphic T-cell lymphoma",
+    "Description": "scientific article published on May 2016",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1590/ABD1806-4841.20163875"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2016-05-01T00:00:00Z",
+    "Volume": "91",
+    "Issue": "3",
+    "Page": "368-371",
+    "Title": "Methotrexate and etanercept-induced primary cutaneous CD4 positive small/medium-sized pleomorphic T-cell lymphoma",
+    "journal": [
+     {
+      "ID": "wikidata:Q15750855",
+      "Name": "Anais Brasileiros de Dermatologia",
+      "Description": "journal",
+      "issn": "0365-0596"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:9b363fe5-a71f-5124-ab98-4c6a687bfc35",
+      "Name": "Han Ma",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f364c0ea-b5ca-5fb5-b5f2-9d17a19c5b60",
+      "Name": "Shu Qiu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:685ebb2a-98c2-5b1b-8205-6b7b52277654",
+      "Name": "Rongbiao Lu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:c7f35edf-b206-55fb-8f5b-7803a010470d",
+      "Name": "Peiying Feng",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:138132b5-63ad-55a1-b33e-2612ff5ab421",
+      "Name": "Chun Lu",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q124314333",
+   "section": "Publication",
+   "answers": {
+    "Name": "Greeting and farewell expressions as evidence for colloquial language: between literary and epigraphical texts",
+    "Description": "sixth chapter in Colloquial and Literary Latin, 2011",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1017/CBO9780511763267.008"
+     }
+    ],
+    "Entrytype": "chapter",
+    "Date": "2010-07-22T00:00:00Z",
+    "Page": "100-126",
+    "Title": "Greeting and farewell expressions as evidence for colloquial language: between literary and epigraphical texts",
+    "author": [
+     {
+      "ID": "wikidata:Q43775694",
+      "Name": "Paolo Poccetti",
+      "Description": "Italian linguist (born 1952)",
+      "orcid": "0000-0002-1885-9425"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q25930566",
+   "section": "Publication",
+   "answers": {
+    "Name": "Man mountain's refuge: mine refuge chamber training. Instructor's guide and trainee's problem book",
+    "Description": "NIOSH report of investigations published in 2011",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.26616/NIOSHPUB2011195"
+     }
+    ],
+    "Entrytype": "report",
+    "Date": "2011-07-01T00:00:00Z",
+    "Title": "Man mountain's refuge: mine refuge chamber training. Instructor's guide and trainee's problem book",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:82c527a3-83d3-54b9-a303-e6c511de0508",
+      "Name": "Brnich-MJ Jr.",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q65648432",
+      "Name": "Charles Vaught",
+      "Description": "researcher at NIOSH"
+     },
+     {
+      "ID": "user:a9786559-6603-5ed9-b164-f505ccc535c6",
+      "Name": "Kowalski-Trakofler-KM",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q112866993",
+   "section": "Publication",
+   "answers": {
+    "Name": "Strategic marketing for Uruguayan Eucalyptus solidwood products",
+    "Description": "2005 master's thesis by Mónica Heberling Giudice at University of Canterbury",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.26021/8878"
+     }
+    ],
+    "Entrytype": "dissertation",
+    "Date": "2005-01-01T00:00:00Z",
+    "Title": "Strategic marketing for Uruguayan Eucalyptus solidwood products",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:4c4d0744-3ffe-52af-85d1-cc4464419921",
+      "Name": "Mónica Heberling Giudice",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q142280991",
+   "section": "Publication",
+   "answers": {
+    "Name": "United Nations Peace Operations and International Relations Theory",
+    "Description": "edited volume edited by Kseniya Oksamytna and John Karlsrud published in 2020",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.7765/9781526148889"
+     }
+    ],
+    "Entrytype": "book",
+    "Date": "2020-08-11T00:00:00Z",
+    "Title": "United Nations Peace Operations and International Relations Theory",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q58435487",
+   "section": "Publication",
+   "answers": {
+    "Name": "Excavations at Chester: The Roman Fortress Baths, Excavation and Recording 1732–1998. By D.J.P. Mason. Archaeological Service Excavation and Survey Report 13. Chester City Council, Chester, 2005. Pp. xi + 134, illus 123. Price: £18.00. ISBN 978 1",
+    "Description": "No Description Provided!",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1017/S0068113X00001689"
+     }
+    ],
+    "Entrytype": "publication",
+    "Date": "2007-11-01T00:00:00Z",
+    "Volume": "38",
+    "Page": "396",
+    "Title": "Excavations at Chester: The Roman Fortress Baths, Excavation and Recording 1732–1998. By D.J.P. Mason. Archaeological Service Excavation and Survey Report 13. Chester City Council, Chester, 2005. Pp. xi + 134, illus 123. Price: £18.00. ISBN 978 1",
+    "journal": [
+     {
+      "ID": "wikidata:Q918039",
+      "Name": "Britannia",
+      "Description": "academic journal",
+      "issn": "0068-113X"
+     }
+    ],
+    "author": [
+     {
+      "ID": "wikidata:Q60227692",
+      "Name": "Paul Thomas Bidwell",
+      "Description": "British archaeologist (1949-2022)",
+      "orcid": "0000-0001-7917-4705"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q106245557",
+   "section": "Publication",
+   "answers": {
+    "Name": "seg1d: A Python package for Automated segmentation of one-dimensional (1D) data",
+    "Description": "scientific article published on 21 August 2020",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.21105/JOSS.02404"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2020-08-21T00:00:00Z",
+    "Volume": "5",
+    "Issue": "52",
+    "Page": "2404",
+    "Title": "seg1d: A Python package for Automated segmentation of one-dimensional (1D) data",
+    "journal": [
+     {
+      "ID": "wikidata:Q50817797",
+      "Name": "Journal of Open Source Software",
+      "Description": "academic journal published by Open Journals, covering computer software",
+      "issn": "2475-9066"
+     }
+    ],
+    "author": [
+     {
+      "ID": "wikidata:Q61088351",
+      "Name": "Mathew Schwartz",
+      "Description": "researcher ORCID ID = 0000-0003-3662-7203",
+      "orcid": "0000-0003-3662-7203"
+     },
+     {
+      "ID": "mardi:Q1890089",
+      "Name": "Todd C. Pataky",
+      "Description": "No Description Provided!",
+      "orcid": "0000-0002-8292-7189"
+     },
+     {
+      "ID": "user:c8a119d6-739c-5709-8bdc-77cb95ee7d6c",
+      "Name": "Cyril Donnelly",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,933 @@
+{
+ "format": "mardmo-documentation/1",
+ "catalog": "mardmo-model-catalog",
+ "items": [
+  {
+   "id": "mardi:Q6684705",
+   "section": "Research Field",
+   "answers": {
+    "Name": "epidemiology",
+    "Description": "study of the patterns, causes, and effects of health and disease conditions"
+   }
+  },
+  {
+   "id": "wikidata:Q3378593",
+   "section": "Research Problem",
+   "answers": {
+    "Name": "substance dependence",
+    "Description": "need for a drug, whose discontinuation results in withdrawal symptoms",
+    "Alias": [
+     "drug addiction",
+     "drug dependence",
+     "narcomania",
+     "psychoactive substance dependence",
+     "substance addiction"
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:d5953f06-0c6f-53d7-b8ff-9c6f4f665212",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "opiate-using career ODE model",
+    "Description": "mathematical model describing the characteristics of the drug-using career",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "wikidata:Q3378593",
+      "text": "substance dependence (need for a drug, whose discontinuation results in withdrawal symptoms)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:05752fd0-e021-5707-b679-b60a1726ed32",
+        "text": "opiate-using career ODE system (system of ordinary differential equations describing the opiate-using career)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:e1d289f1-8931-586f-a238-edf5f0497df8",
+        "text": "conservation law for the opiate-using career ODE model (total population is the sum of susceptibles and drug users not in and in treatment, and stays constant because recruitment balances all removals)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:05752fd0-e021-5707-b679-b60a1726ed32",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "opiate-using career ODE system",
+    "Description": "system of ordinary differential equations describing the opiate-using career",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\begin{align} \\frac{dS}{dt} &= \\Lambda - \\frac{\\beta_1 U_1 S}{N} - \\mu S \\\\ \\frac{dU_1}{dt} &= \\frac{\\beta_1 U_1 S}{N} - p U_1 + \\frac{\\beta_3 U_1 U_2}{N} - (\\mu + \\delta_1) U_1 \\\\ \\frac{dU_2}{dt} &= p U_1 - \\frac{\\beta_3 U_1 U_2}{N} - (\\mu + \\delta_2) U_2 \\end{align}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "\\Lambda",
+      "Element Quantity": {
+       "id": "user:247738a5-c28d-578a-9ea4-9c3425aeb217",
+       "text": "rate (individuals of general entering susceptible population) (demographic process)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta_1",
+      "Element Quantity": {
+       "id": "user:52bc7310-0124-5324-9196-8cea8f87e0fe",
+       "text": "rate constant (becoming drug user) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "U_1",
+      "Element Quantity": {
+       "id": "user:e573efb7-c472-501a-85b8-90bf11109f8a",
+       "text": "number of drug users not in treatment (initial and relapsed drug users)"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals)"
+      }
+     },
+     {
+      "Element Symbol": "\\mu",
+      "Element Quantity": {
+       "id": "user:12602387-49b9-5553-a170-4ba449f5a403",
+       "text": "rate constant (natural death in general population) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "p",
+      "Element Quantity": {
+       "id": "user:a88fd564-683a-5d4a-bcee-81a8e1de367c",
+       "text": "rate constant (drug users entering treatment) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta_3",
+      "Element Quantity": {
+       "id": "user:9035b26c-98cf-5a47-99aa-38c31729beb2",
+       "text": "rate constant (drug user in treatment relapsing to untreated use) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "U_2",
+      "Element Quantity": {
+       "id": "user:84dab8d5-5e18-568e-a7d0-2f1e13d6034b",
+       "text": "number of drug users in treatment (number)"
+      }
+     },
+     {
+      "Element Symbol": "\\delta_1",
+      "Element Quantity": {
+       "id": "user:067a6ffa-c484-582b-89ca-564cf484a854",
+       "text": "rate constant (drug-related deaths of users not in treatment and a spontaneous recovery rate) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "\\delta_2",
+      "Element Quantity": {
+       "id": "user:dfdee386-ac84-5761-9306-eaff59f6bc0e",
+       "text": "rate constant (drug-related deaths of users in treatment and a rate of successful cure) (rate constant)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:9161c805-5eaa-5c56-8b77-e98679172bde",
+        "text": "susceptibles in opiate-using career ODE model (ordinary differential equation describing the rate of change of susceptible individuals)"
+       },
+       {
+        "id": "user:a8214073-0056-5566-8ffe-622188fdb536",
+        "text": "drug users not in treatment in opiate-using career ODE model (ordinary differential equation describing the rate of change of drug-using individuals not in treatment)"
+       },
+       {
+        "id": "user:e70e5b3f-f99f-56c2-a9d0-55929a4ac1b1",
+        "text": "drug users in treatment in opiate-using career ODE model (ordinary differential equation describing the rate of change of drug-using individuals in treatment)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e1d289f1-8931-586f-a238-edf5f0497df8",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "conservation law for the opiate-using career ODE model",
+    "Description": "total population is the sum of susceptibles and drug users not in and in treatment, and stays constant because recruitment balances all removals",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional"
+    ],
+    "Formula": [
+     "\\begin{align} N &= S + U_1 + U_2 \\\\ \\Lambda &= \\mu  S + (\\mu + \\delta_1) U_1 + (\\mu + \\delta_2) U_2 \\end{align}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals)"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number)"
+      }
+     },
+     {
+      "Element Symbol": "U_1",
+      "Element Quantity": {
+       "id": "user:e573efb7-c472-501a-85b8-90bf11109f8a",
+       "text": "number of drug users not in treatment (initial and relapsed drug users)"
+      }
+     },
+     {
+      "Element Symbol": "U_2",
+      "Element Quantity": {
+       "id": "user:84dab8d5-5e18-568e-a7d0-2f1e13d6034b",
+       "text": "number of drug users in treatment (number)"
+      }
+     },
+     {
+      "Element Symbol": "\\Lambda",
+      "Element Quantity": {
+       "id": "user:247738a5-c28d-578a-9ea4-9c3425aeb217",
+       "text": "rate (individuals of general entering susceptible population) (demographic process)"
+      }
+     },
+     {
+      "Element Symbol": "\\mu",
+      "Element Quantity": {
+       "id": "user:12602387-49b9-5553-a170-4ba449f5a403",
+       "text": "rate constant (natural death in general population) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "\\delta_1",
+      "Element Quantity": {
+       "id": "user:067a6ffa-c484-582b-89ca-564cf484a854",
+       "text": "rate constant (drug-related deaths of users not in treatment and a spontaneous recovery rate) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "\\delta_2",
+      "Element Quantity": {
+       "id": "user:dfdee386-ac84-5761-9306-eaff59f6bc0e",
+       "text": "rate constant (drug-related deaths of users in treatment and a rate of successful cure) (rate constant)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9161c805-5eaa-5c56-8b77-e98679172bde",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "susceptibles in opiate-using career ODE model",
+    "Description": "ordinary differential equation describing the rate of change of susceptible individuals",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dS}{dt} = \\Lambda - \\frac{\\beta_1 U_1 S}{N} - \\mu S"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "\\Lambda",
+      "Element Quantity": {
+       "id": "user:247738a5-c28d-578a-9ea4-9c3425aeb217",
+       "text": "rate (individuals of general entering susceptible population) (demographic process)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta_1",
+      "Element Quantity": {
+       "id": "user:52bc7310-0124-5324-9196-8cea8f87e0fe",
+       "text": "rate constant (becoming drug user) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "U_1",
+      "Element Quantity": {
+       "id": "user:e573efb7-c472-501a-85b8-90bf11109f8a",
+       "text": "number of drug users not in treatment (initial and relapsed drug users)"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals)"
+      }
+     },
+     {
+      "Element Symbol": "\\mu",
+      "Element Quantity": {
+       "id": "user:12602387-49b9-5553-a170-4ba449f5a403",
+       "text": "rate constant (natural death in general population) (rate constant)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a8214073-0056-5566-8ffe-622188fdb536",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "drug users not in treatment in opiate-using career ODE model",
+    "Description": "ordinary differential equation describing the rate of change of drug-using individuals not in treatment",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dU_1}{dt} = \\frac{\\beta_1 U_1 S}{N} - p U_1 + \\frac{\\beta_3 U_1 U_2}{N} - (\\mu + \\delta_1) U_1"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "U_1",
+      "Element Quantity": {
+       "id": "user:e573efb7-c472-501a-85b8-90bf11109f8a",
+       "text": "number of drug users not in treatment (initial and relapsed drug users)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta_1",
+      "Element Quantity": {
+       "id": "user:52bc7310-0124-5324-9196-8cea8f87e0fe",
+       "text": "rate constant (becoming drug user) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number)"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals)"
+      }
+     },
+     {
+      "Element Symbol": "p",
+      "Element Quantity": {
+       "id": "user:a88fd564-683a-5d4a-bcee-81a8e1de367c",
+       "text": "rate constant (drug users entering treatment) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta_3",
+      "Element Quantity": {
+       "id": "user:9035b26c-98cf-5a47-99aa-38c31729beb2",
+       "text": "rate constant (drug user in treatment relapsing to untreated use) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "U_2",
+      "Element Quantity": {
+       "id": "user:84dab8d5-5e18-568e-a7d0-2f1e13d6034b",
+       "text": "number of drug users in treatment (number)"
+      }
+     },
+     {
+      "Element Symbol": "\\mu",
+      "Element Quantity": {
+       "id": "user:12602387-49b9-5553-a170-4ba449f5a403",
+       "text": "rate constant (natural death in general population) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "\\delta_1",
+      "Element Quantity": {
+       "id": "user:067a6ffa-c484-582b-89ca-564cf484a854",
+       "text": "rate constant (drug-related deaths of users not in treatment and a spontaneous recovery rate) (rate constant)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e70e5b3f-f99f-56c2-a9d0-55929a4ac1b1",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "drug users in treatment in opiate-using career ODE model",
+    "Description": "ordinary differential equation describing the rate of change of drug-using individuals in treatment",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dU_2}{dt} = p U_1 - \\frac{\\beta_3 U_1 U_2}{N} - (\\mu + \\delta_2) U_2"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "U_2",
+      "Element Quantity": {
+       "id": "user:84dab8d5-5e18-568e-a7d0-2f1e13d6034b",
+       "text": "number of drug users in treatment (number)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "p",
+      "Element Quantity": {
+       "id": "user:a88fd564-683a-5d4a-bcee-81a8e1de367c",
+       "text": "rate constant (drug users entering treatment) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "U_1",
+      "Element Quantity": {
+       "id": "user:e573efb7-c472-501a-85b8-90bf11109f8a",
+       "text": "number of drug users not in treatment (initial and relapsed drug users)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta_3",
+      "Element Quantity": {
+       "id": "user:9035b26c-98cf-5a47-99aa-38c31729beb2",
+       "text": "rate constant (drug user in treatment relapsing to untreated use) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals)"
+      }
+     },
+     {
+      "Element Symbol": "\\mu",
+      "Element Quantity": {
+       "id": "user:12602387-49b9-5553-a170-4ba449f5a403",
+       "text": "rate constant (natural death in general population) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "\\delta_2",
+      "Element Quantity": {
+       "id": "user:dfdee386-ac84-5761-9306-eaff59f6bc0e",
+       "text": "rate constant (drug-related deaths of users in treatment and a rate of successful cure) (rate constant)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673795",
+   "section": "Quantity",
+   "answers": {
+    "Name": "total population size",
+    "Description": "countable quantity representing the number of individuals",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673882",
+   "section": "Quantity",
+   "answers": {
+    "Name": "number of susceptible individuals",
+    "Description": "number",
+    "Long Description": [
+     "The number of susceptible individuals. When a susceptible and an infectious individual come into infectious contact, the susceptible individual contracts the disease and transitions to the infectious compartment."
+    ],
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6674120",
+        "text": "susceptibles (general quantity for susceptible entities)"
+       }
+      ]
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6534304",
+   "section": "Quantity",
+   "answers": {
+    "Name": "time",
+    "Description": "dimension in which events can be ordered from the past through the present into the future",
+    "Reference": [
+     {
+      "option": "qudt-quantitykind-id",
+      "text": "Time"
+     }
+    ],
+    "QorQK": "quantity-kind",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-kind-to-quantity": [
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6674052",
+        "text": "point in time (position of a particular instant in time)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6674046",
+        "text": "turn over time (time between two events)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6674045",
+        "text": "period length (length of a period in time units)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673995",
+        "text": "free fall time (characteristic time that would take a body to collapse under its own gravitational attraction, if no other forces existed to oppose the collapse)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673969",
+        "text": "exposure of an individual (exposure (time) of an individual at a certain age)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673931",
+        "text": "duration (physical quantity for describing the temporal distance between events)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673794",
+        "text": "time step (incremental time step)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673735",
+        "text": "age of a person (time elapsed since a person (an individual) was born)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:247738a5-c28d-578a-9ea4-9c3425aeb217",
+   "section": "Quantity",
+   "answers": {
+    "Name": "rate (individuals of general entering susceptible population)",
+    "Description": "demographic process",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673694",
+        "text": "rate (quantity of process intensivity)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:52bc7310-0124-5324-9196-8cea8f87e0fe",
+   "section": "Quantity",
+   "answers": {
+    "Name": "rate constant (becoming drug user)",
+    "Description": "rate constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673803",
+        "text": "reaction rate constant (quantifies the rate of a chemical reaction)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e573efb7-c472-501a-85b8-90bf11109f8a",
+   "section": "Quantity",
+   "answers": {
+    "Name": "number of drug users not in treatment",
+    "Description": "initial and relapsed drug users",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:12602387-49b9-5553-a170-4ba449f5a403",
+   "section": "Quantity",
+   "answers": {
+    "Name": "rate constant (natural death in general population)",
+    "Description": "rate constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673803",
+        "text": "reaction rate constant (quantifies the rate of a chemical reaction)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a88fd564-683a-5d4a-bcee-81a8e1de367c",
+   "section": "Quantity",
+   "answers": {
+    "Name": "rate constant (drug users entering treatment)",
+    "Description": "rate constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673803",
+        "text": "reaction rate constant (quantifies the rate of a chemical reaction)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9035b26c-98cf-5a47-99aa-38c31729beb2",
+   "section": "Quantity",
+   "answers": {
+    "Name": "rate constant (drug user in treatment relapsing to untreated use)",
+    "Description": "rate constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673803",
+        "text": "reaction rate constant (quantifies the rate of a chemical reaction)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:84dab8d5-5e18-568e-a7d0-2f1e13d6034b",
+   "section": "Quantity",
+   "answers": {
+    "Name": "number of drug users in treatment",
+    "Description": "number",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:067a6ffa-c484-582b-89ca-564cf484a854",
+   "section": "Quantity",
+   "answers": {
+    "Name": "rate constant (drug-related deaths of users not in treatment and a spontaneous recovery rate)",
+    "Description": "rate constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673803",
+        "text": "reaction rate constant (quantifies the rate of a chemical reaction)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:dfdee386-ac84-5761-9306-eaff59f6bc0e",
+   "section": "Quantity",
+   "answers": {
+    "Name": "rate constant (drug-related deaths of users in treatment and a rate of successful cure)",
+    "Description": "rate constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6673803",
+        "text": "reaction rate constant (quantifies the rate of a chemical reaction)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q2643268",
+   "section": "Publication",
+   "answers": {
+    "Name": "Heroin epidemics, treatment and ODE modelling",
+    "Description": "scientific article; zbMATH DE number 5182347",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1016/J.MBS.2006.10.008"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:d5953f06-0c6f-53d7-b8ff-9c6f4f665212",
+        "text": "opiate-using career ODE model (mathematical model describing the characteristics of the drug-using career)"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

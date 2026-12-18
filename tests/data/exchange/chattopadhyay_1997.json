@@ -1,0 +1,1730 @@
+{
+ "format": "mardmo-documentation/1",
+ "catalog": "mardmo-model-catalog",
+ "items": [
+  {
+   "id": "wikidata:Q112309116",
+   "section": "Research Field",
+   "answers": {
+    "Name": "ecological epidemiology",
+    "Description": "research field"
+   },
+   "blocks": {
+    "field-to-field": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6684705",
+        "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:6e01e703-a092-5408-9770-04c8f88a8b31",
+   "section": "Research Problem",
+   "answers": {
+    "Name": "predator-prey dynamics",
+    "Description": "relationship between populations of predators and their prey in an ecosystem",
+    "RFRelatant": [
+     {
+      "id": "wikidata:Q112309116",
+      "text": "ecological epidemiology (research field)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a937006e-4bc3-557c-8722-998865371dee",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "predator-prey with disease in prey model",
+    "Description": "sound prey, infected prey and predator, which eats both kinds of prey",
+    "Long Description": [
+     "The sound prey population grows according to a logistic law involving the whole prey population (sound and infected). The transmission rate among the sound prey populations and the infected prey populations follows the simple law of mass action. The disease is spread among the prey population only and that disease is not genetically inherited. The infected populations do not recover or become immune. The predator population predates mostly the infective prey and the functional response is of Holling-type II."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "user:6e01e703-a092-5408-9770-04c8f88a8b31",
+      "text": "predator-prey dynamics (relationship between populations of predators and their prey in an ecosystem)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:97e8082f-4440-57fa-a130-2468fbe9fab8",
+        "text": "predator-prey with disease in prey ODE system (system of ordinary differential equations describing the interaction of sound prey, infected prey, and predators)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:a2b25e37-6e1f-5f81-bc7e-d95acc70edf4",
+        "text": "initial sound prey population condition (condition for the initial sound prey population)"
+       },
+       {
+        "id": "user:693fa418-4527-5aff-ad31-d9d07c81e495",
+        "text": "initial infected prey population condition (condition for the initial infected prey population)"
+       },
+       {
+        "id": "user:fe12014b-1b9b-5934-ac44-3abcea7c3dc6",
+        "text": "initial predator population condition (condition for the initial predator population)"
+       },
+       {
+        "id": "user:9a72a82c-1637-551e-bc93-988d9146929e",
+        "text": "initial carrying capacity condition (sound and infected prey) (condition for the initial carrying capacity)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c4398d30-e642-5a7b-bb62-ef35e0b1c74c",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "predator-prey with disease in prey model (predation on infected prey only)",
+    "Description": "sound prey, infected prey and predator, which eats only infected prey",
+    "Long Description": [
+     "The sound prey population grows according to a logistic law involving the whole prey population (sound and infected). The transmission rate among the sound prey populations and the infected prey populations follows the simple law of mass action. The disease is spread among the prey population only and that disease is not genetically inherited. The infected populations do not recover or become immune. The predator population predates only the infective prey and the functional response is of Holling-type II."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "user:6e01e703-a092-5408-9770-04c8f88a8b31",
+      "text": "predator-prey dynamics (relationship between populations of predators and their prey in an ecosystem)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:260087bf-23d6-51a6-a28b-3008edc42a10",
+        "text": "predator-prey with disease in prey ODE system (predation on infected prey only) (system of ordinary differential equations describing the interaction of sound prey, infected prey, and predators)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:a2b25e37-6e1f-5f81-bc7e-d95acc70edf4",
+        "text": "initial sound prey population condition (condition for the initial sound prey population)"
+       },
+       {
+        "id": "user:693fa418-4527-5aff-ad31-d9d07c81e495",
+        "text": "initial infected prey population condition (condition for the initial infected prey population)"
+       },
+       {
+        "id": "user:fe12014b-1b9b-5934-ac44-3abcea7c3dc6",
+        "text": "initial predator population condition (condition for the initial predator population)"
+       },
+       {
+        "id": "user:9a72a82c-1637-551e-bc93-988d9146929e",
+        "text": "initial carrying capacity condition (sound and infected prey) (condition for the initial carrying capacity)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "assumes",
+      "MFRelatant": [
+       {
+        "id": "user:709a39be-b238-513f-bdd5-3c4c0d48a952",
+        "text": "no predation on sound prey (predation coefficient of sound prey is zero)"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "user:a937006e-4bc3-557c-8722-998865371dee",
+        "text": "predator-prey with disease in prey model (sound prey, infected prey and predator, which eats both kinds of prey)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:709a39be-b238-513f-bdd5-3c4c0d48a952",
+        "text": "no predation on sound prey (predation coefficient of sound prey is zero)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:783b4e02-165a-5268-a658-7ef67015c9e8",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "predator-prey with disease in prey model (predation on infected prey only, rapid prey growth)",
+    "Description": "infected prey and predator, sound prey fills the carrying capacity",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "user:6e01e703-a092-5408-9770-04c8f88a8b31",
+      "text": "predator-prey dynamics (relationship between populations of predators and their prey in an ecosystem)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:02dd514a-20d2-514c-bc45-c3731e679fd8",
+        "text": "predator-prey with disease in prey ODE system (predation on infected prey only, rapid prey growth) (system of ordinary differential equations describing the interaction of infected prey and predators)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:693fa418-4527-5aff-ad31-d9d07c81e495",
+        "text": "initial infected prey population condition (condition for the initial infected prey population)"
+       },
+       {
+        "id": "user:fe12014b-1b9b-5934-ac44-3abcea7c3dc6",
+        "text": "initial predator population condition (condition for the initial predator population)"
+       },
+       {
+        "id": "user:1ff4b6ae-04f5-556e-92b7-0553778e8e66",
+        "text": "initial carrying capacity condition (infected prey) (condition for the initial carrying capacity)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "assumes",
+      "MFRelatant": [
+       {
+        "id": "user:785e3252-545a-5234-8281-ffa2fce03373",
+        "text": "total prey at carrying capacity (sound and infected prey together equal the carrying capacity)"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "approximates",
+      "IntraClassElement": [
+       {
+        "id": "user:c4398d30-e642-5a7b-bb62-ef35e0b1c74c",
+        "text": "predator-prey with disease in prey model (predation on infected prey only) (sound prey, infected prey and predator, which eats only infected prey)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:785e3252-545a-5234-8281-ffa2fce03373",
+        "text": "total prey at carrying capacity (sound and infected prey together equal the carrying capacity)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:97e8082f-4440-57fa-a130-2468fbe9fab8",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "predator-prey with disease in prey ODE system",
+    "Description": "system of ordinary differential equations describing the interaction of sound prey, infected prey, and predators",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\begin{align} \\frac{ds}{dt} &= r(s+i) (1-\\frac{s+i}{k}) - bsi - \\eta \\gamma_1(s) y \\\\ \\frac{di}{dt} &= bsi - \\gamma(i) y - ci \\\\ \\frac{dy}{dt} &= ( \\epsilon \\gamma(i) + \\eta \\epsilon \\gamma_1(s)  - d) y \\end{align}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "s",
+      "Element Quantity": {
+       "id": "user:5d4c6946-94c3-5f0d-9e6c-8d43c6725efa",
+       "text": "number of sound prey population (sound prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "i",
+      "Element Quantity": {
+       "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+       "text": "number of infected prey population (infected prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "y",
+      "Element Quantity": {
+       "id": "user:cac1f4dc-9508-5dac-b5bd-e830dc078f00",
+       "text": "number of predator population (predator population size)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:d46e82a7-54b8-5328-9033-841cfad5e96e",
+       "text": "intrinsic growth rate constant of sound population (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "k",
+      "Element Quantity": {
+       "id": "user:dd16d2b7-cf88-56fc-8c4b-7a015a84dfbb",
+       "text": "environmental carrying capacity (ecosystem support)"
+      }
+     },
+     {
+      "Element Symbol": "b",
+      "Element Quantity": {
+       "id": "user:9e56fd1f-d99e-57fe-a02e-a4029af2735a",
+       "text": "transmission rate constant (sound to infected prey population) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:8e49962e-d4e2-5f56-a563-798d8a19ba19",
+       "text": "natural death rate constant of infected prey (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "d",
+      "Element Quantity": {
+       "id": "user:a1b7c989-a84a-5c7a-b21e-196635c420a6",
+       "text": "death rate constant of predator population (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "\\epsilon",
+      "Element Quantity": {
+       "id": "user:4af1c462-6b04-53af-937c-3479fe85fa00",
+       "text": "conversion rate (efficiency of conversion)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:b9a38ff3-ca29-5d2f-a2aa-80c147e3dfaf",
+       "text": "predator response function (infected prey) (response function)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma_1",
+      "Element Quantity": {
+       "id": "user:3fa5b459-a417-53c8-af2c-8664d8025bf4",
+       "text": "predator response function (sound prey) (response function)"
+      }
+     },
+     {
+      "Element Symbol": "\\eta",
+      "Element Quantity": {
+       "id": "user:2bf5a6e1-fee7-53cf-bde2-8b4b5e573852",
+       "text": "predation coefficient of sound prey (coefficient of predation)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:c00ef499-81c6-5aa7-a2a0-080b1288f0cd",
+        "text": "sound prey in predator-prey with disease in prey ODE (ordinary differential equation describing sound prey in predator-prey with disease in prey system)"
+       },
+       {
+        "id": "user:aa5f7b7f-09c1-57c5-b8b3-cb8fd0bc1c9b",
+        "text": "infected prey in predator-prey with disease in prey ODE (ordinary differential equation describing infected prey in predator-prey with disease in prey system)"
+       },
+       {
+        "id": "user:9da94323-e3ed-5df7-8267-badc5d679441",
+        "text": "predator in predator-prey with disease in prey ODE (ordinary differential equation describing predator in predator-prey with disease in prey system)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:260087bf-23d6-51a6-a28b-3008edc42a10",
+        "text": "predator-prey with disease in prey ODE system (predation on infected prey only) (system of ordinary differential equations describing the interaction of sound prey, infected prey, and predators)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:709a39be-b238-513f-bdd5-3c4c0d48a952",
+        "text": "no predation on sound prey (predation coefficient of sound prey is zero)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a2b25e37-6e1f-5f81-bc7e-d95acc70edf4",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "initial sound prey population condition",
+    "Description": "condition for the initial sound prey population",
+    "Formula": [
+     "s(0) > 0"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "s",
+      "Element Quantity": {
+       "id": "user:5d4c6946-94c3-5f0d-9e6c-8d43c6725efa",
+       "text": "number of sound prey population (sound prey population size)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:693fa418-4527-5aff-ad31-d9d07c81e495",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "initial infected prey population condition",
+    "Description": "condition for the initial infected prey population",
+    "Formula": [
+     "i(0) > 0"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "i",
+      "Element Quantity": {
+       "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+       "text": "number of infected prey population (infected prey population size)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:fe12014b-1b9b-5934-ac44-3abcea7c3dc6",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "initial predator population condition",
+    "Description": "condition for the initial predator population",
+    "Formula": [
+     "y(0) > 0"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "y",
+      "Element Quantity": {
+       "id": "user:cac1f4dc-9508-5dac-b5bd-e830dc078f00",
+       "text": "number of predator population (predator population size)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:260087bf-23d6-51a6-a28b-3008edc42a10",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "predator-prey with disease in prey ODE system (predation on infected prey only)",
+    "Description": "system of ordinary differential equations describing the interaction of sound prey, infected prey, and predators",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\begin{align} \\frac{ds}{dt} &= r(s+i) (1-\\frac{s+i}{k}) - bsi \\\\ \\frac{di}{dt} &= bsi - \\gamma(i) y - ci \\\\ \\frac{dy}{dt} &= ( \\epsilon \\gamma(i) - d) y \\end{align}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "s",
+      "Element Quantity": {
+       "id": "user:5d4c6946-94c3-5f0d-9e6c-8d43c6725efa",
+       "text": "number of sound prey population (sound prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "i",
+      "Element Quantity": {
+       "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+       "text": "number of infected prey population (infected prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "y",
+      "Element Quantity": {
+       "id": "user:cac1f4dc-9508-5dac-b5bd-e830dc078f00",
+       "text": "number of predator population (predator population size)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:d46e82a7-54b8-5328-9033-841cfad5e96e",
+       "text": "intrinsic growth rate constant of sound population (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "k",
+      "Element Quantity": {
+       "id": "user:dd16d2b7-cf88-56fc-8c4b-7a015a84dfbb",
+       "text": "environmental carrying capacity (ecosystem support)"
+      }
+     },
+     {
+      "Element Symbol": "b",
+      "Element Quantity": {
+       "id": "user:9e56fd1f-d99e-57fe-a02e-a4029af2735a",
+       "text": "transmission rate constant (sound to infected prey population) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:b9a38ff3-ca29-5d2f-a2aa-80c147e3dfaf",
+       "text": "predator response function (infected prey) (response function)"
+      }
+     },
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:8e49962e-d4e2-5f56-a563-798d8a19ba19",
+       "text": "natural death rate constant of infected prey (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "\\epsilon",
+      "Element Quantity": {
+       "id": "user:4af1c462-6b04-53af-937c-3479fe85fa00",
+       "text": "conversion rate (efficiency of conversion)"
+      }
+     },
+     {
+      "Element Symbol": "d",
+      "Element Quantity": {
+       "id": "user:a1b7c989-a84a-5c7a-b21e-196635c420a6",
+       "text": "death rate constant of predator population (rate constant)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:f02a67ca-11f7-5967-904c-0a3eca7b810f",
+        "text": "sound prey in predator-prey with disease in prey ODE (predation on infected prey only) (ordinary differential equation describing sound prey in predator-prey with disease in prey system)"
+       },
+       {
+        "id": "user:aa5f7b7f-09c1-57c5-b8b3-cb8fd0bc1c9b",
+        "text": "infected prey in predator-prey with disease in prey ODE (ordinary differential equation describing infected prey in predator-prey with disease in prey system)"
+       },
+       {
+        "id": "user:8ff38134-5498-560e-9b06-4ccd1bba3fb1",
+        "text": "predator in predator-prey with disease in prey ODE (predation on infected prey only) (ordinary differential equation describing predator in predator-prey with disease in prey system)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:709a39be-b238-513f-bdd5-3c4c0d48a952",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "no predation on sound prey",
+    "Description": "predation coefficient of sound prey is zero",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensionless",
+     "is-static"
+    ],
+    "Formula": [
+     "\\eta = 0"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\eta",
+      "Element Quantity": {
+       "id": "user:2bf5a6e1-fee7-53cf-bde2-8b4b5e573852",
+       "text": "predation coefficient of sound prey (coefficient of predation)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c00ef499-81c6-5aa7-a2a0-080b1288f0cd",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "sound prey in predator-prey with disease in prey ODE",
+    "Description": "ordinary differential equation describing sound prey in predator-prey with disease in prey system",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{ds}{dt} = r(s+i) (1-\\frac{s+i}{k}) - bsi - \\eta \\gamma_1(s) y"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "s",
+      "Element Quantity": {
+       "id": "user:5d4c6946-94c3-5f0d-9e6c-8d43c6725efa",
+       "text": "number of sound prey population (sound prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:d46e82a7-54b8-5328-9033-841cfad5e96e",
+       "text": "intrinsic growth rate constant of sound population (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "i",
+      "Element Quantity": {
+       "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+       "text": "number of infected prey population (infected prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "k",
+      "Element Quantity": {
+       "id": "user:dd16d2b7-cf88-56fc-8c4b-7a015a84dfbb",
+       "text": "environmental carrying capacity (ecosystem support)"
+      }
+     },
+     {
+      "Element Symbol": "b",
+      "Element Quantity": {
+       "id": "user:9e56fd1f-d99e-57fe-a02e-a4029af2735a",
+       "text": "transmission rate constant (sound to infected prey population) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "\\eta",
+      "Element Quantity": {
+       "id": "user:2bf5a6e1-fee7-53cf-bde2-8b4b5e573852",
+       "text": "predation coefficient of sound prey (coefficient of predation)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma_1",
+      "Element Quantity": {
+       "id": "user:3fa5b459-a417-53c8-af2c-8664d8025bf4",
+       "text": "predator response function (sound prey) (response function)"
+      }
+     },
+     {
+      "Element Symbol": "y",
+      "Element Quantity": {
+       "id": "user:cac1f4dc-9508-5dac-b5bd-e830dc078f00",
+       "text": "number of predator population (predator population size)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:aa5f7b7f-09c1-57c5-b8b3-cb8fd0bc1c9b",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "infected prey in predator-prey with disease in prey ODE",
+    "Description": "ordinary differential equation describing infected prey in predator-prey with disease in prey system",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{di}{dt} = bsi - \\gamma(i) y - ci"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "i",
+      "Element Quantity": {
+       "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+       "text": "number of infected prey population (infected prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "b",
+      "Element Quantity": {
+       "id": "user:9e56fd1f-d99e-57fe-a02e-a4029af2735a",
+       "text": "transmission rate constant (sound to infected prey population) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "s",
+      "Element Quantity": {
+       "id": "user:5d4c6946-94c3-5f0d-9e6c-8d43c6725efa",
+       "text": "number of sound prey population (sound prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:b9a38ff3-ca29-5d2f-a2aa-80c147e3dfaf",
+       "text": "predator response function (infected prey) (response function)"
+      }
+     },
+     {
+      "Element Symbol": "y",
+      "Element Quantity": {
+       "id": "user:cac1f4dc-9508-5dac-b5bd-e830dc078f00",
+       "text": "number of predator population (predator population size)"
+      }
+     },
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:8e49962e-d4e2-5f56-a563-798d8a19ba19",
+       "text": "natural death rate constant of infected prey (rate constant)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9da94323-e3ed-5df7-8267-badc5d679441",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "predator in predator-prey with disease in prey ODE",
+    "Description": "ordinary differential equation describing predator in predator-prey with disease in prey system",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dy}{dt} = ( \\epsilon \\gamma(i) + \\eta \\epsilon \\gamma_1(s) - d) y"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "y",
+      "Element Quantity": {
+       "id": "user:cac1f4dc-9508-5dac-b5bd-e830dc078f00",
+       "text": "number of predator population (predator population size)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "\\epsilon",
+      "Element Quantity": {
+       "id": "user:4af1c462-6b04-53af-937c-3479fe85fa00",
+       "text": "conversion rate (efficiency of conversion)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:b9a38ff3-ca29-5d2f-a2aa-80c147e3dfaf",
+       "text": "predator response function (infected prey) (response function)"
+      }
+     },
+     {
+      "Element Symbol": "i",
+      "Element Quantity": {
+       "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+       "text": "number of infected prey population (infected prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "s",
+      "Element Quantity": {
+       "id": "user:5d4c6946-94c3-5f0d-9e6c-8d43c6725efa",
+       "text": "number of sound prey population (sound prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma_1",
+      "Element Quantity": {
+       "id": "user:3fa5b459-a417-53c8-af2c-8664d8025bf4",
+       "text": "predator response function (sound prey) (response function)"
+      }
+     },
+     {
+      "Element Symbol": "\\eta",
+      "Element Quantity": {
+       "id": "user:2bf5a6e1-fee7-53cf-bde2-8b4b5e573852",
+       "text": "predation coefficient of sound prey (coefficient of predation)"
+      }
+     },
+     {
+      "Element Symbol": "d",
+      "Element Quantity": {
+       "id": "user:a1b7c989-a84a-5c7a-b21e-196635c420a6",
+       "text": "death rate constant of predator population (rate constant)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f02a67ca-11f7-5967-904c-0a3eca7b810f",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "sound prey in predator-prey with disease in prey ODE (predation on infected prey only)",
+    "Description": "ordinary differential equation describing sound prey in predator-prey with disease in prey system",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{ds}{dt} = r(s+i) (1-\\frac{s+i}{k}) - bsi"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "s",
+      "Element Quantity": {
+       "id": "user:5d4c6946-94c3-5f0d-9e6c-8d43c6725efa",
+       "text": "number of sound prey population (sound prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:d46e82a7-54b8-5328-9033-841cfad5e96e",
+       "text": "intrinsic growth rate constant of sound population (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "i",
+      "Element Quantity": {
+       "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+       "text": "number of infected prey population (infected prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "k",
+      "Element Quantity": {
+       "id": "user:dd16d2b7-cf88-56fc-8c4b-7a015a84dfbb",
+       "text": "environmental carrying capacity (ecosystem support)"
+      }
+     },
+     {
+      "Element Symbol": "b",
+      "Element Quantity": {
+       "id": "user:9e56fd1f-d99e-57fe-a02e-a4029af2735a",
+       "text": "transmission rate constant (sound to infected prey population) (rate constant)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:8ff38134-5498-560e-9b06-4ccd1bba3fb1",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "predator in predator-prey with disease in prey ODE (predation on infected prey only)",
+    "Description": "ordinary differential equation describing predator in predator-prey with disease in prey system",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dy}{dt} = ( \\epsilon \\gamma(i)  - d) y"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "y",
+      "Element Quantity": {
+       "id": "user:cac1f4dc-9508-5dac-b5bd-e830dc078f00",
+       "text": "number of predator population (predator population size)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "\\epsilon",
+      "Element Quantity": {
+       "id": "user:4af1c462-6b04-53af-937c-3479fe85fa00",
+       "text": "conversion rate (efficiency of conversion)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:b9a38ff3-ca29-5d2f-a2aa-80c147e3dfaf",
+       "text": "predator response function (infected prey) (response function)"
+      }
+     },
+     {
+      "Element Symbol": "i",
+      "Element Quantity": {
+       "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+       "text": "number of infected prey population (infected prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "d",
+      "Element Quantity": {
+       "id": "user:a1b7c989-a84a-5c7a-b21e-196635c420a6",
+       "text": "death rate constant of predator population (rate constant)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:02dd514a-20d2-514c-bc45-c3731e679fd8",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "predator-prey with disease in prey ODE system (predation on infected prey only, rapid prey growth)",
+    "Description": "system of ordinary differential equations describing the interaction of infected prey and predators",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\begin{align} \\frac{di}{dt} &= bi(k-i) - \\gamma(i) y - ci \\\\ \\frac{dy}{dt} &= ( \\epsilon \\gamma(i) - d) y \\end{align}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "i",
+      "Element Quantity": {
+       "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+       "text": "number of infected prey population (infected prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "b",
+      "Element Quantity": {
+       "id": "user:9e56fd1f-d99e-57fe-a02e-a4029af2735a",
+       "text": "transmission rate constant (sound to infected prey population) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "k",
+      "Element Quantity": {
+       "id": "user:dd16d2b7-cf88-56fc-8c4b-7a015a84dfbb",
+       "text": "environmental carrying capacity (ecosystem support)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:b9a38ff3-ca29-5d2f-a2aa-80c147e3dfaf",
+       "text": "predator response function (infected prey) (response function)"
+      }
+     },
+     {
+      "Element Symbol": "y",
+      "Element Quantity": {
+       "id": "user:cac1f4dc-9508-5dac-b5bd-e830dc078f00",
+       "text": "number of predator population (predator population size)"
+      }
+     },
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:8e49962e-d4e2-5f56-a563-798d8a19ba19",
+       "text": "natural death rate constant of infected prey (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "\\epsilon",
+      "Element Quantity": {
+       "id": "user:4af1c462-6b04-53af-937c-3479fe85fa00",
+       "text": "conversion rate (efficiency of conversion)"
+      }
+     },
+     {
+      "Element Symbol": "d",
+      "Element Quantity": {
+       "id": "user:a1b7c989-a84a-5c7a-b21e-196635c420a6",
+       "text": "death rate constant of predator population (rate constant)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "contains",
+      "IntraClassElement": [
+       {
+        "id": "user:8ff38134-5498-560e-9b06-4ccd1bba3fb1",
+        "text": "predator in predator-prey with disease in prey ODE (predation on infected prey only) (ordinary differential equation describing predator in predator-prey with disease in prey system)"
+       },
+       {
+        "id": "user:542b0de1-d3e4-57cc-9865-d29dad0303ff",
+        "text": "infected prey in predator-prey with disease in prey ODE (rapid prey growth) (ordinary differential equation describing infected prey in predator-prey with disease in prey system)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "approximates",
+      "IntraClassElement": [
+       {
+        "id": "user:260087bf-23d6-51a6-a28b-3008edc42a10",
+        "text": "predator-prey with disease in prey ODE system (predation on infected prey only) (system of ordinary differential equations describing the interaction of sound prey, infected prey, and predators)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:785e3252-545a-5234-8281-ffa2fce03373",
+        "text": "total prey at carrying capacity (sound and infected prey together equal the carrying capacity)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:785e3252-545a-5234-8281-ffa2fce03373",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "total prey at carrying capacity",
+    "Description": "limit of fast prey growth, in which sound and infected prey together equal the carrying capacity",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional"
+    ],
+    "Formula": [
+     "\\begin{cases} r \\to \\infty \\\\ s + i = k \\end{cases}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "k",
+      "Element Quantity": {
+       "id": "user:dd16d2b7-cf88-56fc-8c4b-7a015a84dfbb",
+       "text": "environmental carrying capacity (ecosystem support)"
+      }
+     },
+     {
+      "Element Symbol": "s",
+      "Element Quantity": {
+       "id": "user:5d4c6946-94c3-5f0d-9e6c-8d43c6725efa",
+       "text": "number of sound prey population (sound prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "i",
+      "Element Quantity": {
+       "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+       "text": "number of infected prey population (infected prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:d46e82a7-54b8-5328-9033-841cfad5e96e",
+       "text": "intrinsic growth rate constant of sound population (rate constant)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:542b0de1-d3e4-57cc-9865-d29dad0303ff",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "infected prey in predator-prey with disease in prey ODE (rapid prey growth)",
+    "Description": "ordinary differential equation describing infected prey in predator-prey with disease in prey system",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{di}{dt} = bi(k-i) - \\gamma(i) y - ci"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "i",
+      "Element Quantity": {
+       "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+       "text": "number of infected prey population (infected prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "b",
+      "Element Quantity": {
+       "id": "user:9e56fd1f-d99e-57fe-a02e-a4029af2735a",
+       "text": "transmission rate constant (sound to infected prey population) (rate constant)"
+      }
+     },
+     {
+      "Element Symbol": "k",
+      "Element Quantity": {
+       "id": "user:dd16d2b7-cf88-56fc-8c4b-7a015a84dfbb",
+       "text": "environmental carrying capacity (ecosystem support)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:b9a38ff3-ca29-5d2f-a2aa-80c147e3dfaf",
+       "text": "predator response function (infected prey) (response function)"
+      }
+     },
+     {
+      "Element Symbol": "y",
+      "Element Quantity": {
+       "id": "user:cac1f4dc-9508-5dac-b5bd-e830dc078f00",
+       "text": "number of predator population (predator population size)"
+      }
+     },
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:8e49962e-d4e2-5f56-a563-798d8a19ba19",
+       "text": "natural death rate constant of infected prey (rate constant)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9a72a82c-1637-551e-bc93-988d9146929e",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "initial carrying capacity condition (sound and infected prey)",
+    "Description": "condition for the initial carrying capacity",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "s(0) + i(0) \\leq k"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "s",
+      "Element Quantity": {
+       "id": "user:5d4c6946-94c3-5f0d-9e6c-8d43c6725efa",
+       "text": "number of sound prey population (sound prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "i",
+      "Element Quantity": {
+       "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+       "text": "number of infected prey population (infected prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "k",
+      "Element Quantity": {
+       "id": "user:dd16d2b7-cf88-56fc-8c4b-7a015a84dfbb",
+       "text": "environmental carrying capacity (ecosystem support)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1ff4b6ae-04f5-556e-92b7-0553778e8e66",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "initial carrying capacity condition (infected prey)",
+    "Description": "condition for the initial carrying capacity",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "i(0) \\leq k"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "i",
+      "Element Quantity": {
+       "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+       "text": "number of infected prey population (infected prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "k",
+      "Element Quantity": {
+       "id": "user:dd16d2b7-cf88-56fc-8c4b-7a015a84dfbb",
+       "text": "environmental carrying capacity (ecosystem support)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:5d4c6946-94c3-5f0d-9e6c-8d43c6725efa",
+   "section": "Quantity",
+   "answers": {
+    "Name": "number of sound prey population",
+    "Description": "sound prey population size",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+   "section": "Quantity",
+   "answers": {
+    "Name": "number of infected prey population",
+    "Description": "infected prey population size",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:cac1f4dc-9508-5dac-b5bd-e830dc078f00",
+   "section": "Quantity",
+   "answers": {
+    "Name": "number of predator population",
+    "Description": "predator population size",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:d46e82a7-54b8-5328-9033-841cfad5e96e",
+   "section": "Quantity",
+   "answers": {
+    "Name": "intrinsic growth rate constant of sound population",
+    "Description": "rate constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   }
+  },
+  {
+   "id": "user:dd16d2b7-cf88-56fc-8c4b-7a015a84dfbb",
+   "section": "Quantity",
+   "answers": {
+    "Name": "environmental carrying capacity",
+    "Description": "ecosystem support",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   }
+  },
+  {
+   "id": "user:9e56fd1f-d99e-57fe-a02e-a4029af2735a",
+   "section": "Quantity",
+   "answers": {
+    "Name": "transmission rate constant (sound to infected prey population)",
+    "Description": "rate constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   }
+  },
+  {
+   "id": "user:8e49962e-d4e2-5f56-a563-798d8a19ba19",
+   "section": "Quantity",
+   "answers": {
+    "Name": "natural death rate constant of infected prey",
+    "Description": "rate constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   }
+  },
+  {
+   "id": "user:a1b7c989-a84a-5c7a-b21e-196635c420a6",
+   "section": "Quantity",
+   "answers": {
+    "Name": "death rate constant of predator population",
+    "Description": "rate constant",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   }
+  },
+  {
+   "id": "user:4af1c462-6b04-53af-937c-3479fe85fa00",
+   "section": "Quantity",
+   "answers": {
+    "Name": "conversion rate",
+    "Description": "efficiency of conversion",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   }
+  },
+  {
+   "id": "user:b9a38ff3-ca29-5d2f-a2aa-80c147e3dfaf",
+   "section": "Quantity",
+   "answers": {
+    "Name": "predator response function (infected prey)",
+    "Description": "response function",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "\\gamma(i) \\equiv \\frac{m i}{a + i}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:b9a38ff3-ca29-5d2f-a2aa-80c147e3dfaf",
+       "text": "predator response function (infected prey) (response function)"
+      }
+     },
+     {
+      "Element Symbol": "i",
+      "Element Quantity": {
+       "id": "user:281592a9-20d0-58eb-a462-5efe3c21ef41",
+       "text": "number of infected prey population (infected prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "m",
+      "Element Quantity": {
+       "id": "user:2bb35e5f-533b-572a-892d-d87ee3d1e81a",
+       "text": "maximum consumption rate (infected prey) (inverse handling time)"
+      }
+     },
+     {
+      "Element Symbol": "a",
+      "Element Quantity": {
+       "id": "user:ba40cb33-f297-50a3-ab41-d656b11b7ebc",
+       "text": "half-saturation constant (infected prey) (reciprocal of search rate times handling time)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:3fa5b459-a417-53c8-af2c-8664d8025bf4",
+   "section": "Quantity",
+   "answers": {
+    "Name": "predator response function (sound prey)",
+    "Description": "response function",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "\\gamma_1(s) \\equiv \\frac{m_1 s}{a_1 + s}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\gamma_1",
+      "Element Quantity": {
+       "id": "user:3fa5b459-a417-53c8-af2c-8664d8025bf4",
+       "text": "predator response function (sound prey) (response function)"
+      }
+     },
+     {
+      "Element Symbol": "s",
+      "Element Quantity": {
+       "id": "user:5d4c6946-94c3-5f0d-9e6c-8d43c6725efa",
+       "text": "number of sound prey population (sound prey population size)"
+      }
+     },
+     {
+      "Element Symbol": "m_1",
+      "Element Quantity": {
+       "id": "user:5e00dc90-e5c6-581e-ac1e-c2608204ce7d",
+       "text": "maximum consumption rate (sound prey) (inverse handling time)"
+      }
+     },
+     {
+      "Element Symbol": "a_1",
+      "Element Quantity": {
+       "id": "user:7caeac98-c3fb-55de-80fe-e9a2fc83befa",
+       "text": "half-saturation constant (sound prey) (reciprocal of search rate times handling time)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6534304",
+   "section": "Quantity",
+   "answers": {
+    "Name": "time",
+    "Description": "dimension in which events can be ordered from the past through the present into the future",
+    "Reference": [
+     {
+      "option": "qudt-quantitykind-id",
+      "text": "Time"
+     }
+    ],
+    "QorQK": "quantity-kind",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-kind-to-quantity": [
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6674052",
+        "text": "point in time (position of a particular instant in time)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6674046",
+        "text": "turn over time (time between two events)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6674045",
+        "text": "period length (length of a period in time units)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673995",
+        "text": "free fall time (characteristic time that would take a body to collapse under its own gravitational attraction, if no other forces existed to oppose the collapse)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673969",
+        "text": "exposure of an individual (exposure (time) of an individual at a certain age)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673931",
+        "text": "duration (physical quantity for describing the temporal distance between events)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673794",
+        "text": "time step (incremental time step)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673735",
+        "text": "age of a person (time elapsed since a person (an individual) was born)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:2bf5a6e1-fee7-53cf-bde2-8b4b5e573852",
+   "section": "Quantity",
+   "answers": {
+    "Name": "predation coefficient of sound prey",
+    "Description": "coefficient of predation",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   }
+  },
+  {
+   "id": "user:2bb35e5f-533b-572a-892d-d87ee3d1e81a",
+   "section": "Quantity",
+   "answers": {
+    "Name": "maximum consumption rate (infected prey)",
+    "Description": "inverse handling time",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   }
+  },
+  {
+   "id": "user:ba40cb33-f297-50a3-ab41-d656b11b7ebc",
+   "section": "Quantity",
+   "answers": {
+    "Name": "half-saturation constant (infected prey)",
+    "Description": "reciprocal of search rate times handling time",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   }
+  },
+  {
+   "id": "user:5e00dc90-e5c6-581e-ac1e-c2608204ce7d",
+   "section": "Quantity",
+   "answers": {
+    "Name": "maximum consumption rate (sound prey)",
+    "Description": "inverse handling time",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   }
+  },
+  {
+   "id": "user:7caeac98-c3fb-55de-80fe-e9a2fc83befa",
+   "section": "Quantity",
+   "answers": {
+    "Name": "half-saturation constant (sound prey)",
+    "Description": "reciprocal of search rate times handling time",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q4239789",
+   "section": "Publication",
+   "answers": {
+    "Name": "A predator-prey model with disease in the prey",
+    "Description": "scientific article; zbMATH DE number 1279353",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1016/S0362-546X(98)00126-6"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:a937006e-4bc3-557c-8722-998865371dee",
+        "text": "predator-prey with disease in prey model (sound prey, infected prey and predator, which eats both kinds of prey)"
+       },
+       {
+        "id": "user:c4398d30-e642-5a7b-bb62-ef35e0b1c74c",
+        "text": "predator-prey with disease in prey model (predation on infected prey only) (sound prey, infected prey and predator, which eats only infected prey)"
+       },
+       {
+        "id": "user:783b4e02-165a-5268-a658-7ef67015c9e8",
+        "text": "predator-prey with disease in prey model (predation on infected prey only, rapid prey growth) (infected prey and predator, sound prey fills the carrying capacity)"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

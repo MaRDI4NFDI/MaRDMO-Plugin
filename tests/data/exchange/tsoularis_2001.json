@@ -1,0 +1,4580 @@
+{
+ "format": "mardmo-documentation/1",
+ "catalog": "mardmo-model-catalog",
+ "items": [
+  {
+   "id": "mardi:Q7279916",
+   "section": "Research Field",
+   "answers": {
+    "Name": "population dynamics",
+    "Description": "the branch of life sciences studying changes in the size and age composition of populations"
+   },
+   "blocks": {
+    "field-to-field": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q60093",
+        "text": "ecology (scientific study of the relationships between living organisms)"
+       },
+       {
+        "id": "mardi:Q116324",
+        "text": "demography (statistical and theoretical study of populations: size, composition, and how they change through fertility, mortality, and migration)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q213713",
+   "section": "Research Field",
+   "answers": {
+    "Name": "developmental biology",
+    "Description": "discipline that explores the processes by which individual organisms grow and develop (ontogeny)"
+   },
+   "blocks": {
+    "field-to-field": [
+     {
+      "IntraClassRelation": "specializes",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q59666",
+        "text": "biology (scientific study of living things, especially their structure, function, growth, evolution, and distribution)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q7279918",
+   "section": "Research Problem",
+   "answers": {
+    "Name": "population growth",
+    "Description": "increase in the number of individuals in a population",
+    "Alias": [
+     "population increase",
+     "demographic growth"
+    ],
+    "RFRelatant": [
+     {
+      "id": "mardi:Q7279916",
+      "text": "population dynamics (the branch of life sciences studying changes in the size and age composition of populations)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q7279913",
+   "section": "Research Problem",
+   "answers": {
+    "Name": "growth",
+    "Description": "the increase in size or mass of an entire organism, a part of an organism or a cell",
+    "RFRelatant": [
+     {
+      "id": "wikidata:Q213713",
+      "text": "developmental biology (discipline that explores the processes by which individual organisms grow and develop (ontogeny))"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q7278122",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "Malthusian growth model",
+    "Description": "exponential growth based on a constant rate",
+    "Alias": [
+     "simple exponential"
+    ],
+    "Long Description": [
+     "The Malthusian growth model describes how a population changes over time when its rate of growth is directly proportional to its current size. Assuming a constant per-capita growth rate and unlimited resources, it predicts that a population will grow exponentially from an initial starting value. It serves as a foundational baseline for studying unchecked population dynamics before resource limits or environmental constraints slow growth down."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q7279918",
+      "text": "population growth (increase in the number of individuals in a population)"
+     }
+    ],
+    "TRelatant": [
+     {
+      "id": "user:e9584f1f-ae82-5d18-87f9-f922ae576b04",
+      "text": "determine population size over time (Malthusian) (computational task of predicting population size over a given time period)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:160dc465-f313-52b5-b9c2-e350a5176d58",
+        "text": "exponential growth ODE (ordinary differential equation describing growth at a constant rate)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:a57353a1-1b9f-5f5b-a00c-178d2bd7bc5e",
+        "text": "exponential growth function (analytical solution modeling exponential change from an initial value over time)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q7283716",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "logistic equation",
+    "Description": "mathematical model for population growth",
+    "Alias": [
+     "logistic differential equation",
+     "Verhulst model"
+    ],
+    "Long Description": [
+     "The Verhulst model (also known as the logistic equation) describes how a population grows when resources are limited and expansion slows down as it approaches a maximum sustainable limit. Starting from an initial population, growth is initially rapid and nearly exponential, but gradually decelerates as competition increases until the population stabilizes at the environment's carrying capacity. It serves as a foundational model for bounded growth and saturation dynamics."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q7279918",
+      "text": "population growth (increase in the number of individuals in a population)"
+     }
+    ],
+    "TRelatant": [
+     {
+      "id": "user:fac3a3f6-26a8-503b-91e5-46e2deb6e90b",
+      "text": "determine population size over time (Verhulst) (computational task of predicting population size over a given time period)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:fd6c225e-7091-54a3-bc4c-7b51192212fa",
+        "text": "logistic growth ODE (ordinary differential equation modeling bounded growth with carrying capacity)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:9048bbc3-0f91-5d96-8aff-13d2bb5979dd",
+        "text": "logistic growth function (analytical solution to the logistic growth ordinary differential equation)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "approximated-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q7278122",
+        "text": "Malthusian growth model (exponential growth based on a constant rate)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:37c373a1-9bc7-5235-9093-145552dfac51",
+        "text": "logistic to exponential growth assumption (small population assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:28e83507-b903-5367-a0a0-3756e9a9a36f",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "generic growth model",
+    "Description": "logistic-type growth model of Turner et al. with shape exponents β and γ",
+    "Alias": [
+     "generic growth function"
+    ],
+    "Long Description": [
+     "Generic growth function of Turner et al. (1976): dN/dt = r N^(1+β(1−γ)) [1 − (N/K)^β]^γ with shape exponents β, γ > 0 and γ < 1 + 1/β. It is the generalized logistic growth model with α = 1 + β(1 − γ), a choice that makes a closed-form solution N(t) possible. For β = γ = 1 it reduces to the logistic model, for γ = 1 to the Richards model. The inflection point lies at N_inf = (1 − βγ/(1 + β))^(1/β) K."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q7279918",
+      "text": "population growth (increase in the number of individuals in a population)"
+     }
+    ],
+    "TRelatant": [
+     {
+      "id": "user:911add11-832b-5236-89a0-630aa77d5c6d",
+      "text": "determine population size over time (generic) (computational task of predicting population size over a given time period)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:8c212016-c6f0-5b76-9b75-1ce1aedd87f2",
+        "text": "generic growth ODE (ordinary differential equation describing generic population growth)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:06096580-e188-5fb5-b10a-dfb9fa5b137a",
+        "text": "generic growth function (analytical solution modeling generic growth from an initial value over time)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ae5e836e-b5dd-59f0-9ef3-be3b55a8f3c3",
+        "text": "positive shape exponents (parameter constraint requiring shape exponents to be strictly positive)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:c446b49d-8cf6-5774-90f9-575004961d00",
+        "text": "exponents upper bound constraint (generic) (inequality constraint on shape exponents ensuring positive reproductive power scaling)"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:3e158aa0-ffe3-561c-8d18-d932b406b468",
+        "text": "generic to logistic growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:2d76db23-72e7-5349-a2e7-8bd810e01617",
+        "text": "Richards growth model (logistic-type growth model with a shape exponent on the saturation term)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:3569130d-723a-54c7-9305-dbbb5d80042f",
+        "text": "generic to Richards growth assumption (shape exponent assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:973b14b6-94f6-54fb-959a-35842fdda53f",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "Blumberg growth model",
+    "Description": "logistic-type growth model with separate exponents on the population and on the limiting term",
+    "Alias": [
+     "hyperlogistic equation"
+    ],
+    "Long Description": [
+     "Hyperlogistic equation of Blumberg (1968), introduced because the inflection point of the logistic curve is fixed at K/2: dN/dt = r N^α (1 − N/K)^γ. It is the generalized logistic growth model with β = 1 and reduces to the logistic model for α = γ = 1. The inflection point lies at N_inf = α/(α + γ) K; in general there is no closed-form solution N(t)."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q7279918",
+      "text": "population growth (increase in the number of individuals in a population)"
+     }
+    ],
+    "TRelatant": [
+     {
+      "id": "user:ddd0a98a-4df7-5b40-b606-ecb7c6dc5a03",
+      "text": "determine population size over time (Blumberg) (computational task of predicting population size over a given time period)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:5dbd18a6-1b06-5a8a-92b3-f68153fea581",
+        "text": "Blumberg growth ODE (ordinary differential equation describing Blumberg population growth)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ae5e836e-b5dd-59f0-9ef3-be3b55a8f3c3",
+        "text": "positive shape exponents (parameter constraint requiring shape exponents to be strictly positive)"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:ba7b2d3a-5e1b-58ed-88f0-ab2400c9202c",
+        "text": "Blumberg to logistic growth assumption (shape exponent assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:185452cf-5957-5a4e-a934-daf461ac5d51",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "Bertalanffy growth model",
+    "Description": "growth model of organism weight with exponents 2/3 and 1/3",
+    "Alias": [
+     "von Bertalanffy growth model"
+    ],
+    "Long Description": [
+     "Growth equation of von Bertalanffy (1938) for the weight of fish, based on physiological reasoning about metabolism: dN/dt = r N^(2/3) [1 − (N/K)^(1/3)]. Here N is the weight of an organism, not the size of a population. It is the generalized logistic growth model with α = 2/3, β = 1/3, γ = 1; the inflection point lies at N_inf = 8K/27."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q7279918",
+      "text": "population growth (increase in the number of individuals in a population)"
+     },
+     {
+      "id": "mardi:Q7279913",
+      "text": "growth (the increase in size or mass of an entire organism, a part of an organism or a cell)"
+     }
+    ],
+    "TRelatant": [
+     {
+      "id": "user:2b127756-8ada-579b-9967-113a0456bd84",
+      "text": "determine population size over time (Bertalanffy) (computational task of predicting population size over a given time period)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:b8f3f666-3563-5800-ba30-92e0b7091cb4",
+        "text": "Bertalanffy growth ODE (ordinary differential equation describing Bertalanffy growth)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:851b6747-982c-5cd7-a584-6f462432098d",
+        "text": "Bertalanffy growth equation (analytical solution to the Bertalanffy growth ordinary differential equation)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:2d76db23-72e7-5349-a2e7-8bd810e01617",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "Richards growth model",
+    "Description": "logistic-type growth model with a shape exponent on the saturation term",
+    "Alias": [
+     "Richards curve"
+    ],
+    "Long Description": [
+     "Growth equation of Richards (1959), used to fit plant growth data: dN/dt = r N [1 − (N/K)^β]. N is often the size of an organism or plant rather than of a population. It is the generalized logistic growth model with α = γ = 1 and reduces to the logistic model for β = 1; divided by β, it tends to Gompertz growth for β → 0. The inflection point lies at N_inf = (1 + β)^(−1/β) K."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q7279918",
+      "text": "population growth (increase in the number of individuals in a population)"
+     },
+     {
+      "id": "mardi:Q7279913",
+      "text": "growth (the increase in size or mass of an entire organism, a part of an organism or a cell)"
+     }
+    ],
+    "TRelatant": [
+     {
+      "id": "user:d498edfc-ba27-5d87-b9ed-58028d94c773",
+      "text": "determine population size over time (Richards) (computational task of predicting population size over a given time period)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:e73806a6-1bab-5aca-a628-02f6e52549d6",
+        "text": "Richards growth ODE (ordinary differential equation describing Richards growth)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:692a92cc-6cf2-563b-a9d6-8970ec5c6bc6",
+        "text": "Richards growth equation (analytical solution of the Richards growth ordinary differential equation)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       },
+       {
+        "id": "user:ae5e836e-b5dd-59f0-9ef3-be3b55a8f3c3",
+        "text": "positive shape exponents (parameter constraint requiring shape exponents to be strictly positive)"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:725973e3-8e10-54d7-b533-2786ea12b840",
+        "text": "Richards to logistic growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "approximated-by",
+      "IntraClassElement": [
+       {
+        "id": "user:a620e973-a346-56d2-85fb-5cc5647c952a",
+        "text": "Gompertz growth model (mathematical model describing asymmetric sigmoidal growth toward an upper asymptote)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:fcb7a8b3-5fef-584f-9e44-d57130ed6e6c",
+        "text": "Richards to Gompertz growth assumption (limit assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:73f257e4-fca7-5977-9a6b-1af9d1d2e8c4",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "Smith growth model",
+    "Description": "food-limited logistic growth model",
+    "Long Description": [
+     "Model of Smith (1963) for food-limited populations (Daphnia magna): the factor 1 − N/K of the logistic model is replaced by the unused fraction of the rate of food supply, with the food consumption rate F = aN + b dN/dt. This gives dN/dt = r N (1 − N/K)/(1 + cN/K) with c = rb/a. For c = 0 it reduces to the logistic model. There is no closed-form solution N(t), only t as a function of N; the inflection point lies at N_inf = K/(1 + √(1 + c))."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q7279918",
+      "text": "population growth (increase in the number of individuals in a population)"
+     }
+    ],
+    "TRelatant": [
+     {
+      "id": "user:a94a06ee-6320-5db4-b3dd-4994102a3244",
+      "text": "determine population size over time (Smith) (computational task of predicting population size over a given time period)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:c5b9b0ce-f5ba-57ee-b4dd-4e4821a9c1fc",
+        "text": "Smith growth ODE (ordinary differential equation describing the Smith growth)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       },
+       {
+        "id": "user:39014e83-3104-57af-8d32-24301e12c149",
+        "text": "positive maintenance resource rate condition (condition for the maintenance resource rate to be positive)"
+       },
+       {
+        "id": "user:5bf07a54-63cb-59a2-a7fb-ab3356588208",
+        "text": "positive growth resource cost condition (condition for the growth resource cost to be positive)"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "approximated-by",
+      "IntraClassElement": [
+       {
+        "id": "user:4e790064-b4a9-51bb-9e4e-2c77faf19cec",
+        "text": "generalized logistic growth model (growth model with three shape exponents α, β and γ)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:bed1e77e-a799-502c-b15b-f520a335c3a5",
+        "text": "Smith to generalized logistic growth assumption (fit assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:967ab167-f098-5f64-93c2-743044dc244d",
+        "text": "Smith to logistic growth assumption (cost ratio assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q7278122",
+        "text": "Malthusian growth model (exponential growth based on a constant rate)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:14e1c993-b8ac-59de-8d31-61e95628f7b3",
+        "text": "Smith to exponential growth assumption (cost ratio assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a620e973-a346-56d2-85fb-5cc5647c952a",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "Gompertz growth model",
+    "Description": "mathematical model describing asymmetric sigmoidal growth toward an upper asymptote",
+    "Long Description": [
+     "Gompertz growth: dN/dt = r N ln(K/N) with the solution N(t) = K (N_0/K)^(exp(−rt)). The growth curve is sigmoidal but asymmetric, with the inflection point at N_inf = K/e. It is the limit of the Richards model, divided by β, for β → 0."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q7279918",
+      "text": "population growth (increase in the number of individuals in a population)"
+     }
+    ],
+    "TRelatant": [
+     {
+      "id": "user:b8082db0-b3aa-57f4-a486-097055f88a28",
+      "text": "determine population size over time (Gompertz) (computational task of predicting population size over a given time period)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:daf07bc2-ede1-599c-bd3a-634d35c5ea30",
+        "text": "Gompertz growth ODE (ordinary differential equation describing Gompertz growth)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:3452bcc2-2e69-56ba-a57f-49cce5522606",
+        "text": "Gompertz growth equation (analytical solution of the Gompertz growth ordinary differential equation)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9f0fda01-de39-5542-bc52-d81ea0a4b1e4",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "generalized Gompertz growth model",
+    "Description": "mathematical model extending Gompertz growth with a power-law logarithmic damping exponent",
+    "Alias": [
+     "hyper-Gompertz growth model"
+    ],
+    "Long Description": [
+     "Generalized or hyper-Gompertz growth of Turner et al. (1976): dN/dt = r N [ln(K/N)]^γ. It is the limit of the generalized logistic growth model with α = 1, divided by β^γ, for β → 0. For γ = 1 it is the Gompertz model; for γ = 1/2 its solution is a second order exponential polynomial. The inflection point lies at N_inf = K exp(−γ)."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q7279918",
+      "text": "population growth (increase in the number of individuals in a population)"
+     }
+    ],
+    "TRelatant": [
+     {
+      "id": "user:9a092137-7b3e-5cb5-89e7-fd0bb63d6ec8",
+      "text": "determine population size over time (hyper-Gompertz) (computational task of predicting population size over a given time period)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:e1841948-cf6d-5579-9d30-c3778af33c45",
+        "text": "hyper-Gompertz growth ODE (ordinary differential equation describing hyper-Gompertz growth)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:3608c22c-4718-5c3c-a395-ffbf97c39f8f",
+        "text": "hyper-Gompertz growth equation (analytical solution of the hyper-Gompertz growth ordinary differential equation)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       },
+       {
+        "id": "user:ae5e836e-b5dd-59f0-9ef3-be3b55a8f3c3",
+        "text": "positive shape exponents (parameter constraint requiring shape exponents to be strictly positive)"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:a620e973-a346-56d2-85fb-5cc5647c952a",
+        "text": "Gompertz growth model (mathematical model describing asymmetric sigmoidal growth toward an upper asymptote)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:ef328ff3-57c5-5b4e-b7c7-39c2a361e4ac",
+        "text": "generalized Gompertz to Gompertz growth assumption (shape exponent assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4e790064-b4a9-51bb-9e4e-2c77faf19cec",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "generalized logistic growth model",
+    "Description": "growth model with three shape exponents α, β and γ",
+    "Long Description": [
+     "Generalized logistic growth model of Tsoularis and Wallace (2002): dN/dt = r N^α [1 − (N/K)^β]^γ with positive shape exponents α, β and γ. It contains the exponential, logistic, von Bertalanffy, Richards, Blumberg and generic growth models as special cases, and the Gompertz models as limits for β → 0. The population at the inflection point is N_inf = (1 + βγ/α)^(−1/β) K. In general there is no closed-form solution N(t), only t as a function of N (incomplete beta functions)."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q7279918",
+      "text": "population growth (increase in the number of individuals in a population)"
+     }
+    ],
+    "TRelatant": [
+     {
+      "id": "user:fba94ade-1837-50b1-8f79-3252d0b3c176",
+      "text": "determine population size over time (generalized logistic) (computational task of predicting population size over a given time period)"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:b6e11671-0725-550a-9b4b-6fcf0013f382",
+        "text": "generalized logistic growth ODE (ordinary differential equation modeling generalized logistic growth)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       },
+       {
+        "id": "user:ae5e836e-b5dd-59f0-9ef3-be3b55a8f3c3",
+        "text": "positive shape exponents (parameter constraint requiring shape exponents to be strictly positive)"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:ef31d558-cf63-5420-95c5-bdbb24e90de5",
+        "text": "generalized logistic to logistic growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q7278122",
+        "text": "Malthusian growth model (exponential growth based on a constant rate)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:6750f048-60d4-570d-b335-fe9ee746d1b2",
+        "text": "generalized logistic to exponential growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:185452cf-5957-5a4e-a934-daf461ac5d51",
+        "text": "Bertalanffy growth model (growth model of organism weight with exponents 2/3 and 1/3)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:6d13006b-eda0-5990-886f-080e784fc932",
+        "text": "generalized logistic to Bertalanffy growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:28e83507-b903-5367-a0a0-3756e9a9a36f",
+        "text": "generic growth model (logistic-type growth model of Turner et al. with shape exponents β and γ)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:0f1ee8a2-6a60-5ef3-90ca-3aecd520f03f",
+        "text": "generalized logistic to generic growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:973b14b6-94f6-54fb-959a-35842fdda53f",
+        "text": "Blumberg growth model (logistic-type growth model with separate exponents on the population and on the limiting term)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:da16d9fb-3152-5dd5-8aa8-eba966cd5478",
+        "text": "generalized logistic to Blumberg growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:2d76db23-72e7-5349-a2e7-8bd810e01617",
+        "text": "Richards growth model (logistic-type growth model with a shape exponent on the saturation term)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:7cec3f8b-6179-508d-9c27-d19cc0655057",
+        "text": "generalized logistic to Richards growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "approximated-by",
+      "IntraClassElement": [
+       {
+        "id": "user:9f0fda01-de39-5542-bc52-d81ea0a4b1e4",
+        "text": "generalized Gompertz growth model (mathematical model extending Gompertz growth with a power-law logarithmic damping exponent)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:c3a01610-413a-5001-a2d7-0804d339b7df",
+        "text": "generalized logistic to generalized Gompertz growth assumption (limit assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:160dc465-f313-52b5-b9c2-e350a5176d58",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "exponential growth ODE",
+    "Description": "ordinary differential equation describing growth at a constant rate",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dN}{dt} = rN"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a57353a1-1b9f-5f5b-a00c-178d2bd7bc5e",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "exponential growth function",
+    "Description": "analytical solution modeling exponential change from an initial value over time",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "Formula": [
+     "N(t) = N_0 e^{rt}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "N_0",
+      "Element Quantity": {
+       "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+       "text": "initial population size (initial value for the population size)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "initial population size condition",
+    "Description": "condition for the initial population size",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "N(t=0) = N_0"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "N_0",
+      "Element Quantity": {
+       "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+       "text": "initial population size (initial value for the population size)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "positive population size condition",
+    "Description": "condition for the population size to be positive",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "N > 0"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:fd6c225e-7091-54a3-bc4c-7b51192212fa",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "logistic growth ODE",
+    "Description": "ordinary differential equation modeling bounded growth with carrying capacity",
+    "Long Description": [
+     "For a population that is small compared with the carrying capacity (N ≪ K), the factor 1 - N/K is close to 1 and the logistic growth ODE is approximated by the exponential growth ODE."
+    ],
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dN}{dt} = rN \\left ( 1- \\frac{N}{K} \\right )"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "approximated-by",
+      "IntraClassElement": [
+       {
+        "id": "user:160dc465-f313-52b5-b9c2-e350a5176d58",
+        "text": "exponential growth ODE (ordinary differential equation describing growth at a constant rate)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:37c373a1-9bc7-5235-9093-145552dfac51",
+        "text": "logistic to exponential growth assumption (small population assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9048bbc3-0f91-5d96-8aff-13d2bb5979dd",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "logistic growth function",
+    "Description": "analytical solution to the logistic growth ordinary differential equation",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "Formula": [
+     "N(t) = \\frac{KN_0}{(K-N_0)e^{-rt} + N_0}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "N_0",
+      "Element Quantity": {
+       "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+       "text": "initial population size (initial value for the population size)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "approximated-by",
+      "IntraClassElement": [
+       {
+        "id": "user:a57353a1-1b9f-5f5b-a00c-178d2bd7bc5e",
+        "text": "exponential growth function (analytical solution modeling exponential change from an initial value over time)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:37c373a1-9bc7-5235-9093-145552dfac51",
+        "text": "logistic to exponential growth assumption (small population assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:8c212016-c6f0-5b76-9b75-1ce1aedd87f2",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "generic growth ODE",
+    "Description": "ordinary differential equation describing generic population growth",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dN}{dt} = rN^{1+\\beta (1-\\gamma)} \\left ( 1 - \\left( \\frac{N}{K} \\right ) ^\\beta \\right ) ^\\gamma"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:fd6c225e-7091-54a3-bc4c-7b51192212fa",
+        "text": "logistic growth ODE (ordinary differential equation modeling bounded growth with carrying capacity)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:3e158aa0-ffe3-561c-8d18-d932b406b468",
+        "text": "generic to logistic growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:e73806a6-1bab-5aca-a628-02f6e52549d6",
+        "text": "Richards growth ODE (ordinary differential equation describing Richards growth)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:3569130d-723a-54c7-9305-dbbb5d80042f",
+        "text": "generic to Richards growth assumption (shape exponent assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:06096580-e188-5fb5-b10a-dfb9fa5b137a",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "generic growth function",
+    "Description": "analytical solution modeling generic growth from an initial value over time",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "Formula": [
+     "N(t) = \\frac{K}{\\left[1 + \\left[(\\gamma - 1)\\beta r K^{\\beta(1-\\gamma)} t + \\left[\\left(\\frac{K}{N_0}\\right)^\\beta - 1\\right]^{1-\\gamma}\\right]^{\\frac{1}{1-\\gamma}}\\right]^{\\frac{1}{\\beta}}}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     },
+     {
+      "Element Symbol": "N_0",
+      "Element Quantity": {
+       "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+       "text": "initial population size (initial value for the population size)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ae5e836e-b5dd-59f0-9ef3-be3b55a8f3c3",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "positive shape exponents",
+    "Description": "parameter constraint requiring shape exponents to be strictly positive",
+    "Long Description": [
+     "Not all shape exponents are used by all growth models."
+    ],
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "\\begin{cases} \\alpha &> 0 \\\\ \\beta &> 0 \\\\ \\gamma &>0 \\end{cases}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:0bfbe730-a902-5cf2-8a1a-f4d95ff7fe0b",
+       "text": "allometric shape exponent (dimensionless shape exponent governing power-law scaling of population growth)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c446b49d-8cf6-5774-90f9-575004961d00",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "exponents upper bound constraint (generic)",
+    "Description": "inequality constraint on shape exponents ensuring positive reproductive power scaling",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "\\gamma < 1 + \\frac{1}{\\beta}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ef31d558-cf63-5420-95c5-bdbb24e90de5",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "generalized logistic to logistic growth assumption",
+    "Description": "shape exponent assumption",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "\\begin{cases} \\alpha &= 1 \\\\ \\beta &= 1 \\\\ \\gamma &= 1 \\end{cases}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:0bfbe730-a902-5cf2-8a1a-f4d95ff7fe0b",
+       "text": "allometric shape exponent (dimensionless shape exponent governing power-law scaling of population growth)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:5dbd18a6-1b06-5a8a-92b3-f68153fea581",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "Blumberg growth ODE",
+    "Description": "ordinary differential equation describing Blumberg population growth",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dN}{dt} = r N^\\alpha \\left(1 - \\frac{N}{K}\\right)^\\gamma"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:0bfbe730-a902-5cf2-8a1a-f4d95ff7fe0b",
+       "text": "allometric shape exponent (dimensionless shape exponent governing power-law scaling of population growth)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:fd6c225e-7091-54a3-bc4c-7b51192212fa",
+        "text": "logistic growth ODE (ordinary differential equation modeling bounded growth with carrying capacity)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:ba7b2d3a-5e1b-58ed-88f0-ab2400c9202c",
+        "text": "Blumberg to logistic growth assumption (shape exponent assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b8f3f666-3563-5800-ba30-92e0b7091cb4",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "Bertalanffy growth ODE",
+    "Description": "ordinary differential equation describing Bertalanffy growth",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dN}{dt} = r N^{\\frac{2}{3}} \\left[1 - \\left(\\frac{N}{K}\\right)^{\\frac{1}{3}}\\right]"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:851b6747-982c-5cd7-a584-6f462432098d",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "Bertalanffy growth equation",
+    "Description": "analytical solution to the Bertalanffy growth ordinary differential equation",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "Formula": [
+     "N(t) = K \\left[1 - \\left(1 - \\left(\\frac{N_0}{K}\\right)^{\\frac{1}{3}}\\right) e^{-\\frac{r}{3 K^{1/3}} t}\\right]^3"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "N_0",
+      "Element Quantity": {
+       "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+       "text": "initial population size (initial value for the population size)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e73806a6-1bab-5aca-a628-02f6e52549d6",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "Richards growth ODE",
+    "Description": "ordinary differential equation describing Richards growth",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dN}{dt} = r N \\left[1 - \\left(\\frac{N}{K}\\right)^\\beta\\right]"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:fd6c225e-7091-54a3-bc4c-7b51192212fa",
+        "text": "logistic growth ODE (ordinary differential equation modeling bounded growth with carrying capacity)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:725973e3-8e10-54d7-b533-2786ea12b840",
+        "text": "Richards to logistic growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "approximated-by",
+      "IntraClassElement": [
+       {
+        "id": "user:daf07bc2-ede1-599c-bd3a-634d35c5ea30",
+        "text": "Gompertz growth ODE (ordinary differential equation describing Gompertz growth)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:fcb7a8b3-5fef-584f-9e44-d57130ed6e6c",
+        "text": "Richards to Gompertz growth assumption (limit assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:692a92cc-6cf2-563b-a9d6-8970ec5c6bc6",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "Richards growth equation",
+    "Description": "analytical solution of the Richards growth ordinary differential equation",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "Formula": [
+     "N(t) = \\frac{N_0 K}{\\left[N_0^\\beta + \\left(K^\\beta - N_0^\\beta\\right) e^{-\\beta r t}\\right]^{1/\\beta}}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "N_0",
+      "Element Quantity": {
+       "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+       "text": "initial population size (initial value for the population size)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:9048bbc3-0f91-5d96-8aff-13d2bb5979dd",
+        "text": "logistic growth function (analytical solution to the logistic growth ordinary differential equation)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:725973e3-8e10-54d7-b533-2786ea12b840",
+        "text": "Richards to logistic growth assumption (shape exponent assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c5b9b0ce-f5ba-57ee-b4dd-4e4821a9c1fc",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "Smith growth ODE",
+    "Description": "ordinary differential equation describing the Smith growth",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dN}{dt} = r N \\left(\\frac{K - N}{K + c N}\\right)"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     },
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:4c48c7a0-381b-571f-bc3d-dfe7f76ed952",
+       "text": "growth-to-maintenance cost ratio (dimensionless parameter comparing resource cost of population growth to maintenance)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "approximated-by",
+      "IntraClassElement": [
+       {
+        "id": "user:b6e11671-0725-550a-9b4b-6fcf0013f382",
+        "text": "generalized logistic growth ODE (ordinary differential equation modeling generalized logistic growth)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:bed1e77e-a799-502c-b15b-f520a335c3a5",
+        "text": "Smith to generalized logistic growth assumption (fit assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:fd6c225e-7091-54a3-bc4c-7b51192212fa",
+        "text": "logistic growth ODE (ordinary differential equation modeling bounded growth with carrying capacity)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:967ab167-f098-5f64-93c2-743044dc244d",
+        "text": "Smith to logistic growth assumption (cost ratio assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:160dc465-f313-52b5-b9c2-e350a5176d58",
+        "text": "exponential growth ODE (ordinary differential equation describing growth at a constant rate)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:14e1c993-b8ac-59de-8d31-61e95628f7b3",
+        "text": "Smith to exponential growth assumption (cost ratio assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:39014e83-3104-57af-8d32-24301e12c149",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "positive maintenance resource rate condition",
+    "Description": "condition for the maintenance resource rate to be positive",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "a > 0"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "a",
+      "Element Quantity": {
+       "id": "user:fe48ac35-f095-5286-8aef-8eab8bacaa08",
+       "text": "maintenance resource rate (rate of resource intake required to maintain a unit of population)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:5bf07a54-63cb-59a2-a7fb-ab3356588208",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "positive growth resource cost condition",
+    "Description": "condition for the growth resource cost to be positive",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "b > 0"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "b",
+      "Element Quantity": {
+       "id": "user:419feeac-30ee-57e5-9397-82d78759ccdc",
+       "text": "growth resource cost (amount of resource required to produce a unit of population growth)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:daf07bc2-ede1-599c-bd3a-634d35c5ea30",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "Gompertz growth ODE",
+    "Description": "ordinary differential equation describing Gompertz growth",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dN}{dt} = r N \\ln\\left(\\frac{K}{N}\\right)"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:3452bcc2-2e69-56ba-a57f-49cce5522606",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "Gompertz growth equation",
+    "Description": "analytical solution of the Gompertz growth ordinary differential equation",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "Formula": [
+     "N(t) = K \\left(\\frac{N_0}{K}\\right)^{e^{-rt}}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     },
+     {
+      "Element Symbol": "N_0",
+      "Element Quantity": {
+       "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+       "text": "initial population size (initial value for the population size)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e1841948-cf6d-5579-9d30-c3778af33c45",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "hyper-Gompertz growth ODE",
+    "Description": "ordinary differential equation describing hyper-Gompertz growth",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dN}{dt} = r N \\left[\\ln\\left(\\frac{K}{N}\\right)\\right]^\\gamma"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:daf07bc2-ede1-599c-bd3a-634d35c5ea30",
+        "text": "Gompertz growth ODE (ordinary differential equation describing Gompertz growth)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:ef328ff3-57c5-5b4e-b7c7-39c2a361e4ac",
+        "text": "generalized Gompertz to Gompertz growth assumption (shape exponent assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:3608c22c-4718-5c3c-a395-ffbf97c39f8f",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "hyper-Gompertz growth equation",
+    "Description": "analytical solution of the hyper-Gompertz growth ordinary differential equation",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous"
+    ],
+    "Formula": [
+     "N(t) = K \\exp\\left( - \\left[ \\left(\\ln\\left(\\frac{K}{N_0}\\right)\\right)^{1-\\gamma} + r(\\gamma - 1)t \\right]^{\\frac{1}{1-\\gamma}} \\right)"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     },
+     {
+      "Element Symbol": "N_0",
+      "Element Quantity": {
+       "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+       "text": "initial population size (initial value for the population size)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b6e11671-0725-550a-9b4b-6fcf0013f382",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "generalized logistic growth ODE",
+    "Description": "ordinary differential equation modeling generalized logistic growth",
+    "Properties": [
+     "is-deterministic",
+     "is-dimensional",
+     "is-dynamic",
+     "is-not-linear",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{dN}{dt} = rN^{\\alpha} \\left ( 1- \\left ( \\frac{N}{K} \\right ) ^{\\beta} \\right )^{\\gamma}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:0bfbe730-a902-5cf2-8a1a-f4d95ff7fe0b",
+       "text": "allometric shape exponent (dimensionless shape exponent governing power-law scaling of population growth)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:fd6c225e-7091-54a3-bc4c-7b51192212fa",
+        "text": "logistic growth ODE (ordinary differential equation modeling bounded growth with carrying capacity)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:ef31d558-cf63-5420-95c5-bdbb24e90de5",
+        "text": "generalized logistic to logistic growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:160dc465-f313-52b5-b9c2-e350a5176d58",
+        "text": "exponential growth ODE (ordinary differential equation describing growth at a constant rate)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:6750f048-60d4-570d-b335-fe9ee746d1b2",
+        "text": "generalized logistic to exponential growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:8c212016-c6f0-5b76-9b75-1ce1aedd87f2",
+        "text": "generic growth ODE (ordinary differential equation describing generic population growth)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:0f1ee8a2-6a60-5ef3-90ca-3aecd520f03f",
+        "text": "generalized logistic to generic growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:b8f3f666-3563-5800-ba30-92e0b7091cb4",
+        "text": "Bertalanffy growth ODE (ordinary differential equation describing Bertalanffy growth)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:6d13006b-eda0-5990-886f-080e784fc932",
+        "text": "generalized logistic to Bertalanffy growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:5dbd18a6-1b06-5a8a-92b3-f68153fea581",
+        "text": "Blumberg growth ODE (ordinary differential equation describing Blumberg population growth)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:da16d9fb-3152-5dd5-8aa8-eba966cd5478",
+        "text": "generalized logistic to Blumberg growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "specialized-by",
+      "IntraClassElement": [
+       {
+        "id": "user:e73806a6-1bab-5aca-a628-02f6e52549d6",
+        "text": "Richards growth ODE (ordinary differential equation describing Richards growth)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:7cec3f8b-6179-508d-9c27-d19cc0655057",
+        "text": "generalized logistic to Richards growth assumption (shape exponent assumption)"
+       }
+      ]
+     },
+     {
+      "IntraClassRelation": "approximated-by",
+      "IntraClassElement": [
+       {
+        "id": "user:e1841948-cf6d-5579-9d30-c3778af33c45",
+        "text": "hyper-Gompertz growth ODE (ordinary differential equation describing hyper-Gompertz growth)"
+       }
+      ],
+      "Assumption": [
+       {
+        "id": "user:c3a01610-413a-5001-a2d7-0804d339b7df",
+        "text": "generalized logistic to generalized Gompertz growth assumption (limit assumption)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:6750f048-60d4-570d-b335-fe9ee746d1b2",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "generalized logistic to exponential growth assumption",
+    "Description": "shape exponent assumption",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "\\begin{cases} \\alpha &= 1 \\\\ \\gamma &= 0 \\end{cases}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:0bfbe730-a902-5cf2-8a1a-f4d95ff7fe0b",
+       "text": "allometric shape exponent (dimensionless shape exponent governing power-law scaling of population growth)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:0f1ee8a2-6a60-5ef3-90ca-3aecd520f03f",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "generalized logistic to generic growth assumption",
+    "Description": "shape exponent assumption",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "\\alpha = 1 + \\beta (1 - \\gamma)"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:0bfbe730-a902-5cf2-8a1a-f4d95ff7fe0b",
+       "text": "allometric shape exponent (dimensionless shape exponent governing power-law scaling of population growth)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:6d13006b-eda0-5990-886f-080e784fc932",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "generalized logistic to Bertalanffy growth assumption",
+    "Description": "shape exponent assumption",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "\\begin{cases} \\alpha &= \\frac{2}{3} \\\\ \\beta &= \\frac{1}{3} \\\\ \\gamma &= 1 \\end{cases}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:0bfbe730-a902-5cf2-8a1a-f4d95ff7fe0b",
+       "text": "allometric shape exponent (dimensionless shape exponent governing power-law scaling of population growth)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:da16d9fb-3152-5dd5-8aa8-eba966cd5478",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "generalized logistic to Blumberg growth assumption",
+    "Description": "shape exponent assumption",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "\\beta = 1"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7cec3f8b-6179-508d-9c27-d19cc0655057",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "generalized logistic to Richards growth assumption",
+    "Description": "shape exponent assumption",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "\\begin{cases} \\alpha &= 1 \\\\ \\gamma &= 1 \\end{cases}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:0bfbe730-a902-5cf2-8a1a-f4d95ff7fe0b",
+       "text": "allometric shape exponent (dimensionless shape exponent governing power-law scaling of population growth)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:3e158aa0-ffe3-561c-8d18-d932b406b468",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "generic to logistic growth assumption",
+    "Description": "shape exponent assumption",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "\\begin{cases} \\beta &= 1 \\\\ \\gamma &= 1 \\end{cases}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:3569130d-723a-54c7-9305-dbbb5d80042f",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "generic to Richards growth assumption",
+    "Description": "shape exponent assumption",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "\\gamma = 1"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ba7b2d3a-5e1b-58ed-88f0-ab2400c9202c",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "Blumberg to logistic growth assumption",
+    "Description": "shape exponent assumption",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "\\begin{cases} \\alpha &= 1 \\\\ \\gamma &= 1 \\end{cases}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:0bfbe730-a902-5cf2-8a1a-f4d95ff7fe0b",
+       "text": "allometric shape exponent (dimensionless shape exponent governing power-law scaling of population growth)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:725973e3-8e10-54d7-b533-2786ea12b840",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "Richards to logistic growth assumption",
+    "Description": "shape exponent assumption",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "\\beta = 1"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ef328ff3-57c5-5b4e-b7c7-39c2a361e4ac",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "generalized Gompertz to Gompertz growth assumption",
+    "Description": "shape exponent assumption",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "\\gamma = 1"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:37c373a1-9bc7-5235-9093-145552dfac51",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "logistic to exponential growth assumption",
+    "Description": "small population assumption",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "N \\ll K"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "wikidata:Q1613416",
+       "text": "population size (number of inhabitants of a given place)"
+      }
+     },
+     {
+      "Element Symbol": "K",
+      "Element Quantity": {
+       "id": "wikidata:Q866283",
+       "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:fcb7a8b3-5fef-584f-9e44-d57130ed6e6c",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "Richards to Gompertz growth assumption",
+    "Description": "limit assumption",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "\\begin{cases} \\beta \\to 0 \\\\ r \\beta = \\mathrm{const} \\end{cases}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c3a01610-413a-5001-a2d7-0804d339b7df",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "generalized logistic to generalized Gompertz growth assumption",
+    "Description": "limit assumption",
+    "Properties": [
+     "is-dimensional"
+    ],
+    "Formula": [
+     "\\begin{cases} \\alpha = 1 \\\\ \\beta \\to 0 \\\\ r \\beta^{\\gamma} = \\mathrm{const} \\end{cases}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:0bfbe730-a902-5cf2-8a1a-f4d95ff7fe0b",
+       "text": "allometric shape exponent (dimensionless shape exponent governing power-law scaling of population growth)"
+      }
+     },
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:bed1e77e-a799-502c-b15b-f520a335c3a5",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "Smith to generalized logistic growth assumption",
+    "Description": "fit assumption",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "\\begin{cases} \\beta = 1 \\\\ \\gamma = \\alpha \\sqrt{1 + c} \\end{cases}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "\\beta",
+      "Element Quantity": {
+       "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+       "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+       "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "user:0bfbe730-a902-5cf2-8a1a-f4d95ff7fe0b",
+       "text": "allometric shape exponent (dimensionless shape exponent governing power-law scaling of population growth)"
+      }
+     },
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:4c48c7a0-381b-571f-bc3d-dfe7f76ed952",
+       "text": "growth-to-maintenance cost ratio (dimensionless parameter comparing resource cost of population growth to maintenance)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:967ab167-f098-5f64-93c2-743044dc244d",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "Smith to logistic growth assumption",
+    "Description": "cost ratio assumption",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "c = 0"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:4c48c7a0-381b-571f-bc3d-dfe7f76ed952",
+       "text": "growth-to-maintenance cost ratio (dimensionless parameter comparing resource cost of population growth to maintenance)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:14e1c993-b8ac-59de-8d31-61e95628f7b3",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "Smith to exponential growth assumption",
+    "Description": "cost ratio assumption",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "c = -1"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:4c48c7a0-381b-571f-bc3d-dfe7f76ed952",
+       "text": "growth-to-maintenance cost ratio (dimensionless parameter comparing resource cost of population growth to maintenance)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+   "section": "Quantity",
+   "answers": {
+    "Name": "initial population size",
+    "Description": "initial value for the population size",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "wikidata:Q1613416",
+        "text": "population size (number of inhabitants of a given place)"
+       }
+      ]
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673717",
+        "text": "real number (quantity along a continuous line)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6534304",
+   "section": "Quantity",
+   "answers": {
+    "Name": "time",
+    "Description": "dimension in which events can be ordered from the past through the present into the future",
+    "Reference": [
+     {
+      "option": "qudt-quantitykind-id",
+      "text": "Time"
+     }
+    ],
+    "QorQK": "quantity-kind",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-kind-to-quantity": [
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6674052",
+        "text": "point in time (position of a particular instant in time)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6674046",
+        "text": "turn over time (time between two events)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6674045",
+        "text": "period length (length of a period in time units)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673995",
+        "text": "free fall time (characteristic time that would take a body to collapse under its own gravitational attraction, if no other forces existed to oppose the collapse)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673969",
+        "text": "exposure of an individual (exposure (time) of an individual at a certain age)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673931",
+        "text": "duration (physical quantity for describing the temporal distance between events)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673794",
+        "text": "time step (incremental time step)"
+       }
+      ]
+     },
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673735",
+        "text": "age of a person (time elapsed since a person (an individual) was born)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+   "section": "Quantity",
+   "answers": {
+    "Name": "intrinsic growth rate",
+    "Description": "rate parameter of a growth model",
+    "Long Description": [
+     "Rate parameter r of the growth models. Only in the models with α = 1 (exponential, logistic, Richards, Smith) is r the per-capita growth rate at small population sizes; for α ≠ 1 the per-capita growth rate is r N^(α−1), and in the Gompertz models r ln(K/N) or r [ln(K/N)]^γ."
+    ],
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673694",
+        "text": "rate (quantity of process intensivity)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q1613416",
+   "section": "Quantity",
+   "answers": {
+    "Name": "population size",
+    "Description": "number of inhabitants of a given place",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673717",
+        "text": "real number (quantity along a continuous line)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q866283",
+   "section": "Quantity",
+   "answers": {
+    "Name": "carrying capacity",
+    "Description": "maximum population size of the species that the environment can sustain indefinitely",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "wikidata:Q1613416",
+        "text": "population size (number of inhabitants of a given place)"
+       }
+      ]
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673717",
+        "text": "real number (quantity along a continuous line)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+   "section": "Quantity",
+   "answers": {
+    "Name": "primary shape exponent",
+    "Description": "dimensionless shape exponent controlling power-law scaling in generic growth model",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   }
+  },
+  {
+   "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+   "section": "Quantity",
+   "answers": {
+    "Name": "damping shape exponent",
+    "Description": "dimensionless shape exponent governing saturation damping in generic growth model",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   }
+  },
+  {
+   "id": "user:0bfbe730-a902-5cf2-8a1a-f4d95ff7fe0b",
+   "section": "Quantity",
+   "answers": {
+    "Name": "allometric shape exponent",
+    "Description": "dimensionless shape exponent governing power-law scaling of population growth",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   }
+  },
+  {
+   "id": "user:4c48c7a0-381b-571f-bc3d-dfe7f76ed952",
+   "section": "Quantity",
+   "answers": {
+    "Name": "growth-to-maintenance cost ratio",
+    "Description": "dimensionless parameter comparing resource cost of population growth to maintenance",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ],
+    "Formula": [
+     "c \\equiv r \\frac{b}{a}"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "c",
+      "Element Quantity": {
+       "id": "user:4c48c7a0-381b-571f-bc3d-dfe7f76ed952",
+       "text": "growth-to-maintenance cost ratio (dimensionless parameter comparing resource cost of population growth to maintenance)"
+      }
+     },
+     {
+      "Element Symbol": "r",
+      "Element Quantity": {
+       "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+       "text": "intrinsic growth rate (rate parameter of a growth model)"
+      }
+     },
+     {
+      "Element Symbol": "b",
+      "Element Quantity": {
+       "id": "user:419feeac-30ee-57e5-9397-82d78759ccdc",
+       "text": "growth resource cost (amount of resource required to produce a unit of population growth)"
+      }
+     },
+     {
+      "Element Symbol": "a",
+      "Element Quantity": {
+       "id": "user:fe48ac35-f095-5286-8aef-8eab8bacaa08",
+       "text": "maintenance resource rate (rate of resource intake required to maintain a unit of population)"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:fe48ac35-f095-5286-8aef-8eab8bacaa08",
+   "section": "Quantity",
+   "answers": {
+    "Name": "maintenance resource rate",
+    "Description": "rate of resource intake required to maintain a unit of population",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673694",
+        "text": "rate (quantity of process intensivity)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:419feeac-30ee-57e5-9397-82d78759ccdc",
+   "section": "Quantity",
+   "answers": {
+    "Name": "growth resource cost",
+    "Description": "amount of resource required to produce a unit of population growth",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   }
+  },
+  {
+   "id": "user:e9584f1f-ae82-5d18-87f9-f922ae576b04",
+   "section": "Task",
+   "answers": {
+    "Name": "determine population size over time (Malthusian)",
+    "Description": "computational task of predicting population size over a given time period",
+    "Properties": [
+     "is-not-linear",
+     "is-time-continuous"
+    ]
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:a57353a1-1b9f-5f5b-a00c-178d2bd7bc5e",
+        "text": "exponential growth function (analytical solution modeling exponential change from an initial value over time)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+        "text": "initial population size (initial value for the population size)"
+       },
+       {
+        "id": "mardi:Q6534304",
+        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-parameter",
+      "QRelatant": [
+       {
+        "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+        "text": "intrinsic growth rate (rate parameter of a growth model)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "wikidata:Q1613416",
+        "text": "population size (number of inhabitants of a given place)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:fac3a3f6-26a8-503b-91e5-46e2deb6e90b",
+   "section": "Task",
+   "answers": {
+    "Name": "determine population size over time (Verhulst)",
+    "Description": "computational task of predicting population size over a given time period",
+    "Properties": [
+     "is-not-linear",
+     "is-time-continuous"
+    ]
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:9048bbc3-0f91-5d96-8aff-13d2bb5979dd",
+        "text": "logistic growth function (analytical solution to the logistic growth ordinary differential equation)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+        "text": "initial population size (initial value for the population size)"
+       },
+       {
+        "id": "mardi:Q6534304",
+        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-parameter",
+      "QRelatant": [
+       {
+        "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+        "text": "intrinsic growth rate (rate parameter of a growth model)"
+       },
+       {
+        "id": "wikidata:Q866283",
+        "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "wikidata:Q1613416",
+        "text": "population size (number of inhabitants of a given place)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:911add11-832b-5236-89a0-630aa77d5c6d",
+   "section": "Task",
+   "answers": {
+    "Name": "determine population size over time (generic)",
+    "Description": "computational task of predicting population size over a given time period",
+    "Properties": [
+     "is-not-linear",
+     "is-time-continuous"
+    ]
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:06096580-e188-5fb5-b10a-dfb9fa5b137a",
+        "text": "generic growth function (analytical solution modeling generic growth from an initial value over time)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       },
+       {
+        "id": "user:ae5e836e-b5dd-59f0-9ef3-be3b55a8f3c3",
+        "text": "positive shape exponents (parameter constraint requiring shape exponents to be strictly positive)"
+       },
+       {
+        "id": "user:c446b49d-8cf6-5774-90f9-575004961d00",
+        "text": "exponents upper bound constraint (generic) (inequality constraint on shape exponents ensuring positive reproductive power scaling)"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+        "text": "initial population size (initial value for the population size)"
+       },
+       {
+        "id": "mardi:Q6534304",
+        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-parameter",
+      "QRelatant": [
+       {
+        "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+        "text": "intrinsic growth rate (rate parameter of a growth model)"
+       },
+       {
+        "id": "wikidata:Q866283",
+        "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+       },
+       {
+        "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+        "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+       },
+       {
+        "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+        "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "wikidata:Q1613416",
+        "text": "population size (number of inhabitants of a given place)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ddd0a98a-4df7-5b40-b606-ecb7c6dc5a03",
+   "section": "Task",
+   "answers": {
+    "Name": "determine population size over time (Blumberg)",
+    "Description": "computational task of predicting population size over a given time period",
+    "Properties": [
+     "is-not-linear",
+     "is-time-continuous"
+    ]
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:5dbd18a6-1b06-5a8a-92b3-f68153fea581",
+        "text": "Blumberg growth ODE (ordinary differential equation describing Blumberg population growth)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       },
+       {
+        "id": "user:ae5e836e-b5dd-59f0-9ef3-be3b55a8f3c3",
+        "text": "positive shape exponents (parameter constraint requiring shape exponents to be strictly positive)"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+        "text": "initial population size (initial value for the population size)"
+       },
+       {
+        "id": "mardi:Q6534304",
+        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-parameter",
+      "QRelatant": [
+       {
+        "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+        "text": "intrinsic growth rate (rate parameter of a growth model)"
+       },
+       {
+        "id": "wikidata:Q866283",
+        "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+       },
+       {
+        "id": "user:0bfbe730-a902-5cf2-8a1a-f4d95ff7fe0b",
+        "text": "allometric shape exponent (dimensionless shape exponent governing power-law scaling of population growth)"
+       },
+       {
+        "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+        "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "wikidata:Q1613416",
+        "text": "population size (number of inhabitants of a given place)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:2b127756-8ada-579b-9967-113a0456bd84",
+   "section": "Task",
+   "answers": {
+    "Name": "determine population size over time (Bertalanffy)",
+    "Description": "computational task of predicting population size over a given time period",
+    "Properties": [
+     "is-not-linear",
+     "is-time-continuous"
+    ]
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:851b6747-982c-5cd7-a584-6f462432098d",
+        "text": "Bertalanffy growth equation (analytical solution to the Bertalanffy growth ordinary differential equation)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+        "text": "initial population size (initial value for the population size)"
+       },
+       {
+        "id": "mardi:Q6534304",
+        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-parameter",
+      "QRelatant": [
+       {
+        "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+        "text": "intrinsic growth rate (rate parameter of a growth model)"
+       },
+       {
+        "id": "wikidata:Q866283",
+        "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "wikidata:Q1613416",
+        "text": "population size (number of inhabitants of a given place)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:d498edfc-ba27-5d87-b9ed-58028d94c773",
+   "section": "Task",
+   "answers": {
+    "Name": "determine population size over time (Richards)",
+    "Description": "computational task of predicting population size over a given time period",
+    "Properties": [
+     "is-not-linear",
+     "is-time-continuous"
+    ]
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:692a92cc-6cf2-563b-a9d6-8970ec5c6bc6",
+        "text": "Richards growth equation (analytical solution of the Richards growth ordinary differential equation)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       },
+       {
+        "id": "user:ae5e836e-b5dd-59f0-9ef3-be3b55a8f3c3",
+        "text": "positive shape exponents (parameter constraint requiring shape exponents to be strictly positive)"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+        "text": "initial population size (initial value for the population size)"
+       },
+       {
+        "id": "mardi:Q6534304",
+        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-parameter",
+      "QRelatant": [
+       {
+        "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+        "text": "intrinsic growth rate (rate parameter of a growth model)"
+       },
+       {
+        "id": "wikidata:Q866283",
+        "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+       },
+       {
+        "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+        "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "wikidata:Q1613416",
+        "text": "population size (number of inhabitants of a given place)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a94a06ee-6320-5db4-b3dd-4994102a3244",
+   "section": "Task",
+   "answers": {
+    "Name": "determine population size over time (Smith)",
+    "Description": "computational task of predicting population size over a given time period",
+    "Properties": [
+     "is-not-linear",
+     "is-time-continuous"
+    ]
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:c5b9b0ce-f5ba-57ee-b4dd-4e4821a9c1fc",
+        "text": "Smith growth ODE (ordinary differential equation describing the Smith growth)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       },
+       {
+        "id": "user:39014e83-3104-57af-8d32-24301e12c149",
+        "text": "positive maintenance resource rate condition (condition for the maintenance resource rate to be positive)"
+       },
+       {
+        "id": "user:5bf07a54-63cb-59a2-a7fb-ab3356588208",
+        "text": "positive growth resource cost condition (condition for the growth resource cost to be positive)"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+        "text": "initial population size (initial value for the population size)"
+       },
+       {
+        "id": "mardi:Q6534304",
+        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-parameter",
+      "QRelatant": [
+       {
+        "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+        "text": "intrinsic growth rate (rate parameter of a growth model)"
+       },
+       {
+        "id": "wikidata:Q866283",
+        "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+       },
+       {
+        "id": "user:4c48c7a0-381b-571f-bc3d-dfe7f76ed952",
+        "text": "growth-to-maintenance cost ratio (dimensionless parameter comparing resource cost of population growth to maintenance)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "wikidata:Q1613416",
+        "text": "population size (number of inhabitants of a given place)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b8082db0-b3aa-57f4-a486-097055f88a28",
+   "section": "Task",
+   "answers": {
+    "Name": "determine population size over time (Gompertz)",
+    "Description": "computational task of predicting population size over a given time period",
+    "Properties": [
+     "is-not-linear",
+     "is-time-continuous"
+    ]
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:3452bcc2-2e69-56ba-a57f-49cce5522606",
+        "text": "Gompertz growth equation (analytical solution of the Gompertz growth ordinary differential equation)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+        "text": "initial population size (initial value for the population size)"
+       },
+       {
+        "id": "mardi:Q6534304",
+        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-parameter",
+      "QRelatant": [
+       {
+        "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+        "text": "intrinsic growth rate (rate parameter of a growth model)"
+       },
+       {
+        "id": "wikidata:Q866283",
+        "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "wikidata:Q1613416",
+        "text": "population size (number of inhabitants of a given place)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:9a092137-7b3e-5cb5-89e7-fd0bb63d6ec8",
+   "section": "Task",
+   "answers": {
+    "Name": "determine population size over time (hyper-Gompertz)",
+    "Description": "computational task of predicting population size over a given time period",
+    "Properties": [
+     "is-not-linear",
+     "is-time-continuous"
+    ]
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains-analytical-solution",
+      "MFRelatant": [
+       {
+        "id": "user:3608c22c-4718-5c3c-a395-ffbf97c39f8f",
+        "text": "hyper-Gompertz growth equation (analytical solution of the hyper-Gompertz growth ordinary differential equation)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       },
+       {
+        "id": "user:ae5e836e-b5dd-59f0-9ef3-be3b55a8f3c3",
+        "text": "positive shape exponents (parameter constraint requiring shape exponents to be strictly positive)"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+        "text": "initial population size (initial value for the population size)"
+       },
+       {
+        "id": "mardi:Q6534304",
+        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-parameter",
+      "QRelatant": [
+       {
+        "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+        "text": "intrinsic growth rate (rate parameter of a growth model)"
+       },
+       {
+        "id": "wikidata:Q866283",
+        "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+       },
+       {
+        "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+        "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "wikidata:Q1613416",
+        "text": "population size (number of inhabitants of a given place)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:fba94ade-1837-50b1-8f79-3252d0b3c176",
+   "section": "Task",
+   "answers": {
+    "Name": "determine population size over time (generalized logistic)",
+    "Description": "computational task of predicting population size over a given time period",
+    "Properties": [
+     "is-not-linear",
+     "is-time-continuous"
+    ]
+   },
+   "blocks": {
+    "task-to-formulation": [
+     {
+      "T2MF": "contains-governing-equation",
+      "MFRelatant": [
+       {
+        "id": "user:b6e11671-0725-550a-9b4b-6fcf0013f382",
+        "text": "generalized logistic growth ODE (ordinary differential equation modeling generalized logistic growth)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "user:eacf4ed0-b0a2-5a39-b9af-0e6640a3de9a",
+        "text": "initial population size condition (condition for the initial population size)"
+       }
+      ]
+     },
+     {
+      "T2MF": "contains-constraint-condition",
+      "MFRelatant": [
+       {
+        "id": "user:ea85d6fc-9976-53f6-b111-21350558999c",
+        "text": "positive population size condition (condition for the population size to be positive)"
+       },
+       {
+        "id": "user:ae5e836e-b5dd-59f0-9ef3-be3b55a8f3c3",
+        "text": "positive shape exponents (parameter constraint requiring shape exponents to be strictly positive)"
+       }
+      ]
+     }
+    ],
+    "task-to-quantity": [
+     {
+      "T2Q": "contains-input",
+      "QRelatant": [
+       {
+        "id": "user:4278d1da-f44d-5319-b255-57a45704c94e",
+        "text": "initial population size (initial value for the population size)"
+       },
+       {
+        "id": "mardi:Q6534304",
+        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-parameter",
+      "QRelatant": [
+       {
+        "id": "user:42eb2b8d-fe9e-58ed-a35d-bcafb76cee4e",
+        "text": "intrinsic growth rate (rate parameter of a growth model)"
+       },
+       {
+        "id": "wikidata:Q866283",
+        "text": "carrying capacity (maximum population size of the species that the environment can sustain indefinitely)"
+       },
+       {
+        "id": "user:0bfbe730-a902-5cf2-8a1a-f4d95ff7fe0b",
+        "text": "allometric shape exponent (dimensionless shape exponent governing power-law scaling of population growth)"
+       },
+       {
+        "id": "user:519a4e71-36eb-5df8-b904-8fb65d0d1f3a",
+        "text": "primary shape exponent (dimensionless shape exponent controlling power-law scaling in generic growth model)"
+       },
+       {
+        "id": "user:1c8d51b4-eaff-589c-8638-8e84f7f8cdb2",
+        "text": "damping shape exponent (dimensionless shape exponent governing saturation damping in generic growth model)"
+       }
+      ]
+     },
+     {
+      "T2Q": "contains-output",
+      "QRelatant": [
+       {
+        "id": "wikidata:Q1613416",
+        "text": "population size (number of inhabitants of a given place)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q1614062",
+   "section": "Publication",
+   "answers": {
+    "Name": "Analysis of logistic growth models",
+    "Description": "scientific article; zbMATH DE number 1794885",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1016/S0025-5564(02)00096-2"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7278122",
+        "text": "Malthusian growth model (exponential growth based on a constant rate)"
+       },
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth)"
+       },
+       {
+        "id": "user:28e83507-b903-5367-a0a0-3756e9a9a36f",
+        "text": "generic growth model (logistic-type growth model of Turner et al. with shape exponents β and γ)"
+       },
+       {
+        "id": "user:973b14b6-94f6-54fb-959a-35842fdda53f",
+        "text": "Blumberg growth model (logistic-type growth model with separate exponents on the population and on the limiting term)"
+       },
+       {
+        "id": "user:185452cf-5957-5a4e-a934-daf461ac5d51",
+        "text": "Bertalanffy growth model (growth model of organism weight with exponents 2/3 and 1/3)"
+       },
+       {
+        "id": "user:2d76db23-72e7-5349-a2e7-8bd810e01617",
+        "text": "Richards growth model (logistic-type growth model with a shape exponent on the saturation term)"
+       },
+       {
+        "id": "user:73f257e4-fca7-5977-9a6b-1af9d1d2e8c4",
+        "text": "Smith growth model (food-limited logistic growth model)"
+       },
+       {
+        "id": "user:a620e973-a346-56d2-85fb-5cc5647c952a",
+        "text": "Gompertz growth model (mathematical model describing asymmetric sigmoidal growth toward an upper asymptote)"
+       },
+       {
+        "id": "user:9f0fda01-de39-5542-bc52-d81ea0a4b1e4",
+        "text": "generalized Gompertz growth model (mathematical model extending Gompertz growth with a power-law logarithmic damping exponent)"
+       }
+      ]
+     },
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:4e790064-b4a9-51bb-9e4e-2c77faf19cec",
+        "text": "generalized logistic growth model (growth model with three shape exponents α, β and γ)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q1226976",
+   "section": "Publication",
+   "answers": {
+    "Name": "A theory of growth",
+    "Description": "scientific article; zbMATH DE number 3515310",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1016/0025-5564(76)90112-7"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:28e83507-b903-5367-a0a0-3756e9a9a36f",
+        "text": "generic growth model (logistic-type growth model of Turner et al. with shape exponents β and γ)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q72232610",
+   "section": "Publication",
+   "answers": {
+    "Name": "Logistric growth rate functions",
+    "Description": "scientific article published on 01 October 1968",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1016/0022-5193(68)90058-1"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "1968-10-01T00:00:00Z",
+    "Volume": "21",
+    "Issue": "1",
+    "Page": "42-44",
+    "Title": "Logistric growth rate functions",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "journal": [
+     {
+      "ID": "mardi:Q69997",
+      "Name": "Journal of Theoretical Biology",
+      "Description": "scientific journal",
+      "issn": "1095-8541"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:6985328a-e456-5910-a734-d817f557734f",
+      "Name": "A. A. Blumberg",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:973b14b6-94f6-54fb-959a-35842fdda53f",
+        "text": "Blumberg growth model (logistic-type growth model with separate exponents on the population and on the limiting term)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q7376346",
+   "section": "Publication",
+   "answers": {
+    "Name": "A Flexible Growth Function for Empirical Use",
+    "Description": "scientific article",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1093/JXB/10.2.290"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:2d76db23-72e7-5349-a2e7-8bd810e01617",
+        "text": "Richards growth model (logistic-type growth model with a shape exponent on the saturation term)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:76270aca-587c-50d6-bc2d-64bf63a40315",
+   "section": "Publication",
+   "answers": {
+    "Name": "Population Dynamics in Daphnia magna and a New Model for Population Growth",
+    "Description": "scientific article (doi: 10.2307/1933011)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.2307/1933011"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "1963-10-00T00:00:00Z",
+    "Volume": "44",
+    "Issue": "4",
+    "Page": "651-663",
+    "Title": "Population Dynamics in Daphnia magna and a New Model for Population Growth",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "journal": [
+     {
+      "ID": "mardi:Q67160",
+      "Name": "Ecology",
+      "Description": "scientific journal",
+      "issn": "0012-9658"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:3d462173-683c-517b-be41-f10ba707f91f",
+      "Name": "Frederick E. Smith",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "user:73f257e4-fca7-5977-9a6b-1af9d1d2e8c4",
+        "text": "Smith growth model (food-limited logistic growth model)"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

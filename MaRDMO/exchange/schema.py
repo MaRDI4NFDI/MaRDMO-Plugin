@@ -13,6 +13,9 @@ from .layout import layout
 
 DIALECT = 'https://json-schema.org/draft/2020-12/schema'
 
+PUBLISHED = 'https://mardi4nfdi.github.io/MaRDMO-Plugin/schemas'
+'''Where the documentation publishes the schemas: ``<format>/<catalog>.json`` below it (docs/schemas, #358).'''
+
 REFERENCE = {
     'description': 'An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of '
                    'Wikidata (wikidata:Q…); its text as "Label (Description)".',
@@ -81,6 +84,7 @@ def json_schema(catalog):
     name = catalog_of(catalog).name
     return {
         '$schema': DIALECT,
+        '$id': f'{PUBLISHED}/{FORMAT.replace("/", "-")}/{name}.json',
         'title': f'MaRDMO documentation ({name})',
         'type': 'object',
         'properties': {

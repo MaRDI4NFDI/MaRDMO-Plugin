@@ -1,0 +1,5708 @@
+{
+ "format": "mardmo-documentation/1",
+ "catalog": "mardmo-model-catalog",
+ "items": [
+  {
+   "id": "mardi:Q6684705",
+   "section": "Research Field",
+   "answers": {
+    "Name": "epidemiology",
+    "Description": "study of the patterns, causes, and effects of health and disease conditions"
+   }
+  },
+  {
+   "id": "mardi:Q6684648",
+   "section": "Research Problem",
+   "answers": {
+    "Name": "spreading of infectious diseases",
+    "Description": "spreading of diseases",
+    "RFRelatant": [
+     {
+      "id": "mardi:Q6684705",
+      "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6675171",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "susceptible infectious susceptible model",
+    "Description": "continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q6684648",
+      "text": "spreading of infectious diseases (spreading of diseases) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains",
+      "MFRelatant": [
+       {
+        "id": "mardi:Q6674293",
+        "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
+       },
+       {
+        "id": "mardi:Q6674298",
+        "text": "rate of change of susceptibles in the SIS model (rate of change of susceptible individuals in the continuous-time SIS model) [mardi]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "mardi:Q6674410",
+        "text": "initial condition for the continuous SI model and SIS model (initial number of susceptible and infectious individuals is equal to the total population) [mardi]"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6675264",
+        "text": "discrete susceptible infectious susceptible model (discrete-time model for the spreding of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6675167",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "susceptible infectious model",
+    "Description": "continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous"
+    ],
+    "RPRelatant": [
+     {
+      "id": "mardi:Q6684648",
+      "text": "spreading of infectious diseases (spreading of diseases) [mardi]"
+     }
+    ]
+   },
+   "blocks": {
+    "model-to-formulation": [
+     {
+      "MM2MF": "contains",
+      "MFRelatant": [
+       {
+        "id": "mardi:Q6674290",
+        "text": "rate of change of infectious in the SI model (rate of change of infectious individuals in the continuous-time SI model) [mardi]"
+       },
+       {
+        "id": "mardi:Q6674295",
+        "text": "rate of change of susceptibles in the SI model (rate of change of susceptible individuals in the continuous-time SI model) [mardi]"
+       }
+      ]
+     },
+     {
+      "MM2MF": "contains-initial-condition",
+      "MFRelatant": [
+       {
+        "id": "mardi:Q6674410",
+        "text": "initial condition for the continuous SI model and SIS model (initial number of susceptible and infectious individuals is equal to the total population) [mardi]"
+       }
+      ]
+     }
+    ],
+    "model-to-model": [
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6675231",
+        "text": "discrete susceptible infectious model (discrete model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q7283716",
+   "section": "Mathematical Model",
+   "answers": {
+    "Name": "logistic equation",
+    "Description": "mathematical model for population growth",
+    "Alias": [
+     "Verhulst model",
+     "logistic differential equation"
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6674293",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "rate of change of infectious in the SIS model",
+    "Description": "rate of change of infectious individuals in the continuous-time SIS model",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{d I}{d t} = I \\left( \\frac{\\alpha}{N} S - \\gamma \\right)"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "mardi:Q6673881",
+       "text": "number of infectious individuals (No Description Provided!) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "mardi:Q6673793",
+       "text": "contact rate (average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "mardi:Q6673878",
+       "text": "relative removal rate (probability that one infective will be removed from the infection process during a unit time interval) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future) [mardi]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6674298",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "rate of change of susceptibles in the SIS model",
+    "Description": "rate of change of susceptible individuals in the continuous-time SIS model",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{d S}{d t} = -\\frac{\\alpha}{N} S I + \\gamma I"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "mardi:Q6673881",
+       "text": "number of infectious individuals (No Description Provided!) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "mardi:Q6673793",
+       "text": "contact rate (average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\gamma",
+      "Element Quantity": {
+       "id": "mardi:Q6673878",
+       "text": "relative removal rate (probability that one infective will be removed from the infection process during a unit time interval) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future) [mardi]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6674410",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "initial condition for the continuous SI model and SIS model",
+    "Description": "initial number of susceptible and infectious individuals is equal to the total population",
+    "Properties": [
+     "is-deterministic"
+    ],
+    "Formula": [
+     "S(0) + I(0) = N"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "mardi:Q6673881",
+       "text": "number of infectious individuals (No Description Provided!) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number) [mardi]"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6674411",
+        "text": "initial condition for the discrete SI model (initial number of susceptible and infectious individuals is equal to the total population) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6674290",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "rate of change of infectious in the SI model",
+    "Description": "rate of change of infectious individuals in the continuous-time SI model",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{d I}{d t}=\\frac{\\alpha}{N} S I"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "mardi:Q6673881",
+       "text": "number of infectious individuals (No Description Provided!) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "mardi:Q6673793",
+       "text": "contact rate (average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future) [mardi]"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6674291",
+        "text": "susceptibles at time step n+1 in the discrete SI model (equation for the susceptibles in the SI model) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6674295",
+   "section": "Mathematical Formulation",
+   "answers": {
+    "Name": "rate of change of susceptibles in the SI model",
+    "Description": "rate of change of susceptible individuals in the continuous-time SI model",
+    "Properties": [
+     "is-deterministic",
+     "is-time-continuous",
+     "is-ordinary-differential-equation"
+    ],
+    "Formula": [
+     "\\frac{d S}{d t} = -\\frac{\\alpha}{N} S I"
+    ]
+   },
+   "blocks": {
+    "element": [
+     {
+      "Element Symbol": "I",
+      "Element Quantity": {
+       "id": "mardi:Q6673881",
+       "text": "number of infectious individuals (No Description Provided!) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "N",
+      "Element Quantity": {
+       "id": "mardi:Q6673795",
+       "text": "total population size (countable quantity representing the number of individuals) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "S",
+      "Element Quantity": {
+       "id": "mardi:Q6673882",
+       "text": "number of susceptible individuals (number) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "\\alpha",
+      "Element Quantity": {
+       "id": "mardi:Q6673793",
+       "text": "contact rate (average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time) [mardi]"
+      }
+     },
+     {
+      "Element Symbol": "t",
+      "Element Quantity": {
+       "id": "mardi:Q6534304",
+       "text": "time (dimension in which events can be ordered from the past through the present into the future) [mardi]"
+      }
+     }
+    ],
+    "formulation-to-formulation": [
+     {
+      "IntraClassRelation": "discretized-by",
+      "IntraClassElement": [
+       {
+        "id": "mardi:Q6674296",
+        "text": "infectious at time step n+1 in the SI model (equation to define the number of infectious individuals in the SI Model) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673881",
+   "section": "Quantity",
+   "answers": {
+    "Name": "number of infectious individuals",
+    "Description": "No Description Provided!",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6674017",
+        "text": "infectious (general quantity for the number of infectious entities) [mardi]"
+       }
+      ]
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673795",
+   "section": "Quantity",
+   "answers": {
+    "Name": "total population size",
+    "Description": "countable quantity representing the number of individuals",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673882",
+   "section": "Quantity",
+   "answers": {
+    "Name": "number of susceptible individuals",
+    "Description": "number",
+    "Long Description": [
+     "The number of susceptible individuals. When a susceptible and an infectious individual come into infectious contact, the susceptible individual contracts the disease and transitions to the infectious compartment."
+    ],
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity": [
+     {
+      "Q2Q": "specializes",
+      "QQRelatant": [
+       {
+        "id": "mardi:Q6674120",
+        "text": "susceptibles (general quantity for susceptible entities) [mardi]"
+       }
+      ]
+     }
+    ],
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673724",
+        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673793",
+   "section": "Quantity",
+   "answers": {
+    "Name": "contact rate",
+    "Description": "average number of individuals with whom an infectious individual makes sufficient contact (to pass infection) during a unit time",
+    "QorQK": "quantity"
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673694",
+        "text": "rate (quantity of process intensivity) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6673878",
+   "section": "Quantity",
+   "answers": {
+    "Name": "relative removal rate",
+    "Description": "probability that one infective will be removed from the infection process during a unit time interval",
+    "QorQK": "quantity",
+    "Properties": [
+     "is-dimensionless"
+    ]
+   },
+   "blocks": {
+    "quantity-to-quantity-kind": [
+     {
+      "Q2QK": "specializes",
+      "QQKRelatant": [
+       {
+        "id": "mardi:Q6673694",
+        "text": "rate (quantity of process intensivity) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6534304",
+   "section": "Quantity",
+   "answers": {
+    "Name": "time",
+    "Description": "dimension in which events can be ordered from the past through the present into the future",
+    "Reference": [
+     {
+      "option": "qudt-quantitykind-id",
+      "text": "Time"
+     }
+    ],
+    "QorQK": "quantity-kind",
+    "Properties": [
+     "is-dimensional"
+    ]
+   },
+   "blocks": {
+    "quantity-kind-to-quantity": [
+     {
+      "QK2Q": "specialized-by",
+      "QKQRelatant": [
+       {
+        "id": "mardi:Q6673735",
+        "text": "age of a person (time elapsed since a person (an individual) was born) [mardi]"
+       },
+       {
+        "id": "mardi:Q6673794",
+        "text": "time step (incremental time step) [mardi]"
+       },
+       {
+        "id": "mardi:Q6673931",
+        "text": "duration (physical quantity for describing the temporal distance between events) [mardi]"
+       },
+       {
+        "id": "mardi:Q6673969",
+        "text": "exposure of an individual (exposure (time) of an individual at a certain age) [mardi]"
+       },
+       {
+        "id": "mardi:Q6673995",
+        "text": "free fall time (characteristic time that would take a body to collapse under its own gravitational attraction, if no other forces existed to oppose the collapse) [mardi]"
+       },
+       {
+        "id": "mardi:Q6674045",
+        "text": "period length (length of a period in time units) [mardi]"
+       },
+       {
+        "id": "mardi:Q6674046",
+        "text": "turn over time (time between two events) [mardi]"
+       },
+       {
+        "id": "mardi:Q6674052",
+        "text": "point in time (position of a particular instant in time) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q1340492",
+   "section": "Publication",
+   "answers": {
+    "Name": "Some discrete-time SI, SIR, and SIS epidemic models",
+    "Description": "scientific article; zbMATH DE number 703278",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1016/0025-5564(94)90025-6"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675169",
+        "text": "susceptible infectious removed model (continuous-time model for the spreading of infectious diseases considering susceptible, infectious and recovered/removed individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675231",
+        "text": "discrete susceptible infectious model (discrete model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675263",
+        "text": "discrete susceptible infectious removed model (discrete model for the spreading of infectious diseases considering susceptible, infectious and recovered/removed individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675264",
+        "text": "discrete susceptible infectious susceptible model (discrete-time model for the spreding of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675318",
+        "text": "susceptible infectious removed model with births and deaths (discrete-time SIR model with births and deaths) [mardi]"
+       },
+       {
+        "id": "mardi:Q6675319",
+        "text": "susceptible infectious susceptible model with births and deaths (discrete-time SIS model with births and deaths) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q2209172",
+   "section": "Publication",
+   "answers": {
+    "Name": "Fractional-order susceptible-infected model: definition and applications to the study of COVID-19 main protease",
+    "Description": "scientific article; zbMATH DE number 7268196",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1515/FCA-2020-0033"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:77ae0d97-4142-581c-b47f-dee25e40af50",
+   "section": "Publication",
+   "answers": {
+    "Name": "Abyssal dynamics in the eastern subpolar gyre via a primitive-equation model",
+    "Description": "dissertation (doi: 10.70675/2876e7dcza217z4a39zb280z106fad3c3caa)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.70675/2876e7dcza217z4a39zb280z106fad3c3caa"
+     }
+    ],
+    "Entrytype": "dissertation",
+    "Title": "Abyssal dynamics in the eastern subpolar gyre via a primitive-equation model",
+    "author": [
+     {
+      "ID": "user:229d3c5a-c83b-5e35-b944-3669876abb73",
+      "Name": "Noémie Schifano",
+      "Description": "scientist (ORCID iD 0009-0003-5244-8974)",
+      "orcid": "0009-0003-5244-8974"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:0f31e03b-9425-5016-a8d0-1af9f3ab981d",
+   "section": "Publication",
+   "answers": {
+    "Name": "Topological methods for model order reduction of scalar transport equation solutions",
+    "Description": "report (doi: 10.2172/2585972)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.2172/2585972"
+     }
+    ],
+    "Entrytype": "report",
+    "Date": "2024-07-01T00:00:00Z",
+    "Title": "Topological methods for model order reduction of scalar transport equation solutions",
+    "author": [
+     {
+      "ID": "user:ed27ccf9-2c6e-50fa-afe0-206d27b5a3fd",
+      "Name": "Candace Diaz",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:a34ca16d-49b1-55b0-a0f4-ca1f16972880",
+      "Name": "Pavel Bochev",
+      "Description": "scientist (ORCID iD 0000-0002-8721-7119)",
+      "orcid": "0000-0002-8721-7119"
+     },
+     {
+      "ID": "user:19b889e7-c397-596c-a60d-61be6f3e35be",
+      "Name": "Denis Ridzal",
+      "Description": "scientist (ORCID iD 0009-0000-3286-424X)",
+      "orcid": "0009-0000-3286-424X"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:701224de-9767-5ca5-85fa-76936fbdd95d",
+   "section": "Publication",
+   "answers": {
+    "Name": "Research Article Titleー## A Defensive Mathematical Framework for Technological Singularity: Cross-Disciplinary Equation Chains, Novel Constants, and Theorems for Patent Checkmate and Value Preservation",
+    "Description": "report (doi: 10.55277/researchhub.n7sooh91)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.55277/researchhub.n7sooh91"
+     }
+    ],
+    "Entrytype": "report",
+    "Date": "2026-02-26T00:00:00Z",
+    "Title": "Research Article Titleー## A Defensive Mathematical Framework for Technological Singularity: Cross-Disciplinary Equation Chains, Novel Constants, and Theorems for Patent Checkmate and Value Preservation",
+    "author": [
+     {
+      "ID": "user:f2d368de-9cac-5b1c-bcab-847f84e0e10f",
+      "Name": "Masaouroboros Tomita",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:d8866f31-2144-56dc-9671-5635b824f6f5",
+   "section": "Publication",
+   "answers": {
+    "Name": "The Salter Equation -A Foundational Model of Coherence and Coupling in Complex Systems A Simple Mathematical Framework for Coherence, Symmetry, and Systemic Paradox",
+    "Description": "scientific article preprint (doi: 10.22541/au.175225950.03002018/v1)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.22541/au.175225950.03002018/v1"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2025-07-11T00:00:00Z",
+    "Title": "The Salter Equation -A Foundational Model of Coherence and Coupling in Complex Systems A Simple Mathematical Framework for Coherence, Symmetry, and Systemic Paradox",
+    "author": [
+     {
+      "ID": "user:2bf1aa53-bbbc-5568-a1a3-94bf2cbc7a86",
+      "Name": "Bruno Wayne Salter",
+      "Description": "scientist (ORCID iD 0000-0003-2643-3229)",
+      "orcid": "0000-0003-2643-3229"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:20717466-88d5-5e99-ae9e-9e7febe2469b",
+   "section": "Publication",
+   "answers": {
+    "Name": "A mathematical model for calculating the steady-state speed of trains based on movement mode with the solution of a cubic equation",
+    "Description": "proceedings article (doi: 10.1063/12.0043998)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1063/12.0043998"
+     }
+    ],
+    "Entrytype": "conference paper",
+    "Date": "2026-00-00T00:00:00Z",
+    "Volume": "3447",
+    "Page": "020003",
+    "Title": "A mathematical model for calculating the steady-state speed of trains based on movement mode with the solution of a cubic equation",
+    "journal": [
+     {
+      "ID": "mardi:Q3079567",
+      "Name": "AIP Conference Proceedings",
+      "Description": "scientific journal",
+      "issn": "0094-243X"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:0ffa70f1-624a-5247-8c70-eb499b39e063",
+      "Name": "Altinbek Lesov",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:b941e36c-ca3e-59ff-a952-bfa96dc5f04c",
+      "Name": "Seidulla Abdullayev",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:bdad1d0a-1cb3-512c-bba9-68d009e62b65",
+      "Name": "Tulagan Nazirkhonov",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c57cd6fb-670c-5dcd-8335-05102977f661",
+   "section": "Publication",
+   "answers": {
+    "Name": "Mathematical Methods of Artificial Intelligence",
+    "Description": "scholarly monograph (doi: 10.1142/14740)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1142/14740"
+     }
+    ],
+    "Entrytype": "monograph",
+    "Date": "2025-12-30T00:00:00Z",
+    "Title": "Mathematical Methods of Artificial Intelligence",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:abb6259b-1f7c-54d4-9d82-a4025c8baaff",
+      "Name": "Sandro Magrì",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:34670209-06da-5986-8ea6-22d867d8aac3",
+      "Name": "Camillo Tassi",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:4970d771-01e6-5706-a449-fa57a3657ec1",
+      "Name": "Brunello Tirozzi",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:e460d16d-a39c-5147-91bf-e8b68c233cf7",
+   "section": "Publication",
+   "answers": {
+    "Name": "Proceedings of the International Conference \"Mathematical Biology and Bioinformatics\"",
+    "Description": "conference proceedings (doi: 10.17537/icmbb26)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.17537/icmbb26"
+     }
+    ],
+    "Entrytype": "proceedings",
+    "Date": "2026-00-00T00:00:00Z",
+    "Volume": "11",
+    "Title": "Proceedings of the International Conference \"Mathematical Biology and Bioinformatics\"",
+    "journal": [
+     {
+      "ID": "user:83dbe704-6ed9-54b1-a262-c50de0b2db1c",
+      "Name": "Proceedings of the International Conference \"Mathematical Biology and Bioinformatics\"",
+      "Description": "scientific journal (ISSN 2618-9305)",
+      "issn": "2618-9305"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:c76da326-de08-58ca-94f1-b7d9dcc3cc31",
+   "section": "Publication",
+   "answers": {
+    "Name": "Model Theory, Algebra, and Geometry",
+    "Description": "academic book (doi: 10.1017/9781009701464)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1017/9781009701464"
+     }
+    ],
+    "Entrytype": "book",
+    "Date": "2000-07-03T00:00:00Z",
+    "Title": "Model Theory, Algebra, and Geometry"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:965dacff-1d4f-5545-a24b-66a92efd4e85",
+   "section": "Publication",
+   "answers": {
+    "Name": "Linear-quadratic model",
+    "Description": "publication (doi: 10.53347/rid-213170)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.53347/rid-213170"
+     }
+    ],
+    "Entrytype": "publication",
+    "Date": "2025-06-19T00:00:00Z",
+    "Title": "Linear-quadratic model",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "journal": [
+     {
+      "ID": "user:4f26028b-feb9-5bfd-a282-33c6b5565785",
+      "Name": "Radiopaedia.org",
+      "Description": "scientific journal"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:86d044c1-3709-5e5f-b81b-6b1ed9f7580e",
+      "Name": "Ryan Green",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:3f9d8433-0bb8-588b-ae7a-31e2b16feec3",
+      "Name": "Henry Knipe",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:b236267c-b597-5bd2-9ba4-82770231e2d1",
+   "section": "Publication",
+   "answers": {
+    "Name": "Predictive performance of multi-model ensemble forecasts of COVID-19 across European nations",
+    "Description": "scientific article (doi: 10.7554/elife.81916)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.7554/eLife.81916"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2023-04-21T00:00:00Z",
+    "Volume": "12",
+    "Title": "Predictive performance of multi-model ensemble forecasts of COVID-19 across European nations",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "journal": [
+     {
+      "ID": "mardi:Q99759",
+      "Name": "eLife",
+      "Description": "scientific journal",
+      "issn": "2050-084X"
+     }
+    ],
+    "author": [
+     {
+      "ID": "mardi:Q158470",
+      "Name": "Katharine Sherratt",
+      "Description": "scientist (ORCID iD 0000-0003-2049-3423)",
+      "orcid": "0000-0003-2049-3423"
+     },
+     {
+      "ID": "mardi:Q62858",
+      "Name": "Hugo Gruson",
+      "Description": "researcher (ORCID 0000-0002-4094-1476)",
+      "orcid": "0000-0002-4094-1476"
+     },
+     {
+      "ID": "user:73f773e6-2359-5222-963a-070a516a8734",
+      "Name": "Rok Grah",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:44b2208f-56fa-5b1e-8249-f2be036a1656",
+      "Name": "Helen Johnson",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f74297ec-f6ff-59d0-b5f2-552d7f26c5d8",
+      "Name": "Rene Niehus",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:e7f41755-26cb-56cc-a24c-8405d8e8974c",
+      "Name": "Bastian Prasse",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:3b8e0fd9-d906-5c73-a42c-c66da33453ec",
+      "Name": "Frank Sandmann",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:0c00f404-a96c-518b-97bc-a5309cb717b8",
+      "Name": "Jannik Deuschel",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:efa2a5f3-1bb9-59f6-9d51-00e45d70dd0e",
+      "Name": "Daniel Wolffram",
+      "Description": "scientist (ORCID iD 0000-0003-0318-3669)",
+      "orcid": "0000-0003-0318-3669"
+     },
+     {
+      "ID": "user:5b733537-4de2-58c1-b0ea-ffbb3b23f94b",
+      "Name": "Sam Abbott",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:8c5ce5c5-3548-59fa-9745-ea5d49ef7a1f",
+      "Name": "Alexander Ullrich",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:ed7c23eb-3829-5104-bc83-2109657fec19",
+      "Name": "Graham Gibson",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:bbb08d10-ec38-5e0f-91ae-b3a287d5ca8c",
+      "Name": "Evan L Ray",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:fd142758-035d-5bb7-a2f8-39224261a5ba",
+      "Name": "Nicholas G Reich",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:fafc9d90-c6ab-51db-a1f5-0ed6514780a5",
+      "Name": "Daniel Sheldon",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q137092610",
+      "Name": "Yijin Wang",
+      "Description": "scientist (ORCID iD 0000-0003-4438-6366)",
+      "orcid": "0000-0003-4438-6366"
+     },
+     {
+      "ID": "user:3d55673e-9b87-54dc-8397-96e7407d7919",
+      "Name": "Nutcha Wattanachit",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:e91cfe07-7d33-586a-a9db-5d37eccefabb",
+      "Name": "Lijing Wang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q30336989",
+      "Name": "Jan Trnka",
+      "Description": "Czech politician (*1978)",
+      "orcid": "0000-0002-1786-7562"
+     },
+     {
+      "ID": "user:9f769c06-64a6-541a-9286-9a9fe9938f04",
+      "Name": "Guillaume Obozinski",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q130830806",
+      "Name": "Tao Sun",
+      "Description": "researcher (ORCID 0000-0001-6357-6726)",
+      "orcid": "0000-0001-6357-6726"
+     },
+     {
+      "ID": "user:4fc420e4-dd5d-5634-a734-0d7d6b17ad75",
+      "Name": "Dorina Thanou",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:ba3c5963-e998-521a-b729-9a722777c994",
+      "Name": "Loic Pottier",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:eaaf272a-7350-5fc9-a2e3-7e25eced3b92",
+      "Name": "Ekaterina Krymova",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:2e3b90cc-5cca-5bf0-a589-fd6a03e23329",
+      "Name": "Jan H Meinke",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:ca85bce0-7e69-5580-99bb-8c8780a741dc",
+      "Name": "Maria Vittoria Barbarossa",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:95555d1a-18a8-51d3-a8a8-ad1e7b0f28bf",
+      "Name": "Neele Leithauser",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5ed01c3e-ddc7-5f3d-a1ce-5cc11b8f4881",
+      "Name": "Jan Mohring",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:ce95744d-e1b1-57ef-b73a-a93558aca1b4",
+      "Name": "Johanna Schneider",
+      "Description": "scientist (ORCID iD 0000-0002-9330-2838)",
+      "orcid": "0000-0002-9330-2838"
+     },
+     {
+      "ID": "user:518f9aa5-66e8-5e13-a107-a5cb44ada51d",
+      "Name": "Jaroslaw Wlazlo",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q97593209",
+      "Name": "Jan Fuhrmann",
+      "Description": "researcher",
+      "orcid": "0000-0002-7091-3740"
+     },
+     {
+      "ID": "user:89e87ca4-4f7a-52ac-86ff-ac482a766be4",
+      "Name": "Berit Lange",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:bea944d5-4447-58b1-ba4d-767d3c10dde7",
+      "Name": "Isti Rodiah",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:3d39ddf5-7dc5-5799-b3b3-7f062629490c",
+      "Name": "Prasith Baccam",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f2d9c1d3-ccd5-5057-a1f6-74446b1330c0",
+      "Name": "Heidi Gurung",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:7d5f72ea-7877-5f9a-a169-1c3c98b6d2eb",
+      "Name": "Steven Stage",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:91a1cbe5-dfc0-50e6-8d2c-258b9ba7bb5d",
+      "Name": "Bradley Suchoski",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:72249e9a-5d9b-5438-a31c-1704b7def952",
+      "Name": "Jozef Budzinski",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:cef8a94a-e15a-5947-9cac-75f7b47bf9cc",
+      "Name": "Robert Walraven",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:0806a678-2519-5db2-8db9-c7848205f96e",
+      "Name": "Inmaculada Villanueva",
+      "Description": "scientist (ORCID iD 0000-0003-4940-085X)",
+      "orcid": "0000-0003-4940-085X"
+     },
+     {
+      "ID": "user:2098901d-555f-5ad8-8496-5a8e0f8e2353",
+      "Name": "Vit Tucek",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5ed432f8-34b9-5f7f-aa24-ad5962c7963f",
+      "Name": "Martin Smid",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q112372567",
+      "Name": "Milan Zajíček",
+      "Description": "scientist (ORCID iD 0000-0002-3226-7266)",
+      "orcid": "0000-0002-3226-7266"
+     },
+     {
+      "ID": "user:2b8f43a6-77a5-59ec-8d96-b2f37ab1dbd4",
+      "Name": "Cesar Perez Alvarez",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9ec8c888-51a1-58d8-aabb-7ae72f0fdf27",
+      "Name": "Borja Reina",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:218f8c15-03bf-514f-9bae-552d3d97d42a",
+      "Name": "Nikos I Bosse",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:30a4bb68-8556-5ffc-9e0e-df62b3c0d21b",
+      "Name": "Sophie R Meakin",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:eaaff28a-b5dc-5b27-9243-c30f57eac647",
+      "Name": "Lauren Castro",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5340b9be-de8d-5a10-b46f-a2e49e45a3e9",
+      "Name": "Geoffrey Fairchild",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9ed36c44-67fe-55f8-a6a8-aad388a9fc04",
+      "Name": "Isaac Michaud",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:2a0a4e94-9dfb-5066-918e-74d93c158fd1",
+      "Name": "Dave Osthus",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:be761c3e-53b6-5861-bb56-419a73cb6e38",
+      "Name": "Pierfrancesco Alaimo Di Loro",
+      "Description": "scientist",
+      "orcid": "0000-0002-6075-3659"
+     },
+     {
+      "ID": "mardi:Q94388",
+      "Name": "Antonello Maruotti",
+      "Description": "researcher",
+      "orcid": "0000-0001-8377-9950"
+     },
+     {
+      "ID": "wikidata:Q113951797",
+      "Name": "Veronika Eclerová",
+      "Description": "Czech mathematician",
+      "orcid": "0000-0001-8476-7740"
+     },
+     {
+      "ID": "user:c0b174c6-ed8f-5b53-991f-b43e15e44770",
+      "Name": "Andrea Kraus",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:423e8c15-7d94-5d89-aa67-471794643c6e",
+      "Name": "David Kraus",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:d2337f87-81ac-51e6-842a-0cbb77be9b6c",
+      "Name": "Lenka Pribylova",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:4b5959b1-69c6-5684-86de-175532a5bd66",
+      "Name": "Bertsimas Dimitris",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:0187b16e-74a3-517f-aea2-21d8a04581cc",
+      "Name": "Michael Lingzhi Li",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:d902305d-fbee-5b68-a7e4-df17a87c62be",
+      "Name": "Soni Saksham",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:baea37f6-92d6-59e5-ad09-187924edcb1f",
+      "Name": "Jonas Dehning",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:ac05186a-5ce1-56fa-830e-4d3e057f26f5",
+      "Name": "Sebastian Mohr",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q56939811",
+      "Name": "Viola Priesemann",
+      "Description": "German physicist",
+      "orcid": "0000-0001-8905-5873"
+     },
+     {
+      "ID": "user:a89e6cca-d909-5321-930d-88ae930d0fb9",
+      "Name": "Grzegorz Redlarski",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:2e3fb2bd-1419-5e75-bae1-e44eb498ea28",
+      "Name": "Benjamin Bejar",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:88400238-6b7e-5ac0-9e28-0a38bbf46799",
+      "Name": "Giovanni Ardenghi",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:bae6bbef-63a5-5794-a0f5-27002d154d2c",
+      "Name": "Nicola Parolini",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:3e87f186-118b-5e75-9351-f5c23cc90152",
+      "Name": "Giovanni Ziarelli",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:ddd5142b-8f49-5981-af37-3141d40a03ca",
+      "Name": "Wolfgang Bock",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:10470d71-da26-556b-bee7-99549b894760",
+      "Name": "Stefan Heyder",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:8cbc9ffe-259f-5772-b160-e296e73d1335",
+      "Name": "Thomas Hotz",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:aa4f4202-a560-550e-95f9-9ae048baad42",
+      "Name": "David E Singh",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9f23bbd1-055f-53b3-b2a8-1777f880f3cf",
+      "Name": "Miguel Guzman-Merino",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:ac854fbe-ef85-546d-aa20-31d4fbc77c20",
+      "Name": "Jose L Aznarte",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:0f508315-8cb8-53c1-bdcc-60ab59346a6a",
+      "Name": "David Morina",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q58808577",
+      "Name": "Sergio Alonso",
+      "Description": "researcher ORCID ID = 0000-0002-3989-8757",
+      "orcid": "0000-0002-3989-8757"
+     },
+     {
+      "ID": "user:4bd90a85-a005-5ad5-9b5a-f376fdb3ced7",
+      "Name": "Enric Alvarez",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:cf1185a4-ce2a-59bf-a26f-bdf682486d0f",
+      "Name": "Daniel Lopez",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q1794417",
+      "Name": "Clara Prats",
+      "Description": "scientist (ORCID iD 0000-0002-1398-7559)",
+      "orcid": "0000-0002-1398-7559"
+     },
+     {
+      "ID": "wikidata:Q61176939",
+      "Name": "Jan Pablo Burgard",
+      "Description": "researcher ORCID ID = 0000-0002-5771-6179",
+      "orcid": "0000-0002-5771-6179"
+     },
+     {
+      "ID": "user:68f90618-c016-5ed0-8b72-55094b3e43ae",
+      "Name": "Arne Rodloff",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q7381384",
+      "Name": "Tom Zimmermann",
+      "Description": "scientist (ORCID iD 0000-0002-0368-5303)",
+      "orcid": "0000-0002-0368-5303"
+     },
+     {
+      "ID": "user:8cd83a04-7d65-5a3f-b703-226082beaf45",
+      "Name": "Alexander Kuhlmann",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:0ab1d2fc-9dff-5cd6-a267-e5466c7afa45",
+      "Name": "Janez Zibert",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:cefd0ff6-a96e-5649-b62d-01f9603a2127",
+      "Name": "Fulvia Pennoni",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9c2cd351-045a-5086-9d21-78d1effcaf79",
+      "Name": "Fabio Divino",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:eededfa3-f1f4-5ef5-94ad-4e5155f6c701",
+      "Name": "Marti Catala",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f8b33898-1b24-5860-9a8d-b0f22cff32f9",
+      "Name": "Gianfranco Lovison",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:d9732964-932c-53fc-aa39-bbcad54f67b6",
+      "Name": "Paolo Giudici",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:26aabff1-d054-5611-a385-9837a3063ad1",
+      "Name": "Barbara Tarantino",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9e509262-a2ec-5bad-a009-0c24514125e9",
+      "Name": "Francesco Bartolucci",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:d075069e-08a2-5eaa-9876-1e2e319f34d3",
+      "Name": "Giovanna Jona Lasinio",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:67c0d06c-ff14-5fb3-b63d-421bafb9958d",
+      "Name": "Marco Mingione",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q85323",
+      "Name": "Alessio Farcomeni",
+      "Description": "Italian statistician (1977-)",
+      "orcid": "0000-0002-7104-5826"
+     },
+     {
+      "ID": "user:1cd0fbda-fd57-5196-a493-ba204632f684",
+      "Name": "Ajitesh Srivastava",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:03ab303b-17ef-53f7-9b27-d775d6d76ddb",
+      "Name": "Pablo Montero-Manso",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:03fc7607-a167-5fe6-bdc0-bdf8dadf7a43",
+      "Name": "Aniruddha Adiga",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:dd7f887e-e3e9-59bf-8554-24fe3ccf4844",
+      "Name": "Benjamin Hurt",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q56868089",
+      "Name": "Bryan Lewis",
+      "Description": "researcher",
+      "orcid": "0000-0003-0793-6082"
+     },
+     {
+      "ID": "user:e0d09062-d333-5cf3-a585-d58e55f0763d",
+      "Name": "Madhav Marathe",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q56153083",
+      "Name": "Przemyslaw J Porebski",
+      "Description": "researcher",
+      "orcid": "0000-0001-8012-5791"
+     },
+     {
+      "ID": "user:ef66c251-8b82-54a4-a88d-796d5943aef2",
+      "Name": "Srinivasan Venkatramanan",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q92633024",
+      "Name": "Rafał P Bartczuk",
+      "Description": "researcher (ORCID 0000-0002-0433-7327)",
+      "orcid": "0000-0002-0433-7327"
+     },
+     {
+      "ID": "user:ce86860a-85be-59b0-8a47-a8c78227bba9",
+      "Name": "Filip Dreger",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:76a5b7f3-b3c4-5cfc-bf1c-3476ba7fff90",
+      "Name": "Anna Gambin",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q95945609",
+      "Name": "Krzysztof Gogolewski",
+      "Description": "researcher",
+      "orcid": "0000-0001-5523-5198"
+     },
+     {
+      "ID": "user:a646e813-2d2b-51a4-9595-870d7f44b4b5",
+      "Name": "Magdalena Gruziel-Slomka",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:eb06a395-2bc8-5c72-9ab0-21ef859125ff",
+      "Name": "Bartosz Krupa",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f804e410-3da7-5b19-a05d-cb85cde41fd9",
+      "Name": "Antoni Moszyński",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:bc7a5dd3-fbeb-5f06-8ef0-cb624e4ee4f0",
+      "Name": "Karol Niedzielewski",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:6b9a09a1-368f-538f-8de6-7f0e358d4e1c",
+      "Name": "Jedrzej Nowosielski",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:c1d4b94f-ab03-5cc3-bb8d-6ebe11bc17e7",
+      "Name": "Maciej Radwan",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:ca1b4684-f83d-53aa-a7d2-fe444ffeea3c",
+      "Name": "Franciszek Rakowski",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:bcd7ba5c-812e-5122-b4d8-023cabafdc5e",
+      "Name": "Marcin Semeniuk",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:187391df-34db-5996-803a-a8852db1e768",
+      "Name": "Ewa Szczurek",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q96251983",
+      "Name": "Jakub Zieliński",
+      "Description": "researcher",
+      "orcid": "0000-0001-8935-8137"
+     },
+     {
+      "ID": "user:f33d5bae-8296-5c13-b68a-2ae6a48fb759",
+      "Name": "Jan Kisielewski",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:87f76466-082a-5044-87a7-e1920b5069a0",
+      "Name": "Barbara Pabjan",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:3a0086d7-2420-576d-9238-bbc06b8cdef5",
+      "Name": "Kirsten Holger",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:ee062d6f-ce14-593d-a92e-617cf334f2c7",
+      "Name": "Yuri Kheifetz",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9096afc6-3d1d-50a3-b328-01257d7dbab5",
+      "Name": "Markus Scholz",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:24b9e2f0-36db-5854-bef5-7e00e2b6a302",
+      "Name": "Biecek Przemyslaw",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:4023475c-72ec-5bd3-8b13-c1a9002446f0",
+      "Name": "Marcin Bodych",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:209a1cdd-1100-5102-a276-7ebfb7d5c2dd",
+      "Name": "Maciej Filinski",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:86c57249-32e4-5fde-b156-2cd92fb04847",
+      "Name": "Radoslaw Idzikowski",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:6e0d4fe7-938f-51b7-8abf-f45160b4e7ae",
+      "Name": "Tyll Krueger",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:320c6a77-fde3-5cb2-b0f8-69cafe7af593",
+      "Name": "Tomasz Ozanski",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5de03bfd-58f8-5a8c-8ac1-ad48f4e727a5",
+      "Name": "Johannes Bracher",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q91884",
+      "Name": "Sebastian Funk",
+      "Description": "researcher",
+      "orcid": "0000-0002-2842-3406"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4bc24181-c43b-591a-91ea-73ac8d1b4a83",
+   "section": "Publication",
+   "answers": {
+    "Name": "A Comparative Study of Ensemble Classification Algorithms for Crop Yield Forecasting",
+    "Description": "scientific article (doi: 10.33140/amlai.06.01.05)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.33140/amlai.06.01.05"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2025-02-20T00:00:00Z",
+    "Volume": "6",
+    "Issue": "1",
+    "Page": "01-05",
+    "Title": "A Comparative Study of Ensemble Classification Algorithms for Crop Yield Forecasting",
+    "journal": [
+     {
+      "ID": "user:f4e0260b-c70e-51d5-9f0a-e05d8fee3aa5",
+      "Name": "Advances in Machine Learning & Artificial Intelligence",
+      "Description": "scientific journal (ISSN 2769-545X)",
+      "issn": "2769-545X"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:418558bd-bc56-5099-9377-16936d5e6c67",
+      "Name": "Normias Matsikira",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:0f08ef3b-0058-50be-a3dc-75bc77f50a89",
+      "Name": "Gideon Mazambani",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:fee34c56-3204-5bee-8355-be1d8ec17404",
+      "Name": "Martin Muduva",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:cda93dcc-dde3-579b-8985-762b6013782c",
+   "section": "Publication",
+   "answers": {
+    "Name": "Lie analysis of a $$(2+1)$$-dimensional reaction–diffusion equation with time-dependent diffusion coefficient and arbitrary source",
+    "Description": "scientific article (doi: 10.1140/epjp/s13360-026-07315-2)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1140/epjp/s13360-026-07315-2"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-01-29T00:00:00Z",
+    "Volume": "141",
+    "Issue": "1",
+    "Title": "Lie analysis of a $$(2+1)$$-dimensional reaction–diffusion equation with time-dependent diffusion coefficient and arbitrary source",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "journal": [
+     {
+      "ID": "wikidata:Q27727048",
+      "Name": "European physical journal plus",
+      "Description": "journal",
+      "issn": "2190-5444"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:acd06996-9d8a-59de-8303-7ba5f2fde2f1",
+      "Name": "Rodica Cimpoiasu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q72992215",
+      "Name": "Iulian I. Petrisor",
+      "Description": "researcher",
+      "orcid": "0000-0003-0875-7879"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1fc9c54d-36d5-57d3-8c01-4e208915fbd8",
+   "section": "Publication",
+   "answers": {
+    "Name": "TOMCHILATIB SUG‘ORISHDA NAVIER - STOKES TENGLAMALARIDAN FOYDALANIB, SUV SARFINI OPTIMALLASHTIRISH",
+    "Description": "scientific article (doi: 10.47390/ts-v4i5y2026n10)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.47390/ts-v4i5y2026n10"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-05-14T00:00:00Z",
+    "Volume": "4",
+    "Issue": "5",
+    "Page": "68-74",
+    "Title": "TOMCHILATIB SUG‘ORISHDA NAVIER - STOKES TENGLAMALARIDAN FOYDALANIB, SUV SARFINI OPTIMALLASHTIRISH",
+    "journal": [
+     {
+      "ID": "user:b73c9e46-3f72-5ddc-b275-3131f3f3f0e5",
+      "Name": "Techscience uz - Topical Issues of Technical Sciences",
+      "Description": "scientific journal (ISSN 3030-3702)",
+      "issn": "3030-3702"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:55565ef0-cba5-5c06-9131-50dff6f70e96",
+      "Name": "Asliddin Xaqberdiyev",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1bc1899e-2bf1-518f-a6ed-fe9782e20d8b",
+   "section": "Publication",
+   "answers": {
+    "Name": "NONLOCAL NAVIER—STOKES EQUATIONS AND THEIR APPLICATIONS",
+    "Description": "scientific article (doi: 10.58225/mpmma.2026.1054)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.58225/mpmma.2026.1054"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-06-22T00:00:00Z",
+    "Page": "1054",
+    "Title": "NONLOCAL NAVIER—STOKES EQUATIONS AND THEIR APPLICATIONS",
+    "journal": [
+     {
+      "ID": "user:f59bb773-3c23-5272-9a5d-7380cedb35d7",
+      "Name": "Scientific works/Elmi eserler",
+      "Description": "scientific journal (ISSN 2222-5013)",
+      "issn": "2222-5013"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:c5a20dee-89e3-5238-8359-0782c3857280",
+      "Name": "Veli Shakhmurov",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:8635d589-bf4d-57bd-b5e0-e3e0547372e8",
+      "Name": "Rishad Shahmurov",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:4cca0812-a432-5a1a-bd45-b305e77a9252",
+   "section": "Publication",
+   "answers": {
+    "Name": "A SPECTRAL REGULARISATION METHOD FOR SIMULTANEOUS RECOVERY OF SOURCE TERM, ADVECTION AND REACTION COEFFICIENTS IN A PARABOLIC ADVECTION–DIFFUSION–REACTION EQUATION",
+    "Description": "scientific article (doi: 10.1007/s10958-026-08662-2)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1007/S10958-026-08662-2"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-11-25T00:00:00Z",
+    "Title": "A SPECTRAL REGULARISATION METHOD FOR SIMULTANEOUS RECOVERY OF SOURCE TERM, ADVECTION AND REACTION COEFFICIENTS IN A PARABOLIC ADVECTION–DIFFUSION–REACTION EQUATION",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "journal": [
+     {
+      "ID": "wikidata:Q15760923",
+      "Name": "Journal of Mathematical Sciences",
+      "Description": "journal",
+      "issn": "1072-3374"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:093b5434-eb12-52de-b9aa-d2ca63950f53",
+      "Name": "Anis Bel Hadj Hassin",
+      "Description": "scientist (ORCID iD 0000-0001-6189-6734)",
+      "orcid": "0000-0001-6189-6734"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:0744c5eb-34a6-5f20-a137-421ada5cf2fb",
+   "section": "Publication",
+   "answers": {
+    "Name": "OpenAI affirme avoir résolu le problème de Navier-Stokes",
+    "Description": "scientific article (doi: 10.3917/pls.589.0008)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.3917/pls.589.0008"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-10-21T00:00:00Z",
+    "Volume": "n° 589",
+    "Issue": "11",
+    "Page": "8-10",
+    "Title": "OpenAI affirme avoir résolu le problème de Navier-Stokes",
+    "journal": [
+     {
+      "ID": "wikidata:Q3400446",
+      "Name": "Pour la science",
+      "Description": "French periodical (1977-)",
+      "issn": "0153-4092"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:4f4c2ecb-a547-5072-8919-d2685d4245fe",
+      "Name": "Sean Bailly",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:15591bb2-cf1d-53ab-adde-3e8a57a75a4a",
+   "section": "Publication",
+   "answers": {
+    "Name": "Equações de Navier-Stokes: um problema desafiador",
+    "Description": "scientific article (doi: 10.21711/2319023x2026/pmo1404)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.21711/2319023x2026/pmo1404"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-00-00T00:00:00Z",
+    "Volume": "14",
+    "Issue": "4",
+    "Title": "Equações de Navier-Stokes: um problema desafiador",
+    "journal": [
+     {
+      "ID": "wikidata:Q96724688",
+      "Name": "Revista Professor de Matemática On line",
+      "Description": "scientific journal (ISSN 2319-023X)",
+      "issn": "2319-023X"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:1986fe40-9daa-5809-9ec2-12d563d2d06d",
+      "Name": "José Magossi",
+      "Description": "scientist (ORCID iD 0000-0001-8985-6507)",
+      "orcid": "0000-0001-8985-6507"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:5a862741-568e-592e-bba0-d2bca8e9b033",
+   "section": "Publication",
+   "answers": {
+    "Name": "Epidemic modelling for children",
+    "Description": "scientific article preprint (doi: 10.5281/zenodo.25011807)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.5281/zenodo.25011807"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-12-09T00:00:00Z",
+    "Title": "Epidemic modelling for children",
+    "author": [
+     {
+      "ID": "user:0cd0dea7-100b-58b8-9b48-6d63cf48b504",
+      "Name": "Zebedee Mason",
+      "Description": "scientist (ORCID iD 0000-0003-1680-0515)",
+      "orcid": "0000-0003-1680-0515"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:d62a162c-1254-54ff-a905-8bd06d99c0f1",
+   "section": "Publication",
+   "answers": {
+    "Name": "IMPROVING THE METHODOLOGY FOR SOLVING PROBLEMATIC PHYSICS PROBLEMS BASED ON ARTIFICIAL INTELLIGENCE",
+    "Description": "scientific article (doi: 10.5281/zenodo.25009192)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.5281/zenodo.25009192"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-12-09T00:00:00Z",
+    "Title": "IMPROVING THE METHODOLOGY FOR SOLVING PROBLEMATIC PHYSICS PROBLEMS BASED ON ARTIFICIAL INTELLIGENCE",
+    "author": [
+     {
+      "ID": "user:5c2a3ebe-c162-573f-81be-10d2a1c7d59a",
+      "Name": "O.N.Sultanova",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:46103af9-b21b-537e-b7c7-44c323645763",
+   "section": "Publication",
+   "answers": {
+    "Name": "The Topological-Geometric Origin of the Electron Magnetic Moment and Higher-Order Anomalous Corrections",
+    "Description": "dissertation (doi: 10.5281/zenodo.25014295)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.5281/zenodo.25014295"
+     }
+    ],
+    "Entrytype": "dissertation",
+    "Date": "2026-12-09T00:00:00Z",
+    "Title": "The Topological-Geometric Origin of the Electron Magnetic Moment and Higher-Order Anomalous Corrections",
+    "author": [
+     {
+      "ID": "user:e436f2dc-613a-58d2-9bd7-0035c2a14593",
+      "Name": "献忠 程",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1b00aaca-8d1a-5283-a461-5937551b54bf",
+   "section": "Publication",
+   "answers": {
+    "Name": "The Gras-Model (Grassland-Succession-Model) a Simulation Model for the Succession of Grassland Biotopes under Various Management Regimes (Developed for the Eifel National Park)",
+    "Description": "proceedings article (doi: 10.5281/zenodo.25005360)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.5281/zenodo.25005360"
+     }
+    ],
+    "Entrytype": "conference paper",
+    "Date": "2008-00-00T00:00:00Z",
+    "Title": "The Gras-Model (Grassland-Succession-Model) a Simulation Model for the Succession of Grassland Biotopes under Various Management Regimes (Developed for the Eifel National Park)",
+    "author": [
+     {
+      "ID": "user:d11fc2c6-e3f9-5a1f-ab25-9b03d369423c",
+      "Name": "S. Siehoff",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:193b5ace-be3b-596d-81a8-a87daacea0c8",
+      "Name": "T. G. Preuss",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:43667bbc-e2c2-507d-821f-96accf653a4f",
+      "Name": "H. T. Ratte",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:7b15a6fd-5df9-5db8-9432-9b0644c4e022",
+      "Name": "M. Ross-Nickoll",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:b66637af-3752-524a-b0c5-1efc2e03375d",
+      "Name": "G. Lennartz",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:de876abc-e9a6-5561-919c-f22303ef0773",
+   "section": "Publication",
+   "answers": {
+    "Name": "Finite-Precision State Recovery from Benchmark-Relative Quantized Observations in Tent-Map Dynamics: Computational Certificates and Counterexamples",
+    "Description": "report (doi: 10.5281/zenodo.25010205)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.5281/zenodo.25010205"
+     }
+    ],
+    "Entrytype": "report",
+    "Date": "2026-12-09T00:00:00Z",
+    "Title": "Finite-Precision State Recovery from Benchmark-Relative Quantized Observations in Tent-Map Dynamics: Computational Certificates and Counterexamples",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:c44795b4-e884-5bc0-aae0-666018f16962",
+      "Name": "Bin-Yu Peng",
+      "Description": "scientist (ORCID iD 0009-0004-9126-5078)",
+      "orcid": "0009-0004-9126-5078"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:6c1f0d44-9f1b-5757-b36c-1bc54e6a9bf1",
+   "section": "Publication",
+   "answers": {
+    "Name": "Engineering Mathematics: From Foundations to Engineering Applications",
+    "Description": "academic book (doi: 10.5281/zenodo.25000707)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.5281/zenodo.25000707"
+     }
+    ],
+    "Entrytype": "book",
+    "Date": "2026-12-09T00:00:00Z",
+    "Title": "Engineering Mathematics: From Foundations to Engineering Applications",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:5d3ca3da-f732-5463-a9be-41777c757561",
+      "Name": "Safa bazrafshan",
+      "Description": "scientist (ORCID iD 0009-0004-4029-9550)",
+      "orcid": "0009-0004-4029-9550"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:906a9ad4-5021-5a50-b86c-42513ec4e26a",
+   "section": "Publication",
+   "answers": {
+    "Name": "A Multi-Agent AI System for Automating Tokamak-Plasma Simulation for Nuclear Fusion Energy.",
+    "Description": "poster (doi: 10.5281/zenodo.23472213)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.5281/zenodo.23472213"
+     }
+    ],
+    "Entrytype": "poster",
+    "Date": "2026-10-19T00:00:00Z",
+    "Title": "A Multi-Agent AI System for Automating Tokamak-Plasma Simulation for Nuclear Fusion Energy.",
+    "author": [
+     {
+      "ID": "user:09ffe472-854f-5fc5-8917-34bfc95ba328",
+      "Name": "Sarthak Sharma",
+      "Description": "scientist (ORCID iD 0009-0009-6746-169X)",
+      "orcid": "0009-0009-6746-169X"
+     },
+     {
+      "ID": "mardi:Q6699148",
+      "Name": "Junchao Zhang",
+      "Description": "scientist (ORCID iD 0000-0003-0367-2358)",
+      "orcid": "0000-0003-0367-2358"
+     },
+     {
+      "ID": "user:49e0db57-645e-503e-a266-25773e9fd5fc",
+      "Name": "Lois Curfman McInnes",
+      "Description": "scientist (ORCID iD 0000-0002-6381-4736)",
+      "orcid": "0000-0002-6381-4736"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:1ed5ec4d-3dbb-5e41-ad56-d6a1d453f106",
+   "section": "Publication",
+   "answers": {
+    "Name": "Dark Matter Is Pure White Holes and Microscopic Moons is",
+    "Description": "scientific article preprint (doi: 10.6084/m9.figshare.35068627.v2)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.6084/m9.figshare.35068627.v2"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-00-00T00:00:00Z",
+    "Title": "Dark Matter Is Pure White Holes and Microscopic Moons is",
+    "author": [
+     {
+      "ID": "user:a4be8466-fd71-50e5-833a-d195e71fc4db",
+      "Name": "Chabane Dahli",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7a49c546-45ae-590a-bc9f-faa917683032",
+   "section": "Publication",
+   "answers": {
+    "Name": "A Hybrid Neuro-Symbolic Approach for Integrating Hierarchical Scientific Knowledge Into Research Knowledge Graphs",
+    "Description": "publication (doi: 10.34657/43967)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.34657/43967"
+     }
+    ],
+    "Entrytype": "publication",
+    "Date": "2026-00-00T00:00:00Z",
+    "Title": "A Hybrid Neuro-Symbolic Approach for Integrating Hierarchical Scientific Knowledge Into Research Knowledge Graphs",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:2e7b0148-7ee6-57ce-8dc4-5d5620dd4c99",
+      "Name": "Mario Hönighausen",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:56e370e0-8578-5fdf-b2a3-263ce275bfad",
+   "section": "Publication",
+   "answers": {
+    "Name": "Wie kann institutionelles Publizieren nachhaltiger werden?",
+    "Description": "publication (doi: 10.34657/39947)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.34657/39947"
+     }
+    ],
+    "Entrytype": "publication",
+    "Date": "2025-00-00T00:00:00Z",
+    "Title": "Wie kann institutionelles Publizieren nachhaltiger werden?",
+    "author": [
+     {
+      "ID": "user:38f863c5-9015-5560-b75d-e04aa0799827",
+      "Name": "Xenia van Edig",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:d51ced2c-c282-5d4f-99d0-6d0b23877256",
+      "Name": "Birgit Holzner",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:91333385-2513-52d6-8179-067be18bb761",
+      "Name": "Cornelia Kimmig",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:74d13bc6-a0f3-5581-84c0-fde8e49b099b",
+      "Name": "Karolina Linerová",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9e12f0c0-a087-5b16-a31d-97eb20963cff",
+      "Name": "Andrea Schmitt",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:79dc07b6-fde7-563a-9f6e-6b2ecccc2355",
+   "section": "Publication",
+   "answers": {
+    "Name": "The Federated Data Space Infrastructure of Materials Commons: Concept and Architecture",
+    "Description": "publication (doi: 10.5445/ir/1000200280)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.5445/ir/1000200280"
+     }
+    ],
+    "Entrytype": "publication",
+    "Date": "2026-00-00T00:00:00Z",
+    "Title": "The Federated Data Space Infrastructure of Materials Commons: Concept and Architecture",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:aa0cdab2-a5cc-56d2-987c-906eacd21ab9",
+      "Name": "Simon Stier",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:55d95876-e9f2-593f-85c8-28a79e3c640f",
+      "Name": "Marek Cebecauer",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9166a3db-b6f0-5e87-aaaf-f85bf3a22a65",
+      "Name": "Jakub Klímek",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:22b4de90-ce84-5e68-82d4-19f78a6afd15",
+      "Name": "Jörg Schaarschmidt",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9f03052b-c94d-5e6a-8c72-927552b018bb",
+      "Name": "Andreas Räder",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:3721f640-6611-5852-9860-fe3779426445",
+      "Name": "Natalia Bedoya-Martinez",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5373fb67-43db-5882-bae4-b1e66f38efb7",
+      "Name": "Rickard Armiento",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:6b4f8e56-0ee7-5c9e-9ebe-382559bedf09",
+      "Name": "Lukas Gold",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:ce1ee8f4-a8ea-5935-b07f-a2ea35a6df15",
+   "section": "Publication",
+   "answers": {
+    "Name": "Thermoacoustics of annular and can-annular combustors",
+    "Description": "publication (doi: 10.14279/depositonce-27001)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.14279/depositonce-27001"
+     }
+    ],
+    "Entrytype": "publication",
+    "Date": "2026-00-00T00:00:00Z",
+    "Title": "Thermoacoustics of annular and can-annular combustors",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:d0631284-68c7-5537-883c-35d275271aa7",
+      "Name": "Sylvain Clément Humbert",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:2f3a2b2b-6beb-595b-ad30-3eeecdd2f4dd",
+   "section": "Publication",
+   "answers": {
+    "Name": "Rózsa: Certified Equational Reasoning",
+    "Description": "scientific article preprint (doi: 10.3929/ethz-c-000810764)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.3929/ethz-c-000810764"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-10-19T00:00:00Z",
+    "Title": "Rózsa: Certified Equational Reasoning",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:f8fb8df9-8e6e-5d6d-a24d-5c8ce273b26f",
+      "Name": "Georgios Kissas",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:5e547a60-fc04-5b74-b037-3fc7aebb47fe",
+   "section": "Publication",
+   "answers": {
+    "Name": "On stable solutions to the Allen-Cahn equation with bounded energy density in R⁴",
+    "Description": "scientific article preprint (doi: 10.3929/ethz-c-000794449)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.3929/ethz-c-000794449"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2025-09-02T00:00:00Z",
+    "Title": "On stable solutions to the Allen-Cahn equation with bounded energy density in R⁴",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:45828195-3bff-58cf-9ae9-891bbbc4f703",
+      "Name": "Enric Florit-Simon",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f995eca4-c325-52da-b5fb-9ea098271d68",
+      "Name": "Joaquim Serra",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:a66e006c-fc26-5b22-92ce-3c08bd62cfb4",
+   "section": "Publication",
+   "answers": {
+    "Name": "Numerical approximation of probabilistically strong solutions to the stochastic harmonic map heat flow",
+    "Description": "scientific article preprint (doi: 10.20347/wias.preprint.3316)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.20347/wias.preprint.3316"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-00-00T00:00:00Z",
+    "Title": "Numerical approximation of probabilistically strong solutions to the stochastic harmonic map heat flow",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "mardi:Q1633686",
+      "Name": "Robert Lasarzik",
+      "Description": "scientist (zbMath ID lasarzik.robert)",
+      "orcid": "0000-0002-1677-6925"
+     },
+     {
+      "ID": "user:1dd4e602-7bc5-5731-ba21-d7a0573dd7ee",
+      "Name": "Stefan Metzger",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:d84d0fb2-d1d2-54e4-8d0b-c6fbbf199858",
+      "Name": "Maximilian Reiter",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:37da5f6d-b877-51ad-a067-e16cca4ca8dd",
+   "section": "Publication",
+   "answers": {
+    "Name": "Der Beitrag einer eidetischen Epistemologie der Mathematik zur Begründung von Normen für mathematische Bildungspraxen",
+    "Description": "publication (doi: 10.17169/refubium-54808)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.17169/refubium-54808"
+     }
+    ],
+    "Entrytype": "publication",
+    "Date": "2026-00-00T00:00:00Z",
+    "Title": "Der Beitrag einer eidetischen Epistemologie der Mathematik zur Begründung von Normen für mathematische Bildungspraxen",
+    "author": [
+     {
+      "ID": "user:c14eb3a0-3f02-527d-bdff-99f8d9fcc55d",
+      "Name": "Felix Lensing",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:d8591905-fe12-5414-9bb1-d0951eec34ca",
+      "Name": "Kata Sebök",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:462d0f78-2edf-50fa-9c71-fb11ea678050",
+   "section": "Publication",
+   "answers": {
+    "Name": "Extending indoor airborne infection risk modelling to 3D, with local surface deposition",
+    "Description": "scientific article preprint (doi: 10.48550/arxiv.2611.13372)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.48550/arXiv.2611.13372"
+     },
+     {
+      "option": "arxiv-id",
+      "text": "2611.13372"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-11-09T00:00:00Z",
+    "Title": "Extending indoor airborne infection risk modelling to 3D, with local surface deposition",
+    "author": [
+     {
+      "ID": "user:f0468f15-fa5b-52d7-924c-041f960f1a24",
+      "Name": "Neha Bansal",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:b3c318f8-45c7-5624-993e-9c069d7a58f6",
+      "Name": "Katerina Kaouri",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:75da97f6-fb29-5b8a-bc82-2b5766c3fb72",
+      "Name": "Thomas E. Woolley",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:fc22f110-17ae-553c-b63f-5eee4e62d928",
+   "section": "Publication",
+   "answers": {
+    "Name": "Shared Reusable Protection in Household Networks: Exact Epidemic Persistence Exponents",
+    "Description": "scientific article preprint (doi: 10.48550/arxiv.2612.00447)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.48550/arXiv.2612.00447"
+     },
+     {
+      "option": "arxiv-id",
+      "text": "2612.00447"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-11-30T00:00:00Z",
+    "Title": "Shared Reusable Protection in Household Networks: Exact Epidemic Persistence Exponents",
+    "author": [
+     {
+      "ID": "user:c989a86e-3513-5e66-9dc0-e0197a657ef1",
+      "Name": "Abbasali Koochakzadeh",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:92bcb790-fafc-5041-bd61-574b6452e26a",
+      "Name": "Joseph G. Makin",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:abd6566c-15e4-5ffb-a428-aa389075cce9",
+   "section": "Publication",
+   "answers": {
+    "Name": "A Low-Dimensional SIR Model for Epidemic Propagation in a Network",
+    "Description": "scientific article preprint (doi: 10.48550/arxiv.2611.36497)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.48550/arXiv.2611.36497"
+     },
+     {
+      "option": "arxiv-id",
+      "text": "2611.36497"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-11-26T00:00:00Z",
+    "Title": "A Low-Dimensional SIR Model for Epidemic Propagation in a Network",
+    "author": [
+     {
+      "ID": "user:96d6ea86-d901-503a-be13-207a40262cb4",
+      "Name": "M. Soledad Aronna",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:817f2e95-9450-58eb-96ae-3f7e58ec96ba",
+      "Name": "Mariana Bergonzi",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9bde0454-5f7e-54c4-b576-eb1698662770",
+      "Name": "Ernesto Kofman",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:7fd0685d-7f5e-52d5-91ec-e591a698b3d7",
+   "section": "Publication",
+   "answers": {
+    "Name": "Convergence Framework for Monotone Discretizations of Prescribed Jacobian Equations on Unbounded Subsets of Euclidean Space",
+    "Description": "scientific article preprint (doi: 10.48550/arxiv.2612.12322)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.48550/arXiv.2612.12322"
+     },
+     {
+      "option": "arxiv-id",
+      "text": "2612.12322"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-12-08T00:00:00Z",
+    "Title": "Convergence Framework for Monotone Discretizations of Prescribed Jacobian Equations on Unbounded Subsets of Euclidean Space",
+    "author": [
+     {
+      "ID": "user:d2fbce8a-ba47-5fb8-b8c0-f920341880a1",
+      "Name": "Axel G. R. Turnquist",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:6f50bf25-2ad6-554d-b7b7-eba27700440a",
+   "section": "Publication",
+   "answers": {
+    "Name": "Codepth Two and Related Topics",
+    "Description": "scientific article preprint (doi: 10.48550/arxiv.math/0601001)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.48550/arXiv.math/0601001"
+     },
+     {
+      "option": "arxiv-id",
+      "text": "math/0601001"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2006-00-00T00:00:00Z",
+    "Title": "Codepth Two and Related Topics",
+    "author": [
+     {
+      "ID": "user:429703f6-7bf8-5847-88e0-da9299595e38",
+      "Name": "Lars Kadison",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q7458649",
+   "section": "Publication",
+   "answers": {
+    "Name": "Digital Twin Models for Malaria Transmission: A Classical and Stieltjes Derivative Approach",
+    "Description": "scientific article from arXiv",
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q102015",
+   "section": "Publication",
+   "answers": {
+    "Name": "Attention Is All You Need",
+    "Description": "scientific article from arXiv",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.48550/ARXIV.1706.03762"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q7447594",
+   "section": "Publication",
+   "answers": {
+    "Name": "Understanding Work/Life Balance Through Mathematical Model",
+    "Description": "scientific article from arXiv",
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6939919",
+   "section": "Publication",
+   "answers": {
+    "Name": "Uniform bounds and the inviscid limit for the Navier-Stokes equations with Navier boundary conditions",
+    "Description": "scientific article; zbMATH DE number 8083080",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1137/24M1657626"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6925493",
+   "section": "Publication",
+   "answers": {
+    "Name": "Harnack inequalities and ergodicity of stochastic reaction-diffusion equation in             <i>               L               <sup>p</sup>             </i>",
+    "Description": "scientific article; zbMATH DE number 8097858",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1080/17442508.2025.2513367"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q5911328",
+   "section": "Publication",
+   "answers": {
+    "Name": "On the general problem of the calculus of variations.",
+    "Description": "scientific article; zbMATH DE number 2650490",
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6883312",
+   "section": "Publication",
+   "answers": {
+    "Name": "Epidemic models with digital and manual contact tracing",
+    "Description": "scientific article; zbMATH DE number 8137474",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1017/APR.2025.15"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q7314845",
+   "section": "Publication",
+   "answers": {
+    "Name": "A SIR epidemic model on a refining spatial grid II-central limit theorem",
+    "Description": "scientific article; zbMATH DE number 8240421",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1007/S40072-024-00333-0"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q4079002",
+   "section": "Publication",
+   "answers": {
+    "Name": "Solution of a Stefan type problem for a a quasilinear parabolic system",
+    "Description": "scientific article; zbMATH DE number 3497301",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1016/0041-5553(69)90129-3"
+     }
+    ],
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q2599515",
+   "section": "Publication",
+   "answers": {
+    "Name": "Sur les possibilités de retour à l'équilibre pour une population régressive ou rétrograde.",
+    "Description": "scientific article; zbMATH DE number 2518689",
+    "Entrytype": "scholarly article"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q140607715",
+   "section": "Publication",
+   "answers": {
+    "Name": "Challenges and strategies for Wolbachia-based mosquito releases in arbovirus control: a mathematical modeling approach",
+    "Description": "master's dissertation from IME-USP",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.11606/T.45.2026.TDE-18062026-135539"
+     }
+    ],
+    "Entrytype": "doctoral thesis",
+    "Date": "2026-01-01T00:00:00Z",
+    "Title": "Challenges and strategies for Wolbachia-based mosquito releases in arbovirus control: a mathematical modeling approach",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:c0a8e2b4-790b-579d-977f-7de1940da5ad",
+      "Name": "Luis Eduardo dos Santos Lopes",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q112235969",
+   "section": "Publication",
+   "answers": {
+    "Name": "Mathematical modeling for carbon dioxide level within confined spaces",
+    "Description": "conference proceedings item published in 2021",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1115/IMECE2021-68452"
+     }
+    ],
+    "Entrytype": "conference paper",
+    "Date": "2021-11-01T00:00:00Z",
+    "Title": "Mathematical modeling for carbon dioxide level within confined spaces",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "wikidata:Q124638227",
+      "Name": "Lincan Yan",
+      "Description": "researcher at NIOSH",
+      "orcid": "0000-0001-9955-0616"
+     },
+     {
+      "ID": "wikidata:Q115264853",
+      "Name": "David S. Yantek",
+      "Description": "mechanical engineer at NIOSH",
+      "orcid": "0000-0003-0722-0885"
+     },
+     {
+      "ID": "wikidata:Q124638366",
+      "Name": "Cory R. DeGennaro",
+      "Description": "mechanical engineer at NIOSH"
+     },
+     {
+      "ID": "wikidata:Q124638266",
+      "Name": "Rohan Fernando",
+      "Description": "mechanical engineer at NIOSH"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q131457969",
+   "section": "Publication",
+   "answers": {
+    "Name": "Masked thought: Simply masking partial reasoning steps can improve mathematical reasoning learning of language models",
+    "Description": "conference paper published in 2024",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.18653/V1/2024.ACL-LONG.320"
+     }
+    ],
+    "Entrytype": "conference paper",
+    "Date": "2024-08-01T00:00:00Z",
+    "Page": "5872–5900",
+    "Title": "Masked thought: Simply masking partial reasoning steps can improve mathematical reasoning learning of language models",
+    "author": [
+     {
+      "ID": "user:951e60d2-0640-51a1-9d78-c4481eb8ca7e",
+      "Name": "Changyu Chen",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:c60f61e8-b139-5b6b-828f-6db3e6fd59ed",
+      "Name": "Xiting Wang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f50bca3d-15f7-5be0-8af9-d218de03c7d6",
+      "Name": "Ting-En Lin",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:3c5bdf5f-7d45-59c2-a212-dcfa6a21e0d5",
+      "Name": "Ang Lv",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:970f0053-8bb2-5969-afdc-fd559b150be1",
+      "Name": "Yuchuan Wu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:2668a37b-925c-5b64-8d48-595159703bc4",
+      "Name": "Xin Gao",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:85a6f3f9-7368-526c-a667-72d8935bc166",
+      "Name": "Ji-Rong Wen",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:61701571-19b8-5e63-b0ba-e193c1808cb3",
+      "Name": "Rui Yan",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:a90179ec-d1e0-5383-91aa-9118cb07146c",
+      "Name": "Yongbin Li",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q88974621",
+   "section": "Publication",
+   "answers": {
+    "Name": "Estimation of the epidemic properties of the 2019 novel coronavirus: A mathematical modeling study",
+    "Description": "scientific article",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1101/2020.02.18.20024315"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2020-02-20T00:00:00Z",
+    "Title": "Estimation of the epidemic properties of the 2019 novel coronavirus: A mathematical modeling study",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "author": [
+     {
+      "ID": "wikidata:Q42212992",
+      "Name": "Daisuke Yoneoka",
+      "Description": "researcher",
+      "orcid": "0000-0002-3525-5092"
+     },
+     {
+      "ID": "user:83ed25b4-e247-5e22-8da6-037c27d9ac4e",
+      "Name": "Chun Hao",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:2591d62b-07b9-582c-9376-4108ee5107fa",
+      "Name": "Zhicheng Du",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:4eacc2af-05a7-5057-a926-9dbf3dda38a1",
+      "Name": "Dong Roman Xu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:b5b66384-fd31-5f58-a232-8d427dcfaeb9",
+      "Name": "Yuantao Hao",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:8d5f44d6-ee85-54ad-ac9f-659e18fe9654",
+      "Name": "Jing Gu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:4e7edef1-938f-5fb1-b9a8-06bfa7c77a66",
+      "Name": "Ying Wang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:e1814c76-499c-5bdc-9c14-ad7cea93ea4d",
+      "Name": "Jinghua Li",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:da60f5b6-2a55-5ed1-abe6-b778cc3bb127",
+      "Name": "Yijing Wang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:61526bb9-6a99-599c-a4cb-aa36166ef1cd",
+      "Name": "Liping Peng",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:16377a41-273a-57fc-8ee3-1e4f3f24f1e0",
+      "Name": "Xinyi You",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:113fcc03-084f-5379-8a8c-d9bf6445d875",
+      "Name": "Mengying Wang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:90f11b0b-c626-5781-9629-d4663f928f27",
+      "Name": "Stuart Gilmour",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q87825364",
+   "section": "Publication",
+   "answers": {
+    "Name": "Mathematical Modeling of Infectious Diseases Dynamics",
+    "Description": "encyclopedia article",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1002/9780470114209.CH22"
+     }
+    ],
+    "Entrytype": "publication",
+    "Page": "379-404",
+    "Title": "Mathematical Modeling of Infectious Diseases Dynamics",
+    "author": [
+     {
+      "ID": "user:eb42d42d-3829-549d-a27e-d7278f23c674",
+      "Name": "M. Choisy",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:94cf8569-8c38-5892-9b1f-c316ad2b784a",
+      "Name": "J.-F. Gugan",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:a45cd86b-843c-5111-9f76-98bbf2e7638c",
+      "Name": "P. Rohani",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q36585931",
+   "section": "Publication",
+   "answers": {
+    "Name": "RETRACTED: A mathematical model explains saturating axon guidance responses to molecular gradients.",
+    "Description": "scientific article published on 2 February 2016",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.7554/ELIFE.12248"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2016-02-02T00:00:00Z",
+    "Volume": "5",
+    "Page": "e12248",
+    "Title": "A mathematical model explains saturating axon guidance responses to molecular gradients",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "journal": [
+     {
+      "ID": "mardi:Q99759",
+      "Name": "eLife",
+      "Description": "scientific journal",
+      "issn": "2050-084X"
+     }
+    ],
+    "author": [
+     {
+      "ID": "wikidata:Q87197352",
+      "Name": "Huyen Nguyen",
+      "Description": "researcher",
+      "orcid": "0000-0002-5775-7915"
+     },
+     {
+      "ID": "mardi:Q853284",
+      "Name": "Peter Dayan",
+      "Description": "scientist (ORCID iD 0000-0003-3476-1839)",
+      "orcid": "0000-0003-3476-1839",
+      "zbmath": "dayan.peter"
+     },
+     {
+      "ID": "user:9e41c514-486c-5308-8767-19eaaa780903",
+      "Name": "Zac Pujic",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q38591348",
+      "Name": "Justin J Cooper-White",
+      "Description": "researcher",
+      "orcid": "0000-0002-1920-8229"
+     },
+     {
+      "ID": "wikidata:Q58827396",
+      "Name": "Geoffrey J Goodhill",
+      "Description": "researcher",
+      "orcid": "0000-0001-9789-9355"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q123097196",
+   "section": "Publication",
+   "answers": {
+    "Name": "Evaluation of individual and ensemble probabilistic forecasts of COVID-19 mortality in the United States",
+    "Description": "scientific article published in 2022",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1073/PNAS.2113561119"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2022-04-08T00:00:00Z",
+    "Volume": "119",
+    "Issue": "15",
+    "Title": "Evaluation of individual and ensemble probabilistic forecasts of COVID-19 mortality in the United States",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "journal": [
+     {
+      "ID": "wikidata:Q1146531",
+      "Name": "Proceedings of the National Academy of Sciences of the United States of America",
+      "Description": "academic journal of the National Academy of Sciences",
+      "issn": "0027-8424"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:75d537de-978e-5d51-a3fa-8b1b421a9410",
+      "Name": "Estee Y. Cramer",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q7374919",
+      "Name": "Evan L. Ray",
+      "Description": "scientist (ORCID iD 0000-0003-4035-0243)",
+      "orcid": "0000-0003-4035-0243"
+     },
+     {
+      "ID": "wikidata:Q87712344",
+      "Name": "Velma K Lopez",
+      "Description": "researcher",
+      "orcid": "0000-0003-2926-4010"
+     },
+     {
+      "ID": "mardi:Q6678055",
+      "Name": "Johannes Bracher",
+      "Description": "scientist (ORCID iD 0000-0002-3777-1410)",
+      "orcid": "0000-0002-3777-1410"
+     },
+     {
+      "ID": "user:4212595b-8bff-5a95-83af-b62fc9d7cc8e",
+      "Name": "Andrea Brennen",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:0aca3010-6c6e-5600-ae25-5b89e48ded6c",
+      "Name": "Alvaro J. Castro Rivadeneira",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:779382da-8e84-57cc-8199-0d42928378a3",
+      "Name": "Aaron Gerding",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q104255",
+      "Name": "Tilmann Gneiting",
+      "Description": "German statistician",
+      "orcid": "0000-0001-9397-3271",
+      "zbmath": "gneiting.tilmann"
+     },
+     {
+      "ID": "user:41753ff2-5e6e-5b26-964a-e0bd0b9e63d3",
+      "Name": "Katie H. House",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9468011e-285f-5856-8292-4be4ea643704",
+      "Name": "Yuxin Huang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:73857127-0246-568f-817f-24e2c9ca2f34",
+      "Name": "Dasuni Jayawardena",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:8c0a0b6d-fa24-525a-a181-0df30836621d",
+      "Name": "Abdul H. Kanji",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:96f345e2-3d44-55bb-9f5a-740327cd70cb",
+      "Name": "Ayush Khandelwal",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:c7619882-e912-5c7d-9ce8-236a98a59977",
+      "Name": "Khoa Le",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:7d297fde-5a40-5fc9-a610-eaa04d1bbb26",
+      "Name": "Anja Mühlemann",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q459360",
+      "Name": "Jarad Niemi",
+      "Description": "scientist (ORCID iD 0000-0002-5079-158X)",
+      "orcid": "0000-0002-5079-158X",
+      "zbmath": "niemi.jarad"
+     },
+     {
+      "ID": "user:4a914cef-93d4-5780-b81c-42be4119e26e",
+      "Name": "Apurv Shah",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:3dbadd52-5b24-59b3-9104-b66e686afa94",
+      "Name": "Ariane Stark",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:271bf4eb-4481-5cb2-b399-70be00bf4c15",
+      "Name": "Yijin Wang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:3d55673e-9b87-54dc-8397-96e7407d7919",
+      "Name": "Nutcha Wattanachit",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:949d2e67-2e70-5cab-a034-0af5d958e74f",
+      "Name": "Martha W. Zorn",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:a6a1e29c-f029-5c2f-bec0-d01c437efd6a",
+      "Name": "Youyang Gu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:10f8d8be-3de0-569e-932e-48fada4168a5",
+      "Name": "Sansiddh Jain",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:847d6147-f38e-5745-b2a6-7ee92ce0fa15",
+      "Name": "Nayana Bannur",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5b5fafc1-623b-5bcd-b640-19f35db495cb",
+      "Name": "Ayush Deva",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:00cbb6ab-e422-5455-8c3b-c90ad35e5344",
+      "Name": "Mihir Kulkarni",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:10c273c1-cd50-5659-8010-8baf1a7dc295",
+      "Name": "Srujana Merugu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:10e78e58-0366-583b-8433-1bf17b80448c",
+      "Name": "Alpan Raval",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:baf675e1-bd0a-57c5-a804-1272b667a9d5",
+      "Name": "Siddhant Shingi",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5b8b6c36-3b5c-583f-947f-fd69e2d69cbe",
+      "Name": "Avtansh Tiwari",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:7132a8f2-5123-51e9-805e-c87a669bc045",
+      "Name": "Jerome White",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f30251ed-4ec3-5937-a45c-884464242cda",
+      "Name": "Neil F. Abernethy",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:456d8720-1c5b-589d-b616-f3357ba92ff8",
+      "Name": "Spencer Woody",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:a1ee0ce0-2d6a-51ff-ac08-0d77ca23a653",
+      "Name": "Maytal Dahan",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q91061870",
+      "Name": "Spencer J Fox",
+      "Description": "researcher (ORCID 0000-0003-1969-3778)",
+      "orcid": "0000-0003-1969-3778"
+     },
+     {
+      "ID": "user:61b91569-aa81-5e60-84db-cb1b132f6bcc",
+      "Name": "Kelly Gaither",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:83c3c05f-5c58-5119-ba4d-913b534e630d",
+      "Name": "Michael Lachmann",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q263808",
+      "Name": "Lauren Ancel Meyers",
+      "Description": "scientist (zbMath ID meyers.lauren-ancel)",
+      "orcid": "0000-0002-5828-8874",
+      "zbmath": "meyers.lauren-ancel"
+     },
+     {
+      "ID": "user:ff4ac761-8044-5d9c-abe7-35094bf79380",
+      "Name": "James G. Scott",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:31109d22-74a6-5e63-a8b5-d832639f0137",
+      "Name": "Mauricio Tec",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:1cd0fbda-fd57-5196-a493-ba204632f684",
+      "Name": "Ajitesh Srivastava",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f3e944a9-bc07-5d5a-8031-f4897495231c",
+      "Name": "Glover E. George",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:76ba1e23-3449-5bc6-a62e-571790dad322",
+      "Name": "Jeffrey C. Cegan",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:41050614-8cdd-522e-a831-1fc52553705a",
+      "Name": "Ian D. Dettwiller",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:654167e3-ad07-5b6c-a87b-b71ddd983ad1",
+      "Name": "William P. England",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:0c0d4606-e96c-5368-9fa2-79221ed96a48",
+      "Name": "Matthew W. Farthing",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:3212c0b1-b74b-5e4a-aad6-370cd6e619c9",
+      "Name": "Robert H. Hunter",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f8fc0bdf-f373-5ac7-bbbd-47368aea4477",
+      "Name": "Brandon Lafferty",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f613610f-ae5d-5fa3-aeca-4a5155de132a",
+      "Name": "Igor Linkov",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q83596589",
+      "Name": "Michael Mayo",
+      "Description": "researcher (ORCID 0000-0001-9014-1859)",
+      "orcid": "0000-0001-9014-1859"
+     },
+     {
+      "ID": "user:6b01018c-852c-5650-90bd-8ae81a2bfc81",
+      "Name": "Matthew D. Parno",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q92252451",
+      "Name": "Michael A Rowland",
+      "Description": "researcher (ORCID 0000-0002-6759-8225)",
+      "orcid": "0000-0002-6759-8225"
+     },
+     {
+      "ID": "user:e4c83308-22ba-5edc-9990-5eb8d85c6a92",
+      "Name": "Benjamin D. Trump",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q92710740",
+      "Name": "Yanli Zhang-James",
+      "Description": "researcher (ORCID 0000-0002-2104-0963)",
+      "orcid": "0000-0002-2104-0963"
+     },
+     {
+      "ID": "user:a1b32007-e81d-5c17-a672-4de33b9c6fc7",
+      "Name": "Samuel Chen",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q7609174",
+      "Name": "Stephen Faraone",
+      "Description": "American psychiatric geneticist",
+      "orcid": "0000-0002-9217-3982"
+     },
+     {
+      "ID": "user:9312074e-ccdc-5ab4-aa9c-cd10d9930fa9",
+      "Name": "Jonathan Hess",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:a7987bca-01b8-5c4f-aacd-589997ae6cf4",
+      "Name": "Christopher P. Morley",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:056fcd48-6cdb-50d9-85b2-2e9f6ddf0a4b",
+      "Name": "Asif Salekin",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:c149ceed-d9db-550f-b1df-b497497a133f",
+      "Name": "Dongliang Wang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5d91b640-3ebd-5e13-8d8c-ac2f65a6d4e1",
+      "Name": "Sabrina M. Corsetti",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:ffdd91ea-18a4-5dcb-a96d-99a8a8237147",
+      "Name": "Thomas M. Baer",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:68a7ea0f-8682-54fd-a2d6-40d904b229a4",
+      "Name": "Marisa C. Eisenberg",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:856e425a-f0ea-5faf-8b33-aef4f36e174c",
+      "Name": "Karl Falb",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:8ebed414-6001-57a3-a573-ce6eaaf2f427",
+      "Name": "Yitao Huang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:0c80852f-191f-5e96-8d79-d38ae82f061b",
+      "Name": "Emily T. Martin",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:56cd3b91-fe81-5798-9383-dd11f722b38d",
+      "Name": "Ella McCauley",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:deb9d950-5770-5c57-83b7-5d96ba799abc",
+      "Name": "Robert L. Myers",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:2bf6eb01-aa9a-5caa-91ae-ad1ea00e7717",
+      "Name": "Tom Schwarz",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q90860",
+      "Name": "Daniel Sheldon",
+      "Description": "researcher",
+      "orcid": "0000-0002-4257-2432"
+     },
+     {
+      "ID": "user:4425fe5a-b112-5cfa-bc43-96f4c527ba97",
+      "Name": "Graham Casey Gibson",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:96f94280-cea3-5b47-9d05-ec85335756d4",
+      "Name": "Rose Yu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:4eada5fd-7853-5fb8-b0cc-6d1b6b257fa0",
+      "Name": "Liyao Gao",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:ebfc84a5-ada6-5909-a428-83528560a8b0",
+      "Name": "Yian Ma",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f87cbd0d-dcb4-50f4-8168-06a2fc4c42b5",
+      "Name": "Dongxia Wu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:6e49c687-f66d-5608-9ef2-836f0da70e92",
+      "Name": "Xifeng Yan",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:4d3bffef-dfa2-56a0-a80f-3c1d164ef943",
+      "Name": "Xiaoyong Jin",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:80998ab0-90f5-5ec5-b541-96b936091b08",
+      "Name": "Yu-Xiang Wang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f0c482d3-6f54-59fe-ae35-66085b07b824",
+      "Name": "YangQuan Chen",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:09d998b8-5dbc-5706-ac70-542f3ca15799",
+      "Name": "Lihong Guo",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:72327e57-47a7-5421-b8df-a5a6cdb59653",
+      "Name": "Yanting Zhao",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:e57dd0dd-383a-5982-bb47-7b5858b207c8",
+      "Name": "Quanquan Gu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:51b0d87f-fe9b-57ac-a338-f37c2584ebf8",
+      "Name": "Jinghui Chen",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:324f21fb-a278-5dcb-8d58-308755e29696",
+      "Name": "Lingxiao Wang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q57431650",
+      "Name": "Pan Xu",
+      "Description": "researcher ORCID ID = 0000-0002-2559-8622",
+      "orcid": "0000-0002-2559-8622"
+     },
+     {
+      "ID": "user:15d477b5-68ba-5ea4-8329-bc03a528a1f9",
+      "Name": "Weitong Zhang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:61712472-a83b-5a7d-a1d3-61d6782fc832",
+      "Name": "Difan Zou",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:1d665fa5-e182-5653-ad4a-62da49204e1e",
+      "Name": "Hannah Biegel",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q1343925",
+      "Name": "Joceline Lega",
+      "Description": "scientist (ORCID iD 0000-0003-2064-229X)",
+      "orcid": "0000-0003-2064-229X",
+      "zbmath": "lega.joceline-c"
+     },
+     {
+      "ID": "user:81a34ce8-292a-533b-bd21-186670bd506e",
+      "Name": "Steve McConnell",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q63826",
+      "Name": "V. P. Nagraj",
+      "Description": "scientist (ORCID iD 0000-0003-0060-566X)",
+      "orcid": "0000-0003-0060-566X"
+     },
+     {
+      "ID": "user:76482c98-bc59-5a0a-8a7b-d4b1ae93a1e9",
+      "Name": "Stephanie L. Guertin",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5f3162bb-ef05-5b71-aab6-d5d61e91bb95",
+      "Name": "Christopher Hulme-Lowe",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q63823",
+      "Name": "Stephen D. Turner",
+      "Description": "researcher",
+      "orcid": "0000-0001-9140-9028"
+     },
+     {
+      "ID": "wikidata:Q88278393",
+      "Name": "Yunfeng Shi",
+      "Description": "researcher (ORCID 0000-0003-1700-6049)",
+      "orcid": "0000-0003-1700-6049"
+     },
+     {
+      "ID": "user:7798a0ac-32cb-5052-8c3e-a2eea20fb106",
+      "Name": "Xuegang Ban",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:cef8a94a-e15a-5947-9cac-75f7b47bf9cc",
+      "Name": "Robert Walraven",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q58660749",
+      "Name": "Qi-Jun Hong",
+      "Description": "researcher ORCID ID = 0000-0002-5970-0605",
+      "orcid": "0000-0002-5970-0605"
+     },
+     {
+      "ID": "user:ed74202f-da4f-5e3a-8c0b-f77f8d2c360e",
+      "Name": "Stanley Kong",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q58660762",
+      "Name": "Axel van de Walle",
+      "Description": "researcher ORCID ID = 0000-0002-3415-1494",
+      "orcid": "0000-0002-3415-1494"
+     },
+     {
+      "ID": "user:0c4a30db-85fb-5ea8-95ae-75c351271ea7",
+      "Name": "James A. Turtle",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q92240496",
+      "Name": "Michal Ben-Nun",
+      "Description": "researcher (ORCID 0000-0002-9164-0008)",
+      "orcid": "0000-0002-9164-0008"
+     },
+     {
+      "ID": "mardi:Q2177450",
+      "Name": "Steven Riley",
+      "Description": "scientist (ORCID iD 0000-0001-7904-4804)",
+      "orcid": "0000-0001-7904-4804",
+      "zbmath": "riley.steven"
+     },
+     {
+      "ID": "user:05352208-7f47-52c2-b3f4-6b28c0fed2cb",
+      "Name": "Pete Riley",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:d1b18fe9-de6e-5430-a75f-307a61822601",
+      "Name": "Ugur Koyluoglu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:df16360c-a8ca-50a2-b9be-e3ec40748f3e",
+      "Name": "David DesRoches",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:1a452f43-9943-5452-84b6-c845baf11f06",
+      "Name": "Pedro Forli",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:c6e66b8b-9c42-56ff-91a3-c29920c494b3",
+      "Name": "Bruce Hamory",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:ee97d81b-4ad7-5509-af38-2e8630346f18",
+      "Name": "Christina Kyriakides",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:0a22981b-f672-59b4-859f-c9d1a0b1b911",
+      "Name": "Helen Leis",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f34c86b2-ade7-55f0-b00b-a37cb0c13039",
+      "Name": "John Milliken",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:747246b2-07f2-58c5-93bc-293465f53f33",
+      "Name": "Michael Moloney",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:6ab4d3d0-8cba-5633-b832-c6ffa6a15635",
+      "Name": "James Morgan",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:05dd8b39-6079-54a2-b2f2-1a68f50b0ffd",
+      "Name": "Ninad Nirgudkar",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:ca476415-b39b-5375-9d79-fa40f204312d",
+      "Name": "Gokce Ozcan",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f050b73e-ee06-5561-a072-78d431c12e23",
+      "Name": "Noah Piwonka",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:aeed9a1f-1490-5267-bf91-5dc2c942615b",
+      "Name": "Matt Ravi",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:41f72721-721c-5b81-bbc2-760aaffe9e57",
+      "Name": "Chris Schrader",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:6727dc7b-fb5d-5752-bf04-1474133c9a07",
+      "Name": "Elizabeth Shakhnovich",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:4d87e289-17fd-5258-bcff-b92d065710c4",
+      "Name": "Daniel Siegel",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:880c8a39-b8aa-5f08-ba25-47cb56648f73",
+      "Name": "Ryan Spatz",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:a58dbdc0-1e5a-52ff-8466-c0dd06c732c5",
+      "Name": "Chris Stiefeling",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:e5b4ff5f-8c2d-530b-b51d-0dc3ba49ebb7",
+      "Name": "Barrie Wilkinson",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:480d8015-b9e7-5cd8-b624-dfe9d4e7bf0d",
+      "Name": "Alexander Wong",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q59184953",
+      "Name": "Sean M Cavany",
+      "Description": "researcher ORCID ID = 0000-0002-2559-797X",
+      "orcid": "0000-0002-2559-797X"
+     },
+     {
+      "ID": "wikidata:Q63675319",
+      "Name": "Guido España",
+      "Description": "researcher",
+      "orcid": "0000-0002-9915-8056"
+     },
+     {
+      "ID": "wikidata:Q100310714",
+      "Name": "Sean M Moore",
+      "Description": "researcher",
+      "orcid": "0000-0001-9062-6100"
+     },
+     {
+      "ID": "wikidata:Q95609996",
+      "Name": "Rachel J Oidtman",
+      "Description": "researcher",
+      "orcid": "0000-0003-1773-9533"
+     },
+     {
+      "ID": "wikidata:Q57236588",
+      "Name": "T. Alex Perkins",
+      "Description": "researcher (ORCID 0000-0002-7518-4014)",
+      "orcid": "0000-0002-7518-4014"
+     },
+     {
+      "ID": "mardi:Q1767741",
+      "Name": "David Kraus",
+      "Description": "scientist (ORCID iD 0000-0003-4376-3932)",
+      "orcid": "0000-0003-4376-3932"
+     },
+     {
+      "ID": "user:c0b174c6-ed8f-5b53-991f-b43e15e44770",
+      "Name": "Andrea Kraus",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:adc42633-5565-5787-ba94-bdd748ca85f8",
+      "Name": "Zhifeng Gao",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:6018c276-ad97-5abb-b31a-0df29b001ced",
+      "Name": "Jiang Bian",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:83e1d7be-6d9d-5f71-b5eb-d3cad5935203",
+      "Name": "Wei Cao",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q91232732",
+      "Name": "Juan M Lavista",
+      "Description": "researcher (ORCID 0000-0002-9654-3178)",
+      "orcid": "0000-0002-9654-3178"
+     },
+     {
+      "ID": "user:95fcbb66-5f26-545c-8620-b761a155b916",
+      "Name": "Chaozhuo Li",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f3b874f3-e90c-5952-bd53-9bb519b9ac87",
+      "Name": "Tie-Yan Liu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:8718c611-c3d0-51fe-9e50-b5201c814f61",
+      "Name": "Xing Xie",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:3a571771-89a4-5ca1-8248-c0d6cdb5c43d",
+      "Name": "Shun Zhang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:b0c3a4af-c5e2-556a-8b4e-62fd48f1c74c",
+      "Name": "Shun Zheng",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q934223",
+      "Name": "A. Vespignani",
+      "Description": "scientist (ORCID iD 0000-0003-3419-4205)",
+      "orcid": "0000-0003-3419-4205",
+      "zbmath": "vespignani.alessandro"
+     },
+     {
+      "ID": "user:8747b63a-7414-56c9-a91f-02fa5a7fbc74",
+      "Name": "Matteo Chinazzi",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:4b73bd31-2b46-5e96-8a40-ed0ea0ff13c3",
+      "Name": "Jessica T. Davis",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:cf54fddb-3b9b-581b-97ef-e02014b90a17",
+      "Name": "Kunpeng Mu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:8c9e51ef-d4d3-5321-8842-c2c5b434034a",
+      "Name": "Ana Pastore y Piontti",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:e1d51fe6-d828-51ce-87ee-eecddd19c756",
+      "Name": "Xinyue Xiong",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5c1ad6d8-44bc-5205-ae62-200a37970b83",
+      "Name": "Andrew Zheng",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:8234bb57-71fa-5022-b86a-9a43c824d734",
+      "Name": "Jackie Baek",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5b9f1c39-5b9f-53e4-be4d-16e4fc3755e1",
+      "Name": "Vivek Farias",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:13ad14a5-59f8-5ac2-87b8-d4aa2fe99489",
+      "Name": "Andreea Georgescu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:82df281a-ee6b-5890-bc0d-492d02ee4b9a",
+      "Name": "Retsef Levi",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:16959f45-5daa-5aee-93de-cb6aa6c55147",
+      "Name": "Deeksha Sinha",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:80098510-2b8e-57ea-b06f-ab454073cf9e",
+      "Name": "Joshua Wilde",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q408423",
+      "Name": "Georgia Perakis",
+      "Description": "scientist (ORCID iD 0000-0002-0888-9030)",
+      "orcid": "0000-0002-0888-9030",
+      "zbmath": "perakis.georgia"
+     },
+     {
+      "ID": "user:e071a149-9177-54d8-b697-dcc669c97fb5",
+      "Name": "Mohammed Amine Bennouna",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:4c9311c7-ceda-59c8-b9d1-989c77a30f7d",
+      "Name": "David Nze-Ndong",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:a08d3cbe-57f2-5811-91ad-126fd12c1aaa",
+      "Name": "Divya Singhvi",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5bbfaa4c-aeeb-57bc-977f-d0470493c929",
+      "Name": "Ioannis Spantidakis",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:c380a8fe-f28b-5fd6-86ae-93b86c06a815",
+      "Name": "Leann Thayaparan",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5590ba5a-48c4-5a3c-876b-0b22bd830884",
+      "Name": "Asterios Tsiourvas",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:3f8ec932-82d4-57e2-aa2e-3db58ef53027",
+      "Name": "Arnab Sarker",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q215201",
+      "Name": "Ali Jadbabaie",
+      "Description": "scientist (ORCID iD 0000-0003-1122-3069)",
+      "orcid": "0000-0003-1122-3069",
+      "zbmath": "jadbabaie.ali"
+     },
+     {
+      "ID": "mardi:Q383212",
+      "Name": "Devavrat Shah",
+      "Description": "scientist (ORCID iD 0000-0003-0737-3259)",
+      "orcid": "0000-0003-0737-3259",
+      "zbmath": "shah.devavrat"
+     },
+     {
+      "ID": "user:c2991e73-e85e-530a-89a5-f676c0e8a31a",
+      "Name": "Nicolas Della Penna",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q7371709",
+      "Name": "Leo Anthony Celi",
+      "Description": "scientist (ORCID iD 0000-0001-6712-6626)",
+      "orcid": "0000-0001-6712-6626"
+     },
+     {
+      "ID": "user:9f29da8e-d68e-5a2f-9334-4e4e4a6d7af2",
+      "Name": "Saketh Sundar",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:b9aba327-520c-5e82-8030-91ccfc3332ea",
+      "Name": "Russ Wolfinger",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q91304857",
+      "Name": "Dave Osthus",
+      "Description": "researcher (ORCID 0000-0002-4681-091X)",
+      "orcid": "0000-0002-4681-091X"
+     },
+     {
+      "ID": "user:eaaff28a-b5dc-5b27-9243-c30f57eac647",
+      "Name": "Lauren Castro",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q91826327",
+      "Name": "Geoffrey Fairchild",
+      "Description": "researcher (ORCID 0000-0001-5500-8120)",
+      "orcid": "0000-0001-5500-8120"
+     },
+     {
+      "ID": "user:9ed36c44-67fe-55f8-a6a8-aad388a9fc04",
+      "Name": "Isaac Michaud",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q92840429",
+      "Name": "Dean Karlen",
+      "Description": "Canadian physicist",
+      "orcid": "0000-0002-4902-1756"
+     },
+     {
+      "ID": "user:a4c7a8ab-5f54-5072-bec0-2852d87c3cc6",
+      "Name": "Matt Kinsey",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q56778184",
+      "Name": "Luke C Mullany",
+      "Description": "researcher",
+      "orcid": "0000-0003-4668-9803"
+     },
+     {
+      "ID": "wikidata:Q38322518",
+      "Name": "Kaitlin Rainwater-Lovett",
+      "Description": "researcher",
+      "orcid": "0000-0002-8707-7339"
+     },
+     {
+      "ID": "user:7e9b64b4-f934-5698-9127-4c0f432b3924",
+      "Name": "Lauren Shin",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:13d007ac-9bdf-5fa9-a51d-3893cea5c188",
+      "Name": "Katharine Tallaksen",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:d92bb23d-7f66-51d4-a3f6-81732bd39405",
+      "Name": "Shelby Wilson",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q56809308",
+      "Name": "Elizabeth C Lee",
+      "Description": "researcher (ORCID 0000-0002-4156-9637)",
+      "orcid": "0000-0002-4156-9637"
+     },
+     {
+      "ID": "user:fa3575c9-522c-54f8-a0b1-36acf56b4b50",
+      "Name": "Juan Dent",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:bbdf063b-7cfd-5172-8601-0f1917578279",
+      "Name": "Kyra H. Grantz",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q739683",
+      "Name": "Alison L. Hill",
+      "Description": "scientist (ORCID iD 0000-0002-6583-3623)",
+      "orcid": "0000-0002-6583-3623"
+     },
+     {
+      "ID": "user:f7d7f4e9-78af-5ebf-8b33-dd7ba8b56af7",
+      "Name": "Joshua Kaminsky",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:0486fe0d-82e5-5f7b-9587-9e5e9c0e63a2",
+      "Name": "Kathryn Kaminsky",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q95627012",
+      "Name": "Lindsay T Keegan",
+      "Description": "researcher",
+      "orcid": "0000-0002-8526-3007"
+     },
+     {
+      "ID": "user:cceb0141-a641-55a6-a301-32b03fd834ed",
+      "Name": "Stephen A. Lauer",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:fee9cec4-141f-5cb0-986b-11e9b05f553c",
+      "Name": "Joseph C. Lemaitre",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q118571",
+      "Name": "Justin Lessler",
+      "Description": "researcher, Johns Hopkins University Bloomberg School of Public Health",
+      "orcid": "0000-0002-9741-8109",
+      "zbmath": "lessler.justin"
+     },
+     {
+      "ID": "user:d5d23f80-3475-573a-b6ac-abb69618c950",
+      "Name": "Hannah R. Meredith",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:c6eb3d16-b46b-53de-afda-589267d4b73c",
+      "Name": "Javier Perez-Saez",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:a26ed34d-7498-5d04-8b6b-7cde90e7bed6",
+      "Name": "Sam Shah",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:33e231c5-8f1c-50a5-a71f-4baa134037fb",
+      "Name": "Claire P. Smith",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q95608005",
+      "Name": "Shaun A Truelove",
+      "Description": "researcher",
+      "orcid": "0000-0003-0538-0607"
+     },
+     {
+      "ID": "user:c01b32a7-526b-5d08-9e30-824b7ea171fb",
+      "Name": "Josh Wills",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:69cc60e1-31db-56a1-a395-74817db45d94",
+      "Name": "Maximilian Marshall",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:6d6881b5-1d45-5727-8c6b-125093eb9c9a",
+      "Name": "Lauren Gardner",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:e52d2239-d24a-5573-8f04-09557748f5ec",
+      "Name": "Kristen Nixon",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:49632694-7112-5dc9-bc89-116a7c888162",
+      "Name": "John C. Burant",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9f43777c-40ac-57d7-90e8-ce874c33ffa5",
+      "Name": "Lily Wang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:7e72aeb8-51af-5ca0-8f96-b3f065dc3e84",
+      "Name": "Lei Gao",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:cdda08d0-b1d1-54f1-945d-c06bc01dd012",
+      "Name": "Zhiling Gu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9f40c9a4-131d-5751-a263-574bed51f155",
+      "Name": "Myungjin Kim",
+      "Description": "scientist",
+      "orcid": "0000-0001-7784-0516"
+     },
+     {
+      "ID": "user:6df8dc81-59bf-5ecd-8bc3-57e6940f4d16",
+      "Name": "Xinyi Li",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:626312d2-fe99-578b-8827-533a6bec6cd2",
+      "Name": "Guannan Wang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:c6295242-4297-58d5-993f-82eaac6e75f3",
+      "Name": "Yueying Wang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:87f7cdf5-9a70-56eb-be9c-932a1461d4f2",
+      "Name": "Shan Yu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5e2e5c60-fbb1-5a4b-8ce0-a1fc41629016",
+      "Name": "Robert C. Reiner",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:63f5d422-d2d3-54e4-89f5-0937b301f7e1",
+      "Name": "Ryan Barber",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:52f7aba5-fd01-56ed-9562-45512e223fdc",
+      "Name": "Emmanuela Gakidou",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q88738",
+      "Name": "Simon Iain Hay",
+      "Description": "Professor of Epidemiology, University of Oxford; 52nd President of the RSTMH",
+      "orcid": "0000-0002-0611-7272"
+     },
+     {
+      "ID": "user:a8e48048-46dd-53b1-bb26-1f34af99cd1d",
+      "Name": "Steve Lim",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:b6a3328f-e11f-5d7d-a88c-a24180a4e30f",
+      "Name": "Chris Murray",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:17d3249c-f8b8-5c84-891e-baa136d1730b",
+      "Name": "David Pigott",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:edbbb25d-7ea7-5986-86ca-d8175626e8cf",
+      "Name": "Heidi L. Gurung",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:3d39ddf5-7dc5-5799-b3b3-7f062629490c",
+      "Name": "Prasith Baccam",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:e6f49f20-bbfe-579f-beac-752f4ba130fc",
+      "Name": "Steven A. Stage",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:c8340210-168f-5b08-8268-f5962027ef79",
+      "Name": "Bradley T. Suchoski",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:d7486ad5-0227-5b98-9314-b7bd754a0238",
+      "Name": "B. Aditya Prakash",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:1e5b035b-7c4c-5f99-a2a5-66d7e9a2dee1",
+      "Name": "Bijaya Adhikari",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:65ff2738-9c05-5897-b29b-735f9550cfda",
+      "Name": "Jiaming Cui",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9d5b636a-60d4-5685-9f05-7ad93339fea1",
+      "Name": "Alexander Rodríguez",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q138633969",
+      "Name": "Anika Tabassum",
+      "Description": "Bangladeshi machine learning researcher"
+     },
+     {
+      "ID": "user:498f0813-ccf0-5b92-b99d-6ad9c62ca294",
+      "Name": "Jiajia Xie",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q69721174",
+      "Name": "Pınar Keskinocak",
+      "Description": "Turkish-American systems engineer",
+      "orcid": "0000-0003-2686-546X"
+     },
+     {
+      "ID": "user:60ffa08a-3982-5068-9e7b-4f2e210cd2b4",
+      "Name": "John Asplund",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:dcb5296f-49de-5c67-b378-242dad00c799",
+      "Name": "Arden Baxter",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q100523205",
+      "Name": "Buse Eylul Oruc",
+      "Description": "Turkish researcher",
+      "orcid": "0000-0003-2431-3864"
+     },
+     {
+      "ID": "user:dd619bdc-af79-5051-8c8a-62255225fee5",
+      "Name": "Nicoleta Serban",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:62649adf-6bcc-5808-92fb-0835efd05b27",
+      "Name": "Sercan O. Arik",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:2583da32-d256-5112-bbc1-ca29925d1640",
+      "Name": "Mike Dusenberry",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:0ee3d42e-b6be-50e7-8fea-907966b4de13",
+      "Name": "Arkady Epshteyn",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:03eb194d-d6bf-53c5-9ad5-c929b12ed39d",
+      "Name": "Elli Kanal",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:88051261-77a1-5ef9-9fee-9cc7fd4206d1",
+      "Name": "Long T. Le",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:739050b1-b7ce-50f8-b276-36375c06c45c",
+      "Name": "Chun-Liang Li",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:401860d4-c53b-57f7-b637-573b0cdf6231",
+      "Name": "Tomas Pfister",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:62301ee2-750a-5388-b062-aca439d8fff0",
+      "Name": "Dario Sava",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f35dac85-e6b5-5e56-a807-8aab63e313a4",
+      "Name": "Rajarishi Sinha",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:d54a9f72-17fb-5cb3-9492-4d2e540045a8",
+      "Name": "Thomas Tsai",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:fef7b9ad-2a08-5a77-9ab7-3c29c45c89d8",
+      "Name": "Nate Yoder",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:6fc4bf79-80e1-5fac-85f3-454b4f62484a",
+      "Name": "Jinsung Yoon",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:abb5cd04-5fec-5392-8f40-1341f6d9a880",
+      "Name": "Leyou Zhang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:5b733537-4de2-58c1-b0ea-ffbb3b23f94b",
+      "Name": "Sam Abbott",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:2eca423d-57be-5dce-a42e-5ac122764ae0",
+      "Name": "Nikos I. Bosse",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q91884",
+      "Name": "Sebastian Funk",
+      "Description": "researcher",
+      "orcid": "0000-0002-2842-3406",
+      "zbmath": "funk.sebastian"
+     },
+     {
+      "ID": "user:2011d653-0a5c-5641-abe7-d80481aba31c",
+      "Name": "Joel Hellewell",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q158479",
+      "Name": "Sophie Meakin",
+      "Description": "researcher",
+      "orcid": "0000-0002-6385-2652"
+     },
+     {
+      "ID": "mardi:Q158470",
+      "Name": "Katharine Sherratt",
+      "Description": "scientist (ORCID iD 0000-0003-2049-3423)",
+      "orcid": "0000-0003-2049-3423"
+     },
+     {
+      "ID": "wikidata:Q59485033",
+      "Name": "Mingyuan Zhou",
+      "Description": "computer scientist",
+      "orcid": "0000-0002-4253-2780"
+     },
+     {
+      "ID": "user:4068cd07-5feb-5a56-9092-6854caa4bcdd",
+      "Name": "Rahi Kalantari",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q46047182",
+      "Name": "Teresa K. Yamana",
+      "Description": "researcher",
+      "orcid": "0000-0001-8349-3151"
+     },
+     {
+      "ID": "wikidata:Q51784924",
+      "Name": "Sen Pei",
+      "Description": "researcher (ORCID 0000-0002-7072-2995)",
+      "orcid": "0000-0002-7072-2995"
+     },
+     {
+      "ID": "wikidata:Q87278412",
+      "Name": "Jeffrey Shaman",
+      "Description": "climate scientist",
+      "orcid": "0000-0002-7216-7809"
+     },
+     {
+      "ID": "wikidata:Q99237465",
+      "Name": "Michael Lingzhi Li",
+      "Description": "researcher",
+      "orcid": "0000-0002-2456-4834"
+     },
+     {
+      "ID": "mardi:Q689116",
+      "Name": "Dimitris Bertsimas",
+      "Description": "scientist (ORCID iD 0000-0002-1985-1003)",
+      "orcid": "0000-0002-1985-1003",
+      "zbmath": "bertsimas.dimitris-j"
+     },
+     {
+      "ID": "wikidata:Q120702953",
+      "Name": "Omar Skali Lami",
+      "Description": "researcher (ORCID 0000-0002-8208-3035)",
+      "orcid": "0000-0002-8208-3035"
+     },
+     {
+      "ID": "user:a7eeca01-177d-5a5c-a044-de954f95f9d3",
+      "Name": "Saksham Soni",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q120716349",
+      "Name": "Hamza Tazi Bouardi",
+      "Description": "researcher (ORCID 0000-0002-7871-325X)",
+      "orcid": "0000-0002-7871-325X"
+     },
+     {
+      "ID": "user:d1fd609a-b66c-554a-bfc2-f5b191573090",
+      "Name": "Turgay Ayer",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f92a68d8-cc19-5e89-b296-99d7491e7477",
+      "Name": "Madeline Adee",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:79fcf090-43a9-5a1d-91ce-d22f6a2ebda2",
+      "Name": "Jagpreet Chhatwal",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:9bb662c0-5c30-56fb-b8c3-bf789723736e",
+      "Name": "Ozden O. Dalgic",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:0f1683d3-5bc3-5934-8f85-095207da5336",
+      "Name": "Mary A. Ladd",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:08cc4f8d-ec0d-58be-9221-375ab55921dc",
+      "Name": "Benjamin P. Linas",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:361bf0f0-9b79-5d65-85bf-06d0b53b0fa1",
+      "Name": "Peter Mueller",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:ac944d8e-19ab-5816-be07-cf1d5c9eb005",
+      "Name": "Jade Xiao",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q89005014",
+      "Name": "Yuanjia Wang",
+      "Description": "Chinese-American biostatistician",
+      "orcid": "0000-0002-1510-3315"
+     },
+     {
+      "ID": "user:fe83da08-d11c-5341-b399-3d8680b3b298",
+      "Name": "Qinxia Wang",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:33b70d40-6b3a-5c20-9420-742c9ac7d3fc",
+      "Name": "Shanghong Xie",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:a1ff7c83-c556-5ad1-a194-e2c472bd1e7c",
+      "Name": "Donglin Zeng",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:c324e7b8-bd73-5016-99f1-8f4c9b3e6b1b",
+      "Name": "Alden Green",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q102402279",
+      "Name": "Jacob Bien",
+      "Description": "Ph.D. Stanford University 2012",
+      "orcid": "0009-0006-7332-1325"
+     },
+     {
+      "ID": "user:13ad6100-f808-510e-948d-f298c3d6105f",
+      "Name": "Logan Brooks",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:636f8ae2-49c4-524d-94b8-18c58a431252",
+      "Name": "Addison J. Hu",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:b4c886d3-9e65-55a0-9ea8-d860b88a9bd9",
+      "Name": "Maria Jahja",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f25ba851-3f9b-5916-9fdd-48676b6d794d",
+      "Name": "Daniel McDonald",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q104110879",
+      "Name": "Balasubramanian Narasimhan",
+      "Description": "researcher, Stanford University Statistics",
+      "orcid": "0000-0001-5852-7639"
+     },
+     {
+      "ID": "mardi:Q6706609",
+      "Name": "Collin A. Politsch",
+      "Description": "scientist (ORCID iD 0000-0003-3727-9167)",
+      "orcid": "0000-0003-3727-9167"
+     },
+     {
+      "ID": "wikidata:Q138719447",
+      "Name": "Samyak Rajanala",
+      "Description": "Statistician; Phd Stanford 2023",
+      "orcid": "0000-0002-5791-3789"
+     },
+     {
+      "ID": "user:beefe484-9b51-52d7-82a3-de270922d2eb",
+      "Name": "Aaron Rumack",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q96164823",
+      "Name": "Noah Simon",
+      "Description": "statistician",
+      "orcid": "0000-0002-8985-2474"
+     },
+     {
+      "ID": "mardi:Q282441",
+      "Name": "Ryan J. Tibshirani",
+      "Description": "researcher",
+      "orcid": "0000-0002-2158-8304",
+      "zbmath": "tibshirani.ryan-j"
+     },
+     {
+      "ID": "mardi:Q202873",
+      "Name": "Robert Tibshirani",
+      "Description": "Canadian statistician",
+      "orcid": "0000-0003-0553-5090",
+      "zbmath": "tibshirani.robert-j"
+     },
+     {
+      "ID": "mardi:Q1624824",
+      "Name": "Valérie Ventura",
+      "Description": "scientist (zbMath ID ventura.valerie)",
+      "zbmath": "ventura.valerie"
+     },
+     {
+      "ID": "mardi:Q923539",
+      "Name": "Larry Wasserman",
+      "Description": "Canadian-American statistician",
+      "zbmath": "wasserman.larry-alan"
+     },
+     {
+      "ID": "user:307cc627-cff6-5d5c-89fe-bf99baee37c8",
+      "Name": "Eamon B. O’Dea",
+      "Description": "scientist"
+     },
+     {
+      "ID": "mardi:Q7378053",
+      "Name": "John M. Drake",
+      "Description": "scientist (ORCID iD 0000-0003-4646-1235)",
+      "orcid": "0000-0003-4646-1235"
+     },
+     {
+      "ID": "user:22d0770c-a0c3-5b02-b6c1-a52bd717983d",
+      "Name": "Robert Pagano",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:f3d1e766-44ef-56a1-bdba-49a3b9cd1f24",
+      "Name": "Quoc T. Tran",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:e0d03f29-c800-5d36-ba8a-5e3a6d98611d",
+      "Name": "Lam Si Tung Ho",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:71fad43d-e868-59a7-ac27-014bc4969a9d",
+      "Name": "Huong Huynh",
+      "Description": "scientist"
+     },
+     {
+      "ID": "user:69a3aa55-d89c-5b53-9ce2-fc3c1e3bbab6",
+      "Name": "Jo W. Walker",
+      "Description": "scientist"
+     },
+     {
+      "ID": "wikidata:Q56774942",
+      "Name": "Rachel B. Slayton",
+      "Description": "researcher",
+      "orcid": "0000-0003-4699-8040"
+     },
+     {
+      "ID": "mardi:Q5978589",
+      "Name": "Michael A. Johansson",
+      "Description": "scientist (ORCID iD 0000-0002-5090-7722)",
+      "orcid": "0000-0002-5090-7722"
+     },
+     {
+      "ID": "wikidata:Q56461518",
+      "Name": "Matthew Biggerstaff",
+      "Description": "researcher",
+      "orcid": "0000-0001-5108-8311"
+     },
+     {
+      "ID": "mardi:Q117629",
+      "Name": "Nicholas G. Reich",
+      "Description": "scientist (ORCID iD 0000-0003-3503-9899)",
+      "orcid": "0000-0003-3503-9899",
+      "zbmath": "reich.nicholas-g"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q28271313",
+   "section": "Publication",
+   "answers": {
+    "Name": "Two-sided confidence intervals for the single proportion: comparison of seven methods",
+    "Description": "scientific article published on April 30, 1998",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1002/(SICI)1097-0258(19980430)17:8<857::AID-SIM777>3.0.CO;2-E"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "1998-04-30T00:00:00Z",
+    "Volume": "17",
+    "Issue": "8",
+    "Page": "857-72",
+    "Title": "Two-sided confidence intervals for the single proportion: comparison of seven methods",
+    "language": [
+     {
+      "ID": "mardi:Q56366",
+      "Name": "English",
+      "Description": "West Germanic language"
+     }
+    ],
+    "journal": [
+     {
+      "ID": "mardi:Q57552",
+      "Name": "Statistics in Medicine",
+      "Description": "scientific journal",
+      "issn": "0277-6715"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:7f69716a-9c05-512d-b87f-9663e1b19059",
+      "Name": "R. G. Newcombe",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "documents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q141497442",
+   "section": "Publication",
+   "answers": {
+    "Name": "AI cracked the Navier–Stokes challenge. What does that mean for physics?",
+    "Description": "No Description Provided!",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.1038/D41586-026-02922-6"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-09-18T00:00:00Z",
+    "Title": "AI cracked the Navier–Stokes challenge. What does that mean for physics?",
+    "journal": [
+     {
+      "ID": "wikidata:Q180445",
+      "Name": "Nature",
+      "Description": "British scientific journal since 1869",
+      "issn": "0028-0836"
+     }
+    ],
+    "author": [
+     {
+      "ID": "user:c4d1d7e9-8384-58bd-a37a-a02db638a097",
+      "Name": "Nicola Jones",
+      "Description": "scientist"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "studies",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wikidata:Q142148495",
+   "section": "Publication",
+   "answers": {
+    "Name": "The Success Equation: A Unified Mathematical Model for Success across Life Domains does Success. Have a Formula?",
+    "Description": "scientific article preprint (doi: 10.2139/ssrn.5921182)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.2139/ssrn.5921182"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2025-00-00T00:00:00Z",
+    "Title": "The Success Equation: A Unified Mathematical Model for Success across Life Domains does Success. Have a Formula?",
+    "author": [
+     {
+      "ID": "wikidata:Q142116181",
+      "Name": "Timothy Suraj",
+      "Description": "physician and independent researcher in explainable AI for medicine",
+      "orcid": "0009-0006-1007-7222"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "uses",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675171",
+        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mardi:Q6821531",
+   "section": "Publication",
+   "answers": {
+    "Name": "The entropy formula for the Ricci flow and its geometric applications",
+    "Description": "scientific article",
+    "Entrytype": "publication"
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "surveys",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q6675167",
+        "text": "susceptible infectious model (continuous-time model for the spreading of infectious diseases considering susceptible and infectious individuals) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "user:f472fc49-df9c-5e13-a227-38a7a7fd87b5",
+   "section": "Publication",
+   "answers": {
+    "Name": "MTGeophysics.jl: A software repository for magnetotelluric research and applications",
+    "Description": "scientific article (doi: 10.21105/joss.10921)",
+    "Reference": [
+     {
+      "option": "doi",
+      "text": "10.21105/joss.10921"
+     }
+    ],
+    "Entrytype": "scholarly article",
+    "Date": "2026-11-13T00:00:00Z",
+    "Volume": "11",
+    "Issue": "127",
+    "Page": "10921",
+    "Title": "MTGeophysics.jl: A software repository for magnetotelluric research and applications",
+    "journal": [
+     {
+      "ID": "wikidata:Q50817797",
+      "Name": "Journal of Open Source Software",
+      "Description": "academic journal published by Open Journals, covering computer software",
+      "issn": "2475-9066"
+     }
+    ],
+    "author": [
+     {
+      "ID": "wikidata:Q60696173",
+      "Name": "Pankaj K Mishra",
+      "Description": "researcher",
+      "orcid": "0000-0003-4907-4724"
+     }
+    ]
+   },
+   "blocks": {
+    "publication-to-entity": [
+     {
+      "P2ME": "invents",
+      "ModelEntityRelatant": [
+       {
+        "id": "mardi:Q7283716",
+        "text": "logistic equation (mathematical model for population growth) [mardi]"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
