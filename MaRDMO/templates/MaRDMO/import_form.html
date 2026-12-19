@@ -1,0 +1,23 @@
+{% extends 'core/page.html' %}
+{% load i18n %}
+
+{% block page %}
+<h1>{% blocktrans %}Import from MaRDMO document (JSON){% endblocktrans %}</h1>
+
+<p>
+    {% blocktrans with title=project.title %}The items of the document are written into the project "{{ title }}", whose interview is still empty. Items of the MaRDI Portal and Wikidata without answers are filled in from there, as when they are selected in the interview.{% endblocktrans %}
+</p>
+<p class="text-muted">
+    {% blocktrans %}A JSON file of at most {{ max_size }} MB, written for the catalog of this project.{% endblocktrans %}
+</p>
+
+<form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="step" value="upload" />
+
+    {% include 'core/bootstrap_form_fields.html' %}
+
+    <input type="submit" value="{% translate 'Check document' %}" class="btn btn-primary" />
+    <input type="submit" name="cancel" value="{% translate 'Cancel' %}" class="btn" />
+</form>
+{% endblock %}

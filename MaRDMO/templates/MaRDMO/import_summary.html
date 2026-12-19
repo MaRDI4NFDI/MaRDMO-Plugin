@@ -1,0 +1,51 @@
+{% extends 'core/page.html' %}
+{% load i18n %}
+
+{% block page %}
+<h1>{% blocktrans %}Import from MaRDMO document (JSON){% endblocktrans %}</h1>
+
+<p>
+    {% blocktrans count counter=total with name=file_name title=project.title %}"{{ name }}" can be imported into the project "{{ title }}": {{ counter }} item.{% plural %}"{{ name }}" can be imported into the project "{{ title }}": {{ counter }} items.{% endblocktrans %}
+</p>
+
+{% for hint in hints %}
+<div class="alert alert-warning">{{ hint }}</div>
+{% endfor %}
+
+<table class="table table-bordered table-break-word">
+    <thead>
+        <tr>
+            <th>{% translate 'Section' %}</th>
+            <th>{% translate 'New' %}</th>
+            <th>{% translate 'MaRDI Portal' %}</th>
+            <th>{% translate 'Wikidata' %}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for section, new, portal, wikidata in rows %}
+        <tr>
+            <td>{{ section }}</td>
+            <td>{{ new }}</td>
+            <td>{{ portal }}</td>
+            <td>{{ wikidata }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if new_publications %}
+<p>
+    {% blocktrans count counter=new_publications %}{{ counter }} new publication gets its identifier; its citation is looked up.{% plural %}{{ counter }} new publications get their identifiers; their citations are looked up.{% endblocktrans %}
+</p>
+{% endif %}
+<p class="text-muted">
+    {% translate 'After the import, the preview of the export to the MaRDI Portal shows what is still missing.' %}
+</p>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="step" value="import" />
+    <input type="submit" value="{% translate 'Import' %}" class="btn btn-primary" />
+    <input type="submit" name="cancel" value="{% translate 'Cancel' %}" class="btn" />
+</form>
+{% endblock %}

@@ -61,3 +61,167 @@ def test_only_who_may_export_gets_the_document(project, client, django_user_mode
     Membership.objects.create(project=documentation, user=author, role='author')
     client.force_login(author)
     assert client.get(f'/projects/{documentation.pk}/export/mardmo-document/').status_code == 403
+
+
+# The import (#360): only into an existing project whose interview is empty
+
+from django.core.files.uploadedfile import SimpleUploadedFile  # noqa: E402
+import requests  # noqa: E402
+
+from MaRDMO import documents  # noqa: E402
+from MaRDMO.export.store import _progress_store  # noqa: E402
+from tests.db.conftest import answer, save  # noqa: E402
+
+
+def reference(name):
+    return json.loads((EXCHANGE / f'{name}.json').read_text())
+
+
+def upload(client, project, content, name='document.json'):
+    data = content if isinstance(content, bytes) else json.dumps(content).encode()
+    return client.post(f'/projects/{project.pk}/import/mardmo-document/',
+                       {'step': 'upload', 'uploaded_file': SimpleUploadedFile(name, data, 'application/json')})
+
+
+def page(response):
+    return response.content.decode()
+
+
+@pytest.fixture
+def inline(monkeypatch):
+    '''The import's job runs at once, in the test's thread and transaction.'''
+    monkeypatch.setattr(documents, 'start', lambda function, *args: function(*args))
+
+
+def test_a_document_is_imported_into_an_empty_project(project, owner, client, inline):
+    empty = owner(project('mardmo-model-catalog'))
+    form = client.get(f'/projects/{empty.pk}/import/mardmo-document/')
+    assert form.status_code == 200 and 'enctype="multipart/form-data"' in page(form)
+    summary = upload(client, empty, reference('white_2006'))
+    assert summary.status_code == 200
+    assert '21 items' in page(summary) and '<td>Mathematical Model</td>' in page(summary)
+    started = client.post(f'/projects/{empty.pk}/import/mardmo-document/', {'step': 'import'})
+    assert started.status_code == 302 and started.url.startswith('/services/progress/')
+    job = started.url.split('/')[-2]
+    assert _progress_store[job]['phase'] == 'done'
+    assert _progress_store[job]['redirect'] == f'/projects/{empty.pk}/'
+    assert services.read(empty) == reference('white_2006')
+    # the progress page speaks of the import, and the session's file is gone
+    assert 'Import complete!' in page(client.get(started.url))
+    assert documents.SESSION_KEY not in client.session
+
+
+def test_the_empty_values_of_an_opened_interview_are_cleared(project, owner, client, inline):
+    opened = owner(project('mardmo-model-catalog'))
+    save(opened, answer('model/id', set_index=0), answer('model/name', set_index=0))
+    assert not documents.has_answers(opened)
+    upload(client, opened, reference('white_2006'))
+    client.post(f'/projects/{opened.pk}/import/mardmo-document/', {'step': 'import'})
+    assert services.read(opened) == reference('white_2006')
+
+
+def test_a_project_with_answers_is_refused(project, owner, client):
+    answered = owner(project('mardmo-model-catalog'))
+    save(answered, answer('model/name', 'mine'))
+    response = client.get(f'/projects/{answered.pk}/import/mardmo-document/')
+    assert 'has answers already' in page(response) and 'enctype' not in page(response)
+    assert 'has answers already' in page(upload(client, answered, reference('white_2006')))
+    assert answered.values.count() == 1
+
+
+def test_the_project_list_and_rdmo_s_own_upload_show_the_way_in(project, owner, client):
+    way_in = 'A MaRDMO document is imported into an existing project whose interview is still empty'
+    assert way_in in page(client.get('/projects/import/mardmo-document/'))
+    # RDMO's upload of a file asks every plugin: MaRDMO knows the document and refuses it
+    empty = owner(project('mardmo-model-catalog'))
+    for url in ('/projects/import/', f'/projects/{empty.pk}/import/'):
+        uploaded = SimpleUploadedFile('document.json', json.dumps(reference('white_2006')).encode(), 'application/json')
+        assert client.post(url, {'method': 'upload_file', 'uploaded_file': uploaded}).status_code == 302
+        assert way_in in page(client.get(url))
+    assert not empty.values.exists()
+
+
+@pytest.mark.parametrize('content, message', [
+    (b'not json', 'The file is no JSON document.'),
+    ({'format': 'something/1', 'items': []}, 'The file is no MaRDMO document'),
+    ({'format': 'mardmo-documentation/1', 'catalog': 'mardmo-algorithm-catalog', 'items': []},
+     "catalog is &#x27;mardmo-algorithm-catalog&#x27;, not &#x27;mardmo-model-catalog&#x27;"),
+])
+def test_what_is_no_document_of_the_catalog_stays_on_the_form(project, owner, client, content, message):
+    empty = owner(project('mardmo-model-catalog'))
+    response = upload(client, empty, content)
+    assert message in page(response) and 'enctype="multipart/form-data"' in page(response)
+    assert documents.SESSION_KEY not in client.session
+
+
+def test_a_file_too_large_is_refused(project, owner, client, settings):
+    settings.MARDMO_IMPORT_MAX_SIZE = 100
+    empty = owner(project('mardmo-model-catalog'))
+    assert 'The file is larger than 1 MB.' in page(upload(client, empty, reference('white_2006')))
+
+
+def test_another_questionnaire_series_is_a_hint_of_the_summary(project, owner, client):
+    empty = owner(project('mardmo-model-catalog'))
+    document = {**reference('white_2006'), 'questionnaire': '1.0'}
+    assert 'alert-warning' in page(upload(client, empty, document))
+
+
+def test_cancel_forgets_the_document(project, owner, client):
+    empty = owner(project('mardmo-model-catalog'))
+    upload(client, empty, reference('white_2006'))
+    stored = client.session[documents.SESSION_KEY]['file']
+    response = client.post(f'/projects/{empty.pk}/import/mardmo-document/', {'cancel': 'Cancel', 'step': 'import'})
+    assert response.status_code == 302 and response.url == f'/projects/{empty.pk}/'
+    assert documents.SESSION_KEY not in client.session and not Path(stored).exists()
+    assert 'could not be found any more' in page(
+        client.post(f'/projects/{empty.pk}/import/mardmo-document/', {'step': 'import'}))
+
+
+def test_only_who_may_import_gets_the_form(project, client, django_user_model):
+    empty = project('mardmo-model-catalog')
+    author = django_user_model.objects.create_user('author', password='author')
+    Membership.objects.create(project=empty, user=author, role='author')
+    client.force_login(author)
+    assert client.get(f'/projects/{empty.pk}/import/mardmo-document/').status_code == 403
+
+
+def test_items_the_portal_does_not_answer_are_tried_again_and_named(project, owner, client, inline, monkeypatch):
+    monkeypatch.setattr(services, 'FILL_WAITS', (0, 0))
+    calls = []
+
+    def unreachable(value):
+        calls.append(value.external_id)
+        raise requests.ConnectionError('portal down')
+    monkeypatch.setitem(services.HANDLER_MAP, 'mardmo-model-catalog',
+                        dict.fromkeys(services.HANDLER_MAP['mardmo-model-catalog'], unreachable))
+    empty = owner(project('mardmo-model-catalog'))
+    document = {'format': 'mardmo-documentation/1', 'catalog': 'mardmo-model-catalog',
+                'items': [{'id': 'mardi:Q5', 'section': 'Quantity'}]}
+    upload(client, empty, document)
+    started = client.post(f'/projects/{empty.pk}/import/mardmo-document/', {'step': 'import'})
+    job = started.url.split('/')[-2]
+    assert calls == ['mardi:Q5'] * 3                                  # the first attempt and two more
+    assert _progress_store[job]['redirect'] == f'/services/import/{job}/'
+    result = client.get(f'/services/import/{job}/')
+    assert result.status_code == 200 and '<td>Quantity</td>' in page(result)
+    assert f'href="/projects/{empty.pk}/"' in page(result)
+    assert empty.values.filter(external_id='mardi:Q5').exists()       # the item stays, with its ID
+
+
+def test_answers_typed_after_the_summary_stop_the_import(project, owner, client, inline):
+    empty = owner(project('mardmo-model-catalog'))
+    upload(client, empty, reference('white_2006'))
+    save(empty, answer('model/name', 'typed meanwhile'))             # answered between summary and import
+    started = client.post(f'/projects/{empty.pk}/import/mardmo-document/', {'step': 'import'})
+    assert 'has answers already' in page(started)
+    assert list(empty.values.values_list('text', flat=True)) == ['typed meanwhile']
+
+
+def test_the_job_writes_nothing_of_a_document_that_cannot_be_written(project):
+    empty = project('mardmo-model-catalog')
+    documents.run_import('job', empty.pk, {'format': 'mardmo-documentation/1', 'catalog': 'mardmo-model-catalog',
+                                           'items': [{'id': 'user:x', 'section': 'No such section'}]})
+    job = _progress_store['job']
+    assert (job['phase'], job['done']) == ('error', True)
+    assert job['error'].startswith('Nothing was imported: ') and 'No such section' in job['error']
+    assert not empty.values.exists()

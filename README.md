@@ -75,6 +75,12 @@ PROJECT_EXPORTS += [
         ('mardmo-document', _('MaRDMO document (JSON)'), 'MaRDMO.documents.DocumentExport'),
         ]
 
+# Import of a MaRDMO document (JSON) into an empty project ("Import values")
+PROJECT_IMPORTS += [
+        ('mardmo-document', _('MaRDMO document (JSON)'), 'MaRDMO.documents.DocumentImport'),
+        ]
+PROJECT_IMPORTS_LIST += ['mardmo-document']
+
 # All option set providers of MaRDMO (the questionnaire's option sets name them by key)
 OPTIONSET_PROVIDERS += MARDMO_OPTIONSET_PROVIDERS
 
@@ -93,7 +99,7 @@ path('services/', include("MaRDMO.urls")),
 
 MaRDMO has no database tables of its own, so it needs no `migrate`. `python manage.py check` reports what is missing (MaRDMO.W001–W003). When updating, follow the notes of the [release](https://github.com/MaRDI4NFDI/MaRDMO-Plugin/releases).
 
-Thereby, the MaRDMO Plugin is installed and "Export to MaRDI Portal", "Query MaRDI Portal" and "MaRDMO document (JSON)" are added to the export menu of the project view.
+Thereby, the MaRDMO Plugin is installed: "Export to MaRDI Portal", "Query MaRDI Portal" and "MaRDMO document (JSON)" are added to the export menu of the project view, and "MaRDMO document (JSON)" to its "Import values".
 <!-- --8<-- [end:install] -->
 
 ## MaRDI Portal and Wikidata Connections

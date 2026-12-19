@@ -6,6 +6,19 @@
 <div id="progress-root"
      data-job-id="{{ job_id }}"
      data-progress-url="{% url 'get_progress' job_id=job_id %}"
+{% if kind == 'import' %}
+     data-text-failed="{% translate 'Import failed' %}"
+     data-text-incomplete="{% translate 'Import incomplete' %}"
+     data-text-unknown="{% translate 'Unknown error' %}"
+     data-text-showing="{% translate 'Showing the project' %}"
+     data-text-items="{% translate 'Write the answers' %}"
+     data-text-statements="{% translate 'Fill in items from the MaRDI Portal and Wikidata' %}"
+     data-text-complete="{% translate 'Import complete!' %}"
+     data-text-redirecting="{% translate 'Redirecting' %}"
+     data-text-no-progress="{% translate 'Could not retrieve the progress of the import.' %}"
+     data-text-lost="{% translate 'Import status unknown' %}"
+     data-text-lost-message="{% translate 'MaRDMO no longer knows how this import went, e.g. because the server was restarted. Open the project to see what it holds.' %}"
+{% else %}
      data-text-failed="{% translate 'Upload failed' %}"
      data-text-incomplete="{% translate 'Upload incomplete' %}"
      data-text-unknown="{% translate 'Unknown error' %}"
@@ -16,7 +29,8 @@
      data-text-redirecting="{% translate 'Redirecting' %}"
      data-text-no-progress="{% translate 'Could not retrieve the upload progress.' %}"
      data-text-lost="{% translate 'Upload status unknown' %}"
-     data-text-lost-message="{% translate 'MaRDMO no longer knows how this upload went, e.g. because the server was restarted. Check your items on the MaRDI Portal and the preview before you export again.' %}">
+     data-text-lost-message="{% translate 'MaRDMO no longer knows how this upload went, e.g. because the server was restarted. Check your items on the MaRDI Portal and the preview before you export again.' %}"
+{% endif %}>
     <div align="center">
         <br><br><br><br><br><br><br>
 

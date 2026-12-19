@@ -95,17 +95,20 @@ def show_progress(request, job_id):
         job_id:  Unique job identifier string passed to the template.
 
     Returns:
-        Rendered ``MaRDMO/progress.html`` response with context ``job_id`` and
+        Rendered ``MaRDMO/progress.html`` response with context ``job_id``,
         ``mardmo_version`` (appended to the script URL so browsers load the
-        current script after an update).
+        current script after an update) and ``kind`` (``export``, or
+        ``import`` for a document's import, :mod:`MaRDMO.documents`), which
+        chooses the texts.
     """
     if not _job_belongs_to_session(request, job_id):
         raise Http404()
 
+    job = _progress_store.get(job_id, None) or {}
     return render(
         request,
         "MaRDMO/progress.html",
-        {"job_id": job_id, "mardmo_version": VERSION},
+        {"job_id": job_id, "mardmo_version": VERSION, "kind": job.get("kind", "export")},
     )
 
 

@@ -9,10 +9,15 @@
   baseline is missing (the questionnaire of this MaRDMO version is not
   imported).  MaRDMO then does not record what it loads from the MaRDI
   Portal (#241, :mod:`MaRDMO.project.baseline`).
+- ``MaRDMO.W004`` (:func:`check_document_import`): the import of a MaRDMO
+  document is in ``PROJECT_IMPORTS`` but not in ``PROJECT_IMPORTS_LIST``.
+  RDMO then offers it nowhere, and its own upload refuses such a document
+  (#360, :mod:`MaRDMO.documents`).
 
 Without a database (e.g. a check while an image is built) they say nothing.
 (``MaRDMO.W001``, the interview's scripts, is in :mod:`MaRDMO.middleware`.)
 '''
+from django.conf import settings
 from django.core.checks import Warning as CheckWarning
 from django.db import DEFAULT_DB_ALIAS, DatabaseError, connections
 
@@ -53,4 +58,21 @@ def check_baseline_attribute(app_configs=None, **kwargs):
         'the export cannot tell the rows the user added to a portal item from those MaRDMO loaded.',
         hint='Import the questionnaire of this MaRDMO version (its attributes.xml or the whole catalog).',
         id='MaRDMO.W003',
+    )]
+
+
+IMPORT_CLASS = 'MaRDMO.documents.DocumentImport'
+
+
+def check_document_import(app_configs=None, **kwargs):
+    '''Warn when the import of a MaRDMO document is registered but RDMO does not list it.'''
+    keys = [key for key, _label, path in getattr(settings, 'PROJECT_IMPORTS', []) if path == IMPORT_CLASS]
+    unlisted = [key for key in keys if key not in getattr(settings, 'PROJECT_IMPORTS_LIST', [])]
+    if not unlisted:
+        return []
+    return [CheckWarning(
+        f'The import of a MaRDMO document ({IMPORT_CLASS}) is in PROJECT_IMPORTS but not in PROJECT_IMPORTS_LIST: '
+        'RDMO offers it nowhere, and its upload of a file refuses MaRDMO documents.',
+        hint=f'Add PROJECT_IMPORTS_LIST += {unlisted!r} to the settings (README).',
+        id='MaRDMO.W004',
     )]
