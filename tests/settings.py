@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 
 from rdmo.core.settings import *  # noqa: F401,F403  (RDMO's defaults)
-from rdmo.core.settings import INSTALLED_APPS, MIDDLEWARE, PROJECT_EXPORTS, _
+from rdmo.core.settings import INSTALLED_APPS, MIDDLEWARE, PROJECT_EXPORTS, PROJECT_IMPORTS, _
 
 BASE_DIR = Path(__file__).parent
 MEDIA_ROOT = BASE_DIR / 'media_root'
@@ -91,3 +91,8 @@ PROJECT_EXPORTS = PROJECT_EXPORTS + [
     ('wikibase-search', _('Query MaRDI Portal'), 'MaRDMO.main.MaRDMOQueryProvider'),
     ('mardmo-document', _('MaRDMO document (JSON)'), 'MaRDMO.documents.DocumentExport'),
 ]
+
+PROJECT_IMPORTS = PROJECT_IMPORTS + [
+    ('mardmo-document', _('MaRDMO document (JSON)'), 'MaRDMO.documents.DocumentImport'),
+]
+PROJECT_IMPORTS_LIST = ['mardmo-document']

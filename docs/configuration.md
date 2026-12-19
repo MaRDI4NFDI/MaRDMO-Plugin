@@ -3,7 +3,7 @@
 The [installation](index.md#installation) covers what every instance needs.
 This page explains the parts an operator may want to know more about or
 change.  After every change, `python manage.py check` reports what is
-missing (`MaRDMO.W001` to `MaRDMO.W003`, see below).
+missing (`MaRDMO.W001` to `MaRDMO.W004`, see below).
 
 ## Interview scripts: middleware or template tag
 
@@ -54,6 +54,16 @@ project deletes it.  Details: [Curating Portal Items](concepts/curation.md).
 - MaRDMO 0.8.0 had two tables of its own; while they are still in the
   database, `python manage.py check` warns (`MaRDMO.W002`) and says how to
   remove them.
+
+## Import of MaRDMO documents
+
+The import of a MaRDMO document (JSON) is a listed import of RDMO: besides
+`PROJECT_IMPORTS`, its key must be in `PROJECT_IMPORTS_LIST` (both lines are
+in the [installation](index.md#installation)).  RDMO then offers it in the
+project's sidebar under "Import values".  Without the second line RDMO offers
+it nowhere, and `python manage.py check` warns (`MaRDMO.W004`).  A file may
+have at most 5 MB; `MARDMO_IMPORT_MAX_SIZE` (in bytes) changes the limit.
+How the import works: [Exchange Format](concepts/exchange-format.md#import).
 
 ## Another Wikibase
 

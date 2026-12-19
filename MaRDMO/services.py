@@ -20,7 +20,10 @@ Catalogs are named as in a document: ``mardmo-model-catalog``,
 project of the catalog, which is deleted when they return: they run what
 the interview and the preview run, without a project of the user's.
 '''
+import time
 from contextlib import contextmanager
+
+import requests
 
 from django.contrib.sites.models import Site
 from rdmo.options.models import OptionSet
@@ -55,6 +58,9 @@ SCRATCH_TITLE = 'MaRDMO service (temporary)'
 '''The title of the temporary projects of :func:`item`, :func:`publication` and :func:`check`.'''
 
 PUBLICATION = 'Publication'
+
+FILL_WAITS = (5, 15)
+'''Seconds to wait before each new attempt of a fill-in that the MaRDI Portal or Wikidata did not answer.'''
 
 
 def _catalog(name):
@@ -153,29 +159,51 @@ def search(catalog, section, text, project=None):
 
 # Items
 
-def _fill(project, document):
+def _attempts(work, failed, entry):
+    '''Run *work*; a request to a source that fails is tried again after each wait of :data:`FILL_WAITS`.
+
+    With the list *failed*, *entry* is added to it when the last attempt
+    fails too, and the write goes on; without it, the error is raised.
+    '''
+    for wait in (*FILL_WAITS, None):
+        try:
+            return work()
+        except requests.RequestException:
+            if wait is None:
+                if failed is None:
+                    raise
+                failed.append(entry)
+                return None
+            time.sleep(wait)
+
+
+def _fill(project, document, progress=None, failed=None):
     '''Fill in the items of the MaRDI Portal and Wikidata of *document* (written into *project*) without answers.
 
     As the interview does when such an item is selected: its handler
     (``router.HANDLER_MAP``) writes its answers and adds the pages of its
-    related items.
+    related items.  *progress* and *failed* as in :func:`write`.
     '''
     handlers = HANDLER_MAP.get(catalog_of(project).name, {})
     sections = layout(project.catalog)
-    for entry in document.get('items', []):
-        identifier = entry.get(ID)
-        if not is_portal_item(identifier) or entry.get(ANSWERS) or entry.get(BLOCKS):
-            continue
+    bare = [entry for entry in document.get('items', [])
+            if is_portal_item(entry.get(ID)) and not entry.get(ANSWERS) and not entry.get(BLOCKS)]
+    for done, entry in enumerate(bare, 1):
+        identifier = entry[ID]
         uri = sections[entry[SECTION]].id_field.uri
         handler = handlers.get(uri)
         value = project.values.filter(snapshot=None, attribute__uri=uri, set_prefix='',
                                       external_id=identifier).first()
         if handler and value:
-            with batched_writes(), recording():
-                handler(value)
+            def fill_in(handler=handler, value=value):
+                with batched_writes(), recording():
+                    handler(value)
+            _attempts(fill_in, failed, {ID: identifier, SECTION: entry[SECTION], 'text': value.text})
+        if progress is not None:
+            progress(done, len(bare))
 
 
-def _publications(project, document, fill):
+def _publications(project, document, fill, failed=None):
     '''Give the new publications of *document* (written into *project*) their identifiers; with *fill* their citation.
 
     A publication of the document with the ID ``new:<scheme>:…`` (as
@@ -196,10 +224,11 @@ def _publications(project, document, fill):
             if not answers.get('Reference'):
                 write_identifiers(project, page, typed_identifiers(*typed))
             if fill and not answers:
-                look_up_citation(project.pk, page, typed)
+                _attempts(lambda page=page, typed=typed: look_up_citation(project.pk, page, typed), failed,
+                          {ID: entry.get(ID), SECTION: PUBLICATION, 'text': entry.get(ID).split(':', 1)[1]})
 
 
-def write(project, document, fill=True):
+def write(project, document, fill=True, progress=None, failed=None):
     '''Write *document* into *project*, an empty project of its catalog, as the interview would have it.
 
     :func:`~MaRDMO.exchange.document.write_document`; a new publication
@@ -207,18 +236,26 @@ def write(project, document, fill=True):
     the MaRDI Portal or Wikidata without answers is filled in from there, as
     when it is selected in the interview (its answers, the pages of its
     related items), and every new publication without answers gets its
-    citation (:func:`_publications`).
+    citation (:func:`_publications`).  A request to a source that fails is
+    tried again after each wait of :data:`FILL_WAITS`.
+
+    Args:
+        progress: A function ``progress(done, total)``, called after each
+            item of the fill-in.
+        failed:   A list: an item whose fill-in fails also in its last
+            attempt is added to it (``{'id', 'section', 'text'}``) and the
+            write goes on.  Without it, the error is raised.
 
     Returns:
         ``{ID in the document: ID in the project}`` of the items whose ID changed.
 
     Raises:
-        DocumentError: If the document cannot be written.
+        DocumentError: If the document cannot be written (then nothing is written).
     '''
     renamed = write_document(project, document)
-    _publications(project, document, fill)
+    _publications(project, document, fill, failed)
     if fill:
-        _fill(project, document)
+        _fill(project, document, progress, failed)
     return renamed
 
 

@@ -9,9 +9,11 @@ relative to the prefix under which the instance includes ``MaRDMO.urls`` in its
 - ``success/<job_id>/``         — ``show_success``: render the export result page
 - ``reuse/<project_id>/``       — ``reuse_portal_item``: the preview's "Use this item" (#141)
 - ``tex-check/``                 — ``check_tex``: the portal's verdict on a formula typed into the interview (#190)
+- ``import/<job_id>/``          — ``show_import_result``: the items an import could not fill in (#360)
 '''
 
 from django.urls import path
+from .documents import show_import_result
 from .views import check_tex, get_progress, reuse_portal_item, show_progress, show_success
 
 urlpatterns = [
@@ -20,4 +22,5 @@ urlpatterns = [
     path("success/<str:job_id>/", show_success, name="show_success"),
     path("reuse/<int:project_id>/", reuse_portal_item, name="reuse_portal_item"),
     path("tex-check/", check_tex, name="tex_check"),
+    path("import/<str:job_id>/", show_import_result, name="show_import_result"),
 ]

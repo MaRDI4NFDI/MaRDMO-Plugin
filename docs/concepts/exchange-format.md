@@ -112,6 +112,11 @@ document is written and get their names then (`F1`, `QQK12`).
   answers gets the citation of the most trusted source that knows it, looked
   up while `write` runs (the interview looks it up in the background). Its
   relations stay as they are.
+- `write(..., progress=…, failed=[])` reports the fill-in item by item and
+  goes on when an item cannot be filled in: a request to the portal or
+  Wikidata that fails is tried three times, then the item is added to
+  `failed` (ID, section, text) and keeps only its ID. Without `failed`, the
+  error stops `write`.
 
 ## Download
 
@@ -121,6 +126,33 @@ the export menu of the project page. It is what `services.read` returns,
 named after the project. The instance enables it with the line
 `('mardmo-document', _('MaRDMO document (JSON)'), 'MaRDMO.documents.DocumentExport')`
 in `PROJECT_EXPORTS` (README). Projects of other catalogs get an error page.
+
+## Import
+
+A document is imported into a project whose interview is still empty,
+because the catalog decides what is documented:
+
+1. Create a project of the document's catalog and open it.
+2. Choose **Import values** → **MaRDMO document (JSON)** in the sidebar
+   (owners and managers of the project) and upload the file.
+3. The file is checked: at most 5 MB, JSON, a MaRDMO document whose format
+   version this MaRDMO reads, of the project's catalog (`check_document`).
+   A summary shows how many items of each section are new, from the MaRDI
+   Portal or from Wikidata, and the new publications. It says when the
+   document was written with another questionnaire version.
+4. **Import** writes the document with `services.write` in the background;
+   the progress page is the one of the export. Items of the portal and
+   Wikidata are filled in as the interview fills them in. An item that cannot
+   be filled in (the portal does not answer three times) keeps its ID, and
+   a page after the import names it: selecting it again in the interview
+   fills it in.
+
+A project with answers is refused (a value without text, option or file, as
+RDMO makes when a page is opened, does not count, and is removed). Creating
+a project from a document (the import of the project list) and RDMO's upload
+of a file say how to import it instead. The instance enables the import with
+the lines `PROJECT_IMPORTS` and `PROJECT_IMPORTS_LIST` of the README
+([Configuration](../configuration.md#import-of-mardmo-documents)).
 
 ## Services
 

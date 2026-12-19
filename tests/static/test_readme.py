@@ -66,6 +66,13 @@ def test_the_export_providers_are_listed():
     assert {key for key, _ in classes(section('install'))} >= {'wikibase', 'wikibase-search', 'mardmo-document'}
 
 
+def test_the_import_is_listed():
+    '''RDMO offers the import of a MaRDMO document only when it is in PROJECT_IMPORTS_LIST (MaRDMO.W004).'''
+    install = section('install')
+    assert "'MaRDMO.documents.DocumentImport'" in install
+    assert "PROJECT_IMPORTS_LIST += ['mardmo-document']" in install
+
+
 def test_option_set_providers_come_from_mardmo():
     install = section('install')
     assert 'from MaRDMO.optionsets import OPTIONSET_PROVIDERS as MARDMO_OPTIONSET_PROVIDERS' in install

@@ -256,6 +256,20 @@ def test_the_check_warns_without_the_attribute(db):
     assert warning.id == 'MaRDMO.W003' and ATTRIBUTE in warning.msg
 
 
+def test_the_check_warns_when_the_import_is_not_listed(settings):
+    from MaRDMO.checks import check_document_import
+    entry = ('mardmo-document', 'MaRDMO document (JSON)', 'MaRDMO.documents.DocumentImport')
+    settings.PROJECT_IMPORTS = [entry]
+    settings.PROJECT_IMPORTS_LIST = ['mardmo-document']
+    assert check_document_import() == []
+    settings.PROJECT_IMPORTS_LIST = []
+    [warning] = check_document_import()
+    assert warning.id == 'MaRDMO.W004' and "['mardmo-document']" in warning.hint
+    # Without the import nothing is missing
+    settings.PROJECT_IMPORTS = []
+    assert check_document_import() == []
+
+
 def test_the_check_warns_while_the_tables_of_0_8_0_are_there(db):
     from MaRDMO.checks import check_old_tables
     assert check_old_tables() == []

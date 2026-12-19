@@ -1,0 +1,33 @@
+{% extends 'core/page.html' %}
+{% load i18n %}
+
+{% block page %}
+<h1>{% translate 'Import complete' %}</h1>
+
+<p>
+    {% blocktrans with title=project.title %}The document was imported into the project "{{ title }}". These items could not be filled in, because the MaRDI Portal or Wikidata did not answer:{% endblocktrans %}
+</p>
+
+<table class="table table-bordered table-break-word">
+    <thead>
+        <tr>
+            <th>{% translate 'Section' %}</th>
+            <th>{% translate 'Item' %}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in unfilled %}
+        <tr>
+            <td>{{ item.section }}</td>
+            <td>{{ item.text|default:item.id }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p>
+    {% translate 'Their IDs are in the project. To fill them in, select them again in the interview.' %}
+</p>
+
+<a class="btn btn-primary" href="{% url 'project' project.id %}">{% translate 'Go to the project' %}</a>
+{% endblock %}
