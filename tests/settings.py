@@ -89,4 +89,5 @@ OPTIONSET_PROVIDERS = MARDMO_OPTIONSET_PROVIDERS
 PROJECT_EXPORTS = PROJECT_EXPORTS + [
     ('wikibase', _('Export to MaRDI Portal'), 'MaRDMO.main.MaRDMOExportProvider'),
     ('wikibase-search', _('Query MaRDI Portal'), 'MaRDMO.main.MaRDMOQueryProvider'),
+    ('mardmo-document', _('MaRDMO document (JSON)'), 'MaRDMO.documents.DocumentExport'),
 ]
