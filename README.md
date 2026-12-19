@@ -72,6 +72,7 @@ INSTALLED_APPS = ['MaRDMO'] + INSTALLED_APPS
 PROJECT_EXPORTS += [
         ('wikibase', _('Export to MaRDI Portal'), 'MaRDMO.main.MaRDMOExportProvider'),
         ('wikibase-search', _('Query MaRDI Portal'), 'MaRDMO.main.MaRDMOQueryProvider'),
+        ('mardmo-document', _('MaRDMO document (JSON)'), 'MaRDMO.documents.DocumentExport'),
         ]
 
 # All option set providers of MaRDMO (the questionnaire's option sets name them by key)
@@ -92,7 +93,7 @@ path('services/', include("MaRDMO.urls")),
 
 MaRDMO has no database tables of its own, so it needs no `migrate`. `python manage.py check` reports what is missing (MaRDMO.W001–W003). When updating, follow the notes of the [release](https://github.com/MaRDI4NFDI/MaRDMO-Plugin/releases).
 
-Thereby, the MaRDMO Plugin is installed and "Export to MaRDI Portal" and "Query MaRDI Portal" buttons are added in the project view.
+Thereby, the MaRDMO Plugin is installed and "Export to MaRDI Portal", "Query MaRDI Portal" and "MaRDMO document (JSON)" are added to the export menu of the project view.
 <!-- --8<-- [end:install] -->
 
 ## MaRDI Portal and Wikidata Connections

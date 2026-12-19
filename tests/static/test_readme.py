@@ -62,8 +62,8 @@ def test_class_exists(key, path):
     assert hasattr(importlib.import_module(module), name), f'{path} ({key}) does not exist'
 
 
-def test_both_export_providers_are_listed():
-    assert {key for key, _ in classes(section('install'))} >= {'wikibase', 'wikibase-search'}
+def test_the_export_providers_are_listed():
+    assert {key for key, _ in classes(section('install'))} >= {'wikibase', 'wikibase-search', 'mardmo-document'}
 
 
 def test_option_set_providers_come_from_mardmo():

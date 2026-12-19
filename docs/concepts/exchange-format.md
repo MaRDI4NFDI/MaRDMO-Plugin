@@ -113,6 +113,15 @@ document is written and get their names then (`F1`, `QQK12`).
   up while `write` runs (the interview looks it up in the background). Its
   relations stay as they are.
 
+## Download
+
+A project of a documentation catalog (model, model basics, algorithm,
+workflow) can be downloaded as a document: **MaRDMO document (JSON)** in
+the export menu of the project page. It is what `services.read` returns,
+named after the project. The instance enables it with the line
+`('mardmo-document', _('MaRDMO document (JSON)'), 'MaRDMO.documents.DocumentExport')`
+in `PROJECT_EXPORTS` (README). Projects of other catalogs get an error page.
+
 ## Services
 
 `MaRDMO.services` is the API for tools that write documentations
