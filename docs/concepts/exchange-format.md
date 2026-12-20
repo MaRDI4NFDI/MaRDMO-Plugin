@@ -154,6 +154,13 @@ of a file say how to import it instead. The instance enables the import with
 the lines `PROJECT_IMPORTS` and `PROJECT_IMPORTS_LIST` of the README
 ([Configuration](../configuration.md#import-of-mardmo-documents)).
 
+A tool that makes documents inside RDMO (MaRDMO-LLM's import of a paper)
+hands its document to the same summary instead of an upload: its view
+returns `MaRDMO.documents.offer(request, project, document, name, hints)`.
+The document is checked as an uploaded one (permission, empty interview,
+catalog, `check_document`); the summary names it *name* and shows the
+tool's *hints*, and "Import" goes on as above.
+
 ## Services
 
 `MaRDMO.services` is the API for tools that write documentations

@@ -274,66 +274,70 @@ msgstr "Quantität [-sart]"
 msgid "Academic Discipline"
 msgstr "Akademische Disziplin"
 
-#: MaRDMO/documents.py:50 MaRDMO/documents.py:137
+#: MaRDMO/documents.py:52 MaRDMO/documents.py:215
 msgid "MaRDMO document (JSON)"
 msgstr "MaRDMO-Dokument (JSON)"
 
-#: MaRDMO/documents.py:58
+#: MaRDMO/documents.py:60
 msgid "A MaRDMO document is imported into an existing project whose interview is still empty: create a project of the document's catalog, open it and choose \"Import values\" → \"MaRDMO document (JSON)\"."
 msgstr "Ein MaRDMO-Dokument wird in ein bestehendes Projekt importiert, dessen Interview noch leer ist: Legen Sie ein Projekt mit dem Katalog des Dokuments an, öffnen Sie es und wählen Sie „Werte importieren“ → „MaRDMO-Dokument (JSON)“."
 
-#: MaRDMO/documents.py:69
+#: MaRDMO/documents.py:71
 msgid "Import error"
 msgstr "Importfehler"
 
-#: MaRDMO/documents.py:83
+#: MaRDMO/documents.py:85
 msgid "Only a project of a MaRDMO documentation catalog (model, model basics, algorithm or workflow) can be exported as a MaRDMO document."
 msgstr "Nur ein Projekt eines MaRDMO-Dokumentationskatalogs (Modell, Modell Basis, Algorithmus oder Workflow) kann als MaRDMO-Dokument exportiert werden."
 
-#: MaRDMO/documents.py:85 MaRDMO/main.py:288 MaRDMO/main.py:409
+#: MaRDMO/documents.py:87 MaRDMO/main.py:288 MaRDMO/main.py:409
 msgid "Catalog Error"
 msgstr "Katalogfehler"
 
-#: MaRDMO/documents.py:149
-#, python-format
-msgid "The file is larger than %(limit)d MB."
-msgstr "Die Datei ist größer als %(limit)d MB."
+#: MaRDMO/documents.py:151
+msgid "A MaRDMO document can only be imported into a project of a MaRDMO documentation catalog (model, model basics, algorithm or workflow)."
+msgstr "Ein MaRDMO-Dokument kann nur in ein Projekt eines MaRDMO-Dokumentationskatalogs (Modell, Modell Basis, Algorithmus oder Workflow) importiert werden."
 
-#: MaRDMO/documents.py:153
-msgid "The file is no JSON document."
-msgstr "Die Datei ist kein JSON-Dokument."
+#: MaRDMO/documents.py:154
+msgid "This project has answers already. A MaRDMO document is imported only into a project whose interview is still empty."
+msgstr "Dieses Projekt hat bereits Antworten. Ein MaRDMO-Dokument wird nur in ein Projekt importiert, dessen Interview noch leer ist."
 
-#: MaRDMO/documents.py:155
+#: MaRDMO/documents.py:197
+msgid "The import of MaRDMO documents is not enabled on this instance (PROJECT_IMPORTS, PROJECT_IMPORTS_LIST)."
+msgstr "Der Import von MaRDMO-Dokumenten ist auf dieser Instanz nicht eingerichtet (PROJECT_IMPORTS, PROJECT_IMPORTS_LIST)."
+
+#: MaRDMO/documents.py:203 MaRDMO/documents.py:233
 #, python-format
 msgid "The file is no MaRDMO document (its \"format\" is not %(format)s)."
 msgstr "Die Datei ist kein MaRDMO-Dokument (ihr „format“ ist nicht %(format)s)."
 
-#: MaRDMO/documents.py:159
+#: MaRDMO/documents.py:207 MaRDMO/documents.py:237
 msgid "The document cannot be imported into this project:"
 msgstr "Das Dokument kann nicht in dieses Projekt importiert werden:"
 
-#: MaRDMO/documents.py:196
-msgid "A MaRDMO document can only be imported into a project of a MaRDMO documentation catalog (model, model basics, algorithm or workflow)."
-msgstr "Ein MaRDMO-Dokument kann nur in ein Projekt eines MaRDMO-Dokumentationskatalogs (Modell, Modell Basis, Algorithmus oder Workflow) importiert werden."
+#: MaRDMO/documents.py:227
+#, python-format
+msgid "The file is larger than %(limit)d MB."
+msgstr "Die Datei ist größer als %(limit)d MB."
 
-#: MaRDMO/documents.py:199
-msgid "This project has answers already. A MaRDMO document is imported only into a project whose interview is still empty."
-msgstr "Dieses Projekt hat bereits Antworten. Ein MaRDMO-Dokument wird nur in ein Projekt importiert, dessen Interview noch leer ist."
+#: MaRDMO/documents.py:231
+msgid "The file is no JSON document."
+msgstr "Die Datei ist kein JSON-Dokument."
 
-#: MaRDMO/documents.py:245 MaRDMO/documents.py:251
+#: MaRDMO/documents.py:302 MaRDMO/documents.py:308
 msgid "The uploaded document could not be found any more. Please upload it again."
 msgstr "Das hochgeladene Dokument wurde nicht mehr gefunden. Bitte laden Sie es erneut hoch."
 
-#: MaRDMO/documents.py:292
+#: MaRDMO/documents.py:349
 msgid "the project has answers already"
 msgstr "das Projekt hat bereits Antworten"
 
-#: MaRDMO/documents.py:300
+#: MaRDMO/documents.py:357
 #, python-format
 msgid "Nothing was imported: %(problems)s"
 msgstr "Es wurde nichts importiert: %(problems)s"
 
-#: MaRDMO/documents.py:304
+#: MaRDMO/documents.py:361
 #, python-format
 msgid "The import stopped: %(error)s. What was written so far stays in the project."
 msgstr "Der Import wurde abgebrochen: %(error)s. Was bis dahin geschrieben wurde, bleibt im Projekt."

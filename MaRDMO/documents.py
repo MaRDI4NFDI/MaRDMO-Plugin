@@ -8,6 +8,8 @@
   the document's check, a summary, then the writing as a job with MaRDMO's
   progress page (:func:`run_import`), which leads back to the project, or
   first to :func:`show_import_result` when items could not be filled in.
+- :func:`offer` — the same summary and import for a document another tool
+  made (MaRDMO-LLM's import of a paper), instead of an upload.
 
 The instance enables both in ``PROJECT_EXPORTS``, ``PROJECT_IMPORTS`` and
 ``PROJECT_IMPORTS_LIST`` (README).  A document reaches MaRDMO only through
@@ -21,7 +23,7 @@ from pathlib import Path
 from django import forms
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import connection
 from django.db.models import Q
 from django.http import Http404, HttpResponse
@@ -33,7 +35,7 @@ from django.utils.http import content_disposition_header
 from django.utils.translation import gettext_lazy as _, gettext
 from django.views.decorators.http import require_GET
 
-from rdmo.core.imports import handle_uploaded_file
+from rdmo.core.imports import handle_fetched_file, handle_uploaded_file
 from rdmo.projects.exports import Export
 from rdmo.projects.imports import Import
 from rdmo.projects.models import Project
@@ -97,6 +99,16 @@ class DocumentExport(Export):
 
 # The import
 
+IMPORT_CLASS = 'MaRDMO.documents.DocumentImport'
+
+
+def import_key():
+    '''The key of :class:`DocumentImport` in the instance's ``PROJECT_IMPORTS`` and ``PROJECT_IMPORTS_LIST``, or ``None``.'''
+    listed = getattr(settings, 'PROJECT_IMPORTS_LIST', [])
+    return next((key for key, _label, path in getattr(settings, 'PROJECT_IMPORTS', [])
+                 if path == IMPORT_CLASS and key in listed), None)
+
+
 def has_answers(project):
     '''Whether *project* holds an answer: a text, an option, an item or a file, or a snapshot.
 
@@ -129,6 +141,72 @@ def summary(document):
         else:
             counts[0] += 1
     return [(section, *counts) for section, counts in rows.items()]
+
+
+def refusal(request, project):
+    '''The error page for a *project* a document cannot be imported into, else ``None``.'''
+    if project is None:
+        return _error(request, WAY_IN)
+    if _documenting(project) is None:
+        return _error(request, _('A MaRDMO document can only be imported into a project of a MaRDMO '
+                                 'documentation catalog (model, model basics, algorithm or workflow).'))
+    if has_answers(project):
+        return _error(request, _('This project has answers already. A MaRDMO document is imported only '
+                                 'into a project whose interview is still empty.'))
+    return None
+
+
+def forget(request):
+    '''Remove the session's document waiting for the import, and its file.'''
+    stored = request.session.pop(SESSION_KEY, None)
+    if stored:
+        Path(stored['file']).unlink(missing_ok=True)
+
+
+def _summary_page(request, project, document, file_name, file, hints=()):
+    '''Keep the checked *document* (in *file*) in the session for the import, and show its summary.'''
+    forget(request)
+    request.session[SESSION_KEY] = {'project': project.id, 'file': file}
+    hint = version_hint(document)
+    return render(request, 'MaRDMO/import_summary.html', {
+        'project': project, 'file_name': file_name,
+        'action': reverse('project_update_import', kwargs={'pk': project.id, 'format': import_key()}),
+        'rows': summary(document), 'total': len(document.get('items', [])),
+        'new_publications': sum(1 for entry in document.get('items', []) if new_publication(entry.get(ID))),
+        'hints': ([hint] if hint else []) + list(hints),
+    }, status=200)
+
+
+def offer(request, project, document, name, hints=()):
+    '''The summary of MaRDMO's import for a *document* another tool made, as after an upload.
+
+    For tools that make documents inside RDMO (MaRDMO-LLM's import of a
+    paper): their view returns this response.  The document is checked as
+    an uploaded one is (the user's permission to import into *project*, an
+    empty interview of a documentation catalog, :func:`check_document`);
+    the summary names it *name* and shows *hints* (e.g. problems the tool
+    left).  "Import" then goes on in :class:`DocumentImport`, with its job
+    and its page of unfilled items; what fails here is RDMO's error page.
+
+    Raises:
+        PermissionDenied: the user may not import into *project*.
+    '''
+    if not request.user.has_perm('projects.import_project_object', project):
+        raise PermissionDenied
+    if import_key() is None:
+        return _error(request, _('The import of MaRDMO documents is not enabled on this instance '
+                                 '(PROJECT_IMPORTS, PROJECT_IMPORTS_LIST).'))
+    refused = refusal(request, project)
+    if refused is not None:
+        return refused
+    if not is_document(document):
+        return _error(request, _('The file is no MaRDMO document (its "format" is not %(format)s).')
+                      % {'format': FORMAT})
+    problems = check_document(document, project.catalog)
+    if problems:
+        return _error(request, _('The document cannot be imported into this project:'), *problems)
+    file = handle_fetched_file(json.dumps(document, ensure_ascii=False).encode('utf-8'))
+    return _summary_page(request, project, document, name, file, hints)
 
 
 class UploadForm(forms.Form):
@@ -188,17 +266,7 @@ class DocumentImport(Import):
     # The plugin's own pages
 
     def _refusal(self):
-        '''The error page for a project the import cannot go into, else ``None``.'''
-        project = self.current_project
-        if project is None:
-            return _error(self.request, WAY_IN)
-        if _documenting(project) is None:
-            return _error(self.request, _('A MaRDMO document can only be imported into a project of a MaRDMO '
-                                          'documentation catalog (model, model basics, algorithm or workflow).'))
-        if has_answers(project):
-            return _error(self.request, _('This project has answers already. A MaRDMO document is imported only '
-                                          'into a project whose interview is still empty.'))
-        return None
+        return refusal(self.request, self.current_project)
 
     def _form_page(self, form):
         limit = getattr(settings, 'MARDMO_IMPORT_MAX_SIZE', MAX_SIZE)
@@ -222,22 +290,11 @@ class DocumentImport(Import):
         form = UploadForm(self.request.POST, self.request.FILES, project=project)
         if not form.is_valid():
             return self._form_page(form)
-        self._forget()
-        self.request.session[SESSION_KEY] = {'project': project.id,
-                                             'file': handle_uploaded_file(form.cleaned_data['uploaded_file'])}
-        hint = version_hint(form.document)
-        return render(self.request, 'MaRDMO/import_summary.html', {
-            'project': project, 'file_name': form.cleaned_data['uploaded_file'].name,
-            'rows': summary(form.document), 'total': len(form.document.get('items', [])),
-            'new_publications': sum(1 for entry in form.document.get('items', []) if new_publication(entry.get(ID))),
-            'hints': [hint] if hint else [],
-        }, status=200)
+        uploaded = form.cleaned_data['uploaded_file']
+        return _summary_page(self.request, project, form.document, uploaded.name, handle_uploaded_file(uploaded))
 
     def _forget(self):
-        '''Remove the uploaded document of the session, and its file.'''
-        stored = self.request.session.pop(SESSION_KEY, None)
-        if stored:
-            Path(stored['file']).unlink(missing_ok=True)
+        forget(self.request)
 
     def _import(self):
         stored = self.request.session.get(SESSION_KEY)
