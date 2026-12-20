@@ -1,9 +1,11 @@
-'''"MaRDMO document (JSON)" in RDMO's export menu (#360).
+'''"MaRDMO document (JSON)" in RDMO's export and import menus (#360).
 
 A project of a documentation catalog is downloaded as its document of the
 exchange format (what ``services.read`` returns, the reference document of
 tests/data/exchange for an imported documentation); any other project gets
-RDMO's error page.
+RDMO's error page.  The import (the second half) writes a document into an
+existing project whose interview is still empty; a downloaded document is
+imported unchanged (:func:`json_round_trip`).
 '''
 import json
 from pathlib import Path
@@ -12,7 +14,7 @@ import pytest
 from rdmo.projects.models import Membership
 
 from MaRDMO import services
-from tests.db.test_export import imported
+from tests.db.test_export import DOCUMENTATIONS, imported
 
 EXCHANGE = Path(__file__).resolve().parents[1] / 'data' / 'exchange'
 
@@ -225,3 +227,41 @@ def test_the_job_writes_nothing_of_a_document_that_cannot_be_written(project):
     assert (job['phase'], job['done']) == ('error', True)
     assert job['error'].startswith('Nothing was imported: ') and 'No such section' in job['error']
     assert not empty.values.exists()
+
+
+def json_round_trip(documentation, project, client, own):
+    '''A new project of the catalog with the documentation's MaRDMO document, downloaded and imported as a user does.
+
+    The download of the export menu, then "Import values" of a new empty
+    project: the summary, the import (the job runs at once).  Every item
+    is filled in already, so the import asks the local Wikibase nothing and
+    names no item it could not fill in.  The copy's document is the one
+    downloaded.  The end-to-end round trip (tests/e2e/test_round_trip.py)
+    does this with a project filled in from a local Wikibase.
+    '''
+    downloaded = client.get(f'/projects/{own(documentation).pk}/export/mardmo-document/')
+    assert downloaded.status_code == 200, downloaded.content[:500]
+    document = json.loads(downloaded.content)
+    assert document['items']
+    copied = own(project(documentation.catalog.uri.rsplit('/', 1)[-1]))
+    summary = upload(client, copied, document)
+    assert summary.status_code == 200 and 'name="step" value="import"' in summary.content.decode(), \
+        summary.content.decode()[:2000]
+    started = client.post(f'/projects/{copied.pk}/import/mardmo-document/', {'step': 'import'})
+    assert started.status_code == 302, started.content.decode()[:2000]
+    job = _progress_store[started.url.rstrip('/').rsplit('/', 1)[-1]]
+    assert job['phase'] == 'done', job.get('error')
+    assert job['unfilled'] == [] and job['redirect'] == f'/projects/{copied.pk}/'
+    again = json.loads(client.get(f'/projects/{copied.pk}/export/mardmo-document/').content)
+    assert again == document
+    return copied
+
+
+@pytest.mark.parametrize('name', DOCUMENTATIONS)
+def test_a_downloaded_document_is_imported_unchanged(name, project, owner, client, inline, monkeypatch):
+    def no_request(*args, **kwargs):
+        raise AssertionError(f'the import asked {args[1:3]}')
+    monkeypatch.setattr(requests.Session, 'request', no_request)
+    documentation = imported(project, name)
+    copied = json_round_trip(documentation, project, client, owner)
+    assert services.read(copied) == services.read(documentation)

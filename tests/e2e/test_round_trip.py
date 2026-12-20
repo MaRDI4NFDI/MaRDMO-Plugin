@@ -27,7 +27,10 @@ local Wikibase, and exporting that project posts nothing either
 the portal.  What a user adds to it (``tests/e2e/additions.py``: new items,
 relations between existing ones, an alias, a publication by its DOI) is
 exactly what the export posts, by name; afterwards, and selected again once
-more, nothing.  At the end no item holds a statement twice (:func:`twice`,
+more, nothing.  Before the additions, the project selected again is
+downloaded as a MaRDMO document and imported into a new empty project
+through RDMO's menus (:func:`json_round_trip`, #360): the copy is the same
+document, downloaded again too, and exporting it posts nothing.  At the end no item holds a statement twice (:func:`twice`,
 #284).  Wikidata and the citation services are answered
 from recordings (``e2e_<name>``, after those of the other tests).
 '''
@@ -51,6 +54,7 @@ from MaRDMO.export.upload import Upload
 from MaRDMO.core.constants import BASE_URI
 from MaRDMO.sources.sparql import query_sparql
 from tests.db.conftest import select
+from tests.db.test_documents import json_round_trip
 from tests.db.test_export import imported
 
 from .additions import ADDITIONS, in_order, named
@@ -228,7 +232,7 @@ def upload(documentation, found, headers):
 
 @pytest.mark.django_db
 @pytest.mark.parametrize('name', SYNTHETIC + PAPERS)
-def test_export_and_export_again(name, project, recorded, headers, by_name):
+def test_export_and_export_again(name, project, recorded, headers, by_name, client, owner, inline):
     recorded(*recordings(name))
     documentation = imported(project, name)
     assert copy_portal_items(documentation, headers)
@@ -255,6 +259,11 @@ def test_export_and_export_again(name, project, recorded, headers, by_name):
     found = gate(again)
     assert found.clear, describe(found)
     assert to_post(found.payload) == NOTHING
+
+    # Downloaded as a MaRDMO document and imported into a new empty project: the same, nothing to export (#360)
+    copied = gate(json_round_trip(again, project, client, owner))
+    assert copied.clear, describe(copied)
+    assert to_post(copied.payload) == NOTHING
 
     # Additions to what was selected again: exactly they are exported, then nothing more (step 3b)
     expected = in_order(ADDITIONS[name](again))

@@ -48,6 +48,7 @@ def eventually(check, limit=90, pause=3):
 # --- The round trip: the test database with the questionnaire, recordings for everything else
 
 from tests.db.conftest import django_db_setup, project  # noqa: E402,F401  (the questionnaire, imported once)
+from tests.db.test_documents import inline, owner  # noqa: E402,F401  (the download and import of a document)
 from tests.support.recordings import record, replay  # noqa: E402
 
 # The local Wikibase is always asked for real; Wikidata and the citation services are answered

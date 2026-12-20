@@ -365,7 +365,12 @@ query service after a few seconds, so the tests wait for them (`eventually`).
   workflows) are selected again in a new project, as in the interview: MaRDMO
   fills in their pages from the local Wikibase, and exporting that project
   posts nothing either, so what the fill-in writes is what the export finds
-  on the portal.  Then a user's additions are made to that project
+  on the portal.  That project is then downloaded as a MaRDMO document and
+  imported into a new empty project through RDMO's menus ("Import values"):
+  the copy's document is the one downloaded, the import asks the Wikibase
+  nothing, and exporting the copy posts nothing (`json_round_trip` of
+  `tests/db/test_documents.py`, which does the same for every documentation
+  of `tests/data/projects` without a Wikibase).  Then a user's additions are made to that project
   (`tests/e2e/additions.py`: new items, relations between existing ones, an
   alias, a publication selected by its DOI), and the export must post
   exactly them, compared by name (labels, MaRDMO's property names); exported
