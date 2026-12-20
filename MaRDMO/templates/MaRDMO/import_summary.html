@@ -42,7 +42,7 @@
     {% translate 'After the import, the preview of the export to the MaRDI Portal shows what is still missing.' %}
 </p>
 
-<form method="post" novalidate>
+<form method="post" action="{{ action }}" novalidate>
     {% csrf_token %}
     <input type="hidden" name="step" value="import" />
     <input type="submit" value="{% translate 'Import' %}" class="btn btn-primary" />

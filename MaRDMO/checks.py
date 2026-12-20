@@ -61,7 +61,7 @@ def check_baseline_attribute(app_configs=None, **kwargs):
     )]
 
 
-IMPORT_CLASS = 'MaRDMO.documents.DocumentImport'
+IMPORT_CLASS = 'MaRDMO.documents.DocumentImport'  # as in MaRDMO.documents, which the checks do not import
 
 
 def check_document_import(app_configs=None, **kwargs):

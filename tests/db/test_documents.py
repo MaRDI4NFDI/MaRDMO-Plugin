@@ -265,3 +265,69 @@ def test_a_downloaded_document_is_imported_unchanged(name, project, owner, clien
     documentation = imported(project, name)
     copied = json_round_trip(documentation, project, client, owner)
     assert services.read(copied) == services.read(documentation)
+
+
+# A document another tool made (MaRDMO-LLM's import of a paper): documents.offer
+
+from django.urls import include, path  # noqa: E402
+
+from rdmo.projects.models import Project  # noqa: E402
+
+
+def a_tool(request, pk):
+    '''The view of a tool that made the document in the request's body.'''
+    return documents.offer(request, Project.objects.get(pk=pk), json.loads(request.body), 'paper.pdf',
+                           hints=['2 problems left'])
+
+
+urlpatterns = [path('tool/<int:pk>/', a_tool), path('', include('tests.urls'))]
+
+
+def offered(client, project, document):
+    return client.post(f'/tool/{project.pk}/', json.dumps(document), content_type='application/json')
+
+
+@pytest.mark.urls(__name__)
+def test_a_tool_s_document_goes_through_the_summary_and_the_import(project, owner, client, inline):
+    empty = owner(project('mardmo-model-catalog'))
+    summary = offered(client, empty, reference('white_2006'))
+    assert summary.status_code == 200
+    assert '"paper.pdf" can be imported' in page(summary) and '21 items' in page(summary)
+    assert '2 problems left' in page(summary)
+    # "Import" and "Cancel" go to MaRDMO's import, not back to the tool
+    assert f'action="/projects/{empty.pk}/import/mardmo-document/"' in page(summary)
+    started = client.post(f'/projects/{empty.pk}/import/mardmo-document/', {'step': 'import'})
+    assert _progress_store[started.url.split('/')[-2]]['phase'] == 'done'
+    assert services.read(empty) == reference('white_2006')
+
+
+@pytest.mark.urls(__name__)
+@pytest.mark.parametrize('document, message', [
+    ({'format': 'something/1'}, 'is no MaRDMO document'),
+    ({**reference('white_2006'), 'catalog': 'mardmo-algorithm-catalog'}, 'cannot be imported into this project'),
+])
+def test_a_tool_s_document_is_checked_as_an_upload(project, owner, client, document, message):
+    empty = owner(project('mardmo-model-catalog'))
+    response = offered(client, empty, document)
+    assert message in page(response) and documents.SESSION_KEY not in client.session
+
+
+@pytest.mark.urls(__name__)
+def test_a_tool_s_document_is_refused_where_an_upload_is(project, owner, client, settings):
+    answered = owner(project('mardmo-model-catalog'))
+    save(answered, answer('model/name', 'mine'))
+    assert 'has answers already' in page(offered(client, answered, reference('white_2006')))
+    search = owner(project('mardmo-search-catalog'))
+    assert 'documentation catalog' in page(offered(client, search, reference('white_2006')))
+    settings.PROJECT_IMPORTS_LIST = []
+    assert 'not enabled on this instance' in page(offered(client, owner(project('mardmo-model-catalog')),
+                                                          reference('white_2006')))
+
+
+@pytest.mark.urls(__name__)
+def test_only_who_may_import_gets_a_tool_s_summary(project, client, django_user_model):
+    empty = project('mardmo-model-catalog')
+    author = django_user_model.objects.create_user('author', password='author')
+    Membership.objects.create(project=empty, user=author, role='author')
+    client.force_login(author)
+    assert offered(client, empty, reference('white_2006')).status_code == 403
