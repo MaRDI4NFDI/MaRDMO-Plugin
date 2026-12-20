@@ -193,6 +193,12 @@ empty project and read again; both documents are the same, and they
 match the JSON Schema. The copy exports exactly as the documentation
 (`tests/db/test_exchange.py`).
 
+The same goes through RDMO's menus: every documentation is downloaded,
+imported into an empty project (asking the MaRDI Portal nothing) and
+downloaded again, unchanged (`tests/db/test_documents.py`). The end-to-end
+round trip does this with a project filled in from a local Wikibase, and
+exporting the copy creates nothing (`tests/e2e/test_round_trip.py`).
+
 ## Versions
 
 The format has a major version, the number in `format`
