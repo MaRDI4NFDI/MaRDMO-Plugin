@@ -43,4 +43,63 @@ def test_the_summary_shows_the_document_as_list_and_graph(owner, project, page_a
     assert page.evaluate("() => window.mardmoGraph.nodes('[is_math = 1]').length") > 0
     assert page.evaluate("() => window.mardmoGraph.edges().length") > len(nodes) // 2
     expect(page.locator('#cy-legend')).to_contain_text('New Mathematical Model')
+    # the edges are the export's statements, with qualifiers to show on a click
+    roles = page.evaluate('''() => window.mardmoGraph.edges('[label = "contains"]')
+        .map(edge => edge.data('qualifiers').map(q => q.prop + ': ' + q.obj)).flat()''')
+    assert 'object has role: governing equation' in roles
     screenshot(page, 'import-summary-graph', full_page=True)
+
+
+# A tool's notes on its statements: marks in one row, a box below it
+
+def a_tool(request, pk):
+    from rdmo.projects.models import Project
+
+    from MaRDMO import documents
+    from tests.db.test_import_preview import NOTES
+    return documents.offer(request, Project.objects.get(pk=pk), reference('white_2006'), 'paper.pdf', notes=NOTES)
+
+
+def _urls():
+    from django.urls import include, path
+    return [path('tool/<int:pk>/', a_tool), path('', include('tests.urls'))]
+
+
+urlpatterns = _urls()
+
+
+@pytest.mark.urls(__name__)
+def test_the_marks_of_the_statements_open_their_box_below_their_row(owner, project, page_as, monkeypatch):
+    from rdmo.projects.models import Membership
+    monkeypatch.setattr(preview, 'labels', lambda identifiers: {})
+    empty = project('mardmo-model-catalog')
+    Membership.objects.create(project=empty, user=owner, role='owner')
+    page = page_as(owner)
+    page.goto(f'/tool/{empty.pk}/')
+    entry = page.locator('.mardmo-document-entry', has=page.locator('.mardmo-statement--not-found'))
+    marks = entry.locator('.mardmo-statement')
+    expect(marks).to_have_count(2)                       # not found (Description), and 1 found
+    boxes = entry.locator('.mardmo-statement__text')
+    expect(boxes.first).to_be_hidden()
+
+    def row():
+        return [marks.nth(index).bounding_box()['y'] for index in range(2)]
+    assert row()[0] == row()[1]                          # the marks in one row
+
+    marks.first.click()
+    expect(boxes.first).to_be_visible()
+    expect(boxes.first).to_contain_text('susceptibles leave at rate mu')
+    top = row()
+    assert top[0] == top[1]                              # the row stays, the box below it
+    assert boxes.first.bounding_box()['y'] > top[0]
+    screenshot(entry, 'import-summary-statement')
+
+    marks.nth(1).click()                                 # one box at a time
+    expect(boxes.first).to_be_hidden()
+    expect(boxes.nth(1)).to_be_visible()
+    expect(boxes.nth(1)).to_contain_text('Eq. (1)')
+    marks.nth(1).click()                                 # and closed again
+    expect(boxes.nth(1)).to_be_hidden()
+    # the symbols of a formula: one row each
+    symbols = entry.locator('.mardmo-document-symbols tbody tr')
+    assert symbols.count() >= 5

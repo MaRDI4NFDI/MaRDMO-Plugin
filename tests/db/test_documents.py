@@ -67,6 +67,7 @@ def test_only_who_may_export_gets_the_document(project, client, django_user_mode
 
 # The import (#360): only into an existing project whose interview is empty
 
+from django.conf import settings  # noqa: E402
 from django.core.files.uploadedfile import SimpleUploadedFile  # noqa: E402
 import requests  # noqa: E402
 
@@ -290,15 +291,33 @@ def offered(client, project, document):
 @pytest.mark.urls(__name__)
 def test_a_tool_s_document_goes_through_the_summary_and_the_import(project, owner, client, inline):
     empty = owner(project('mardmo-model-catalog'))
-    summary = offered(client, empty, reference('white_2006'))
+    offer = offered(client, empty, reference('white_2006'))
+    # the summary is the import's page: a reload (a change of language) shows it again
+    assert offer.status_code == 302 and offer.url == f'/projects/{empty.pk}/import/mardmo-document/'
+    summary = client.get(offer.url)
     assert summary.status_code == 200
     assert '"paper.pdf" can be imported' in page(summary) and '21 items' in page(summary)
     assert '2 problems left' in page(summary)
     # "Import" and "Cancel" go to MaRDMO's import, not back to the tool
     assert f'action="/projects/{empty.pk}/import/mardmo-document/"' in page(summary)
+    client.cookies[settings.LANGUAGE_COOKIE_NAME] = 'de'      # as RDMO's switch of the language does
+    german = page(client.get(offer.url))
+    assert 'Was das Dokument enthält' in german and '2 problems left' in german
+    del client.cookies[settings.LANGUAGE_COOKIE_NAME]
     started = client.post(f'/projects/{empty.pk}/import/mardmo-document/', {'step': 'import'})
     assert _progress_store[started.url.split('/')[-2]]['phase'] == 'done'
     assert services.read(empty) == reference('white_2006')
+    # once imported, the import's page refuses the filled project
+    assert 'has answers already' in page(client.get(offer.url))
+
+
+def test_the_summary_of_an_upload_stays_until_import_or_cancel(project, owner, client):
+    empty = owner(project('mardmo-model-catalog'))
+    upload(client, empty, reference('white_2006'), name='white.json')
+    again = page(client.get(f'/projects/{empty.pk}/import/mardmo-document/'))
+    assert '"white.json" can be imported' in again and 'What the document holds' in again
+    client.post(f'/projects/{empty.pk}/import/mardmo-document/', {'cancel': 'Cancel'})
+    assert 'enctype="multipart/form-data"' in page(client.get(f'/projects/{empty.pk}/import/mardmo-document/'))
 
 
 @pytest.mark.urls(__name__)

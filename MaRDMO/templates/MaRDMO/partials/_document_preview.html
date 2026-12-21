@@ -11,29 +11,35 @@
         </div>
 
         {% if entry.notes %}
+        {# The marks in one row; a click opens its box below the row (mardmo-statements script below) #}
         <div class="mardmo-statements">
+            <div class="mardmo-statements__tabs">
             {% for note in entry.flagged %}
-            <details class="mardmo-statement mardmo-statement--{{ note.kind }}">
-                <summary title="{% if note.kind == 'inferred' %}{% translate 'inferred' %}{% else %}{% translate 'not found in the text' %}{% endif %}">{% if note.kind == 'inferred' %}&#x24D8;{% else %}&#x26A0;{% endif %} {{ note.field }}</summary>
-                <div class="mardmo-statement__text">
-                {% if note.kind == 'inferred' %}
-                    {% translate "Inferred, not stated in the paper:" %} {{ note.reason|default:"-" }}
-                {% else %}
-                    {% blocktranslate trimmed with page=note.page|default:"?" %}Said to be stated on page {{ page }}, but the quote was not found in the paper's text:{% endblocktranslate %}
-                    {% if note.locator %}{{ note.locator }}:{% endif %} <q>{{ note.quote }}</q>
-                {% endif %}
-                </div>
-            </details>
+                <button type="button" class="mardmo-statement mardmo-statement--{{ note.kind }}" aria-expanded="false"
+                        aria-controls="{{ entry.item.anchor }}-note-{{ forloop.counter }}"
+                        title="{% if note.kind == 'inferred' %}{% translate 'inferred' %}{% else %}{% translate 'not found in the text' %}{% endif %}">{% if note.kind == 'inferred' %}&#x24D8;{% else %}&#x26A0;{% endif %} {{ note.field }}</button>
             {% endfor %}
             {% if entry.found %}
-            <details class="mardmo-statement mardmo-statement--found">
-                <summary>&#x2713; {% blocktranslate trimmed count counter=entry.found|length %}{{ counter }} statement found in the paper's text{% plural %}{{ counter }} statements found in the paper's text{% endblocktranslate %}</summary>
-                <ul class="mardmo-statement__text">
-                {% for note in entry.found %}
-                    <li>{{ note.field }}: {% blocktranslate trimmed with page=note.page|default:"?" %}page {{ page }}{% endblocktranslate %}{% if note.locator %}, {{ note.locator }}{% endif %}{% if note.quote %}: <q>{{ note.quote }}</q>{% endif %}</li>
-                {% endfor %}
-                </ul>
-            </details>
+                <button type="button" class="mardmo-statement mardmo-statement--found" aria-expanded="false"
+                        aria-controls="{{ entry.item.anchor }}-found">&#x2713; {% blocktranslate trimmed count counter=entry.found|length %}{{ counter }} statement found in the paper's text{% plural %}{{ counter }} statements found in the paper's text{% endblocktranslate %}</button>
+            {% endif %}
+            </div>
+            {% for note in entry.flagged %}
+            <div class="mardmo-statement__text" id="{{ entry.item.anchor }}-note-{{ forloop.counter }}" hidden>
+            {% if note.kind == 'inferred' %}
+                {% translate "Inferred, not stated in the paper:" %} {{ note.reason|default:"-" }}
+            {% else %}
+                {% blocktranslate trimmed with page=note.page|default:"?" %}Said to be stated on page {{ page }}, but the quote was not found in the paper's text:{% endblocktranslate %}
+                {% if note.locator %}{{ note.locator }}:{% endif %} <q>{{ note.quote }}</q>
+            {% endif %}
+            </div>
+            {% endfor %}
+            {% if entry.found %}
+            <ul class="mardmo-statement__text" id="{{ entry.item.anchor }}-found" hidden>
+            {% for note in entry.found %}
+                <li>{{ note.field }}: {% blocktranslate trimmed with page=note.page|default:"?" %}page {{ page }}{% endblocktranslate %}{% if note.locator %}, {{ note.locator }}{% endif %}{% if note.quote %}: <q>{{ note.quote }}</q>{% endif %}</li>
+            {% endfor %}
+            </ul>
             {% endif %}
         </div>
         {% endif %}
@@ -48,9 +54,19 @@
         <p class="mardmo-document-line"><span class="mardmo-document-key">{{ key }}:</span> {{ text }}</p>
         {% endfor %}
         {% if entry.elements %}
-        <p class="mardmo-document-line"><span class="mardmo-document-key">{% translate "Symbols" %}:</span>
-            {% for symbol, quantity in entry.elements %}\({{ symbol }}\) &rarr; {% if quantity %}{% include "MaRDMO/partials/_document_target.html" with target=quantity %}{% else %}-{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}
-        </p>
+        <p class="mardmo-document-line"><span class="mardmo-document-key">{% translate "Symbols" %}:</span></p>
+        <table class="table table-condensed mardmo-document-symbols">
+            <thead><tr><th>{% translate "Symbol" %}</th><th>{% translate "Quantity" %}</th><th>{% translate "Description" %}</th></tr></thead>
+            <tbody>
+            {% for symbol, quantity in entry.elements %}
+                <tr>
+                    <td>\({{ symbol }}\)</td>
+                    <td>{% if quantity %}{% include "MaRDMO/partials/_document_target.html" with target=quantity %}{% else %}-{% endif %}</td>
+                    <td class="text-muted">{{ quantity.description|default:"-" }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
         {% endif %}
         {% for relation in entry.relations %}
         <p class="mardmo-document-line"><span class="mardmo-document-key">{{ relation.label }}:</span>
@@ -62,3 +78,19 @@
     {% endfor %}
 {% endfor %}
 </div>
+<script>
+// The marks of the statements: one box open per item, below the row of marks
+document.querySelectorAll('.mardmo-statements').forEach(function (group) {
+    group.querySelectorAll('.mardmo-statement').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var open = button.getAttribute('aria-expanded') !== 'true';
+            group.querySelectorAll('.mardmo-statement').forEach(function (other) {
+                other.setAttribute('aria-expanded', 'false');
+                document.getElementById(other.getAttribute('aria-controls')).hidden = true;
+            });
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+            document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+        });
+    });
+});
+</script>

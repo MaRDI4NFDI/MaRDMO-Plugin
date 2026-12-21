@@ -145,8 +145,11 @@ because the catalog decides what is documented:
    description, formulas, properties, symbols with their quantities, and
    relations with their assumptions. Items of the portal and Wikidata
    without a name get their labels and descriptions looked up (kept for a
-   day). The tab **Graph** shows the same as the graph of the export's
-   result page.
+   day). The tab **Graph** draws the statements the export would write
+   (portal properties with the qualifiers "object has role", "assumes"
+   and "symbol represents"), as the graph of the export's result page.
+   The summary stays the import's page until "Import" or "Cancel", also
+   after a change of the page's language.
 4. **Import** writes the document with `services.write` in the background;
    the progress page is the one of the export. Items of the portal and
    Wikidata are filled in as the interview fills them in. An item that cannot
@@ -166,7 +169,8 @@ hands its document to the same summary instead of an upload: its view
 returns `MaRDMO.documents.offer(request, project, document, name, hints, notes)`.
 The document is checked as an uploaded one (permission, empty interview,
 catalog, `check_document`); the summary names it *name* and shows the
-tool's *hints*, and "Import" goes on as above. *notes* are the tool's
+tool's *hints*, and "Import" goes on as above. The answer of `offer` is a
+redirect to the import's page, which shows the summary. *notes* are the tool's
 notes on the statements of the items (dicts with `item`, `field`, `basis`
 `stated` or `inferred`, `page`, `locator`, `quote`, `reason`, `verified`):
 the summary marks statements not found in the paper's text and inferred
