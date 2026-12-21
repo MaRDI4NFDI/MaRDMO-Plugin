@@ -43,12 +43,27 @@ jobs:
         env:
           LIVE: '1'
           LIVE_REPORT: live-report.md
-        run: pytest tests/live --force-enable-socket
+        # A failed request is often an outage of a few minutes (zbMATH, Wikidata, the DOI service): the tests that
+        # failed run once more after a pause, and only what fails twice fails the check (and goes into the issue)
+        run: |
+          pytest tests/live --force-enable-socket && exit 0
+          if [ -f live-report.md ]; then mv live-report.md first-pass.md; fi
+          sleep 900
+          pytest tests/live --force-enable-socket --last-failed
 
       - name: Summary
         if: always()
         run: |
           if [ -f live-report.md ]; then cat live-report.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f first-pass.md ]; then
+            { echo
+              echo "### First pass"
+              echo
+              echo "What failed in the first pass; the tests above ran once more 15 minutes later."
+              echo
+              sed -e '/^## /d' -e 's/^### /#### /' first-pass.md
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Report the failure in an issue
         if: failure()
