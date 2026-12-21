@@ -141,14 +141,33 @@ def test_the_graph_connects_the_items_as_the_result_page_does(model_catalog):
     problem = nodes['wikidata:Q3378593']
     assert problem['node_type'] == 'item' and problem['url'].endswith('Q3378593') and not problem['cls']
     edges = {(edge['source'], edge['target']): edge for edge in graph['edges']}
-    assert edges[(model['id'], 'wikidata:Q3378593')]['label'].lower().startswith('research problem')
+    # the statements the export writes: the problem is "modelled by" the model (backward) ...
+    assert edges[('wikidata:Q3378593', model['id'])]['label'] == 'modelled by'
+    # ... the model "contains" its system with the role as qualifier
     system = next(node for node in nodes.values() if node['label'] == 'opiate-using career ODE system')
-    assert system['cls'] == 'Formula' and edges[(model['id'], system['id'])]['label'] == 'contains governing equation'
-    formulas = [node for node in nodes.values() if node['node_type'] == 'literal']
-    assert formulas and all(node['label'].startswith('\\(') and node['label'].endswith('\\)') for node in formulas)
-    symbols = [edge for edge in graph['edges'] if edge['label'] == 'Symbol']
-    assert symbols and all(nodes[edge['target']]['cls'] in ('Quantity', '') for edge in symbols)
+    contains = edges[(model['id'], system['id'])]
+    assert system['cls'] == 'Formula' and contains['label'] == 'contains'
+    [role] = contains['qualifiers']
+    assert role['prop'] == 'object has role' and role['obj'] == 'governing equation' and role['obj_url']
+    # formulas and symbols are math nodes; a symbol's quantity is its qualifier
+    defining = [edge for edge in graph['edges'] if edge['label'] == 'defining formula']
+    assert defining and all(nodes[edge['target']]['label'].startswith('\\(') for edge in defining)
+    symbols = [edge for edge in graph['edges'] if edge['label'] == 'in defining formula']
+    assert symbols and all(nodes[edge['target']]['node_type'] == 'literal' for edge in symbols)
+    represents = [qualifier for edge in symbols for qualifier in edge['qualifiers']]
+    assert {qualifier['prop'] for qualifier in represents} == {'symbol represents'}
+    assert any(qualifier['obj'] == 'number of susceptible individuals' and qualifier['obj_url']
+               for qualifier in represents)                  # a quantity of the portal, with its link
     assert {edge['source'] for edge in graph['edges']} | {edge['target'] for edge in graph['edges']} <= set(nodes)
+
+
+def test_the_graph_s_statements_are_properties_of_the_portal():
+    from MaRDMO.core.config import get_properties
+    from MaRDMO.exchange.preview import SINGLE_RELATIONS, portal_relations
+    known = set(get_properties())
+    assert {prop for prop, __ in SINGLE_RELATIONS.values()} <= known
+    assert {prop for prop, *__ in portal_relations().values()} <= known
+    assert {'defining formula', 'in defining formula', 'symbol represents', 'object has role', 'assumes'} <= known
 
 
 # A tool's notes on its statements (documents.offer)
@@ -183,7 +202,7 @@ def test_notes_are_shown_at_their_items(model_catalog):
 def test_a_tool_s_notes_are_in_the_summary(project, owner, client):
     empty = owner(project('mardmo-model-catalog'))
     text = page(client.post(f'/tool/{empty.pk}/', json.dumps(reference('white_2006')),
-                            content_type='application/json'))
+                            content_type='application/json', follow=True))
     assert 'mardmo-statement--not-found' in text and 'susceptibles leave at rate mu' in text
     assert "1 statement found in the paper's text" in text and 'Eq. (1)' in text
     assert 'mardmo-statement--inferred' in text and 'ordinary differential equations in time' in text

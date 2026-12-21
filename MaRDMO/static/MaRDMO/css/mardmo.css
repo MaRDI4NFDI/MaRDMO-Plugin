@@ -355,16 +355,27 @@ a.btn.mardmo-button-link:focus {
 .mardmo-document-line { margin: 4px 0; }
 .mardmo-document-key { color: #666; }
 .mardmo-document-formula { overflow-x: auto; margin: 4px 0; }
-.mardmo-statements { margin: 4px 0; }
-.mardmo-statement { display: inline-block; vertical-align: top; margin: 0 10px 4px 0; }
-.mardmo-statement > summary { cursor: pointer; list-style: none; font-size: 0.9em; }
-.mardmo-statement > summary::-webkit-details-marker { display: none; }
-.mardmo-statement--not-found > summary { color: #a94442; }
-.mardmo-statement--inferred > summary { color: #31708f; }
-.mardmo-statement--found > summary { color: #3c763d; }
-.mardmo-statement[open] { display: block; }
-.mardmo-statement__text { background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 3px; padding: 6px 10px;
-                          margin: 4px 0; font-size: 0.9em; }
+.mardmo-statements { margin: 4px 0 8px; }
+.mardmo-statements__tabs { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.mardmo-statement { position: relative; background: none; border: 1px solid transparent; border-bottom: 0;
+    border-radius: 3px 3px 0 0; padding: 2px 8px 3px; font-size: 0.9em; cursor: pointer; }
+.mardmo-statement:hover { background: #fafafa; }
+.mardmo-statement[aria-expanded="true"] { background: #f5f5f5; border-color: #e3e3e3; z-index: 1; margin-bottom: -1px;
+    padding-bottom: 4px; }
+.mardmo-statement--not-found { color: #a94442; }
+.mardmo-statement--inferred { color: #31708f; }
+.mardmo-statement--found { color: #3c763d; }
+.mardmo-statement__text { background: #f5f5f5; border: 1px solid #e3e3e3; border-radius: 0 3px 3px 3px;
+    padding: 6px 10px; margin: 0; font-size: 0.9em; }
+ul.mardmo-statement__text { padding-left: 28px; }
+.mardmo-statement__text[hidden] { display: none; }
+.mardmo-preview table.mardmo-document-symbols { width: auto; max-width: 100%; margin: 2px 0 10px;
+    border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; }
+.mardmo-preview .mardmo-document-symbols th,
+.mardmo-preview .mardmo-document-symbols td { border: 1px solid #e3e3e3; padding: 3px 10px; text-align: left;
+    vertical-align: top; font-weight: normal; }
+.mardmo-preview .mardmo-document-symbols th { color: #666; background: #f9f9f9; }
+.mardmo-preview .mardmo-document-symbols td:first-child { text-align: center; white-space: nowrap; }
 
 /* The import's summary with the result page's graph (result.css) in RDMO's column */
 .mardmo-document.btn-group { margin: 6px 0 4px; }

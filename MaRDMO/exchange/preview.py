@@ -23,13 +23,14 @@ import html
 import logging
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 
 from django.core.cache import cache
 from django.utils.html import strip_tags
 from django.utils.translation import gettext as _
 
 from ..core.catalogs import catalog_of
-from ..core.config import get_item_url
+from ..core.config import get_item_url, get_items, get_properties
 from ..core.ids import is_portal_item
 from ..core.values import extract_parts
 from .document import ANSWERS, BLOCKS, ID, SECTION, fields_of
@@ -56,6 +57,23 @@ CLASSES = {
 }
 '''The classes of the result page's graph (export/success.py: CLASS_ORDER, its colours), by section title.'''
 
+SINGLE_RELATIONS = {
+    ('Research Problem', 'RFRelatant'): ('contains', True),
+    ('Mathematical Model', 'RPRelatant'): ('modelled by', True),
+    ('Mathematical Model', 'TRelatant'): ('used by', False),
+    ('Algorithm', 'PRelatant'): ('solved by', True),
+    ('Algorithm', 'SRelatant'): ('implemented by', False),
+    ('Software', 'BRelatant'): ('tested by', True),
+    ('Problem', 'BRelatant'): ('manifestation of', True),
+    ('Workflow', 'PSRelatant'): ('contains', False),
+    ('Process Step', 'IDSRelatant'): ('input data set', False),
+    ('Process Step', 'ODSRelatant'): ('output data set', False),
+    ('Process Step', 'RFRelatant'): ('field of work', False),
+}
+'''The statements the export writes for answers that name items, by section title and key:
+``(property, backward)``, as the workers' ``add_single_relation`` (model, algorithm, workflow
+and export/worker.py).  Others keep the question's text in the graph.'''
+
 LABEL_CACHE = 60 * 60 * 24
 '''Seconds a label of the portal or Wikidata is kept.'''
 
@@ -76,10 +94,15 @@ class Item:
 
 @dataclass
 class Relation:
-    '''A relation of an item: its name, the items it points to, and the assumptions under which it holds.'''
+    '''A relation of an item: its name, the items it points to, and the assumptions under which it holds.
+
+    ``portal`` is the statement the export writes for it (:func:`portal_relations`):
+    ``(property, role, role QID, backward)``, or ``None``.
+    '''
     label: str
     targets: list
     assumptions: list = field(default_factory=list)
+    portal: tuple | None = None
 
 
 @dataclass
@@ -263,6 +286,28 @@ def _plain(text):
     return ' '.join(html.unescape(strip_tags(text)).split())
 
 
+@lru_cache(maxsize=1)
+def portal_relations():
+    '''``{option URI: (property, role, role QID, backward)}``: the statements the export writes for relations.
+
+    From the export's own tables (``get_relations`` of the catalogs): a
+    relation "contains governing equation" is the statement "contains" with
+    the qualifier "object has role" → "governing equation"; ``backward``
+    relations point from the related item to the item.
+    '''
+    from importlib import import_module
+    properties = {pid: name for name, pid in get_properties().items()}
+    items = {qid: name for name, qid in get_items().items()}
+    found = {}
+    for module in ('model', 'algorithm', 'workflow'):
+        for uri, (prop, *rest) in import_module(f'MaRDMO.{module}.constants').get_relations().items():
+            extra = rest[0] if rest else None
+            role = extra if extra not in (None, 'forward', 'backward') else None
+            found[uri] = (properties.get(prop, prop), items.get(role, role) if role else None, role,
+                          extra == 'backward')
+    return found
+
+
 def _option_labels(sections):
     '''``{option URI: text}`` of the options of *sections*, in the language of the page.'''
     from rdmo.options.models import Option
@@ -290,7 +335,9 @@ def _entry(item, section, names, options, questions, notes):
         if field_.external_id:
             targets = [names.item(identifier) for identifier, __ in _references(value)]
             if targets:
-                entry.relations.append(Relation(questions.get(field_.uri) or field_.text or key, targets))
+                single = SINGLE_RELATIONS.get((section.title, key))
+                entry.relations.append(Relation(questions.get(field_.uri) or field_.text or key, targets,
+                                                portal=(single[0], None, None, single[1]) if single else None))
         elif key == 'Formula':
             entry.formulas += _texts(value)
         elif field_.options and not field_.option_text:
@@ -330,7 +377,9 @@ def _block_row(entry, row, fields, names, options):
         targets = [names.item(identifier) for key in main for identifier, __ in _references(row[key])]
         assumptions = [names.item(identifier) for key in assumed for identifier, __ in _references(row[key])]
         if targets:
-            entry.relations.append(Relation(_option_label(fields[kind], row[kind], options), targets, assumptions))
+            uri = fields[kind].options.get(row[kind]) if isinstance(row[kind], str) else None
+            entry.relations.append(Relation(_option_label(fields[kind], row[kind], options), targets, assumptions,
+                                            portal_relations().get(uri)))
     elif texts and references:
         symbol = ' '.join(_texts(row[texts[0][0]]))
         quantities = [names.item(identifier) for key, __ in references for identifier, __ in _references(row[key])]
@@ -387,19 +436,34 @@ def document_preview(document, catalog=None, notes=None, lookup=True):
 def document_graph(parts):
     '''The graph of the preview *parts* for the result page's script: ``{'nodes': […], 'edges': […]}``.
 
-    Shaped as :func:`MaRDMO.export.success.result_graph`: items new to the
-    portal are ``'new'`` nodes of their class, items of the MaRDI Portal and
-    Wikidata ``'item'`` nodes with their links, formulas ``'literal'``
-    nodes; the edges are the relations (assumptions as qualifiers), the
-    formulas and the symbols of the formulas with the quantities they stand for.
+    Drawn as the export's result page draws what it wrote
+    (:func:`MaRDMO.export.success.result_graph`): items new to the portal
+    are ``'new'`` nodes of their class, items of the MaRDI Portal and
+    Wikidata ``'item'`` nodes with their links, formulas and symbols
+    ``'literal'`` nodes.  The edges are the statements the export writes:
+    a relation of a block is its portal property with the qualifiers
+    "object has role" and "assumes" (:func:`portal_relations`), a formula
+    is "defining formula", a symbol "in defining formula" with the
+    qualifier "symbol represents" its quantity.  Relations of other
+    answers keep the question's text.
     '''
     nodes, edges = {}, []
+    portal = get_item_url('mardi')
 
     def node(item, cls=''):
         if item.id not in nodes:
             nodes[item.id] = {'id': item.id, 'label': item.label, 'node_type': 'new' if item.source == 'new' else 'item',
                               'cls': cls if item.source == 'new' else '', 'url': item.url}
         return item.id
+
+    def literal(tex):
+        identifier = f'_lit_{len(nodes)}'
+        nodes[identifier] = {'id': identifier, 'label': '\\(' + tex + '\\)', 'node_type': 'literal', 'cls': '',
+                             'url': ''}
+        return identifier
+
+    def qualifier(prop, item=None, text=''):
+        return {'prop': prop, 'obj': item.label if item else text, 'obj_url': item.url if item else ''}
 
     def edge(source, target, label, qualifiers=()):
         edges.append({'source': source, 'target': target, 'label': label, 'qualifiers': list(qualifiers)})
@@ -409,17 +473,23 @@ def document_graph(parts):
         node(entry.item, part.cls)
     for __, entry in entries:
         source = entry.item.id
-        for number, formula in enumerate(entry.formulas):
-            literal = f'_formula_{len(nodes)}_{number}'
-            nodes[literal] = {'id': literal, 'label': '\\(' + formula + '\\)', 'node_type': 'literal', 'cls': '', 'url': ''}
-            edge(source, literal, _('Formula'))
+        for formula in entry.formulas:
+            edge(source, literal(formula), 'defining formula')
         for relation in entry.relations:
-            qualifiers = [{'prop': _('assumption'), 'obj': item.label, 'obj_url': item.url} for item in relation.assumptions]
+            assumed = [qualifier('assumes', item) for item in relation.assumptions]
+            if relation.portal is None:
+                for target in relation.targets:
+                    edge(source, node(target), relation.label, assumed)
+                continue
+            prop, role, role_qid, backward = relation.portal
+            qualifiers = assumed + ([{'prop': 'object has role', 'obj': role, 'obj_url': portal + role_qid}]
+                                    if role else [])
             for target in relation.targets:
-                edge(source, node(target), relation.label, qualifiers)
+                ends = (node(target), source) if backward else (source, node(target))
+                edge(*ends, prop, qualifiers)
         for symbol, quantity in entry.elements:
-            if quantity is not None:
-                edge(source, node(quantity), _('Symbol'), [{'prop': _('Symbol'), 'obj': symbol}])
+            edge(source, literal(symbol), 'in defining formula',
+                 [qualifier('symbol represents', quantity)] if quantity is not None else [])
     return {'nodes': list(nodes.values()), 'edges': edges}
 
 

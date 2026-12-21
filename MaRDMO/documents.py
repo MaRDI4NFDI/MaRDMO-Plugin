@@ -165,23 +165,42 @@ def forget(request):
         Path(stored['file']).unlink(missing_ok=True)
 
 
-def _summary_page(request, project, document, file_name, file, hints=(), notes=None):
-    '''Keep the checked *document* (in *file*) in the session for the import, and show its summary.
+def _keep(request, project, file, name, hints=(), notes=None):
+    '''Keep the checked document (in *file*) in the session for the import, with what its summary shows.'''
+    forget(request)
+    request.session[SESSION_KEY] = {'project': project.id, 'file': file, 'name': name,
+                                    'hints': [str(hint) for hint in hints], 'notes': list(notes or [])}
+    return request.session[SESSION_KEY]
+
+
+def waiting(request, project):
+    '''``(document, stored)`` of the session's document waiting for the import into *project*, or ``None``.'''
+    stored = request.session.get(SESSION_KEY)
+    if not stored or stored.get('project') != project.id:
+        return None
+    try:
+        return json.loads(Path(stored['file']).read_text(encoding='utf-8')), stored
+    except (OSError, ValueError):
+        return None
+
+
+def _summary_page(request, project, document, stored):
+    '''The summary of the *document* waiting for the import (*stored*: its entry in the session).
 
     The summary counts the items per section and shows what the document
     holds and how its items connect (:func:`~MaRDMO.exchange.preview.document_preview`),
-    with a tool's *notes* on its statements, as a list and as the graph of the result page.
+    with a tool's notes on its statements, as a list and as the graph of the result page.
+    It is shown again on the import's page while the document waits (e.g. after a
+    change of the page's language).
     '''
-    forget(request)
-    request.session[SESSION_KEY] = {'project': project.id, 'file': file}
     hint = version_hint(document)
-    preview = document_preview(document, project.catalog, notes)
+    preview = document_preview(document, project.catalog, stored.get('notes'))
     return render(request, 'MaRDMO/import_summary.html', {
-        'project': project, 'file_name': file_name,
+        'project': project, 'file_name': stored.get('name') or '',
         'action': reverse('project_update_import', kwargs={'pk': project.id, 'format': import_key()}),
         'rows': summary(document), 'total': len(document.get('items', [])),
         'new_publications': sum(1 for entry in document.get('items', []) if new_publication(entry.get(ID))),
-        'hints': ([hint] if hint else []) + list(hints),
+        'hints': ([hint] if hint else []) + list(stored.get('hints') or []),
         'preview': preview,
         'graph_data': document_graph(preview), 'graph_texts': graph_texts(),
         'mardmo_version': VERSION,
@@ -200,8 +219,10 @@ def offer(request, project, document, name, hints=(), notes=None):
     at their items (provisional, until the provenance is in the document,
     #359): dicts with ``item``, ``field``, ``basis`` (``stated`` or
     ``inferred``), ``page``, ``locator``, ``quote``, ``reason`` and
-    ``verified`` (:class:`~MaRDMO.exchange.preview.Note`).  "Import" then goes on in :class:`DocumentImport`, with its job
-    and its page of unfilled items; what fails here is RDMO's error page.
+    ``verified`` (:class:`~MaRDMO.exchange.preview.Note`).  The answer is a
+    redirect to the import's page, which shows the summary while the
+    document waits; "Import" then goes on in :class:`DocumentImport`, with
+    its job and its page of unfilled items. What fails here is RDMO's error page.
 
     Raises:
         PermissionDenied: the user may not import into *project*.
@@ -221,7 +242,9 @@ def offer(request, project, document, name, hints=(), notes=None):
     if problems:
         return _error(request, _('The document cannot be imported into this project:'), *problems)
     file = handle_fetched_file(json.dumps(document, ensure_ascii=False).encode('utf-8'))
-    return _summary_page(request, project, document, name, file, hints, notes)
+    _keep(request, project, file, name, hints, notes)
+    # The summary is the import's page (a change of the page's language reloads it there)
+    return redirect('project_update_import', pk=project.id, format=import_key())
 
 
 class UploadForm(forms.Form):
@@ -290,7 +313,13 @@ class DocumentImport(Import):
         }, status=200)
 
     def render(self):
-        return self._refusal() or self._form_page(UploadForm(project=self.current_project))
+        refused = self._refusal()
+        if refused is not None:
+            return refused
+        found = waiting(self.request, self.current_project)
+        if found is not None:
+            return _summary_page(self.request, self.current_project, *found)
+        return self._form_page(UploadForm(project=self.current_project))
 
     def submit(self):
         refusal = self._refusal()
@@ -306,7 +335,8 @@ class DocumentImport(Import):
         if not form.is_valid():
             return self._form_page(form)
         uploaded = form.cleaned_data['uploaded_file']
-        return _summary_page(self.request, project, form.document, uploaded.name, handle_uploaded_file(uploaded))
+        stored = _keep(self.request, project, handle_uploaded_file(uploaded), uploaded.name)
+        return _summary_page(self.request, project, form.document, stored)
 
     def _forget(self):
         forget(self.request)
