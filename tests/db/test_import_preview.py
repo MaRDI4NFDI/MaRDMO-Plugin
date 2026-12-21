@@ -9,6 +9,7 @@ at their items: found in the paper, not found, or inferred.
 '''
 import copy
 import json
+import re
 
 import pytest
 from django.urls import include, path
@@ -207,3 +208,24 @@ def test_a_tool_s_notes_are_in_the_summary(project, owner, client):
     assert "1 statement found in the paper's text" in text and 'Eq. (1)' in text
     assert 'mardmo-statement--inferred' in text and 'ordinary differential equations in time' in text
     assert "the quote was not found in the paper&#x27;s text" in text or "the quote was not found" in text
+
+
+def test_each_name_is_on_a_line_of_its_own_with_its_values_below(project, owner, client, model_catalog):
+    '''A name once, its values below it, each on a line of its own (a definition list), not "a: x, y" in a row.'''
+    all_entries = [entry for part in document_preview(reference('white_2006'), model_catalog, lookup=False)
+                   for entry in part.entries]
+    for entry in all_entries:
+        labels = [label for label, __ in entry.relation_groups]
+        assert len(labels) == len(set(labels)) and len(entry.texts) == len({key for key, __ in entry.texts})
+        assert ([target for __, relations in entry.relation_groups for relation in relations
+                 for target in relation.targets] == [target for relation in entry.relations for target in relation.targets])
+    label, relations = next((label, relations) for entry in all_entries for label, relations in entry.relation_groups
+                            if sum(len(relation.targets) for relation in relations) > 1)
+    key, texts = next(text for entry in all_entries for text in entry.texts if len(text[1]) > 1)
+    text = re.sub(r'\s+</dd>', '</dd>', page(upload(client, owner(project('mardmo-model-catalog')), reference('white_2006'))))
+    assert 'class="mardmo-document-fields"' in text and f'<dt>{label}</dt>' in text and f'<dt>{key}</dt>' in text
+    for relation in relations:
+        for target in relation.targets:
+            assert f'<dd><a href="#{target.anchor}">{target.label}</a></dd>' in text
+    for value in texts:
+        assert f'<dd>{value}</dd>' in text

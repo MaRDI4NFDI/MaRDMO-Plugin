@@ -47,12 +47,19 @@
         {% for formula in entry.formulas %}
         <div class="mardmo-document-formula">\[{{ formula }}\]</div>
         {% endfor %}
-        {% if entry.properties %}
-        <p class="mardmo-document-line"><span class="mardmo-document-key">{% translate "Properties" %}:</span> {{ entry.properties|join:", " }}</p>
+        {# Each name on a line of its own, its values below it, one per line (#226 follow-up) #}
+        {% if entry.properties or entry.texts %}
+        <dl class="mardmo-document-fields">
+            {% if entry.properties %}
+            <dt>{% translate "Properties" %}</dt>
+            {% for property in entry.properties %}<dd>{{ property }}</dd>{% endfor %}
+            {% endif %}
+            {% for key, texts in entry.texts %}
+            <dt>{{ key }}</dt>
+            {% for text in texts %}<dd>{{ text }}</dd>{% endfor %}
+            {% endfor %}
+        </dl>
         {% endif %}
-        {% for key, text in entry.texts %}
-        <p class="mardmo-document-line"><span class="mardmo-document-key">{{ key }}:</span> {{ text }}</p>
-        {% endfor %}
         {% if entry.elements %}
         <p class="mardmo-document-line"><span class="mardmo-document-key">{% translate "Symbols" %}:</span></p>
         <table class="table table-condensed mardmo-document-symbols">
@@ -68,12 +75,21 @@
             </tbody>
         </table>
         {% endif %}
-        {% for relation in entry.relations %}
-        <p class="mardmo-document-line"><span class="mardmo-document-key">{{ relation.label }}:</span>
-            {% for target in relation.targets %}{% include "MaRDMO/partials/_document_target.html" %}{% if not forloop.last %}, {% endif %}{% endfor %}
-            {% if relation.assumptions %}<span class="text-muted">&ndash; {% translate "assumptions" %}: {% for target in relation.assumptions %}{% include "MaRDMO/partials/_document_target.html" %}{% if not forloop.last %}, {% endif %}{% endfor %}</span>{% endif %}
-        </p>
-        {% endfor %}
+        {% if entry.relations %}
+        <dl class="mardmo-document-fields">
+            {% for label, relations in entry.relation_groups %}
+            <dt>{{ label }}</dt>
+            {% for relation in relations %}
+            {% for target in relation.targets %}<dd>{% include "MaRDMO/partials/_document_target.html" %}</dd>{% endfor %}
+            {% if relation.assumptions %}
+            <dd class="mardmo-document-assumptions">{% translate "assumptions" %}:
+                {% for target in relation.assumptions %}<span class="mardmo-document-assumption">{% include "MaRDMO/partials/_document_target.html" %}</span>{% endfor %}
+            </dd>
+            {% endif %}
+            {% endfor %}
+            {% endfor %}
+        </dl>
+        {% endif %}
     </div>
     {% endfor %}
 {% endfor %}

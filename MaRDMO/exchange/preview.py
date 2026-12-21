@@ -140,6 +140,22 @@ class Entry:
     elements: list = field(default_factory=list)
     notes: list = field(default_factory=list)
 
+    def add_text(self, key, text):
+        '''Add *text* to the texts ``[(key, [text, …])]`` under *key*: one key, its texts one below the other.'''
+        for name, texts in self.texts:
+            if name == key:
+                texts.append(text)
+                return
+        self.texts.append((key, [text]))
+
+    @property
+    def relation_groups(self):
+        '''``[(label, [relation, …])]``: the relations under their name, in the order they come.'''
+        groups = {}
+        for relation in self.relations:
+            groups.setdefault(relation.label, []).append(relation)
+        return list(groups.items())
+
     @property
     def found(self):
         '''The notes of statements found in the paper's text.'''
@@ -346,17 +362,17 @@ def _entry(item, section, names, options, questions, notes):
         elif field_.option_text:
             for row in value if isinstance(value, list) else [value]:
                 if isinstance(row, dict) and row.get('text'):
-                    entry.texts.append((_option_label(field_, row.get('option'), options), row['text']))
+                    entry.add_text(_option_label(field_, row.get('option'), options), row['text'])
         else:
             for text in _texts(value):
-                entry.texts.append((questions.get(field_.uri) or key, _short(text)))
+                entry.add_text(questions.get(field_.uri) or key, _short(text))
     for key, rows in (item.get(ANSWERS) or {}).items():
         if key in groups:
             name_key = next((key3 for key3 in groups[key] if 'name' in key3.lower()), next(iter(groups[key])))
             names_of_rows = [row.get(name_key, '') for row in rows or [] if isinstance(row, dict)]
             names_of_rows = [str(name) for name in names_of_rows if name]
-            if names_of_rows:
-                entry.texts.append((key, ', '.join(names_of_rows)))
+            for name in names_of_rows:
+                entry.add_text(key, name)
     for name, rows in (item.get(BLOCKS) or {}).items():
         fields = blocks.get(name, {})
         for row in rows or []:
