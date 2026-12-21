@@ -1,5 +1,23 @@
 {% extends 'core/page.html' %}
-{% load i18n %}
+{% load i18n static %}
+
+{% block css %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'MaRDMO/css/mardmo.css' %}?v={{ mardmo_version }}">
+    <link rel="stylesheet" href="{% static 'MaRDMO/css/result.css' %}?v={{ mardmo_version }}">
+{% endblock %}
+
+{% block js %}
+    {{ block.super }}
+    {# SVG output: the graph renders its formulas with MathJax.tex2svgPromise (result_graph.js) #}
+    <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'none' } };
+    </script>
+    {% include "MaRDMO/partials/_mathjax_safe_config.html" %}
+    {% include "MaRDMO/partials/_mathjax_errors.html" %}
+    <script type="text/javascript" id="MathJax-script" async
+            src="{% static 'MaRDMO/js/mathjax/es5/tex-svg.js' %}"></script>
+{% endblock %}
 
 {% block page %}
 <h1>{% blocktrans %}Import from MaRDMO document (JSON){% endblocktrans %}</h1>
@@ -41,6 +59,23 @@
 <p class="text-muted">
     {% translate 'After the import, the preview of the export to the MaRDI Portal shows what is still missing.' %}
 </p>
+
+{% if preview %}
+<h2>{% translate 'What the document holds' %}</h2>
+<p class="text-muted">
+    {% translate 'Its items with their sources, formulas and relations, as they will be written into the project. Check the items of the MaRDI Portal and Wikidata (their links open them) and the relations; everything can still be changed in the interview after the import.' %}
+</p>
+<div class="mardmo-document btn-group" role="group">
+    <button type="button" id="tab-list-btn" class="btn btn-default active" onclick="switchTab('list')">{% translate "List" %}</button>
+    <button type="button" id="tab-graph-btn" class="btn btn-default" onclick="switchTab('graph')">{% translate "Graph" %}</button>
+</div>
+<div class="mardmo-document">
+    <div id="view-list">
+        {% include "MaRDMO/partials/_document_preview.html" %}
+    </div>
+    {% include "MaRDMO/partials/_result_graph.html" %}
+</div>
+{% endif %}
 
 <form method="post" action="{{ action }}" novalidate>
     {% csrf_token %}

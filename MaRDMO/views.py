@@ -46,7 +46,7 @@ from rdmo.projects.models import Project
 from . import VERSION
 from .core.config import get_item_url
 from .main import MaRDMOExportProvider
-from .export.success import CLASS_ORDER, group_by_class, result_graph, split_statements
+from .export.success import graph_texts, group_by_class, result_graph, split_statements
 from .export.store import (
     _progress_store,
     clear_progress,
@@ -166,21 +166,7 @@ def show_success(request, job_id):
             # Appended to the stylesheet's URL: a new version is loaded, not the cached one
             "mardmo_version": VERSION,
             # The graph's texts, for its script
-            "graph_texts": {
-                'classes': {name: _(name) for name in CLASS_ORDER},
-                'new_class': _('New {class}'),
-                'existing_item': _('Existing item'),
-                'new_literal': _('New Literal Value'),
-                'toggle': _('Click to toggle'),
-                'filters': _('Filters'),
-                'node_types': _('Node types'),
-                'literal_values': _('Literal values'),
-                'existing_items': _('Existing items'),
-                'properties': _('Properties'),
-                'qualifiers': _('Qualifiers'),
-                'fullscreen': _('Fullscreen'),
-                'exit_fullscreen': _('Exit fullscreen'),
-            },
+            "graph_texts": graph_texts(),
         },
     )
 

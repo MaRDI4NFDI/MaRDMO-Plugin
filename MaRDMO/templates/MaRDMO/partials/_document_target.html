@@ -1,0 +1,1 @@
+{% load i18n %}{% if target.anchor %}<a href="#{{ target.anchor }}">{{ target.label }}</a>{% elif target.url %}<a href="{{ target.url }}" target="_blank" rel="noopener">{{ target.label }}</a> <span class="mardmo-source mardmo-source--{{ target.source }}">{% if target.source == 'mardi' %}MaRDI{% else %}Wikidata{% endif %}</span>{% else %}{{ target.label }}{% endif %}

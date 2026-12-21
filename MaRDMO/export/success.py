@@ -127,6 +127,26 @@ def group_by_class(ids, by_item):
     ]
 
 
+def graph_texts():
+    '''The texts of the graph (static/MaRDMO/js/result_graph.js) in the language of the page.'''
+    from django.utils.translation import gettext as _
+    return {
+        'classes': {name: _(name) for name in CLASS_ORDER},
+        'new_class': _('New {class}'),
+        'existing_item': _('Existing item'),
+        'new_literal': _('New Literal Value'),
+        'toggle': _('Click to toggle'),
+        'filters': _('Filters'),
+        'node_types': _('Node types'),
+        'literal_values': _('Literal values'),
+        'existing_items': _('Existing items'),
+        'properties': _('Properties'),
+        'qualifiers': _('Qualifiers'),
+        'fullscreen': _('Fullscreen'),
+        'exit_fullscreen': _('Exit fullscreen'),
+    }
+
+
 def result_graph(groups, relations, item_url):
     '''The graph of the result page for Cytoscape: ``{'nodes': […], 'edges': […]}``.
 
