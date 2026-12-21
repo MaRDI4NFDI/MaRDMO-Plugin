@@ -317,7 +317,11 @@ entries, the same SPARQL result variables and the same TeX check results.
 Only reading requests are sent (searches, SPARQL queries, TeX checks); a
 recording keeps each request as sent for this.
 
-The live check is not required for pull requests.  A failure opens an issue
+The live check is not required for pull requests.  A failed request is
+often a short outage of zbMATH, Wikidata or the DOI service, so the tests
+that failed run once more after 15 minutes (`--last-failed`); only what
+fails twice fails the check, and the first pass is shown in the run's
+summary.  A failure opens an issue
 "Live check failed" with what changed, or comments on the open one; a
 recorded error that now succeeds (the portal fixed it) is a note in the
 run's summary.  When the data changed, record again (above); when the API
