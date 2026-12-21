@@ -1,0 +1,190 @@
+'''The summary of the import shows what a document holds and how its items connect, before anything is written.
+
+The preview (exchange/preview.py) lists the items per section with source,
+label and short description, their formulas, properties and symbols, and
+their relations with the items they point to; items of the MaRDI Portal
+and Wikidata without a name get their labels looked up (here: replaced).
+A tool's notes on its statements (MaRDMO-LLM, documents.offer) are shown
+at their items: found in the paper, not found, or inferred.
+'''
+import copy
+import json
+
+import pytest
+from django.urls import include, path
+from rdmo.projects.models import Project
+from rdmo.questions.models import Catalog
+
+from MaRDMO import documents
+from MaRDMO.exchange import preview as preview_module
+from MaRDMO.exchange.preview import anchor, document_graph, document_preview
+from tests.db.test_documents import page, reference, upload
+
+
+@pytest.fixture
+def owner(client, django_user_model):
+    user = django_user_model.objects.create_user('owner', password='owner')
+    client.force_login(user)
+
+    def own(project):
+        from rdmo.projects.models import Membership
+        Membership.objects.create(project=project, user=user, role='owner')
+        return project
+    return own
+
+
+@pytest.fixture
+def model_catalog(db):
+    return Catalog.objects.get(uri__endswith='mardmo-model-catalog')
+
+
+def entries(parts, key):
+    return next(part for part in parts if part.key == key).entries
+
+
+def bare(document):
+    '''*document* as a language model writes it: items of the portal and Wikidata with their IDs only.'''
+    document = copy.deepcopy(document)
+    for item in document['items']:
+        if item['id'].startswith(('mardi:', 'wikidata:')):
+            item.pop('answers', None)
+            item.pop('blocks', None)
+
+    def strip(value):
+        if isinstance(value, dict):
+            if set(value) == {'id', 'text'}:
+                return value['id']
+            return {key: strip(entry) for key, entry in value.items()}
+        if isinstance(value, list):
+            return [strip(entry) for entry in value]
+        return value
+    return strip(document)
+
+
+def test_the_preview_follows_the_export_preview(model_catalog):
+    parts = document_preview(reference('white_2006'), model_catalog, lookup=False)
+    assert [part.heading for part in parts] == ['Mathematical Models', 'Formulas', 'Quantities / Quantity Kinds',
+                                                'Research Problems', 'Academic Disciplines', 'Publications']
+    [model] = entries(parts, 'model')
+    assert model.item.label == 'opiate-using career ODE model' and model.item.source == 'new'
+    assert model.item.anchor == anchor(model.item.id)
+    assert 'is deterministic' in ' '.join(model.properties).lower()
+    relations = {relation.label: relation for relation in model.relations}
+    for text in [*relations, *model.properties]:         # the questionnaire's links to the portal are dropped
+        assert not any(mark in text for mark in ('<', '&#', '\u2197')), text
+    assert any(label.lower() == 'contains governing equation' for label in relations)
+    governing = next(relation for label, relation in relations.items() if 'governing' in label.lower())
+    assert [target.label for target in governing.targets] == ['opiate-using career ODE system']
+    assert governing.targets[0].anchor                       # a link to the formula on the same page
+    problem = next(relation for label, relation in relations.items() if 'research problem' in label.lower())
+    assert problem.targets[0].source == 'wikidata' and problem.targets[0].url.endswith('Q3378593')
+    assert problem.targets[0].label == 'substance dependence'
+
+
+def test_formulas_show_their_symbols_and_quantities(model_catalog):
+    formulas = entries(document_preview(reference('white_2006'), model_catalog, lookup=False), 'formulation')
+    susceptibles = next(entry for entry in formulas if entry.item.label.startswith('susceptibles'))
+    assert susceptibles.formulas == ['\\frac{dS}{dt} = \\Lambda - \\frac{\\beta_1 U_1 S}{N} - \\mu S']
+    symbols = dict(susceptibles.elements)
+    assert symbols['S'].label == 'number of susceptible individuals' and symbols['S'].source == 'mardi'
+
+
+def test_items_without_a_name_get_their_labels(model_catalog):
+    asked = []
+
+    def lookup(identifiers):
+        asked.extend(identifiers)
+        return {'wikidata:Q3378593': ('substance dependence', 'need for a drug')}
+    [model] = entries(document_preview(bare(reference('white_2006')), model_catalog, lookup=lookup), 'model')
+    target = next(relation for relation in model.relations if 'research problem' in relation.label.lower()).targets[0]
+    assert target.label == 'substance dependence' and target.description == 'need for a drug'
+    assert 'wikidata:Q3378593' in asked and not any(identifier.startswith('user:') for identifier in asked)
+
+
+def test_a_source_that_does_not_answer_leaves_the_ids(model_catalog, monkeypatch):
+    def fails(*args, **kwargs):
+        raise OSError('no network')
+    monkeypatch.setattr('MaRDMO.sources.wikibase.entities_of', fails)
+    [model] = entries(document_preview(bare(reference('white_2006')), model_catalog), 'model')
+    target = next(relation for relation in model.relations if 'research problem' in relation.label.lower()).targets[0]
+    assert target.label == 'wikidata:Q3378593' and target.url.endswith('Q3378593')
+
+
+def test_labels_are_asked_once_and_kept(monkeypatch, db):
+    calls = []
+
+    def entities_of(source, qids, props, waits=()):
+        calls.append((source, sorted(qids)))
+        return {qid: {'labels': {'en': {'value': f'label {qid}'}}, 'descriptions': {}} for qid in qids}
+    monkeypatch.setattr('MaRDMO.sources.wikibase.entities_of', entities_of)
+    first = preview_module.labels(['mardi:Q1', 'wikidata:Q2', 'user:x'])
+    second = preview_module.labels(['mardi:Q1'])
+    assert first == {'mardi:Q1': ('label Q1', ''), 'wikidata:Q2': ('label Q2', '')} and second['mardi:Q1']
+    assert sorted(calls) == [('mardi', ['Q1']), ('wikidata', ['Q2'])]
+
+
+def test_the_summary_of_an_upload_shows_the_preview(project, owner, client):
+    empty = owner(project('mardmo-model-catalog'))
+    text = page(upload(client, empty, reference('white_2006')))
+    assert 'What the document holds' in text
+    assert 'opiate-using career ODE system' in text and 'mardmo-document-entry' in text
+    assert f'href="#{anchor("user:05752fd0-e021-5707-b679-b60a1726ed32")}"' in text
+    assert 'MathJax-script' in text
+    assert 'id="graph-data"' in text and 'result_graph.js' in text and 'id="tab-graph-btn"' in text
+
+
+def test_the_graph_connects_the_items_as_the_result_page_does(model_catalog):
+    graph = document_graph(document_preview(reference('white_2006'), model_catalog, lookup=False))
+    nodes = {node['id']: node for node in graph['nodes']}
+    model = next(node for node in nodes.values() if node['label'] == 'opiate-using career ODE model')
+    assert model['node_type'] == 'new' and model['cls'] == 'Mathematical Model' and not model['url']
+    problem = nodes['wikidata:Q3378593']
+    assert problem['node_type'] == 'item' and problem['url'].endswith('Q3378593') and not problem['cls']
+    edges = {(edge['source'], edge['target']): edge for edge in graph['edges']}
+    assert edges[(model['id'], 'wikidata:Q3378593')]['label'].lower().startswith('research problem')
+    system = next(node for node in nodes.values() if node['label'] == 'opiate-using career ODE system')
+    assert system['cls'] == 'Formula' and edges[(model['id'], system['id'])]['label'] == 'contains governing equation'
+    formulas = [node for node in nodes.values() if node['node_type'] == 'literal']
+    assert formulas and all(node['label'].startswith('\\(') and node['label'].endswith('\\)') for node in formulas)
+    symbols = [edge for edge in graph['edges'] if edge['label'] == 'Symbol']
+    assert symbols and all(nodes[edge['target']]['cls'] in ('Quantity', '') for edge in symbols)
+    assert {edge['source'] for edge in graph['edges']} | {edge['target'] for edge in graph['edges']} <= set(nodes)
+
+
+# A tool's notes on its statements (documents.offer)
+
+NOTES = [
+    {'item': 'user:9161c805-5eaa-5c56-8b77-e98679172bde', 'field': 'Formula', 'basis': 'stated', 'page': 3,
+     'locator': 'Eq. (1)', 'quote': 'dS/dt = Λ − β1 U1 S/N − μS', 'verified': True},
+    {'item': 'user:9161c805-5eaa-5c56-8b77-e98679172bde', 'field': 'Description', 'basis': 'stated', 'page': 4,
+     'locator': '', 'quote': 'susceptibles leave at rate mu', 'verified': False},
+    {'item': 'user:d5953f06-0c6f-53d7-b8ff-9c6f4f665212', 'field': 'Properties', 'basis': 'inferred',
+     'reason': 'The equations are ordinary differential equations in time.'},
+]
+
+
+def a_tool(request, pk):
+    return documents.offer(request, Project.objects.get(pk=pk), json.loads(request.body), 'paper.pdf',
+                           notes=NOTES)
+
+
+urlpatterns = [path('tool/<int:pk>/', a_tool), path('', include('tests.urls'))]
+
+
+def test_notes_are_shown_at_their_items(model_catalog):
+    formulas = entries(document_preview(reference('white_2006'), model_catalog, notes=NOTES, lookup=False),
+                       'formulation')
+    susceptibles = next(entry for entry in formulas if entry.item.label.startswith('susceptibles'))
+    assert [note.kind for note in susceptibles.notes] == ['found', 'not-found']
+    assert [note.field for note in susceptibles.flagged] == ['Description']
+
+
+@pytest.mark.urls(__name__)
+def test_a_tool_s_notes_are_in_the_summary(project, owner, client):
+    empty = owner(project('mardmo-model-catalog'))
+    text = page(client.post(f'/tool/{empty.pk}/', json.dumps(reference('white_2006')),
+                            content_type='application/json'))
+    assert 'mardmo-statement--not-found' in text and 'susceptibles leave at rate mu' in text
+    assert "1 statement found in the paper's text" in text and 'Eq. (1)' in text
+    assert 'mardmo-statement--inferred' in text and 'ordinary differential equations in time' in text
+    assert "the quote was not found in the paper&#x27;s text" in text or "the quote was not found" in text

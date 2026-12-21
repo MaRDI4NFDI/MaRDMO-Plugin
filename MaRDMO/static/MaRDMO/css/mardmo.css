@@ -345,3 +345,30 @@ a.btn.mardmo-button-link:focus {
 .mardmo-interview-link::before {
     content: "\2192\00a0";
 }
+
+/* The preview of a document in the summary of the import (exchange/preview.py) */
+.mardmo-document-preview h2 { margin-top: 28px; }
+.mardmo-document-entry { border-left: 3px solid #e5e5e5; padding: 6px 0 6px 12px; margin: 10px 0 16px; }
+.mardmo-document-entry:target { border-left-color: #337ab7; background-color: #f5f9fd; }
+.mardmo-document-entry__head { display: flex; align-items: flex-start; gap: 10px; }
+.mardmo-document-link { white-space: nowrap; font-size: 0.9em; padding-top: 2px; }
+.mardmo-document-line { margin: 4px 0; }
+.mardmo-document-key { color: #666; }
+.mardmo-document-formula { overflow-x: auto; margin: 4px 0; }
+.mardmo-statements { margin: 4px 0; }
+.mardmo-statement { display: inline-block; vertical-align: top; margin: 0 10px 4px 0; }
+.mardmo-statement > summary { cursor: pointer; list-style: none; font-size: 0.9em; }
+.mardmo-statement > summary::-webkit-details-marker { display: none; }
+.mardmo-statement--not-found > summary { color: #a94442; }
+.mardmo-statement--inferred > summary { color: #31708f; }
+.mardmo-statement--found > summary { color: #3c763d; }
+.mardmo-statement[open] { display: block; }
+.mardmo-statement__text { background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 3px; padding: 6px 10px;
+                          margin: 4px 0; font-size: 0.9em; }
+
+/* The import's summary with the result page's graph (result.css) in RDMO's column */
+.mardmo-document.btn-group { margin: 6px 0 4px; }
+.mardmo-document #view-list,
+.mardmo-document #cy-wrapper { width: 100%; margin: 0; }
+.mardmo-document [hidden] { display: none !important; }
+.mardmo-document #cy { height: 600px; margin-top: 12px; }

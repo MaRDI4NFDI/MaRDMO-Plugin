@@ -1,0 +1,24 @@
+{% load i18n static %}
+{# The graph view: a Cytoscape graph of graph_data with the texts graph_texts (export/success.py); #}
+{# the page has the tab buttons tab-list-btn / tab-graph-btn and the list in #view-list.          #}
+<div id="view-graph" hidden>
+    <div id="cy-wrapper">
+        <div id="cy"></div>
+        <div class="result-graph-buttons">
+            <button type="button" id="btn-zoom-in">+</button>
+            <button type="button" id="btn-zoom-out">&minus;</button>
+            <button type="button" id="btn-fit" title="{% translate 'Fit all' %}">&#x26F6;</button>
+            <button type="button" id="btn-fullscreen" title="{% translate 'Fullscreen' %}">&#x2922;</button>
+        </div>
+        <div id="cy-legend"></div>
+    </div>
+</div>
+
+<!-- Qualifier tooltip (shared, fixed position) -->
+<div id="cy-tooltip" hidden></div>
+
+{{ graph_data|json_script:"graph-data" }}
+{{ graph_texts|json_script:"graph-texts" }}
+<script>var MARDI_URI = "{{ mardi_uri|escapejs }}";</script>
+<script src="{% static 'MaRDMO/js/cytoscape.min.js' %}"></script>
+<script src="{% static 'MaRDMO/js/result_graph.js' %}?v={{ mardmo_version }}"></script>

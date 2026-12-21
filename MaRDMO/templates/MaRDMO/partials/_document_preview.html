@@ -1,0 +1,64 @@
+{% load i18n %}
+{# What a document holds and how its items connect, before the import (exchange/preview.py) #}
+<div class="mardmo-preview mardmo-document-preview">
+{% for part in preview %}
+    <h2>{{ part.heading }} <small class="text-muted">({{ part.entries|length }})</small></h2>
+    {% for entry in part.entries %}
+    <div class="mardmo-document-entry" id="{{ entry.item.anchor }}">
+        <div class="mardmo-document-entry__head">
+            {% include "MaRDMO/partials/_item_card.html" with source=entry.item.source label=entry.item.label description=entry.item.description %}
+            {% if entry.item.url %}<a href="{{ entry.item.url }}" target="_blank" rel="noopener" class="mardmo-document-link">{% translate "open" %} &#x2197;</a>{% endif %}
+        </div>
+
+        {% if entry.notes %}
+        <div class="mardmo-statements">
+            {% for note in entry.flagged %}
+            <details class="mardmo-statement mardmo-statement--{{ note.kind }}">
+                <summary title="{% if note.kind == 'inferred' %}{% translate 'inferred' %}{% else %}{% translate 'not found in the text' %}{% endif %}">{% if note.kind == 'inferred' %}&#x24D8;{% else %}&#x26A0;{% endif %} {{ note.field }}</summary>
+                <div class="mardmo-statement__text">
+                {% if note.kind == 'inferred' %}
+                    {% translate "Inferred, not stated in the paper:" %} {{ note.reason|default:"-" }}
+                {% else %}
+                    {% blocktranslate trimmed with page=note.page|default:"?" %}Said to be stated on page {{ page }}, but the quote was not found in the paper's text:{% endblocktranslate %}
+                    {% if note.locator %}{{ note.locator }}:{% endif %} <q>{{ note.quote }}</q>
+                {% endif %}
+                </div>
+            </details>
+            {% endfor %}
+            {% if entry.found %}
+            <details class="mardmo-statement mardmo-statement--found">
+                <summary>&#x2713; {% blocktranslate trimmed count counter=entry.found|length %}{{ counter }} statement found in the paper's text{% plural %}{{ counter }} statements found in the paper's text{% endblocktranslate %}</summary>
+                <ul class="mardmo-statement__text">
+                {% for note in entry.found %}
+                    <li>{{ note.field }}: {% blocktranslate trimmed with page=note.page|default:"?" %}page {{ page }}{% endblocktranslate %}{% if note.locator %}, {{ note.locator }}{% endif %}{% if note.quote %}: <q>{{ note.quote }}</q>{% endif %}</li>
+                {% endfor %}
+                </ul>
+            </details>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% for formula in entry.formulas %}
+        <div class="mardmo-document-formula">\[{{ formula }}\]</div>
+        {% endfor %}
+        {% if entry.properties %}
+        <p class="mardmo-document-line"><span class="mardmo-document-key">{% translate "Properties" %}:</span> {{ entry.properties|join:", " }}</p>
+        {% endif %}
+        {% for key, text in entry.texts %}
+        <p class="mardmo-document-line"><span class="mardmo-document-key">{{ key }}:</span> {{ text }}</p>
+        {% endfor %}
+        {% if entry.elements %}
+        <p class="mardmo-document-line"><span class="mardmo-document-key">{% translate "Symbols" %}:</span>
+            {% for symbol, quantity in entry.elements %}\({{ symbol }}\) &rarr; {% if quantity %}{% include "MaRDMO/partials/_document_target.html" with target=quantity %}{% else %}-{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}
+        </p>
+        {% endif %}
+        {% for relation in entry.relations %}
+        <p class="mardmo-document-line"><span class="mardmo-document-key">{{ relation.label }}:</span>
+            {% for target in relation.targets %}{% include "MaRDMO/partials/_document_target.html" %}{% if not forloop.last %}, {% endif %}{% endfor %}
+            {% if relation.assumptions %}<span class="text-muted">&ndash; {% translate "assumptions" %}: {% for target in relation.assumptions %}{% include "MaRDMO/partials/_document_target.html" %}{% if not forloop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+        </p>
+        {% endfor %}
+    </div>
+    {% endfor %}
+{% endfor %}
+</div>

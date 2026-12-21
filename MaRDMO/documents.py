@@ -40,10 +40,12 @@ from rdmo.projects.exports import Export
 from rdmo.projects.imports import Import
 from rdmo.projects.models import Project
 
-from . import services
+from . import VERSION, services
 from .core.catalogs import catalog_of
 from .core.ids import is_portal_item, new_publication
 from .exchange.document import FORMAT, ID, SECTION, DocumentError, check_document, version_hint
+from .exchange.preview import document_graph, document_preview
+from .export.success import graph_texts
 from .export.store import _job_belongs_to_session, _progress_store, _register_job_for_session
 from .export.upload import in_language
 
@@ -163,21 +165,30 @@ def forget(request):
         Path(stored['file']).unlink(missing_ok=True)
 
 
-def _summary_page(request, project, document, file_name, file, hints=()):
-    '''Keep the checked *document* (in *file*) in the session for the import, and show its summary.'''
+def _summary_page(request, project, document, file_name, file, hints=(), notes=None):
+    '''Keep the checked *document* (in *file*) in the session for the import, and show its summary.
+
+    The summary counts the items per section and shows what the document
+    holds and how its items connect (:func:`~MaRDMO.exchange.preview.document_preview`),
+    with a tool's *notes* on its statements, as a list and as the graph of the result page.
+    '''
     forget(request)
     request.session[SESSION_KEY] = {'project': project.id, 'file': file}
     hint = version_hint(document)
+    preview = document_preview(document, project.catalog, notes)
     return render(request, 'MaRDMO/import_summary.html', {
         'project': project, 'file_name': file_name,
         'action': reverse('project_update_import', kwargs={'pk': project.id, 'format': import_key()}),
         'rows': summary(document), 'total': len(document.get('items', [])),
         'new_publications': sum(1 for entry in document.get('items', []) if new_publication(entry.get(ID))),
         'hints': ([hint] if hint else []) + list(hints),
+        'preview': preview,
+        'graph_data': document_graph(preview), 'graph_texts': graph_texts(),
+        'mardmo_version': VERSION,
     }, status=200)
 
 
-def offer(request, project, document, name, hints=()):
+def offer(request, project, document, name, hints=(), notes=None):
     '''The summary of MaRDMO's import for a *document* another tool made, as after an upload.
 
     For tools that make documents inside RDMO (MaRDMO-LLM's import of a
@@ -185,7 +196,11 @@ def offer(request, project, document, name, hints=()):
     an uploaded one is (the user's permission to import into *project*, an
     empty interview of a documentation catalog, :func:`check_document`);
     the summary names it *name* and shows *hints* (e.g. problems the tool
-    left).  "Import" then goes on in :class:`DocumentImport`, with its job
+    left) and the tool's *notes* on the statements of the items, shown
+    at their items (provisional, until the provenance is in the document,
+    #359): dicts with ``item``, ``field``, ``basis`` (``stated`` or
+    ``inferred``), ``page``, ``locator``, ``quote``, ``reason`` and
+    ``verified`` (:class:`~MaRDMO.exchange.preview.Note`).  "Import" then goes on in :class:`DocumentImport`, with its job
     and its page of unfilled items; what fails here is RDMO's error page.
 
     Raises:
@@ -206,7 +221,7 @@ def offer(request, project, document, name, hints=()):
     if problems:
         return _error(request, _('The document cannot be imported into this project:'), *problems)
     file = handle_fetched_file(json.dumps(document, ensure_ascii=False).encode('utf-8'))
-    return _summary_page(request, project, document, name, file, hints)
+    return _summary_page(request, project, document, name, file, hints, notes)
 
 
 class UploadForm(forms.Form):

@@ -1,0 +1,428 @@
+'''What a document holds, as the summary of the import shows it before anything is written.
+
+:func:`document_preview` reads a document of the exchange format with the
+layout of its catalog (:mod:`MaRDMO.exchange.layout`): per section its
+items with source, label and short description, their formulas and
+properties, and how they connect to each other: the relations of their
+blocks ("contains governing equation", with the assumptions), the symbols
+of their formulas and the quantities they stand for, and the items their
+answers refer to.  The look follows the preview of the export, so that
+what is checked before the import is what the preview shows after it.
+
+Items of the MaRDI Portal and Wikidata that come without a name (a tool's
+document often holds only their IDs) get their labels and short
+descriptions from the portal and Wikidata (:func:`labels`); where neither
+answers, the ID stays, with its link.
+
+A tool that made the document may add *notes* on its statements
+(:class:`Note`, MaRDMO-LLM's provenance of each answer: taken from the
+paper and found in its text, or inferred).  They are provisional: the
+provenance in the document itself (#359) will replace them.
+'''
+import html
+import logging
+import re
+from dataclasses import dataclass, field
+
+from django.core.cache import cache
+from django.utils.html import strip_tags
+from django.utils.translation import gettext as _
+
+from ..core.catalogs import catalog_of
+from ..core.config import get_item_url
+from ..core.ids import is_portal_item
+from ..core.values import extract_parts
+from .document import ANSWERS, BLOCKS, ID, SECTION, fields_of
+from .layout import _questions, layout
+
+logger = logging.getLogger(__name__)
+
+HEADINGS = {
+    'model': 'Mathematical Models', 'formulation': 'Formulas', 'quantity': 'Quantities / Quantity Kinds',
+    'task': 'Computational Tasks', 'problem': 'Research Problems', 'field': 'Academic Disciplines',
+    'publication': 'Publications',
+}
+'''The headings of the export's preview, by section key; other sections keep their titles.'''
+
+ORDER = ('model', 'formulation', 'quantity', 'task', 'problem', 'field', 'publication')
+'''The order of the sections in the preview of a model documentation; others follow in the catalog's order.'''
+
+CLASSES = {
+    'Mathematical Model': 'Mathematical Model', 'Mathematical Formulation': 'Formula', 'Quantity': 'Quantity',
+    'Task': 'Computational Task', 'Research Problem': 'Research Problem', 'Research Field': 'Academic Discipline',
+    'Publication': 'Publication', 'Algorithm': 'Algorithm', 'Problem': 'Algorithmic Task', 'Software': 'Software',
+    'Benchmark': 'Benchmark', 'Workflow': 'Workflow', 'Process Step': 'Process Step', 'Hardware': 'Hardware',
+    'Data Set': 'Dataset',
+}
+'''The classes of the result page's graph (export/success.py: CLASS_ORDER, its colours), by section title.'''
+
+LABEL_CACHE = 60 * 60 * 24
+'''Seconds a label of the portal or Wikidata is kept.'''
+
+SHORT = 200
+'''Characters of a description shown in the preview.'''
+
+
+@dataclass
+class Item:
+    '''An item as the preview names it: in the document (with its anchor) or only referred to.'''
+    id: str
+    label: str
+    description: str = ''
+    source: str = 'new'
+    url: str = ''
+    anchor: str = ''
+
+
+@dataclass
+class Relation:
+    '''A relation of an item: its name, the items it points to, and the assumptions under which it holds.'''
+    label: str
+    targets: list
+    assumptions: list = field(default_factory=list)
+
+
+@dataclass
+class Note:
+    '''What a tool says about a statement (an answer) of an item: from where it took it.
+
+    ``basis`` is ``stated`` (the paper says so; ``page``, ``locator`` and
+    ``quote`` say where, ``verified`` whether the quote was found in the
+    paper's text) or ``inferred`` (``reason`` says why).
+    '''
+    field: str
+    basis: str
+    page: int | None = None
+    locator: str = ''
+    quote: str = ''
+    reason: str = ''
+    verified: bool | None = None
+
+    @property
+    def kind(self):
+        '''``found``, ``not-found`` or ``inferred``: the mark of the preview.'''
+        if self.basis != 'stated':
+            return 'inferred'
+        return 'found' if self.verified else 'not-found'
+
+
+@dataclass
+class Entry:
+    '''An item of the document with what the preview shows of it.'''
+    item: Item
+    formulas: list = field(default_factory=list)
+    properties: list = field(default_factory=list)
+    texts: list = field(default_factory=list)
+    relations: list = field(default_factory=list)
+    elements: list = field(default_factory=list)
+    notes: list = field(default_factory=list)
+
+    @property
+    def found(self):
+        '''The notes of statements found in the paper's text.'''
+        return [note for note in self.notes if note.kind == 'found']
+
+    @property
+    def flagged(self):
+        '''The notes that want a look: not found in the paper, or inferred.'''
+        return [note for note in self.notes if note.kind != 'found']
+
+
+@dataclass
+class Part:
+    '''A section of the preview: its heading and its entries.'''
+    key: str
+    heading: str
+    entries: list
+    cls: str = ''
+
+
+def anchor(identifier):
+    '''The HTML id of the item *identifier* on the page.'''
+    return 'mardmo-item-' + re.sub(r'[^A-Za-z0-9_-]', '-', identifier or '')
+
+
+def source_of(identifier):
+    if is_portal_item(identifier):
+        return identifier.split(':', 1)[0]
+    return 'new'
+
+
+def url_of(identifier):
+    if not is_portal_item(identifier):
+        return ''
+    source, qid = identifier.split(':', 1)
+    return get_item_url(source) + qid
+
+
+def _short(text):
+    text = ' '.join(strip_tags(text or '').split())
+    return text if len(text) <= SHORT else text[:SHORT - 1].rstrip() + '…'
+
+
+def labels(identifiers):
+    '''``{ID: (label, description)}`` of items of the MaRDI Portal and Wikidata (one request per source).
+
+    Labels are kept in Django's cache for a day.  A source that does not
+    answer leaves its items out: the preview shows their IDs.
+    '''
+    from ..sources.wikibase import entities_of
+
+    found, wanted = {}, {}
+    for identifier in set(identifiers):
+        if not is_portal_item(identifier):
+            continue
+        cached = cache.get(f'mardmo:label:{identifier}')
+        if cached is not None:
+            found[identifier] = tuple(cached)
+        else:
+            source, qid = identifier.split(':', 1)
+            wanted.setdefault(source, []).append(qid)
+    for source, qids in wanted.items():
+        try:
+            entities = entities_of(source, qids, 'labels|descriptions', waits=())
+        except Exception as error:              # noqa: BLE001 (the preview goes on with the IDs)
+            logger.warning('No labels of %s for the import summary: %s', source, error)
+            continue
+        for qid, entity in entities.items():
+            label = (entity.get('labels') or {}).get('en', {}).get('value', '')
+            description = (entity.get('descriptions') or {}).get('en', {}).get('value', '')
+            if label:
+                found[f'{source}:{qid}'] = (label, description)
+                cache.set(f'mardmo:label:{source}:{qid}', [label, description], LABEL_CACHE)
+    return found
+
+
+def _references(entry):
+    '''``[(ID, text)]`` of an answer that refers to items (an ID, ``{'id', 'text'}``, or a list of them).'''
+    entries = entry if isinstance(entry, list) else [entry]
+    found = []
+    for value in entries:
+        if isinstance(value, str) and value:
+            found.append((value, ''))
+        elif isinstance(value, dict) and value.get('id'):
+            found.append((value['id'], value.get('text') or ''))
+    return found
+
+
+def _texts(entry):
+    entries = entry if isinstance(entry, list) else [entry]
+    return [value for value in entries if isinstance(value, str) and value.strip()]
+
+
+class _Names:
+    '''The names of all items the document holds or refers to: its own answers, the texts of references, lookups.'''
+
+    def __init__(self, document, sections, lookup):
+        self.names, self.in_document = {}, set()
+        for item in document.get('items', []):
+            identifier = item.get(ID) or ''
+            self.in_document.add(identifier)
+            answers = item.get(ANSWERS) or {}
+            if answers.get('Name'):
+                self.names[identifier] = (str(answers['Name']), str(answers.get('Description') or ''))
+        for item in document.get('items', []):
+            for identifier, text in self._referred(item, sections):
+                if identifier not in self.names and text:
+                    label, description, __ = extract_parts(text)
+                    self.names[identifier] = (label, description)
+        if lookup:
+            missing = [identifier for identifier in self._all(document, sections) if identifier not in self.names]
+            self.names.update(lookup(missing))
+
+    def _referred(self, item, sections):
+        section = sections.get(item.get(SECTION))
+        if section is None:
+            return
+        answers, __, blocks = fields_of(section)
+        for key, entry in (item.get(ANSWERS) or {}).items():
+            if key in answers and answers[key].external_id:
+                yield from _references(entry)
+        for name, rows in (item.get(BLOCKS) or {}).items():
+            for row in rows or []:
+                for key, entry in (row or {}).items():
+                    if key in blocks.get(name, {}) and blocks[name][key].external_id:
+                        yield from _references(entry)
+
+    def _all(self, document, sections):
+        found = list(self.in_document)
+        for item in document.get('items', []):
+            found += [identifier for identifier, __ in self._referred(item, sections)]
+        return found
+
+    def item(self, identifier):
+        label, description = self.names.get(identifier, ('', ''))
+        return Item(id=identifier, label=label or identifier, description=_short(description),
+                    source=source_of(identifier), url=url_of(identifier),
+                    anchor=anchor(identifier) if identifier in self.in_document else '')
+
+
+def _plain(text):
+    '''*text* of the questionnaire without markup: its links to the portal (``<a …><sup>↗</sup></a>``) are dropped.'''
+    text = re.sub(r'<a\b[^>]*>.*?</a>', '', text or '', flags=re.S)
+    return ' '.join(html.unescape(strip_tags(text)).split())
+
+
+def _option_labels(sections):
+    '''``{option URI: text}`` of the options of *sections*, in the language of the page.'''
+    from rdmo.options.models import Option
+    uris = {uri for section in sections.values() for item in section.fields for uri in item.options.values()}
+    return {option.uri: _plain(option.text) for option in Option.objects.filter(uri__in=uris)}
+
+
+def _question_texts(catalog):
+    '''``{attribute URI: question text}`` in the language of the page.'''
+    return {uri: _plain(question.text) for uri, question in _questions(catalog).items()}
+
+
+def _option_label(item, slug, options):
+    uri = item.options.get(slug) if isinstance(slug, str) else None
+    return options.get(uri) or (slug.replace('-', ' ') if isinstance(slug, str) else '')
+
+
+def _entry(item, section, names, options, questions, notes):
+    answers, groups, blocks = fields_of(section)
+    entry = Entry(item=names.item(item.get(ID) or ''))
+    for key, value in (item.get(ANSWERS) or {}).items():
+        field_ = answers.get(key)
+        if field_ is None or key in ('Name', 'Description'):
+            continue
+        if field_.external_id:
+            targets = [names.item(identifier) for identifier, __ in _references(value)]
+            if targets:
+                entry.relations.append(Relation(questions.get(field_.uri) or field_.text or key, targets))
+        elif key == 'Formula':
+            entry.formulas += _texts(value)
+        elif field_.options and not field_.option_text:
+            values = value if isinstance(value, list) else [value]
+            entry.properties += [_option_label(field_, slug, options) for slug in values if slug]
+        elif field_.option_text:
+            for row in value if isinstance(value, list) else [value]:
+                if isinstance(row, dict) and row.get('text'):
+                    entry.texts.append((_option_label(field_, row.get('option'), options), row['text']))
+        else:
+            for text in _texts(value):
+                entry.texts.append((questions.get(field_.uri) or key, _short(text)))
+    for key, rows in (item.get(ANSWERS) or {}).items():
+        if key in groups:
+            name_key = next((key3 for key3 in groups[key] if 'name' in key3.lower()), next(iter(groups[key])))
+            names_of_rows = [row.get(name_key, '') for row in rows or [] if isinstance(row, dict)]
+            names_of_rows = [str(name) for name in names_of_rows if name]
+            if names_of_rows:
+                entry.texts.append((key, ', '.join(names_of_rows)))
+    for name, rows in (item.get(BLOCKS) or {}).items():
+        fields = blocks.get(name, {})
+        for row in rows or []:
+            _block_row(entry, row or {}, fields, names, options)
+    entry.notes = list(notes)
+    return entry
+
+
+def _block_row(entry, row, fields, names, options):
+    '''A row of a block: a relation (an option and its items) or a symbol of a formula and its quantity.'''
+    kind = next((key for key, item in fields.items() if item.options and key in row), None)
+    references = [(key, item) for key, item in fields.items() if item.external_id and key in row]
+    texts = [(key, item) for key, item in fields.items()
+             if not item.external_id and not item.options and key in row]
+    if kind is not None:
+        main = [key for key, __ in references if 'Assumption' not in key]
+        assumed = [key for key, __ in references if 'Assumption' in key]
+        targets = [names.item(identifier) for key in main for identifier, __ in _references(row[key])]
+        assumptions = [names.item(identifier) for key in assumed for identifier, __ in _references(row[key])]
+        if targets:
+            entry.relations.append(Relation(_option_label(fields[kind], row[kind], options), targets, assumptions))
+    elif texts and references:
+        symbol = ' '.join(_texts(row[texts[0][0]]))
+        quantities = [names.item(identifier) for key, __ in references for identifier, __ in _references(row[key])]
+        entry.elements.append((symbol, quantities[0] if quantities else None))
+
+
+def _notes(notes):
+    '''``{item ID: [Note]}`` of the notes a tool gave (dicts in the shape of :class:`Note`, with ``item``).'''
+    found = {}
+    for note in notes or ():
+        if not isinstance(note, dict) or not note.get('item'):
+            continue
+        found.setdefault(note['item'], []).append(Note(
+            field=str(note.get('field') or ''), basis=str(note.get('basis') or 'stated'), page=note.get('page'),
+            locator=str(note.get('locator') or ''), quote=str(note.get('quote') or ''),
+            reason=str(note.get('reason') or ''), verified=note.get('verified')))
+    return found
+
+
+def document_preview(document, catalog=None, notes=None, lookup=True):
+    '''The parts of the preview of *document*: ``[Part]``, sections in the order of the export's preview.
+
+    Args:
+        document: A document of the exchange format (checked already).
+        catalog:  Its RDMO catalog (default: the one the document names).
+        notes:    A tool's notes on the statements of the items (see :class:`Note`): dicts with
+                  ``item``, ``field``, ``basis``, ``page``, ``locator``, ``quote``, ``reason``, ``verified``.
+        lookup:   Whether items of the portal and Wikidata without a name get their labels (:func:`labels`),
+                  or a function in its place.
+    '''
+    from rdmo.questions.models import Catalog
+    if catalog is None:
+        entry = next((entry for entry in _catalogs() if entry.name == document.get('catalog')), None)
+        catalog = Catalog.objects.get(uri=entry.uri) if entry else None
+    if catalog is None or catalog_of(catalog) is None:
+        return []
+    sections = layout(catalog)
+    names = _Names(document, sections, labels if lookup is True else (lookup or None))
+    options, questions, notes = _option_labels(sections), _question_texts(catalog), _notes(notes)
+    parts = {}
+    for item in document.get('items', []):
+        section = sections.get(item.get(SECTION))
+        if section is None:
+            continue
+        if section.key not in parts:
+            parts[section.key] = Part(section.key, _(HEADINGS.get(section.key, section.title)), [],
+                                      CLASSES.get(section.title, section.title))
+        parts[section.key].entries.append(_entry(item, section, names, options, questions,
+                                                 notes.get(item.get(ID) or '', [])))
+    keys = [key for key in ORDER if key in parts] + [key for key in parts if key not in ORDER]
+    return [parts[key] for key in keys]
+
+
+def document_graph(parts):
+    '''The graph of the preview *parts* for the result page's script: ``{'nodes': […], 'edges': […]}``.
+
+    Shaped as :func:`MaRDMO.export.success.result_graph`: items new to the
+    portal are ``'new'`` nodes of their class, items of the MaRDI Portal and
+    Wikidata ``'item'`` nodes with their links, formulas ``'literal'``
+    nodes; the edges are the relations (assumptions as qualifiers), the
+    formulas and the symbols of the formulas with the quantities they stand for.
+    '''
+    nodes, edges = {}, []
+
+    def node(item, cls=''):
+        if item.id not in nodes:
+            nodes[item.id] = {'id': item.id, 'label': item.label, 'node_type': 'new' if item.source == 'new' else 'item',
+                              'cls': cls if item.source == 'new' else '', 'url': item.url}
+        return item.id
+
+    def edge(source, target, label, qualifiers=()):
+        edges.append({'source': source, 'target': target, 'label': label, 'qualifiers': list(qualifiers)})
+
+    entries = [(part, entry) for part in parts for entry in part.entries]
+    for part, entry in entries:
+        node(entry.item, part.cls)
+    for __, entry in entries:
+        source = entry.item.id
+        for number, formula in enumerate(entry.formulas):
+            literal = f'_formula_{len(nodes)}_{number}'
+            nodes[literal] = {'id': literal, 'label': '\\(' + formula + '\\)', 'node_type': 'literal', 'cls': '', 'url': ''}
+            edge(source, literal, _('Formula'))
+        for relation in entry.relations:
+            qualifiers = [{'prop': _('assumption'), 'obj': item.label, 'obj_url': item.url} for item in relation.assumptions]
+            for target in relation.targets:
+                edge(source, node(target), relation.label, qualifiers)
+        for symbol, quantity in entry.elements:
+            if quantity is not None:
+                edge(source, node(quantity), _('Symbol'), [{'prop': _('Symbol'), 'obj': symbol}])
+    return {'nodes': list(nodes.values()), 'edges': edges}
+
+
+def _catalogs():
+    from ..core.catalogs import catalogs
+    return catalogs().values()

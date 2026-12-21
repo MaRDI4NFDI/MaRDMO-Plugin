@@ -139,7 +139,14 @@ because the catalog decides what is documented:
    version this MaRDMO reads, of the project's catalog (`check_document`).
    A summary shows how many items of each section are new, from the MaRDI
    Portal or from Wikidata, and the new publications. It says when the
-   document was written with another questionnaire version.
+   document was written with another questionnaire version. Below it,
+   "What the document holds" shows the items as the preview of the export
+   does (`exchange/preview.py`): per section their source, label and short
+   description, formulas, properties, symbols with their quantities, and
+   relations with their assumptions. Items of the portal and Wikidata
+   without a name get their labels and descriptions looked up (kept for a
+   day). The tab **Graph** shows the same as the graph of the export's
+   result page.
 4. **Import** writes the document with `services.write` in the background;
    the progress page is the one of the export. Items of the portal and
    Wikidata are filled in as the interview fills them in. An item that cannot
@@ -156,10 +163,15 @@ the lines `PROJECT_IMPORTS` and `PROJECT_IMPORTS_LIST` of the README
 
 A tool that makes documents inside RDMO (MaRDMO-LLM's import of a paper)
 hands its document to the same summary instead of an upload: its view
-returns `MaRDMO.documents.offer(request, project, document, name, hints)`.
+returns `MaRDMO.documents.offer(request, project, document, name, hints, notes)`.
 The document is checked as an uploaded one (permission, empty interview,
 catalog, `check_document`); the summary names it *name* and shows the
-tool's *hints*, and "Import" goes on as above.
+tool's *hints*, and "Import" goes on as above. *notes* are the tool's
+notes on the statements of the items (dicts with `item`, `field`, `basis`
+`stated` or `inferred`, `page`, `locator`, `quote`, `reason`, `verified`):
+the summary marks statements not found in the paper's text and inferred
+ones at their items. They are provisional: the provenance in the document
+itself (#359) will replace them.
 
 ## Services
 
