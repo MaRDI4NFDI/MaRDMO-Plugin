@@ -23,7 +23,8 @@ Only reading requests are sent (READ_ONLY)::
     LIVE=1 pytest tests/live --force-enable-socket
 
 LIVE_REPORT=<file> writes what changed as Markdown (the nightly workflow
-puts it in the run's summary and its issue).
+puts it in the run's summary and its issue; it runs the failed tests once
+more after a pause and reports only what fails twice).
 '''
 import json
 import os
