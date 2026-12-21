@@ -35,11 +35,12 @@ from .components.publication.handlers import look_up_citation
 from .components.publication.worker import typed_identifiers, write_identifiers
 from .components.tex_check import check_formula
 from .core.catalogs import catalog_of, catalogs
-from .core.ids import NOT_FOUND, is_portal_item, new_publication, publication_identifier
+from .core.ids import NOT_FOUND, is_portal_item, item_text, new_publication, publication_identifier
 from .core.searches import PROVIDERS
 from .core.values import extract_parts
 from .exchange.document import (
-    ANSWERS, BLOCKS, FORMAT, ID, SECTION, DocumentError, check_document, read_document, version_hint, write_document,
+    ANSWERS, BLOCKS, FORMAT, ID, SECTION, DocumentError, check_document, fields_of, read_document, version_hint,
+    write_document,
 )
 from .exchange.layout import layout
 from .exchange.schema import json_schema
@@ -182,7 +183,10 @@ def _fill(project, document, progress=None, failed=None):
 
     As the interview does when such an item is selected: its handler
     (``router.HANDLER_MAP``) writes its answers and adds the pages of its
-    related items.  *progress* and *failed* as in :func:`write`.
+    related items.  Then the item's ID answer, and every answer that refers to
+    it by the ID alone, get the text of the dropdowns from the name and
+    description the handler wrote (:func:`_name_item`).  *progress* and
+    *failed* as in :func:`write`.
     '''
     handlers = HANDLER_MAP.get(catalog_of(project).name, {})
     sections = layout(project.catalog)
@@ -195,12 +199,37 @@ def _fill(project, document, progress=None, failed=None):
         value = project.values.filter(snapshot=None, attribute__uri=uri, set_prefix='',
                                       external_id=identifier).first()
         if handler and value:
-            def fill_in(handler=handler, value=value):
+            def fill_in(handler=handler, value=value, section=sections[entry[SECTION]]):
                 with batched_writes(), recording():
                     handler(value)
+                _name_item(project, section, value)
             _attempts(fill_in, failed, {ID: identifier, SECTION: entry[SECTION], 'text': value.text})
         if progress is not None:
             progress(done, len(bare))
+
+
+def _name_item(project, section, value):
+    '''Give the ID answer *value* of a filled-in item the text "Label (Description) [source]" of its page's answers.
+
+    Written without signals (``update``), as :func:`write_document` writes;
+    answers elsewhere that refer to the item with the same text as *value*
+    (its ID alone, see :func:`~MaRDMO.exchange.document.write_document`) get
+    it too.  A page without name keeps its text.
+    '''
+    answers, __, __ = fields_of(section)
+    found = {}
+    for key in ('Name', 'Description'):
+        question = answers.get(key)
+        if question is None:
+            continue
+        set_prefix, set_index, __ = question.storage(value.set_index)
+        stored = project.values.filter(snapshot=None, attribute__uri=question.uri, set_prefix=set_prefix,
+                                       set_index=set_index).first()
+        found[key] = stored.text if stored else ''
+    if not found.get('Name'):
+        return
+    text = item_text(found['Name'], found.get('Description', ''), value.external_id)
+    project.values.filter(snapshot=None, external_id=value.external_id, text=value.text).update(text=text)
 
 
 def _publications(project, document, fill, failed=None):

@@ -28,7 +28,7 @@ from MaRDMO.exchange.document import check_document, fields_of, read_document, w
 from MaRDMO.exchange.layout import layout
 from MaRDMO.exchange.schema import json_schema
 from tests.db.test_export import DOCUMENTATIONS, imported
-from tests.support.contract import changes, schema_path
+from tests.support.contract import changes, schema_path, tagged
 
 ROOT = Path(__file__).resolve().parents[2]
 REFERENCES = ROOT / 'tests' / 'data' / 'exchange'
@@ -70,7 +70,7 @@ def test_a_reference_document_is_written_and_comes_back_unchanged(project, name)
     assert check_document(document, catalog) == []
     copy = project(document['catalog'])
     write_document(copy, document)
-    assert read_document(copy) == document
+    assert read_document(copy) == tagged(document)
 
 
 def _keys(section):

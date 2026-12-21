@@ -3,7 +3,8 @@
 The documentations of tests/data/projects are read as documents
 (:func:`~MaRDMO.exchange.document.read_document`), written into an empty
 project (:func:`~MaRDMO.exchange.document.write_document`) and read again:
-both documents are the same, they match the JSON Schema of their catalog,
+both documents are the same (but for the source tags write_document adds to
+reference texts saved before the tag), they match the JSON Schema of their catalog,
 and the copy exports as the documentation (tests/data/golden).  A document
 written by hand, as a program would write it, uses names of its own as IDs
 and leaves out the texts of its references.
@@ -25,6 +26,7 @@ from MaRDMO.exchange.document import (
 from MaRDMO.exchange.layout import layout
 from MaRDMO.exchange.schema import json_schema
 from tests.db.test_export import DOCUMENTATIONS, compare, export, imported
+from tests.support.contract import tagged
 
 
 @pytest.mark.parametrize('name', DOCUMENTATIONS)
@@ -38,7 +40,7 @@ def test_a_documentation_goes_into_the_format_and_back(project, name):
     assert check_document(document, documentation.catalog) == []
     copy = project(document['catalog'])
     write_document(copy, document)
-    assert read_document(copy) == document
+    assert read_document(copy) == tagged(document)
 
 
 @pytest.mark.parametrize('name', DOCUMENTATIONS)

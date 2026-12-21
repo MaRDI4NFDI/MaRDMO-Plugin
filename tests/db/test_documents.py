@@ -15,6 +15,7 @@ from rdmo.projects.models import Membership
 
 from MaRDMO import services
 from tests.db.test_export import DOCUMENTATIONS, imported
+from tests.support.contract import tagged
 
 EXCHANGE = Path(__file__).resolve().parents[1] / 'data' / 'exchange'
 
@@ -108,7 +109,7 @@ def test_a_document_is_imported_into_an_empty_project(project, owner, client, in
     job = started.url.split('/')[-2]
     assert _progress_store[job]['phase'] == 'done'
     assert _progress_store[job]['redirect'] == f'/projects/{empty.pk}/'
-    assert services.read(empty) == reference('white_2006')
+    assert services.read(empty) == tagged(reference('white_2006'))
     # the progress page speaks of the import, and the session's file is gone
     assert 'Import complete!' in page(client.get(started.url))
     assert documents.SESSION_KEY not in client.session
@@ -120,7 +121,7 @@ def test_the_empty_values_of_an_opened_interview_are_cleared(project, owner, cli
     assert not documents.has_answers(opened)
     upload(client, opened, reference('white_2006'))
     client.post(f'/projects/{opened.pk}/import/mardmo-document/', {'step': 'import'})
-    assert services.read(opened) == reference('white_2006')
+    assert services.read(opened) == tagged(reference('white_2006'))
 
 
 def test_a_project_with_answers_is_refused(project, owner, client):
@@ -254,7 +255,7 @@ def json_round_trip(documentation, project, client, own):
     assert job['phase'] == 'done', job.get('error')
     assert job['unfilled'] == [] and job['redirect'] == f'/projects/{copied.pk}/'
     again = json.loads(client.get(f'/projects/{copied.pk}/export/mardmo-document/').content)
-    assert again == document
+    assert again == tagged(document)
     return copied
 
 
@@ -265,7 +266,7 @@ def test_a_downloaded_document_is_imported_unchanged(name, project, owner, clien
     monkeypatch.setattr(requests.Session, 'request', no_request)
     documentation = imported(project, name)
     copied = json_round_trip(documentation, project, client, owner)
-    assert services.read(copied) == services.read(documentation)
+    assert services.read(copied) == tagged(services.read(documentation))
 
 
 # A document another tool made (MaRDMO-LLM's import of a paper): documents.offer
@@ -306,7 +307,7 @@ def test_a_tool_s_document_goes_through_the_summary_and_the_import(project, owne
     del client.cookies[settings.LANGUAGE_COOKIE_NAME]
     started = client.post(f'/projects/{empty.pk}/import/mardmo-document/', {'step': 'import'})
     assert _progress_store[started.url.split('/')[-2]]['phase'] == 'done'
-    assert services.read(empty) == reference('white_2006')
+    assert services.read(empty) == tagged(reference('white_2006'))
     # once imported, the import's page refuses the filled project
     assert 'has answers already' in page(client.get(offer.url))
 

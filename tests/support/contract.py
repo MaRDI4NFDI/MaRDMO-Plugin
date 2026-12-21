@@ -88,3 +88,23 @@ if __name__ == '__main__':
     breaking, additive = changes(old, new)
     print('breaking:', *breaking or ['none'], sep='\n  ')
     print('additive:', *additive or ['none'], sep='\n  ')
+
+
+def tagged(document):
+    '''*document* as it comes back from a project: the texts of its references with the source tag (#226).
+
+    write_document gives a reference text without the tag of its item (an
+    answer saved before the tag, or a program's "Label (Description)") the
+    tag, as the dropdowns store it; everything else comes back unchanged.
+    '''
+    from MaRDMO.exchange.document import _tagged
+
+    def walk(value):
+        if isinstance(value, dict):
+            if 'id' in value and 'text' in value and 'section' not in value:
+                return {**value, 'text': _tagged(value['text'], value['id'])}
+            return {key: walk(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [walk(item) for item in value]
+        return value
+    return walk(document)

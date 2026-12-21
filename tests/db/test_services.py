@@ -26,6 +26,7 @@ from tests.db.conftest import select
 from tests.db.test_exchange import handwritten
 from tests.db.test_export import imported
 from tests.db.test_hydration import CASES
+from tests.support.contract import tagged
 
 MODEL = 'mardmo-model-catalog'
 DIJKSTRA = '10.1007/BF01386390'           # on the portal (Q78129)
@@ -75,6 +76,11 @@ def test_writing_fills_in_portal_items_without_answers(project, portal):
     services.write(plain, document, fill=False)
     assert len(services.read(filled)['items']) == 13  # tests/db/test_hydration.py's PAGES
     assert services.read(plain)['items'] == [{'id': SI_MODEL, 'section': 'Mathematical Model'}]
+    # The ID answer as the dropdown stores it, so the interview draws it as a filled dropdown (#226)
+    __, __, __, __, label, description = CASES['si_model']
+    id_texts = {p.pk: p.values.get(snapshot=None, set_prefix='', set_index=0, external_id=SI_MODEL,
+                                   attribute__uri__endswith='/id').text for p in (filled, plain)}
+    assert id_texts == {filled.pk: f'{label} ({description}) [mardi]', plain.pk: f'{SI_MODEL} [mardi]'}
 
 
 def test_a_portal_item_with_answers_is_written_as_it_is(project, monkeypatch):
@@ -83,7 +89,7 @@ def test_a_portal_item_with_answers_is_written_as_it_is(project, monkeypatch):
     documentation = imported(project, 'white_2006')
     copy = project(MODEL)
     services.write(copy, services.read(documentation))
-    assert services.read(copy) == services.read(documentation)
+    assert services.read(copy) == tagged(services.read(documentation))  # tags of old answers added (#226)
 
 
 def test_only_portal_items_are_items(db):

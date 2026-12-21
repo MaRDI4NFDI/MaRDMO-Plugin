@@ -355,6 +355,12 @@ a.btn.mardmo-button-link:focus {
 .mardmo-document-line { margin: 4px 0; }
 .mardmo-document-key { color: #666; }
 .mardmo-document-formula { overflow-x: auto; margin: 4px 0; }
+.mardmo-document-fields { margin: 6px 0; }
+.mardmo-document-fields dt { color: #666; font-weight: normal; margin-top: 6px; }
+.mardmo-document-fields dt::after { content: ":"; }
+.mardmo-document-fields dd { margin: 1px 0 1px 1.5em; }
+.mardmo-document-fields .mardmo-document-assumptions { margin-left: 3em; color: #777; }
+.mardmo-document-fields .mardmo-document-assumption { display: block; margin-left: 1.5em; }
 .mardmo-statements { margin: 4px 0 8px; }
 .mardmo-statements__tabs { display: flex; flex-wrap: wrap; gap: 2px 4px; }
 .mardmo-statement { position: relative; background: none; border: 1px solid transparent; border-bottom: 0;

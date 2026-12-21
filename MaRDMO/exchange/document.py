@@ -19,7 +19,8 @@ from rdmo.projects.models import Value
 
 from .. import QUESTIONNAIRE
 from ..core.catalogs import catalog_of
-from ..core.ids import NEW_ITEM, is_item_id, is_user_id, item_text, new_publication, new_user_id
+from ..core.ids import (NEW_ITEM, TAG_RE, is_item_id, is_portal_item, is_user_id, item_text, new_publication,
+                        new_user_id, source_tag)
 from ..core.tabs import tab_name
 from .layout import layout
 
@@ -269,6 +270,13 @@ def write_document(project, document):
     the interview names it.  The ID of an item of the project's own has the
     text "new item", as in the interview, a new publication its identifier.
 
+    Every text that refers to an item ends with the item's source tag, as the
+    dropdowns store it, so that the interview draws it as a filled dropdown
+    (``selected-layout.js``): a text without it gets it.  An item of the
+    portal or Wikidata given by its ID alone has no name in the document: its
+    ID stands for it until it is filled in from there
+    (:func:`MaRDMO.services.write`).
+
     Returns:
         ``{ID in the document: ID in the project}`` of the items whose ID changed.
 
@@ -297,6 +305,8 @@ def write_document(project, document):
     for item in items:
         answers = item.get(ANSWERS) or {}
         name = answers.get('Name', '') or _identifier_label(item.get(ID))
+        if not name and is_portal_item(item.get(ID)):
+            name = item.get(ID)
         texts[item.get(ID)] = item_text(name, answers.get('Description', ''), identifier(item))
 
     attributes = {a.uri: a for a in Attribute.objects.filter(uri__in=_uris(sections))}
@@ -398,18 +408,30 @@ def _identifier_label(identifier):
 
 
 def _stored(question, entry, renamed, texts):
-    '''``(text, option URI, external ID)`` of *entry* of the field *question*.'''
+    '''``(text, option URI, external ID)`` of *entry* of the field *question*.
+
+    The text of an item answer: the entry's text with the item's source tag,
+    else the text of the item (:func:`write_document`).
+    '''
     if question.option_text:
         return entry.get('text', ''), question.options[entry['option']], ''
     if question.external_id:
         if isinstance(entry, str):
             entry = {'id': entry}
         identifier = entry['id']
-        text = entry.get('text') or texts.get(identifier, '')
-        return text, None, renamed.get(identifier, identifier)
+        own = renamed.get(identifier, identifier)
+        return _tagged(entry.get('text') or '', own) or texts.get(identifier, ''), None, own
     if question.options and entry in question.options:
         return '', question.options[entry], ''
     return entry, None, ''
+
+
+def _tagged(text, identifier):
+    '''*text* ("Label (Description)") with the source tag of the item *identifier*, as the dropdowns store it.'''
+    tag = source_tag(identifier)
+    if not text or not tag or TAG_RE.search(text):
+        return text
+    return f'{text} [{tag}]'
 
 
 def _uris(sections):
