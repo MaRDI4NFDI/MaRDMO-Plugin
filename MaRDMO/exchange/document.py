@@ -440,4 +440,3 @@ def _uris(sections):
 
 def _option_uris(sections):
     return {uri for s in sections.values() for f in s.fields for uri in f.options.values()}
-
