@@ -171,7 +171,7 @@ the lines `PROJECT_IMPORTS` and `PROJECT_IMPORTS_LIST` of the README
 
 A tool that makes documents inside RDMO (MaRDMO-LLM's import of a paper)
 hands its document to the same summary instead of an upload: its view
-returns `MaRDMO.documents.offer(request, project, document, name, hints, notes)`.
+returns `MaRDMO.documents.offer(request, project, document, name, hints, notes, source)`.
 The document is checked as an uploaded one (permission, empty interview,
 catalog, `check_document`); the summary names it *name* and shows the
 tool's *hints*, and "Import" goes on as above. The answer of `offer` is a
@@ -181,6 +181,15 @@ notes on the statements of the items (dicts with `item`, `field`, `basis`
 the summary marks statements not found in the paper's text and inferred
 ones at their items. They are provisional: the provenance in the document
 itself (#359) will replace them.
+
+Once a document is written into its project, MaRDMO sends the signal
+`MaRDMO.signals.document_imported` with the `project` and the `source`
+given to `offer` (`None` for an uploaded document), also when some items
+could not be filled in; not when nothing was imported. A tool connects to
+it to delete what it kept for the document (MaRDMO-LLM deletes the run of
+the paper). The signal comes from the import's background thread and is
+sent robustly: a receiver that fails is logged and does not stop the
+import.
 
 ## Services
 

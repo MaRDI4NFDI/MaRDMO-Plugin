@@ -17,6 +17,7 @@ the project page: from the project list, and through RDMO's own upload of
 a file, it gets RDMO's error page with the way in.
 '''
 import json
+import logging
 import threading
 from pathlib import Path
 
@@ -48,6 +49,9 @@ from .exchange.preview import document_graph, document_preview
 from .export.success import graph_texts
 from .export.store import _job_belongs_to_session, _progress_store, _register_job_for_session
 from .export.upload import in_language
+from .signals import document_imported
+
+logger = logging.getLogger(__name__)
 
 # The label of the entries in the instance's settings (README): written here as
 # well, so that MaRDMO's catalog translates it
@@ -57,7 +61,7 @@ MAX_SIZE = 5 * 1024 * 1024
 '''The largest document the import takes, in bytes (``MARDMO_IMPORT_MAX_SIZE`` sets another).'''
 
 SESSION_KEY = 'mardmo_import'
-'''The session's uploaded document between the summary and the import: ``{'project', 'file'}``.'''
+'''The session's uploaded document between the summary and the import: ``{'project', 'file', …, 'source'}``.'''
 
 WAY_IN = _('A MaRDMO document is imported into an existing project whose interview is still empty: create a project '
            'of the document\'s catalog, open it and choose "Import values" → "MaRDMO document (JSON)".')
@@ -165,11 +169,12 @@ def forget(request):
         Path(stored['file']).unlink(missing_ok=True)
 
 
-def _keep(request, project, file, name, hints=(), notes=None):
+def _keep(request, project, file, name, hints=(), notes=None, source=None):
     '''Keep the checked document (in *file*) in the session for the import, with what its summary shows.'''
     forget(request)
     request.session[SESSION_KEY] = {'project': project.id, 'file': file, 'name': name,
-                                    'hints': [str(hint) for hint in hints], 'notes': list(notes or [])}
+                                    'hints': [str(hint) for hint in hints], 'notes': list(notes or []),
+                                    'source': source}
     return request.session[SESSION_KEY]
 
 
@@ -213,7 +218,7 @@ def _summary_page(request, project, document, stored):
     }, status=200)
 
 
-def offer(request, project, document, name, hints=(), notes=None):
+def offer(request, project, document, name, hints=(), notes=None, source=None):
     '''The summary of MaRDMO's import for a *document* another tool made, as after an upload.
 
     For tools that make documents inside RDMO (MaRDMO-LLM's import of a
@@ -229,6 +234,9 @@ def offer(request, project, document, name, hints=(), notes=None):
     redirect to the import's page, which shows the summary while the
     document waits; "Import" then goes on in :class:`DocumentImport`, with
     its job and its page of unfilled items. What fails here is RDMO's error page.
+    *source*, a short text of the tool's choice, comes back with the signal
+    :data:`~MaRDMO.signals.document_imported` once the document is imported
+    (so the tool can delete what it kept for it).
 
     Raises:
         PermissionDenied: the user may not import into *project*.
@@ -248,7 +256,7 @@ def offer(request, project, document, name, hints=(), notes=None):
     if problems:
         return _error(request, _('The document cannot be imported into this project:'), *problems)
     file = handle_fetched_file(json.dumps(document, ensure_ascii=False).encode('utf-8'))
-    _keep(request, project, file, name, hints, notes)
+    _keep(request, project, file, name, hints, notes, source)
     # The summary is the import's page (a change of the page's language reloads it there)
     return redirect('project_update_import', pk=project.id, format=import_key())
 
@@ -363,7 +371,8 @@ class DocumentImport(Import):
         _register_job_for_session(self.request, job_id)
         _progress_store[job_id] = {'kind': 'import', 'progress': 0, 'done': False, 'phase': 'starting',
                                    'error': None}
-        start(in_language(translation.get_language(), run_import), job_id, self.current_project.id, document)
+        start(in_language(translation.get_language(), run_import), job_id, self.current_project.id, document,
+              stored.get('source'))
         return redirect('show_progress', job_id)
 
 
@@ -381,7 +390,7 @@ def start(function, *args):
     threading.Thread(target=run, daemon=True).start()
 
 
-def run_import(job_id, project_id, document):
+def run_import(job_id, project_id, document, source=None):
     '''Write *document* into the project *project_id*, its progress in the job *job_id* (MaRDMO's progress page).
 
     Phases: ``items`` while the answers are written, ``relations`` while the
@@ -389,7 +398,8 @@ def run_import(job_id, project_id, document):
     with the page to go to: the project, or :func:`show_import_result` when
     items could not be filled in (the project keeps everything else).  A
     document that cannot be written leaves the project as it was: phase
-    ``error``.
+    ``error``.  Once written, :data:`~MaRDMO.signals.document_imported` is
+    sent with the project and *source* (the tag of :func:`offer`).
     '''
     def state(**data):
         _progress_store[job_id] = {'kind': 'import', 'done': False, 'error': None, **data}
@@ -416,6 +426,9 @@ def run_import(job_id, project_id, document):
                 'project': project_id, 'unfilled': failed}
     finished['redirect'] = (reverse('show_import_result', args=[job_id]) if failed
                             else reverse('project', args=[project_id]))
+    for receiver, answer in document_imported.send_robust(sender=DocumentImport, project=project, source=source):
+        if isinstance(answer, Exception):
+            logger.error('MaRDMO: %r failed on the import into project %s: %s', receiver, project_id, answer)
     _progress_store[job_id] = finished
 
 
