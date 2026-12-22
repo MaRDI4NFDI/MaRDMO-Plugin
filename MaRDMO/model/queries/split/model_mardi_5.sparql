@@ -21,16 +21,16 @@ WHERE {{
     OPTIONAL {{
         ?rpraw wdt:{modelled by} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?rpraw), STR(wd:))) AS ?rp)
-         
+
         ?rpraw wdt:{instance of} wd:{research problem}.
-        
+
         OPTIONAL {{
             ?rpraw rdfs:label ?rplraw.
             FILTER (lang(?rplraw) = 'en')
         }}
         OPTIONAL {{ ?rpraw rdfs:label ?rplraw_mul . FILTER (lang(?rplraw_mul) = 'mul') }}
         BIND(COALESCE(?rplraw, ?rplraw_mul, "No Label Provided!") AS ?rpl)
-        
+
         OPTIONAL {{
             ?rpraw schema:description ?rpdraw
             FILTER (lang(?rpdraw) = 'en')
@@ -43,16 +43,16 @@ WHERE {{
         ?id p:{assumes} ?statement_x.
         ?statement_x ps:{assumes} ?assraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?assraw), STR(wd:))) AS ?ass)
-         
+
         ?assraw wdt:{instance of} wd:{formula}.
-        
+
         OPTIONAL {{
             ?assraw rdfs:label ?asslraw.
             FILTER (lang(?asslraw) = 'en')
         }}
         OPTIONAL {{ ?assraw rdfs:label ?asslraw_mul . FILTER (lang(?asslraw_mul) = 'mul') }}
         BIND(COALESCE(?asslraw, ?asslraw_mul, "No Label Provided!") AS ?assl)
-        
+
         OPTIONAL {{
             ?assraw schema:description ?assdraw
             FILTER (lang(?assdraw) = 'en')

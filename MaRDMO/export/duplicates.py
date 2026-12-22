@@ -553,4 +553,3 @@ def same_duplicate(report_rows, item_id, qid):
     '''The row of *report_rows* for the item with ID *item_id* and the portal item *qid*, or ``None``.'''
     return next((row for row in report_rows
                  if row.duplicate.qid == qid and item_id in item_ids(row.duplicate.item)), None)
-

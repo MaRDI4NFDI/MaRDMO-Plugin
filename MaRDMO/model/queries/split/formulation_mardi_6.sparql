@@ -21,7 +21,7 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{assumes} ?assraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?assraw), STR(wd:))) AS ?ass)
-                
+
         ?assraw wdt:{instance of} wd:{formula}.
 
         OPTIONAL {{
@@ -30,7 +30,7 @@ WHERE {{
         }}
         OPTIONAL {{ ?assraw rdfs:label ?asslraw_mul . FILTER (lang(?asslraw_mul) = 'mul') }}
         BIND(COALESCE(?asslraw, ?asslraw_mul, "No Label Provided!") AS ?assl)
-               
+
         OPTIONAL {{
             ?assraw schema:description ?assdraw
             FILTER (lang(?assdraw) = 'en')
@@ -44,7 +44,7 @@ WHERE {{
         ?statement2 ps:{contains} ?confraw.
         ?confraw wdt:{instance of} wd:{formula}.
         BIND(CONCAT("mardi:", STRAFTER(STR(?confraw), STR(wd:))) AS ?conf)
-        
+
         OPTIONAL {{
             ?confraw rdfs:label ?conflraw.
             FILTER (lang(?conflraw) = 'en')

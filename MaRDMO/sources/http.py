@@ -157,5 +157,3 @@ def request_with_retry(method, url, waits=(SPARQL_RETRY_WAIT,), deadline=None, *
         logger.warning("Request to %s failed (%s); retrying in %s s.", url, reason, wait)
         time.sleep(wait)
     return response  # not reached: the last attempt returns or raises
-
-

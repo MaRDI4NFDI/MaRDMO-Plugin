@@ -127,4 +127,3 @@ tested where it is a release of the questionnaire.
    and release branch*, set the bypass of *Repository admin* to *Always*,
    delete the branch (`git push origin --delete 0.9.0`), and set the bypass
    back to *For pull requests only*.
-

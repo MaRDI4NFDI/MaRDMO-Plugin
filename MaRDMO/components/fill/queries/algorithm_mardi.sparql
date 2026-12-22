@@ -13,7 +13,7 @@ SELECT
 (GROUP_CONCAT(DISTINCT CONCAT(?pub, " || ", ?publ, " || ", ?pubd); separator=" <|> ") AS ?publication)
 
 WHERE {{
-  
+
     VALUES ?id {{{0}}}
 
     # The item's own label and description, in English, else "mul" (#229)
@@ -25,7 +25,7 @@ WHERE {{
     OPTIONAL {{
         ?probraw wdt:{solved by} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?probraw), STR(wd:))) AS ?prob)
-        
+
         ?probraw wdt:{instance of} wd:{algorithmic task}.
 
         OPTIONAL {{
@@ -151,7 +151,7 @@ WHERE {{
     OPTIONAL {{
       ?id wdt:{similar to} ?relraw.
       BIND(CONCAT("mardi:", STRAFTER(STR(?relraw), STR(wd:))) AS ?rel)
-                   
+
       ?relraw wdt:{instance of} wd:{algorithm}.
 
       OPTIONAL {{

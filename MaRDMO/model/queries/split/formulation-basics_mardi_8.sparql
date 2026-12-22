@@ -13,9 +13,9 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{linearized by} ?lbfraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?lbfraw), STR(wd:))) AS ?lbf)
-        
+
         ?lbfraw wdt:{instance of} wd:{formula}.
-        
+
         OPTIONAL {{
             ?lbfraw rdfs:label ?lbflraw.
             FILTER (lang(?lbflraw) = 'en')
@@ -34,16 +34,16 @@ WHERE {{
     OPTIONAL {{
         ?lfraw wdt:{linearized by} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?lfraw), STR(wd:))) AS ?lf)
-        
+
         ?lfraw wdt:{instance of} wd:{formula}.
-        
+
         OPTIONAL {{
             ?lfraw rdfs:label ?lflraw.
             FILTER (lang(?lflraw) = 'en')
         }}
         OPTIONAL {{ ?lfraw rdfs:label ?lflraw_mul . FILTER (lang(?lflraw_mul) = 'mul') }}
         BIND(COALESCE(?lflraw, ?lflraw_mul, "No Label Provided!") AS ?lfl)
-        
+
         OPTIONAL {{
             ?lfraw schema:description ?lfdraw
             FILTER (lang(?lfdraw) = 'en')

@@ -89,7 +89,7 @@ following helpers are available on the payload object:
 
 ### Statement helpers
 
-**`add_answer(verb, object_and_type, qualifier=None, subject=None)`**  
+**`add_answer(verb, object_and_type, qualifier=None, subject=None)`**
 Add a single statement.  Automatically routes to a batch statement (new item) or
 a `RELATION` entry (existing item).
 
@@ -101,7 +101,7 @@ payload.add_answer(
 )
 ```
 
-**`add_answers(mardmo_property, wikibase_property, datatype="string")`**  
+**`add_answers(mardmo_property, wikibase_property, datatype="string")`**
 Iterate over all values stored under `mardmo_property` in the current subject and
 call `add_answer` for each.
 
@@ -111,13 +111,13 @@ payload.add_answers("descriptionLong", "description", datatype="string")
 
 ### Relation helpers
 
-**`add_single_relation(statement, alt_statement=None, qualifier=None, reverse=False)`**  
+**`add_single_relation(statement, alt_statement=None, qualifier=None, reverse=False)`**
 Add one statement per entry in `subject[statement["relatant"]]`.  Uses the portal
 item key when the relatant is in the payload dictionary; falls back to
 `alt_statement` (string value) otherwise.  Set `reverse=True` to swap subject and
 object.
 
-**`add_multiple_relation(statement, optional_qualifier=None, reverse=False)`**  
+**`add_multiple_relation(statement, optional_qualifier=None, reverse=False)`**
 Add one statement per `(relation, relatant)` pair.  Supported optional qualifier
 type: `"assumes"`.  Forward/backward direction and the role (*object has role*,
 e.g. for *contains initial condition*) are read from the mapping data; set
@@ -125,20 +125,20 @@ e.g. for *contains initial condition*) are read from the mapping data; set
 
 ### Specialised helpers
 
-**`add_data_properties(item_class)`**  
+**`add_data_properties(item_class)`**
 Add `instance of` statements for each data property checkbox selected on the
 current subject (e.g. dimensional, deterministic).
 
-**`add_in_defining_formula()`**  
+**`add_in_defining_formula()`**
 Add `in defining formula` statements with `symbol represents` qualifiers, used for
 mathematical formulations and quantities.
 
-**`add_aliases(aliases_dict)`**  
+**`add_aliases(aliases_dict)`**
 Add alias statements for the current subject item.
 
 ### Qualifier helper
 
-**`add_qualifier(identifier, data_type, content)`**  
+**`add_qualifier(identifier, data_type, content)`**
 Build a qualifier dict to pass to any of the statement helpers above.
 
 ```python

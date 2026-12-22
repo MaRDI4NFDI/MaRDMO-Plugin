@@ -11,7 +11,7 @@ WHERE {{
     OPTIONAL {{
         ?dqraw wdt:{discretized by} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?dqraw), STR(wd:))) AS ?dq)
-                                                               
+
         {{
             ?dqraw wdt:{instance of} wd:{quantity}.
             BIND("Quantity" AS ?dqc)
@@ -40,7 +40,7 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{discretized by} ?dbqraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?dbqraw), STR(wd:))) AS ?dbq)
-                                                               
+
         {{
             ?dbqraw wdt:{instance of} wd:{quantity}.
             BIND("Quantity" AS ?dbqc)

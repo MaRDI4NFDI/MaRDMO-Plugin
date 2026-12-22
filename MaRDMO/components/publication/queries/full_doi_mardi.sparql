@@ -1,20 +1,20 @@
-SELECT ?id ?label ?description         
-       (GROUP_CONCAT(DISTINCT(?authorInfo); separator=" || ") AS ?authorInfos)                                                        
-       ?entrytypelabel ?journalInfo ?languagelabel                               
-       ?title ?date ?volume ?issue ?page          
+SELECT ?id ?label ?description
+       (GROUP_CONCAT(DISTINCT(?authorInfo); separator=" || ") AS ?authorInfos)
+       ?entrytypelabel ?journalInfo ?languagelabel
+       ?title ?date ?volume ?issue ?page
 
 WHERE {{
-    
+
     ?idraw wdt:{DOI} {0}.
     BIND(CONCAT("mardi:", STRAFTER(STR(?idraw), STR(wd:))) AS ?id)
-       
+
     OPTIONAL {{
         ?idraw rdfs:label ?labelraw.
         FILTER (lang(?labelraw) = 'en')
     }}
     OPTIONAL {{ ?idraw rdfs:label ?labelraw_mul . FILTER (lang(?labelraw_mul) = 'mul') }}
     BIND(COALESCE(?labelraw, ?labelraw_mul, "No Label Provided!") As ?label)
-       
+
     OPTIONAL {{
         ?idraw schema:description ?descriptionraw.
         FILTER (lang(?descriptionraw) = 'en')
@@ -68,7 +68,7 @@ WHERE {{
         OPTIONAL {{ ?entrytyperaw rdfs:label ?entrytypelabelraw_mul . FILTER (lang(?entrytypelabelraw_mul) = 'mul') }}
         BIND(COALESCE(?entrytypelabelraw, ?entrytypelabelraw_mul, "No Label Provided!") As ?entrytypelabel)
     }}
-       
+
     OPTIONAL {{
         ?idraw wdt:{published in} ?journalraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?journalraw), STR(wd:))) AS ?journal)
@@ -89,7 +89,7 @@ WHERE {{
 
         BIND(concat(?journal, " <|> ", ?journallabel, " <|> ", ?journaldescription) AS ?journalInfo)
     }}
-       
+
     OPTIONAL {{
         ?idraw wdt:{language of work or name} ?languageraw.
 
