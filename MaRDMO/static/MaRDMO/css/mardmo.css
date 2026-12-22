@@ -347,18 +347,26 @@ a.btn.mardmo-button-link:focus {
 }
 
 /* The preview of a document in the summary of the import (exchange/preview.py) */
-.mardmo-document-preview h2 { margin-top: 28px; }
-.mardmo-document-entry { border-left: 3px solid #e5e5e5; padding: 6px 0 6px 12px; margin: 10px 0 16px; }
+.mardmo-document-part { border-bottom: 1px solid #ddd; }
+.mardmo-document-part > summary { list-style: none; cursor: pointer; margin: 0; padding: 12px 0; }
+.mardmo-document-part > summary::-webkit-details-marker { display: none; }
+.mardmo-document-part > summary::before { content: "\25B8"; display: inline-block; width: 1.1em; color: #777;
+    transition: transform 0.15s; }
+.mardmo-document-part[open] > summary::before { transform: rotate(90deg); }
+.mardmo-document-part[open] > summary { padding-bottom: 4px; }
+.mardmo-document-part[open] { padding-bottom: 8px; }
+.mardmo-document-entry { border: 1px solid #ddd; border-left: 4px solid #bbb; border-radius: 4px;
+    padding: 10px 14px; margin: 10px 0 14px 1.1em; }
 .mardmo-document-entry:target { border-left-color: #337ab7; background-color: #f5f9fd; }
 .mardmo-document-entry__head { display: flex; align-items: flex-start; gap: 10px; }
-.mardmo-document-link { white-space: nowrap; font-size: 0.9em; padding-top: 2px; }
-.mardmo-document-line { margin: 4px 0; }
-.mardmo-document-key { color: #666; }
-.mardmo-document-formula { overflow-x: auto; margin: 4px 0; }
-.mardmo-document-fields { margin: 6px 0; }
-.mardmo-document-fields dt { color: #666; font-weight: normal; margin-top: 6px; }
+.mardmo-item__link { font-weight: normal; text-decoration: none; margin-left: 2px; }
+.mardmo-document-fields { margin: 14px 0 0; }
+.mardmo-document-fields dt { color: #333; font-weight: bold; margin-top: 8px; }
+.mardmo-document-fields dt:first-child { margin-top: 0; }
 .mardmo-document-fields dt::after { content: ":"; }
-.mardmo-document-fields dd { margin: 1px 0 1px 1.5em; }
+.mardmo-document-fields dd { margin: 2px 0 2px 1.5em; }
+.mardmo-document-fields .mardmo-document-formula { overflow-x: auto; margin: 4px 0 4px 1.5em; }
+.mardmo-document-formula mjx-container[display="true"] { text-align: left !important; margin: 2px 0 !important; }
 .mardmo-document-fields .mardmo-document-assumptions { margin-left: 3em; color: #777; }
 .mardmo-document-fields .mardmo-document-assumption { display: block; margin-left: 1.5em; }
 .mardmo-statements { margin: 4px 0 8px; }

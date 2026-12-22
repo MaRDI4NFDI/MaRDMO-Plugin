@@ -28,8 +28,17 @@ def test_the_summary_shows_the_document_as_list_and_graph(owner, project, page_a
     page.locator('form[enctype="multipart/form-data"] .btn-primary').click()
     expect(page.locator('#view-list')).to_contain_text('opiate-using career ODE system')
     expect(page.locator('#view-graph')).to_be_hidden()
-    # The formulas of the list are typeset
+    # One folded section per class, its count in the heading; a click unfolds it
+    parts = page.locator('details.mardmo-document-part')
+    expect(parts.first).to_contain_text('Mathematical Models (1)')
+    assert parts.count() == 6 and page.locator('details.mardmo-document-part[open]').count() == 0
+    screenshot(page, 'import-summary-folded', full_page=True)
+    formulas = page.locator('#mardmo-part-formulation')
+    formulas.locator('summary').click()
+    expect(formulas.locator('.mardmo-document-entry').first).to_be_visible()
+    # The formulas of the list are typeset, left-aligned under their heading
     page.wait_for_function("document.querySelector('.mardmo-document-formula mjx-container') !== null")
+    expect(formulas.locator('dt', has_text='Defining formula').first).to_be_visible()
     screenshot(page, 'import-summary-list', full_page=True)
 
     page.locator('#tab-graph-btn').click()
@@ -77,6 +86,7 @@ def test_the_marks_of_the_statements_open_their_box_below_their_row(owner, proje
     page = page_as(owner)
     page.goto(f'/tool/{empty.pk}/')
     entry = page.locator('.mardmo-document-entry', has=page.locator('.mardmo-statement--not-found'))
+    page.locator('details.mardmo-document-part', has=entry).locator('summary').click()
     marks = entry.locator('.mardmo-statement')
     expect(marks).to_have_count(2)                       # not found (Description), and 1 found
     boxes = entry.locator('.mardmo-statement__text')
@@ -103,3 +113,22 @@ def test_the_marks_of_the_statements_open_their_box_below_their_row(owner, proje
     # the symbols of a formula: one row each
     symbols = entry.locator('.mardmo-document-symbols tbody tr')
     assert symbols.count() >= 5
+
+
+def test_a_link_to_an_item_unfolds_its_section(owner, project, page_as, tmp_path, monkeypatch):
+    from rdmo.projects.models import Membership
+    monkeypatch.setattr(preview, 'labels', lambda identifiers: {})
+    empty = project('mardmo-model-catalog')
+    Membership.objects.create(project=empty, user=owner, role='owner')
+    document = tmp_path / 'white_2006.json'
+    document.write_text(json.dumps(reference('white_2006')))
+    page = page_as(owner)
+    page.goto(f'/projects/{empty.pk}/import/mardmo-document/')
+    page.locator('input[type=file]').set_input_files(document)
+    page.locator('form[enctype="multipart/form-data"] .btn-primary').click()
+    page.locator('#mardmo-part-model summary').click()
+    # the model's governing equation links to the formula, whose section is still folded
+    link = page.locator('#mardmo-part-model a[href^="#mardmo-item-"]', has_text='opiate-using career ODE system')
+    link.first.click()
+    expect(page.locator('#mardmo-part-formulation')).to_have_attribute('open', '')
+    expect(page.locator(link.first.get_attribute('href'))).to_be_in_viewport()

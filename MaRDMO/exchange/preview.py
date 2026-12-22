@@ -18,6 +18,12 @@ A tool that made the document may add *notes* on its statements
 (:class:`Note`, MaRDMO-LLM's provenance of each answer: taken from the
 paper and found in its text, or inferred).  They are provisional: the
 provenance in the document itself (#359) will replace them.
+
+Names of answers are short (:data:`LABELS`: "Alias", not "Alias of the
+research problem"; the item's class is the heading above it), and a note
+names the answer or the row of a block it is about in the page's language
+("Symbol \\(U_1\\)", "contains governing equation: …"), not by the key of
+the document.
 '''
 import html
 import logging
@@ -28,6 +34,7 @@ from functools import lru_cache
 from django.core.cache import cache
 from django.utils.html import strip_tags
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_noop as N_
 
 from ..core.catalogs import catalog_of
 from ..core.config import get_item_url, get_items, get_properties
@@ -73,6 +80,25 @@ SINGLE_RELATIONS = {
 '''The statements the export writes for answers that name items, by section title and key:
 ``(property, backward)``, as the workers' ``add_single_relation`` (model, algorithm, workflow
 and export/worker.py).  Others keep the question's text in the graph.'''
+
+LABELS = {
+    'Name': N_('Name'), 'Description': N_('Description'), 'Alias': N_('Alias'),
+    'Long Description': N_('Detailed description'), 'Reference': N_('Reference'), 'Formula': N_('Defining formula'),
+    'Properties': N_('Properties'), 'QorQK': N_('Quantity or quantity kind'),
+    'RPRelatant': N_('Research problems'), 'TRelatant': N_('Computational tasks'),
+    'RFRelatant': N_('Academic disciplines'), 'PRelatant': N_('Algorithmic tasks'), 'SRelatant': N_('Software'),
+    'BRelatant': N_('Benchmarks'), 'Input': N_('Input data sets'), 'Output': N_('Output data sets'),
+    'PSRelatant': N_('Process steps'), 'Dependency': N_('Dependencies'),
+    'Programming Language': N_('Programming languages'), 'Objective': N_('Research objective'),
+    'File Format': N_('File format'), 'Nodes': N_('Compute nodes'), 'Entrytype': N_('Entry type'),
+    'Title': N_('Title'), 'Date': N_('Date'), 'Volume': N_('Volume'), 'Issue': N_('Issue'), 'Page': N_('Pages'),
+    'author': N_('Authors'), 'journal': N_('Journal'), 'language': N_('Language'),
+    'element': N_('Symbol'), 'model-to-formulation': N_('Formulas'), 'task-to-formulation': N_('Formulas'),
+    'task-to-quantity': N_('Quantities'), 'quantity-to-quantity-kind': N_('Quantity kinds'),
+    'model-to-model': N_('Related models'), 'formulation-to-formulation': N_('Related formulas'),
+    'quantity-to-quantity': N_('Related quantities'), 'publication-to-entity': N_('Related items'),
+}
+'''Short names of answers, groups and blocks, by their key in the document; others keep their question's text.'''
 
 LABEL_CACHE = 60 * 60 * 24
 '''Seconds a label of the portal or Wikidata is kept.'''
@@ -120,6 +146,7 @@ class Note:
     quote: str = ''
     reason: str = ''
     verified: bool | None = None
+    label: str = ''
 
     @property
     def kind(self):
@@ -174,6 +201,7 @@ class Part:
     heading: str
     entries: list
     cls: str = ''
+    title: str = ''
 
 
 def anchor(identifier):
@@ -336,6 +364,19 @@ def _question_texts(catalog):
     return {uri: _plain(question.text) for uri, question in _questions(catalog).items()}
 
 
+def label_of(key, question=''):
+    '''The short name of the answer, group or block *key* (:data:`LABELS`), else *question*, else *key*.'''
+    return _(LABELS[key]) if key in LABELS else (question or key)
+
+
+def _note_label(key, rows):
+    '''What a note on the answer *key* is about: the row of a block ("element #3") by what it says, else its name.'''
+    match = re.fullmatch(r'(.+) #(\d+)', key or '')
+    if match and (match.group(1), int(match.group(2))) in rows:
+        return rows[(match.group(1), int(match.group(2)))]
+    return label_of(match.group(1) if match else key)
+
+
 def _option_label(item, slug, options):
     uri = item.options.get(slug) if isinstance(slug, str) else None
     return options.get(uri) or (slug.replace('-', ' ') if isinstance(slug, str) else '')
@@ -352,7 +393,7 @@ def _entry(item, section, names, options, questions, notes):
             targets = [names.item(identifier) for identifier, __ in _references(value)]
             if targets:
                 single = SINGLE_RELATIONS.get((section.title, key))
-                entry.relations.append(Relation(questions.get(field_.uri) or field_.text or key, targets,
+                entry.relations.append(Relation(label_of(key, questions.get(field_.uri) or field_.text), targets,
                                                 portal=(single[0], None, None, single[1]) if single else None))
         elif key == 'Formula':
             entry.formulas += _texts(value)
@@ -365,24 +406,32 @@ def _entry(item, section, names, options, questions, notes):
                     entry.add_text(_option_label(field_, row.get('option'), options), row['text'])
         else:
             for text in _texts(value):
-                entry.add_text(questions.get(field_.uri) or key, _short(text))
+                entry.add_text(label_of(key, questions.get(field_.uri)), _short(text))
     for key, rows in (item.get(ANSWERS) or {}).items():
         if key in groups:
             name_key = next((key3 for key3 in groups[key] if 'name' in key3.lower()), next(iter(groups[key])))
             names_of_rows = [row.get(name_key, '') for row in rows or [] if isinstance(row, dict)]
             names_of_rows = [str(name) for name in names_of_rows if name]
             for name in names_of_rows:
-                entry.add_text(key, name)
+                entry.add_text(label_of(key), name)
+    rows_said = {}
     for name, rows in (item.get(BLOCKS) or {}).items():
         fields = blocks.get(name, {})
-        for row in rows or []:
-            _block_row(entry, row or {}, fields, names, options)
+        for number, row in enumerate(rows or [], 1):
+            said = _block_row(entry, row or {}, fields, names, options)
+            if said:
+                rows_said[(name, number)] = said
+    for note in notes:
+        note.label = _note_label(note.field, rows_said)
     entry.notes = list(notes)
     return entry
 
 
 def _block_row(entry, row, fields, names, options):
-    '''A row of a block: a relation (an option and its items) or a symbol of a formula and its quantity.'''
+    '''A row of a block: a relation (an option and its items) or a symbol of a formula and its quantity.
+
+    Returns what the row says, for the notes on it ("Symbol \\(S\\)", "contains: …"), or ``''``.
+    '''
     kind = next((key for key, item in fields.items() if item.options and key in row), None)
     references = [(key, item) for key, item in fields.items() if item.external_id and key in row]
     texts = [(key, item) for key, item in fields.items()
@@ -394,12 +443,16 @@ def _block_row(entry, row, fields, names, options):
         assumptions = [names.item(identifier) for key in assumed for identifier, __ in _references(row[key])]
         if targets:
             uri = fields[kind].options.get(row[kind]) if isinstance(row[kind], str) else None
-            entry.relations.append(Relation(_option_label(fields[kind], row[kind], options), targets, assumptions,
-                                            portal_relations().get(uri)))
+            relation = Relation(_option_label(fields[kind], row[kind], options), targets, assumptions,
+                                portal_relations().get(uri))
+            entry.relations.append(relation)
+            return f'{relation.label}: ' + ', '.join(target.label for target in targets)
     elif texts and references:
         symbol = ' '.join(_texts(row[texts[0][0]]))
         quantities = [names.item(identifier) for key, __ in references for identifier, __ in _references(row[key])]
         entry.elements.append((symbol, quantities[0] if quantities else None))
+        return f'{_("Symbol")} \\({symbol}\\)' if symbol else ''
+    return ''
 
 
 def _notes(notes):
@@ -442,7 +495,7 @@ def document_preview(document, catalog=None, notes=None, lookup=True):
             continue
         if section.key not in parts:
             parts[section.key] = Part(section.key, _(HEADINGS.get(section.key, section.title)), [],
-                                      CLASSES.get(section.title, section.title))
+                                      CLASSES.get(section.title, section.title), item.get(SECTION))
         parts[section.key].entries.append(_entry(item, section, names, options, questions,
                                                  notes.get(item.get(ID) or '', [])))
     keys = [key for key in ORDER if key in parts] + [key for key in parts if key not in ORDER]

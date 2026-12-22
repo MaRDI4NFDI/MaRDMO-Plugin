@@ -1,9 +1,10 @@
 {% load i18n %}
-{# An item as the dropdowns will show it (#142): its source as a coloured badge with the word, the label, the description below #}
+{# An item as the dropdowns will show it (#142): its source as a coloured badge with the word, the label, the description below; #}
+{# with url, a link to the item on the MaRDI Portal or Wikidata right after the label #}
 <div class="mardmo-item">
     <span class="mardmo-source mardmo-source--{{ source }}">{% if source == 'mardi' %}MaRDI{% elif source == 'wikidata' %}Wikidata{% elif source == 'project' %}{% translate "project" %}{% else %}{% translate "new" %}{% endif %}</span>
     <span class="mardmo-item__text">
-        <span class="mardmo-item__label">{{ label }}</span>
+        <span class="mardmo-item__label">{{ label }}{% if url %} <a href="{{ url }}" target="_blank" rel="noopener" class="mardmo-item__link" title="{% if source == 'wikidata' %}{% translate 'Open in Wikidata' %}{% else %}{% translate 'Open in the MaRDI Portal' %}{% endif %}">&#x2197;</a>{% endif %}</span>
         {% if description %}<span class="mardmo-item__description">{{ description }}</span>{% endif %}
     </span>
 </div>

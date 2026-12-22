@@ -22,10 +22,6 @@
 {% block page %}
 <h1>{% blocktrans %}Import from MaRDMO document (JSON){% endblocktrans %}</h1>
 
-<p>
-    {% blocktrans count counter=total with name=file_name title=project.title %}"{{ name }}" can be imported into the project "{{ title }}": {{ counter }} item.{% plural %}"{{ name }}" can be imported into the project "{{ title }}": {{ counter }} items.{% endblocktrans %}
-</p>
-
 {% for hint in hints %}
 <div class="alert alert-warning">{{ hint }}</div>
 {% endfor %}
@@ -49,6 +45,14 @@
         </tr>
         {% endfor %}
     </tbody>
+    {% if rows|length > 1 %}
+    <tfoot>
+        <tr>
+            <th>{% blocktrans count counter=total %}Total: {{ counter }} item{% plural %}Total: {{ counter }} items{% endblocktrans %}</th>
+            {% for count in totals %}<th>{{ count }}</th>{% endfor %}
+        </tr>
+    </tfoot>
+    {% endif %}
 </table>
 
 {% if new_publications %}
@@ -56,15 +60,9 @@
     {% blocktrans count counter=new_publications %}{{ counter }} new publication gets its identifier; its citation is looked up.{% plural %}{{ counter }} new publications get their identifiers; their citations are looked up.{% endblocktrans %}
 </p>
 {% endif %}
-<p class="text-muted">
-    {% translate 'After the import, the preview of the export to the MaRDI Portal shows what is still missing.' %}
-</p>
 
 {% if preview %}
 <h2>{% translate 'What the document holds' %}</h2>
-<p class="text-muted">
-    {% translate 'Its items with their sources, formulas and relations, as they will be written into the project. Check the items of the MaRDI Portal and Wikidata (their links open them) and the relations; everything can still be changed in the interview after the import.' %}
-</p>
 <div class="mardmo-document btn-group" role="group">
     <button type="button" id="tab-list-btn" class="btn btn-default active" onclick="switchTab('list')">{% translate "List" %}</button>
     <button type="button" id="tab-graph-btn" class="btn btn-default" onclick="switchTab('graph')">{% translate "Graph" %}</button>

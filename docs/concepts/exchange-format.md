@@ -138,12 +138,17 @@ because the catalog decides what is documented:
 3. The file is checked: at most 5 MB, JSON, a MaRDMO document whose format
    version this MaRDMO reads, of the project's catalog (`check_document`).
    A summary shows how many items of each section are new, from the MaRDI
-   Portal or from Wikidata, and the new publications. It says when the
-   document was written with another questionnaire version. Below it,
-   "What the document holds" shows the items as the preview of the export
-   does (`exchange/preview.py`): per section their source, label and short
-   description, formulas, properties, symbols with their quantities, and
-   relations with their assumptions. Items of the portal and Wikidata
+   Portal or from Wikidata, with their total, and the new publications. It
+   says when the document was written with another questionnaire version.
+   Below it, "What the document holds" shows the items as the preview of
+   the export does (`exchange/preview.py`): one folded section per class
+   with its count; unfolded, each item with its source, label and short
+   description (a link to the portal or Wikidata right after the label),
+   its texts, its defining formula with the symbols and their quantities
+   below it, its relations with their assumptions, and its properties last.
+   Answers carry short names ("Alias", not "Alias of the research
+   problem"); a link to an item of a folded section unfolds it. Items of
+   the portal and Wikidata
    without a name get their labels and descriptions looked up (kept for a
    day). The tab **Graph** draws the statements the export would write
    (portal properties with the qualifiers "object has role", "assumes"
