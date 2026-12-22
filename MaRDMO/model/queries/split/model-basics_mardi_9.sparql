@@ -11,7 +11,7 @@ WHERE {{
     OPTIONAL {{
          ?id wdt:{similar to} ?stmraw.
          BIND(CONCAT("mardi:", STRAFTER(STR(?stmraw), STR(wd:))) AS ?stm)
-         
+
          ?stmraw wdt:{instance of} wd:{mathematical model}.
 
          OPTIONAL {{
@@ -20,7 +20,7 @@ WHERE {{
         }}
          OPTIONAL {{ ?stmraw rdfs:label ?stmlraw_mul . FILTER (lang(?stmlraw_mul) = 'mul') }}
         BIND(COALESCE(?stmlraw, ?stmlraw_mul, "No Label Provided!") AS ?stml)
-        
+
         OPTIONAL {{
             ?stmraw schema:description ?stmdraw
             FILTER (lang(?stmdraw) = 'en')
@@ -35,14 +35,14 @@ WHERE {{
         ?statement_p pq:{object has role} ?role .
         VALUES ?role {{ wd:{documentation} wd:{invention} wd:{review} wd:{study} wd:{use} }}
         BIND(CONCAT("mardi:", STRAFTER(STR(?pubraw), STR(wd:))) AS ?pub)
-         
+
         OPTIONAL {{
             ?pubraw rdfs:label ?publraw.
             FILTER (lang(?publraw) = 'en')
         }}
         OPTIONAL {{ ?pubraw rdfs:label ?publraw_mul . FILTER (lang(?publraw_mul) = 'mul') }}
         BIND(COALESCE(?publraw, ?publraw_mul, "No Label Provided!") AS ?publ)
-        
+
         OPTIONAL {{
             ?pubraw schema:description ?pubdraw
             FILTER (lang(?pubdraw) = 'en')

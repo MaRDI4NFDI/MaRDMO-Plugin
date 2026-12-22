@@ -8,10 +8,10 @@ WHERE {{
 
     VALUES ?id {{{0}}}
 
-    OPTIONAL {{   
+    OPTIONAL {{
 
         OPTIONAL {{
-                                                          
+
             {{
                 SELECT ?statement10 (GROUP_CONCAT(DISTINCT ?sbqq_entry; separator=" <<||>> ") AS ?sbqq)
                 WHERE {{
@@ -21,7 +21,7 @@ WHERE {{
                     OPTIONAL {{
                         ?statement10 pq:{assumes} ?qua10raw.
                         BIND(CONCAT("mardi:", STRAFTER(STR(?qua10raw), STR(wd:))) AS ?qua10)
-                                                             
+
                         OPTIONAL {{
                             ?qua10raw rdfs:label ?sbqqlraw.
                             FILTER (lang(?sbqqlraw) = "en")
@@ -40,18 +40,18 @@ WHERE {{
                     BIND(COALESCE(?qua10, "") AS ?qua10_final)
                     BIND(COALESCE(?sbqql, "") AS ?sbqql_final)
                     BIND(COALESCE(?sbqqd, "") AS ?sbqqd_final)
-                    
+
                     BIND(IF((?qua10_final = "" && ?sbqql_final = "" && ?sbqqd_final = ""),"",CONCAT(?qua10_final, " || ", ?sbqql_final, " || ", ?sbqqd_final)) AS ?sbqq_entry)
-                                                             
+
                 }}
                 GROUP BY ?statement10
             }}
         }}
-                                                        
+
         ?id p:{specialized by} ?statement10.
-        ?statement10 ps:{specialized by} ?sbqraw.                                    
+        ?statement10 ps:{specialized by} ?sbqraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?sbqraw), STR(wd:))) AS ?sbq)
-                                                          
+
         {{
             ?sbqraw wdt:{instance of} wd:{quantity}.
             BIND("Quantity" AS ?sbqc)
@@ -75,24 +75,24 @@ WHERE {{
         }}
         OPTIONAL {{ ?sbqraw schema:description ?sbqdraw_mul . FILTER (lang(?sbqdraw_mul) = 'mul') }}
         BIND(COALESCE(?sbqdraw, ?sbqdraw_mul, "No Description Provided!") AS ?sbqd)
-                                                  
+
     }}
 
-    OPTIONAL {{   
-                                                    
+    OPTIONAL {{
+
         OPTIONAL {{
-                                                          
+
             {{
                 SELECT ?statement11 (GROUP_CONCAT(DISTINCT ?sqq_entry; separator=" <<||>> ") AS ?sqq)
                 WHERE {{
                     VALUES ?id {{{0}}}
                     ?sqraw wdt:{specialized by} ?id.
                     ?sqraw p:{specialized by} ?statement11.
-                                                          
+
                     OPTIONAL {{
                         ?statement11 pq:{assumes} ?qua11raw.
                         BIND(CONCAT("mardi:", STRAFTER(STR(?qua11raw), STR(wd:))) AS ?qua11)
-                                                             
+
                         OPTIONAL {{
                             ?qua11raw rdfs:label ?sqqlraw.
                             FILTER (lang(?sqqlraw) = "en")
@@ -105,24 +105,24 @@ WHERE {{
                             FILTER (lang(?sqqdraw) = "en")
                         }}
                         OPTIONAL {{ ?qua11raw schema:description ?sqqdraw_mul . FILTER (lang(?sqqdraw_mul) = 'mul') }}
-                        BIND(COALESCE(?sqqdraw, ?sqqdraw_mul, "No Description Provided!") AS ?sqqd)                                   
+                        BIND(COALESCE(?sqqdraw, ?sqqdraw_mul, "No Description Provided!") AS ?sqqd)
                     }}
 
                     BIND(COALESCE(?qua11, "") AS ?qua11_final)
                     BIND(COALESCE(?sqql, "") AS ?sqql_final)
                     BIND(COALESCE(?sqqd, "") AS ?sqqd_final)
-                    
+
                     BIND(IF((?qua11_final = "" && ?sqql_final = "" && ?sqqd_final = ""),"",CONCAT(?qua11_final, " || ", ?sqql_final, " || ", ?sqqd_final)) AS ?sqq_entry)
-                                                             
+
                 }}
                 GROUP BY ?statement11
             }}
         }}
-                                                        
+
         ?sqraw p:{specialized by} ?statement11.
         ?statement11 ps:{specialized by} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?sqraw), STR(wd:))) AS ?sq)
-                                                          
+
         {{
             ?sqraw wdt:{instance of} wd:{quantity}.
             BIND("Quantity" AS ?sqc)

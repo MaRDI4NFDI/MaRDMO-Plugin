@@ -7,7 +7,7 @@ SELECT
 (GROUP_CONCAT(DISTINCT CONCAT(?pub, " || ", ?publ, " || ", ?pubd); separator=" <|> ") AS ?publication)
 
 WHERE {{
-  
+
     VALUES ?id {{{0}}}
 
     # The item's own label and description, in English, else "mul" (#229)
@@ -17,11 +17,11 @@ WHERE {{
     OPTIONAL {{ ?id schema:description ?itemDescriptionMul . FILTER(LANG(?itemDescriptionMul) = "mul") }}
 
     OPTIONAL {{
-      ?id wdt:{DOI} ?DOI 
+      ?id wdt:{DOI} ?DOI
     }}
 
-    OPTIONAL {{ 
-      ?id wdt:{MORwiki ID} ?MORWIKI 
+    OPTIONAL {{
+      ?id wdt:{MORwiki ID} ?MORWIKI
     }}
 
     OPTIONAL {{
@@ -55,4 +55,3 @@ WHERE {{
     }}
 }}
 GROUP BY ?id ?DOI ?MORWIKI ?SOURCECODE_URL ?DESCRIPTION_URL
-

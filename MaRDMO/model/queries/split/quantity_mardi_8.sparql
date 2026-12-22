@@ -12,7 +12,7 @@ WHERE {{
     OPTIONAL {{
         ?nqraw wdt:{nondimensionalized by} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?nqraw), STR(wd:))) AS ?nq)
-                                                               
+
         {{
             ?nqraw wdt:{instance of} wd:{quantity}.
             BIND("Quantity" AS ?nqc)
@@ -41,7 +41,7 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{similar to} ?stqraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?stqraw), STR(wd:))) AS ?stq)
-                                                               
+
         {{
             ?stqraw wdt:{instance of} wd:{quantity}.
             BIND("Quantity" AS ?stqc)
@@ -73,7 +73,7 @@ WHERE {{
         ?statement_p pq:{object has role} ?role .
         VALUES ?role {{ wd:{documentation} wd:{invention} wd:{review} wd:{study} wd:{use} }}
         BIND(CONCAT("mardi:", STRAFTER(STR(?pubraw), STR(wd:))) AS ?pub)
-                                                               
+
         OPTIONAL {{
             ?pubraw rdfs:label ?publraw.
             FILTER (lang(?publraw) = 'en')

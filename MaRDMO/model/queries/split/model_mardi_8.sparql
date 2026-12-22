@@ -13,7 +13,7 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{discretized by} ?dbmraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?dbmraw), STR(wd:))) AS ?dbm)
-                   
+
         ?dbmraw wdt:{instance of} wd:{mathematical model}.
 
         OPTIONAL {{
@@ -22,7 +22,7 @@ WHERE {{
         }}
         OPTIONAL {{ ?dbmraw rdfs:label ?dbmlraw_mul . FILTER (lang(?dbmlraw_mul) = 'mul') }}
         BIND(COALESCE(?dbmlraw, ?dbmlraw_mul, "No Label Provided!") AS ?dbml)
-        
+
         OPTIONAL {{
             ?dbmraw schema:description ?dbmdraw
             FILTER (lang(?dbmdraw) = 'en')
@@ -34,7 +34,7 @@ WHERE {{
     OPTIONAL {{
         ?dmraw wdt:{discretized by} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?dmraw), STR(wd:))) AS ?dm)
-         
+
         ?dmraw wdt:{instance of} wd:{mathematical model}.
 
         OPTIONAL {{
@@ -43,7 +43,7 @@ WHERE {{
         }}
         OPTIONAL {{ ?dmraw rdfs:label ?dmlraw_mul . FILTER (lang(?dmlraw_mul) = 'mul') }}
         BIND(COALESCE(?dmlraw, ?dmlraw_mul, "No Label Provided!") AS ?dml)
-        
+
         OPTIONAL {{
             ?dmraw schema:description ?dmdraw
             FILTER (lang(?dmdraw) = 'en')
@@ -55,16 +55,16 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{linearized by} ?lbmraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?lbmraw), STR(wd:))) AS ?lbm)
-         
+
         ?lbmraw wdt:{instance of} wd:{mathematical model}.
-        
+
         OPTIONAL {{
             ?lbmraw rdfs:label ?lbmlraw.
             FILTER (lang(?lbmlraw) = 'en')
         }}
         OPTIONAL {{ ?lbmraw rdfs:label ?lbmlraw_mul . FILTER (lang(?lbmlraw_mul) = 'mul') }}
         BIND(COALESCE(?lbmlraw, ?lbmlraw_mul, "No Label Provided!") AS ?lbml)
-        
+
         OPTIONAL {{
             ?lbmraw schema:description ?lbmdraw
             FILTER (lang(?lbmdraw) = 'en')
@@ -76,7 +76,7 @@ WHERE {{
     OPTIONAL {{
         ?lmraw wdt:{linearized by} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?lmraw), STR(wd:))) AS ?lm)
-         
+
         ?lmraw wdt:{instance of} wd:{mathematical model}.
 
         OPTIONAL {{
@@ -85,7 +85,7 @@ WHERE {{
         }}
         OPTIONAL {{ ?lmraw rdfs:label ?lmlraw_mul . FILTER (lang(?lmlraw_mul) = 'mul') }}
         BIND(COALESCE(?lmlraw, ?lmlraw_mul, "No Label Provided!") AS ?lml)
-        
+
         OPTIONAL {{
             ?lmraw schema:description ?lmdraw
             FILTER (lang(?lmdraw) = 'en')

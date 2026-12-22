@@ -25,16 +25,16 @@ WHERE {{
       FILTER (LANG(?alias) = "en")
     }}
 
-    OPTIONAL {{ 
-        ?id wdt:{description} ?descriptionLong 
+    OPTIONAL {{
+        ?id wdt:{description} ?descriptionLong
     }}
 
     OPTIONAL {{
         ?id wdt:{specialized by} ?sbrfraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?sbrfraw), STR(wd:))) AS ?sbrf)
-                   
+
         ?sbrfraw wdt:{instance of} wd:{academic discipline}.
-                   
+
         OPTIONAL {{
             ?sbrfraw rdfs:label ?sbrflraw.
             FILTER (lang(?sbrflraw) = 'en')
@@ -53,16 +53,16 @@ WHERE {{
     OPTIONAL {{
         ?srfraw wdt:{specialized by} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?srfraw), STR(wd:))) AS ?srf)
-                   
+
         ?srfraw wdt:{instance of} wd:{academic discipline}.
-                   
+
         OPTIONAL {{
             ?srfraw rdfs:label ?srflraw.
             FILTER (lang(?srflraw) = 'en')
         }}
         OPTIONAL {{ ?srfraw rdfs:label ?srflraw_mul . FILTER (lang(?srflraw_mul) = 'mul') }}
         BIND(COALESCE(?srflraw, ?srflraw_mul, "No Label Provided!") AS ?srfl)
-        
+
         OPTIONAL {{
             ?srfraw schema:description ?srfdraw
             FILTER (lang(?srfdraw) = 'en')
@@ -74,9 +74,9 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{similar to} ?strfraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?strfraw), STR(wd:))) AS ?strf)
-                   
+
         ?strfraw wdt:{instance of} wd:{academic discipline}.
-                   
+
         OPTIONAL {{
             ?strfraw rdfs:label ?strflraw.
             FILTER (lang(?strflraw) = 'en')
@@ -91,7 +91,7 @@ WHERE {{
         OPTIONAL {{ ?strfraw schema:description ?strfdraw_mul . FILTER (lang(?strfdraw_mul) = 'mul') }}
         BIND(COALESCE(?strfdraw, ?strfdraw_mul, "No Description Provided!") AS ?strfd)
     }}
-      
+
     OPTIONAL {{
         ?id p:{described by source} ?statement_p .
         ?statement_p ps:{described by source} ?pubraw .

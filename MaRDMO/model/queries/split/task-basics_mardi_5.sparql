@@ -14,16 +14,16 @@ WHERE {{
         ?conitraw p:{contains} ?statement6.
         ?statement6 ps:{contains} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?conitraw), STR(wd:))) AS ?conit)
-         
+
         ?conitraw wdt:{instance of} wd:{computational task}.
-        
+
         OPTIONAL {{
             ?conitraw rdfs:label ?conitlraw.
             FILTER (lang(?conitlraw) = 'en')
         }}
         OPTIONAL {{ ?conitraw rdfs:label ?conitlraw_mul . FILTER (lang(?conitlraw_mul) = 'mul') }}
         BIND(COALESCE(?conitlraw, ?conitlraw_mul, "No Label Provided!") AS ?conitl)
-        
+
         OPTIONAL {{
             ?conitraw schema:description ?conitdraw
             FILTER (lang(?conitdraw) = 'en')
@@ -35,9 +35,9 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{discretized by} ?dbtraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?dbtraw), STR(wd:))) AS ?dbt)
-                   
+
         ?dbtraw wdt:{instance of} wd:{computational task}.
-        
+
         OPTIONAL {{
             ?dbtraw rdfs:label ?dbtlraw.
             FILTER (lang(?dbtlraw) = 'en')
@@ -77,7 +77,7 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{linearized by} ?lbtraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?lbtraw), STR(wd:))) AS ?lbt)
-         
+
         ?lbtraw wdt:{instance of} wd:{computational task}.
 
         OPTIONAL {{

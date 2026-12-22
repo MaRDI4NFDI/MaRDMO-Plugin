@@ -18,11 +18,11 @@ WHERE {{
     OPTIONAL {{ ?id schema:description ?itemDescriptionEn . FILTER(LANG(?itemDescriptionEn) = "en") }}
     OPTIONAL {{ ?id schema:description ?itemDescriptionMul . FILTER(LANG(?itemDescriptionMul) = "mul") }}
 
-    OPTIONAL {{ 
+    OPTIONAL {{
       ?id wdt:{swMath work ID} ?SWMATH
     }}
 
-    OPTIONAL {{ 
+    OPTIONAL {{
       ?id wdt:{DOI} ?DOI
     }}
 
@@ -96,7 +96,7 @@ WHERE {{
         OPTIONAL {{ ?benchraw schema:description ?benchdraw_mul . FILTER (lang(?benchdraw_mul) = 'mul') }}
         BIND(COALESCE(?benchdraw, ?benchdraw_mul, "No Description Provided!") AS ?benchd)
     }}
-  
+
     OPTIONAL {{
         ?id p:{described by source} ?statement_p .
         ?statement_p ps:{described by source} ?pubraw .
@@ -120,4 +120,3 @@ WHERE {{
     }}
 }}
 GROUP BY ?id ?DOI ?SWMATH ?SOURCECODE_URL ?DESCRIPTION_URL
-

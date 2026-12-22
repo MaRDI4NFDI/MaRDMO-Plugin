@@ -8,10 +8,10 @@ WHERE {{
 
     VALUES ?id {{{0}}}
 
-    OPTIONAL {{   
+    OPTIONAL {{
 
         OPTIONAL {{
-                                                          
+
             {{
                 SELECT ?statement12 (GROUP_CONCAT(DISTINCT ?abqq_entry; separator=" <<||>> ") AS ?abqq)
                 WHERE {{
@@ -21,7 +21,7 @@ WHERE {{
                     OPTIONAL {{
                         ?statement12 pq:{assumes} ?qua12raw.
                         BIND(CONCAT("mardi:", STRAFTER(STR(?qua12raw), STR(wd:))) AS ?qua12)
-                                                             
+
                         OPTIONAL {{
                             ?qua12raw rdfs:label ?abqqlraw.
                             FILTER (lang(?abqqlraw) = "en")
@@ -40,18 +40,18 @@ WHERE {{
                     BIND(COALESCE(?qua12, "") AS ?qua12_final)
                     BIND(COALESCE(?abqql, "") AS ?abqql_final)
                     BIND(COALESCE(?abqqd, "") AS ?abqqd_final)
-                    
+
                     BIND(IF((?qua12_final = "" && ?abqql_final = "" && ?abqqd_final = ""),"",CONCAT(?qua12_final, " || ", ?abqql_final, " || ", ?abqqd_final)) AS ?abqq_entry)
-                                                             
+
                 }}
                 GROUP BY ?statement12
             }}
         }}
-                                                        
+
         ?id p:{approximated by} ?statement12.
-        ?statement12 ps:{approximated by} ?abqraw.                                    
+        ?statement12 ps:{approximated by} ?abqraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?abqraw), STR(wd:))) AS ?abq)
-                                                          
+
         {{
             ?abqraw wdt:{instance of} wd:{quantity}.
             BIND("Quantity" AS ?abqc)
@@ -75,24 +75,24 @@ WHERE {{
         }}
         OPTIONAL {{ ?abqraw schema:description ?abqdraw_mul . FILTER (lang(?abqdraw_mul) = 'mul') }}
         BIND(COALESCE(?abqdraw, ?abqdraw_mul, "No Description Provided!") AS ?abqd)
-                                                  
+
     }}
 
-    OPTIONAL {{   
-                                                    
+    OPTIONAL {{
+
         OPTIONAL {{
-                                                          
+
             {{
                 SELECT ?statement13 (GROUP_CONCAT(DISTINCT ?aqq_entry; separator=" <<||>> ") AS ?aqq)
                 WHERE {{
                     VALUES ?id {{{0}}}
                     ?aqraw wdt:{approximated by} ?id.
                     ?aqraw p:{approximated by} ?statement13.
-                                                          
+
                     OPTIONAL {{
                         ?statement13 pq:{assumes} ?qua13raw.
                         BIND(CONCAT("mardi:", STRAFTER(STR(?qua13raw), STR(wd:))) AS ?qua13)
-                                                             
+
                         OPTIONAL {{
                             ?qua13raw rdfs:label ?aqqlraw.
                             FILTER (lang(?aqqlraw) = "en")
@@ -105,24 +105,24 @@ WHERE {{
                             FILTER (lang(?aqqdraw) = "en")
                         }}
                         OPTIONAL {{ ?qua13raw schema:description ?aqqdraw_mul . FILTER (lang(?aqqdraw_mul) = 'mul') }}
-                        BIND(COALESCE(?aqqdraw, ?aqqdraw_mul, "No Description Provided!") AS ?aqqd)                                   
+                        BIND(COALESCE(?aqqdraw, ?aqqdraw_mul, "No Description Provided!") AS ?aqqd)
                     }}
 
                     BIND(COALESCE(?qua13, "") AS ?qua13_final)
                     BIND(COALESCE(?aqql, "") AS ?aqql_final)
                     BIND(COALESCE(?aqqd, "") AS ?aqqd_final)
-                    
+
                     BIND(IF((?qua13_final = "" && ?aqql_final = "" && ?aqqd_final = ""),"",CONCAT(?qua13_final, " || ", ?aqql_final, " || ", ?aqqd_final)) AS ?aqq_entry)
-                                                             
+
                 }}
                 GROUP BY ?statement13
             }}
         }}
-                                                        
+
         ?aqraw p:{approximated by} ?statement13.
         ?statement13 ps:{approximated by} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?aqraw), STR(wd:))) AS ?aq)
-                                                          
+
         {{
             ?aqraw wdt:{instance of} wd:{quantity}.
             BIND("Quantity" AS ?aqc)

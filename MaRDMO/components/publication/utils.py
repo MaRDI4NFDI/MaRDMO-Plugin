@@ -624,5 +624,3 @@ def _orcid_authors(doi):
     except Exception:  # pylint: disable=broad-exception-caught
         logger.exception("Could not look up ORCID authors for %s", doi)
     return authors
-
-
