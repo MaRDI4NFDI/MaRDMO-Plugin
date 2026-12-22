@@ -229,3 +229,73 @@ def test_each_name_is_on_a_line_of_its_own_with_its_values_below(project, owner,
             assert f'<dd><a href="#{target.anchor}">{target.label}</a></dd>' in text
     for value in texts:
         assert f'<dd>{value}</dd>' in text
+
+
+# Short names: the class is the heading above the item, not part of every name
+
+def test_answers_have_short_names(model_catalog):
+    parts = document_preview(reference('white_2006'), model_catalog, lookup=False)
+    names = {key for part in parts for entry in part.entries for key, __ in entry.texts}
+    names |= {label for part in parts for entry in part.entries for label, __ in entry.relation_groups}
+    problem = entries(parts, 'problem')[0]
+    assert [key for key, __ in problem.texts] == ['Alias']
+    assert 'Research problems' in names and 'Detailed description' in names
+    assert not any(re.search(r' of the | by the | that ', name) for name in names), names
+
+
+# A note names the answer or the row of a block it is about, in the page's language
+
+MODEL = 'user:d5953f06-0c6f-53d7-b8ff-9c6f4f665212'
+SYSTEM = 'user:05752fd0-e021-5707-b679-b60a1726ed32'
+ROW_NOTES = [
+    {'item': SYSTEM, 'field': 'element #1', 'basis': 'inferred', 'reason': 'S is the susceptibles.'},
+    {'item': MODEL, 'field': 'model-to-formulation #1', 'basis': 'inferred', 'reason': 'Eq. (1) governs.'},
+    {'item': MODEL, 'field': 'RPRelatant', 'basis': 'inferred', 'reason': 'The paper is on addiction.'},
+    {'item': MODEL, 'field': 'model-to-formulation #9', 'basis': 'inferred', 'reason': 'No such row.'},
+    {'item': MODEL, 'field': 'Unknown Key', 'basis': 'inferred', 'reason': 'Not of the catalog.'},
+]
+
+
+def test_a_note_names_its_answer_or_row(model_catalog):
+    parts = document_preview(reference('white_2006'), model_catalog, notes=ROW_NOTES, lookup=False)
+    system = next(entry for entry in entries(parts, 'formulation') if entry.item.id == SYSTEM)
+    model = entries(parts, 'model')[0]
+    symbol, first = system.elements[0]
+    assert [note.label for note in system.notes] == [f'Symbol \\({symbol}\\)']
+    governing = model.relations[[relation.label for relation in model.relations].index(
+        next(label for label, __ in model.relation_groups if 'governing' in label.lower()))]
+    assert [note.label for note in model.notes] == [
+        f'{governing.label}: {governing.targets[0].label}', 'Research problems', 'Formulas', 'Unknown Key']
+
+
+def test_notes_and_names_follow_the_page_s_language(model_catalog):
+    from django.utils import translation
+    with translation.override('de'):
+        parts = document_preview(reference('white_2006'), model_catalog, notes=ROW_NOTES, lookup=False)
+    model = entries(parts, 'model')[0]
+    assert 'Forschungsprobleme' in [label for label, __ in model.relation_groups]
+    assert [note.label for note in model.notes][1:3] == ['Forschungsprobleme', 'Formeln']
+    system = next(entry for entry in entries(parts, 'formulation') if entry.item.id == SYSTEM)
+    assert system.notes[0].label.startswith('Symbol \\(')
+
+
+def test_the_summary_names_its_sections_in_the_page_s_language(project, owner, client):
+    empty = owner(project('mardmo-model-catalog'))
+    response = client.post(f'/projects/{empty.pk}/import/mardmo-document/',
+                           {'step': 'upload', 'uploaded_file': _file(reference('white_2006'))},
+                           HTTP_ACCEPT_LANGUAGE='de')
+    rows = re.findall(r'<tr>\s*<td>([^<]+)</td>', page(response))
+    assert rows[:2] == ['Mathematische Modelle', 'Formeln'] and 'Formulas' not in rows    # the list's order
+    assert 'Insgesamt: 21 Items' in page(response)
+
+
+def test_the_summary_leaves_out_what_the_page_before_said(project, owner, client):
+    text = page(upload(client, owner(project('mardmo-model-catalog')), reference('white_2006')))
+    assert 'Total: 21 items' in text
+    assert 'can be imported into the project' not in text and 'preview of the export' not in text
+    assert 'their links open them' not in text
+
+
+def _file(document):
+    from django.core.files.uploadedfile import SimpleUploadedFile
+    return SimpleUploadedFile('document.json', json.dumps(document).encode(), content_type='application/json')

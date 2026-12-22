@@ -103,7 +103,7 @@ def test_a_document_is_imported_into_an_empty_project(project, owner, client, in
     assert form.status_code == 200 and 'enctype="multipart/form-data"' in page(form)
     summary = upload(client, empty, reference('white_2006'))
     assert summary.status_code == 200
-    assert '21 items' in page(summary) and '<td>Mathematical Model</td>' in page(summary)
+    assert 'Total: 21 items' in page(summary) and '<td>Mathematical Models</td>' in page(summary)
     started = client.post(f'/projects/{empty.pk}/import/mardmo-document/', {'step': 'import'})
     assert started.status_code == 302 and started.url.startswith('/services/progress/')
     job = started.url.split('/')[-2]
@@ -297,7 +297,7 @@ def test_a_tool_s_document_goes_through_the_summary_and_the_import(project, owne
     assert offer.status_code == 302 and offer.url == f'/projects/{empty.pk}/import/mardmo-document/'
     summary = client.get(offer.url)
     assert summary.status_code == 200
-    assert '"paper.pdf" can be imported' in page(summary) and '21 items' in page(summary)
+    assert 'What the document holds' in page(summary) and 'Total: 21 items' in page(summary)
     assert '2 problems left' in page(summary)
     # "Import" and "Cancel" go to MaRDMO's import, not back to the tool
     assert f'action="/projects/{empty.pk}/import/mardmo-document/"' in page(summary)
@@ -316,7 +316,7 @@ def test_the_summary_of_an_upload_stays_until_import_or_cancel(project, owner, c
     empty = owner(project('mardmo-model-catalog'))
     upload(client, empty, reference('white_2006'), name='white.json')
     again = page(client.get(f'/projects/{empty.pk}/import/mardmo-document/'))
-    assert '"white.json" can be imported' in again and 'What the document holds' in again
+    assert 'Total: 21 items' in again and 'What the document holds' in again
     client.post(f'/projects/{empty.pk}/import/mardmo-document/', {'cancel': 'Cancel'})
     assert 'enctype="multipart/form-data"' in page(client.get(f'/projects/{empty.pk}/import/mardmo-document/'))
 

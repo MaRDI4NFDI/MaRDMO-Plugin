@@ -1,13 +1,15 @@
 {% load i18n %}
-{# What a document holds and how its items connect, before the import (exchange/preview.py) #}
+{# What a document holds and how its items connect, before the import (exchange/preview.py). #}
+{# One folded section per class with its count; inside, each item: name, texts, defining formula with its symbols, #}
+{# relations, properties last. #}
 <div class="mardmo-preview mardmo-document-preview">
 {% for part in preview %}
-    <h2>{{ part.heading }} <small class="text-muted">({{ part.entries|length }})</small></h2>
+<details class="mardmo-document-part" id="mardmo-part-{{ part.key }}">
+    <summary class="h3">{{ part.heading }} <small class="text-muted">({{ part.entries|length }})</small></summary>
     {% for entry in part.entries %}
     <div class="mardmo-document-entry" id="{{ entry.item.anchor }}">
         <div class="mardmo-document-entry__head">
-            {% include "MaRDMO/partials/_item_card.html" with source=entry.item.source label=entry.item.label description=entry.item.description %}
-            {% if entry.item.url %}<a href="{{ entry.item.url }}" target="_blank" rel="noopener" class="mardmo-document-link">{% translate "open" %} &#x2197;</a>{% endif %}
+            {% include "MaRDMO/partials/_item_card.html" with source=entry.item.source label=entry.item.label description=entry.item.description url=entry.item.url %}
         </div>
 
         {% if entry.notes %}
@@ -17,7 +19,7 @@
             {% for note in entry.flagged %}
                 <button type="button" class="mardmo-statement mardmo-statement--{{ note.kind }}" aria-expanded="false"
                         aria-controls="{{ entry.item.anchor }}-note-{{ forloop.counter }}"
-                        title="{% if note.kind == 'inferred' %}{% translate 'inferred' %}{% else %}{% translate 'not found in the text' %}{% endif %}">{% if note.kind == 'inferred' %}&#x24D8;{% else %}&#x26A0;{% endif %} {{ note.field }}</button>
+                        title="{% if note.kind == 'inferred' %}{% translate 'inferred' %}{% else %}{% translate 'not found in the text' %}{% endif %}">{% if note.kind == 'inferred' %}&#x24D8;{% else %}&#x26A0;{% endif %} {{ note.label|default:note.field }}</button>
             {% endfor %}
             {% if entry.found %}
                 <button type="button" class="mardmo-statement mardmo-statement--found" aria-expanded="false"
@@ -37,44 +39,49 @@
             {% if entry.found %}
             <ul class="mardmo-statement__text" id="{{ entry.item.anchor }}-found" hidden>
             {% for note in entry.found %}
-                <li>{{ note.field }}: {% blocktranslate trimmed with page=note.page|default:"?" %}page {{ page }}{% endblocktranslate %}{% if note.locator %}, {{ note.locator }}{% endif %}{% if note.quote %}: <q>{{ note.quote }}</q>{% endif %}</li>
+                <li>{{ note.label|default:note.field }}: {% blocktranslate trimmed with page=note.page|default:"?" %}page {{ page }}{% endblocktranslate %}{% if note.locator %}, {{ note.locator }}{% endif %}{% if note.quote %}: <q>{{ note.quote }}</q>{% endif %}</li>
             {% endfor %}
             </ul>
             {% endif %}
         </div>
         {% endif %}
 
-        {% for formula in entry.formulas %}
-        <div class="mardmo-document-formula">\[{{ formula }}\]</div>
-        {% endfor %}
         {# Each name on a line of its own, its values below it, one per line (#226 follow-up) #}
-        {% if entry.properties or entry.texts %}
+        {% if entry.texts %}
         <dl class="mardmo-document-fields">
-            {% if entry.properties %}
-            <dt>{% translate "Properties" %}</dt>
-            {% for property in entry.properties %}<dd>{{ property }}</dd>{% endfor %}
-            {% endif %}
             {% for key, texts in entry.texts %}
             <dt>{{ key }}</dt>
             {% for text in texts %}<dd>{{ text }}</dd>{% endfor %}
             {% endfor %}
         </dl>
         {% endif %}
-        {% if entry.elements %}
-        <p class="mardmo-document-line"><span class="mardmo-document-key">{% translate "Symbols" %}:</span></p>
-        <table class="table table-condensed mardmo-document-symbols">
-            <thead><tr><th>{% translate "Symbol" %}</th><th>{% translate "Quantity" %}</th><th>{% translate "Description" %}</th></tr></thead>
-            <tbody>
-            {% for symbol, quantity in entry.elements %}
-                <tr>
-                    <td>\({{ symbol }}\)</td>
-                    <td>{% if quantity %}{% include "MaRDMO/partials/_document_target.html" with target=quantity %}{% else %}-{% endif %}</td>
-                    <td class="text-muted">{{ quantity.description|default:"-" }}</td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
+
+        {% if entry.formulas or entry.elements %}
+        <dl class="mardmo-document-fields">
+            {% if entry.formulas %}
+            <dt>{% translate "Defining formula" %}</dt>
+            {% for formula in entry.formulas %}<dd class="mardmo-document-formula">\[{{ formula }}\]</dd>{% endfor %}
+            {% endif %}
+            {% if entry.elements %}
+            <dt>{% translate "Symbols" %}</dt>
+            <dd>
+                <table class="table table-condensed mardmo-document-symbols">
+                    <thead><tr><th>{% translate "Symbol" %}</th><th>{% translate "Quantity" %}</th><th>{% translate "Description" %}</th></tr></thead>
+                    <tbody>
+                    {% for symbol, quantity in entry.elements %}
+                        <tr>
+                            <td>\({{ symbol }}\)</td>
+                            <td>{% if quantity %}{% include "MaRDMO/partials/_document_target.html" with target=quantity %}{% else %}-{% endif %}</td>
+                            <td class="text-muted">{{ quantity.description|default:"-" }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </dd>
+            {% endif %}
+        </dl>
         {% endif %}
+
         {% if entry.relations %}
         <dl class="mardmo-document-fields">
             {% for label, relations in entry.relation_groups %}
@@ -90,8 +97,16 @@
             {% endfor %}
         </dl>
         {% endif %}
+
+        {% if entry.properties %}
+        <dl class="mardmo-document-fields">
+            <dt>{% translate "Properties" %}</dt>
+            {% for property in entry.properties %}<dd>{{ property }}</dd>{% endfor %}
+        </dl>
+        {% endif %}
     </div>
     {% endfor %}
+</details>
 {% endfor %}
 </div>
 <script>
@@ -109,4 +124,20 @@ document.querySelectorAll('.mardmo-statements').forEach(function (group) {
         });
     });
 });
+// A link to an item of a folded section unfolds the section first, then goes to the item
+(function () {
+    function reveal(hash) {
+        if (!hash || hash.indexOf('#mardmo-item-') !== 0) { return; }
+        var target = document.getElementById(hash.slice(1));
+        var part = target && target.closest('details.mardmo-document-part');
+        if (part && !part.open) { part.open = true; }
+        if (target) { target.scrollIntoView(); }
+    }
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest('.mardmo-document-preview a[href^="#mardmo-item-"]');
+        if (link) { reveal(link.getAttribute('href')); }
+    });
+    window.addEventListener('hashchange', function () { reveal(window.location.hash); });
+    reveal(window.location.hash);
+})();
 </script>

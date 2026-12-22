@@ -187,18 +187,24 @@ def waiting(request, project):
 def _summary_page(request, project, document, stored):
     '''The summary of the *document* waiting for the import (*stored*: its entry in the session).
 
-    The summary counts the items per section and shows what the document
-    holds and how its items connect (:func:`~MaRDMO.exchange.preview.document_preview`),
+    The summary counts the items per section (named and ordered as in the preview, in the
+    page's language) and shows what the document holds and how its items connect
+    (:func:`~MaRDMO.exchange.preview.document_preview`),
     with a tool's notes on its statements, as a list and as the graph of the result page.
     It is shown again on the import's page while the document waits (e.g. after a
     change of the page's language).
     '''
     hint = version_hint(document)
     preview = document_preview(document, project.catalog, stored.get('notes'))
+    headings = {part.title: part.heading for part in preview}
+    order = list(headings)
+    rows = [(headings.get(section, section), *counts) for section, *counts in
+            sorted(summary(document), key=lambda row: order.index(row[0]) if row[0] in order else len(order))]
     return render(request, 'MaRDMO/import_summary.html', {
         'project': project, 'file_name': stored.get('name') or '',
         'action': reverse('project_update_import', kwargs={'pk': project.id, 'format': import_key()}),
-        'rows': summary(document), 'total': len(document.get('items', [])),
+        'rows': rows, 'total': len(document.get('items', [])),
+        'totals': [sum(row[column] for row in rows) for column in (1, 2, 3)],
         'new_publications': sum(1 for entry in document.get('items', []) if new_publication(entry.get(ID))),
         'hints': ([hint] if hint else []) + list(stored.get('hints') or []),
         'preview': preview,
