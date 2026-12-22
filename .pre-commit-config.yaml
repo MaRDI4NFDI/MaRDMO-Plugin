@@ -1,0 +1,31 @@
+# Checks before a commit (pre-commit install) and on every pull request (pre-commit.ci,
+# which also fixes what it can and updates the hooks once a month).  Ruff uses the
+# rules of pyproject.toml, as the CI's lint step does.
+# Not checked: vendored libraries (MathJax, Cytoscape) and the recorded answers of
+# the services (tests/data/recorded: kept byte for byte as the services sent them).
+exclude: ^(MaRDMO/static/MaRDMO/js/(mathjax/|cytoscape\.min\.js)|tests/data/recorded/)
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+
+ci:
+  autoupdate_schedule: monthly
+  autofix_commit_msg: "pre-commit.ci: fix what the hooks fixed"
+  autoupdate_commit_msg: "pre-commit.ci: update the hooks"
