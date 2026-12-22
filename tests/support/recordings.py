@@ -9,6 +9,9 @@ before each, and writes the file::
     RECORD=1 pytest --force-enable-socket tests/db/test_hydration.py
 
 Recording only reads; it is for new tests or when the portal data changed.
+An answer of a service that is down for a moment is not recorded: 429,
+502, 503 and 504 never, another server error only if it comes again a few
+seconds later (the portal's TeX check fails on some TeX every time).
 ``RECORD=missing`` (with ``--force-enable-socket``) replays and sends only
 the requests a recording does not have, adding them to it: for a change
 that asks a little more, without recording everything again.
@@ -41,6 +44,10 @@ _WRITTEN = set()
 # A service that is down for a moment answers like this; such an answer is never recorded, else a
 # test would replay the outage for good (a 502 of the portal's TeX check, 2026-11-28)
 TRANSIENT = SPARQL_RETRY_STATUS
+# Seconds before another server error (5xx) is asked once more: only one that repeats is recorded.
+# The portal's TeX check fails on \mathrm in a subscript every time (a 500 that is its answer); a 500
+# DBConnectionError of wbgetentities went away (si_model, 2026-12-16: recorded by mistake, #386)
+AGAIN = 5
 VALUES_BLOCK = re.compile(r'(VALUES\s+\?\w+\s*\{)([^}]*)(\})')
 
 
@@ -92,6 +99,17 @@ def is_live(url, live):
     return bool(live) and urlsplit(url).hostname in live
 
 
+def _send(session, method, url, params, data, kwargs):
+    '''Send the request for real, after the pause; a server error that is not :data:`TRANSIENT` is asked
+    once more after :data:`AGAIN` seconds, and the second answer counts (recorded unless it is transient).'''
+    time.sleep(PAUSE)
+    response = REAL_REQUEST(session, method, url, params=params, data=data, **kwargs)
+    if response.status_code >= 500 and response.status_code not in TRANSIENT:
+        time.sleep(AGAIN)
+        response = REAL_REQUEST(session, method, url, params=params, data=data, **kwargs)
+    return response
+
+
 def replay(monkeypatch, names, missing, live=()):
     '''Answer every request from the recordings tests/data/recorded/<name>.json of *names*.
 
@@ -111,8 +129,7 @@ def replay(monkeypatch, names, missing, live=()):
         entry = answers.get(request_key)
         if entry is None and add:
             # RECORD=missing: send it for real and add it to the last recording
-            time.sleep(PAUSE)
-            response = REAL_REQUEST(session, method, url, params=params, data=data, **kwargs)
+            response = _send(session, method, url, params, data, kwargs)
             if response.status_code in TRANSIENT:
                 return response
             entry = {'key': request_key, 'url': url, 'status': response.status_code,
@@ -144,8 +161,7 @@ def record(monkeypatch, names, live=()):
     def request(session, method, url, params=None, data=None, **kwargs):
         if is_live(url, live):
             return REAL_REQUEST(session, method, url, params=params, data=data, **kwargs)
-        time.sleep(PAUSE)
-        response = REAL_REQUEST(session, method, url, params=params, data=data, **kwargs)
+        response = _send(session, method, url, params, data, kwargs)
         if response.status_code in TRANSIENT:
             return response
         with lock:
