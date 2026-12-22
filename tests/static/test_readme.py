@@ -87,10 +87,14 @@ def test_questionnaire_files_are_imported(questionnaire):
 
 
 def test_the_badges_show_workflows_that_exist():
-    '''Every workflow badge of the README names a workflow of the repository.'''
+    '''Every workflow badge of the README names a workflow of the repository.
+
+    The nightly checks (e2e, live check) have no badge: the live check fails now
+    and then because a service does not answer, and reports through its issue.
+    '''
     workflows = Path(__file__).parents[2] / '.github' / 'workflows'
     named = set(re.findall(r'actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/([\w-]+\.yml)\?', README))
-    assert named == {'tests.yml', 'e2e-local-wikibase.yml', 'live-check.yml', 'docs.yml', 'codeql.yml'}
+    assert named == {'tests.yml', 'docs.yml', 'codeql.yml'}
     assert all((workflows / name).exists() for name in named)
     assert 'MaRDMO-Plugin%2Fbadges%2Fcoverage.json' in README
 
