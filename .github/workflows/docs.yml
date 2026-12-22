@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# two merges in a row: the second deploy waits for the first, both push to gh-pages
+concurrency:
+  group: docs-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest

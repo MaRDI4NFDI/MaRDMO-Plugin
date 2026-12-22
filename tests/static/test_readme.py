@@ -97,6 +97,9 @@ def test_the_badges_show_workflows_that_exist():
     assert named == {'tests.yml', 'docs.yml', 'codeql.yml'}
     assert all((workflows / name).exists() for name in named)
     assert 'MaRDMO-Plugin%2Fbadges%2Fcoverage.json' in README
+    # pre-commit.ci runs the hooks of the repository's config
+    assert 'results.pre-commit.ci/badge/github/MaRDI4NFDI/MaRDMO-Plugin/main.svg' in README
+    assert (workflows.parents[1] / '.pre-commit-config.yaml').exists()
 
 
 ROOT = Path(__file__).parents[2]
