@@ -4,32 +4,24 @@
 </div>
 
 <p align="center">
-  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/tests.yml?query=branch%3Amain"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/tests.yml?branch=main&label=tests"></a>
-  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/e2e-local-wikibase.yml?query=event%3Aschedule"><img alt="e2e (nightly)" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/e2e-local-wikibase.yml?event=schedule&label=e2e%20(nightly)"></a>
-  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/live-check.yml?query=event%3Aschedule"><img alt="live check (nightly)" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/live-check.yml?event=schedule&label=live%20check%20(nightly)"></a>
-  <a href="https://mardi4nfdi.github.io/MaRDMO-Plugin/"><img alt="Documentation" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/docs.yml?branch=main&label=docs"></a>
-  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/tests.yml?query=branch%3Amain"><img alt="Coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMaRDI4NFDI%2FMaRDMO-Plugin%2Fbadges%2Fcoverage.json&label=coverage"></a>
-</p>
-<p align="center">
   <a href="https://pypi.org/project/MaRDMO/"><img alt="PyPI" src="https://img.shields.io/pypi/v/MaRDMO"></a>
   <a href="https://pypi.org/project/MaRDMO/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/MaRDMO"></a>
   <a href="https://rdmorganiser.github.io/"><img alt="RDMO 2.5.1 or later" src="https://img.shields.io/badge/RDMO-%E2%89%A5%202.5.1-blue"></a>
   <a href="https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire/releases/latest"><img alt="MaRDMO-Questionnaire release" src="https://img.shields.io/github/v/release/MaRDI4NFDI/MaRDMO-Questionnaire?label=questionnaire"></a>
   <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/blob/main/LICENSE.md"><img alt="License" src="https://img.shields.io/github/license/MaRDI4NFDI/MaRDMO-Plugin"></a>
-  <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
-  <a href="https://www.bestpractices.dev/projects/17940"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17940/badge"></a>
-  <a href="https://www.bestpractices.dev/projects/17940"><img alt="OpenSSF Baseline" src="https://www.bestpractices.dev/projects/17940/baseline"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/codeql.yml?query=branch%3Amain"><img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/codeql.yml?branch=main&label=CodeQL"></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/MaRDI4NFDI/MaRDMO-Plugin"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/MaRDI4NFDI/MaRDMO-Plugin/badge"></a>
-  <a href="https://fair-software.eu"><img alt="fair-software.eu" src="https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B-yellow"></a>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/tests.yml?query=branch%3Amain"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/tests.yml?branch=main&label=CI&logo=github"></a>
+  <a href="https://results.pre-commit.ci/latest/github/MaRDI4NFDI/MaRDMO-Plugin/main"><img alt="pre-commit.ci status" src="https://results.pre-commit.ci/badge/github/MaRDI4NFDI/MaRDMO-Plugin/main.svg"></a>
+  <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/tests.yml?query=branch%3Amain"><img alt="Coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMaRDI4NFDI%2FMaRDMO-Plugin%2Fbadges%2Fcoverage.json&label=coverage"></a>
+  <a href="https://mardi4nfdi.github.io/MaRDMO-Plugin/"><img alt="Documentation" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/docs.yml?branch=main&label=docs"></a>
 </p>
 
 
 # MaRDMO Plugin
 
-This repository contains the MaRDMO Plugin for the [Research Datamanagement Organiser](https://rdmorganiser.github.io/) (RDMO) developed within the [Mathematical Research Data Initiative](https://www.mardi4nfdi.de/about/mission) (MaRDI). 
+This repository contains the MaRDMO Plugin for the [Research Datamanagement Organiser](https://rdmorganiser.github.io/) (RDMO) developed within the [Mathematical Research Data Initiative](https://www.mardi4nfdi.de/about/mission) (MaRDI).
 
 MaRDMO documents three kinds of mathematical research data in guided interviews and turns the answers into metadata that fits the MaRDI Knowledge Graph directly:
 
@@ -40,10 +32,10 @@ MaRDMO documents three kinds of mathematical research data in guided interviews 
 | Algorithms | [MathAlgoDB ontology](https://portal.mardi4nfdi.de/wiki/Service:6534228) | algorithm, algorithmic tasks, software, benchmarks, publications | [algorithm documentation](https://www.youtube.com/playlist?list=PLgoPZ7uPWbo-aC9pnVMYRZYM3iygBYWwn) |
 | Interdisciplinary workflows | [MaRDI workflow scheme](https://portal.mardi4nfdi.de/wiki/MD_UseCases) | workflow, models, algorithms, methods, software, hardware, experimental equipment, data sets, publications | – |
 
-Completed documentations in MaRDMO can be exported directly from RDMO to the MaRDI Knowledge Graph via the **Export to MaRDI Portal** button. This feature generates a concise summary of the documented model, algorithm, or workflow, and - after user authentication - submits the metadata to the MaRDI Knowledge Graph. This streamlines the publication process and ensures the documentation becomes immediately discoverable within the MaRDI ecosystem. 
+Completed documentations in MaRDMO can be exported directly from RDMO to the MaRDI Knowledge Graph via the **Export to MaRDI Portal** button. This feature generates a concise summary of the documented model, algorithm, or workflow, and - after user authentication - submits the metadata to the MaRDI Knowledge Graph. This streamlines the publication process and ensures the documentation becomes immediately discoverable within the MaRDI ecosystem.
 
 In addition to documentation, MaRDMO provides a dedicated interview for searching existing workflows, algorithms, and models. Users can specify individual search parameters related to the underlying ontologies. The **Query MaRDI Portal** button will generate the corresponding SPARQL query based on the user input. The query results are displayed directly in RDMO, enabling researchers to discover and reuse existing knowledge - thus closing the knowledge transfer loop within the MaRDI ecosystem. A demo video shows the [search for a model](https://www.youtube.com/watch?v=hd3PrlPV3EA).
-  
+
 ## MaRDMO Plugin Installation
 
 <!-- --8<-- [start:requirements] -->
@@ -127,12 +119,12 @@ Contact the MaRDI consortium for the individual credentials. Wikidata needs no c
 Using another Wikibase than the MaRDI Portal (its IDs, TeX checker, namespace): see [Configuration](https://mardi4nfdi.github.io/MaRDMO-Plugin/configuration/#another-wikibase).
 <!-- --8<-- [end:connection] -->
 
-## MaRDMO-Questionnaire        
+## MaRDMO-Questionnaire
 
 <!-- --8<-- [start:questionnaire] -->
 The MaRDMO Plugin requires the [MaRDMO-Questionnaire](https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire), download its latest 2.5.x release [![Latest Release](https://img.shields.io/github/v/release/MaRDI4NFDI/MaRDMO-Questionnaire)](https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire/releases/latest).
 
-Integrate the MaRDMO Questionnaire into your RDMO instance through the user interface of your RDMO instance (`Management -> Import -> attributes.xml/optionsets.xml/conditions.xml/catalogs.xml`) or via 
+Integrate the MaRDMO Questionnaire into your RDMO instance through the user interface of your RDMO instance (`Management -> Import -> attributes.xml/optionsets.xml/conditions.xml/catalogs.xml`) or via
 
 ```bash
 python manage.py import /path/to/MaRDMO-Questionnaire/catalog/attributes.xml
@@ -153,6 +145,16 @@ Once the MaRDMO Plugin is set up, the Questionnaires can be used to document and
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to report a bug, suggest an enhancement or contribute a change, and [`SECURITY.md`](SECURITY.md) for security problems.
+
+## Quality and Security
+
+<p>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/codeql.yml?query=branch%3Amain"><img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/codeql.yml?branch=main&label=CodeQL"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/MaRDI4NFDI/MaRDMO-Plugin"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/MaRDI4NFDI/MaRDMO-Plugin/badge"></a>
+  <a href="https://www.bestpractices.dev/projects/17940"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17940/badge"></a>
+  <a href="https://www.bestpractices.dev/projects/17940"><img alt="OpenSSF Baseline" src="https://www.bestpractices.dev/projects/17940/baseline"></a>
+  <a href="https://fair-software.eu"><img alt="fair-software.eu" src="https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B-yellow"></a>
+</p>
 
 ## Citation
 

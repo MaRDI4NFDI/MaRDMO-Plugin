@@ -2,7 +2,7 @@
 
 <h1 id="Interdisciplinary Workflow"> {% translate "Interdisciplinary Workflow" %} </h1>
 {% for values in answers.workflow.values %}
-    
+
     {# Include Interdisciplinary Workflow Name #}
     {% include "MaRDMO/partials/_name.html" with class="INTERDISCIPLINARY WORKFLOW" name=values.Name %}
 
@@ -55,7 +55,7 @@
 
 <h1 id="Process Steps"> {% translate "Process Step" %} </h1>
 {% for values in answers.processstep.values %}
-    
+
     {# Include Process Step Name #}
     {% include "MaRDMO/partials/_name.html" with class="PROCESS STEP" name=values.Name %}
 
@@ -82,7 +82,7 @@
     {% endif %}
 
     {# Include Block for single Relation between Process Step and Academic Discipline without Section #}
-    {% include "MaRDMO/partials/_relation_block_single_without_section.html" with anchor="PS2AD" title=_("Academic Disciplines") relation=_("field of work") relatants=values.RFRelatant class="ACADEMIC DISCIPLINE" field="RFRelatant" %}    
+    {% include "MaRDMO/partials/_relation_block_single_without_section.html" with anchor="PS2AD" title=_("Academic Disciplines") relation=_("field of work") relatants=values.RFRelatant class="ACADEMIC DISCIPLINE" field="RFRelatant" %}
     {% remaining_marks values %}
 
 
@@ -95,7 +95,7 @@
 
     {# Include Algorithm Name #}
     {% include "MaRDMO/partials/_name.html" with class="ALGORITHM" name=values.Name %}
-   
+
     {# Include Algorithm Short Description #}
     {% include "MaRDMO/partials/_short_description.html" with class="ALGORITHM" description=values.Description name=values.Name %}
 
@@ -109,19 +109,19 @@
     {% include "MaRDMO/partials/_relation_block_single.html" with anchor="A2S" title=_("Software") relation=_("implemented by") relatants=values.RelationS class="SOFTWARE" field="RelationS" %}
     {% remaining_marks values %}
 
-    
+
 {% empty %}
     <strong class="mardmo-empty">{% translate "NO ALGORITHM DOCUMENTED" %}</strong>
 {% endfor %}
 
-<h1 id="Software"> {% translate "Software" %} </h1> 
+<h1 id="Software"> {% translate "Software" %} </h1>
 {% for values in answers.software.values %}
 
     {# Include Software Name #}
     {% include "MaRDMO/partials/_name.html" with class="SOFTWARE" name=values.Name %}
 
     {# Include Software Short Description #}
-    {% include "MaRDMO/partials/_short_description.html" with class="SOFTWARE" description=values.Description name=values.Name %}            
+    {% include "MaRDMO/partials/_short_description.html" with class="SOFTWARE" description=values.Description name=values.Name %}
 
     {% include "MaRDMO/partials/_reference_block.html" with references=values.reference id_option=option.SWMATH id_label=_("swMATH ID") %}
 
@@ -140,14 +140,14 @@
     <strong class="mardmo-empty">{% translate "NO SOFTWARE DOCUMENTED" %}</strong>
 {% endfor %}
 
-<h1 id="Hardware"> {% translate "Hardware" %} </h1> 
+<h1 id="Hardware"> {% translate "Hardware" %} </h1>
 {% for values in answers.hardware.values %}
 
     {# Include Hardware Name #}
     {% include "MaRDMO/partials/_name.html" with class="HARDWARE" name=values.Name %}
 
     {# Include Hardware Short Description #}
-    {% include "MaRDMO/partials/_short_description.html" with class="HARDWARE" description=values.Description name=values.Name %}            
+    {% include "MaRDMO/partials/_short_description.html" with class="HARDWARE" description=values.Description name=values.Name %}
 
     {# Include Hardware ID #}
     {% include "MaRDMO/partials/_id.html" with class="HARDWARE" id=values.ID %}
@@ -174,14 +174,14 @@
     <strong class="mardmo-empty">{% translate "NO HARDWARE DOCUMENTED" %}</strong>
 {% endfor %}
 
-<h1 id="Data Set"> {% translate "Data Set" %} </h1> 
+<h1 id="Data Set"> {% translate "Data Set" %} </h1>
 {% for values in answers.dataset.values %}
 
     {# Include Data Set Name #}
     {% include "MaRDMO/partials/_name.html" with class="DATA SET" name=values.Name %}
 
     {# Include Data Set Short Description #}
-    {% include "MaRDMO/partials/_short_description.html" with class="DATA SET" description=values.Description name=values.Name %}            
+    {% include "MaRDMO/partials/_short_description.html" with class="DATA SET" description=values.Description name=values.Name %}
 
     {# Include Data Set ID #}
     {% include "MaRDMO/partials/_id.html" with class="DATA SET" id=values.ID %}
@@ -224,7 +224,7 @@
 
     {# Include Publication Short Description #}
     {% include "MaRDMO/partials/_short_description.html" with class="PUBLICATION" description=values.Description name=values.Name %}
-    
+
     {# Include Publication DOI, Citation, Authors and Journal #}
     {% include "MaRDMO/partials/_publication.html" with values=values %}
 

@@ -5,7 +5,7 @@
 
     {# Include Mathematical Model Name #}
     {% include "MaRDMO/partials/_name.html" with class="MATHEMATICAL MODEL" name=values.Name %}
-    
+
     {# Include Mathematical Model Short Description #}
     {% include "MaRDMO/partials/_short_description.html" with class="MATHEMATICAL MODEL" description=values.Description name=values.Name %}
 
@@ -33,7 +33,7 @@
     <strong class="mardmo-empty">{% translate "NO MODEL DOCUMENTED" %}</strong>
 {% endfor %}
 
-<h1 id="Task"> {% translate "Computational Tasks" %} </h1> 
+<h1 id="Task"> {% translate "Computational Tasks" %} </h1>
 {% for values in answers.task.values %}
 
     {# Include Computational Task Name #}
@@ -102,14 +102,14 @@
 
     {# Include Publication Short Description #}
     {% include "MaRDMO/partials/_short_description.html" with class="PUBLICATION" description=values.Description name=values.Name %}
-    
+
     {% for reference in values.reference.values %}
         {% if reference.0 == option.DOI %}
             <b>DOI</b>: {{ reference.1 }} <br>
         {% endif %}
     {% endfor %}
     {% marks values "reference" as reference_marks %}{% if reference_marks %}{{ reference_marks }} <br>{% endif %}
-    
+
     {# Include Publication ID #}
     {% include "MaRDMO/partials/_id.html" with id=values.ID %}
 
@@ -124,7 +124,7 @@
 
 <h1 id="ResearchProblem"> {% translate "Research Problems" %} </h1>
 {% for values in answers.problem.values %}
-    
+
     {# Include Research Problem Name #}
     {% include "MaRDMO/partials/_name.html" with class="RESEARCH PROBLEM" name=values.Name %}
 

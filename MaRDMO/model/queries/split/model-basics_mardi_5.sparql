@@ -13,16 +13,16 @@ WHERE {{
     OPTIONAL {{
         ?rpraw wdt:{modelled by} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?rpraw), STR(wd:))) AS ?rp)
-         
+
         ?rpraw wdt:{instance of} wd:{research problem}.
-        
+
         OPTIONAL {{
             ?rpraw rdfs:label ?rplraw.
             FILTER (lang(?rplraw) = 'en')
         }}
         OPTIONAL {{ ?rpraw rdfs:label ?rplraw_mul . FILTER (lang(?rplraw_mul) = 'mul') }}
         BIND(COALESCE(?rplraw, ?rplraw_mul, "No Label Provided!") AS ?rpl)
-        
+
         OPTIONAL {{
             ?rpraw schema:description ?rpdraw
             FILTER (lang(?rpdraw) = 'en')
@@ -56,16 +56,16 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{used by} ?taraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?taraw), STR(wd:))) AS ?ta)
-         
+
         ?taraw wdt:{instance of} wd:{computational task}.
-        
+
         OPTIONAL {{
             ?taraw rdfs:label ?talraw.
             FILTER (lang(?talraw) = 'en')
         }}
         OPTIONAL {{ ?taraw rdfs:label ?talraw_mul . FILTER (lang(?talraw_mul) = 'mul') }}
         BIND(COALESCE(?talraw, ?talraw_mul, "No Label Provided!") AS ?tal)
-        
+
         OPTIONAL {{
             ?taraw schema:description ?tadraw
             FILTER (lang(?tadraw) = 'en')
@@ -79,21 +79,21 @@ WHERE {{
         ?statement_y ps:{contains} ?confraw.
         ?confraw wdt:{instance of} wd:{formula}.
         BIND(CONCAT("mardi:", STRAFTER(STR(?confraw), STR(wd:))) AS ?conf)
-         
+
         OPTIONAL {{
             ?confraw rdfs:label ?conflraw.
             FILTER (lang(?conflraw) = 'en')
         }}
         OPTIONAL {{ ?confraw rdfs:label ?conflraw_mul . FILTER (lang(?conflraw_mul) = 'mul') }}
         BIND(COALESCE(?conflraw, ?conflraw_mul, "No Label Provided!") AS ?confl)
-        
+
         OPTIONAL {{
             ?confraw schema:description ?confdraw
             FILTER (lang(?confdraw) = 'en')
         }}
         OPTIONAL {{ ?confraw schema:description ?confdraw_mul . FILTER (lang(?confdraw_mul) = 'mul') }}
         BIND(COALESCE(?confdraw, ?confdraw_mul, "No Description Provided!") AS ?confd)
-        
+
         OPTIONAL {{
             ?statement_y pq:{object has role} ?quaraw.
             BIND(CONCAT("mardi:", STRAFTER(STR(?quaraw), STR(wd:))) AS ?qua)

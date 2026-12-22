@@ -25,5 +25,5 @@
   "SOURCECODE_URL": "https://rdmo.mardi4nfdi.de/terms/options/source-code-repository-url",
   "DESCRIPTION_URL": "https://rdmo.mardi4nfdi.de/terms/options/described-at-url",
   "qudt_quantitykind_id": "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/qudt-quantitykind-id",
-  "qudt_constant_id": "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/qudt-constant-id" 
+  "qudt_constant_id": "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/qudt-constant-id"
 }

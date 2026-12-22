@@ -51,6 +51,8 @@ A pull request is merged when:
 - **Code style:** `ruff check MaRDMO tests docs_hooks` passes (rules in `pyproject.toml`, PEP 8 based), and
   `lint-imports` passes: each layer of MaRDMO uses only the layers below it
   ([Architecture](https://mardi4nfdi.github.io/MaRDMO-Plugin/concepts/architecture/)).
+  `pre-commit install` (once, `pip install pre-commit`) runs Ruff and the checks of whitespace and file
+  formats before each commit; pre-commit.ci runs the same on every pull request and fixes what it can.
 - **Python and RDMO:** the change works with every supported Python and RDMO version (the README names
   them; CI tests them).
 - **Documentation:** user-visible changes are described in the documentation (`docs/`, built with

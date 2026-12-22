@@ -13,16 +13,16 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{linearized by} ?lbmraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?lbmraw), STR(wd:))) AS ?lbm)
-         
+
         ?lbmraw wdt:{instance of} wd:{mathematical model}.
-        
+
         OPTIONAL {{
             ?lbmraw rdfs:label ?lbmlraw.
             FILTER (lang(?lbmlraw) = 'en')
         }}
         OPTIONAL {{ ?lbmraw rdfs:label ?lbmlraw_mul . FILTER (lang(?lbmlraw_mul) = 'mul') }}
         BIND(COALESCE(?lbmlraw, ?lbmlraw_mul, "No Label Provided!") AS ?lbml)
-        
+
         OPTIONAL {{
             ?lbmraw schema:description ?lbmdraw
             FILTER (lang(?lbmdraw) = 'en')
@@ -34,7 +34,7 @@ WHERE {{
     OPTIONAL {{
         ?lmraw wdt:{linearized by} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?lmraw), STR(wd:))) AS ?lm)
-         
+
         ?lmraw wdt:{instance of} wd:{mathematical model}.
 
         OPTIONAL {{
@@ -43,7 +43,7 @@ WHERE {{
         }}
         OPTIONAL {{ ?lmraw rdfs:label ?lmlraw_mul . FILTER (lang(?lmlraw_mul) = 'mul') }}
         BIND(COALESCE(?lmlraw, ?lmlraw_mul, "No Label Provided!") AS ?lml)
-        
+
         OPTIONAL {{
             ?lmraw schema:description ?lmdraw
             FILTER (lang(?lmdraw) = 'en')

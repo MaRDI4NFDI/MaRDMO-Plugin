@@ -1,7 +1,7 @@
 SELECT (GROUP_CONCAT(DISTINCT(?journal_info_raw); separator=" || ") AS ?journal_info)
 
 WHERE {{
-    
+
     {{
         ?journalraw wdt:{1} ?issn.
         BIND(STRAFTER(STR(?journalraw),STR(wd:)) AS ?journal_id).
@@ -13,14 +13,14 @@ WHERE {{
         BIND(STRAFTER(STR(?journalraw),STR(wd:)) AS ?journal_id).
         VALUES ?wikidataqid {{{3}}}
     }}
-    
+
     OPTIONAL {{
         ?journalraw rdfs:label ?journallabelraw.
         FILTER (lang(?journallabelraw) = 'en')
     }}
     OPTIONAL {{ ?journalraw rdfs:label ?journallabelraw_mul . FILTER (lang(?journallabelraw_mul) = 'mul') }}
     BIND(COALESCE(?journallabelraw, ?journallabelraw_mul, "No Label Provided!") As ?journallabel)
-    
+
     OPTIONAL {{
         ?journalraw schema:description ?journaldescriptionraw.
         FILTER (lang(?journaldescriptionraw) = 'en')
@@ -37,6 +37,6 @@ WHERE {{
         ?journalraw wdt:{2} ?journalwikidataraw
     }}
     BIND(COALESCE(?journalwikidataraw, "") AS ?journalwikidata)
-              
+
     BIND(concat(?journal_id, " <|> ", ?journallabel, " <|> ", ?journaldescription, " <|> ", ?journalissn, " <|> ", ?journalwikidata) AS ?journal_info_raw)
 }}

@@ -26,14 +26,14 @@ WHERE {{
         FILTER (LANG(?alias) = "en")
     }}
 
-    OPTIONAL {{ 
-        ?id wdt:{description} ?descriptionLong 
+    OPTIONAL {{
+        ?id wdt:{description} ?descriptionLong
     }}
-              
+
     OPTIONAL {{
         ?rfraw wdt:{contains} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?rfraw), STR(wd:))) AS ?rf)
-                   
+
         ?rfraw wdt:{instance of} wd:{academic discipline}.
 
         OPTIONAL {{
@@ -54,9 +54,9 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{specialized by} ?sbrpraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?sbrpraw), STR(wd:))) AS ?sbrp)
-                              
+
         ?sbrpraw wdt:{instance of} wd:{research problem}.
-                              
+
         OPTIONAL {{
             ?sbrpraw rdfs:label ?sbrplraw.
             FILTER (lang(?sbrplraw) = 'en')
@@ -77,7 +77,7 @@ WHERE {{
         BIND(CONCAT("mardi:", STRAFTER(STR(?srpraw), STR(wd:))) AS ?srp)
 
         ?srpraw wdt:{instance of} wd:{research problem}.
-                              
+
         OPTIONAL {{
             ?srpraw rdfs:label ?srplraw.
             FILTER (lang(?srplraw) = 'en')
@@ -120,7 +120,7 @@ WHERE {{
         ?statement_p pq:{object has role} ?role .
         VALUES ?role {{ wd:{documentation} wd:{invention} wd:{review} wd:{study} wd:{use} }}
         BIND(CONCAT("mardi:", STRAFTER(STR(?pubraw), STR(wd:))) AS ?pub)
-                              
+
         OPTIONAL {{
             ?pubraw rdfs:label ?publraw.
             FILTER (lang(?publraw) = 'en')

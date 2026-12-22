@@ -2,7 +2,7 @@
 
 <h1 id="MathematicalModel"> {% translate "Mathematical Models" %} </h1>
 {% for values in answers.model.values %}
-    
+
     {# Include Mathematical Model Name #}
     {% include "MaRDMO/partials/_name.html" with class="MATHEMATICAL MODEL" name=values.Name %}
 
@@ -17,7 +17,7 @@
 
     {# Include Mathematical Model ID #}
     {% include "MaRDMO/partials/_id.html" with class="MATHEMATICAL MODEL" id=values.ID %}
-    
+
     {# Include Mathematical Model Properties #}
     {% include "MaRDMO/partials/_properties.html" with properties=values.Properties_Check %}
 
@@ -39,7 +39,7 @@
     <strong class="mardmo-empty">{% translate "NO MODEL DOCUMENTED" %}</strong>
 {% endfor %}
 
-<h1 id="Task"> {% translate "Computational Tasks" %} </h1> 
+<h1 id="Task"> {% translate "Computational Tasks" %} </h1>
 {% for values in answers.task.values %}
 
     {# Include Computational Task Name #}
@@ -110,7 +110,7 @@
 {% empty %}
     <strong class="mardmo-empty">{% translate "NO FORMULA DOCUMENTED" %}</strong>
 {% endfor %}
-    
+
 <h1 id="Publication"> {% translate "Publications" %} </h1>
 {% for values in answers.publication.values %}
 
@@ -119,7 +119,7 @@
 
     {# Include Publication Short Description #}
     {% include "MaRDMO/partials/_short_description.html" with class="PUBLICATION" description=values.Description name=values.Name %}
-    
+
     {# Include Publication DOI, Citation, Authors and Journal #}
     {% include "MaRDMO/partials/_publication.html" with values=values %}
 
@@ -137,7 +137,7 @@
 
 <h1 id="ResearchField"> {% translate "Academic Disciplines" %} </h1>
 {% for values in answers.field.values %}
-    
+
     {# Include Academic Discipline Name #}
     {% include "MaRDMO/partials/_name.html" with class="ACADEMIC DISCIPLINE" name=values.Name %}
 
@@ -164,7 +164,7 @@
 
 <h1 id="ResearchProblem"> {% translate "Research Problems" %} </h1>
 {% for values in answers.problem.values %}
-    
+
     {# Include Research Problem Name #}
     {% include "MaRDMO/partials/_name.html" with class="RESEARCH PROBLEM" name=values.Name %}
 
@@ -194,7 +194,7 @@
 
 <h1 id="QuantityQuantityKind"> {% translate "Quantities / Quantity Kinds" %} </h1>
 {% for values in answers.quantity.values %}
-    
+
     {# Include Quantity [Kind] Name #}
     {% include "MaRDMO/partials/_name.html" with class="QUANTITY / QUANTITY KIND" name=values.Name %}
 
@@ -220,27 +220,27 @@
 
     {# Include Quantity [Kind] ID #}
     {% include "MaRDMO/partials/_id.html" with class="QUANTITY / QUANTITY KIND" id=values.ID %}
-        
+
     {# Include Quantity / Quantity Kind Properties #}
     {% include "MaRDMO/partials/_properties.html" with properties=values.Properties_Check %}
 
     {% if values.Formula %}
-    
+
         <h3 id="QuantityOrQuantityKindDefinition"> {% blocktranslate trimmed with kind=values.QorQK %}Definition of {{ kind }}{% endblocktranslate %} </h3>
-        
+
         {# Include Quantity / Quantity Kind Formulas #}
         {% include "MaRDMO/partials/_defining_formula.html" with formula=values.Formula formula_check=values.FormulaCheck definition="True" %}
-        
+
         {# Include Quantity / Quantity Kind In Defining Formulas #}
         {% include "MaRDMO/partials/_in_defining_formula.html" with element=values.element %}
-    
+
     {% endif %}
 
     {% if values.QorQK == "Quantity" %}
-        
+
         {# Include Block for multiple Relations between Quantity and Quantity #}
         {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="Q2Q" title=_("other Quantities") relations=values.RelationQQ class="QUANTITY" field="RelationQQ" %}
-        
+
         {# Include Block for multiple Relations between Quantity and Quantity Kind #}
         {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="Q2QK" title=_("Quantity Kinds") relations=values.RelationQQK class="QUANTITY KIND" field="RelationQQK" %}
 

@@ -1,6 +1,6 @@
 SELECT ?id ?label ?description ?reference ?entrytypelabel
        (GROUP_CONCAT(DISTINCT(?authorInfo); separator=" || ") AS ?authorInfos)
-       ?journalInfo ?title ?date ?volume ?issue ?page ?languagelabel 
+       ?journalInfo ?title ?date ?volume ?issue ?page ?languagelabel
 
 WHERE {{
 
@@ -32,7 +32,7 @@ WHERE {{
       FILTER (lang(?authorlabelraw_mul) = 'mul')
     }}
     BIND(COALESCE(IF(CONTAINS(STR(?author), STR(wd:)), COALESCE(?authorlabelraw_en, ?authorlabelraw_mul, ""), ?author), "") AS ?authorlabel)
-   
+
     OPTIONAL {{
       ?author schema:description ?authordescriptionraw_en.
       FILTER (lang(?authordescriptionraw_en) = 'en')
@@ -42,19 +42,19 @@ WHERE {{
       FILTER (lang(?authordescriptionraw_mul) = 'mul')
     }}
     BIND(COALESCE(IF(CONTAINS(STR(?author), STR(wd:)), COALESCE(?authordescriptionraw_en, ?authordescriptionraw_mul, ""), ""), "") AS ?authordescription)
-   
+
     OPTIONAL {{
       ?author wdt:P496 ?authororcidraw.
     }}
     BIND(COALESCE(IF(CONTAINS(STR(?author), STR(wd:)), ?authororcidraw, ""), "") AS ?authororcid)
-                          
+
     BIND("" AS ?authorwikidataid)
-   
+
     OPTIONAL {{
       ?author wdt:P1556 ?authorzbmathidraw.
     }}
     BIND(COALESCE(IF(CONTAINS(STR(?author), STR(wd:)), ?authorzbmathidraw, ""), "") AS ?authorzbmathid)
-     
+
     # The series ordinal last: the order of the authors (#264)
     BIND(CONCAT(?author_id, " <|> ", ?authorlabel, " <|> ", ?authordescription, " <|> ", ?authororcid, " <|> ", ?authorzbmathid, " <|> ", ?authorwikidataid, " <|> ", ?authorordinal) AS ?authorInfo)
 
