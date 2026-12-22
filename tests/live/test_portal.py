@@ -14,9 +14,11 @@ do not count:
 
 A recorded error that now succeeds is not a failure but a note: record
 again.  An answer "too many requests", "unavailable" or a timeout
-(RETRY_STATUS) is sent again after the service's Retry-After or WAITS; if
-it stays, the request is not checked but noted.  Only a service that
-answers none of its requests that way fails (test_every_service_answered).
+(RETRY_STATUS), and a request without any answer (a read timeout, a broken
+connection: NoAnswer), is sent again after the service's Retry-After or
+WAITS; if it stays, the request is not checked but noted.  Only a service
+that answers none of its requests that way fails
+(test_every_service_answered).
 The dropdown searches, which the tests replace, are run live too.
 Only reading requests are sent (READ_ONLY)::
 
@@ -86,13 +88,30 @@ def host(url):
     return url.split('/')[2]
 
 
+class NoAnswer:
+    '''What :func:`send` returns for a request without answer: a timeout or a broken connection.'''
+    status_code = None
+    headers = {}
+
+    def __init__(self, error):
+        self.error = error
+
+
+def again(response):
+    '''Whether *response* is sent again (and, at the end, not checked): RETRY_STATUS or no answer at all.'''
+    return isinstance(response, NoAnswer) or response.status_code in RETRY_STATUS
+
+
 def send(request, url):
-    '''Send *request* again; an answer with RETRY_STATUS once more after each of WAITS.'''
+    '''Send *request* again; an answer with RETRY_STATUS, or none, once more after each of WAITS.'''
     data = request['data'].encode('utf-8') if isinstance(request['data'], str) else request['data']
     for wait in (*WAITS, None):
-        response = REAL_REQUEST(requests.Session(), request['method'], url, params=request['params'] or None,
-                                data=data, headers=request.get('headers') or {}, timeout=60)
-        if wait is None or response.status_code not in RETRY_STATUS:
+        try:
+            response = REAL_REQUEST(requests.Session(), request['method'], url, params=request['params'] or None,
+                                    data=data, headers=request.get('headers') or {}, timeout=60)
+        except (requests.Timeout, requests.ConnectionError) as error:
+            response = NoAnswer(error)
+        if wait is None or not again(response):
             return response
         retry_after = response.headers.get('Retry-After', '')
         time.sleep(min(max(wait, int(retry_after) if retry_after.isdigit() else 0), MAX_WAIT))
@@ -158,11 +177,12 @@ def test_the_portal_answers_as_recorded(recording, entry):
     assert read_only(url, request), f'{describe(recording, entry)}: not a reading request, not sent'
     time.sleep(PAUSES.get(host(url), PAUSE))
     response = send(request, url)
-    if response.status_code in RETRY_STATUS and response.status_code != entry['status']:
+    if again(response) and response.status_code != entry['status']:
+        answer = (f'no answer ({type(response.error).__name__})' if isinstance(response, NoAnswer)
+                  else f'answered {response.status_code}')
         UNCHECKED[host(url)] = UNCHECKED.get(host(url), 0) + 1
-        REPORT['notes'].append(f'{describe(recording, entry)}: not checked, answered {response.status_code} '
-                               f'also after {len(WAITS)} retries')
-        pytest.skip(f'answered {response.status_code}')
+        REPORT['notes'].append(f'{describe(recording, entry)}: not checked, {answer} also after {len(WAITS)} retries')
+        pytest.skip(answer)
     ANSWERED[host(url)] = ANSWERED.get(host(url), 0) + 1
     if response.status_code != entry['status']:
         if entry['status'] >= 400 and response.status_code == 200:
@@ -183,7 +203,7 @@ def test_the_portal_answers_as_recorded(recording, entry):
 
 
 def test_every_service_answered():
-    '''A service that answered none of its requests (only RETRY_STATUS) is down or blocks us.'''
+    '''A service that answered none of its requests (only RETRY_STATUS or no answer) is down or blocks us.'''
     silent = sorted(name for name in UNCHECKED if not ANSWERED.get(name))
     if silent:
         REPORT['problems'].append('no answer at all from ' + ', '.join(silent))
