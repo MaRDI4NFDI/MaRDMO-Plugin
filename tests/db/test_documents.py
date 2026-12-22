@@ -279,7 +279,7 @@ from rdmo.projects.models import Project  # noqa: E402
 def a_tool(request, pk):
     '''The view of a tool that made the document in the request's body.'''
     return documents.offer(request, Project.objects.get(pk=pk), json.loads(request.body), 'paper.pdf',
-                           hints=['2 problems left'])
+                           hints=['2 problems left'], source='a tool: run 7')
 
 
 urlpatterns = [path('tool/<int:pk>/', a_tool), path('', include('tests.urls'))]
@@ -289,8 +289,21 @@ def offered(client, project, document):
     return client.post(f'/tool/{project.pk}/', json.dumps(document), content_type='application/json')
 
 
+@pytest.fixture
+def announced():
+    '''The signals document_imported sent during the test: ``[(project id, source)]``.'''
+    from MaRDMO.signals import document_imported
+    sent = []
+
+    def receiver(sender, project, source, **kwargs):
+        sent.append((project.pk, source))
+    document_imported.connect(receiver)
+    yield sent
+    document_imported.disconnect(receiver)
+
+
 @pytest.mark.urls(__name__)
-def test_a_tool_s_document_goes_through_the_summary_and_the_import(project, owner, client, inline):
+def test_a_tool_s_document_goes_through_the_summary_and_the_import(project, owner, client, inline, announced):
     empty = owner(project('mardmo-model-catalog'))
     offer = offered(client, empty, reference('white_2006'))
     # the summary is the import's page: a reload (a change of language) shows it again
@@ -308,6 +321,8 @@ def test_a_tool_s_document_goes_through_the_summary_and_the_import(project, owne
     started = client.post(f'/projects/{empty.pk}/import/mardmo-document/', {'step': 'import'})
     assert _progress_store[started.url.split('/')[-2]]['phase'] == 'done'
     assert services.read(empty) == tagged(reference('white_2006'))
+    # the tool hears of it, with its own tag (to delete what it kept for the document)
+    assert announced == [(empty.pk, 'a tool: run 7')]
     # once imported, the import's page refuses the filled project
     assert 'has answers already' in page(client.get(offer.url))
 
@@ -351,3 +366,34 @@ def test_only_who_may_import_gets_a_tool_s_summary(project, client, django_user_
     Membership.objects.create(project=empty, user=author, role='author')
     client.force_login(author)
     assert offered(client, empty, reference('white_2006')).status_code == 403
+
+
+def test_an_upload_is_announced_without_a_source(project, owner, client, inline, announced):
+    empty = owner(project('mardmo-model-catalog'))
+    upload(client, empty, reference('white_2006'))
+    client.post(f'/projects/{empty.pk}/import/mardmo-document/', {'step': 'import'})
+    assert announced == [(empty.pk, None)]
+
+
+def test_a_document_that_cannot_be_written_is_not_announced(project, announced):
+    empty = project('mardmo-model-catalog')
+    documents.run_import('job', empty.pk, {'format': 'mardmo-documentation/1', 'catalog': 'mardmo-model-catalog',
+                                           'items': [{'id': 'user:x', 'section': 'No such section'}]}, 'a tool')
+    assert announced == []
+
+
+def test_a_failing_receiver_does_not_stop_the_import(project, owner, client, inline, caplog):
+    from MaRDMO.signals import document_imported
+
+    def broken(sender, **kwargs):
+        raise RuntimeError('the tool is broken')
+    document_imported.connect(broken)
+    try:
+        empty = owner(project('mardmo-model-catalog'))
+        upload(client, empty, reference('white_2006'))
+        started = client.post(f'/projects/{empty.pk}/import/mardmo-document/', {'step': 'import'})
+    finally:
+        document_imported.disconnect(broken)
+    assert _progress_store[started.url.split('/')[-2]]['phase'] == 'done'
+    assert services.read(empty) == tagged(reference('white_2006'))
+    assert 'the tool is broken' in caplog.text
