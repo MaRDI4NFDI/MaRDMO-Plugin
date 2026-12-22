@@ -29,7 +29,7 @@
 
 # MaRDMO Plugin
 
-This repository contains the MaRDMO Plugin for the [Research Datamanagement Organiser](https://rdmorganiser.github.io/) (RDMO) developed within the [Mathematical Research Data Initiative](https://www.mardi4nfdi.de/about/mission) (MaRDI). 
+This repository contains the MaRDMO Plugin for the [Research Datamanagement Organiser](https://rdmorganiser.github.io/) (RDMO) developed within the [Mathematical Research Data Initiative](https://www.mardi4nfdi.de/about/mission) (MaRDI).
 
 MaRDMO documents three kinds of mathematical research data in guided interviews and turns the answers into metadata that fits the MaRDI Knowledge Graph directly:
 
@@ -40,10 +40,10 @@ MaRDMO documents three kinds of mathematical research data in guided interviews 
 | Algorithms | [MathAlgoDB ontology](https://portal.mardi4nfdi.de/wiki/Service:6534228) | algorithm, algorithmic tasks, software, benchmarks, publications | [algorithm documentation](https://www.youtube.com/playlist?list=PLgoPZ7uPWbo-aC9pnVMYRZYM3iygBYWwn) |
 | Interdisciplinary workflows | [MaRDI workflow scheme](https://portal.mardi4nfdi.de/wiki/MD_UseCases) | workflow, models, algorithms, methods, software, hardware, experimental equipment, data sets, publications | – |
 
-Completed documentations in MaRDMO can be exported directly from RDMO to the MaRDI Knowledge Graph via the **Export to MaRDI Portal** button. This feature generates a concise summary of the documented model, algorithm, or workflow, and - after user authentication - submits the metadata to the MaRDI Knowledge Graph. This streamlines the publication process and ensures the documentation becomes immediately discoverable within the MaRDI ecosystem. 
+Completed documentations in MaRDMO can be exported directly from RDMO to the MaRDI Knowledge Graph via the **Export to MaRDI Portal** button. This feature generates a concise summary of the documented model, algorithm, or workflow, and - after user authentication - submits the metadata to the MaRDI Knowledge Graph. This streamlines the publication process and ensures the documentation becomes immediately discoverable within the MaRDI ecosystem.
 
 In addition to documentation, MaRDMO provides a dedicated interview for searching existing workflows, algorithms, and models. Users can specify individual search parameters related to the underlying ontologies. The **Query MaRDI Portal** button will generate the corresponding SPARQL query based on the user input. The query results are displayed directly in RDMO, enabling researchers to discover and reuse existing knowledge - thus closing the knowledge transfer loop within the MaRDI ecosystem. A demo video shows the [search for a model](https://www.youtube.com/watch?v=hd3PrlPV3EA).
-  
+
 ## MaRDMO Plugin Installation
 
 <!-- --8<-- [start:requirements] -->
@@ -120,12 +120,12 @@ Contact the MaRDI consortium for the individual credentials. Wikidata needs no c
 Using another Wikibase than the MaRDI Portal (its IDs, TeX checker, namespace): see [Configuration](https://mardi4nfdi.github.io/MaRDMO-Plugin/configuration/#another-wikibase).
 <!-- --8<-- [end:connection] -->
 
-## MaRDMO-Questionnaire        
+## MaRDMO-Questionnaire
 
 <!-- --8<-- [start:questionnaire] -->
 The MaRDMO Plugin requires the [MaRDMO-Questionnaire](https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire), download its latest 2.5.x release [![Latest Release](https://img.shields.io/github/v/release/MaRDI4NFDI/MaRDMO-Questionnaire)](https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire/releases/latest).
 
-Integrate the MaRDMO Questionnaire into your RDMO instance through the user interface of your RDMO instance (`Management -> Import -> attributes.xml/optionsets.xml/conditions.xml/catalogs.xml`) or via 
+Integrate the MaRDMO Questionnaire into your RDMO instance through the user interface of your RDMO instance (`Management -> Import -> attributes.xml/optionsets.xml/conditions.xml/catalogs.xml`) or via
 
 ```bash
 python manage.py import /path/to/MaRDMO-Questionnaire/catalog/attributes.xml

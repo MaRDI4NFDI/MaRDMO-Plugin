@@ -292,5 +292,3 @@ def retag(text, identifier):
     if is_user_id(identifier):
         return item_text(text, '', identifier)
     return f'{text} [{tag}]'
-
-

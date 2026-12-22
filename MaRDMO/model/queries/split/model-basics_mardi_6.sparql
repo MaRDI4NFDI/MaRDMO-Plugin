@@ -8,10 +8,10 @@ WHERE {{
 
     VALUES ?id {{{0}}}
 
-    OPTIONAL {{   
-                                                    
+    OPTIONAL {{
+
         OPTIONAL {{
-                                                          
+
             {{
                 SELECT ?statement2 (GROUP_CONCAT(DISTINCT ?sbmq_entry; separator=" <<||>> ") AS ?sbmq)
                 WHERE {{
@@ -41,26 +41,26 @@ WHERE {{
                     BIND(COALESCE(?sbmqd, "") AS ?sbmqd_final)
 
                     BIND(IF((?qua2_final = "" && ?sbmql_final = "" && ?sbmqd_final = ""),"",CONCAT(?qua2_final, " || ", ?sbmql_final, " || ", ?sbmqd_final)) AS ?sbmq_entry)
-                   
+
                 }}
                 GROUP BY ?statement2
             }}
         }}
-                                                        
+
         ?id p:{specialized by} ?statement2.
         ?statement2 ps:{specialized by} ?sbmraw.
-        
+
         BIND(CONCAT("mardi:", STRAFTER(STR(?sbmraw), STR(wd:))) AS ?sbm)
-        
+
         ?sbmraw wdt:{instance of} wd:{mathematical model}.
-    
+
         OPTIONAL {{
             ?sbmraw rdfs:label ?sbmlraw
             FILTER (lang(?sbmlraw) = 'en')
         }}
         OPTIONAL {{ ?sbmraw rdfs:label ?sbmlraw_mul . FILTER (lang(?sbmlraw_mul) = 'mul') }}
         BIND(COALESCE(?sbmlraw, ?sbmlraw_mul, "No Label Provided!") AS ?sbml)
-    
+
         OPTIONAL {{
             ?sbmraw schema:description ?sbmdraw
             FILTER (lang(?sbmdraw) = 'en')
@@ -70,27 +70,27 @@ WHERE {{
 
     }}
 
-    OPTIONAL {{   
-                                                    
+    OPTIONAL {{
+
         OPTIONAL {{
-                                                          
+
             {{
                 SELECT ?statement3 (GROUP_CONCAT(DISTINCT ?smq_entry; separator=" <<||>> ") AS ?smq)
                 WHERE {{
                     ?smraw wdt:{specialized by} ?id.
                     ?smraw p:{specialized by} ?statement3.
-                
+
                     OPTIONAL {{
                         ?statement3 pq:{assumes} ?qua3raw.
                         BIND(CONCAT("mardi:", STRAFTER(STR(?qua3raw), STR(wd:))) AS ?qua3)
-                   
+
                         OPTIONAL {{
                             ?qua3raw rdfs:label ?smqlraw.
                             FILTER (lang(?smqlraw) = "en")
                         }}
                         OPTIONAL {{ ?qua3raw rdfs:label ?smqlraw_mul . FILTER (lang(?smqlraw_mul) = 'mul') }}
                         BIND(COALESCE(?smqlraw, ?smqlraw_mul, "No Label Provided!") AS ?smql)
-                   
+
                         OPTIONAL {{
                             ?qua3raw schema:description ?smqdraw.
                             FILTER (lang(?smqdraw) = "en")
@@ -98,32 +98,32 @@ WHERE {{
                         OPTIONAL {{ ?qua3raw schema:description ?smqdraw_mul . FILTER (lang(?smqdraw_mul) = 'mul') }}
                         BIND(COALESCE(?smqdraw, ?smqdraw_mul, "No Description Provided!") AS ?smqd)
                     }}
-                
+
                     BIND(COALESCE(?qua3, "") AS ?qua3_final)
                     BIND(COALESCE(?smql, "") AS ?smql_final)
                     BIND(COALESCE(?smqd, "") AS ?smqd_final)
-                
+
                     BIND(IF((?qua3_final = "" && ?smql_final = "" && ?smqd_final = ""),"",CONCAT(?qua3_final, " || ", ?smql_final, " || ", ?smqd_final)) AS ?smq_entry)
-                   
+
                 }}
                 GROUP BY ?statement3
             }}
         }}
-                                                        
+
         ?smraw p:{specialized by} ?statement3.
         ?statement3 ps:{specialized by} ?id.
-        
+
         BIND(CONCAT("mardi:", STRAFTER(STR(?smraw), STR(wd:))) AS ?sm)
-        
+
         ?smraw wdt:{instance of} wd:{mathematical model}.
-    
+
         OPTIONAL {{
             ?smraw rdfs:label ?smlraw
             FILTER (lang(?smlraw) = 'en')
         }}
         OPTIONAL {{ ?smraw rdfs:label ?smlraw_mul . FILTER (lang(?smlraw_mul) = 'mul') }}
         BIND(COALESCE(?smlraw, ?smlraw_mul, "No Label Provided!") AS ?sml)
-    
+
         OPTIONAL {{
             ?smraw schema:description ?smdraw
             FILTER (lang(?smdraw) = 'en')

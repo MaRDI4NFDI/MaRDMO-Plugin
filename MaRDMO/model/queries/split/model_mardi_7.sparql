@@ -11,16 +11,16 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{contains} ?conmraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?conmraw), STR(wd:))) AS ?conm)
-         
+
         ?conmraw wdt:{instance of} wd:{mathematical model}.
-        
+
         OPTIONAL {{
             ?conmraw rdfs:label ?conmlraw.
             FILTER (lang(?conmlraw) = 'en')
         }}
         OPTIONAL {{ ?conmraw rdfs:label ?conmlraw_mul . FILTER (lang(?conmlraw_mul) = 'mul') }}
         BIND(COALESCE(?conmlraw, ?conmlraw_mul, "No Label Provided!") AS ?conml)
-        
+
         OPTIONAL {{
             ?conmraw schema:description ?conmdraw
             FILTER (lang(?conmdraw) = 'en')
@@ -32,7 +32,7 @@ WHERE {{
     OPTIONAL {{
         ?conimraw wdt:{contains} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?conimraw), STR(wd:))) AS ?conim)
-         
+
         ?conimraw wdt:{instance of} wd:{mathematical model}.
 
         OPTIONAL {{
@@ -41,7 +41,7 @@ WHERE {{
         }}
         OPTIONAL {{ ?conimraw rdfs:label ?conimlraw_mul . FILTER (lang(?conimlraw_mul) = 'mul') }}
         BIND(COALESCE(?conimlraw, ?conimlraw_mul, "No Label Provided!") AS ?coniml)
-        
+
         OPTIONAL {{
             ?conimraw schema:description ?conimdraw
             FILTER (lang(?conimdraw) = 'en')

@@ -5,7 +5,7 @@
 
     {# Include Algorithm Name #}
     {% include "MaRDMO/partials/_name.html" with class="ALGORITHM" name=values.Name %}
-   
+
     {# Include Algorithm Short Description #}
     {% include "MaRDMO/partials/_short_description.html" with class="ALGORITHM" description=values.Description name=values.Name %}
 
@@ -17,28 +17,28 @@
 
     {# Include Block for single Relation between Algorithm and Software #}
     {% include "MaRDMO/partials/_relation_block_single.html" with anchor="A2S" title=_("Software") relation=_("implemented by") relatants=values.RelationS class="SOFTWARE" field="RelationS" %}
-        
+
     {# Include Block for multiple Relations between Algorithm and Algorithm #}
     {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="A2A" title=_("Algorithms") relations=values.RelationA class="ALGORITHM" field="RelationA" %}
     {% remaining_marks values %}
 
-    
+
 {% empty %}
     <strong class="mardmo-empty">{% translate "NO ALGORITHM DOCUMENTED" %}</strong>
 {% endfor %}
-    
-<h1 id="Task"> {% translate "Algorithmic Tasks" %} </h1> 
+
+<h1 id="Task"> {% translate "Algorithmic Tasks" %} </h1>
 {% for values in answers.problem.values %}
 
     {# Include Algorithmic Task Name #}
     {% include "MaRDMO/partials/_name.html" with class="ALGORITHMIC TASK" name=values.Name %}
 
     {# Include Algorithmic Task Short Description #}
-    {% include "MaRDMO/partials/_short_description.html" with class="ALGORITHMIC TASK" description=values.Description name=values.Name %}            
+    {% include "MaRDMO/partials/_short_description.html" with class="ALGORITHMIC TASK" description=values.Description name=values.Name %}
 
     {# Include Algorithmic Task ID #}
     {% include "MaRDMO/partials/_id.html" with class="ALGORITHMIC TASK" id=values.ID %}
-                
+
     {# Include Block for single Relation between Algorithmic Task and Benchmark #}
     {% include "MaRDMO/partials/_relation_block_single.html" with anchor="AT2B" title=_("Benchmarks") relation=_("instantiated by") relatants=values.RelationB class="BENCHMARK" field="RelationB" %}
 
@@ -46,19 +46,19 @@
     {% include "MaRDMO/partials/_relation_block_multiple.html" with anchor="AT2AT" title=_("Algorithmic Tasks") relations=values.RelationP class="ALGORITHMIC TASK" field="RelationP" %}
     {% remaining_marks values %}
 
-    
+
 {% empty %}
     <strong class="mardmo-empty">{% translate "NO ALGORITHMIC TASK DOCUMENTED" %}</strong>
 {% endfor %}
-    
-<h1 id="Software"> {% translate "Software" %} </h1> 
+
+<h1 id="Software"> {% translate "Software" %} </h1>
 {% for values in answers.software.values %}
 
     {# Include Software Name #}
     {% include "MaRDMO/partials/_name.html" with class="SOFTWARE" name=values.Name %}
 
     {# Include Software Short Description #}
-    {% include "MaRDMO/partials/_short_description.html" with class="SOFTWARE" description=values.Description name=values.Name %}            
+    {% include "MaRDMO/partials/_short_description.html" with class="SOFTWARE" description=values.Description name=values.Name %}
 
     {% include "MaRDMO/partials/_reference_block.html" with references=values.reference id_option=option.SWMATH id_label=_("swMATH ID") %}
 
@@ -80,7 +80,7 @@
     <strong class="mardmo-empty">{% translate "NO SOFTWARE DOCUMENTED" %}</strong>
 {% endfor %}
 
-<h1 id="Benchmark"> {% translate "Benchmarks" %} </h1> 
+<h1 id="Benchmark"> {% translate "Benchmarks" %} </h1>
 {% for values in answers.benchmark.values %}
 
     {# Include Benchmark Name #}
@@ -88,7 +88,7 @@
 
     {# Include Benchmark Short Description #}
     {% include "MaRDMO/partials/_short_description.html" with class="BENCHMARK" description=values.Description name=values.Name %}
-   
+
     {% include "MaRDMO/partials/_reference_block.html" with references=values.reference id_option=option.MORWIKI id_label=_("MORwiki ID") %}
 
     {# Include Benchmark ID #}
@@ -108,7 +108,7 @@
 
     {# Include Publication Short Description #}
     {% include "MaRDMO/partials/_short_description.html" with class="PUBLICATION" description=values.Description name=values.Name %}
-    
+
     {# Include Publication DOI, Citation, Authors and Journal #}
     {% include "MaRDMO/partials/_publication.html" with values=values %}
 

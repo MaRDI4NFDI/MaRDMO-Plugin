@@ -352,4 +352,3 @@ PROVIDERS = {
     'RelatedHardwareOrSoftwareWithoutCreation': Search('Options for related Hardware or Software without Creation', ['computer hardware', 'software'], answers=['hardware', 'software'], sources=['mardi'], min_search=1),
     'RelatedWorkflowEntityWithoutCreation': Search('Options for related Workflow Entities without Creation', ['research workflow', 'process step', 'data set'], answers=['workflow', 'processstep', 'dataset'], sources=['mardi']),
 }
-

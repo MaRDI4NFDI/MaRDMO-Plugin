@@ -24,15 +24,15 @@ WHERE {{
         BIND(CONCAT("mardi:", STRAFTER(STR(?confraw), STR(wd:))) AS ?conf)
 
         ?confraw wdt:{instance of} wd:{formula}.
-        
-                   
+
+
         OPTIONAL {{
             ?confraw rdfs:label ?conflraw.
             FILTER (lang(?conflraw) = 'en')
         }}
         OPTIONAL {{ ?confraw rdfs:label ?conflraw_mul . FILTER (lang(?conflraw_mul) = 'mul') }}
         BIND(COALESCE(?conflraw, ?conflraw_mul, "No Label Provided!") AS ?confl)
-                  
+
         OPTIONAL {{
             ?confraw schema:description ?confdraw
             FILTER (lang(?confdraw) = 'en')
@@ -47,17 +47,17 @@ WHERE {{
         BIND(COALESCE(?qua, "") AS ?confq)
     }}
 
-    OPTIONAL {{   
-                                                    
+    OPTIONAL {{
+
         OPTIONAL {{
-                                                          
+
             {{
                 SELECT ?statement3 (GROUP_CONCAT(DISTINCT ?sbtq_entry; separator=" <<||>> ") AS ?sbtq)
                 WHERE {{
                     ?id p:{specialized by} ?statement3.
 
                     OPTIONAL {{
-                    
+
                        ?statement3 pq:{assumes} ?qua3raw.
                        BIND(CONCAT("mardi:", STRAFTER(STR(?qua3raw), STR(wd:))) AS ?qua3)
 
@@ -82,16 +82,16 @@ WHERE {{
                     BIND(COALESCE(?sbtqd, "") AS ?sbtqd_final)
 
                     BIND(IF((?qua3_final = "" && ?sbtql_final = "" && ?sbtqd_final = ""),"",CONCAT(?qua3_final, " || ", ?sbtql_final, " || ", ?sbtqd_final)) AS ?sbtq_entry)
-                                                                 
+
                 }}
                 GROUP BY ?statement3
             }}
         }}
-                                                        
+
         ?id p:{specialized by} ?statement3.
         ?statement3 ps:{specialized by} ?sbtraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?sbtraw), STR(wd:))) AS ?sbt)
-        
+
         ?sbtraw wdt:{instance of} wd:{computational task}.
 
         OPTIONAL {{
@@ -100,14 +100,14 @@ WHERE {{
         }}
         OPTIONAL {{ ?sbtraw rdfs:label ?sbtlraw_mul . FILTER (lang(?sbtlraw_mul) = 'mul') }}
         BIND(COALESCE(?sbtlraw, ?sbtlraw_mul, "No Label Provided!") AS ?sbtl)
-    
+
         OPTIONAL {{
             ?sbtraw schema:description ?sbtdraw
             FILTER (lang(?sbtdraw) = 'en')
         }}
         OPTIONAL {{ ?sbtraw schema:description ?sbtdraw_mul . FILTER (lang(?sbtdraw_mul) = 'mul') }}
         BIND(COALESCE(?sbtdraw, ?sbtdraw_mul, "No Description Provided!") AS ?sbtd)
-                                                  
+
     }}
 }}
 GROUP BY ?id ?is_time_continuous ?is_time_discrete

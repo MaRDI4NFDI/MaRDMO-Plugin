@@ -1,6 +1,6 @@
 SELECT DISTINCT
 (GROUP_CONCAT(DISTINCT CONCAT(?ta, " || ", ?tal, " || ", ?tad); separator=" <|> ") AS ?usedBy)
-                                                       
+
 WHERE {{
 
     VALUES ?id {{wd:{0}}}

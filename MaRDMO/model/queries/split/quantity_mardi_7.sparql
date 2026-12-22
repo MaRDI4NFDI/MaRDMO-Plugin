@@ -12,7 +12,7 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{linearized by} ?lbqraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?lbqraw), STR(wd:))) AS ?lbq)
-                                                               
+
         {{
             ?lbqraw wdt:{instance of} wd:{quantity}.
             BIND("Quantity" AS ?lbqc)
@@ -41,7 +41,7 @@ WHERE {{
     OPTIONAL {{
         ?lqraw wdt:{linearized by} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?lqraw), STR(wd:))) AS ?lq)
-                                                               
+
         {{
             ?lqraw wdt:{instance of} wd:{quantity}.
             BIND("Quantity" AS ?lqc)
@@ -70,7 +70,7 @@ WHERE {{
     OPTIONAL {{
         ?id wdt:{nondimensionalized by} ?nbqraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?nbqraw), STR(wd:))) AS ?nbq)
-                                                               
+
         {{
             ?nbqraw wdt:{instance of} wd:{quantity}.
             BIND("Quantity" AS ?nbqc)

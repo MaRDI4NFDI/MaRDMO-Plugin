@@ -8,10 +8,10 @@ WHERE {{
 
     VALUES ?id {{{0}}}
 
-    OPTIONAL {{   
+    OPTIONAL {{
 
         OPTIONAL {{
-                                                          
+
             {{
                 SELECT ?statement3 (GROUP_CONCAT(DISTINCT ?sbfq_entry; separator=" <<||>> ") AS ?sbfq)
                 WHERE {{
@@ -20,7 +20,7 @@ WHERE {{
                     OPTIONAL {{
                         ?statement3 pq:{assumes} ?qua3raw.
                         BIND(CONCAT("mardi:", STRAFTER(STR(?qua3raw), STR(wd:))) AS ?qua3)
-                                                             
+
                         OPTIONAL {{
                             ?qua3raw rdfs:label ?sbfqlraw.
                             FILTER (lang(?sbfqlraw) = "en")
@@ -39,18 +39,18 @@ WHERE {{
                     BIND(COALESCE(?qua3, "") AS ?qua3_final)
                     BIND(COALESCE(?sbfql, "") AS ?sbfql_final)
                     BIND(COALESCE(?sbfqd, "") AS ?sbfqd_final)
-                    
+
                     BIND(IF((?qua3_final = "" && ?sbfql_final = "" && ?sbfqd_final = ""),"",CONCAT(?qua3_final, " || ", ?sbfql_final, " || ", ?sbfqd_final)) AS ?sbfq_entry)
-                                                             
+
                 }}
                 GROUP BY ?statement3
             }}
         }}
-                                                        
+
         ?id p:{specialized by} ?statement3.
-        ?statement3 ps:{specialized by} ?sbfraw.                                    
+        ?statement3 ps:{specialized by} ?sbfraw.
         BIND(CONCAT("mardi:", STRAFTER(STR(?sbfraw), STR(wd:))) AS ?sbf)
-                                                          
+
         ?sbfraw wdt:{instance of} wd:{formula}.
 
         OPTIONAL {{
@@ -66,23 +66,23 @@ WHERE {{
         }}
         OPTIONAL {{ ?sbfraw schema:description ?sbfdraw_mul . FILTER (lang(?sbfdraw_mul) = 'mul') }}
         BIND(COALESCE(?sbfdraw, ?sbfdraw_mul, "No Description Provided!") AS ?sbfd)
-                                                  
+
     }}
 
-    OPTIONAL {{   
-                                                    
+    OPTIONAL {{
+
         OPTIONAL {{
-                                                          
+
             {{
                 SELECT ?statement4 (GROUP_CONCAT(DISTINCT ?sfq_entry; separator=" <<||>> ") AS ?sfq)
                 WHERE {{
                     ?sfraw wdt:{specialized by} ?id.
                     ?sfraw p:{specialized by} ?statement4.
-                                                          
+
                     OPTIONAL {{
                         ?statement4 pq:{assumes} ?qua4raw.
                         BIND(CONCAT("mardi:", STRAFTER(STR(?qua4raw), STR(wd:))) AS ?qua4)
-                                                             
+
                         OPTIONAL {{
                             ?qua4raw rdfs:label ?sfqlraw.
                             FILTER (lang(?sfqlraw) = "en")
@@ -95,24 +95,24 @@ WHERE {{
                             FILTER (lang(?sfqdraw) = "en")
                         }}
                         OPTIONAL {{ ?qua4raw schema:description ?sfqdraw_mul . FILTER (lang(?sfqdraw_mul) = 'mul') }}
-                        BIND(COALESCE(?sfqdraw, ?sfqdraw_mul, "No Description Provided!") AS ?sfqd)                                   
+                        BIND(COALESCE(?sfqdraw, ?sfqdraw_mul, "No Description Provided!") AS ?sfqd)
                     }}
 
                     BIND(COALESCE(?qua4, "") AS ?qua4_final)
                     BIND(COALESCE(?sfql, "") AS ?sfql_final)
                     BIND(COALESCE(?sfqd, "") AS ?sfqd_final)
-                    
+
                     BIND(IF((?qua4_final = "" && ?sfql_final = "" && ?sfqd_final = ""),"",CONCAT(?qua4_final, " || ", ?sfql_final, " || ", ?sfqd_final)) AS ?sfq_entry)
-                                                             
+
                 }}
                 GROUP BY ?statement4
             }}
         }}
-                                                        
+
         ?sfraw p:{specialized by} ?statement4.
         ?statement4 ps:{specialized by} ?id.
         BIND(CONCAT("mardi:", STRAFTER(STR(?sfraw), STR(wd:))) AS ?sf)
-                                                          
+
         ?sfraw wdt:{instance of} wd:{formula}.
 
         OPTIONAL {{
