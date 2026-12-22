@@ -4,26 +4,17 @@
 </div>
 
 <p align="center">
-  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/tests.yml?query=branch%3Amain"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/tests.yml?branch=main&label=tests"></a>
-  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/e2e-local-wikibase.yml?query=event%3Aschedule"><img alt="e2e (nightly)" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/e2e-local-wikibase.yml?event=schedule&label=e2e%20(nightly)"></a>
-  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/live-check.yml?query=event%3Aschedule"><img alt="live check (nightly)" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/live-check.yml?event=schedule&label=live%20check%20(nightly)"></a>
-  <a href="https://mardi4nfdi.github.io/MaRDMO-Plugin/"><img alt="Documentation" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/docs.yml?branch=main&label=docs"></a>
-  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/tests.yml?query=branch%3Amain"><img alt="Coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMaRDI4NFDI%2FMaRDMO-Plugin%2Fbadges%2Fcoverage.json&label=coverage"></a>
-</p>
-<p align="center">
   <a href="https://pypi.org/project/MaRDMO/"><img alt="PyPI" src="https://img.shields.io/pypi/v/MaRDMO"></a>
   <a href="https://pypi.org/project/MaRDMO/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/MaRDMO"></a>
   <a href="https://rdmorganiser.github.io/"><img alt="RDMO 2.5.1 or later" src="https://img.shields.io/badge/RDMO-%E2%89%A5%202.5.1-blue"></a>
   <a href="https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire/releases/latest"><img alt="MaRDMO-Questionnaire release" src="https://img.shields.io/github/v/release/MaRDI4NFDI/MaRDMO-Questionnaire?label=questionnaire"></a>
   <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/blob/main/LICENSE.md"><img alt="License" src="https://img.shields.io/github/license/MaRDI4NFDI/MaRDMO-Plugin"></a>
-  <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
-  <a href="https://www.bestpractices.dev/projects/17940"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17940/badge"></a>
-  <a href="https://www.bestpractices.dev/projects/17940"><img alt="OpenSSF Baseline" src="https://www.bestpractices.dev/projects/17940/baseline"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/codeql.yml?query=branch%3Amain"><img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/codeql.yml?branch=main&label=CodeQL"></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/MaRDI4NFDI/MaRDMO-Plugin"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/MaRDI4NFDI/MaRDMO-Plugin/badge"></a>
-  <a href="https://fair-software.eu"><img alt="fair-software.eu" src="https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B-yellow"></a>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/tests.yml?query=branch%3Amain"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/tests.yml?branch=main&label=CI&logo=github"></a>
+  <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/tests.yml?query=branch%3Amain"><img alt="Coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMaRDI4NFDI%2FMaRDMO-Plugin%2Fbadges%2Fcoverage.json&label=coverage"></a>
+  <a href="https://mardi4nfdi.github.io/MaRDMO-Plugin/"><img alt="Documentation" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/docs.yml?branch=main&label=docs"></a>
 </p>
 
 
@@ -146,6 +137,16 @@ Once the MaRDMO Plugin is set up, the Questionnaires can be used to document and
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to report a bug, suggest an enhancement or contribute a change, and [`SECURITY.md`](SECURITY.md) for security problems.
+
+## Quality and Security
+
+<p>
+  <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/actions/workflows/codeql.yml?query=branch%3Amain"><img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/MaRDI4NFDI/MaRDMO-Plugin/codeql.yml?branch=main&label=CodeQL"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/MaRDI4NFDI/MaRDMO-Plugin"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/MaRDI4NFDI/MaRDMO-Plugin/badge"></a>
+  <a href="https://www.bestpractices.dev/projects/17940"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17940/badge"></a>
+  <a href="https://www.bestpractices.dev/projects/17940"><img alt="OpenSSF Baseline" src="https://www.bestpractices.dev/projects/17940/baseline"></a>
+  <a href="https://fair-software.eu"><img alt="fair-software.eu" src="https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B-yellow"></a>
+</p>
 
 ## Citation
 
