@@ -1086,7 +1086,6 @@
               "mathmoddb/contains-constant",
               "mathmoddb/contains-constraint-condition",
               "mathmoddb/contains-coupling-condition",
-              "mathmoddb/contains-definition",
               "mathmoddb/contains-final-condition",
               "mathmoddb/contains-governing-equation",
               "mathmoddb/contains-initial-condition",

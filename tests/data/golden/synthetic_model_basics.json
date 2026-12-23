@@ -629,35 +629,13 @@
            "id": "P560"
           },
           "value": {
-           "content": "Q6534267",
+           "content": "Q7270342",
            "type": "value"
           }
          }
         ],
         "value": {
          "content": "Item0000000007",
-         "type": "value"
-        }
-       },
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1560"
-        },
-        "qualifiers": [
-         {
-          "property": {
-           "data_type": "wikibase-item",
-           "id": "P560"
-          },
-          "value": {
-           "content": "Q6775618",
-           "type": "value"
-          }
-         }
-        ],
-        "value": {
-         "content": "Item0000000006",
          "type": "value"
         }
        },
@@ -995,24 +973,7 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q6534267",
-        "type": "value"
-       }
-      }
-     ]
-    ],
-    [
-     "P1560",
-     "wikibase-item",
-     "Item0000000006",
-     [
-      {
-       "property": {
-        "data_type": "wikibase-item",
-        "id": "P560"
-       },
-       "value": {
-        "content": "Q6775618",
+        "content": "Q7270342",
         "type": "value"
        }
       }
@@ -1983,7 +1944,7 @@
            "id": "P560"
           },
           "value": {
-           "content": "Q6534264",
+           "content": "Q6534267",
            "type": "value"
           }
          }
@@ -2005,35 +1966,13 @@
            "id": "P560"
           },
           "value": {
-           "content": "Q7270342",
+           "content": "Q6775640",
            "type": "value"
           }
          }
         ],
         "value": {
          "content": "Item0000000015",
-         "type": "value"
-        }
-       },
-       {
-        "property": {
-         "data_type": "wikibase-item",
-         "id": "P1560"
-        },
-        "qualifiers": [
-         {
-          "property": {
-           "data_type": "wikibase-item",
-           "id": "P560"
-          },
-          "value": {
-           "content": "Q6775618",
-           "type": "value"
-          }
-         }
-        ],
-        "value": {
-         "content": "Item0000000006",
          "type": "value"
         }
        },
@@ -2294,7 +2233,7 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q6534264",
+        "content": "Q6534267",
         "type": "value"
        }
       }
@@ -2311,24 +2250,7 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q7270342",
-        "type": "value"
-       }
-      }
-     ]
-    ],
-    [
-     "P1560",
-     "wikibase-item",
-     "Item0000000006",
-     [
-      {
-       "property": {
-        "data_type": "wikibase-item",
-        "id": "P560"
-       },
-       "value": {
-        "content": "Q6775618",
+        "content": "Q6775640",
         "type": "value"
        }
       }
@@ -2599,7 +2521,7 @@
            "id": "P560"
           },
           "value": {
-           "content": "Q7268735",
+           "content": "Q6534264",
            "type": "value"
           }
          }
@@ -2621,7 +2543,7 @@
            "id": "P560"
           },
           "value": {
-           "content": "Q7270342",
+           "content": "Q6775640",
            "type": "value"
           }
          }
@@ -2820,7 +2742,7 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q7268735",
+        "content": "Q6534264",
         "type": "value"
        }
       }
@@ -2837,7 +2759,7 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q7270342",
+        "content": "Q6775640",
         "type": "value"
        }
       }
@@ -3004,7 +2926,7 @@
            "id": "P560"
           },
           "value": {
-           "content": "Q6534264",
+           "content": "Q6534267",
            "type": "value"
           }
          }
@@ -3026,7 +2948,7 @@
            "id": "P560"
           },
           "value": {
-           "content": "Q6775640",
+           "content": "Q6775618",
            "type": "value"
           }
          }
@@ -3150,7 +3072,7 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q6534264",
+        "content": "Q6534267",
         "type": "value"
        }
       }
@@ -3167,7 +3089,7 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q6775640",
+        "content": "Q6775618",
         "type": "value"
        }
       }
@@ -3776,7 +3698,7 @@
            "id": "P560"
           },
           "value": {
-           "content": "Q7268735",
+           "content": "Q6534264",
            "type": "value"
           }
          }
@@ -3798,7 +3720,7 @@
            "id": "P560"
           },
           "value": {
-           "content": "Q6534267",
+           "content": "Q7270342",
            "type": "value"
           }
          }
@@ -3820,7 +3742,7 @@
            "id": "P560"
           },
           "value": {
-           "content": "Q6775640",
+           "content": "Q6775618",
            "type": "value"
           }
          }
@@ -4022,7 +3944,7 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q7268735",
+        "content": "Q6534264",
         "type": "value"
        }
       }
@@ -4039,7 +3961,7 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q6534267",
+        "content": "Q7270342",
         "type": "value"
        }
       }
@@ -4056,7 +3978,7 @@
         "id": "P560"
        },
        "value": {
-        "content": "Q6775640",
+        "content": "Q6775618",
         "type": "value"
        }
       }

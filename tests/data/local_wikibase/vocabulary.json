@@ -543,10 +543,6 @@
    "label": "data set",
    "description": "collection of data"
   },
-  "definition": {
-   "label": "definition",
-   "description": "statement of the meaning of a word or phrase"
-  },
   "deterministic equation": {
    "label": "deterministic formula",
    "description": "(mathematical) formula that accurately produces a definite output"

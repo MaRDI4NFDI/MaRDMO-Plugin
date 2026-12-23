@@ -246,7 +246,7 @@ def describe(doc):
         task.block('task-to-quantity', {'quantity-relation': 'contains-output', 'quantity-relatant': [quantity_b]})
     formula_relations = ('assumes', 'contains', 'contains-analytical-solution', 'contains-boundary-condition',
                          'contains-computational-domain', 'contains-constraint-condition',
-                         'contains-coupling-condition', 'contains-definition', 'contains-initial-condition',
+                         'contains-coupling-condition', 'contains-initial-condition',
                          'contains-final-condition', 'contains-governing-equation', 'contains-strong-formulation',
                          'contains-weak-formulation')
     relatants = [formulas['A'], formulas['B'], formulas['C'], formulas['D'], SIS_INFECTIOUS, IDEAL_GAS_LAW]

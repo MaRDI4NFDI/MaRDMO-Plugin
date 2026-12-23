@@ -2136,21 +2136,6 @@
 		</value>
 		<value>
 			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/model/formulation-relatant"/>
-			<set_prefix>0|0</set_prefix>
-			<set_index>4</set_index>
-			<set_collection>True</set_collection>
-			<collection_index>0</collection_index>
-			<text>MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]</text>
-			<option/>
-			<file/>
-			<value_type>text</value_type>
-			<unit/>
-			<external_id>user:9c22ca6b-48fb-50f4-9d86-42779b781f55</external_id>
-			<created>2026-01-01T00:00:00+00:00</created>
-			<updated>2026-01-01T00:00:00+00:00</updated>
-		</value>
-		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/model/formulation-relatant"/>
 			<set_prefix>1|0</set_prefix>
 			<set_index>0</set_index>
 			<set_collection>True</set_collection>
@@ -2381,22 +2366,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-final-condition"/>
-			<file/>
-			<value_type>text</value_type>
-			<unit/>
-			<external_id/>
-			<created>2026-01-01T00:00:00+00:00</created>
-			<updated>2026-01-01T00:00:00+00:00</updated>
-		</value>
-		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/model/formulation-relation"/>
-			<set_prefix>0|0</set_prefix>
-			<set_index>4</set_index>
-			<set_collection>True</set_collection>
-			<collection_index>0</collection_index>
-			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-weak-formulation"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-governing-equation"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -2441,7 +2411,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-definition"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-initial-condition"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -2456,7 +2426,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-governing-equation"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-strong-formulation"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -2501,7 +2471,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-initial-condition"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-final-condition"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -2516,7 +2486,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-strong-formulation"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-weak-formulation"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -5871,21 +5841,6 @@
 		</value>
 		<value>
 			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/task/formulation-relatant"/>
-			<set_prefix>0|0</set_prefix>
-			<set_index>6</set_index>
-			<set_collection>True</set_collection>
-			<collection_index>0</collection_index>
-			<text>MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]</text>
-			<option/>
-			<file/>
-			<value_type>text</value_type>
-			<unit/>
-			<external_id>user:9c22ca6b-48fb-50f4-9d86-42779b781f55</external_id>
-			<created>2026-01-01T00:00:00+00:00</created>
-			<updated>2026-01-01T00:00:00+00:00</updated>
-		</value>
-		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/task/formulation-relatant"/>
 			<set_prefix>1|0</set_prefix>
 			<set_index>0</set_index>
 			<set_collection>True</set_collection>
@@ -6086,7 +6041,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-initial-condition"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-final-condition"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -6101,22 +6056,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-governing-equation"/>
-			<file/>
-			<value_type>text</value_type>
-			<unit/>
-			<external_id/>
-			<created>2026-01-01T00:00:00+00:00</created>
-			<updated>2026-01-01T00:00:00+00:00</updated>
-		</value>
-		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/task/formulation-relation"/>
-			<set_prefix>0|0</set_prefix>
-			<set_index>6</set_index>
-			<set_collection>True</set_collection>
-			<collection_index>0</collection_index>
-			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-weak-formulation"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-strong-formulation"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -6176,7 +6116,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-definition"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-initial-condition"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -6191,7 +6131,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-final-condition"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-governing-equation"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -6206,7 +6146,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-strong-formulation"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-weak-formulation"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>

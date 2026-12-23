@@ -13,7 +13,7 @@ from .writer import Doi, Typed
 
 FORMULA_RELATIONS = ('assumes', 'contains', 'contains-analytical-solution', 'contains-boundary-condition',
                      'contains-computational-domain', 'contains-constraint-condition',
-                     'contains-coupling-condition', 'contains-definition', 'contains-initial-condition',
+                     'contains-coupling-condition', 'contains-initial-condition',
                      'contains-final-condition', 'contains-governing-equation', 'contains-strong-formulation',
                      'contains-weak-formulation')
 
