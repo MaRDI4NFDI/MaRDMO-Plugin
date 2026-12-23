@@ -1,7 +1,7 @@
 '''Reading and converting the values of answers and external sources.
 
 The text of an item answer (:func:`extract_parts`), the parts of SPARQL
-results (:func:`split_value`), dates (:func:`date_format`,
+results (:func:`split_value`), dates (:func:`date_format`, :func:`wikibase_time`,
 :func:`date_precision`), qualifiers (:func:`process_qualifier`) and the
 basic entries of the answer routing (:func:`basic_dict`, :func:`basic_list`).
 '''
@@ -42,6 +42,22 @@ def date_format(parts: list) -> str | None:
         return None
     year, month, day = (numbers + [0, 0])[:3]
     return f"{year:04d}-{month:02d}-{day:02d}T00:00:00Z"
+
+
+DATE_RE = re.compile(r'\s*\+?(\d{1,4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?(?:T[\d:.]*Z?)?\s*')
+
+
+def wikibase_time(text) -> str | None:
+    """Return the Wikibase time value ``+YYYY-MM-DDT00:00:00Z`` of a date answer (#395).
+
+    Takes the stored form of the lookups (``2014-12-17T00:00:00Z``, see
+    :func:`date_format`) and the forms people and other programs write:
+    ``2014``, ``2014-12``, ``2014-12-17``, with or without time and leading
+    ``+``.  Missing parts are ``00``, so :func:`date_precision` still reads
+    year, month or day precision.  ``None`` if *text* is no such date.
+    """
+    match = DATE_RE.fullmatch(str(text or ''))
+    return f"+{date_format(list(match.groups()))}" if match else None
 
 
 def date_precision(date_str: str) -> int | None:

@@ -51,7 +51,7 @@ def invalid_values(dictionary, properties):
         if data_type == 'time':
             text = value.get('time', '') if isinstance(value, dict) else str(value)
             if not TIME_RE.match(text):
-                errors.append(_('"{item}", {property}: invalid date ("{value}")').format(
+                errors.append(_('"{item}", {property}: invalid date ("{value}"): write the date as YYYY-MM-DD').format(
                     item=item_name, property=pid_to_name.get(prop_id, prop_id), value=text))
             return
         text = value if isinstance(value, str) else ''
