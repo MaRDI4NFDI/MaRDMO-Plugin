@@ -10,6 +10,10 @@ The exchange format of MaRDMO documentations (see [Exchange Format](../concepts/
 
 ::: MaRDMO.exchange.document
 
+## Provenance
+
+::: MaRDMO.exchange.provenance
+
 ## JSON Schema
 
 ::: MaRDMO.exchange.schema

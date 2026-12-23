@@ -39,8 +39,8 @@ from .core.ids import NOT_FOUND, is_portal_item, item_text, new_publication, pub
 from .core.searches import PROVIDERS
 from .core.values import extract_parts
 from .exchange.document import (
-    ANSWERS, BLOCKS, FORMAT, ID, SECTION, DocumentError, check_document, fields_of, read_document, version_hint,
-    write_document,
+    ANSWERS, BLOCKS, FORMAT, ID, SECTION, DocumentError, check_document, fields_of, provenance_hints, read_document,
+    version_hint, write_document,
 )
 from .exchange.layout import layout
 from .exchange.schema import json_schema
@@ -383,7 +383,9 @@ def check(document, duplicates=True):
     1), both ``None`` for a problem of the whole documentation.  ``hints``
     is what portal items of the document could have, as ``problems``, and
     first, without item, whether the document was written for another
-    questionnaire series (:func:`~MaRDMO.exchange.document.version_hint`).
+    questionnaire series (:func:`~MaRDMO.exchange.document.version_hint`)
+    and which claims of its provenance name no item or answer of it
+    (:func:`~MaRDMO.exchange.document.provenance_hints`).
     ``duplicates`` are the items that are on the MaRDI Portal already,
     ``[{'item', 'number', 'rule', 'portal', 'action', 'reasons'}]``: *rule*
     is the same ``wikidata`` QID, the same ``doi``, the same ``label`` and
@@ -400,10 +402,11 @@ def check(document, duplicates=True):
         catalog = _catalog(document.get('catalog'))
     except ValueError as error:
         return _result(problems=[_plain(str(error))])
-    version = [_plain(hint) for hint in [version_hint(document)] if hint]
+    general = [_plain(hint) for hint in [version_hint(document)] if hint]
     problems = check_document(document, catalog)
     if problems:
-        return _result(problems=[_plain(problem) for problem in problems], hints=version)
+        return _result(problems=[_plain(problem) for problem in problems], hints=general)
+    general += [_plain(hint) for hint in provenance_hints(document, catalog)]
     # Items without ID get a name no other item has, so that their problems name them
     given = document.get('items', [])
     taken = {entry.get(ID) for entry in given}
@@ -421,7 +424,7 @@ def check(document, duplicates=True):
                             duplicates=report)
     return _result(
         problems=[_problem(problem, numbers) for problem in gate.problems],
-        hints=version + [_problem(problem, numbers) for problem in gate.hints],
+        hints=general + [_problem(problem, numbers) for problem in gate.hints],
         duplicates=[_duplicate(row, numbers) for row in (report.rows if report else [])],
         unreachable=str(gate.unreachable) if gate.unreachable else None,
     )
