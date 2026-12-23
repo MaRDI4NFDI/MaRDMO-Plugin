@@ -1450,7 +1450,7 @@
 			<set_index>2</set_index>
 			<set_collection/>
 			<collection_index>0</collection_index>
-			<text>amount of substance (extensive physical property) [wikidata]</text>
+			<text>amount of substance (physical quantity proportional to the number of specified elementary entities, with the mole as its SI unit) [wikidata]</text>
 			<option/>
 			<file/>
 			<value_type>text</value_type>
@@ -4386,21 +4386,6 @@
 		</value>
 		<value>
 			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/model/formulation-relatant"/>
-			<set_prefix>0|0</set_prefix>
-			<set_index>4</set_index>
-			<set_collection>True</set_collection>
-			<collection_index>0</collection_index>
-			<text>MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]</text>
-			<option/>
-			<file/>
-			<value_type>text</value_type>
-			<unit/>
-			<external_id>user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba</external_id>
-			<created>2026-01-01T00:00:00+00:00</created>
-			<updated>2026-01-01T00:00:00+00:00</updated>
-		</value>
-		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/model/formulation-relatant"/>
 			<set_prefix>1|0</set_prefix>
 			<set_index>0</set_index>
 			<set_collection>True</set_collection>
@@ -4631,22 +4616,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-final-condition"/>
-			<file/>
-			<value_type>text</value_type>
-			<unit/>
-			<external_id/>
-			<created>2026-01-01T00:00:00+00:00</created>
-			<updated>2026-01-01T00:00:00+00:00</updated>
-		</value>
-		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/model/formulation-relation"/>
-			<set_prefix>0|0</set_prefix>
-			<set_index>4</set_index>
-			<set_collection>True</set_collection>
-			<collection_index>0</collection_index>
-			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-weak-formulation"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-governing-equation"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -4691,7 +4661,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-definition"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-initial-condition"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -4706,7 +4676,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-governing-equation"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-strong-formulation"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -4751,7 +4721,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-initial-condition"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-final-condition"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -4766,7 +4736,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-strong-formulation"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-weak-formulation"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -9340,7 +9310,7 @@
 			<set_index>0</set_index>
 			<set_collection/>
 			<collection_index>0</collection_index>
-			<text>extensive physical property</text>
+			<text>physical quantity proportional to the number of specified elementary entities, with the mole as its SI unit</text>
 			<option/>
 			<file/>
 			<value_type>text</value_type>
@@ -10225,7 +10195,7 @@
 			<set_index>16</set_index>
 			<set_collection/>
 			<collection_index>0</collection_index>
-			<text>amount of substance (extensive physical property) [wikidata]</text>
+			<text>amount of substance (physical quantity proportional to the number of specified elementary entities, with the mole as its SI unit) [wikidata]</text>
 			<option/>
 			<file/>
 			<value_type>text</value_type>
@@ -11976,21 +11946,6 @@
 		</value>
 		<value>
 			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/quantity-to-quantity-kind/relatant"/>
-			<set_prefix>10</set_prefix>
-			<set_index>0</set_index>
-			<set_collection/>
-			<collection_index>0</collection_index>
-			<text>integer (number that can be written without a fractional or decimal component) [mardi]</text>
-			<option/>
-			<file/>
-			<value_type>text</value_type>
-			<unit/>
-			<external_id>mardi:Q6673724</external_id>
-			<created>2026-01-01T00:00:00+00:00</created>
-			<updated>2026-01-01T00:00:00+00:00</updated>
-		</value>
-		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/quantity-to-quantity-kind/relatant"/>
 			<set_prefix>11</set_prefix>
 			<set_index>0</set_index>
 			<set_collection/>
@@ -12080,55 +12035,10 @@
 			<updated>2026-01-01T00:00:00+00:00</updated>
 		</value>
 		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/quantity-to-quantity-kind/relatant"/>
-			<set_prefix>8</set_prefix>
-			<set_index>0</set_index>
-			<set_collection/>
-			<collection_index>0</collection_index>
-			<text>integer (number that can be written without a fractional or decimal component) [mardi]</text>
-			<option/>
-			<file/>
-			<value_type>text</value_type>
-			<unit/>
-			<external_id>mardi:Q6673724</external_id>
-			<created>2026-01-01T00:00:00+00:00</created>
-			<updated>2026-01-01T00:00:00+00:00</updated>
-		</value>
-		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/quantity-to-quantity-kind/relatant"/>
-			<set_prefix>9</set_prefix>
-			<set_index>0</set_index>
-			<set_collection/>
-			<collection_index>0</collection_index>
-			<text>integer (number that can be written without a fractional or decimal component) [mardi]</text>
-			<option/>
-			<file/>
-			<value_type>text</value_type>
-			<unit/>
-			<external_id>mardi:Q6673724</external_id>
-			<created>2026-01-01T00:00:00+00:00</created>
-			<updated>2026-01-01T00:00:00+00:00</updated>
-		</value>
-		<value>
 			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/quantity-to-quantity-kind/relation"/>
 			<set_prefix>0</set_prefix>
 			<set_index>0</set_index>
 			<set_collection>True</set_collection>
-			<collection_index>0</collection_index>
-			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specializes"/>
-			<file/>
-			<value_type>text</value_type>
-			<unit/>
-			<external_id/>
-			<created>2026-01-01T00:00:00+00:00</created>
-			<updated>2026-01-01T00:00:00+00:00</updated>
-		</value>
-		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/quantity-to-quantity-kind/relation"/>
-			<set_prefix>10</set_prefix>
-			<set_index>0</set_index>
-			<set_collection/>
 			<collection_index>0</collection_index>
 			<text/>
 			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specializes"/>
@@ -12217,36 +12127,6 @@
 		<value>
 			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/quantity-to-quantity-kind/relation"/>
 			<set_prefix>5</set_prefix>
-			<set_index>0</set_index>
-			<set_collection/>
-			<collection_index>0</collection_index>
-			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specializes"/>
-			<file/>
-			<value_type>text</value_type>
-			<unit/>
-			<external_id/>
-			<created>2026-01-01T00:00:00+00:00</created>
-			<updated>2026-01-01T00:00:00+00:00</updated>
-		</value>
-		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/quantity-to-quantity-kind/relation"/>
-			<set_prefix>8</set_prefix>
-			<set_index>0</set_index>
-			<set_collection/>
-			<collection_index>0</collection_index>
-			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specializes"/>
-			<file/>
-			<value_type>text</value_type>
-			<unit/>
-			<external_id/>
-			<created>2026-01-01T00:00:00+00:00</created>
-			<updated>2026-01-01T00:00:00+00:00</updated>
-		</value>
-		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/quantity-to-quantity-kind/relation"/>
-			<set_prefix>9</set_prefix>
 			<set_index>0</set_index>
 			<set_collection/>
 			<collection_index>0</collection_index>
@@ -13191,21 +13071,6 @@
 		</value>
 		<value>
 			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/task/formulation-relatant"/>
-			<set_prefix>0|0</set_prefix>
-			<set_index>6</set_index>
-			<set_collection>True</set_collection>
-			<collection_index>0</collection_index>
-			<text>MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]</text>
-			<option/>
-			<file/>
-			<value_type>text</value_type>
-			<unit/>
-			<external_id>user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba</external_id>
-			<created>2026-01-01T00:00:00+00:00</created>
-			<updated>2026-01-01T00:00:00+00:00</updated>
-		</value>
-		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/task/formulation-relatant"/>
 			<set_prefix>1|0</set_prefix>
 			<set_index>0</set_index>
 			<set_collection>True</set_collection>
@@ -13406,7 +13271,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-initial-condition"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-final-condition"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -13421,22 +13286,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-governing-equation"/>
-			<file/>
-			<value_type>text</value_type>
-			<unit/>
-			<external_id/>
-			<created>2026-01-01T00:00:00+00:00</created>
-			<updated>2026-01-01T00:00:00+00:00</updated>
-		</value>
-		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/task/formulation-relation"/>
-			<set_prefix>0|0</set_prefix>
-			<set_index>6</set_index>
-			<set_collection>True</set_collection>
-			<collection_index>0</collection_index>
-			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-weak-formulation"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-strong-formulation"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -13496,7 +13346,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-definition"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-initial-condition"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -13511,7 +13361,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-final-condition"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-governing-equation"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>
@@ -13526,7 +13376,7 @@
 			<set_collection>True</set_collection>
 			<collection_index>0</collection_index>
 			<text/>
-			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-strong-formulation"/>
+			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-weak-formulation"/>
 			<file/>
 			<value_type>text</value_type>
 			<unit/>

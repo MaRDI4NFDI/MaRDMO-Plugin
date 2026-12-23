@@ -744,7 +744,7 @@ msgstr "\"{item}\", {property}: ungültige Zahl (\"{value}\")"
 
 #: MaRDMO/export/payload/validation.py:54
 msgid "\"{item}\", {property}: invalid date (\"{value}\"): write the date as YYYY-MM-DD"
-msgstr "\"{item}\", {property}: ungültiges Datum (\"{value}\"): das Datum als JJJJ-MM-TT schreiben"
+msgstr "\"{item}\", {property}: ungültiges Datum (\"{value}\"): schreiben Sie das Datum als JJJJ-MM-TT"
 
 #: MaRDMO/export/payload/validation.py:131
 msgid "\"{owner}\": refers to an item that is not part of the export ({key}); nothing was exported, please report this to the MaRDMO developers"
@@ -2403,10 +2403,6 @@ msgstr "beinhaltet Einschränkungsbedingung"
 #: MaRDMO/data/mathmoddb.json
 msgid "contains coupling condition"
 msgstr "beinhaltet Kopplungsbedingung"
-
-#: MaRDMO/data/mathmoddb.json
-msgid "contains definition"
-msgstr "beinhaltet Definition"
 
 #: MaRDMO/data/mathmoddb.json
 msgid "contains final condition"

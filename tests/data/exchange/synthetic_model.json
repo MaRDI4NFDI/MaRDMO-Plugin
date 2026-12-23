@@ -288,20 +288,11 @@
       ]
      },
      {
-      "MM2MF": "contains-final-condition",
+      "MM2MF": "contains-governing-equation",
       "MFRelatant": [
        {
         "id": "user:dda6f660-dae3-52fd-a33e-e13a0b54cd89",
         "text": "MaRDMO synthetic formula D (synthetic formula D of the MaRDMO tests) [project]"
-       }
-      ]
-     },
-     {
-      "MM2MF": "contains-weak-formulation",
-      "MFRelatant": [
-       {
-        "id": "user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba",
-        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
        }
       ]
      }
@@ -473,7 +464,7 @@
       ]
      },
      {
-      "MM2MF": "contains-definition",
+      "MM2MF": "contains-initial-condition",
       "MFRelatant": [
        {
         "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
@@ -482,7 +473,7 @@
       ]
      },
      {
-      "MM2MF": "contains-governing-equation",
+      "MM2MF": "contains-strong-formulation",
       "MFRelatant": [
        {
         "id": "mardi:Q6674293",
@@ -554,7 +545,7 @@
       ]
      },
      {
-      "MM2MF": "contains-initial-condition",
+      "MM2MF": "contains-final-condition",
       "MFRelatant": [
        {
         "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
@@ -563,7 +554,7 @@
       ]
      },
      {
-      "MM2MF": "contains-strong-formulation",
+      "MM2MF": "contains-weak-formulation",
       "MFRelatant": [
        {
         "id": "wikidata:Q191785",
@@ -1238,7 +1229,7 @@
       "Element Symbol": "n",
       "Element Quantity": {
        "id": "wikidata:Q104946",
-       "text": "amount of substance (extensive physical property) [wikidata]"
+       "text": "amount of substance (physical quantity proportional to the number of specified elementary entities, with the mole as its SI unit) [wikidata]"
       }
      },
      {
@@ -1926,17 +1917,6 @@
        }
       ]
      }
-    ],
-    "quantity-to-quantity-kind": [
-     {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
-       {
-        "id": "mardi:Q6673724",
-        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
-       }
-      ]
-     }
     ]
    }
   },
@@ -1949,19 +1929,6 @@
     "QorQK": "quantity",
     "Properties": [
      "is-dimensionless"
-    ]
-   },
-   "blocks": {
-    "quantity-to-quantity-kind": [
-     {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
-       {
-        "id": "mardi:Q6673724",
-        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
-       }
-      ]
-     }
     ]
    }
   },
@@ -1987,17 +1954,6 @@
        {
         "id": "mardi:Q6674120",
         "text": "susceptibles (general quantity for susceptible entities) [mardi]"
-       }
-      ]
-     }
-    ],
-    "quantity-to-quantity-kind": [
-     {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
-       {
-        "id": "mardi:Q6673724",
-        "text": "integer (number that can be written without a fractional or decimal component) [mardi]"
        }
       ]
      }
@@ -2155,7 +2111,7 @@
    "section": "Quantity",
    "answers": {
     "Name": "amount of substance",
-    "Description": "extensive physical property",
+    "Description": "physical quantity proportional to the number of specified elementary entities, with the mole as its SI unit",
     "QorQK": "quantity"
    }
   },
@@ -2460,7 +2416,7 @@
       ]
      },
      {
-      "T2MF": "contains-initial-condition",
+      "T2MF": "contains-final-condition",
       "MFRelatant": [
        {
         "id": "user:9751ae3c-3106-5bd6-8608-31487e58dff4",
@@ -2469,20 +2425,11 @@
       ]
      },
      {
-      "T2MF": "contains-governing-equation",
+      "T2MF": "contains-strong-formulation",
       "MFRelatant": [
        {
         "id": "mardi:Q6674293",
         "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
-       }
-      ]
-     },
-     {
-      "T2MF": "contains-weak-formulation",
-      "MFRelatant": [
-       {
-        "id": "user:ffd0bc4a-1e78-5c2d-a9e8-6ca6dbb2eeba",
-        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
        }
       ]
      }
@@ -2688,7 +2635,7 @@
       ]
      },
      {
-      "T2MF": "contains-definition",
+      "T2MF": "contains-initial-condition",
       "MFRelatant": [
        {
         "id": "user:48d5c380-5672-5521-b952-84a74bd1d62d",
@@ -2697,7 +2644,7 @@
       ]
      },
      {
-      "T2MF": "contains-final-condition",
+      "T2MF": "contains-governing-equation",
       "MFRelatant": [
        {
         "id": "user:dda6f660-dae3-52fd-a33e-e13a0b54cd89",
@@ -2706,7 +2653,7 @@
       ]
      },
      {
-      "T2MF": "contains-strong-formulation",
+      "T2MF": "contains-weak-formulation",
       "MFRelatant": [
        {
         "id": "wikidata:Q191785",

@@ -143,20 +143,11 @@
       ]
      },
      {
-      "MM2MF": "contains-final-condition",
+      "MM2MF": "contains-governing-equation",
       "MFRelatant": [
        {
         "id": "user:628360d0-1510-5103-8998-68f203e96e0b",
         "text": "MaRDMO synthetic formula D (synthetic formula D of the MaRDMO tests) [project]"
-       }
-      ]
-     },
-     {
-      "MM2MF": "contains-weak-formulation",
-      "MFRelatant": [
-       {
-        "id": "user:9c22ca6b-48fb-50f4-9d86-42779b781f55",
-        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
        }
       ]
      }
@@ -328,7 +319,7 @@
       ]
      },
      {
-      "MM2MF": "contains-definition",
+      "MM2MF": "contains-initial-condition",
       "MFRelatant": [
        {
         "id": "user:9c707fdf-531d-5941-b1e6-da47e7987052",
@@ -337,7 +328,7 @@
       ]
      },
      {
-      "MM2MF": "contains-governing-equation",
+      "MM2MF": "contains-strong-formulation",
       "MFRelatant": [
        {
         "id": "mardi:Q6674293",
@@ -413,7 +404,7 @@
       ]
      },
      {
-      "MM2MF": "contains-initial-condition",
+      "MM2MF": "contains-final-condition",
       "MFRelatant": [
        {
         "id": "user:682ad905-c86a-5fb5-83c3-c7ae92757b81",
@@ -422,7 +413,7 @@
       ]
      },
      {
-      "MM2MF": "contains-strong-formulation",
+      "MM2MF": "contains-weak-formulation",
       "MFRelatant": [
        {
         "id": "wikidata:Q193846",
@@ -986,7 +977,7 @@
       ]
      },
      {
-      "T2MF": "contains-initial-condition",
+      "T2MF": "contains-final-condition",
       "MFRelatant": [
        {
         "id": "user:682ad905-c86a-5fb5-83c3-c7ae92757b81",
@@ -995,20 +986,11 @@
       ]
      },
      {
-      "T2MF": "contains-governing-equation",
+      "T2MF": "contains-strong-formulation",
       "MFRelatant": [
        {
         "id": "mardi:Q6674293",
         "text": "rate of change of infectious in the SIS model (rate of change of infectious individuals in the continuous-time SIS model) [mardi]"
-       }
-      ]
-     },
-     {
-      "T2MF": "contains-weak-formulation",
-      "MFRelatant": [
-       {
-        "id": "user:9c22ca6b-48fb-50f4-9d86-42779b781f55",
-        "text": "MaRDMO synthetic formula A (synthetic formula A of the MaRDMO tests) [project]"
        }
       ]
      }
@@ -1171,7 +1153,7 @@
       ]
      },
      {
-      "T2MF": "contains-definition",
+      "T2MF": "contains-initial-condition",
       "MFRelatant": [
        {
         "id": "user:9c707fdf-531d-5941-b1e6-da47e7987052",
@@ -1180,7 +1162,7 @@
       ]
      },
      {
-      "T2MF": "contains-final-condition",
+      "T2MF": "contains-governing-equation",
       "MFRelatant": [
        {
         "id": "user:628360d0-1510-5103-8998-68f203e96e0b",
@@ -1189,7 +1171,7 @@
       ]
      },
      {
-      "T2MF": "contains-strong-formulation",
+      "T2MF": "contains-weak-formulation",
       "MFRelatant": [
        {
         "id": "wikidata:Q193846",

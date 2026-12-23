@@ -37,7 +37,6 @@ MODEL_FORMULA_ROLES = {
     'contains_boundary_condition': 'boundary condition',
     'contains_constraint_condition': 'constraint',
     'contains_coupling_condition': 'coupling condition',
-    'contains_definition': 'definition',
     'contains_initial_condition': 'initial condition',
     'contains_final_condition': 'final condition',
     'contains_analytical_solution': 'analytical solution',
@@ -385,7 +384,6 @@ class MathematicalModel(QueryBatch):
     contains_boundary_condition: list[Relatant] = field(default_factory=list)
     contains_constraint_condition: list[Relatant] = field(default_factory=list)
     contains_coupling_condition: list[Relatant] = field(default_factory=list)
-    contains_definition: list[Relatant] = field(default_factory=list)
     contains_initial_condition: list[Relatant] = field(default_factory=list)
     contains_final_condition: list[Relatant] = field(default_factory=list)
     contains_analytical_solution: list[Relatant] = field(default_factory=list)
@@ -831,7 +829,6 @@ class Task(QueryBatch):
     contains_initial_condition: list[Relatant] = field(default_factory=list)
     contains_constraint_condition: list[Relatant] = field(default_factory=list)
     contains_coupling_condition: list[Relatant] = field(default_factory=list)
-    contains_definition: list[Relatant] = field(default_factory=list)
     contains_analytical_solution: list[Relatant] = field(default_factory=list)
     contains_governing_equation: list[Relatant] = field(default_factory=list)
     contains_computational_domain: list[Relatant] = field(default_factory=list)
