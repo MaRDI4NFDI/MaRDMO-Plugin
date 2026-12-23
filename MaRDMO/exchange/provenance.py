@@ -135,7 +135,8 @@ def _is_date(text):
     if not (isinstance(text, str) and re.match(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}', text)):
         return False
     try:
-        datetime.fromisoformat(text)
+        # Python 3.10 reads no "Z" (UTC) at the end
+        datetime.fromisoformat(text[:-1] + '+00:00' if text.endswith('Z') else text)
     except ValueError:
         return False
     return True
