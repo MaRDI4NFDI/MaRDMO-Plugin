@@ -44,7 +44,9 @@ from rdmo.projects.models import Project
 from . import VERSION, services
 from .core.catalogs import catalog_of
 from .core.ids import is_portal_item, new_publication
-from .exchange.document import FORMAT, ID, SECTION, DocumentError, check_document, version_hint
+from .exchange.document import (
+    FORMAT, ID, SECTION, DocumentError, check_document, provenance_hints, version_hint,
+)
 from .exchange.preview import document_graph, document_preview
 from .export.success import graph_texts
 from .export.store import _job_belongs_to_session, _progress_store, _register_job_for_session
@@ -211,7 +213,8 @@ def _summary_page(request, project, document, stored):
         'rows': rows, 'total': len(document.get('items', [])),
         'totals': [sum(row[column] for row in rows) for column in (1, 2, 3)],
         'new_publications': sum(1 for entry in document.get('items', []) if new_publication(entry.get(ID))),
-        'hints': ([hint] if hint else []) + list(stored.get('hints') or []),
+        'hints': ([hint] if hint else []) + provenance_hints(document, project.catalog)
+                 + list(stored.get('hints') or []),
         'preview': preview,
         'graph_data': document_graph(preview), 'graph_texts': graph_texts(),
         'mardmo_version': VERSION,

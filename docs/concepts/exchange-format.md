@@ -13,6 +13,7 @@ The code is in `MaRDMO/exchange/`:
 |---|---|
 | `document.read_document(project)` | The project as a document. |
 | `document.check_document(document, catalog)` | What keeps the document from being written, as a list of sentences. |
+| `document.provenance_hints(document, catalog)` | Claims of the provenance that name no item or answer of the document. |
 | `document.write_document(project, document)` | Writes the document into an empty project of its catalog. |
 | `schema.json_schema(catalog)` | The JSON Schema of the documents of a catalog. |
 
@@ -30,7 +31,8 @@ The code is in `MaRDMO/exchange/`:
 `catalog` is the name of the RDMO catalog. `questionnaire` is the release
 series of the MaRDMO-Questionnaire the document was written for; it is
 optional. A document holds the items of every section, publications
-included.
+included. It may say where its answers come from (`provenance`, optional,
+see [Provenance](#provenance)).
 
 ## Items
 
@@ -87,6 +89,51 @@ item that is not in the document needs its text.
 
 The tab names are not in the document. The pages are numbered when the
 document is written and get their names then (`F1`, `QQK12`).
+
+## Provenance
+
+A document may say who made it and, per answer, on what the answer rests
+(#359). The key `provenance` stands beside `items` and leaves the items as
+they are; a document without it is the same document without the claims.
+
+```json
+"provenance": {
+  "producer": {"name": "mardmo-llm", "version": "0.3.0", "model": "zib/konrad-1x", "guide": "0.5.0"},
+  "date": "2026-12-23T18:30:00Z",
+  "claims": [
+    {"item": "m1", "key": "Name", "basis": "stated",
+     "evidence": {"page": 1, "locator": "Abstract", "quote": "…"}, "verified": true},
+    {"item": "m1", "key": "model-to-formulation", "row": 2, "basis": "inferred", "reason": "…"},
+    {"item": "q4", "key": "id", "basis": "external"}
+  ]
+}
+```
+
+| Key | Meaning |
+|---|---|
+| `producer` | The program or person that made the document: `name` and `version` are needed, any other key is a text of the producer's choice (the model, the guide). |
+| `date` | When the document was made, ISO 8601 with time; optional. |
+| `claims` | What the answers rest on; optional. |
+
+A claim:
+
+| Key | Meaning |
+|---|---|
+| `item` | The ID of the item in the document. |
+| `key` | The key of an answer (`Name`); the key of a block or of a group of answers (`model-to-formulation`, `author`) with `row`; or `id` for the ID chosen for the item ("this quantity is mardi:Q…" is the producer's decision). |
+| `row` | The row of the block or group, counted from 1. The whole row is one claim. |
+| `basis` | `stated` in the source, with `evidence`; `inferred` from it, with a `reason`; `external`, taken from the MaRDI Portal or Wikidata. |
+| `evidence` | `page` (a number from 1), `locator` (where on the page, as the source names it: "Eq. (2)", "Table 1"), `quote` (at most 300 characters). |
+| `reason` | Why an inferred claim follows from the source. |
+| `verified` | The producer's own check that the quote is in the source. It is no review by a person. |
+
+There is no numeric confidence. A provenance of the wrong form (a
+`basis` of its own, a stated claim without evidence, an unknown key) is a
+problem of `check_document`, as for the rest of the document. A claim that
+names no item or answer of the document (an item it does not have, a row
+beyond the last one) is a hint of `MaRDMO.services.check` and of the import's
+summary, never a reason to refuse the document: the answers are written
+without it.
 
 ## Writing
 
@@ -263,7 +310,7 @@ catalog no longer has is a problem of the check, as any unknown key.
 
 | Version | MaRDMO | Change |
 |---|---|---|
-| `mardmo-documentation/1` | 0.9.0 | The format, its JSON Schemas per catalog and the contract (#319, #358). A catalog has only the publication relations of its own items. Documents say their questionnaire series (`questionnaire`, optional). |
+| `mardmo-documentation/1` | 0.9.0 | The format, its JSON Schemas per catalog and the contract (#319, #358). A catalog has only the publication relations of its own items. Documents say their questionnaire series (`questionnaire`, optional) and where their answers come from (`provenance`, optional, #359). |
 
 ## Contract
 

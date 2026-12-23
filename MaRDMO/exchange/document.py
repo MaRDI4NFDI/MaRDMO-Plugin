@@ -23,6 +23,7 @@ from ..core.ids import (NEW_ITEM, TAG_RE, is_item_id, is_portal_item, is_user_id
                         new_user_id, source_tag)
 from ..core.tabs import tab_name
 from .layout import layout
+from .provenance import ID_KEY, PROVENANCE, check_provenance
 
 FORMAT = 'mardmo-documentation/1'
 '''The name and version of the format.'''
@@ -253,7 +254,53 @@ def check_document(document, catalog):
                     problems.append(f'{where}: {identifier!r} is no item of the document')
                 elif identifier not in ids and not (isinstance(single, dict) and single.get('text')):
                     problems.append(f'{where}: {identifier!r} is no item of the document and has no text')
-    return problems
+    return problems + check_provenance(document)
+
+
+def provenance_hints(document, catalog):
+    '''Claims of the provenance of *document* that name no item or answer of it, as sentences.
+
+    Not a problem: such a claim takes nothing from the answers, and the
+    answers are written without it.  A document whose provenance has the
+    wrong form has its problems instead (:func:`check_document`).
+    '''
+    provenance = document.get(PROVENANCE)
+    if not isinstance(provenance, dict) or check_provenance(document):
+        return []
+    sections = layout(catalog)
+    items = {item.get(ID): item for item in document.get('items', []) if item.get(ID) is not None}
+    hints = []
+    for number, claim in enumerate(provenance.get('claims', []), 1):
+        where = f'Claim {number} of the provenance ({claim["item"]}, {claim["key"]})'
+        item = items.get(claim['item'])
+        if item is None:
+            hints.append(f'{where} is about no item of the document.')
+            continue
+        problem = _claim_place(claim, item, sections.get(item.get(SECTION)))
+        if problem:
+            hints.append(f'{where}: {problem}.')
+    return hints
+
+
+def _claim_place(claim, item, section):
+    '''Why *claim* names no answer of *item* (of *section*), or ``None``.'''
+    key, row = claim['key'], claim.get('row')
+    if key == ID_KEY:
+        return 'a row of the ID' if row is not None else None
+    answers, groups, blocks = fields_of(section)
+    if key in answers:
+        return f'{key} has no rows' if row is not None else None
+    if key in groups:
+        rows = (item.get(ANSWERS) or {}).get(key) or []
+    elif key in blocks:
+        rows = (item.get(BLOCKS) or {}).get(key) or []
+    else:
+        return f'{section.title} has no question or block {key!r}'
+    if row is None:
+        return f'which row of {key} is not said'
+    if row > len(rows):
+        return f'{key} has {len(rows)} rows, not {row}'
+    return None
 
 
 # Writing

@@ -789,6 +789,136 @@
      }
     ]
    }
+  },
+  "provenance": {
+   "description": "Where the answers of the document come from (optional, #359)",
+   "type": "object",
+   "properties": {
+    "producer": {
+     "description": "The program or person that made the document: its name and version, and whatever else says how (model, guide, …)",
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "version": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "required": [
+      "name",
+      "version"
+     ],
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "date": {
+     "description": "When the document was made (ISO 8601, with time)",
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}"
+    },
+    "claims": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "item": {
+        "description": "The ID of the item in the document",
+        "type": "string",
+        "minLength": 1
+       },
+       "key": {
+        "description": "The key of an answer, of a block or of a group of answers, or \"id\" for the ID chosen for the item",
+        "type": "string",
+        "minLength": 1
+       },
+       "row": {
+        "description": "The row of the block or group, from 1",
+        "type": "integer",
+        "minimum": 1
+       },
+       "basis": {
+        "enum": [
+         "stated",
+         "inferred",
+         "external"
+        ]
+       },
+       "evidence": {
+        "type": "object",
+        "properties": {
+         "page": {
+          "description": "The page of the source, from 1",
+          "type": "integer",
+          "minimum": 1
+         },
+         "locator": {
+          "description": "Where on the page, as the source names it (\"Eq. (2)\", \"Table 1\")",
+          "type": "string"
+         },
+         "quote": {
+          "description": "The words of the source the claim rests on",
+          "type": "string",
+          "maxLength": 300
+         }
+        },
+        "additionalProperties": false
+       },
+       "reason": {
+        "description": "Why an inferred claim follows from the source",
+        "type": "string"
+       },
+       "verified": {
+        "description": "The producer's own check that the quote is in the source; no review by a person",
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "item",
+       "key",
+       "basis"
+      ],
+      "allOf": [
+       {
+        "if": {
+         "properties": {
+          "basis": {
+           "const": "stated"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "evidence"
+         ]
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "basis": {
+           "const": "inferred"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "reason"
+         ]
+        }
+       }
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "producer"
+   ],
+   "additionalProperties": false
   }
  },
  "required": [

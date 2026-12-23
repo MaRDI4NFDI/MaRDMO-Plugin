@@ -306,6 +306,19 @@ def test_another_questionnaire_series_is_the_first_hint(project, offline):
     assert result['problems'] and 'MaRDMO-Questionnaire 1.9.x' in result['hints'][0]['message']
 
 
+def test_claims_of_the_provenance_that_name_nothing_are_hints_after_the_series(project, offline):
+    '''The provenance takes nothing from the answers: the check of a document with it is as without (#359).'''
+    document = {**services.read(imported(project, 'white_2006')), 'questionnaire': '1.9'}
+    model = next(entry['id'] for entry in document['items'] if entry['section'] == 'Mathematical Model')
+    document['provenance'] = {'producer': {'name': 'test', 'version': '1'}, 'claims': [
+        {'item': model, 'key': 'Name', 'basis': 'inferred', 'reason': 'its title'},
+        {'item': 'nowhere', 'key': 'Name', 'basis': 'external'}]}
+    result = services.check(document)
+    assert result['problems'] == []
+    assert [(hint['item'], hint['message'][:30]) for hint in result['hints'][:2]] == [
+        (None, 'The document was written for M'), (None, 'Claim 2 of the provenance (now')]
+
+
 def test_the_problems_name_their_item(project, offline):
     document = services.read(imported(project, 'white_2006'))
     number, formulation = next((number, entry) for number, entry in enumerate(document['items'], 1)

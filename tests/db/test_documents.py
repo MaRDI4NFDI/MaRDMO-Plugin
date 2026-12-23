@@ -170,6 +170,16 @@ def test_another_questionnaire_series_is_a_hint_of_the_summary(project, owner, c
     assert 'alert-warning' in page(upload(client, empty, document))
 
 
+def test_claims_of_the_provenance_that_name_nothing_are_hints_of_the_summary(project, owner, client):
+    '''A document with provenance goes to the summary as any other; a claim about no item is a hint (#359).'''
+    empty = owner(project('mardmo-model-catalog'))
+    document = {**reference('white_2006'), 'provenance': {
+        'producer': {'name': 'test', 'version': '1'},
+        'claims': [{'item': 'nowhere', 'key': 'Name', 'basis': 'external'}]}}
+    shown = page(upload(client, empty, document))
+    assert 'alert-warning' in shown and 'Claim 1 of the provenance (nowhere, Name)' in shown
+
+
 def test_cancel_forgets_the_document(project, owner, client):
     empty = owner(project('mardmo-model-catalog'))
     upload(client, empty, reference('white_2006'))

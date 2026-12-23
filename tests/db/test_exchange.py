@@ -21,8 +21,9 @@ from MaRDMO.core.constants import BASE_URI
 from MaRDMO.core.ids import is_user_id
 from MaRDMO import QUESTIONNAIRE
 from MaRDMO.exchange.document import (
-    FORMAT, VERSION, DocumentError, check_document, read_document, version_hint, write_document,
+    FORMAT, VERSION, DocumentError, check_document, provenance_hints, read_document, version_hint, write_document,
 )
+from MaRDMO.exchange.provenance import PROVENANCE
 from MaRDMO.exchange.layout import layout
 from MaRDMO.exchange.schema import json_schema
 from tests.db.test_export import DOCUMENTATIONS, compare, export, imported
@@ -155,6 +156,58 @@ def test_a_document_says_its_questionnaire_series_and_another_one_is_a_hint(proj
     assert read_document(documentation)[VERSION] == QUESTIONNAIRE
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate({**document, VERSION: 'two'}, json_schema(documentation.catalog))
+
+
+def with_provenance(claims):
+    return {**handwritten(), PROVENANCE: {'producer': {'name': 'test', 'version': '1'},
+                                          'date': '2026-12-23T18:30:00+01:00', 'claims': claims}}
+
+
+def test_a_document_may_say_where_its_answers_come_from(project):
+    '''The provenance is optional and checked for its form; claims that name nothing are hints (#359).'''
+    documentation = project('mardmo-model-catalog')
+    document = with_provenance([
+        {'item': 'model', 'key': 'Name', 'basis': 'stated',
+         'evidence': {'page': 1, 'locator': 'Section 2', 'quote': 'the logistic model'}, 'verified': True},
+        {'item': 'model', 'key': 'model-to-formulation', 'row': 1, 'basis': 'inferred', 'reason': 'solved'},
+        {'item': 'equation', 'key': 'element', 'row': 2, 'basis': 'stated', 'evidence': {'locator': 'Eq. (1)'}},
+        {'item': 'capacity', 'key': 'id', 'basis': 'external'},
+    ])
+    jsonschema.validate(document, json_schema(documentation.catalog))
+    assert check_document(document, documentation.catalog) == []
+    assert provenance_hints(document, documentation.catalog) == []
+    assert provenance_hints(handwritten(), documentation.catalog) == []
+
+
+def test_claims_that_name_no_answer_of_the_document_are_hints(project):
+    documentation = project('mardmo-model-catalog')
+    document = with_provenance([
+        {'item': 'nowhere', 'key': 'Name', 'basis': 'external'},
+        {'item': 'model', 'key': 'Colour', 'basis': 'external'},
+        {'item': 'model', 'key': 'Name', 'row': 1, 'basis': 'external'},
+        {'item': 'model', 'key': 'model-to-formulation', 'basis': 'external'},
+        {'item': 'equation', 'key': 'element', 'row': 3, 'basis': 'external'},
+        {'item': 'capacity', 'key': 'id', 'row': 1, 'basis': 'external'},
+    ])
+    assert check_document(document, documentation.catalog) == []
+    assert provenance_hints(document, documentation.catalog) == [
+        'Claim 1 of the provenance (nowhere, Name) is about no item of the document.',
+        "Claim 2 of the provenance (model, Colour): Mathematical Model has no question or block 'Colour'.",
+        'Claim 3 of the provenance (model, Name): Name has no rows.',
+        'Claim 4 of the provenance (model, model-to-formulation): which row of model-to-formulation is not said.',
+        'Claim 5 of the provenance (equation, element): element has 2 rows, not 3.',
+        'Claim 6 of the provenance (capacity, id): a row of the ID.',
+    ]
+
+
+def test_a_provenance_of_the_wrong_form_keeps_a_document_from_being_written(project):
+    documentation = project('mardmo-model-catalog')
+    document = with_provenance([{'item': 'model', 'key': 'Name', 'basis': 'guessed'}])
+    assert check_document(document, documentation.catalog) == [
+        "provenance, claim 1: basis 'guessed' is not one of stated, inferred, external"]
+    assert provenance_hints(document, documentation.catalog) == []
+    with pytest.raises(DocumentError):
+        write_document(documentation, document)
 
 
 def test_a_document_is_written_only_into_an_empty_project_of_its_catalog(project):
