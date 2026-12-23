@@ -12,7 +12,7 @@ from ..core.config import get_items, get_options, get_properties
 from ..core.ids import is_user_id
 from ..core.markers import MARKER_PROPERTIES, SECTION_MARKERS, allowed, publication_section
 from ..core.properties import find_reference
-from ..core.values import date_precision
+from ..core.values import date_precision, wikibase_time
 
 
 # Items entered on a page without a page of their own, exported with their class
@@ -408,7 +408,10 @@ class CatalogExport:
                         verb = self.properties["publication date"],
                         object_and_type = [
                             {
-                                "time": f"+{entry['date']}",
+                                "time": (
+                                    wikibase_time(entry['date'])
+                                    or f"+{entry['date']}"
+                                ),
                                 "precision": date_precision(
                                     date_str = entry['date']
                                 ),

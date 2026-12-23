@@ -274,70 +274,70 @@ msgstr "Quantität [-sart]"
 msgid "Academic Discipline"
 msgstr "Akademische Disziplin"
 
-#: MaRDMO/documents.py:54 MaRDMO/documents.py:257
+#: MaRDMO/documents.py:58 MaRDMO/documents.py:267
 msgid "MaRDMO document (JSON)"
 msgstr "MaRDMO-Dokument (JSON)"
 
-#: MaRDMO/documents.py:62
+#: MaRDMO/documents.py:66
 msgid "A MaRDMO document is imported into an existing project whose interview is still empty: create a project of the document's catalog, open it and choose \"Import values\" → \"MaRDMO document (JSON)\"."
 msgstr "Ein MaRDMO-Dokument wird in ein bestehendes Projekt importiert, dessen Interview noch leer ist: Legen Sie ein Projekt mit dem Katalog des Dokuments an, öffnen Sie es und wählen Sie „Werte importieren“ → „MaRDMO-Dokument (JSON)“."
 
-#: MaRDMO/documents.py:73
+#: MaRDMO/documents.py:77
 msgid "Import error"
 msgstr "Importfehler"
 
-#: MaRDMO/documents.py:87
+#: MaRDMO/documents.py:91
 msgid "Only a project of a MaRDMO documentation catalog (model, model basics, algorithm or workflow) can be exported as a MaRDMO document."
 msgstr "Nur ein Projekt eines MaRDMO-Dokumentationskatalogs (Modell, Modell Basis, Algorithmus oder Workflow) kann als MaRDMO-Dokument exportiert werden."
 
-#: MaRDMO/documents.py:89 MaRDMO/main.py:288 MaRDMO/main.py:409
+#: MaRDMO/documents.py:93 MaRDMO/main.py:288 MaRDMO/main.py:409
 msgid "Catalog Error"
 msgstr "Katalogfehler"
 
-#: MaRDMO/documents.py:153
+#: MaRDMO/documents.py:157
 msgid "A MaRDMO document can only be imported into a project of a MaRDMO documentation catalog (model, model basics, algorithm or workflow)."
 msgstr "Ein MaRDMO-Dokument kann nur in ein Projekt eines MaRDMO-Dokumentationskatalogs (Modell, Modell Basis, Algorithmus oder Workflow) importiert werden."
 
-#: MaRDMO/documents.py:156
+#: MaRDMO/documents.py:160
 msgid "This project has answers already. A MaRDMO document is imported only into a project whose interview is still empty."
 msgstr "Dieses Projekt hat bereits Antworten. Ein MaRDMO-Dokument wird nur in ein Projekt importiert, dessen Interview noch leer ist."
 
-#: MaRDMO/documents.py:237
+#: MaRDMO/documents.py:247
 msgid "The import of MaRDMO documents is not enabled on this instance (PROJECT_IMPORTS, PROJECT_IMPORTS_LIST)."
 msgstr "Der Import von MaRDMO-Dokumenten ist auf dieser Instanz nicht eingerichtet (PROJECT_IMPORTS, PROJECT_IMPORTS_LIST)."
 
-#: MaRDMO/documents.py:243 MaRDMO/documents.py:275
+#: MaRDMO/documents.py:253 MaRDMO/documents.py:285
 #, python-format
 msgid "The file is no MaRDMO document (its \"format\" is not %(format)s)."
 msgstr "Die Datei ist kein MaRDMO-Dokument (ihr „format“ ist nicht %(format)s)."
 
-#: MaRDMO/documents.py:247 MaRDMO/documents.py:279
+#: MaRDMO/documents.py:257 MaRDMO/documents.py:289
 msgid "The document cannot be imported into this project:"
 msgstr "Das Dokument kann nicht in dieses Projekt importiert werden:"
 
-#: MaRDMO/documents.py:269
+#: MaRDMO/documents.py:279
 #, python-format
 msgid "The file is larger than %(limit)d MB."
 msgstr "Die Datei ist größer als %(limit)d MB."
 
-#: MaRDMO/documents.py:273
+#: MaRDMO/documents.py:283
 msgid "The file is no JSON document."
 msgstr "Die Datei ist kein JSON-Dokument."
 
-#: MaRDMO/documents.py:351 MaRDMO/documents.py:357
+#: MaRDMO/documents.py:361 MaRDMO/documents.py:367
 msgid "The uploaded document could not be found any more. Please upload it again."
 msgstr "Das hochgeladene Dokument wurde nicht mehr gefunden. Bitte laden Sie es erneut hoch."
 
-#: MaRDMO/documents.py:398
+#: MaRDMO/documents.py:410
 msgid "the project has answers already"
 msgstr "das Projekt hat bereits Antworten"
 
-#: MaRDMO/documents.py:406
+#: MaRDMO/documents.py:418
 #, python-format
 msgid "Nothing was imported: %(problems)s"
 msgstr "Es wurde nichts importiert: %(problems)s"
 
-#: MaRDMO/documents.py:410
+#: MaRDMO/documents.py:422
 #, python-format
 msgid "The import stopped: %(error)s. What was written so far stays in the project."
 msgstr "Der Import wurde abgebrochen: %(error)s. Was bis dahin geschrieben wurde, bleibt im Projekt."
@@ -462,7 +462,7 @@ msgstr "Zeitschrift"
 msgid "Language"
 msgstr "Sprache"
 
-#: MaRDMO/exchange/preview.py:96 MaRDMO/templates/MaRDMO/partials/_document_preview.html:69 MaRDMO/templates/MaRDMO/partials/_in_defining_formula.html:14
+#: MaRDMO/exchange/preview.py:96 MaRDMO/exchange/preview.py:454 MaRDMO/templates/MaRDMO/partials/_document_preview.html:69 MaRDMO/templates/MaRDMO/partials/_in_defining_formula.html:14
 msgid "Symbol"
 msgstr "Symbol"
 
@@ -743,8 +743,8 @@ msgid "\"{item}\", {property}: invalid number (\"{value}\")"
 msgstr "\"{item}\", {property}: ungültige Zahl (\"{value}\")"
 
 #: MaRDMO/export/payload/validation.py:54
-msgid "\"{item}\", {property}: invalid date (\"{value}\")"
-msgstr "\"{item}\", {property}: ungültiges Datum (\"{value}\")"
+msgid "\"{item}\", {property}: invalid date (\"{value}\"): write the date as YYYY-MM-DD"
+msgstr "\"{item}\", {property}: ungültiges Datum (\"{value}\"): das Datum als JJJJ-MM-TT schreiben"
 
 #: MaRDMO/export/payload/validation.py:131
 msgid "\"{owner}\": refers to an item that is not part of the export ({key}); nothing was exported, please report this to the MaRDMO developers"
