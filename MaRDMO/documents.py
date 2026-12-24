@@ -19,6 +19,7 @@ a file, it gets RDMO's error page with the way in.
 import json
 import logging
 import threading
+import warnings
 from pathlib import Path
 
 from django import forms
@@ -197,7 +198,8 @@ def _summary_page(request, project, document, stored):
     The summary counts the items per section (named and ordered as in the preview, in the
     page's language) and shows what the document holds and how its items connect
     (:func:`~MaRDMO.exchange.preview.document_preview`),
-    with a tool's notes on its statements, as a list and as the graph of the result page.
+    with the claims of its provenance at their items (or a tool's notes, :func:`offer`), as a list
+    and as the graph of the result page.
     It is shown again on the import's page while the document waits (e.g. after a
     change of the page's language).
     '''
@@ -229,11 +231,13 @@ def offer(request, project, document, name, hints=(), notes=None, source=None):
     an uploaded one is (the user's permission to import into *project*, an
     empty interview of a documentation catalog, :func:`check_document`);
     the summary names it *name* and shows *hints* (e.g. problems the tool
-    left) and the tool's *notes* on the statements of the items, shown
-    at their items (provisional, until the provenance is in the document,
-    #359): dicts with ``item``, ``field``, ``basis`` (``stated`` or
-    ``inferred``), ``page``, ``locator``, ``quote``, ``reason`` and
-    ``verified`` (:class:`~MaRDMO.exchange.preview.Note`).  The answer is a
+    left).  The claims of the document's provenance (#359) are shown at
+    their items.  *notes* are deprecated (MaRDMO 0.9.0 only): the claims of a
+    tool's document without provenance, dicts with ``item``, ``field``,
+    ``basis`` (``stated`` or ``inferred``), ``page``, ``locator``,
+    ``quote``, ``reason`` and ``verified``
+    (:class:`~MaRDMO.exchange.preview.Note`); a document with provenance
+    shows its claims instead.  The answer is a
     redirect to the import's page, which shows the summary while the
     document waits; "Import" then goes on in :class:`DocumentImport`, with
     its job and its page of unfilled items. What fails here is RDMO's error page.
@@ -246,6 +250,9 @@ def offer(request, project, document, name, hints=(), notes=None, source=None):
     '''
     if not request.user.has_perm('projects.import_project_object', project):
         raise PermissionDenied
+    if notes:
+        warnings.warn('offer(notes=…) is deprecated: give the claims in the provenance of the document (#359)',
+                      DeprecationWarning, stacklevel=2)
     if import_key() is None:
         return _error(request, _('The import of MaRDMO documents is not enabled on this instance '
                                  '(PROJECT_IMPORTS, PROJECT_IMPORTS_LIST).'))

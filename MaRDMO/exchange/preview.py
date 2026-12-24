@@ -14,10 +14,12 @@ document often holds only their IDs) get their labels and short
 descriptions from the portal and Wikidata (:func:`labels`); where neither
 answers, the ID stays, with its link.
 
-A tool that made the document may add *notes* on its statements
-(:class:`Note`, MaRDMO-LLM's provenance of each answer: taken from the
-paper and found in its text, or inferred).  They are provisional: the
-provenance in the document itself (#359) will replace them.
+The claims of the document's provenance (#359, :func:`claim_notes`) are
+shown at their items (:class:`Note`): taken from the source and found in
+its text, or inferred.  Claims of what the portal or Wikidata say (basis
+``external``) are no statements of the source and are not shown.  A tool
+that hands over a document without provenance may still give *notes* in the
+same shape (deprecated, for MaRDMO 0.9.0 only).
 
 Names of answers are short (:data:`LABELS`: "Alias", not "Alias of the
 research problem"; the item's class is the heading above it), and a note
@@ -41,6 +43,7 @@ from ..core.config import get_item_url, get_items, get_properties
 from ..core.ids import is_portal_item
 from ..core.values import extract_parts
 from .document import ANSWERS, BLOCKS, ID, SECTION, fields_of
+from .provenance import PROVENANCE, check_provenance
 from .layout import _questions, layout
 
 logger = logging.getLogger(__name__)
@@ -468,6 +471,28 @@ def _notes(notes):
     return found
 
 
+def claim_notes(document):
+    '''The claims of the provenance of *document* as notes (dicts for :class:`Note`, with ``item``).
+
+    Only claims on the source (``stated`` or ``inferred``); a claim on a row
+    names it as ``"<block> #<row>"``.  A provenance of the wrong form gives
+    none (the check refuses such a document before it is shown).
+    '''
+    provenance = document.get(PROVENANCE)
+    if not isinstance(provenance, dict) or check_provenance(document):
+        return []
+    notes = []
+    for claim in provenance.get('claims', []):
+        if claim['basis'] not in ('stated', 'inferred'):
+            continue
+        evidence = claim.get('evidence') or {}
+        key = claim['key'] if claim.get('row') is None else f'{claim["key"]} #{claim["row"]}'
+        notes.append({'item': claim['item'], 'field': key, 'basis': claim['basis'], 'page': evidence.get('page'),
+                      'locator': evidence.get('locator', ''), 'quote': evidence.get('quote', ''),
+                      'reason': claim.get('reason', ''), 'verified': claim.get('verified')})
+    return notes
+
+
 def document_preview(document, catalog=None, notes=None, lookup=True):
     '''The parts of the preview of *document*: ``[Part]``, sections in the order of the export's preview.
 
@@ -475,7 +500,8 @@ def document_preview(document, catalog=None, notes=None, lookup=True):
         document: A document of the exchange format (checked already).
         catalog:  Its RDMO catalog (default: the one the document names).
         notes:    A tool's notes on the statements of the items (see :class:`Note`): dicts with
-                  ``item``, ``field``, ``basis``, ``page``, ``locator``, ``quote``, ``reason``, ``verified``.
+                  ``item``, ``field``, ``basis``, ``page``, ``locator``, ``quote``, ``reason``, ``verified``;
+                  only for a document without provenance, whose claims are shown instead (:func:`claim_notes`).
         lookup:   Whether items of the portal and Wikidata without a name get their labels (:func:`labels`),
                   or a function in its place.
     '''
@@ -487,7 +513,8 @@ def document_preview(document, catalog=None, notes=None, lookup=True):
         return []
     sections = layout(catalog)
     names = _Names(document, sections, labels if lookup is True else (lookup or None))
-    options, questions, notes = _option_labels(sections), _question_texts(catalog), _notes(notes)
+    options, questions, notes = _option_labels(sections), _question_texts(catalog), _notes(
+        claim_notes(document) if PROVENANCE in document else notes)
     parts = {}
     for item in document.get('items', []):
         section = sections.get(item.get(SECTION))
