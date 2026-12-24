@@ -222,8 +222,8 @@ def test_a_project_without_baseline_has_none(project):
 # --- Without the attribute (the questionnaire of MaRDMO 0.8.1 is not imported), or with a database error
 
 def test_without_the_attribute_the_fill_in_works_without_baseline(project, portal, monkeypatch, caplog):
-    from MaRDMO.project import baseline as module
-    monkeypatch.setattr(module, '_LOGGED', set())
+    from MaRDMO.project import records
+    monkeypatch.setattr(records, '_LOGGED', set())
     Attribute.objects.filter(uri=ATTRIBUTE).delete()
     documentation = selected(project, portal, 'si_model')
     assert page_answers(documentation, 'model', 0).filter(attribute__uri=f'{BASE_URI}domain/model/name').exists()
@@ -233,13 +233,14 @@ def test_without_the_attribute_the_fill_in_works_without_baseline(project, porta
 
 def test_with_a_database_error_the_fill_in_works_without_baseline(project, portal, monkeypatch, caplog):
     from MaRDMO.project import baseline as module
+    from MaRDMO.project import records
 
     def broken(*args):
         # A real database error (on PostgreSQL it spoils the transaction, hence the savepoint)
         with connection.cursor() as cursor:
             cursor.execute('SELECT * FROM mardmo_no_such_table')
     monkeypatch.setattr(module, 'record', broken)
-    monkeypatch.setattr(module, '_LOGGED', set())
+    monkeypatch.setattr(records, '_LOGGED', set())
     documentation = selected(project, portal, 'si_model')
     # The pages are filled all the same, and the project can still be read
     assert page_answers(documentation, 'model', 0).filter(attribute__uri=f'{BASE_URI}domain/model/name').exists()
