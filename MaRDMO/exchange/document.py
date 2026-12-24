@@ -22,6 +22,8 @@ from ..core.catalogs import catalog_of
 from ..core.ids import (NEW_ITEM, TAG_RE, is_item_id, is_portal_item, is_user_id, item_text, new_publication,
                         new_user_id, source_tag)
 from ..core.tabs import tab_name
+from ..project.provenance import Provenance, provenance_of, record, recorded_pages
+from ..project.records import section_of
 from .layout import layout
 from .provenance import ID_KEY, PROVENANCE, check_provenance
 
@@ -61,17 +63,30 @@ def _ordered(entries):
 
 
 def read_document(project):
-    '''The project *project* (of a MaRDMO catalog) as a document of the exchange format.'''
+    '''The project *project* (of a MaRDMO catalog) as a document of the exchange format.
+
+    With the claims of the provenance that still hold (:func:`_kept_claims`).
+    '''
+    read = list(_read_pages(project))
+    document = {'format': FORMAT, 'catalog': catalog_of(project.catalog).name, VERSION: QUESTIONNAIRE,
+                'items': [item for __, __, item in read]}
+    provenance = _kept_claims(project, read)
+    if provenance:
+        document[PROVENANCE] = provenance
+    return document
+
+
+def _read_pages(project):
+    '''Every ``(section, page index, item)`` of *project*, the sections in the catalog's order, the pages in theirs.'''
     sections = layout(project.catalog)
     values = {}
     for value in project.values.filter(snapshot=None).select_related('attribute', 'option'):
         if value.attribute is not None:
             values.setdefault(value.attribute.uri, []).append(value)
-    items = []
     for section in sections.values():
         pages = _pages(section, values)
-        items.extend(_item(section, pages[index]) for index in sorted(pages))
-    return {'format': FORMAT, 'catalog': catalog_of(project.catalog).name, VERSION: QUESTIONNAIRE, 'items': items}
+        for index in sorted(pages):
+            yield section, index, _item(section, pages[index])
 
 
 def _pages(section, values):
@@ -301,6 +316,136 @@ def _claim_place(claim, item, section):
     if row > len(rows):
         return f'{key} has {len(rows)} rows, not {row}'
     return None
+
+
+# Provenance (#359): the claims of a document are kept per page of the project
+# (MaRDMO.project.provenance), each with the value of its answer at the import
+
+# The fields of a claim kept besides its item and its value
+_KEPT = ('key', 'row', 'basis', 'evidence', 'reason', 'verified')
+# No answer for a claim
+_NOTHING = object()
+
+
+def record_provenance(project, document):
+    '''Keep the claims of the provenance of *document*, just written into *project*, per page; the pages recorded.
+
+    Each claim gets the value of its answer as the project holds it now
+    (read back, so with the project's IDs and texts); a claim that names no
+    answer of the document is not kept (:func:`provenance_hints`).  A
+    document without provenance leaves no record.
+    '''
+    provenance = document.get(PROVENANCE)
+    if not isinstance(provenance, dict) or check_provenance(document) or not provenance.get('claims'):
+        return 0
+    read = {(section.title, index): (section, index, item) for section, index, item in _read_pages(project)}
+    places, counters = {}, {}
+    for entry in document.get('items', []):
+        page = counters.get(entry.get(SECTION), 0)
+        counters[entry.get(SECTION)] = page + 1
+        if entry.get(ID) is not None and (entry.get(SECTION), page) in read:
+            places.setdefault(entry[ID], read[(entry[SECTION], page)])
+    pages = {}
+    for claim in provenance['claims']:
+        if claim['item'] not in places:
+            continue
+        section, page, item = places[claim['item']]
+        value = _claimed(claim['key'], claim.get('row'), item, section)
+        if value is _NOTHING:
+            continue
+        kept = {key: claim[key] for key in _KEPT if key in claim}
+        pages.setdefault((section, page, item[ID]), []).append({**kept, 'value': value})
+    recorded = 0
+    for (section, page, own), claims in pages.items():
+        recorded += record(project.pk, section_of(section.uri), page,
+                           Provenance(own, provenance['producer'], provenance.get('date', ''), claims))
+    return recorded
+
+
+def _claimed(key, row, item, section):
+    '''The value of the answer *key* (its row *row*, counted from 1) of *item* (of *section*), plain; or :data:`_NOTHING`.'''
+    if key == ID_KEY:
+        return item.get(ID) if row is None else _NOTHING
+    answers, groups, blocks = fields_of(section)
+    if key in blocks:
+        entry = (item.get(BLOCKS) or {}).get(key, _NOTHING)
+    elif key in answers or key in groups:
+        entry = (item.get(ANSWERS) or {}).get(key, _NOTHING)
+    else:
+        return _NOTHING
+    if entry is _NOTHING or (row is None) == (key in blocks or key in groups):
+        return _NOTHING
+    if row is not None:
+        if not isinstance(entry, list) or not 1 <= row <= len(entry):
+            return _NOTHING
+        entry = entry[row - 1]
+    return _plain(entry)
+
+
+def _plain(entry):
+    '''*entry* without the texts of the items it refers to: MaRDMO renames items when it fills them in.'''
+    if isinstance(entry, dict):
+        if 'id' in entry and set(entry) <= {'id', 'text'}:
+            return {'id': entry['id']}
+        return {key: _plain(value) for key, value in entry.items()}
+    if isinstance(entry, list):
+        return [_plain(value) for value in entry]
+    return entry
+
+
+def _kept_claims(project, read):
+    '''The provenance block of the claims of *project* whose answers still have their value at the import, or ``None``.
+
+    *read* are the pages as :func:`_read_pages` gives them.  A claim on a
+    row names the row it was made on if that still holds the value, else the
+    first that does: a deleted row does not shift the others.  An answer the
+    user changed is the user's own and has no claim.
+    '''
+    recorded = recorded_pages(project)
+    if not recorded:
+        return None
+    claims, origin = [], None
+    for section, page, item in read:
+        place = (section_of(section.uri), page)
+        if place not in recorded:
+            continue
+        provenance = provenance_of(project, *place)
+        if provenance is None:
+            continue
+        origin = origin or provenance
+        for kept in provenance.claims:
+            row = _still(kept, item, section)
+            if row is False:
+                continue
+            claim = {'item': item[ID], 'key': kept['key']}
+            if row is not None:
+                claim['row'] = row
+            claim.update({key: kept[key] for key in _KEPT[2:] if key in kept})
+            claims.append(claim)
+    if not claims:
+        return None
+    block = {'producer': origin.producer}
+    if origin.date:
+        block['date'] = origin.date
+    block['claims'] = claims
+    # A record is an ordinary answer: one that RDMO's import brought in with another form gives no block
+    return None if check_provenance({PROVENANCE: block}) else block
+
+
+def _still(kept, item, section):
+    '''Whether the claim *kept* still holds on *item*: ``False``, or ``None`` (no row), or the row it is on now.'''
+    row = kept.get('row')
+    if row is None:
+        return None if _claimed(kept['key'], None, item, section) == kept['value'] else False
+    original = _claimed(kept['key'], row, item, section)
+    if original == kept['value']:
+        return row
+    number = 1
+    while (current := _claimed(kept['key'], number, item, section)) is not _NOTHING:
+        if current == kept['value']:
+            return number
+        number += 1
+    return False
 
 
 # Writing

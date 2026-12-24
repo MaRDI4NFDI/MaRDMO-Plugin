@@ -40,7 +40,7 @@ from .core.searches import PROVIDERS
 from .core.values import extract_parts
 from .exchange.document import (
     ANSWERS, BLOCKS, FORMAT, ID, SECTION, DocumentError, check_document, fields_of, provenance_hints, read_document,
-    version_hint, write_document,
+    record_provenance, version_hint, write_document,
 )
 from .exchange.layout import layout
 from .exchange.schema import json_schema
@@ -260,8 +260,9 @@ def _publications(project, document, fill, failed=None):
 def write(project, document, fill=True, progress=None, failed=None):
     '''Write *document* into *project*, an empty project of its catalog, as the interview would have it.
 
-    :func:`~MaRDMO.exchange.document.write_document`; a new publication
-    (``new:doi:…``) gets its identifier.  Then, with *fill*, every item of
+    :func:`~MaRDMO.exchange.document.write_document`; the claims of its
+    provenance are kept per page (:func:`~MaRDMO.exchange.document.record_provenance`);
+    a new publication (``new:doi:…``) gets its identifier.  Then, with *fill*, every item of
     the MaRDI Portal or Wikidata without answers is filled in from there, as
     when it is selected in the interview (its answers, the pages of its
     related items), and every new publication without answers gets its
@@ -282,6 +283,7 @@ def write(project, document, fill=True, progress=None, failed=None):
         DocumentError: If the document cannot be written (then nothing is written).
     '''
     renamed = write_document(project, document)
+    record_provenance(project, document)
     _publications(project, document, fill, failed)
     if fill:
         _fill(project, document, progress, failed)

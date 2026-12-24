@@ -135,6 +135,18 @@ beyond the last one) is a hint of `MaRDMO.services.check` and of the import's
 summary, never a reason to refuse the document: the answers are written
 without it.
 
+**In the project.** Writing a document keeps its claims per page of the
+project, each with the value of its answer at the import: one answer per page
+for the questionnaire's attribute `mardmo-provenance`, which no question asks
+(MaRDMO-Questionnaire 2.6.0; without it nothing is kept and
+`python manage.py check` warns, `MaRDMO.W005`). Reading the project
+(`MaRDMO.services.read`, the download) gives the block back, with the
+project's IDs, and only with the claims whose answers still have that value:
+an answer the user changed is the user's own. A claim on a row follows its
+row when rows before it are deleted. A page that is deleted or now holds
+another item loses its claims; snapshots, copies and RDMO's export and import
+of the project carry them (`MaRDMO.project.provenance`).
+
 ## Writing
 
 - The project must be empty and of the document's catalog.

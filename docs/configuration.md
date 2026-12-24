@@ -51,6 +51,10 @@ project deletes it.  Details: [Curating Portal Items](concepts/curation.md).
 
 - Without the attribute (MaRDMO-Questionnaire 2.5.0), MaRDMO works but records
   nothing, and `python manage.py check` warns (`MaRDMO.W003`).
+- Where the answers of an imported document come from (its provenance) is kept
+  the same way, for the attribute `mardmo-provenance` (MaRDMO-Questionnaire
+  2.6.0); without it, `python manage.py check` warns (`MaRDMO.W005`).
+  Details: [Exchange Format](concepts/exchange-format.md#provenance).
 - MaRDMO 0.8.0 had two tables of its own; while they are still in the
   database, `python manage.py check` warns (`MaRDMO.W002`) and says how to
   remove them.

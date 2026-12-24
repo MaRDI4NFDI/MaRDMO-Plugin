@@ -55,6 +55,7 @@ from rdmo.projects.signals import value_created, value_updated
 from .core.catalogs import catalog_of
 from .project.baseline import recording
 from .project.records import forget_page
+from .project import provenance  # noqa: F401 (its records follow the pages, records.forget_page)
 from .core.tabs import tab_name
 from .project.writes import batched_writes, is_internal_write
 from .project.identity import (
