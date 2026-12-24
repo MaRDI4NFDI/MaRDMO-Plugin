@@ -13,6 +13,9 @@
   document is in ``PROJECT_IMPORTS`` but not in ``PROJECT_IMPORTS_LIST``.
   RDMO then offers it nowhere, and its own upload refuses such a document
   (#360, :mod:`MaRDMO.documents`).
+- ``MaRDMO.W005`` (:func:`check_provenance_attribute`): the attribute of the
+  provenance is missing.  MaRDMO then does not keep where the answers of an
+  imported document come from (#359, :mod:`MaRDMO.project.provenance`).
 
 Without a database (e.g. a check while an image is built) they say nothing.
 (``MaRDMO.W001``, the interview's scripts, is in :mod:`MaRDMO.middleware`.)
@@ -22,6 +25,7 @@ from django.core.checks import Warning as CheckWarning
 from django.db import DEFAULT_DB_ALIAS, DatabaseError, connections
 
 from .project.baseline import ATTRIBUTE
+from .project.provenance import ATTRIBUTE as PROVENANCE_ATTRIBUTE
 
 # The tables of MaRDMO 0.8.0 (its migration 0001_baseline)
 OLD_TABLES = ('mardmo_baseline_answer', 'mardmo_portal_item')
@@ -44,21 +48,32 @@ def check_old_tables(app_configs=None, **kwargs):
     )]
 
 
-def check_baseline_attribute(app_configs=None, **kwargs):
-    '''Warn when the attribute of the baseline is missing: the questionnaire of this version is not imported.'''
+def _missing(uri, message, check_id):
+    '''A warning *message* when the attribute *uri* is missing: the questionnaire of this version is not imported.'''
     from rdmo.domain.models import Attribute  # noqa: PLC0415 (the app registry is ready only when checks run)
     try:
-        present = Attribute.objects.filter(uri=ATTRIBUTE).exists()
+        present = Attribute.objects.filter(uri=uri).exists()
     except DatabaseError:
         return []
     if present:
         return []
     return [CheckWarning(
-        f'The attribute {ATTRIBUTE} is missing: MaRDMO does not record what it loads from the MaRDI Portal, so '
-        'the export cannot tell the rows the user added to a portal item from those MaRDMO loaded.',
+        f'The attribute {uri} is missing: {message}',
         hint='Import the questionnaire of this MaRDMO version (its attributes.xml or the whole catalog).',
-        id='MaRDMO.W003',
+        id=check_id,
     )]
+
+
+def check_baseline_attribute(app_configs=None, **kwargs):
+    '''Warn when the attribute of the baseline is missing.'''
+    return _missing(ATTRIBUTE, 'MaRDMO does not record what it loads from the MaRDI Portal, so the export cannot '
+                    'tell the rows the user added to a portal item from those MaRDMO loaded.', 'MaRDMO.W003')
+
+
+def check_provenance_attribute(app_configs=None, **kwargs):
+    '''Warn when the attribute of the provenance is missing.'''
+    return _missing(PROVENANCE_ATTRIBUTE, 'MaRDMO does not keep where the answers of an imported document come '
+                    'from, so reading the project back gives them without their provenance.', 'MaRDMO.W005')
 
 
 IMPORT_CLASS = 'MaRDMO.documents.DocumentImport'  # as in MaRDMO.documents, which the checks do not import

@@ -1,7 +1,7 @@
 '''Records MaRDMO keeps per page of a project, stored as answers of the project (#350, #359).
 
 The baseline of a portal item's page (:mod:`MaRDMO.project.baseline`, #241)
-is such a record; the provenance of imported answers (#359) is the next one.
+is such a record, the provenance of imported answers (:mod:`MaRDMO.project.provenance`, #359) another.
 A record is one answer of the project for an attribute that no question asks
 (:class:`PageRecords`): its text is the record (JSON, the store's business),
 its external ID names the page (``<key>:<section>:<page>``), and each page

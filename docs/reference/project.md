@@ -22,6 +22,10 @@ MaRDMO's reading and writing of a project's answers in RDMO's database.
 
 ::: MaRDMO.project.baseline
 
+## Provenance of Imported Answers
+
+::: MaRDMO.project.provenance
+
 ## Rules
 
 ::: MaRDMO.project.rules
