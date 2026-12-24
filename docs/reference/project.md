@@ -14,6 +14,14 @@ MaRDMO's reading and writing of a project's answers in RDMO's database.
 
 ::: MaRDMO.project.pages
 
+## Records per Page
+
+::: MaRDMO.project.records
+
+## Baseline of Portal Items
+
+::: MaRDMO.project.baseline
+
 ## Rules
 
 ::: MaRDMO.project.rules

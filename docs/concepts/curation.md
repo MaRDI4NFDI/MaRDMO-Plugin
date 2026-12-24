@@ -19,6 +19,11 @@ project, for the attribute `mardmo-baseline`, which no question asks
 | `text` | the baseline as JSON: the item's QID, the switch `curate` (off), and the answers, each as attribute, `set_prefix`, `set_index`, `collection_index`, text, option, external ID |
 | `collection_index` | one of its own per page (RDMO's import tells answers apart by their place) |
 
+The storage, one answer per page with the router's calls when a page is
+deleted or switched and when MaRDMO writes to it, is shared with other records
+of a page (`MaRDMO.project.records`, used by the provenance of imported
+answers, #359).
+
 MaRDMO 0.8.0 kept the baseline in two tables of its own (`mardmo_portal_item`,
 `mardmo_baseline_answer`).  They referred to RDMO's projects, so an RDMO
 without MaRDMO that shares the database (multisite) could not delete such a
