@@ -4,8 +4,9 @@ The preview (exchange/preview.py) lists the items per section with source,
 label and short description, their formulas, properties and symbols, and
 their relations with the items they point to; items of the MaRDI Portal
 and Wikidata without a name get their labels looked up (here: replaced).
-A tool's notes on its statements (MaRDMO-LLM, documents.offer) are shown
-at their items: found in the paper, not found, or inferred.
+The claims of the document's provenance (#359), or a tool's notes on its
+statements (deprecated, documents.offer), are shown at their items: found in
+the paper, not found, or inferred.
 '''
 import copy
 import json
@@ -18,7 +19,8 @@ from rdmo.questions.models import Catalog
 
 from MaRDMO import documents
 from MaRDMO.exchange import preview as preview_module
-from MaRDMO.exchange.preview import anchor, document_graph, document_preview
+from MaRDMO.exchange.preview import anchor, claim_notes, document_graph, document_preview
+from MaRDMO.exchange.provenance import PROVENANCE
 from tests.db.test_documents import page, reference, upload
 
 
@@ -188,7 +190,48 @@ def a_tool(request, pk):
                            notes=NOTES)
 
 
-urlpatterns = [path('tool/<int:pk>/', a_tool), path('', include('tests.urls'))]
+def a_tool_with_provenance(request, pk):
+    return documents.offer(request, Project.objects.get(pk=pk), json.loads(request.body), 'paper.pdf')
+
+
+urlpatterns = [path('tool/<int:pk>/', a_tool), path('tool-with-provenance/<int:pk>/', a_tool_with_provenance),
+               path('', include('tests.urls'))]
+
+
+def claims(notes):
+    '''*notes* as the claims of a provenance block (#359): the same statements, in the document.'''
+    found = []
+    for note in notes:
+        key, __, row = note['field'].partition(' #')
+        claim = {'item': note['item'], 'key': key, 'basis': note['basis']}
+        if row:
+            claim['row'] = int(row)
+        if note['basis'] == 'stated':
+            claim['evidence'] = {'page': note['page'], 'locator': note['locator'], 'quote': note['quote']}
+            claim['verified'] = note['verified']
+        else:
+            claim['reason'] = note['reason']
+        found.append(claim)
+    return found
+
+
+def with_provenance(document, notes, external=()):
+    return {**document, PROVENANCE: {'producer': {'name': 'a tool', 'version': '1'},
+                                     'claims': claims(notes) + list(external)}}
+
+
+def test_the_claims_of_the_provenance_are_the_notes(model_catalog):
+    external = [{'item': MODEL, 'key': 'id', 'basis': 'external'}]
+    document = with_provenance(reference('white_2006'), NOTES + ROW_NOTES, external)
+    assert claim_notes(document) == [{'locator': '', 'quote': '', 'reason': '', 'page': None, 'verified': None,
+                                      **note} for note in NOTES + ROW_NOTES]
+    # The claims, not notes given besides them
+    given = document_preview(document, model_catalog, notes=[NOTES[0]], lookup=False)
+    shown = document_preview(reference('white_2006'), model_catalog, notes=NOTES + ROW_NOTES, lookup=False)
+    assert ([entry.notes for part in given for entry in part.entries]
+            == [entry.notes for part in shown for entry in part.entries])
+    assert claim_notes(reference('white_2006')) == []
+    assert claim_notes({**document, PROVENANCE: {'claims': []}}) == []
 
 
 def test_notes_are_shown_at_their_items(model_catalog):
@@ -200,10 +243,18 @@ def test_notes_are_shown_at_their_items(model_catalog):
 
 
 @pytest.mark.urls(__name__)
-def test_a_tool_s_notes_are_in_the_summary(project, owner, client):
+@pytest.mark.parametrize('tool', ['tool', 'tool-with-provenance'])
+def test_a_tool_s_claims_are_in_the_summary(project, owner, client, tool):
     empty = owner(project('mardmo-model-catalog'))
-    text = page(client.post(f'/tool/{empty.pk}/', json.dumps(reference('white_2006')),
-                            content_type='application/json', follow=True))
+    document = reference('white_2006')
+    if tool == 'tool':
+        with pytest.warns(DeprecationWarning, match='provenance'):
+            response = client.post(f'/tool/{empty.pk}/', json.dumps(document), content_type='application/json',
+                                   follow=True)
+    else:
+        response = client.post(f'/tool-with-provenance/{empty.pk}/', json.dumps(with_provenance(document, NOTES)),
+                               content_type='application/json', follow=True)
+    text = page(response)
     assert 'mardmo-statement--not-found' in text and 'susceptibles leave at rate mu' in text
     assert "1 statement found in the paper's text" in text and 'Eq. (1)' in text
     assert 'mardmo-statement--inferred' in text and 'ordinary differential equations in time' in text

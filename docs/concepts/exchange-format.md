@@ -230,16 +230,19 @@ the lines `PROJECT_IMPORTS` and `PROJECT_IMPORTS_LIST` of the README
 
 A tool that makes documents inside RDMO (MaRDMO-LLM's import of a paper)
 hands its document to the same summary instead of an upload: its view
-returns `MaRDMO.documents.offer(request, project, document, name, hints, notes, source)`.
+returns `MaRDMO.documents.offer(request, project, document, name, hints, source=source)`.
 The document is checked as an uploaded one (permission, empty interview,
 catalog, `check_document`); the summary names it *name* and shows the
 tool's *hints*, and "Import" goes on as above. The answer of `offer` is a
-redirect to the import's page, which shows the summary. *notes* are the tool's
-notes on the statements of the items (dicts with `item`, `field`, `basis`
-`stated` or `inferred`, `page`, `locator`, `quote`, `reason`, `verified`):
-the summary marks statements not found in the paper's text and inferred
-ones at their items. They are provisional: the provenance in the document
-itself (#359) will replace them.
+redirect to the import's page, which shows the summary.
+
+The summary shows the claims of the document's [provenance](#provenance) at
+their items, an uploaded document's as a tool's: it marks statements not
+found in the source's text and inferred ones; claims of basis `external`
+are not shown. A tool's *notes* (the argument `notes` of `offer`, dicts with
+`item`, `field`, `basis`, `page`, `locator`, `quote`, `reason`, `verified`)
+are deprecated and work only in MaRDMO 0.9.0, for a document without
+provenance.
 
 Once a document is written into its project, MaRDMO sends the signal
 `MaRDMO.signals.document_imported` with the `project` and the `source`
