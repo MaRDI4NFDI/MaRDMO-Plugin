@@ -2,10 +2,11 @@
 
 docs/index.md includes these sections of the README (pymdownx.snippets), so
 the documentation is checked with them.  The versions come from the package
-metadata (pyproject.toml), which works without tomllib on Python 3.10.
+metadata (pyproject.toml).
 '''
 import importlib
 import re
+import tomllib
 from importlib.metadata import metadata, requires
 from pathlib import Path
 
@@ -113,11 +114,8 @@ ROOT = Path(__file__).parents[2]
 
 
 def questionnaire_series():
-    '''[tool.mardmo] questionnaire of pyproject.toml (a regular expression: no tomllib on Python 3.10).'''
-    match = re.search(r'^\[tool\.mardmo\][^\[]*?^questionnaire\s*=\s*"(\d+\.\d+)"',
-                      (ROOT / 'pyproject.toml').read_text(encoding='utf-8'), re.M | re.S)
-    assert match, '[tool.mardmo] questionnaire = "X.Y" is missing in pyproject.toml'
-    return match.group(1)
+    '''[tool.mardmo] questionnaire of pyproject.toml.'''
+    return tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))['tool']['mardmo']['questionnaire']
 
 
 def test_mardmo_knows_its_questionnaire_series():
