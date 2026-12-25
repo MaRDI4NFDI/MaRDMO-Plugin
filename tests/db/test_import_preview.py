@@ -21,7 +21,7 @@ from MaRDMO import documents
 from MaRDMO.exchange import preview as preview_module
 from MaRDMO.exchange.preview import anchor, claim_notes, document_graph, document_preview
 from MaRDMO.exchange.provenance import PROVENANCE
-from tests.db.test_documents import page, reference, upload
+from tests.db.test_documents import page, reference, step, upload
 
 
 @pytest.fixture
@@ -249,12 +249,12 @@ def test_a_tool_s_claims_are_in_the_summary(project, owner, client, tool):
     document = reference('white_2006')
     if tool == 'tool':
         with pytest.warns(DeprecationWarning, match='provenance'):
-            response = client.post(f'/tool/{empty.pk}/', json.dumps(document), content_type='application/json',
-                                   follow=True)
+            client.post(f'/tool/{empty.pk}/', json.dumps(document), content_type='application/json')
     else:
-        response = client.post(f'/tool-with-provenance/{empty.pk}/', json.dumps(with_provenance(document, NOTES)),
-                               content_type='application/json', follow=True)
-    text = page(response)
+        client.post(f'/tool-with-provenance/{empty.pk}/', json.dumps(with_provenance(document, NOTES)),
+                    content_type='application/json')
+    # the tool sends the user to the import's step, which shows the summary
+    text = page(client.get(step(empty)))
     assert 'mardmo-statement--not-found' in text and 'susceptibles leave at rate mu' in text
     assert "1 statement found in the paper's text" in text and 'Eq. (1)' in text
     assert 'mardmo-statement--inferred' in text and 'ordinary differential equations in time' in text
@@ -332,7 +332,7 @@ def test_notes_and_names_follow_the_page_s_language(model_catalog):
 
 def test_the_summary_names_its_sections_in_the_page_s_language(project, owner, client):
     empty = owner(project('mardmo-model-catalog'))
-    response = client.post(f'/projects/{empty.pk}/import/mardmo-document/',
+    response = client.post(step(empty),
                            {'step': 'upload', 'uploaded_file': _file(reference('white_2006'))},
                            HTTP_ACCEPT_LANGUAGE='de')
     rows = re.findall(r'<tr>\s*<td>([^<]+)</td>', page(response))

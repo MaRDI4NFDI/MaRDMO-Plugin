@@ -142,8 +142,9 @@ def _forget_request_path(sender, **kwargs):  # pylint: disable=unused-argument
         give_copies_their_ids(project.pk)
 
 
-# RDMO's import of a project file, into a new project or an existing one
-_IMPORT_VIEWS = {'project_create_import', 'project_update_import'}
+# RDMO's import of a project file, into a new project or an existing one: since RDMO 3 the
+# confirmation of the import's preview, posted to its API (#405)
+_IMPORT_VIEWS = {'v1-projects:project-create-import', 'v1-projects:project-update-import'}
 
 
 def _view_name():

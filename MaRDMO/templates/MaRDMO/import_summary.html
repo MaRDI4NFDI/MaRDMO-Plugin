@@ -1,26 +1,17 @@
-{% extends 'core/page.html' %}
 {% load i18n static %}
+{# MaRDMO's summary of the document, shown in RDMO's import step (DocumentImport, execute_script_tags) #}
+<link rel="stylesheet" href="{% static 'MaRDMO/css/mardmo.css' %}?v={{ mardmo_version }}">
+<link rel="stylesheet" href="{% static 'MaRDMO/css/result.css' %}?v={{ mardmo_version }}">
+{# SVG output: the graph renders its formulas with MathJax.tex2svgPromise (result_graph.js) #}
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'none' } };
+</script>
+{% include "MaRDMO/partials/_mathjax_safe_config.html" %}
+{% include "MaRDMO/partials/_mathjax_errors.html" %}
+<script type="text/javascript" id="MathJax-script" async src="{% static 'MaRDMO/js/mathjax/es5/tex-svg.js' %}"></script>
 
-{% block css %}
-    {{ block.super }}
-    <link rel="stylesheet" href="{% static 'MaRDMO/css/mardmo.css' %}?v={{ mardmo_version }}">
-    <link rel="stylesheet" href="{% static 'MaRDMO/css/result.css' %}?v={{ mardmo_version }}">
-{% endblock %}
+{% if file_name %}<p class="text-muted">{{ file_name }}</p>{% endif %}
 
-{% block js %}
-    {{ block.super }}
-    {# SVG output: the graph renders its formulas with MathJax.tex2svgPromise (result_graph.js) #}
-    <script>
-    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'none' } };
-    </script>
-    {% include "MaRDMO/partials/_mathjax_safe_config.html" %}
-    {% include "MaRDMO/partials/_mathjax_errors.html" %}
-    <script type="text/javascript" id="MathJax-script" async
-            src="{% static 'MaRDMO/js/mathjax/es5/tex-svg.js' %}"></script>
-{% endblock %}
-
-{% block page %}
-<h1>{% blocktrans %}Import from MaRDMO document (JSON){% endblocktrans %}</h1>
 
 {% for hint in hints %}
 <div class="alert alert-warning">{{ hint }}</div>
@@ -62,10 +53,10 @@
 {% endif %}
 
 {% if preview %}
-<h2>{% translate 'What the document holds' %}</h2>
+<h2 class="h4 mt-4">{% translate 'What the document holds' %}</h2>
 <div class="mardmo-document btn-group" role="group">
-    <button type="button" id="tab-list-btn" class="btn btn-default active" onclick="switchTab('list')">{% translate "List" %}</button>
-    <button type="button" id="tab-graph-btn" class="btn btn-default" onclick="switchTab('graph')">{% translate "Graph" %}</button>
+    <button type="button" id="tab-list-btn" class="btn btn-outline-secondary active" onclick="switchTab('list')">{% translate "List" %}</button>
+    <button type="button" id="tab-graph-btn" class="btn btn-outline-secondary" onclick="switchTab('graph')">{% translate "Graph" %}</button>
 </div>
 <div class="mardmo-document">
     <div id="view-list">
@@ -75,10 +66,9 @@
 </div>
 {% endif %}
 
-<form method="post" action="{{ action }}" novalidate>
+<form method="post" class="mt-4" novalidate>
     {% csrf_token %}
     <input type="hidden" name="step" value="import" />
-    <input type="submit" value="{% translate 'Import' %}" class="btn btn-primary" />
-    <input type="submit" name="cancel" value="{% translate 'Cancel' %}" class="btn" />
+    <button type="submit" class="btn btn-primary">{% translate 'Import' %}</button>
+    <button type="submit" name="cancel" value="cancel" class="btn btn-outline-secondary">{% translate 'Cancel' %}</button>
 </form>
-{% endblock %}

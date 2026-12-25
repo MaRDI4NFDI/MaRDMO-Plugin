@@ -380,7 +380,7 @@ query service after a few seconds, so the tests wait for them (`eventually`).
   fills in their pages from the local Wikibase, and exporting that project
   posts nothing either, so what the fill-in writes is what the export finds
   on the portal.  That project is then downloaded as a MaRDMO document and
-  imported into a new empty project through RDMO's menus ("Import values"):
+  imported into a new empty project through RDMO's "Export / Import" area:
   the copy's document is the one downloaded, the import asks the Wikibase
   nothing, and exporting the copy posts nothing (`json_round_trip` of
   `tests/db/test_documents.py`, which does the same for every documentation
