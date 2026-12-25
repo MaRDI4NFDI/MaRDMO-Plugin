@@ -21,7 +21,7 @@ from unittest import mock
 
 import pytest
 from rdmo.core.xml import get_ns_map, get_uri, read_xml_file
-from rdmo.projects.imports import RDMOXMLImport
+from rdmo.projects.imports import XMLImport
 
 from MaRDMO import main
 from MaRDMO.core.catalogs import catalog_of
@@ -41,7 +41,7 @@ DOCUMENTATIONS = sorted(path.stem for path in (DATA / 'projects').glob('*.xml'))
 def imported(project, name):
     '''The RDMO project export tests/data/projects/<name>.xml as a project of the test database.'''
     root = read_xml_file(DATA / 'projects' / f'{name}.xml')
-    importer = RDMOXMLImport('xml', 'xml', 'rdmo.projects.imports.RDMOXMLImport')
+    importer = XMLImport('xml', 'xml', 'rdmo.projects.imports.XMLImport')
     importer.ns_map = get_ns_map(root)
     documentation = project(get_uri(root.find('catalog'), importer.ns_map).rsplit('/', 1)[1])
     missing = set()

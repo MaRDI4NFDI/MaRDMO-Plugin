@@ -111,7 +111,7 @@ def interview_urls(project, sections):
     project's catalog has no URL.
     '''
     uris = {f'{BASE_URI}domain/{section}': section for section in sections}
-    base = reverse('project_interview', args=[project.pk])
+    base = reverse('project', args=[project.pk]) + 'questionnaire/'
     urls = {}
     for page in (Page.objects.filter(attribute__uri__in=list(uris), sections__catalogs=project.catalog)
                  .select_related('attribute').order_by('pk').distinct()):

@@ -9,10 +9,8 @@
   baseline is missing (the questionnaire of this MaRDMO version is not
   imported).  MaRDMO then does not record what it loads from the MaRDI
   Portal (#241, :mod:`MaRDMO.project.baseline`).
-- ``MaRDMO.W004`` (:func:`check_document_import`): the import of a MaRDMO
-  document is in ``PROJECT_IMPORTS`` but not in ``PROJECT_IMPORTS_LIST``.
-  RDMO then offers it nowhere, and its own upload refuses such a document
-  (#360, :mod:`MaRDMO.documents`).
+- ``MaRDMO.W004`` was the import of a MaRDMO document missing from
+  ``PROJECT_IMPORTS_LIST``, which RDMO 3 no longer has (#403).
 - ``MaRDMO.W005`` (:func:`check_provenance_attribute`): the attribute of the
   provenance is missing.  MaRDMO then does not keep where the answers of an
   imported document come from (#359, :mod:`MaRDMO.project.provenance`).
@@ -20,7 +18,6 @@
 Without a database (e.g. a check while an image is built) they say nothing.
 (``MaRDMO.W001``, the interview's scripts, is in :mod:`MaRDMO.middleware`.)
 '''
-from django.conf import settings
 from django.core.checks import Warning as CheckWarning
 from django.db import DEFAULT_DB_ALIAS, DatabaseError, connections
 
@@ -74,20 +71,3 @@ def check_provenance_attribute(app_configs=None, **kwargs):
     '''Warn when the attribute of the provenance is missing.'''
     return _missing(PROVENANCE_ATTRIBUTE, 'MaRDMO does not keep where the answers of an imported document come '
                     'from, so reading the project back gives them without their provenance.', 'MaRDMO.W005')
-
-
-IMPORT_CLASS = 'MaRDMO.documents.DocumentImport'  # as in MaRDMO.documents, which the checks do not import
-
-
-def check_document_import(app_configs=None, **kwargs):
-    '''Warn when the import of a MaRDMO document is registered but RDMO does not list it.'''
-    keys = [key for key, _label, path in getattr(settings, 'PROJECT_IMPORTS', []) if path == IMPORT_CLASS]
-    unlisted = [key for key in keys if key not in getattr(settings, 'PROJECT_IMPORTS_LIST', [])]
-    if not unlisted:
-        return []
-    return [CheckWarning(
-        f'The import of a MaRDMO document ({IMPORT_CLASS}) is in PROJECT_IMPORTS but not in PROJECT_IMPORTS_LIST: '
-        'RDMO offers it nowhere, and its upload of a file refuses MaRDMO documents.',
-        hint=f'Add PROJECT_IMPORTS_LIST += {unlisted!r} to the settings (README).',
-        id='MaRDMO.W004',
-    )]

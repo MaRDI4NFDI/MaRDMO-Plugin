@@ -364,7 +364,7 @@ def test_a_tool_s_document_is_refused_where_an_upload_is(project, owner, client,
     assert 'has answers already' in page(offered(client, answered, reference('white_2006')))
     search = owner(project('mardmo-search-catalog'))
     assert 'documentation catalog' in page(offered(client, search, reference('white_2006')))
-    settings.PROJECT_IMPORTS_LIST = []
+    settings.PROJECT_IMPORTS = {}
     assert 'not enabled on this instance' in page(offered(client, owner(project('mardmo-model-catalog')),
                                                           reference('white_2006')))
 

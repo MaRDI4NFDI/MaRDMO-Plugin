@@ -4,7 +4,11 @@
 it (see :mod:`MaRDMO.core.searches`).  Up to 0.6, every key had a class of its
 own (``MaRDMO.model.providers.MathematicalModel`` and so on); settings that
 still list those must be replaced by :data:`MaRDMO.optionsets.OPTIONSET_PROVIDERS`.
+
+RDMO 3 takes a plugin's label from its class; one class serves every key
+here, so each provider sets the label of its search when it is created.
 '''
+from django.utils.translation import gettext_lazy as _
 from rdmo.options.providers import Provider
 
 from .core.config import get_items
@@ -21,9 +25,10 @@ class MaRDMOProvider(Provider):
 
     search = True
 
-    def __init__(self, key, label, class_name):
-        super().__init__(key, label, class_name)
+    def __init__(self, key, plugin_type, request=None):
+        super().__init__(key, plugin_type, request)
         self.config = PROVIDERS[key]
+        self.label = _(self.config.label)
         self.refresh = self.config.refresh
 
     def get_options(self, project, search=None, user=None, site=None):

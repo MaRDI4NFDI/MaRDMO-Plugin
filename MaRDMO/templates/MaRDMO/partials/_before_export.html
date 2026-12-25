@@ -121,7 +121,7 @@
                                 <button type="submit" class="btn btn-primary btn-sm">{% translate "Apply" %}</button>
                             </form>
                             {% endif %}
-                            <a href="{% if row.locations %}{{ row.locations.0.url }}{% else %}{% url 'project_interview' project.pk %}{% endif %}" target="_blank" rel="noopener"
+                            <a href="{% if row.locations %}{{ row.locations.0.url }}{% else %}{% url 'project' project.pk %}questionnaire/{% endif %}" target="_blank" rel="noopener"
                                class="btn btn-default btn-sm mardmo-button-link mardmo-decision__then mardmo-decision__then--redefine">{% translate "To interview" %}</a>
                         </div>
                     </fieldset>
@@ -130,7 +130,7 @@
                         {% blocktranslate trimmed with qid=row.duplicate.qid identifier=row.identifier %}
                         The MaRDI Portal has this {{ identifier }} as {{ qid }}: it is this publication. If the {{ identifier }} is wrong, correct it on the publication's page.
                         {% endblocktranslate %}
-                        <a href="{% if row.locations %}{{ row.locations.0.url }}{% else %}{% url 'project_interview' project.pk %}{% endif %}" target="_blank" rel="noopener">{% translate "To interview" %}</a>
+                        <a href="{% if row.locations %}{{ row.locations.0.url }}{% else %}{% url 'project' project.pk %}questionnaire/{% endif %}" target="_blank" rel="noopener">{% translate "To interview" %}</a>
                     </p>
                     {% endif %}
                     {% endwith %}
