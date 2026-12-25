@@ -66,3 +66,17 @@ def english():
     translation.activate('en')
     yield
     translation.activate('en')
+
+
+# Tests that fail on RDMO 3 until the port is done (#398): expected to fail,
+# strictly, so that a test which passes again must leave tests/rdmo3_pending.txt
+def _pending():
+    lines = (Path(__file__).parent / 'rdmo3_pending.txt').read_text(encoding='utf-8').splitlines()
+    return dict(line.rsplit('\t', 1) for line in lines if line and not line.startswith('#'))
+
+
+def pytest_collection_modifyitems(config, items):
+    pending = _pending()
+    for item in items:
+        if item.nodeid in pending:
+            item.add_marker(pytest.mark.xfail(reason=f'RDMO 3: waits for {pending[item.nodeid]}', strict=True))

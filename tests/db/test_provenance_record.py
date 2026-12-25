@@ -16,12 +16,12 @@ import pytest
 from rdmo.core.xml import get_ns_map
 from rdmo.domain.models import Attribute
 from rdmo.options.models import Option
-from rdmo.projects.imports import RDMOXMLImport
+from rdmo.projects.imports import XMLImport
 from rdmo.projects.models import Snapshot, Value
 from rdmo.projects.renderers import XMLRenderer
-from rdmo.projects.serializers.export import ProjectSerializer
+from rdmo.projects.serializers.exports import ProjectSerializer
 from rdmo.projects.signals import value_updated
-from rdmo.projects.utils import copy_project
+from rdmo.projects.imports.copy import copy_project
 
 from MaRDMO import services
 from MaRDMO.core.constants import BASE_URI
@@ -190,7 +190,7 @@ def test_snapshots_and_copies_carry_the_record(project):
 def test_rdmos_export_and_import_of_the_project_carry_the_record(project):
     documentation, renamed = written(project)
     root = ET.fromstring(XMLRenderer().render(ProjectSerializer(documentation).data))
-    importer = RDMOXMLImport('xml', 'xml', 'rdmo.projects.imports.RDMOXMLImport')
+    importer = XMLImport('xml', 'xml', 'rdmo.projects.imports.XMLImport')
     importer.ns_map = get_ns_map(root)
     imported = project('mardmo-model-catalog')
     for node in root.find('values').findall('value'):

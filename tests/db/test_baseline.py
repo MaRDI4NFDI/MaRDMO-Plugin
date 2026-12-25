@@ -16,7 +16,7 @@ import pytest
 from django.db import connection
 from rdmo.domain.models import Attribute
 from rdmo.projects.models import Snapshot, Value
-from rdmo.projects.utils import copy_project
+from rdmo.projects.imports.copy import copy_project
 
 from MaRDMO.core.constants import BASE_URI
 from MaRDMO.project.baseline import ATTRIBUTE, Baseline, baseline_of, loaded_rows, page_answers
@@ -255,20 +255,6 @@ def test_the_check_warns_without_the_attribute(db):
     Attribute.objects.filter(uri=ATTRIBUTE).delete()
     [warning] = check_baseline_attribute()
     assert warning.id == 'MaRDMO.W003' and ATTRIBUTE in warning.msg
-
-
-def test_the_check_warns_when_the_import_is_not_listed(settings):
-    from MaRDMO.checks import check_document_import
-    entry = ('mardmo-document', 'MaRDMO document (JSON)', 'MaRDMO.documents.DocumentImport')
-    settings.PROJECT_IMPORTS = [entry]
-    settings.PROJECT_IMPORTS_LIST = ['mardmo-document']
-    assert check_document_import() == []
-    settings.PROJECT_IMPORTS_LIST = []
-    [warning] = check_document_import()
-    assert warning.id == 'MaRDMO.W004' and "['mardmo-document']" in warning.hint
-    # Without the import nothing is missing
-    settings.PROJECT_IMPORTS = []
-    assert check_document_import() == []
 
 
 def test_the_check_warns_while_the_tables_of_0_8_0_are_there(db):

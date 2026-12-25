@@ -22,13 +22,13 @@ def section(name):
 
 
 def minimum(specifier):
-    match = re.fullmatch(r'>=\s*([\d.]+)', specifier.strip())
+    match = re.fullmatch(r'>=\s*([\d.]+(?:rc\d+)?)', specifier.strip())
     assert match, f'expected a minimum version (>=x.y), got {specifier!r}'
     return match.group(1)
 
 
 def bounds(specifier):
-    '''(minimum, upper bound or None) of a specifier such as ``>=2.5.1,<3`` (in any order).'''
+    '''(minimum, upper bound or None) of a specifier such as ``>=3.0.0rc1,<4`` (in any order).'''
     parts = [part.strip() for part in specifier.split(',')]
     upper = [part[1:].strip() for part in parts if part.startswith('<')]
     [low] = [part for part in parts if part.startswith('>=')]
@@ -52,8 +52,8 @@ def test_rdmo_version():
 
 
 def classes(text):
-    '''(key, dotted path) of the entries of PROJECT_EXPORTS and OPTIONSET_PROVIDERS.'''
-    return re.findall(r"\('([\w-]+)',\s*_\('[^']*'\),\s*'(MaRDMO\.[\w.]+)'\)", text)
+    '''(key, dotted path) of the entries of PROJECT_EXPORTS and PROJECT_IMPORTS (dictionaries since RDMO 3).'''
+    return re.findall(r"'([\w-]+)':\s*'(MaRDMO\.[\w.]+)'", text)
 
 
 @pytest.mark.parametrize('key, path', classes(section('install')), ids=lambda value: value)
@@ -67,16 +67,16 @@ def test_the_export_providers_are_listed():
 
 
 def test_the_import_is_listed():
-    '''RDMO offers the import of a MaRDMO document only when it is in PROJECT_IMPORTS_LIST (MaRDMO.W004).'''
+    '''The import of a MaRDMO document is in PROJECT_IMPORTS (RDMO 3 has no PROJECT_IMPORTS_LIST).'''
     install = section('install')
-    assert "'MaRDMO.documents.DocumentImport'" in install
-    assert "PROJECT_IMPORTS_LIST += ['mardmo-document']" in install
+    assert "PROJECT_IMPORTS.update({\n    'mardmo-document': 'MaRDMO.documents.DocumentImport'," in install
+    assert 'PROJECT_IMPORTS_LIST' not in install
 
 
 def test_option_set_providers_come_from_mardmo():
     install = section('install')
     assert 'from MaRDMO.optionsets import OPTIONSET_PROVIDERS as MARDMO_OPTIONSET_PROVIDERS' in install
-    assert 'OPTIONSET_PROVIDERS += MARDMO_OPTIONSET_PROVIDERS' in install
+    assert 'OPTIONSET_PROVIDERS.update(MARDMO_OPTIONSET_PROVIDERS)' in install
 
 
 def test_the_middleware_of_the_interview_is_named():

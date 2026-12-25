@@ -12,7 +12,7 @@ import logging
 import random
 import time
 
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from email.utils import parsedate_to_datetime
 
 import requests
@@ -329,7 +329,7 @@ def retry_after_seconds(response, default=5, maximum=60):
         seconds = int(value)
     else:
         try:
-            seconds = (parsedate_to_datetime(value) - datetime.now(timezone.utc)).total_seconds()
+            seconds = (parsedate_to_datetime(value) - datetime.now(UTC)).total_seconds()
         except (TypeError, ValueError):
             seconds = default
     return min(max(seconds, 1), maximum)

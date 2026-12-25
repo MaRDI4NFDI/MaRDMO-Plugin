@@ -27,7 +27,7 @@ from django.contrib.sites.models import Site
 from rdmo.core.exports import prettify_xml
 from rdmo.projects.models import Project
 from rdmo.projects.renderers import XMLRenderer
-from rdmo.projects.serializers.export import ProjectSerializer
+from rdmo.projects.serializers.exports import ProjectSerializer
 from rdmo.questions.models import Catalog as RDMOCatalog
 
 from MaRDMO import main

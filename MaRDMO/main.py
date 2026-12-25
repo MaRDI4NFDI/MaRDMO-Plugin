@@ -243,6 +243,9 @@ class MaRDMOExportProvider(BaseMaRDMOExportProvider):
         request: The Django HttpRequest associated with the provider.
     '''
 
+    label = _('Export to MaRDI Portal')
+    description = _('Export the documentation of the project to the MaRDI Portal, after a preview.')
+
     request: HttpRequest
 
     class ExportForm(forms.Form):
@@ -379,6 +382,9 @@ class MaRDMOQueryProvider(Export):
     Attributes:
         request: The Django HttpRequest associated with the provider.
     '''
+
+    label = _('Query MaRDI Portal')
+    description = _('Search the MaRDI Portal for the items the project asks for.')
 
     request: HttpRequest
 

@@ -225,7 +225,7 @@ A project with answers is refused (a value without text, option or file, as
 RDMO makes when a page is opened, does not count, and is removed). Creating
 a project from a document (the import of the project list) and RDMO's upload
 of a file say how to import it instead. The instance enables the import with
-the lines `PROJECT_IMPORTS` and `PROJECT_IMPORTS_LIST` of the README
+its entry in `PROJECT_IMPORTS` of the README
 ([Configuration](../configuration.md#import-of-mardmo-documents)).
 
 A tool that makes documents inside RDMO (MaRDMO-LLM's import of a paper)

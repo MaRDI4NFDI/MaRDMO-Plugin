@@ -33,7 +33,7 @@ The workflow then runs these jobs, each only if the ones before passed:
 | Tag and version | the tag must be `v` plus the package version; the README names the series of the version (`MaRDMO 0.8.x works with MaRDMO-Questionnaire 2.5.x`) |
 | Questionnaire releases of the series | the published questionnaire releases of the series in `[tool.mardmo]`; none: the release stops |
 | Tests | every supported Python and RDMO version, against the latest release of the series, and the documentation |
-| Questionnaire vX.Y.Z | one combination (Python 3.14, RDMO 2.5.2, SQLite) against each release of the series |
+| Questionnaire vX.Y.Z | one combination (Python 3.14, RDMO 3.0.0rc1, SQLite) against each release of the series |
 | Upload to PyPI | builds the package and uploads it (Trusted Publishing, environment `pypi`) |
 | Publish the release | publishes the draft; without a draft it creates a release with generated notes |
 
@@ -56,7 +56,7 @@ branch, as every push does.
 
 | Event | Tests | Documentation |
 |---|---|---|
-| Push to any branch | one combination (Python 3.14, RDMO 2.5.2) | built |
+| Push to any branch | one combination (Python 3.14, RDMO 3.0.0rc1) | built |
 | Pull request to `main` or the integration branch | every combination, also on PostgreSQL and MariaDB | built |
 | Merge into `main` | one combination; besides, one combination against each questionnaire release of the series (`series.yml`) | built and published |
 | Release (tag push) | every combination, against the latest questionnaire release of the series; one combination against each of its other releases | built |

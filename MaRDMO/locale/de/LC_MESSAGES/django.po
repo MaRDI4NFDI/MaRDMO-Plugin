@@ -16,7 +16,7 @@ msgstr "Algorithmus"
 msgid "Algorithmic Task"
 msgstr "Algorithmische Aufgabe"
 
-#: MaRDMO/algorithm/checks.py:43 MaRDMO/algorithm/checks.py:94 MaRDMO/algorithm/checks.py:101 MaRDMO/algorithm/checks.py:102 MaRDMO/algorithm/checks.py:107 MaRDMO/algorithm/checks.py:112 MaRDMO/core/constants.py:50 MaRDMO/exchange/preview.py:89 MaRDMO/export/success.py:28 MaRDMO/workflow/checks.py:216 MaRDMO/workflow/checks.py:234 MaRDMO/workflow/checks.py:242 MaRDMO/workflow/checks.py:243 MaRDMO/workflow/checks.py:246 MaRDMO/workflow/constants.py:24 MaRDMO/templates/MaRDMO/preview_algorithm.html:19 MaRDMO/templates/MaRDMO/preview_algorithm.html:54 MaRDMO/templates/MaRDMO/preview_algorithm.html:72 MaRDMO/templates/MaRDMO/preview_workflow.html:109 MaRDMO/templates/MaRDMO/preview_workflow.html:117 MaRDMO/templates/MaRDMO/preview_workflow.html:135
+#: MaRDMO/algorithm/checks.py:43 MaRDMO/algorithm/checks.py:94 MaRDMO/algorithm/checks.py:101 MaRDMO/algorithm/checks.py:102 MaRDMO/algorithm/checks.py:107 MaRDMO/algorithm/checks.py:112 MaRDMO/core/constants.py:50 MaRDMO/exchange/preview.py:92 MaRDMO/export/success.py:28 MaRDMO/workflow/checks.py:216 MaRDMO/workflow/checks.py:234 MaRDMO/workflow/checks.py:242 MaRDMO/workflow/checks.py:243 MaRDMO/workflow/checks.py:246 MaRDMO/workflow/constants.py:24 MaRDMO/templates/MaRDMO/preview_algorithm.html:19 MaRDMO/templates/MaRDMO/preview_algorithm.html:54 MaRDMO/templates/MaRDMO/preview_algorithm.html:72 MaRDMO/templates/MaRDMO/preview_workflow.html:109 MaRDMO/templates/MaRDMO/preview_workflow.html:117 MaRDMO/templates/MaRDMO/preview_workflow.html:135
 msgid "Software"
 msgstr "Software"
 
@@ -274,223 +274,231 @@ msgstr "Quantität [-sart]"
 msgid "Academic Discipline"
 msgstr "Akademische Disziplin"
 
-#: MaRDMO/documents.py:58 MaRDMO/documents.py:267
+#: MaRDMO/documents.py:61 MaRDMO/documents.py:92 MaRDMO/documents.py:279 MaRDMO/documents.py:319
 msgid "MaRDMO document (JSON)"
 msgstr "MaRDMO-Dokument (JSON)"
 
-#: MaRDMO/documents.py:66
+#: MaRDMO/documents.py:69
 msgid "A MaRDMO document is imported into an existing project whose interview is still empty: create a project of the document's catalog, open it and choose \"Import values\" → \"MaRDMO document (JSON)\"."
 msgstr "Ein MaRDMO-Dokument wird in ein bestehendes Projekt importiert, dessen Interview noch leer ist: Legen Sie ein Projekt mit dem Katalog des Dokuments an, öffnen Sie es und wählen Sie „Werte importieren“ → „MaRDMO-Dokument (JSON)“."
 
-#: MaRDMO/documents.py:77
+#: MaRDMO/documents.py:80
 msgid "Import error"
 msgstr "Importfehler"
 
-#: MaRDMO/documents.py:91
+#: MaRDMO/documents.py:93
+msgid "Export the documentation of the project as a MaRDMO document, which can be imported into another project."
+msgstr "Die Dokumentation des Projekts als MaRDMO-Dokument exportieren, das in ein anderes Projekt importiert werden kann."
+
+#: MaRDMO/documents.py:98
 msgid "Only a project of a MaRDMO documentation catalog (model, model basics, algorithm or workflow) can be exported as a MaRDMO document."
 msgstr "Nur ein Projekt eines MaRDMO-Dokumentationskatalogs (Modell, Modell Basis, Algorithmus oder Workflow) kann als MaRDMO-Dokument exportiert werden."
 
-#: MaRDMO/documents.py:93 MaRDMO/main.py:288 MaRDMO/main.py:409
+#: MaRDMO/documents.py:100 MaRDMO/main.py:291 MaRDMO/main.py:415
 msgid "Catalog Error"
 msgstr "Katalogfehler"
 
-#: MaRDMO/documents.py:157
+#: MaRDMO/documents.py:162
 msgid "A MaRDMO document can only be imported into a project of a MaRDMO documentation catalog (model, model basics, algorithm or workflow)."
 msgstr "Ein MaRDMO-Dokument kann nur in ein Projekt eines MaRDMO-Dokumentationskatalogs (Modell, Modell Basis, Algorithmus oder Workflow) importiert werden."
 
-#: MaRDMO/documents.py:160
+#: MaRDMO/documents.py:165
 msgid "This project has answers already. A MaRDMO document is imported only into a project whose interview is still empty."
 msgstr "Dieses Projekt hat bereits Antworten. Ein MaRDMO-Dokument wird nur in ein Projekt importiert, dessen Interview noch leer ist."
 
-#: MaRDMO/documents.py:247
-msgid "The import of MaRDMO documents is not enabled on this instance (PROJECT_IMPORTS, PROJECT_IMPORTS_LIST)."
-msgstr "Der Import von MaRDMO-Dokumenten ist auf dieser Instanz nicht eingerichtet (PROJECT_IMPORTS, PROJECT_IMPORTS_LIST)."
+#: MaRDMO/documents.py:259
+msgid "The import of MaRDMO documents is not enabled on this instance (PROJECT_IMPORTS)."
+msgstr "Der Import von MaRDMO-Dokumenten ist auf dieser Instanz nicht eingerichtet (PROJECT_IMPORTS)."
 
-#: MaRDMO/documents.py:253 MaRDMO/documents.py:285
+#: MaRDMO/documents.py:265 MaRDMO/documents.py:297
 #, python-format
 msgid "The file is no MaRDMO document (its \"format\" is not %(format)s)."
 msgstr "Die Datei ist kein MaRDMO-Dokument (ihr „format“ ist nicht %(format)s)."
 
-#: MaRDMO/documents.py:257 MaRDMO/documents.py:289
+#: MaRDMO/documents.py:269 MaRDMO/documents.py:301
 msgid "The document cannot be imported into this project:"
 msgstr "Das Dokument kann nicht in dieses Projekt importiert werden:"
 
-#: MaRDMO/documents.py:279
+#: MaRDMO/documents.py:291
 #, python-format
 msgid "The file is larger than %(limit)d MB."
 msgstr "Die Datei ist größer als %(limit)d MB."
 
-#: MaRDMO/documents.py:283
+#: MaRDMO/documents.py:295
 msgid "The file is no JSON document."
 msgstr "Die Datei ist kein JSON-Dokument."
 
-#: MaRDMO/documents.py:361 MaRDMO/documents.py:367
+#: MaRDMO/documents.py:320
+msgid "Import a MaRDMO document into the project, whose questionnaire must be empty."
+msgstr "Ein MaRDMO-Dokument in das Projekt importieren, dessen Fragebogen leer sein muss."
+
+#: MaRDMO/documents.py:376 MaRDMO/documents.py:382
 msgid "The uploaded document could not be found any more. Please upload it again."
 msgstr "Das hochgeladene Dokument wurde nicht mehr gefunden. Bitte laden Sie es erneut hoch."
 
-#: MaRDMO/documents.py:410
+#: MaRDMO/documents.py:425
 msgid "the project has answers already"
 msgstr "das Projekt hat bereits Antworten"
 
-#: MaRDMO/documents.py:418
+#: MaRDMO/documents.py:433
 #, python-format
 msgid "Nothing was imported: %(problems)s"
 msgstr "Es wurde nichts importiert: %(problems)s"
 
-#: MaRDMO/documents.py:422
+#: MaRDMO/documents.py:437
 #, python-format
 msgid "The import stopped: %(error)s. What was written so far stays in the project."
 msgstr "Der Import wurde abgebrochen: %(error)s. Was bis dahin geschrieben wurde, bleibt im Projekt."
 
-#: MaRDMO/exchange/preview.py:85
+#: MaRDMO/exchange/preview.py:88
 msgid "Name"
 msgstr "Name"
 
-#: MaRDMO/exchange/preview.py:85 MaRDMO/templates/MaRDMO/partials/_document_preview.html:69 MaRDMO/templates/MaRDMO/partials/_in_defining_formula.html:19
+#: MaRDMO/exchange/preview.py:88 MaRDMO/templates/MaRDMO/partials/_document_preview.html:69 MaRDMO/templates/MaRDMO/partials/_in_defining_formula.html:19
 msgid "Description"
 msgstr "Beschreibung"
 
-#: MaRDMO/exchange/preview.py:85 MaRDMO/templates/MaRDMO/partials/_alias.html:3
+#: MaRDMO/exchange/preview.py:88 MaRDMO/templates/MaRDMO/partials/_alias.html:3
 msgid "Alias"
 msgstr "Alias"
 
-#: MaRDMO/exchange/preview.py:86
+#: MaRDMO/exchange/preview.py:89
 msgid "Detailed description"
 msgstr "Detaillierte Beschreibung"
 
-#: MaRDMO/exchange/preview.py:86 MaRDMO/export/checks.py:623 MaRDMO/templates/MaRDMO/partials/_doc_entries.html:5 MaRDMO/templates/MaRDMO/preview_model_basics.html:79
+#: MaRDMO/exchange/preview.py:89 MaRDMO/export/checks.py:623 MaRDMO/templates/MaRDMO/partials/_doc_entries.html:5 MaRDMO/templates/MaRDMO/preview_model_basics.html:79
 msgid "Reference"
 msgstr "Referenz"
 
-#: MaRDMO/exchange/preview.py:86 MaRDMO/templates/MaRDMO/partials/_document_preview.html:62
+#: MaRDMO/exchange/preview.py:89 MaRDMO/templates/MaRDMO/partials/_document_preview.html:62
 msgid "Defining formula"
 msgstr "Definierende Formel"
 
-#: MaRDMO/exchange/preview.py:87 MaRDMO/export/success.py:143 MaRDMO/templates/MaRDMO/partials/_document_preview.html:103 MaRDMO/templates/MaRDMO/partials/_properties.html:2
+#: MaRDMO/exchange/preview.py:90 MaRDMO/export/success.py:143 MaRDMO/templates/MaRDMO/partials/_document_preview.html:103 MaRDMO/templates/MaRDMO/partials/_properties.html:2
 msgid "Properties"
 msgstr "Eigenschaften"
 
-#: MaRDMO/exchange/preview.py:87
+#: MaRDMO/exchange/preview.py:90
 msgid "Quantity or quantity kind"
 msgstr "Quantität oder Quantitätsart"
 
-#: MaRDMO/exchange/preview.py:88
+#: MaRDMO/exchange/preview.py:91
 msgid "Research problems"
 msgstr "Forschungsprobleme"
 
-#: MaRDMO/exchange/preview.py:88
+#: MaRDMO/exchange/preview.py:91
 msgid "Computational tasks"
 msgstr "Berechnungsaufgaben"
 
-#: MaRDMO/exchange/preview.py:89
+#: MaRDMO/exchange/preview.py:92
 msgid "Academic disciplines"
 msgstr "Akademische Disziplinen"
 
-#: MaRDMO/exchange/preview.py:89
+#: MaRDMO/exchange/preview.py:92
 msgid "Algorithmic tasks"
 msgstr "Algorithmische Aufgaben"
 
-#: MaRDMO/exchange/preview.py:90 MaRDMO/templates/MaRDMO/preview_algorithm.html:43 MaRDMO/templates/MaRDMO/preview_algorithm.html:75 MaRDMO/templates/MaRDMO/preview_algorithm.html:83
+#: MaRDMO/exchange/preview.py:93 MaRDMO/templates/MaRDMO/preview_algorithm.html:43 MaRDMO/templates/MaRDMO/preview_algorithm.html:75 MaRDMO/templates/MaRDMO/preview_algorithm.html:83
 msgid "Benchmarks"
 msgstr "Benchmarks"
 
-#: MaRDMO/exchange/preview.py:90
+#: MaRDMO/exchange/preview.py:93
 msgid "Input data sets"
 msgstr "Eingabe-Datensätze"
 
-#: MaRDMO/exchange/preview.py:90
+#: MaRDMO/exchange/preview.py:93
 msgid "Output data sets"
 msgstr "Ausgabe-Datensätze"
 
-#: MaRDMO/exchange/preview.py:91
+#: MaRDMO/exchange/preview.py:94
 msgid "Process steps"
 msgstr "Prozessschritte"
 
-#: MaRDMO/exchange/preview.py:91
+#: MaRDMO/exchange/preview.py:94
 msgid "Dependencies"
 msgstr "Abhängigkeiten"
 
-#: MaRDMO/exchange/preview.py:92
+#: MaRDMO/exchange/preview.py:95
 msgid "Programming languages"
 msgstr "Programmiersprachen"
 
-#: MaRDMO/exchange/preview.py:92
+#: MaRDMO/exchange/preview.py:95
 msgid "Research objective"
 msgstr "Forschungsziel"
 
-#: MaRDMO/exchange/preview.py:93
+#: MaRDMO/exchange/preview.py:96
 msgid "File format"
 msgstr "Dateiformat"
 
-#: MaRDMO/exchange/preview.py:93
+#: MaRDMO/exchange/preview.py:96
 msgid "Compute nodes"
 msgstr "Rechenknoten"
 
-#: MaRDMO/exchange/preview.py:93
+#: MaRDMO/exchange/preview.py:96
 msgid "Entry type"
 msgstr "Eintragstyp"
 
-#: MaRDMO/exchange/preview.py:94
+#: MaRDMO/exchange/preview.py:97
 msgid "Title"
 msgstr "Titel"
 
-#: MaRDMO/exchange/preview.py:94
+#: MaRDMO/exchange/preview.py:97
 msgid "Date"
 msgstr "Datum"
 
-#: MaRDMO/exchange/preview.py:94
+#: MaRDMO/exchange/preview.py:97
 msgid "Volume"
 msgstr "Band"
 
-#: MaRDMO/exchange/preview.py:94
+#: MaRDMO/exchange/preview.py:97
 msgid "Issue"
 msgstr "Heft"
 
-#: MaRDMO/exchange/preview.py:94
+#: MaRDMO/exchange/preview.py:97
 msgid "Pages"
 msgstr "Seiten"
 
-#: MaRDMO/exchange/preview.py:95
+#: MaRDMO/exchange/preview.py:98
 msgid "Authors"
 msgstr "Autorinnen und Autoren"
 
-#: MaRDMO/exchange/preview.py:95 MaRDMO/export/success.py:31 MaRDMO/templates/MaRDMO/partials/_publication.html:33
+#: MaRDMO/exchange/preview.py:98 MaRDMO/export/success.py:31 MaRDMO/templates/MaRDMO/partials/_publication.html:33
 msgid "Journal"
 msgstr "Zeitschrift"
 
-#: MaRDMO/exchange/preview.py:95 MaRDMO/templates/MaRDMO/partials/_publication.html:38
+#: MaRDMO/exchange/preview.py:98 MaRDMO/templates/MaRDMO/partials/_publication.html:38
 msgid "Language"
 msgstr "Sprache"
 
-#: MaRDMO/exchange/preview.py:96 MaRDMO/exchange/preview.py:454 MaRDMO/templates/MaRDMO/partials/_document_preview.html:69 MaRDMO/templates/MaRDMO/partials/_in_defining_formula.html:14
+#: MaRDMO/exchange/preview.py:99 MaRDMO/exchange/preview.py:457 MaRDMO/templates/MaRDMO/partials/_document_preview.html:69 MaRDMO/templates/MaRDMO/partials/_in_defining_formula.html:14
 msgid "Symbol"
 msgstr "Symbol"
 
-#: MaRDMO/exchange/preview.py:96 MaRDMO/exchange/preview.py:96 MaRDMO/templates/MaRDMO/preview_model.html:28 MaRDMO/templates/MaRDMO/preview_model.html:64 MaRDMO/templates/MaRDMO/preview_model.html:78 MaRDMO/templates/MaRDMO/preview_model.html:106 MaRDMO/templates/MaRDMO/preview_model_basics.html:22 MaRDMO/templates/MaRDMO/preview_model_basics.html:52 MaRDMO/templates/MaRDMO/preview_model_basics.html:63 MaRDMO/templates/MaRDMO/preview_model_basics.html:89
+#: MaRDMO/exchange/preview.py:99 MaRDMO/exchange/preview.py:99 MaRDMO/templates/MaRDMO/preview_model.html:28 MaRDMO/templates/MaRDMO/preview_model.html:64 MaRDMO/templates/MaRDMO/preview_model.html:78 MaRDMO/templates/MaRDMO/preview_model.html:106 MaRDMO/templates/MaRDMO/preview_model_basics.html:22 MaRDMO/templates/MaRDMO/preview_model_basics.html:52 MaRDMO/templates/MaRDMO/preview_model_basics.html:63 MaRDMO/templates/MaRDMO/preview_model_basics.html:89
 msgid "Formulas"
 msgstr "Formeln"
 
-#: MaRDMO/exchange/preview.py:97 MaRDMO/templates/MaRDMO/preview_model.html:253
+#: MaRDMO/exchange/preview.py:100 MaRDMO/templates/MaRDMO/preview_model.html:253
 msgid "Quantities"
 msgstr "Quantitäten"
 
-#: MaRDMO/exchange/preview.py:97
+#: MaRDMO/exchange/preview.py:100
 msgid "Quantity kinds"
 msgstr "Quantitätsarten"
 
-#: MaRDMO/exchange/preview.py:98
+#: MaRDMO/exchange/preview.py:101
 msgid "Related models"
 msgstr "Verwandte Modelle"
 
-#: MaRDMO/exchange/preview.py:98
+#: MaRDMO/exchange/preview.py:101
 msgid "Related formulas"
 msgstr "Verwandte Formeln"
 
-#: MaRDMO/exchange/preview.py:99
+#: MaRDMO/exchange/preview.py:102
 msgid "Related quantities"
 msgstr "Verwandte Quantitäten"
 
-#: MaRDMO/exchange/preview.py:99
+#: MaRDMO/exchange/preview.py:102
 msgid "Related items"
 msgstr "Verwandte Items"
 
@@ -975,63 +983,71 @@ msgstr "Seit der Vorschau hat sich etwas geändert. Öffnen Sie die Vorschau ern
 msgid "The MaRDI Portal is not reachable at the moment, so the documentation could not be checked completely. Nothing was exported; please try again shortly."
 msgstr "Das MaRDI Portal ist im Moment nicht erreichbar, daher konnte die Dokumentation nicht vollständig geprüft werden. Es wurde nichts exportiert; bitte versuchen Sie es in Kürze erneut."
 
-#: MaRDMO/main.py:279
+#: MaRDMO/main.py:246 MaRDMO/main.py:282
 msgid "Export to MaRDI Portal"
 msgstr "Zum MaRDI Portal exportieren"
 
-#: MaRDMO/main.py:289
+#: MaRDMO/main.py:247
+msgid "Export the documentation of the project to the MaRDI Portal, after a preview."
+msgstr "Die Dokumentation des Projekts nach einer Vorschau in das MaRDI Portal exportieren."
+
+#: MaRDMO/main.py:292
 msgid "The catalog is not supported by the MaRDMO Plugin."
 msgstr "Der Katalog wird vom MaRDMO-Plugin nicht unterstützt."
 
-#: MaRDMO/main.py:311
+#: MaRDMO/main.py:314
 msgid "Missing Credentials"
 msgstr "Zugangsdaten fehlen"
 
-#: MaRDMO/main.py:312
+#: MaRDMO/main.py:315
 msgid "Credentials for MaRDI Portal are missing!"
 msgstr "Die Zugangsdaten für das MaRDI Portal fehlen!"
 
-#: MaRDMO/main.py:324 MaRDMO/main.py:434
+#: MaRDMO/main.py:327 MaRDMO/main.py:440
 msgid "Unknown catalog"
 msgstr "Unbekannter Katalog"
 
-#: MaRDMO/main.py:325 MaRDMO/main.py:435
+#: MaRDMO/main.py:328 MaRDMO/main.py:441
 msgid "Cannot handle this catalog type."
 msgstr "Dieser Katalogtyp kann nicht verarbeitet werden."
 
-#: MaRDMO/main.py:352
+#: MaRDMO/main.py:355
 msgid "MaRDI Portal not reachable"
 msgstr "MaRDI Portal nicht erreichbar"
 
-#: MaRDMO/main.py:358
+#: MaRDMO/main.py:361
 msgid "Export not possible"
 msgstr "Export nicht möglich"
 
-#: MaRDMO/main.py:362
+#: MaRDMO/main.py:365
 msgid "Incomplete or Inconsistent Documentation"
 msgstr "Unvollständige oder widersprüchliche Dokumentation"
 
-#: MaRDMO/main.py:402
+#: MaRDMO/main.py:386 MaRDMO/main.py:408
 msgid "Query MaRDI Portal"
 msgstr "MaRDI Portal abfragen"
 
-#: MaRDMO/main.py:410
+#: MaRDMO/main.py:387
+msgid "Search the MaRDI Portal for the items the project asks for."
+msgstr "Das MaRDI Portal nach den Items durchsuchen, nach denen das Projekt fragt."
+
+#: MaRDMO/main.py:416
 msgid "The catalog is not supported by the MaRDMO Query Plugin."
 msgstr "Der Katalog wird vom MaRDMO-Abfrage-Plugin nicht unterstützt."
 
-#: MaRDMO/main.py:454
+#: MaRDMO/main.py:460
 #, python-format
 msgid "More than %(limit)s results in the MaRDI Portal"
 msgstr "Mehr als %(limit)s Ergebnisse im MaRDI Portal"
 
-#: MaRDMO/main.py:456
+#: MaRDMO/main.py:462
 #, python-format
 msgid "%(count)s result in the MaRDI Portal"
 msgid_plural "%(count)s results in the MaRDI Portal"
 msgstr[0] "%(count)s Ergebnis im MaRDI Portal"
 msgstr[1] "%(count)s Ergebnisse im MaRDI Portal"
 
-#: MaRDMO/main.py:459
+#: MaRDMO/main.py:465
 msgid "No results in the MaRDI Portal"
 msgstr "Keine Ergebnisse im MaRDI Portal"
 

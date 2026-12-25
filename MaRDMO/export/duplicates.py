@@ -495,7 +495,7 @@ def locations(project, identifiers):
                                                  set_prefix='', set_index=tab)
                             .values_list('text', flat=True).first() or '')
                 place = {'page': page.title, 'tab': name or f'#{tab + 1}',
-                         'url': reverse('project_interview', args=[project.pk]) + f'{page.pk}/'}
+                         'url': reverse('project', args=[project.pk]) + 'questionnaire/' + f'{page.pk}/'}
                 if place not in places.setdefault(value.external_id, []):
                     places[value.external_id].append(place)
     return places

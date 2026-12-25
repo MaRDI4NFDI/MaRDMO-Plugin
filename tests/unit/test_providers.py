@@ -21,6 +21,7 @@ import pytest
 
 from MaRDMO.optionsets import OPTIONSET_PROVIDERS
 from MaRDMO.core.searches import PROVIDERS
+from MaRDMO.providers import MaRDMOProvider
 from tests.support.provider_calls import record
 
 GOLDEN = json.loads((Path(__file__).parents[1] / 'data' / 'providers.json').read_text(encoding='utf-8'))
@@ -44,10 +45,11 @@ def test_programming_languages_and_software_search_from_the_first_character():
 
 
 def test_setting_lists_every_provider_with_its_label():
-    listed = {key: (str(label), path) for key, label, path in OPTIONSET_PROVIDERS}
-    assert listed.keys() == GOLDEN.keys() == PROVIDERS.keys()
-    assert all(path == 'MaRDMO.providers.MaRDMOProvider' for _, path in listed.values())
-    assert {key: label for key, (label, _) in listed.items()} == {key: entry['label'] for key, entry in GOLDEN.items()}
+    '''A dictionary {key: class} (RDMO 3); every provider takes the label of its search.'''
+    assert OPTIONSET_PROVIDERS.keys() == GOLDEN.keys() == PROVIDERS.keys()
+    assert set(OPTIONSET_PROVIDERS.values()) == {'MaRDMO.providers.MaRDMOProvider'}
+    labels = {key: str(MaRDMOProvider(key, 'OPTIONSET_PROVIDERS').label) for key in OPTIONSET_PROVIDERS}
+    assert labels == {key: entry['label'] for key, entry in GOLDEN.items()}
 
 
 def test_settings_can_import_the_list_before_django_starts():

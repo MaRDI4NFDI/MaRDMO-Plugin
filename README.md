@@ -6,7 +6,7 @@
 <p align="center">
   <a href="https://pypi.org/project/MaRDMO/"><img alt="PyPI" src="https://img.shields.io/pypi/v/MaRDMO"></a>
   <a href="https://pypi.org/project/MaRDMO/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/MaRDMO"></a>
-  <a href="https://rdmorganiser.github.io/"><img alt="RDMO 2.5.1 or later" src="https://img.shields.io/badge/RDMO-%E2%89%A5%202.5.1-blue"></a>
+  <a href="https://rdmorganiser.github.io/"><img alt="RDMO 3.0.0rc1 or later" src="https://img.shields.io/badge/RDMO-%E2%89%A5%203.0.0rc1-blue"></a>
   <a href="https://github.com/MaRDI4NFDI/MaRDMO-Questionnaire/releases/latest"><img alt="MaRDMO-Questionnaire release" src="https://img.shields.io/github/v/release/MaRDI4NFDI/MaRDMO-Questionnaire?label=questionnaire"></a>
   <a href="https://github.com/MaRDI4NFDI/MaRDMO-Plugin/blob/main/LICENSE.md"><img alt="License" src="https://img.shields.io/github/license/MaRDI4NFDI/MaRDMO-Plugin"></a>
 </p>
@@ -39,7 +39,7 @@ In addition to documentation, MaRDMO provides a dedicated interview for searchin
 ## MaRDMO Plugin Installation
 
 <!-- --8<-- [start:requirements] -->
-MaRDMO requires Python 3.10 or later and RDMO 2.5.1 or later, not RDMO 3 yet. Follow the installation / update instructions of [RDMO](https://rdmo.readthedocs.io/en/latest/installation) if required.
+MaRDMO requires Python 3.11 or later and RDMO 3.0.0rc1 or later, not RDMO 4. For RDMO 2 use MaRDMO 0.8.x. Follow the installation / update instructions of [RDMO](https://rdmo.readthedocs.io/en/latest/installation) if required.
 
 MaRDMO 0.8.x works with MaRDMO-Questionnaire 2.5.x: every release of the one with every release of the other.
 <!-- --8<-- [end:requirements] -->
@@ -54,27 +54,25 @@ pip install MaRDMO
 To connect the MaRDMO Plugin with the RDMO installation add the following lines to `config/settings/local.py` (if not already present):
 
 ```python
-from django.utils.translation import gettext_lazy as _
 from MaRDMO.optionsets import OPTIONSET_PROVIDERS as MARDMO_OPTIONSET_PROVIDERS
 ```
 
 ```python
 INSTALLED_APPS = ['MaRDMO'] + INSTALLED_APPS
 
-PROJECT_EXPORTS += [
-        ('wikibase', _('Export to MaRDI Portal'), 'MaRDMO.main.MaRDMOExportProvider'),
-        ('wikibase-search', _('Query MaRDI Portal'), 'MaRDMO.main.MaRDMOQueryProvider'),
-        ('mardmo-document', _('MaRDMO document (JSON)'), 'MaRDMO.documents.DocumentExport'),
-        ]
+PROJECT_EXPORTS.update({
+    'wikibase': 'MaRDMO.main.MaRDMOExportProvider',
+    'wikibase-search': 'MaRDMO.main.MaRDMOQueryProvider',
+    'mardmo-document': 'MaRDMO.documents.DocumentExport',
+})
 
-# Import of a MaRDMO document (JSON) into an empty project ("Import values")
-PROJECT_IMPORTS += [
-        ('mardmo-document', _('MaRDMO document (JSON)'), 'MaRDMO.documents.DocumentImport'),
-        ]
-PROJECT_IMPORTS_LIST += ['mardmo-document']
+# Import of a MaRDMO document (JSON) into an empty project
+PROJECT_IMPORTS.update({
+    'mardmo-document': 'MaRDMO.documents.DocumentImport',
+})
 
 # All option set providers of MaRDMO (the questionnaire's option sets name them by key)
-OPTIONSET_PROVIDERS += MARDMO_OPTIONSET_PROVIDERS
+OPTIONSET_PROVIDERS.update(MARDMO_OPTIONSET_PROVIDERS)
 
 # MaRDMO's scripts in the interview of MaRDMO projects: rendered formulas, dropdown layout, spinner, tabs made at once
 MIDDLEWARE += ['MaRDMO.middleware.MaRDMOInterview']

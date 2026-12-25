@@ -89,11 +89,21 @@ needs a questionnaire change gets a questionnaire branch of the same name.
 
 | Event | Combinations |
 |---|---|
-| Push to any branch | Python 3.14, RDMO 2.5.2, SQLite |
-| Pull request to `main` or the integration branch, release | Python 3.10, 3.13, 3.14 × RDMO 2.5.1, 2.5.2 on SQLite; Python 3.14, RDMO 2.5.2 on PostgreSQL 16 and on MariaDB 11; the browser tests on Python 3.14, RDMO 2.5.2, SQLite |
+| Push to any branch | Python 3.14, RDMO 3.0.0rc1, SQLite |
+| Pull request to `main` or the integration branch, release | Python 3.11, 3.13, 3.14 × RDMO 3.0.0rc1 on SQLite; Python 3.14, RDMO 3.0.0rc1 on PostgreSQL 16 and on MariaDB 11; the browser tests on Python 3.14, RDMO 3.0.0rc1, SQLite |
 
 A test of the database jobs fails if the tests did not run on the database
 asked for, so a database job cannot pass on SQLite unnoticed.
+
+### While MaRDMO is ported to RDMO 3
+
+Until the port is done (#398), the tests that still fail on RDMO 3 are listed
+in `tests/rdmo3_pending.txt`, each with the issue that makes it pass (#404 the
+export to the portal, #405 the JSON document, #406 the questionnaire).
+`tests/conftest.py` marks them as expected to fail, strictly: a listed test
+that passes fails the run, so the pull request that fixes it also removes its
+line.  The browser tests are off in CI until #406.  When the list is empty,
+remove it and the hook of `tests/conftest.py`.
 
 Every job fails if the coverage falls below `fail_under` in `pyproject.toml`
 (91 %; every job reached 93–94 %).  Raise the floor when the coverage rises; never

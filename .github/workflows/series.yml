@@ -1,6 +1,6 @@
 name: Questionnaire series
 
-# After a merge into main: one quick combination (Python 3.14, RDMO 2.5.2,
+# After a merge into main: one quick combination (Python 3.14, RDMO 3.0.0rc1,
 # SQLite) against every questionnaire release of the series this MaRDMO works
 # with ([tool.mardmo] in pyproject.toml, #294).  The release does the same
 # (pypi-publish.yml).  Nothing to do while the series has no release.

@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 
 from rdmo.core.settings import *  # noqa: F401,F403  (RDMO's defaults)
-from rdmo.core.settings import INSTALLED_APPS, MIDDLEWARE, PROJECT_EXPORTS, PROJECT_IMPORTS, _
+from rdmo.core.settings import INSTALLED_APPS, MIDDLEWARE, OPTIONSET_PROVIDERS, PROJECT_EXPORTS, PROJECT_IMPORTS
 
 BASE_DIR = Path(__file__).parent
 MEDIA_ROOT = BASE_DIR / 'media_root'
@@ -82,17 +82,14 @@ MARDMO_PROVIDER = {
     },
 }
 
-# As in the README
+# As in the README (dictionaries since RDMO 3; copies, so that RDMO's defaults stay as they are)
 from MaRDMO.optionsets import OPTIONSET_PROVIDERS as MARDMO_OPTIONSET_PROVIDERS  # noqa: E402
-OPTIONSET_PROVIDERS = MARDMO_OPTIONSET_PROVIDERS
 
-PROJECT_EXPORTS = PROJECT_EXPORTS + [
-    ('wikibase', _('Export to MaRDI Portal'), 'MaRDMO.main.MaRDMOExportProvider'),
-    ('wikibase-search', _('Query MaRDI Portal'), 'MaRDMO.main.MaRDMOQueryProvider'),
-    ('mardmo-document', _('MaRDMO document (JSON)'), 'MaRDMO.documents.DocumentExport'),
-]
-
-PROJECT_IMPORTS = PROJECT_IMPORTS + [
-    ('mardmo-document', _('MaRDMO document (JSON)'), 'MaRDMO.documents.DocumentImport'),
-]
-PROJECT_IMPORTS_LIST = ['mardmo-document']
+OPTIONSET_PROVIDERS = {**OPTIONSET_PROVIDERS, **MARDMO_OPTIONSET_PROVIDERS}
+PROJECT_EXPORTS = {
+    **PROJECT_EXPORTS,
+    'wikibase': 'MaRDMO.main.MaRDMOExportProvider',
+    'wikibase-search': 'MaRDMO.main.MaRDMOQueryProvider',
+    'mardmo-document': 'MaRDMO.documents.DocumentExport',
+}
+PROJECT_IMPORTS = {**PROJECT_IMPORTS, 'mardmo-document': 'MaRDMO.documents.DocumentImport'}

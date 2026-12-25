@@ -13,18 +13,18 @@ authors = [{name = "Marco Reidelbach", email = "reidelbach@zib.de"}]
 maintainers = [{name = "Marco Reidelbach", email = "reidelbach@zib.de"}]
 license = "Apache-2.0"
 license-files = ["LICENSE.md"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 dependencies = [
-    # Below RDMO 3: the interview scripts rely on how RDMO 2 draws the
-    # interview (React components, the save of a typed answer, the tab form)
-    "rdmo>=2.5.1,<3"
+    # RDMO 3 only (#398, #403); MaRDMO 0.8.x is the series for RDMO 2.
+    # The release candidate until RDMO 3.0.0 is out (March 2027)
+    "rdmo>=3.0.0rc1,<4"
 ]
 
 classifiers = [
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14"
 ]

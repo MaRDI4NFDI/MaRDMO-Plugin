@@ -11,8 +11,8 @@
 - :func:`offer` — the same summary and import for a document another tool
   made (MaRDMO-LLM's import of a paper), instead of an upload.
 
-The instance enables both in ``PROJECT_EXPORTS``, ``PROJECT_IMPORTS`` and
-``PROJECT_IMPORTS_LIST`` (README).  A document reaches MaRDMO only through
+The instance enables both in ``PROJECT_EXPORTS`` and ``PROJECT_IMPORTS``
+(README).  A document reaches MaRDMO only through
 the project page: from the project list, and through RDMO's own upload of
 a file, it gets RDMO's error page with the way in.
 '''
@@ -89,6 +89,10 @@ class DocumentExport(Export):
     The file is named after the project, as RDMO names its own exports.
     '''
 
+    label = _('MaRDMO document (JSON)')
+    description = _('Export the documentation of the project as a MaRDMO document, which can be imported '
+                    'into another project.')
+
     def render(self):
         if _documenting(self.project) is None:
             return _error(self.request, _('Only a project of a MaRDMO documentation catalog (model, model basics, '
@@ -112,10 +116,8 @@ IMPORT_CLASS = 'MaRDMO.documents.DocumentImport'
 
 
 def import_key():
-    '''The key of :class:`DocumentImport` in the instance's ``PROJECT_IMPORTS`` and ``PROJECT_IMPORTS_LIST``, or ``None``.'''
-    listed = getattr(settings, 'PROJECT_IMPORTS_LIST', [])
-    return next((key for key, _label, path in getattr(settings, 'PROJECT_IMPORTS', [])
-                 if path == IMPORT_CLASS and key in listed), None)
+    '''The key of :class:`DocumentImport` in the instance's ``PROJECT_IMPORTS`` (a dictionary), or ``None``.'''
+    return next((key for key, path in getattr(settings, 'PROJECT_IMPORTS', {}).items() if path == IMPORT_CLASS), None)
 
 
 def has_answers(project):
@@ -255,7 +257,7 @@ def offer(request, project, document, name, hints=(), notes=None, source=None):
                       DeprecationWarning, stacklevel=2)
     if import_key() is None:
         return _error(request, _('The import of MaRDMO documents is not enabled on this instance '
-                                 '(PROJECT_IMPORTS, PROJECT_IMPORTS_LIST).'))
+                                 '(PROJECT_IMPORTS).'))
     refused = refusal(request, project)
     if refused is not None:
         return refused
@@ -305,7 +307,7 @@ class UploadForm(forms.Form):
 class DocumentImport(Import):
     '''"MaRDMO document (JSON)" under "Import values" of a project whose interview is empty (#360).
 
-    A listed plugin (``PROJECT_IMPORTS_LIST``): RDMO hands it the requests
+    RDMO hands it the requests
     of ``/projects/<id>/import/<key>/`` (:meth:`render`, :meth:`submit`),
     and RDMO checks the permission to import into the project.  Steps:
     upload and check (:class:`UploadForm`), the summary, the import as a job
@@ -313,6 +315,9 @@ class DocumentImport(Import):
     whether it knows the file (:meth:`check`): a MaRDMO document is refused
     there (:meth:`process`), with the way in.
     '''
+
+    label = _('MaRDMO document (JSON)')
+    description = _('Import a MaRDMO document into the project, whose questionnaire must be empty.')
 
     accept = {'application/json': ['.json']}
 
