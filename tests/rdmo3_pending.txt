@@ -40,15 +40,4 @@ tests/db/test_synthetic_preview.py::test_the_preview_offers_the_export[synthetic
 tests/db/test_synthetic_preview.py::test_the_preview_offers_the_export[synthetic_publications]	#404
 tests/db/test_synthetic_preview.py::test_the_preview_offers_the_export[synthetic_publications_wide]	#404
 tests/db/test_synthetic_preview.py::test_the_preview_offers_the_export[synthetic_workflow]	#404
-tests/e2e/test_round_trip.py::test_export_and_export_again[chattopadhyay_1997]	#404
-tests/e2e/test_round_trip.py::test_export_and_export_again[chowdhury_2020]	#404
-tests/e2e/test_round_trip.py::test_export_and_export_again[mendez_2022]	#404
-tests/e2e/test_round_trip.py::test_export_and_export_again[synthetic_algorithm]	#404
-tests/e2e/test_round_trip.py::test_export_and_export_again[synthetic_model]	#404
-tests/e2e/test_round_trip.py::test_export_and_export_again[synthetic_model_basics]	#404
-tests/e2e/test_round_trip.py::test_export_and_export_again[synthetic_publications]	#404
-tests/e2e/test_round_trip.py::test_export_and_export_again[synthetic_publications_wide]	#404
-tests/e2e/test_round_trip.py::test_export_and_export_again[synthetic_workflow]	#404
-tests/e2e/test_round_trip.py::test_export_and_export_again[tsoularis_2001]	#404
-tests/e2e/test_round_trip.py::test_export_and_export_again[white_2006]	#404
 tests/unit/test_middleware.py::test_a_theme_whose_base_uses_the_tag	#406
