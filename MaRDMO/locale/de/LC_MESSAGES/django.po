@@ -274,78 +274,78 @@ msgstr "Quantität [-sart]"
 msgid "Academic Discipline"
 msgstr "Akademische Disziplin"
 
-#: MaRDMO/documents.py:61 MaRDMO/documents.py:92 MaRDMO/documents.py:279 MaRDMO/documents.py:319
+#: MaRDMO/documents.py:63 MaRDMO/documents.py:95 MaRDMO/documents.py:278 MaRDMO/documents.py:320
 msgid "MaRDMO document (JSON)"
 msgstr "MaRDMO-Dokument (JSON)"
 
-#: MaRDMO/documents.py:69
-msgid "A MaRDMO document is imported into an existing project whose interview is still empty: create a project of the document's catalog, open it and choose \"Import values\" → \"MaRDMO document (JSON)\"."
-msgstr "Ein MaRDMO-Dokument wird in ein bestehendes Projekt importiert, dessen Interview noch leer ist: Legen Sie ein Projekt mit dem Katalog des Dokuments an, öffnen Sie es und wählen Sie „Werte importieren“ → „MaRDMO-Dokument (JSON)“."
+#: MaRDMO/documents.py:71
+msgid "A MaRDMO document is imported into an existing project whose questionnaire is still empty: create a project of the document's catalog, open it and drop the document under \"Export / Import\"."
+msgstr "Ein MaRDMO-Dokument wird in ein bestehendes Projekt importiert, dessen Fragebogen noch leer ist: Legen Sie ein Projekt mit dem Katalog des Dokuments an, öffnen Sie es und legen Sie das Dokument unter „Export / Import“ ab."
 
-#: MaRDMO/documents.py:80
+#: MaRDMO/documents.py:83
 msgid "Import error"
 msgstr "Importfehler"
 
-#: MaRDMO/documents.py:93
+#: MaRDMO/documents.py:96
 msgid "Export the documentation of the project as a MaRDMO document, which can be imported into another project."
 msgstr "Die Dokumentation des Projekts als MaRDMO-Dokument exportieren, das in ein anderes Projekt importiert werden kann."
 
-#: MaRDMO/documents.py:98
+#: MaRDMO/documents.py:103
 msgid "Only a project of a MaRDMO documentation catalog (model, model basics, algorithm or workflow) can be exported as a MaRDMO document."
 msgstr "Nur ein Projekt eines MaRDMO-Dokumentationskatalogs (Modell, Modell Basis, Algorithmus oder Workflow) kann als MaRDMO-Dokument exportiert werden."
 
-#: MaRDMO/documents.py:100 MaRDMO/main.py:291 MaRDMO/main.py:415
+#: MaRDMO/documents.py:105 MaRDMO/main.py:291 MaRDMO/main.py:415
 msgid "Catalog Error"
 msgstr "Katalogfehler"
 
-#: MaRDMO/documents.py:162
+#: MaRDMO/documents.py:161
 msgid "A MaRDMO document can only be imported into a project of a MaRDMO documentation catalog (model, model basics, algorithm or workflow)."
 msgstr "Ein MaRDMO-Dokument kann nur in ein Projekt eines MaRDMO-Dokumentationskatalogs (Modell, Modell Basis, Algorithmus oder Workflow) importiert werden."
 
-#: MaRDMO/documents.py:165
-msgid "This project has answers already. A MaRDMO document is imported only into a project whose interview is still empty."
-msgstr "Dieses Projekt hat bereits Antworten. Ein MaRDMO-Dokument wird nur in ein Projekt importiert, dessen Interview noch leer ist."
+#: MaRDMO/documents.py:164
+msgid "This project has answers already. A MaRDMO document is imported only into a project whose questionnaire is still empty."
+msgstr "Dieses Projekt hat bereits Antworten. Ein MaRDMO-Dokument wird nur in ein Projekt importiert, dessen Fragebogen noch leer ist."
 
-#: MaRDMO/documents.py:259
+#: MaRDMO/documents.py:258
 msgid "The import of MaRDMO documents is not enabled on this instance (PROJECT_IMPORTS)."
 msgstr "Der Import von MaRDMO-Dokumenten ist auf dieser Instanz nicht eingerichtet (PROJECT_IMPORTS)."
 
-#: MaRDMO/documents.py:265 MaRDMO/documents.py:297
+#: MaRDMO/documents.py:264 MaRDMO/documents.py:296
 #, python-format
 msgid "The file is no MaRDMO document (its \"format\" is not %(format)s)."
 msgstr "Die Datei ist kein MaRDMO-Dokument (ihr „format“ ist nicht %(format)s)."
 
-#: MaRDMO/documents.py:269 MaRDMO/documents.py:301
+#: MaRDMO/documents.py:268 MaRDMO/documents.py:300 MaRDMO/documents.py:359
 msgid "The document cannot be imported into this project:"
 msgstr "Das Dokument kann nicht in dieses Projekt importiert werden:"
 
-#: MaRDMO/documents.py:291
+#: MaRDMO/documents.py:290 MaRDMO/documents.py:354
 #, python-format
 msgid "The file is larger than %(limit)d MB."
 msgstr "Die Datei ist größer als %(limit)d MB."
 
-#: MaRDMO/documents.py:295
+#: MaRDMO/documents.py:294
 msgid "The file is no JSON document."
 msgstr "Die Datei ist kein JSON-Dokument."
 
-#: MaRDMO/documents.py:320
+#: MaRDMO/documents.py:321
 msgid "Import a MaRDMO document into the project, whose questionnaire must be empty."
 msgstr "Ein MaRDMO-Dokument in das Projekt importieren, dessen Fragebogen leer sein muss."
 
-#: MaRDMO/documents.py:376 MaRDMO/documents.py:382
+#: MaRDMO/documents.py:403
 msgid "The uploaded document could not be found any more. Please upload it again."
 msgstr "Das hochgeladene Dokument wurde nicht mehr gefunden. Bitte laden Sie es erneut hoch."
 
-#: MaRDMO/documents.py:425
+#: MaRDMO/documents.py:446
 msgid "the project has answers already"
 msgstr "das Projekt hat bereits Antworten"
 
-#: MaRDMO/documents.py:433
+#: MaRDMO/documents.py:454
 #, python-format
 msgid "Nothing was imported: %(problems)s"
 msgstr "Es wurde nichts importiert: %(problems)s"
 
-#: MaRDMO/documents.py:437
+#: MaRDMO/documents.py:458
 #, python-format
 msgid "The import stopped: %(error)s. What was written so far stays in the project."
 msgstr "Der Import wurde abgebrochen: %(error)s. Was bis dahin geschrieben wurde, bleibt im Projekt."
@@ -1482,11 +1482,11 @@ msgstr "Upload unvollständig"
 msgid "Created %(items_created)s of %(items_planned)s new items and %(relations_created)s of %(relations_planned)s statements on existing items (listed below). The created items are linked in your project. Fix the problem and export again to add the rest."
 msgstr "%(items_created)s von %(items_planned)s neuen Items und %(relations_created)s von %(relations_planned)s Aussagen zu vorhandenen Items wurden angelegt (unten aufgeführt). Die angelegten Items sind in Ihrem Projekt verknüpft. Beheben Sie das Problem und exportieren Sie erneut, um den Rest zu ergänzen."
 
-#: MaRDMO/templates/MaRDMO/export_result.html:40 MaRDMO/templates/MaRDMO/import_summary.html:67
+#: MaRDMO/templates/MaRDMO/export_result.html:40 MaRDMO/templates/MaRDMO/import_summary.html:58
 msgid "List"
 msgstr "Liste"
 
-#: MaRDMO/templates/MaRDMO/export_result.html:43 MaRDMO/templates/MaRDMO/import_summary.html:68
+#: MaRDMO/templates/MaRDMO/export_result.html:43 MaRDMO/templates/MaRDMO/import_summary.html:59
 msgid "Graph"
 msgstr "Graph"
 
@@ -1518,25 +1518,25 @@ msgstr "Export abgeschlossen – keine neuen Items oder Beziehungen."
 msgid "Checkout"
 msgstr "Zum"
 
-#: MaRDMO/templates/MaRDMO/import_form.html:5 MaRDMO/templates/MaRDMO/import_summary.html:23
-msgid "Import from MaRDMO document (JSON)"
-msgstr "Import aus MaRDMO-Dokument (JSON)"
+#: MaRDMO/templates/MaRDMO/import_error.html:8
+msgid "Back"
+msgstr "Zurück"
 
-#: MaRDMO/templates/MaRDMO/import_form.html:8
+#: MaRDMO/templates/MaRDMO/import_form.html:4
 #, python-format
-msgid "The items of the document are written into the project \"%(title)s\", whose interview is still empty. Items of the MaRDI Portal and Wikidata without answers are filled in from there, as when they are selected in the interview."
-msgstr "Die Einträge des Dokuments werden in das Projekt „%(title)s“ geschrieben, dessen Interview noch leer ist. Einträge aus dem MaRDI Portal und Wikidata ohne Antworten werden von dort ausgefüllt, wie bei ihrer Auswahl im Interview."
+msgid "The items of the document are written into the project \"%(title)s\", whose questionnaire is still empty. Items of the MaRDI Portal and Wikidata without answers are filled in from there, as when they are selected in the questionnaire."
+msgstr "Die Einträge des Dokuments werden in das Projekt „%(title)s“ geschrieben, dessen Fragebogen noch leer ist. Einträge aus dem MaRDI Portal und Wikidata ohne Antworten werden von dort ausgefüllt, wie bei ihrer Auswahl im Fragebogen."
 
-#: MaRDMO/templates/MaRDMO/import_form.html:11
+#: MaRDMO/templates/MaRDMO/import_form.html:20
 #, python-format
 msgid "A JSON file of at most %(max_size)s MB, written for the catalog of this project."
 msgstr "Eine JSON-Datei von höchstens %(max_size)s MB, geschrieben für den Katalog dieses Projekts."
 
-#: MaRDMO/templates/MaRDMO/import_form.html:20
+#: MaRDMO/templates/MaRDMO/import_form.html:24
 msgid "Check document"
 msgstr "Dokument prüfen"
 
-#: MaRDMO/templates/MaRDMO/import_form.html:21 MaRDMO/templates/MaRDMO/import_summary.html:82 MaRDMO/templates/MaRDMO/preview.html:54
+#: MaRDMO/templates/MaRDMO/import_form.html:25 MaRDMO/templates/MaRDMO/import_summary.html:73 MaRDMO/templates/MaRDMO/preview.html:54
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -1549,7 +1549,7 @@ msgstr "Import abgeschlossen"
 msgid "The document was imported into the project \"%(title)s\". These items could not be filled in, because the MaRDI Portal or Wikidata did not answer:"
 msgstr "Das Dokument wurde in das Projekt „%(title)s“ importiert. Diese Einträge konnten nicht ausgefüllt werden, weil das MaRDI Portal oder Wikidata nicht antwortete:"
 
-#: MaRDMO/templates/MaRDMO/import_result.html:14 MaRDMO/templates/MaRDMO/import_summary.html:32
+#: MaRDMO/templates/MaRDMO/import_result.html:14 MaRDMO/templates/MaRDMO/import_summary.html:23
 msgid "Section"
 msgstr "Abschnitt"
 
@@ -1558,44 +1558,44 @@ msgid "Item"
 msgstr "Eintrag"
 
 #: MaRDMO/templates/MaRDMO/import_result.html:29
-msgid "Their IDs are in the project. To fill them in, select them again in the interview."
-msgstr "Ihre IDs sind im Projekt. Um sie auszufüllen, wählen Sie sie im Interview erneut aus."
+msgid "Their IDs are in the project. To fill them in, select them again in the questionnaire."
+msgstr "Ihre IDs sind im Projekt. Um sie auszufüllen, wählen Sie sie im Fragebogen erneut aus."
 
 #: MaRDMO/templates/MaRDMO/import_result.html:32
 msgid "Go to the project"
 msgstr "Zum Projekt"
 
-#: MaRDMO/templates/MaRDMO/import_summary.html:33
+#: MaRDMO/templates/MaRDMO/import_summary.html:24
 msgid "New"
 msgstr "Neu"
 
-#: MaRDMO/templates/MaRDMO/import_summary.html:34
+#: MaRDMO/templates/MaRDMO/import_summary.html:25
 msgid "MaRDI Portal"
 msgstr "MaRDI Portal"
 
-#: MaRDMO/templates/MaRDMO/import_summary.html:35
+#: MaRDMO/templates/MaRDMO/import_summary.html:26
 msgid "Wikidata"
 msgstr "Wikidata"
 
-#: MaRDMO/templates/MaRDMO/import_summary.html:51
+#: MaRDMO/templates/MaRDMO/import_summary.html:42
 #, python-format
 msgid "Total: %(counter)s item"
 msgid_plural "Total: %(counter)s items"
 msgstr[0] "Insgesamt: %(counter)s Item"
 msgstr[1] "Insgesamt: %(counter)s Items"
 
-#: MaRDMO/templates/MaRDMO/import_summary.html:60
+#: MaRDMO/templates/MaRDMO/import_summary.html:51
 #, python-format
 msgid "%(counter)s new publication gets its identifier; its citation is looked up."
 msgid_plural "%(counter)s new publications get their identifiers; their citations are looked up."
 msgstr[0] "%(counter)s neue Publikation erhält ihren Identifikator; ihre Zitation wird nachgeschlagen."
 msgstr[1] "%(counter)s neue Publikationen erhalten ihre Identifikatoren; ihre Zitationen werden nachgeschlagen."
 
-#: MaRDMO/templates/MaRDMO/import_summary.html:65
+#: MaRDMO/templates/MaRDMO/import_summary.html:56
 msgid "What the document holds"
 msgstr "Was das Dokument enthält"
 
-#: MaRDMO/templates/MaRDMO/import_summary.html:81
+#: MaRDMO/templates/MaRDMO/import_summary.html:72
 msgid "Import"
 msgstr "Importieren"
 

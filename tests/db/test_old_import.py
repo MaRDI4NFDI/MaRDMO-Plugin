@@ -25,16 +25,16 @@ def import_file(client, path):
     projects must raise (the tests' settings do, :func:`fields`).
     '''
     upload = SimpleUploadedFile(path.name, path.read_bytes(), content_type='application/xml')
-    response = client.post('/projects/import/', {'method': 'upload_file', 'uploaded_file': upload})
-    assert response.status_code == 302, response.content[:500]
-    # The import form: what the file has, to confirm
-    response = client.get('/projects/import/')
-    assert response.status_code == 200, response.content[:500]
-    checked = {f'{value.attribute.uri}[{value.set_prefix}][{value.set_index}][{value.collection_index}]': 'on'
-               for value in response.context['values'] if value.attribute}
+    # RDMO 3: the upload of the project list, then the preview of RDMO's XML import, then its confirmation
+    response = client.post('/api/v1/projects/projects/imports/', {'uploaded_file': upload})
+    assert response.status_code == 200 and response.json() == {'key': 'xml'}, response.content[:500]
+    preview = client.get('/api/v1/projects/projects/imports/xml/')
+    assert preview.status_code == 200, preview.content[:500]
+    preview = preview.json()
+    fields = ['title', 'description', 'catalog'] + [f'values.{index}' for index in range(len(preview['values']))]
     before = set(Project.objects.values_list('pk', flat=True))
-    response = client.post('/projects/import/', {'method': 'import_file', **checked})
-    assert response.status_code == 302, response.content[:500]
+    response = client.post('/api/v1/projects/projects/imports/xml/', {'token': preview['token'], 'fields': fields})
+    assert response.status_code == 200 and 'redirect_url' in response.json(), response.content[:500]
     created = Project.objects.exclude(pk__in=before)
     assert created.count() == 1
     return created.get()

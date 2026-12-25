@@ -1,20 +1,21 @@
 '''RDMO plugins for documents of the exchange format (#360): "MaRDMO document (JSON)".
 
 - :class:`DocumentExport` — the project as a document of the exchange format
-  (:func:`MaRDMO.services.read`), as a download from the project's export
-  menu.
+  (:func:`MaRDMO.services.read`), as a download (RDMO 3: ``download()``).
 - :class:`DocumentImport` — a document into an existing project whose
-  interview is empty, from "Import values" of the project page: upload,
-  the document's check, a summary, then the writing as a job with MaRDMO's
-  progress page (:func:`run_import`), which leads back to the project, or
-  first to :func:`show_import_result` when items could not be filled in.
+  questionnaire is empty, in RDMO's export and import area of the project:
+  dropped on RDMO's upload (``check()``, ``upload()``) or chosen in MaRDMO's
+  own form, then MaRDMO's summary shown in RDMO's import step (HTML of a
+  :class:`~rdmo.core.plugins.PluginResponse`), then the writing as a job with
+  MaRDMO's progress page (:func:`run_import`), which leads back to the
+  project, or first to :func:`show_import_result` when items could not be
+  filled in.
 - :func:`offer` — the same summary and import for a document another tool
   made (MaRDMO-LLM's import of a paper), instead of an upload.
 
 The instance enables both in ``PROJECT_EXPORTS`` and ``PROJECT_IMPORTS``
-(README).  A document reaches MaRDMO only through
-the project page: from the project list, and through RDMO's own upload of
-a file, it gets RDMO's error page with the way in.
+(README).  In the project list the import only shows the way in: a document
+goes into an existing project.
 '''
 import json
 import logging
@@ -28,19 +29,20 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import connection
 from django.db.models import Q
-from django.http import Http404, HttpResponse
+from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import translation
 from django.utils.crypto import get_random_string
-from django.utils.http import content_disposition_header
 from django.utils.translation import gettext_lazy as _, gettext
 from django.views.decorators.http import require_GET
 
 from rdmo.core.imports import handle_fetched_file, handle_uploaded_file
+from rdmo.core.plugins import PluginResponse
 from rdmo.projects.exports import Export
 from rdmo.projects.imports import Import
 from rdmo.projects.models import Project
+from rest_framework.exceptions import ValidationError as UploadError
 
 from . import VERSION, services
 from .core.catalogs import catalog_of
@@ -66,8 +68,8 @@ MAX_SIZE = 5 * 1024 * 1024
 SESSION_KEY = 'mardmo_import'
 '''The session's uploaded document between the summary and the import: ``{'project', 'file', …, 'source'}``.'''
 
-WAY_IN = _('A MaRDMO document is imported into an existing project whose interview is still empty: create a project '
-           'of the document\'s catalog, open it and choose "Import values" → "MaRDMO document (JSON)".')
+WAY_IN = _('A MaRDMO document is imported into an existing project whose questionnaire is still empty: create a '
+           'project of the document\'s catalog, open it and drop the document under "Export / Import".')
 
 
 def _documenting(project):
@@ -77,6 +79,7 @@ def _documenting(project):
 
 
 def _error(request, *errors, title=None):
+    request = getattr(request, '_request', request)  # RDMO 3 hands plugins the request of its API
     return render(request, 'core/error.html', {'title': title or _('Import error'), 'errors': list(errors)},
                   status=200)
 
@@ -93,21 +96,17 @@ class DocumentExport(Export):
     description = _('Export the documentation of the project as a MaRDMO document, which can be imported '
                     'into another project.')
 
-    def render(self):
+    export_format = 'json'
+
+    def download(self):
         if _documenting(self.project) is None:
             return _error(self.request, _('Only a project of a MaRDMO documentation catalog (model, model basics, '
                                           'algorithm or workflow) can be exported as a MaRDMO document.'),
                           title=_('Catalog Error'))
         document = services.read(self.project)
-        response = HttpResponse(json.dumps(document, ensure_ascii=False, indent=2) + '\n',
-                                content_type='application/json; charset=utf-8')
-        if settings.EXPORT_CONTENT_DISPOSITION == 'attachment':
-            response['Content-Disposition'] = content_disposition_header(True, f'{self.project.title}.json')
-        return response
-
-    def submit(self):
-        '''The export has no form: a POST gets the document as well.'''
-        return self.render()
+        return PluginResponse(self).http(json.dumps(document, ensure_ascii=False, indent=2) + '\n',
+                                         content_type='application/json; charset=utf-8',
+                                         filename=f'{self.project.title}.json')
 
 
 # The import
@@ -154,17 +153,17 @@ def summary(document):
     return [(section, *counts) for section, counts in rows.items()]
 
 
-def refusal(request, project):
-    '''The error page for a *project* a document cannot be imported into, else ``None``.'''
+def refusal(project):
+    '''Why a document cannot be imported into *project* (a list of texts, empty if it can).'''
     if project is None:
-        return _error(request, WAY_IN)
+        return [WAY_IN]
     if _documenting(project) is None:
-        return _error(request, _('A MaRDMO document can only be imported into a project of a MaRDMO '
-                                 'documentation catalog (model, model basics, algorithm or workflow).'))
+        return [_('A MaRDMO document can only be imported into a project of a MaRDMO '
+                  'documentation catalog (model, model basics, algorithm or workflow).')]
     if has_answers(project):
-        return _error(request, _('This project has answers already. A MaRDMO document is imported only '
-                                 'into a project whose interview is still empty.'))
-    return None
+        return [_('This project has answers already. A MaRDMO document is imported only '
+                  'into a project whose questionnaire is still empty.')]
+    return []
 
 
 def forget(request):
@@ -194,7 +193,7 @@ def waiting(request, project):
         return None
 
 
-def _summary_page(request, project, document, stored):
+def summary_context(project, document, stored):
     '''The summary of the *document* waiting for the import (*stored*: its entry in the session).
 
     The summary counts the items per section (named and ordered as in the preview, in the
@@ -202,7 +201,7 @@ def _summary_page(request, project, document, stored):
     (:func:`~MaRDMO.exchange.preview.document_preview`),
     with the claims of its provenance at their items (or a tool's notes, :func:`offer`), as a list
     and as the graph of the result page.
-    It is shown again on the import's page while the document waits (e.g. after a
+    It is shown again in the import's step while the document waits (e.g. after a
     change of the page's language).
     '''
     hint = version_hint(document)
@@ -211,9 +210,8 @@ def _summary_page(request, project, document, stored):
     order = list(headings)
     rows = [(headings.get(section, section), *counts) for section, *counts in
             sorted(summary(document), key=lambda row: order.index(row[0]) if row[0] in order else len(order))]
-    return render(request, 'MaRDMO/import_summary.html', {
+    return {
         'project': project, 'file_name': stored.get('name') or '',
-        'action': reverse('project_update_import', kwargs={'pk': project.id, 'format': import_key()}),
         'rows': rows, 'total': len(document.get('items', [])),
         'totals': [sum(row[column] for row in rows) for column in (1, 2, 3)],
         'new_publications': sum(1 for entry in document.get('items', []) if new_publication(entry.get(ID))),
@@ -222,7 +220,7 @@ def _summary_page(request, project, document, stored):
         'preview': preview,
         'graph_data': document_graph(preview), 'graph_texts': graph_texts(),
         'mardmo_version': VERSION,
-    }, status=200)
+    }
 
 
 def offer(request, project, document, name, hints=(), notes=None, source=None):
@@ -240,8 +238,9 @@ def offer(request, project, document, name, hints=(), notes=None, source=None):
     ``quote``, ``reason`` and ``verified``
     (:class:`~MaRDMO.exchange.preview.Note`); a document with provenance
     shows its claims instead.  The answer is a
-    redirect to the import's page, which shows the summary while the
-    document waits; "Import" then goes on in :class:`DocumentImport`, with
+    redirect to the import's step in RDMO's export and import area, which
+    shows the summary while the document waits; "Import" then goes on in
+    :class:`DocumentImport`, with
     its job and its page of unfilled items. What fails here is RDMO's error page.
     *source*, a short text of the tool's choice, comes back with the signal
     :data:`~MaRDMO.signals.document_imported` once the document is imported
@@ -258,9 +257,9 @@ def offer(request, project, document, name, hints=(), notes=None, source=None):
     if import_key() is None:
         return _error(request, _('The import of MaRDMO documents is not enabled on this instance '
                                  '(PROJECT_IMPORTS).'))
-    refused = refusal(request, project)
-    if refused is not None:
-        return refused
+    refused = refusal(project)
+    if refused:
+        return _error(request, *refused)
     if not is_document(document):
         return _error(request, _('The file is no MaRDMO document (its "format" is not %(format)s).')
                       % {'format': FORMAT})
@@ -269,8 +268,8 @@ def offer(request, project, document, name, hints=(), notes=None, source=None):
         return _error(request, _('The document cannot be imported into this project:'), *problems)
     file = handle_fetched_file(json.dumps(document, ensure_ascii=False).encode('utf-8'))
     _keep(request, project, file, name, hints, notes, source)
-    # The summary is the import's page (a change of the page's language reloads it there)
-    return redirect('project_update_import', pk=project.id, format=import_key())
+    # The summary is the import's step (a change of the page's language reloads it there)
+    return redirect('project_import', project.id, import_key())
 
 
 class UploadForm(forms.Form):
@@ -305,90 +304,112 @@ class UploadForm(forms.Form):
 
 
 class DocumentImport(Import):
-    '''"MaRDMO document (JSON)" under "Import values" of a project whose interview is empty (#360).
+    """"MaRDMO document (JSON)" in RDMO's export and import area of a project whose questionnaire is empty (#360).
 
-    RDMO hands it the requests
-    of ``/projects/<id>/import/<key>/`` (:meth:`render`, :meth:`submit`),
-    and RDMO checks the permission to import into the project.  Steps:
-    upload and check (:class:`UploadForm`), the summary, the import as a job
-    (:func:`run_import`).  RDMO's own upload of a file asks every plugin
-    whether it knows the file (:meth:`check`): a MaRDMO document is refused
-    there (:meth:`process`), with the way in.
-    '''
+    RDMO 3 hands it the requests of its API for the import
+    (``/api/v1/projects/projects/<id>/imports/<key>/``: :meth:`render` for
+    GET, :meth:`submit` for POST) and checks the permission to import into
+    the project.  The answers are HTML shown in RDMO's import step
+    (:class:`~rdmo.core.plugins.PluginResponse`): MaRDMO's form, its summary,
+    or why the project takes no document.  A document dropped on RDMO's
+    upload comes in through :meth:`check` and :meth:`upload`.  "Import"
+    starts the job (:func:`run_import`) and goes on to MaRDMO's progress page.
+    In the project list (no project) the import only shows the way in.
+    """
 
     label = _('MaRDMO document (JSON)')
     description = _('Import a MaRDMO document into the project, whose questionnaire must be empty.')
 
     accept = {'application/json': ['.json']}
 
+    # The summary draws its graph with scripts (Cytoscape, MathJax)
+    execute_script_tags = True
+
+    @property
+    def response(self):
+        return PluginResponse(self)
+
+    def _html(self, template, context):
+        return self.response.html(template, {'project': self.current_project, **context})
+
+    def _refused(self, errors):
+        return self._html('MaRDMO/import_error.html', {'errors': errors})
+
+    # RDMO's upload of a file
+
     def check(self):
+        """Whether RDMO's uploaded file is a MaRDMO document (any catalog: :meth:`upload` says what does not fit)."""
         try:
-            return is_document(json.loads(Path(self.file_name).read_text(encoding='utf-8')))
-        except (OSError, UnicodeDecodeError, ValueError):
+            return is_document(json.loads(Path(self.tmp_file_name).read_text(encoding='utf-8')))
+        except (OSError, TypeError, UnicodeDecodeError, ValueError):
             return False
 
-    def process(self):
-        raise ValidationError([WAY_IN])
+    def upload(self):
+        """Keep RDMO's uploaded document for the summary; what cannot be imported is RDMO's error of the upload."""
+        problems = list(refusal(self.current_project))
+        if not problems:
+            limit = getattr(settings, 'MARDMO_IMPORT_MAX_SIZE', MAX_SIZE)
+            path = Path(self.tmp_file_name)
+            if path.stat().st_size > limit:
+                problems = [_('The file is larger than %(limit)d MB.') % {'limit': max(1, limit // 2 ** 20)}]
+            else:
+                document = json.loads(path.read_text(encoding='utf-8'))
+                problems = check_document(document, self.current_project.catalog)
+                if problems:
+                    problems = [_('The document cannot be imported into this project:'), *problems]
+        if problems:
+            raise UploadError({'uploaded_file': [str(problem) for problem in problems]})
+        _keep(self.request, self.current_project, self.tmp_file_name, self.file_name)
+        return self.response.json({'key': self.key})
 
-    # The plugin's own pages
+    # The import's step
 
-    def _refusal(self):
-        return refusal(self.request, self.current_project)
-
-    def _form_page(self, form):
+    def _form(self, form):
         limit = getattr(settings, 'MARDMO_IMPORT_MAX_SIZE', MAX_SIZE)
-        return render(self.request, 'MaRDMO/import_form.html', {
-            'project': self.current_project, 'form': form, 'max_size': max(1, limit // 2 ** 20),
-        }, status=200)
+        return self._html('MaRDMO/import_form.html', {'form': form, 'max_size': max(1, limit // 2 ** 20)})
+
+    def _summary(self, document, stored):
+        return self._html('MaRDMO/import_summary.html', summary_context(self.current_project, document, stored))
 
     def render(self):
-        refused = self._refusal()
-        if refused is not None:
-            return refused
+        refused = refusal(self.current_project)
+        if refused:
+            return self._refused(refused)
         found = waiting(self.request, self.current_project)
         if found is not None:
-            return _summary_page(self.request, self.current_project, *found)
-        return self._form_page(UploadForm(project=self.current_project))
+            return self._summary(*found)
+        return self._form(UploadForm(project=self.current_project))
 
     def submit(self):
-        refusal = self._refusal()
-        if refusal is not None:
-            return refusal
-        project = self.current_project
         if 'cancel' in self.request.POST:
-            self._forget()
-            return redirect('project', project.id)
+            forget(self.request)
+            return self.response.cancel()
+        refused = refusal(self.current_project)
+        if refused:
+            return self._refused(refused)
         if self.request.POST.get('step') == 'import':
             return self._import()
-        form = UploadForm(self.request.POST, self.request.FILES, project=project)
+        form = UploadForm(self.request.POST, self.request.FILES, project=self.current_project)
         if not form.is_valid():
-            return self._form_page(form)
+            return self._form(form)
         uploaded = form.cleaned_data['uploaded_file']
-        stored = _keep(self.request, project, handle_uploaded_file(uploaded), uploaded.name)
-        return _summary_page(self.request, project, form.document, stored)
-
-    def _forget(self):
-        forget(self.request)
+        stored = _keep(self.request, self.current_project, handle_uploaded_file(uploaded), uploaded.name)
+        return self._summary(form.document, stored)
 
     def _import(self):
-        stored = self.request.session.get(SESSION_KEY)
-        if not stored or stored.get('project') != self.current_project.id:
-            return _error(self.request, _('The uploaded document could not be found any more. Please upload it '
-                                          'again.'))
-        try:
-            document = json.loads(Path(stored['file']).read_text(encoding='utf-8'))
-        except (OSError, ValueError):
-            self._forget()
-            return _error(self.request, _('The uploaded document could not be found any more. Please upload it '
-                                          'again.'))
-        self._forget()
+        found = waiting(self.request, self.current_project)
+        if found is None:
+            forget(self.request)
+            return self._refused([_('The uploaded document could not be found any more. Please upload it again.')])
+        document, stored = found
+        forget(self.request)
         job_id = get_random_string(16)
         _register_job_for_session(self.request, job_id)
         _progress_store[job_id] = {'kind': 'import', 'progress': 0, 'done': False, 'phase': 'starting',
                                    'error': None}
         start(in_language(translation.get_language(), run_import), job_id, self.current_project.id, document,
               stored.get('source'))
-        return redirect('show_progress', job_id)
+        return self.response.redirect(reverse('show_progress', args=[job_id]))
 
 
 def start(function, *args):

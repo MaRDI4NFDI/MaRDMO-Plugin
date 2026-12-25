@@ -1,23 +1,26 @@
-{% extends 'core/page.html' %}
 {% load i18n %}
-
-{% block page %}
-<h1>{% blocktrans %}Import from MaRDMO document (JSON){% endblocktrans %}</h1>
-
+{# MaRDMO's form of the import, shown in RDMO's import step (DocumentImport.render) #}
 <p>
-    {% blocktrans with title=project.title %}The items of the document are written into the project "{{ title }}", whose interview is still empty. Items of the MaRDI Portal and Wikidata without answers are filled in from there, as when they are selected in the interview.{% endblocktrans %}
-</p>
-<p class="text-muted">
-    {% blocktrans %}A JSON file of at most {{ max_size }} MB, written for the catalog of this project.{% endblocktrans %}
+    {% blocktrans with title=project.title %}The items of the document are written into the project "{{ title }}", whose questionnaire is still empty. Items of the MaRDI Portal and Wikidata without answers are filled in from there, as when they are selected in the questionnaire.{% endblocktrans %}
 </p>
 
 <form method="post" enctype="multipart/form-data" novalidate>
     {% csrf_token %}
     <input type="hidden" name="step" value="upload" />
 
-    {% include 'core/bootstrap_form_fields.html' %}
+    <div class="mb-3">
+        <label class="form-label" for="{{ form.uploaded_file.id_for_label }}">{{ form.uploaded_file.label }}</label>
+        <input type="file" class="form-control{% if form.uploaded_file.errors %} is-invalid{% endif %}"
+               id="{{ form.uploaded_file.id_for_label }}" name="{{ form.uploaded_file.html_name }}"
+               accept=".json,application/json" />
+        {% for error in form.uploaded_file.errors %}
+        <div class="invalid-feedback">{{ error }}</div>
+        {% endfor %}
+        <div class="form-text">
+            {% blocktrans %}A JSON file of at most {{ max_size }} MB, written for the catalog of this project.{% endblocktrans %}
+        </div>
+    </div>
 
-    <input type="submit" value="{% translate 'Check document' %}" class="btn btn-primary" />
-    <input type="submit" name="cancel" value="{% translate 'Cancel' %}" class="btn" />
+    <button type="submit" class="btn btn-primary">{% translate 'Check document' %}</button>
+    <button type="submit" name="cancel" value="cancel" class="btn btn-outline-secondary">{% translate 'Cancel' %}</button>
 </form>
-{% endblock %}

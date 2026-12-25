@@ -1,0 +1,9 @@
+{% load i18n %}
+{# Why the project takes no MaRDMO document, shown in RDMO's import step #}
+{% for error in errors %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endfor %}
+<form method="post" novalidate>
+    {% csrf_token %}
+    <button type="submit" name="cancel" value="cancel" class="btn btn-outline-secondary">{% translate 'Back' %}</button>
+</form>

@@ -180,20 +180,23 @@ of the project carry them (`MaRDMO.project.provenance`).
 ## Download
 
 A project of a documentation catalog (model, model basics, algorithm,
-workflow) can be downloaded as a document: **MaRDMO document (JSON)** in
-the export menu of the project page. It is what `services.read` returns,
-named after the project. The instance enables it with the line
-`('mardmo-document', _('MaRDMO document (JSON)'), 'MaRDMO.documents.DocumentExport')`
+workflow) can be downloaded as a document: **MaRDMO document (JSON)** under
+**Export / Import** of the project page (RDMO 3: the export's `download()`).
+It is what `services.read` returns, named after the project. The instance
+enables it with the entry `'mardmo-document': 'MaRDMO.documents.DocumentExport'`
 in `PROJECT_EXPORTS` (README). Projects of other catalogs get an error page.
 
 ## Import
 
-A document is imported into a project whose interview is still empty,
+A document is imported into a project whose questionnaire is still empty,
 because the catalog decides what is documented:
 
 1. Create a project of the document's catalog and open it.
-2. Choose **Import values** → **MaRDMO document (JSON)** in the sidebar
-   (owners and managers of the project) and upload the file.
+2. Under **Export / Import** (owners and managers of the project), drop the
+   file on RDMO's upload, or choose **MaRDMO document (JSON)** and the file
+   in its form. MaRDMO's steps are shown in RDMO's import step
+   (`DocumentImport`: `check()` and `upload()` for RDMO's upload, `render()`
+   and `submit()` answering with the HTML of a `PluginResponse`).
 3. The file is checked: at most 5 MB, JSON, a MaRDMO document whose format
    version this MaRDMO reads, of the project's catalog (`check_document`).
    A summary shows how many items of each section are new, from the MaRDI
@@ -212,29 +215,30 @@ because the catalog decides what is documented:
    day). The tab **Graph** draws the statements the export would write
    (portal properties with the qualifiers "object has role", "assumes"
    and "symbol represents"), as the graph of the export's result page.
-   The summary stays the import's page until "Import" or "Cancel", also
+   The summary stays the import's step until "Import" or "Cancel", also
    after a change of the page's language.
 4. **Import** writes the document with `services.write` in the background;
    the progress page is the one of the export. Items of the portal and
-   Wikidata are filled in as the interview fills them in. An item that cannot
-   be filled in (the portal does not answer three times) keeps its ID, and
-   a page after the import names it: selecting it again in the interview
-   fills it in.
+   Wikidata are filled in as the questionnaire fills them in. An item that
+   cannot be filled in (the portal does not answer three times) keeps its ID,
+   and a page after the import names it: selecting it again in the
+   questionnaire fills it in.
 
 A project with answers is refused (a value without text, option or file, as
-RDMO makes when a page is opened, does not count, and is removed). Creating
-a project from a document (the import of the project list) and RDMO's upload
-of a file say how to import it instead. The instance enables the import with
+RDMO makes when a page is opened, does not count, and is removed); RDMO's
+upload names why, as its error. Creating a project from a document (the
+import of the project list) says how to import it instead. The instance enables the import with
 its entry in `PROJECT_IMPORTS` of the README
 ([Configuration](../configuration.md#import-of-mardmo-documents)).
 
 A tool that makes documents inside RDMO (MaRDMO-LLM's import of a paper)
 hands its document to the same summary instead of an upload: its view
 returns `MaRDMO.documents.offer(request, project, document, name, hints, source=source)`.
-The document is checked as an uploaded one (permission, empty interview,
+The document is checked as an uploaded one (permission, empty questionnaire,
 catalog, `check_document`); the summary names it *name* and shows the
 tool's *hints*, and "Import" goes on as above. The answer of `offer` is a
-redirect to the import's page, which shows the summary.
+redirect to the import's step of the project
+(`/projects/<id>/transfer/imports/mardmo-document/`), which shows the summary.
 
 The summary shows the claims of the document's [provenance](#provenance) at
 their items, an uploaded document's as a tool's: it marks statements not
