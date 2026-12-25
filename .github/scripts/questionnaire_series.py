@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import tomllib
 import urllib.request
 
 REPOSITORY = 'MaRDI4NFDI/MaRDMO-Questionnaire'
@@ -23,7 +24,6 @@ REPOSITORY = 'MaRDI4NFDI/MaRDMO-Questionnaire'
 
 def series_of(pyproject):
     '''The questionnaire series of the pyproject.toml text *pyproject*.'''
-    import tomllib  # Python 3.11 or later; the static tests import this module on 3.10 too
     series = tomllib.loads(pyproject)['tool']['mardmo']['questionnaire']
     assert re.fullmatch(r'\d+\.\d+', series), f'[tool.mardmo] questionnaire must be "X.Y", not {series!r}'
     return series
