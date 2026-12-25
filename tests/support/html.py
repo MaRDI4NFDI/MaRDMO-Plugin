@@ -23,7 +23,9 @@ from MaRDMO import main
 from MaRDMO.core.catalogs import catalog_of
 from MaRDMO.core.config import get_item_url
 
-PREVIEW_URL = '/projects/{}/export/wikibase/'
+# RDMO 3: the export's API (render on GET, submit on POST) and the page of the export in the browser
+PREVIEW_URL = '/api/v1/projects/projects/{}/exports/wikibase/'
+EXPORT_PAGE_URL = '/projects/{}/transfer/exports/wikibase/'
 # Elements without content
 _VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 # Elements whose content is not text the user reads
@@ -145,12 +147,9 @@ def links(page):
 
 
 def export_button(page):
-    '''The state of the preview's export button: ``'enabled'``, ``'disabled'``, or ``None`` without one.
-
-    The button is the submit button of the export form that is not *Cancel*.
-    '''
+    '''The state of the preview's export button: ``'enabled'``, ``'disabled'``, or ``None`` without one.'''
     buttons = [node for form in elements(page, tag='form', cls='mardmo-export-form')
-               for node in elements(form, tag='input', type='submit') if attribute(node, 'name') != 'cancel']
+               for node in elements(form, tag='input', type='submit', name='export')]
     if not buttons:
         return None
     assert len(buttons) == 1, f'{len(buttons)} export buttons'
@@ -158,17 +157,27 @@ def export_button(page):
 
 
 def preview_page(client, project, language=None):
-    '''The preview of *project* as the user gets it (the export page, GET), in *language* if given.'''
+    '''The preview of *project* as RDMO shows it (the HTML of the export, GET), in *language* if given.'''
     headers = {'HTTP_ACCEPT_LANGUAGE': language} if language else {}
     response = client.get(PREVIEW_URL.format(project.pk), **headers)
     assert response.status_code == 200, response.status_code
-    return response.content.decode()
+    return response.json()['html']
 
 
-def export_page(client, project, language=None):
-    '''What the export of *project* answers (the export page, POST), in *language* if given.'''
+def export_page(client, project, language=None, **data):
+    '''What the export of *project* answers to its export button (POST; *data*: other buttons and fields).
+
+    The answer is RDMO's JSON: ``html`` (an error, the preview again) or
+    ``redirect_url`` (the portal's login).
+    '''
     headers = {'HTTP_ACCEPT_LANGUAGE': language} if language else {}
-    return client.post(PREVIEW_URL.format(project.pk), {}, **headers)
+    return client.post(PREVIEW_URL.format(project.pk), data or {'export': 'export'}, **headers)
+
+
+def answered(response):
+    '''The HTML of an answer of :func:`export_page` (fails without HTML).'''
+    assert response.status_code == 200, response.status_code
+    return response.json()['html']
 
 
 def rendered_preview(project, step=None):
@@ -177,7 +186,7 @@ def rendered_preview(project, step=None):
     *step* is passed to ``get_post_data`` (``'preview'`` looks up what the
     preview shows of portal items).
     '''
-    provider = main.MaRDMOExportProvider('wikibase', 'x', 'MaRDMO.main.MaRDMOExportProvider')
+    provider = main.MaRDMOExportProvider('wikibase', 'PROJECT_EXPORTS')
     provider.project, provider.snapshot = project, None
     answers, options = provider.get_post_data(step) if step else provider.get_post_data()
     html = render_to_string(catalog_of(project).template, {

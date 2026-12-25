@@ -1,60 +1,42 @@
-{% extends 'core/page.html' %}
-{% load i18n %}
-{% load static %}
-{% load core_tags %}
+{% load i18n static %}
+{# The preview of an export to the MaRDI Portal (MaRDMOExportProvider) or of a query (MaRDMOQueryProvider), shown in RDMO's export step: every form posts to the export's submit() #}
+<link rel="stylesheet" href="{% static 'MaRDMO/css/mardmo.css' %}?v={{ mardmo_version }}">
+{% include "MaRDMO/partials/_mathjax_safe_config.html" %}
+{% include "MaRDMO/partials/_mathjax_errors.html" %}
+{% static 'MaRDMO/js/mathjax/es5/tex-mml-chtml.js' as mathjax %}
+{% include "MaRDMO/partials/_mathjax_load.html" with src=mathjax %}
 
-{% block css %}
-    {{ block.super }}
-    <link rel="stylesheet" href="{% static 'MaRDMO/css/mardmo.css' %}?v={{ mardmo_version }}">
-{% endblock %}
+<div class="mardmo-preview">
+    <h2 id="title">{{ title }}</h2>
+    {% include "MaRDMO/partials/_before_export.html" %}
+    {% include include_file %}
+</div>
 
-{% block js %}
-    {{ block.super }}
-    {% include "MaRDMO/partials/_mathjax_safe_config.html" %}
-    {% include "MaRDMO/partials/_mathjax_errors.html" %}
-    <script type="text/javascript" id="MathJax-script" async
-            src="{% static 'MaRDMO/js/mathjax/es5/tex-mml-chtml.js' %}"></script>
-{% endblock %}
-
-{% block page %}
-
-    <div class="mardmo-preview">
-        <h1 id="title">{{ include_params.title }}</h1>
-        {% include "MaRDMO/partials/_before_export.html" %}
-        {% include include_file %}
-    </div>
-    <br>
-    <br>
-    <br>
-    {% if gate and not gate.clear %}
-        {# The export button stays, greyed out, until nothing prevents the export (#141, #152); why is its hover text #}
-        {% if gate.duplicates %}
-            {% trans "Decide on the items already on the MaRDI Portal first (at the top, Before you export); then the export is possible." as blocked %}
-        {% elif gate.unreachable %}
-            {% trans "The MaRDI Portal is not reachable at the moment, so the documentation could not be checked completely. Please try again shortly." as blocked %}
-        {% else %}
-            {% trans "Fix the points at the top (Before you export), then open the preview again." as blocked %}
-        {% endif %}
-        <p class="sr-only" id="export-blocked">{{ blocked }}</p>
+{% if gate and not gate.clear %}
+    {# The export button stays, greyed out, until nothing prevents the export (#141, #152); why is its hover text #}
+    {% if gate.duplicates %}
+        {% trans "Decide on the items already on the MaRDI Portal first (at the top, Before you export); then the export is possible." as blocked %}
+    {% elif gate.unreachable %}
+        {% trans "The MaRDI Portal is not reachable at the moment, so the documentation could not be checked completely. Please try again shortly." as blocked %}
+    {% else %}
+        {% trans "Fix the points at the top (Before you export), then open the preview again." as blocked %}
     {% endif %}
-    {# RDMO's bootstrap_form, with the export button disabled while something prevents the export #}
-    <form method="post" action="" novalidate class="mardmo-export-form">
-        {% csrf_token %}
-        <input type="hidden" name="next" value="{{ next }}" />
-        {% include 'core/bootstrap_form_fields.html' %}
-        {% if not gate or gate.clear %}
-        <input type="submit" value="{{ submit_label }}" class="btn btn-primary" />
-        {% else %}
-        {# A disabled button gets no mouse events in some browsers: the hover text is on its wrapper #}
-        <span class="mardmo-blocked" title="{{ blocked }}"><input type="submit" value="{{ submit_label }}" class="btn btn-primary" disabled aria-describedby="export-blocked" /></span>
-        {% endif %}
-        {% if gate.unreachable %}
-        <a href="{{ request.get_full_path }}" class="btn btn-default mardmo-button-link" id="check-again">{% trans "Check again" %}</a>
-        {% endif %}
-        <input type="submit" name="cancel" value="{% trans 'Cancel' %}" class="btn" />
-        {% if gate and not gate.clear %}
-        <button type="button" class="btn" id="to-the-top" onclick="document.getElementById('title').scrollIntoView()">{% trans "To the top" %}</button>
-        {% endif %}
-    </form>
-
-{% endblock %}
+    <p class="visually-hidden" id="export-blocked">{{ blocked }}</p>
+{% endif %}
+{# The export button is disabled while something prevents the export #}
+<form method="post" novalidate class="mardmo-export-form mt-5">
+    {% csrf_token %}
+    {% if not gate or gate.clear %}
+    <input type="submit" name="export" value="{{ submit_label }}" class="btn btn-primary" />
+    {% else %}
+    {# A disabled button gets no mouse events in some browsers: the hover text is on its wrapper #}
+    <span class="mardmo-blocked" title="{{ blocked }}"><input type="submit" name="export" value="{{ submit_label }}" class="btn btn-primary" disabled aria-describedby="export-blocked" /></span>
+    {% endif %}
+    {% if gate.unreachable %}
+    <input type="submit" name="check" value="{% trans 'Check again' %}" class="btn btn-outline-secondary" id="check-again" />
+    {% endif %}
+    <input type="submit" name="cancel" value="{% trans 'Cancel' %}" class="btn btn-outline-secondary" />
+    {% if gate and not gate.clear %}
+    <button type="button" class="btn btn-link" id="to-the-top" onclick="document.getElementById('title').scrollIntoView()">{% trans "To the top" %}</button>
+    {% endif %}
+</form>

@@ -6,15 +6,14 @@ the quantity is blue, and the export button can be clicked.
 '''
 from playwright.sync_api import expect
 
-from tests.browser.conftest import screenshot
+from tests.browser.conftest import open_export, screenshot
 from tests.db.conftest import portal, white, without_description  # noqa: F401 (white_2006 and its recorded portal)
-from tests.support.html import PREVIEW_URL
 
 
 def test_hints_are_blue_and_the_export_stays_possible(white, page_as):  # noqa: F811
     without_description(white, 'quantity', 3)
     page = page_as(white.memberships.get(role='owner').user)
-    page.goto(PREVIEW_URL.format(white.pk))
+    open_export(page, white)
     box = page.locator('#before-export')
     expect(box).to_have_class('mardmo-before-export mardmo-before-export--optional')
     expect(box.locator('h1')).to_contain_text('Before you export')

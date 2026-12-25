@@ -113,16 +113,16 @@
                             </details>
                             {% endif %}
                             {% if row.action == 'reuse' %}
-                            <form method="post" action="{% url 'reuse_portal_item' project.pk %}" class="mardmo-decision__then mardmo-decision__then--use">
+                            {# Posted to the export's submit(), which shows the preview again (the checks run again) #}
+                            <form method="post" class="mardmo-decision__then mardmo-decision__then--use">
                                 {% csrf_token %}
-                                <input type="hidden" name="format" value="{{ export_format }}">
                                 <input type="hidden" name="item" value="{{ row.duplicate.item.ID }}">
                                 <input type="hidden" name="qid" value="{{ row.duplicate.qid }}">
-                                <button type="submit" class="btn btn-primary btn-sm">{% translate "Apply" %}</button>
+                                <button type="submit" name="reuse" value="reuse" class="btn btn-primary btn-sm">{% translate "Apply" %}</button>
                             </form>
                             {% endif %}
                             <a href="{% if row.locations %}{{ row.locations.0.url }}{% else %}{% url 'project' project.pk %}questionnaire/{% endif %}" target="_blank" rel="noopener"
-                               class="btn btn-default btn-sm mardmo-button-link mardmo-decision__then mardmo-decision__then--redefine">{% translate "To interview" %}</a>
+                               class="btn btn-outline-secondary btn-sm mardmo-button-link mardmo-decision__then mardmo-decision__then--redefine">{% translate "To interview" %}</a>
                         </div>
                     </fieldset>
                     {% if row.duplicate.rule == 'doi' %}
@@ -195,16 +195,6 @@
         </ul>
     </div>
     {% endif %}
-    {# "Apply" reloads the preview (the checks run again): one click is enough #}
-    <script>
-        document.querySelectorAll('#before-export .mardmo-decision__then--use').forEach(function (form) {
-            form.addEventListener('submit', function () {
-                var button = form.querySelector('button');
-                button.disabled = true;
-                button.textContent = '\u2026';
-            });
-        });
-    </script>
 </section>
 {% endwith %}
 {% endif %}

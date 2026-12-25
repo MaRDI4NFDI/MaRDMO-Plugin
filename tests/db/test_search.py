@@ -15,6 +15,7 @@ from MaRDMO import main
 from MaRDMO.core.config import get_options
 from MaRDMO.search import worker
 from MaRDMO.search.sparql import SEARCH_LIMIT
+from tests.support.html import attribute, element, elements, links as page_links, text
 
 OPTIONS = get_options()
 EGYPTIAN_OBJECTS, SIS_MODEL, QUICKSORT = 'Q6032641', 'Q6675171', 'Q6825489'
@@ -170,7 +171,7 @@ def test_the_mode_names_the_class_of_its_results(sent):
 # --- The result page ----------------------------------------------------------------------------
 
 def result_page(rf, monkeypatch, count, more=False, failed=False, language='en'):
-    '''The result page of a model search that found *count* models.'''
+    '''The results (HTML of RDMO's export step) of a model search that found *count* models.'''
     found = {'search': {'options': OPTIONS['MathematicalModel']}, 'kind': 'Mathematical Model', 'more': more,
              'search_failed': failed, 'links': [
                  {'label': f'model {number}', 'description': f'the model number {number}' if number else '',
@@ -179,7 +180,7 @@ def result_page(rf, monkeypatch, count, more=False, failed=False, language='en')
     provider.request = rf.get('/')
     monkeypatch.setattr(provider, 'get_post_data', lambda: (found, OPTIONS))
     with translation.override(language):
-        return provider.submit_mardmo_search().content.decode()
+        return provider.submit_mardmo_search().data['html']
 
 
 @pytest.mark.parametrize('count, more, heading', [
@@ -192,15 +193,17 @@ def test_the_result_page_counts_the_results(rf, monkeypatch, count, more, headin
     page = result_page(rf, monkeypatch, count, more)
     assert heading in page
     assert ('the first 100 are shown' in page) is more
-    assert ('>Mathematical Model</p>' in page) is bool(count)          # the class above the results
+    assert bool(elements(page, tag='h3')) is bool(count)               # the class above the results
     assert '&#x1F517;' not in page
 
 
 def test_the_result_page_links_the_items_with_their_descriptions(rf, monkeypatch):
     page = result_page(rf, monkeypatch, 2)
-    assert '<a href="https://example.org/Item:Q1" style="color:dodgerblue;">model 1</a>' in page
-    assert 'the model number 1' in page
-    assert page.count('font-size:14px') == 1                          # model 0 has no description
+    assert ('model 1', 'https://example.org/Item:Q1') in page_links(page)
+    assert 'the model number 1' in text(page)
+    assert len(elements(page, tag='div', cls='small')) == 1          # model 0 has no description
+    # Back to the query, or closed: both post to the query's submit()
+    assert {attribute(node, 'name') for node in elements(page, tag='button')} == {'query', 'cancel'}
 
 
 def test_a_failed_search_says_so(rf, monkeypatch):
@@ -210,5 +213,5 @@ def test_a_failed_search_says_so(rf, monkeypatch):
 
 def test_the_result_page_in_german(rf, monkeypatch):
     page = result_page(rf, monkeypatch, 3, language='de')
-    assert '3 Ergebnisse im MaRDI Portal' in page and '>Mathematisches Modell</p>' in page
+    assert '3 Ergebnisse im MaRDI Portal' in page and text(element(page, tag='h3')) == 'Mathematisches Modell'
     assert 'alphabetisch geordnet' in page

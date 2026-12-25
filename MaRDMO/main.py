@@ -2,36 +2,30 @@
 
 Provides:
 
-- :class:`BaseMaRDMOExportProvider` — abstract base carrying the MaRDI Portal
-  OAuth2 credentials and callback wiring shared by all providers that need to
-  post to the portal.
-- :class:`MaRDMOExportProvider` — "Export to MaRDI Portal" button; handles
-  preview and authenticated upload for the model, algorithm, and workflow
+- :class:`MaRDMOExportProvider` — "Export to MaRDI Portal" in RDMO's
+  "Export / Import" area: the preview with what prevents the export, then
+  the portal's login and the upload, for the model, algorithm, and workflow
   documentation catalogs.
-- :class:`MaRDMOQueryProvider` — "Query MaRDI Portal" button; handles the
-  search-catalog preview and result rendering without requiring OAuth2.
-- :func:`render_preview` — the preview page of both providers.
+- :class:`MaRDMOQueryProvider` — "Query MaRDI Portal": the query of the
+  search catalog and its results, without login.
+- :func:`preview_context` — the context of the preview of both.
 '''
 
-from abc import ABC
-
-from django import forms
-from django.conf import settings
-from django.http import HttpRequest
-from django.shortcuts import redirect, render
 from django.utils.translation import gettext, gettext_lazy as _, ngettext
 
+from rdmo.core.plugins import PluginResponse, PluginSession
 from rdmo.projects.exports import Export
+from rdmo.projects.models import Project
 
 from .core.catalogs import SEARCH, catalog_of
-from .export.duplicates import preview_duplicates
+from .export.duplicates import preview_duplicates, reuse, same_duplicate
 from . import VERSION
-from .core.config import catalog_questions, get_item_url, get_options, get_questions, get_url
+from .core.config import catalog_questions, get_item_url, get_options, get_questions
 from .project.answers import get_answers, process_question_dict
 from .export.ordering import topological_order
 from .project.pages import describe_items_without_page, distinguish_publications, link_to_pages
 from .project.writes import batched_writes
-from .export.oauth2 import OauthProviderMixin
+from .export.oauth2 import credentials, portal_client, start_upload
 from .project.pages import add_tab_names, interview_urls
 from .export.problems import attach as attach_problems, report_lines
 from .export import pipeline
@@ -116,112 +110,58 @@ def documentation_answers(project, mode = 'submit'):
     return answers, options
 
 
-def render_preview(provider, template, answers, option, submit_label, duplicates=None, gate=None):
-    """Render the documentation preview page.
+def preview_context(provider, template, answers, option, submit_label, duplicates=None, gate=None):
+    """The context of the preview (``MaRDMO/preview.html``) of *provider*.
 
     Args:
-        provider:   The export provider that shows it (:class:`MaRDMOExportProvider` or
-                    :class:`MaRDMOQueryProvider`), with ``request``, ``ExportForm``,
-                    ``project`` and ``key``.
-        template:   Template name (relative path) to include in the preview.
+        provider:   The export that shows it (:class:`MaRDMOExportProvider` or
+                    :class:`MaRDMOQueryProvider`), with ``project``.
+        template:   Template of the catalog, included in the preview.
         answers:    Prepared answers dict passed to the template context.
-        option:     Option string controlling template behaviour (passed to context).
+        option:     The options, passed to the template.
         duplicates: :class:`~MaRDMO.export.duplicates.Report` of the items that are on
                     the MaRDI Portal already; shown at the top, and while it has
                     rows the export button is disabled (#141).
         gate:       :class:`~MaRDMO.export.pipeline.Gate` of the checks; while it is
                     not clear the export button is disabled (#152).
-
-    Returns:
-        HTTP 200 response rendering ``MaRDMO/preview.html``.
     """
-    return render(
-        provider.request,
-        'MaRDMO/preview.html',
-        {
-            'form': provider.ExportForm(),
-            'include_file': template,
-            'include_params': {
-                'title': provider.project.title
-            },
-            'answers': answers,
-            'option': option,
-            'submit_label': submit_label,
-            'duplicates': duplicates,
-            'gate': gate,
-            # The interview pages of the problems' pages, linked in "Before you export"
-            'interview': interview_urls(provider.project, {problem.page.section for problem in gate.problems + gate.hints
-                                                       if problem.page is not None}) if gate else {},
-            'project': provider.project,
-            'export_format': getattr(provider, 'key', ''),
-            'mardiURI': get_item_url('mardi'),
-            'wikidataURI': get_item_url('wikidata'),
-            # Appended to the stylesheet URL so browsers reload it after an update
-            'mardmo_version': VERSION,
-        },
-        status=200
-    )
+    return {
+        'include_file': template,
+        'title': provider.project.title,
+        'answers': answers,
+        'option': option,
+        'submit_label': submit_label,
+        'duplicates': duplicates,
+        'gate': gate,
+        # The questionnaire pages of the problems' pages, linked in "Before you export"
+        'interview': interview_urls(provider.project, {problem.page.section for problem in gate.problems + gate.hints
+                                                   if problem.page is not None}) if gate else {},
+        'project': provider.project,
+        'mardiURI': get_item_url('mardi'),
+        'wikidataURI': get_item_url('wikidata'),
+        # Appended to the stylesheet URL so browsers reload it after an update
+        'mardmo_version': VERSION,
+    }
 
 
-class BaseMaRDMOExportProvider(OauthProviderMixin, Export, ABC):
-    '''Base export provider wiring MaRDMO to the MaRDI Portal OAuth2 flow.
+class _Step:
+    """What MaRDMO's exports share in RDMO 3's export area: the answers to the frontend.
 
-    Provides the concrete MaRDI Portal URLs and credentials needed by
-    :class:`~MaRDMO.export.oauth2.OauthProviderMixin`.  Subclasses implement
-    the catalog-specific :meth:`render` and :meth:`submit_*` methods.
-    '''
-    @property
-    def oauth2_client_id(self):
-        '''OAuth2 client ID read from ``settings.MARDMO_PROVIDER["mardi"]``.'''
-        return settings.MARDMO_PROVIDER['mardi']['oauth2_client_id']
+    RDMO shows the HTML of a :class:`~rdmo.core.plugins.PluginResponse` in the
+    project's "Export / Import" area and posts every form in it to ``submit()``,
+    with the name of the button clicked.
+    """
 
     @property
-    def oauth2_client_secret(self):
-        '''OAuth2 client secret read from ``settings.MARDMO_PROVIDER["mardi"]``.'''
-        return settings.MARDMO_PROVIDER['mardi']['oauth2_client_secret']
+    def response(self):
+        return PluginResponse(self)
 
-    @property
-    def authorize_url(self):
-        '''MaRDI Portal OAuth2 authorization endpoint URL.'''
-        return f"{get_url('mardi', 'uri')}/w/rest.php/oauth2/authorize"
+    def html(self, template, context):
+        return self.response.html(template, context)
 
-    @property
-    def token_url(self):
-        '''MaRDI Portal OAuth2 token exchange endpoint URL.'''
-        return f"{get_url('mardi', 'uri')}/w/rest.php/oauth2/access_token"
-
-    def get_authorize_params(self, request, state):
-        '''Return OAuth2 authorization query parameters for the MaRDI Portal.
-
-        Args:
-            request: Django HTTP request (unused — client ID is from settings).
-            state:   CSRF state token generated by the OAuth2 flow.
-
-        Returns:
-            Dict with ``response_type``, ``client_id``, and ``state`` keys.
-        '''
-        return {
-            'response_type': 'code',
-            'client_id': self.oauth2_client_id,
-            'state': state
-        }
-
-    def get_callback_data(self, request):
-        '''Return POST body fields for the MaRDI Portal token exchange request.
-
-        Args:
-            request: Django HTTP request supplying the ``code`` GET parameter.
-
-        Returns:
-            Dict with ``client_id``, ``client_secret``, ``grant_type``, and
-            ``code`` fields.
-        '''
-        return {
-            'client_id': self.oauth2_client_id,
-            'client_secret': self.oauth2_client_secret,
-            'grant_type': 'authorization_code',
-            'code': request.GET.get('code')
-        }
+    def error(self, title, *errors, back=False):
+        """An error in the export step: *title*, *errors*, and a button back to the preview if *back*."""
+        return self.html('MaRDMO/export_error.html', {'title': title, 'errors': errors, 'back': back})
 
 
 # The export page names what the export finds; the preview offered the export,
@@ -232,228 +172,177 @@ UNREACHABLE_HINT = _('The MaRDI Portal is not reachable at the moment, so the do
                      'checked completely. Nothing was exported; please try again shortly.')
 
 
-class MaRDMOExportProvider(BaseMaRDMOExportProvider):
-    '''Export provider for the "Export to MaRDI Portal" button.
+class MaRDMOExportProvider(_Step, Export):
+    """The export to the MaRDI Portal of the model, algorithm and workflow documentations.
 
-    Handles preview and authenticated Wikibase upload for the model, algorithm,
-    and workflow documentation catalogs.  Search is handled separately by
-    :class:`MaRDMOQueryProvider`.
+    ``render()`` shows the preview with what prevents the export (items on the
+    portal already, problems of the documentation).  The buttons of the
+    preview post to ``submit()``:
 
-    Attributes:
-        request: The Django HttpRequest associated with the provider.
-    '''
+    - *Cancel* goes back to the project;
+    - *Check again* shows the preview again;
+    - *Apply* of "Use this item" makes an item the portal item it duplicates (#141);
+    - the export button checks the documentation once more and sends the user
+      to the portal's login (:mod:`MaRDMO.export.oauth2`); after it, RDMO's
+      callback calls :meth:`start_upload`.
+    """
 
     label = _('Export to MaRDI Portal')
     description = _('Export the documentation of the project to the MaRDI Portal, after a preview.')
+    execute_script_tags = True
 
-    request: HttpRequest
+    @property
+    def client(self):
+        """The OAuth client of the portal login; RDMO's callback finds the login of this export by it."""
+        return portal_client(self)
 
-    class ExportForm(forms.Form):
-        '''Empty form class required by the RDMO Export provider interface.'''
+    @property
+    def session(self):
+        return PluginSession(self)
 
     def render(self):
-        '''Render the catalog-appropriate documentation preview page.
-
-        Dispatches to the correct template based on the active catalog
-        (model, algorithm, or workflow).
-
-        Returns:
-            HTTP response rendering the preview page, or an error page for
-            unsupported catalogs.
-        '''
-
+        """The preview of the documentation, with the checks of the export at the top."""
         catalog = _documenting(self.project)
+        if not catalog:
+            return self.error(_('Catalog Error'), _('The catalog is not supported by the MaRDMO Plugin.'))
 
-        if catalog:
-            answers, options = self.get_post_data('preview')
-            prepare_class, checks_class = catalog.prepare_class, catalog.checks_class
-            # Items that are on the MaRDI Portal already, at the top (#141)
-            duplicates = preview_duplicates(self.project, answers, prepare_class())
-            # Everything the export checks, so a clean preview exports (#152)
-            gate = pipeline.run(self.project, answers, prepare_class, checks_class,
-                                preview=True, duplicates=duplicates)
-            # The red marks of the pages are these problems (#152), the blue ones the hints (#167)
-            attach_problems(answers, gate.problems + gate.hints)
-            return render_preview(
-                provider=self,
-                template=catalog.template,
-                answers=answers,
-                option=options,
-                submit_label=_('Export to MaRDI Portal'),
-                duplicates=duplicates,
-                gate=gate,
-            )
-
-        return render(
-            self.request,
-            'core/error.html',
-            {
-                'title': _('Catalog Error'),
-                'errors': [_('The catalog is not supported by the MaRDMO Plugin.')]
-            },
-            status=200
-        )
+        answers, options = self.get_post_data('preview')
+        prepare_class, checks_class = catalog.prepare_class, catalog.checks_class
+        # Items that are on the MaRDI Portal already, at the top (#141)
+        duplicates = preview_duplicates(self.project, answers, prepare_class())
+        # Everything the export checks, so a clean preview exports (#152)
+        gate = pipeline.run(self.project, answers, prepare_class, checks_class,
+                            preview=True, duplicates=duplicates)
+        # The red marks of the pages are these problems (#152), the blue ones the hints (#167)
+        attach_problems(answers, gate.problems + gate.hints)
+        return self.html('MaRDMO/preview.html', preview_context(
+            self, catalog.template, answers, options, _('Export to MaRDI Portal'),
+            duplicates=duplicates, gate=gate))
 
     def submit(self):
-        '''Dispatch the form submission to the catalog-appropriate export handler.
-
-        Handles the cancel action, checks OAuth2 credentials, then routes to
-        :meth:`_submit_catalog` based on the active project catalog.
-
-        Returns:
-            HTTP redirect or rendered response from the selected submit method.
-        '''
-        if 'cancel' in self.request.POST:
-            return redirect('project', self.project.id)
-
-        if not (self.oauth2_client_id and self.oauth2_client_secret):
-            return render(
-                self.request,
-                'core/error.html',
-                {
-                    'title': _('Missing Credentials'),
-                    'errors': [_('Credentials for MaRDI Portal are missing!')]
-                },
-                status=200
-            )
+        """The buttons of the preview (see the class)."""
+        data = self.request.POST
+        if 'cancel' in data:
+            return self.response.cancel()
 
         catalog = _documenting(self.project)
-
         if not catalog:
-            return render(
-                self.request,
-                'core/error.html',
-                {
-                    'title': _('Unknown catalog'),
-                    'errors': [_('Cannot handle this catalog type.')]
-                },
-                status=400
-            )
-
+            return self.error(_('Unknown catalog'), _('Cannot handle this catalog type.'))
+        if 'reuse' in data:
+            return self._reuse(catalog, data.get('item', ''), data.get('qid', ''))
+        if 'export' not in data:
+            return self.render()
+        if not all(credentials()):
+            return self.error(_('Missing Credentials'), _('Credentials for MaRDI Portal are missing!'))
         return self._submit_catalog(catalog)
 
+    def _reuse(self, catalog, item, qid):
+        """Make *item* of the documentation the MaRDI Portal item *qid* it duplicates (#141).
+
+        Nothing of the request is trusted: the duplicate is looked up again
+        and must allow the reuse (:func:`~MaRDMO.export.duplicates.decide`).
+        The user needs RDMO's permission to change the project's answers.
+        Afterwards the preview runs its checks again: the item is no longer listed.
+        """
+        if not self.request.user.has_perm('projects.change_value_object', self.project):
+            return self.error(_('Permission denied'), _('You may not change the answers of this project.'),
+                              back=True)
+        answers, _options = self.get_post_data()
+        row = same_duplicate(preview_duplicates(self.project, answers, catalog.prepare_class()).rows, item, qid)
+        if row is None:
+            refused = _('The item is not, or no longer, a duplicate of this portal item.')
+        elif row.action != 'reuse':
+            refused = ' '.join(row.reasons) or _('This item cannot become the portal item.')
+        elif not row.portal_label:
+            refused = _('The label of the portal item could not be looked up; please try again.')
+        else:
+            reuse(self.project, row.duplicate, row.portal_label, row.portal_description)
+            return self.render()
+        return self.error(_('The portal item cannot be used'), refused, back=True)
+
     def _submit_catalog(self, catalog):
-        '''Check the documentation once more and submit it for any supported catalog.
+        """Check the documentation once more and send the user to the portal's login.
 
         Runs what the preview ran (:func:`~MaRDMO.export.pipeline.run`): the
         preview offers the export only when it found nothing, so whatever is
         found now changed since the preview (in the documentation or on the
-        MaRDI Portal).  Then delegates to :meth:`~MaRDMO.export.oauth2.OauthProviderMixin.post`
-        for the authenticated upload.
-
-        Args:
-            catalog: The project's :class:`~MaRDMO.core.catalogs.Catalog`.
-
-        Returns:
-            HTTP response — either an error page or a redirect to the OAuth
-            authorization flow.
-        '''
+        MaRDI Portal).  The payload waits in the session for :meth:`start_upload`.
+        """
         answers, __ = self.get_post_data()
         gate = pipeline.run(self.project, answers, catalog.prepare_class, catalog.checks_class)
         if gate.unreachable:
-            return render(self.request, 'core/error.html', {
-                'title': _('MaRDI Portal not reachable'),
-                'errors': [gate.unreachable, UNREACHABLE_HINT],
-            }, status=200)
+            return self.error(_('MaRDI Portal not reachable'), gate.unreachable, UNREACHABLE_HINT, back=True)
         if gate.internal:
             # MaRDMO's error, not the documentation's: nothing changed
-            return render(self.request, 'core/error.html', {
-                'title': _('Export not possible'), 'errors': [str(problem.message) for problem in gate.problems],
-            }, status=200)
+            return self.error(_('Export not possible'), *[str(problem.message) for problem in gate.problems])
         if gate.problems:
-            return render(self.request, 'core/error.html', {
-                'title': _('Incomplete or Inconsistent Documentation'),
-                'errors': [CHANGED_HINT, *report_lines(gate.problems)],
-            }, status=200)
-        return self.post(self.request, gate.payload, topological_order(gate.dependency))
+            return self.error(_('Incomplete or Inconsistent Documentation'),
+                              CHANGED_HINT, *report_lines(gate.problems), back=True)
+        self.session.set('export', {'project': self.project.pk, 'payload': gate.payload,
+                                    'dependency': list(topological_order(gate.dependency))})
+        return self.client.redirect(next_method='start_upload')
+
+    def start_upload(self):
+        """After the portal's login (called by RDMO's callback): start the upload of the waiting export.
+
+        The export is created without project; the project is the one the
+        payload was made of, and the user must still be allowed to export it.
+        The token is used for this upload only: the next export asks the
+        portal again.
+        """
+        waiting = self.session.pop('export')
+        access_token = self.client.access_token
+        self.client.clear_token()
+        if not waiting:
+            return self.client.render_error(_('OAuth authorization successful'),
+                                            _('But no export is waiting any more.'))
+        project = Project.objects.filter(pk=waiting['project']).first()
+        if project is None or not self.request.user.has_perm('projects.export_project_object', project):
+            return self.client.render_error(_('Export not possible'),
+                                            _('You may not export this project.'))
+        return start_upload(self.request, access_token, waiting['payload'], waiting['dependency'], project)
 
     def get_post_data(self, mode = 'submit'):
-        '''The answers of the project as the preview and the export read them (:func:`documentation_answers`).'''
+        """The answers of the project as the preview and the export read them (:func:`documentation_answers`)."""
         return documentation_answers(self.project, mode)
 
 
-class MaRDMOQueryProvider(Export):
-    '''Export provider for the "Query MaRDI Portal" button.
+class MaRDMOQueryProvider(_Step, Export):
+    """The query of the MaRDI Portal for the items the search catalog asks for.
 
-    Handles the search-catalog preview (showing a form to configure the query)
-    and the submit action (executing the search and rendering matching results).
-    Does not require OAuth2 — no portal writes are performed.
-
-    Attributes:
-        request: The Django HttpRequest associated with the provider.
-    '''
+    ``render()`` shows the query (SPARQL), ``submit()`` its results; no login,
+    nothing is written to the portal.
+    """
 
     label = _('Query MaRDI Portal')
     description = _('Search the MaRDI Portal for the items the project asks for.')
 
-    request: HttpRequest
-
-    class ExportForm(forms.Form):
-        '''Empty form class required by the RDMO Export provider interface.'''
-
     def render(self):
-        '''Render the search configuration preview page.
-
-        Returns:
-            HTTP response rendering ``MaRDMO/preview_search.html``, or an error
-            page if the active catalog is not the search catalog.
-        '''
-        if getattr(catalog_of(self.project), 'kind', None) == SEARCH:
-            answers, options = self.get_post_data()
-            return render_preview(
-                provider = self,
-                template = 'MaRDMO/preview_search.html',
-                answers = answers,
-                option = options,
-                submit_label = _('Query MaRDI Portal'),
-            )
-
-        return render(
-            self.request,
-            'core/error.html',
-            {
-                'title': _('Catalog Error'),
-                'errors': [_('The catalog is not supported by the MaRDMO Query Plugin.')]
-            },
-            status=200
-        )
+        """The SPARQL query of the project, with the button that runs it."""
+        if getattr(catalog_of(self.project), 'kind', None) != SEARCH:
+            return self.error(_('Catalog Error'), _('The catalog is not supported by the MaRDMO Query Plugin.'))
+        answers, options = self.get_post_data()
+        return self.html('MaRDMO/preview.html', preview_context(
+            self, 'MaRDMO/preview_search.html', answers, options, _('Query MaRDI Portal')))
 
     def submit(self):
-        '''Execute the MaRDI Portal query and render the results page.
-
-        Handles the cancel action (redirects to the project page), then calls
-        :meth:`submit_mardmo_search` for the search catalog.
-
-        Returns:
-            HTTP redirect or rendered results response.
-        '''
-        if 'cancel' in self.request.POST:
-            return redirect('project', self.project.id)
-
-        if getattr(catalog_of(self.project), 'kind', None) == SEARCH:
-            return self.submit_mardmo_search()
-
-        return render(
-            self.request,
-            'core/error.html',
-            {
-                'title': _('Unknown catalog'),
-                'errors': [_('Cannot handle this catalog type.')]
-            },
-            status=400
-        )
+        """*Cancel* goes back to the project, *Back to the query* to the query; else the results."""
+        data = self.request.POST
+        if 'cancel' in data:
+            return self.response.cancel()
+        if getattr(catalog_of(self.project), 'kind', None) != SEARCH:
+            return self.error(_('Unknown catalog'), _('Cannot handle this catalog type.'))
+        if 'export' not in data:
+            return self.render()
+        return self.submit_mardmo_search()
 
     def submit_mardmo_search(self):
-        '''Execute a MaRDI Portal search and render the matching results.
+        """Run the query on the MaRDI Portal and show the matching items.
 
         The headline counts the results, or says that there are more than
         :data:`~MaRDMO.search.sparql.SEARCH_LIMIT`; the class of the search
         mode stands above them, as on the result page of the export.
-
-        Returns:
-            Rendered ``MaRDMO/search_results.html`` response with the list of
-            matching portal items.
-        '''
+        """
         answers, _options = self.get_post_data()
         kind, count = answers.get('kind'), len(answers['links'])
         if answers.get('more'):
@@ -464,22 +353,17 @@ class MaRDMOQueryProvider(Export):
         else:
             heading = gettext('No results in the MaRDI Portal')
 
-        return render(
-            self.request,
-            'MaRDMO/search_results.html',
-            {
-                'heading': heading,
-                'kind': gettext(kind) if kind else '',
-                'links': answers['links'],
-                'more': answers.get('more', False),
-                'limit': SEARCH_LIMIT,
-                'searchFailed': answers.get('search_failed', False),
-            },
-            status=200
-        )
+        return self.html('MaRDMO/search_results.html', {
+            'heading': heading,
+            'kind': gettext(kind) if kind else '',
+            'links': answers['links'],
+            'more': answers.get('more', False),
+            'limit': SEARCH_LIMIT,
+            'searchFailed': answers.get('search_failed', False),
+        })
 
     def get_post_data(self):
-        '''Load and execute the search query for the search catalog.
+        """Load and execute the search query for the search catalog.
 
         Reads the search configuration from RDMO project values and dispatches
         to the :func:`~MaRDMO.search.worker.search` function to retrieve
@@ -489,7 +373,7 @@ class MaRDMOQueryProvider(Export):
         Returns:
             Tuple ``(answers, options)`` where *answers* contains the search
             results and *options* maps RDMO option URIs to their string values.
-        '''
+        """
         options = get_options()
 
         answers = process_question_dict(

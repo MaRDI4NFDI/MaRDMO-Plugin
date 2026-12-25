@@ -11,7 +11,7 @@ from rdmo.questions.models import Page
 from MaRDMO.core.constants import BASE_URI
 from MaRDMO.export.payload import DocumentationProblem, GeneratePayload, PortalUnavailable
 from tests.db.conftest import without_description
-from tests.support.html import element, elements, export_button, export_page, links, preview_page, text
+from tests.support.html import answered, element, elements, export_button, export_page, links, preview_page, text
 
 
 def test_complete_documentation_can_be_exported(white, client):
@@ -26,10 +26,10 @@ def test_problems_are_listed_with_links_and_the_export_is_disabled(white, client
     problems = element(html, id='export-problems')
     assert 'Formula, conservation law for the opiate-using career ODE model (F2)' in text(problems)
     assert 'Missing Short Description' in text(problems)
-    # Linked to the page in the preview, and to the interview page of the formulas (RDMO opens the page, the tab is named)
+    # Linked to the page in the preview, and to the questionnaire page of the formulas (RDMO opens the page, the tab is named)
     page = Page.objects.get(attribute__uri=f'{BASE_URI}domain/formulation', sections__catalogs=white.catalog)
     assert links(problems) == [('conservation law for the opiate-using career ODE model', '#page-formulation-1'),
-                               ('To interview', f'/projects/{white.pk}/interview/{page.pk}/')]
+                               ('To interview', f'/projects/{white.pk}/questionnaire/{page.pk}/')]
     assert elements(html, id='page-formulation-1')
     assert '1 point to fix in the documentation' in text(element(html, id='before-export'))
     assert export_button(html) == 'disabled'
@@ -77,7 +77,7 @@ def test_a_formula_the_tex_check_fails_on_passes_unverified(white, client, monke
 def test_the_export_checks_again_and_names_what_changed(white, client):
     assert export_button(preview_page(client, white)) == 'enabled'
     without_description(white, 'formulation', 1)       # after the preview
-    page = text(export_page(client, white).content.decode())
+    page = text(answered(export_page(client, white)))
     assert 'Something changed since the preview' in page
     assert 'Formula (Page F2): Missing Short Description' in page
 

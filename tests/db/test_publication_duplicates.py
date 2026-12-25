@@ -23,7 +23,7 @@ from MaRDMO.export.items import unique_items
 from MaRDMO.export.payload import DocumentationProblem, GeneratePayload, PortalUnavailable
 from MaRDMO.sources.portal import PortalItems
 from tests.db.conftest import answer, save
-from tests.support.html import attribute, element, elements, links, preview_page, text
+from tests.support.html import answered, attribute, element, elements, export_page, links, preview_page, text
 
 ITEMS = get_items()
 PUBLICATION = {'class': {ITEMS['scholarly article']}, 'community': set(), 'profile': set()}
@@ -102,10 +102,11 @@ def test_the_preview_lists_a_publication_with_the_doi_of_a_portal_item(model, cl
             'publication with this title and description') in text(html)
 
 
-def test_use_the_portal_publication(model, client, found):
-    response = client.post(f'/services/reuse/{model.pk}/',
-                           {'format': 'wikibase', 'item': 'user:hestenes', 'qid': 'Q5814205'})
-    assert response.status_code == 302
+def test_use_the_portal_publication(model, client, found, monkeypatch):
+    # Afterwards the export shows the preview again; its checks of the portal item are not recorded here
+    monkeypatch.setattr('MaRDMO.main.MaRDMOExportProvider.render', lambda self: self.response.json({'html': 'preview again'}))
+    response = export_page(client, model, reuse='reuse', item='user:hestenes', qid='Q5814205')
+    assert answered(response) == 'preview again'
     page = model.values.get(attribute__uri=f'{BASE_URI}domain/publication/id', set_index=0)
     assert page.external_id == 'mardi:Q5814205'
     name = model.values.get(attribute__uri=f'{BASE_URI}domain/publication/name', set_index=0).text
