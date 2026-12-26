@@ -1,4 +1,4 @@
-{% load i18n static %}
+{% load i18n static mardmo_tags %}
 {# The graph view: a Cytoscape graph of graph_data with the texts graph_texts (export/success.py); #}
 {# the page has the tab buttons tab-list-btn / tab-graph-btn and the list in #view-list.          #}
 <div id="view-graph" hidden>
@@ -21,4 +21,4 @@
 {{ graph_texts|json_script:"graph-texts" }}
 <script>var MARDI_URI = "{{ mardi_uri|escapejs }}";</script>
 <script src="{% static 'MaRDMO/js/cytoscape.min.js' %}"></script>
-<script src="{% static 'MaRDMO/js/result_graph.js' %}?v={{ mardmo_version }}"></script>
+<script src="{% mardmo_static 'MaRDMO/js/result_graph.js' %}"></script>

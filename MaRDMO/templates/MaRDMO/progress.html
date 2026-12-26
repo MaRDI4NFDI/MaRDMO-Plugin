@@ -1,6 +1,6 @@
 {% extends 'core/main.html' %}
 {% load i18n %}
-{% load static %}
+{% load static mardmo_tags %}
 
 {% block main %}
 <div id="progress-root"
@@ -64,5 +64,5 @@
     </div>
 </div>
 
-<script src="{% static 'MaRDMO/js/progress.js' %}?v={{ mardmo_version }}"></script>
+<script src="{% mardmo_static 'MaRDMO/js/progress.js' %}"></script>
 {% endblock %}

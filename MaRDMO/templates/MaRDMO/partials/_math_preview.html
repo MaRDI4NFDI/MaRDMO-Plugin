@@ -1,4 +1,4 @@
-{% load i18n static %}
+{% load i18n static mardmo_tags %}
 {% comment %}
 MaRDMO's preview of LaTeX below the formula and symbol questions of RDMO's
 interview (MaRDMO/js/math-preview.js), added to the page by
@@ -9,7 +9,7 @@ a pause in typing it asks MaRDMO's tex_check view for the MaRDI Portal's
 verdict (#190), with the CSRF token of this page.
 {% endcomment %}
 {% include "MaRDMO/partials/_mathjax_safe_config.html" %}
-<script src="{% static 'MaRDMO/js/math-preview.js' %}"
+<script src="{% mardmo_static 'MaRDMO/js/math-preview.js' %}"
         data-mathjax="{% static 'MaRDMO/js/mathjax/es5/tex-mml-chtml.js' %}"
         data-tex-check="{% url 'tex_check' %}" data-csrf="{{ csrf_token }}"
         data-text-error="{% translate 'MathJax cannot show this formula:' %}"

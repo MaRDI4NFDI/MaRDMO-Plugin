@@ -20,7 +20,6 @@ from rdmo.projects.models import Project
 
 from .core.catalogs import SEARCH, catalog_of
 from .export.duplicates import preview_duplicates, reuse, same_duplicate
-from . import VERSION
 from .core.config import catalog_questions, get_item_url, get_options, get_questions
 from .project.answers import get_answers, process_question_dict
 from .export.ordering import topological_order
@@ -141,8 +140,6 @@ def preview_context(provider, template, answers, option, submit_label, duplicate
         'project': provider.project,
         'mardiURI': get_item_url('mardi'),
         'wikidataURI': get_item_url('wikidata'),
-        # Appended to the stylesheet URL so browsers reload it after an update
-        'mardmo_version': VERSION,
     }
 
 

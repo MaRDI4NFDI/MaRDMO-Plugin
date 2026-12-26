@@ -29,7 +29,7 @@ def test_problems_are_listed_with_links_and_the_export_is_disabled(white, client
     # Linked to the page in the preview, and to the questionnaire page of the formulas (RDMO opens the page, the tab is named)
     page = Page.objects.get(attribute__uri=f'{BASE_URI}domain/formulation', sections__catalogs=white.catalog)
     assert links(problems) == [('conservation law for the opiate-using career ODE model', '#page-formulation-1'),
-                               ('To interview', f'/projects/{white.pk}/questionnaire/{page.pk}/')]
+                               ('To the questionnaire', f'/projects/{white.pk}/questionnaire/{page.pk}/')]
     assert elements(html, id='page-formulation-1')
     assert '1 point to fix in the documentation' in text(element(html, id='before-export'))
     assert export_button(html) == 'disabled'

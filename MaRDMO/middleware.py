@@ -50,7 +50,6 @@ from django.template.loader_tags import ExtendsNode
 from django.urls import NoReverseMatch, reverse
 from django.utils.translation import gettext as _
 
-from . import VERSION
 from .components.dropdowns import BADGES
 from .core.catalogs import catalog_of
 from .core.tabs import TAB_PREFIXES
@@ -74,7 +73,7 @@ def interview_scripts(catalog, request=None, project=None):
     *project* (its ID) gives the review of imported answers its URL (#361);
     without it, or without MaRDMO's URLs in the instance, there is no review.
     '''
-    context = {'badges': json.dumps(BADGES), 'tab_names': catalog in TAB_PREFIXES, 'mardmo_version': VERSION,
+    context = {'badges': json.dumps(BADGES), 'tab_names': catalog in TAB_PREFIXES,
                'review_url': review_url(project), 'review_texts': json.dumps(review_texts())}
     return render_to_string(SCRIPTS, context, request=request)
 

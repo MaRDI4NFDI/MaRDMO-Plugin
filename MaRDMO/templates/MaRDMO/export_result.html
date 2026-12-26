@@ -1,7 +1,7 @@
 
 {% extends 'core/main.html' %}
 {% load i18n %}
-{% load static %}
+{% load static mardmo_tags %}
 
 {% block main %}
 <script>
@@ -13,7 +13,7 @@ window.MathJax = {
 {% include "MaRDMO/partials/_mathjax_safe_config.html" %}
 <script type="text/javascript" id="MathJax-script" async
         src="{% static 'MaRDMO/js/mathjax/es5/tex-svg.js' %}"></script>
-<link rel="stylesheet" href="{% static 'MaRDMO/css/result.css' %}?v={{ mardmo_version }}">
+<link rel="stylesheet" href="{% mardmo_static 'MaRDMO/css/result.css' %}">
 <div align='center' class="mardmo-result">
     {% include "MaRDMO/partials/_result_header.html" with graph_credits=True %}
 

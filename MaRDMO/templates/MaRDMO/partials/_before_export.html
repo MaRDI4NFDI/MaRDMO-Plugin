@@ -60,7 +60,7 @@
                 {% endif %}
                 <div class="mardmo-duplicate__details">
                     <div class="mardmo-duplicate__where">
-                        <span class="mardmo-caption">{% translate "In the interview" %}</span>
+                        <span class="mardmo-caption">{% translate "In the questionnaire" %}</span>
                         {% for place in row.locations %}
                             <a href="{{ place.url }}" target="_blank" rel="noopener">{{ place.page }}</a>, {{ place.tab }}<br>
                         {% empty %}
@@ -93,7 +93,7 @@
                                 {# A publication with the DOI of a portal item is that item: there is nothing to redefine (#158) #}
                                 {% if row.duplicate.rule != 'doi' %}
                                 <input type="radio" name="decision-{{ number }}" id="redefine-{{ number }}" value="redefine" class="mardmo-decision__redefine">
-                                <label for="redefine-{{ number }}" title="{% if row.duplicate.item.identifiers %}{% translate 'Redefine: go back to the interview and check the identifier of the publication.' %}{% elif row.action == 'replace' %}{% translate 'Redefine: go back to the interview and choose another item, or make it a new item.' %}{% elif row.duplicate.rule == 'documentation' %}{% translate 'Redefine: go back to the interview and give your item a new label and description, or select the Wikidata item there.' %}{% else %}{% translate 'Redefine: go back to the interview and give your item a new label and description.' %}{% endif %}">{% translate "Redefine" %}</label>
+                                <label for="redefine-{{ number }}" title="{% if row.duplicate.item.identifiers %}{% translate 'Redefine: go back to the questionnaire and check the identifier of the publication.' %}{% elif row.action == 'replace' %}{% translate 'Redefine: go back to the questionnaire and choose another item, or make it a new item.' %}{% elif row.duplicate.rule == 'documentation' %}{% translate 'Redefine: go back to the questionnaire and give your item a new label and description, or select the Wikidata item there.' %}{% else %}{% translate 'Redefine: go back to the questionnaire and give your item a new label and description.' %}{% endif %}">{% translate "Redefine" %}</label>
                                 {% endif %}
                             </span>
                             {% if row.action != 'reuse' %}
@@ -128,7 +128,7 @@
                             </form>
                             {% endif %}
                             <a href="{% if row.locations %}{{ row.locations.0.url }}{% else %}{% url 'project' project.pk %}questionnaire/{% endif %}" target="_blank" rel="noopener"
-                               class="btn btn-outline-secondary btn-sm mardmo-button-link mardmo-decision__then mardmo-decision__then--redefine">{% translate "To interview" %}</a>
+                               class="btn btn-outline-secondary btn-sm mardmo-button-link mardmo-decision__then mardmo-decision__then--redefine">{% translate "To the questionnaire" %}</a>
                         </div>
                     </fieldset>
                     {% if row.duplicate.rule == 'doi' %}
@@ -136,7 +136,7 @@
                         {% blocktranslate trimmed with qid=row.duplicate.qid identifier=row.identifier %}
                         The MaRDI Portal has this {{ identifier }} as {{ qid }}: it is this publication. If the {{ identifier }} is wrong, correct it on the publication's page.
                         {% endblocktranslate %}
-                        <a href="{% if row.locations %}{{ row.locations.0.url }}{% else %}{% url 'project' project.pk %}questionnaire/{% endif %}" target="_blank" rel="noopener">{% translate "To interview" %}</a>
+                        <a href="{% if row.locations %}{{ row.locations.0.url }}{% else %}{% url 'project' project.pk %}questionnaire/{% endif %}" target="_blank" rel="noopener">{% translate "To the questionnaire" %}</a>
                     </p>
                     {% endif %}
                     {% endwith %}
@@ -164,7 +164,7 @@
             <li>
                 <strong>{% translate page.title %}</strong>, {% if page.label %}{{ page.label }} ({{ page.name }}){% else %}{{ page.name }}{% endif %}
                 ({% blocktranslate trimmed count counter=page.claims|length %}{{ counter }} imported answer{% plural %}{{ counter }} imported answers{% endblocktranslate %}){% if page.url %}
-                <a href="{{ page.url }}" target="_blank" rel="noopener" class="mardmo-interview-link">{% translate "To interview" %}</a>{% endif %}
+                <a href="{{ page.url }}" target="_blank" rel="noopener" class="mardmo-interview-link">{% translate "To the questionnaire" %}</a>{% endif %}
             </li>
             {% endfor %}
         </ul>
@@ -181,12 +181,12 @@
         {% endif %}
 
         {% if gate.problems %}
-        <p>{% translate "Fix these points in the interview, then open the preview again." %}</p>
+        <p>{% translate "Fix these points in the questionnaire, then open the preview again." %}</p>
         <ul class="mardmo-problems">
             {% for section, page, messages in gate.groups %}
             <li>
                 <strong>{% translate section %}</strong>{% if page %}, {{ page }}{% with url=interview|get_item:page.section %}{% if url %}
-                <a href="{{ url }}" target="_blank" rel="noopener" class="mardmo-interview-link">{% translate "To interview" %}</a>{% endif %}{% endwith %}{% endif %}
+                <a href="{{ url }}" target="_blank" rel="noopener" class="mardmo-interview-link">{% translate "To the questionnaire" %}</a>{% endif %}{% endwith %}{% endif %}
                 <ul>
                     {% for message in messages %}
                     <li class="mardmo-error">{{ message }}</li>
@@ -206,14 +206,14 @@
             {% blocktranslate trimmed %}
             These items are on the MaRDI Portal already and lack something, or have a value the portal
             should not have. The export does not need it: you can export as it is. What you add in the
-            interview is added to the portal item.
+            questionnaire is added to the portal item.
             {% endblocktranslate %}
         </p>
         <ul class="mardmo-problems">
             {% for section, page, messages in gate.hint_groups %}
             <li>
                 <strong>{% translate section %}</strong>{% if page %}, {{ page }}{% with url=interview|get_item:page.section %}{% if url %}
-                <a href="{{ url }}" target="_blank" rel="noopener" class="mardmo-interview-link">{% translate "To interview" %}</a>{% endif %}{% endwith %}{% endif %}
+                <a href="{{ url }}" target="_blank" rel="noopener" class="mardmo-interview-link">{% translate "To the questionnaire" %}</a>{% endif %}{% endwith %}{% endif %}
                 <ul>
                     {% for message in messages %}
                     <li class="mardmo-hint">{{ message }}</li>

@@ -44,7 +44,7 @@ from rdmo.projects.imports import Import
 from rdmo.projects.models import Project
 from rest_framework.exceptions import ValidationError as UploadError
 
-from . import VERSION, services
+from . import services
 from .core.catalogs import catalog_of
 from .core.ids import is_portal_item, new_publication
 from .exchange.document import (
@@ -219,7 +219,6 @@ def summary_context(project, document, stored):
                  + list(stored.get('hints') or []),
         'preview': preview,
         'graph_data': document_graph(preview), 'graph_texts': graph_texts(),
-        'mardmo_version': VERSION,
     }
 
 

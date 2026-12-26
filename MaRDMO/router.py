@@ -170,18 +170,29 @@ def _forget_request_path(sender, **kwargs):  # pylint: disable=unused-argument
         match = resolve(path)
     except Resolver404:
         return
-    if match.view_name != _COPY_SET_VIEW:
-        return
-    projects = Project.objects.filter(pk=match.kwargs.get('parent_lookup_project'))
+    if match.view_name == _COPY_SET_VIEW:
+        project = _documenting_project(match.kwargs.get('parent_lookup_project'))
+        if project is not None:
+            copied = _copied_tab(project.pk, data)
+            give_copies_their_ids(project.pk)
+            if copied:
+                source_project, section, source_page, original, page = copied
+                copy_records(project.pk, section, page, source_project, source_page, original)
+    elif _is_parent_import(match):
+        # Answers copied from the parent project are copies as well (#409): a tab whose own item is
+        # in the project already gets an ID of its own; the links go with the first tab
+        project = _documenting_project(match.kwargs.get('pk'))
+        if project is not None:
+            give_copies_their_ids(project.pk)
+
+
+def _documenting_project(project_id):
+    '''The project *project_id* of the current site if its catalog documents items, else ``None``.'''
+    projects = Project.objects.filter(pk=project_id)
     if settings.MULTISITE:
         projects = projects.filter(site_id=settings.SITE_ID)
     project = projects.select_related('catalog').first()
-    if project is not None and getattr(catalog_of(project), 'documents', False):
-        copied = _copied_tab(project.pk, data)
-        give_copies_their_ids(project.pk)
-        if copied:
-            source_project, section, source_page, original, page = copied
-            copy_records(project.pk, section, page, source_project, source_page, original)
+    return project if project is not None and getattr(catalog_of(project), 'documents', False) else None
 
 
 def _copied_tab(project_id, data):
@@ -207,16 +218,32 @@ def _copied_tab(project_id, data):
 # confirmation of the import's preview, posted to its API (#405)
 _IMPORT_VIEWS = {'v1-projects:project-create-import', 'v1-projects:project-update-import'}
 
+# RDMO 3's import of answers from the parent project: not a file, but copies (#409)
+_PARENT_IMPORTS = {'rdmo.projects.imports.ParentImport', 'rdmo.projects.imports.plugins.parent.ParentImport'}
 
-def _view_name():
-    '''The name of the view of the current request, or ``None`` (no request, or not one of a view).'''
+
+def _match():
+    '''The resolved URL of the current request, or ``None`` (no request, or not one of a view).'''
     path = _request_path.get()
     if not path:
         return None
     try:
-        return resolve(path).view_name
+        return resolve(path)
     except Resolver404:
         return None
+
+
+def _view_name():
+    '''The name of the view of the current request, or ``None`` (no request, or not one of a view).'''
+    match = _match()
+    return match.view_name if match else None
+
+
+def _is_parent_import(match):
+    '''Return ``True`` if *match* is RDMO's import of answers from the parent project (any key the site gives it).'''
+    if match is None or match.view_name != 'v1-projects:project-update-import':
+        return False
+    return getattr(settings, 'PROJECT_IMPORTS', {}).get(match.kwargs.get('key')) in _PARENT_IMPORTS
 
 
 def _is_project_import():
@@ -225,9 +252,11 @@ def _is_project_import():
     Its answers are saved as the file has them: a project made before 0.8.0
     keeps "not found" as the ID of its own items, and the preview reports it
     (export.checks.OLD_PROJECT) instead of the relations that new IDs would
-    break; a project of 0.8.0 has no "not found".
+    break; a project of 0.8.0 has no "not found".  The import from the parent
+    project is no file: its answers are copies (#409, :func:`_forget_request_path`).
     '''
-    return _view_name() in _IMPORT_VIEWS
+    match = _match()
+    return match is not None and match.view_name in _IMPORT_VIEWS and not _is_parent_import(match)
 
 
 def _is_interview_save():

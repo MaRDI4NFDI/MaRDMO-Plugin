@@ -221,6 +221,13 @@ item.  Checks and preview report both tabs as one item ("Same Item as Page
 to the first.  Deleting the original leaves them with the copy, which has
 the item's ID.
 
+RDMO 3's import of answers from the parent project ("Parent project" under
+"Export / Import") copies answers as well, not a file: its answers get real
+IDs like the questionnaire's (an import of a file keeps the IDs it has), and
+at the end of its request the same rule applies, so a tab of an own item the
+project holds already (e.g. taken over earlier) gets an ID of its own (#409).
+The other tabs keep the parent's IDs, and so do the links between them.
+
 ## In the export
 
 The user's own items with the same name and description are one item: the

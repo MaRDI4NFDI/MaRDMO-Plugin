@@ -1,4 +1,4 @@
-{% load i18n static %}
+{% load i18n static mardmo_tags %}
 {% comment %}
 MaRDMO's scripts in RDMO's interview, added to the page by
 MaRDMO.middleware.MaRDMOInterview or by the template tag
@@ -19,11 +19,11 @@ Their look is in MaRDMO/css/interview.css, linked before the scripts: it is
 loaded before they run.  Its link carries data-mardmo-interview
 (MaRDMO.middleware.MARKER): the middleware leaves a page that has it as it is.
 {% endcomment %}
-<link rel="stylesheet" data-mardmo-interview href="{% static 'MaRDMO/css/interview.css' %}?v={{ mardmo_version }}">
+<link rel="stylesheet" data-mardmo-interview href="{% mardmo_static 'MaRDMO/css/interview.css' %}">
 {% include "MaRDMO/partials/_math_preview.html" %}
-<script src="{% static 'MaRDMO/js/selected-layout.js' %}" data-badges="{{ badges }}" defer></script>
-<script src="{% static 'MaRDMO/js/fill-indicator.js' %}"
+<script src="{% mardmo_static 'MaRDMO/js/selected-layout.js' %}" data-badges="{{ badges }}" defer></script>
+<script src="{% mardmo_static 'MaRDMO/js/fill-indicator.js' %}"
         data-text-mardi="{% translate 'MaRDMO is filling in the documentation from the MaRDI Portal…' %}"
         data-text-wikidata="{% translate 'MaRDMO is filling in the documentation from Wikidata…' %}" defer></script>
-<script src="{% static 'MaRDMO/js/tabs.js' %}" data-active="{{ tab_names|yesno:'true,false' }}" defer></script>
-{% if review_url %}<script src="{% static 'MaRDMO/js/review.js' %}?v={{ mardmo_version }}" data-url="{{ review_url }}" data-texts="{{ review_texts }}" defer></script>{% endif %}
+<script src="{% mardmo_static 'MaRDMO/js/tabs.js' %}" data-active="{{ tab_names|yesno:'true,false' }}" defer></script>
+{% if review_url %}<script src="{% mardmo_static 'MaRDMO/js/review.js' %}" data-url="{{ review_url }}" data-texts="{{ review_texts }}" defer></script>{% endif %}
