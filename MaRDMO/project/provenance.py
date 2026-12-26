@@ -15,6 +15,11 @@ its answer at the import.  Reading the project gives back the claims whose
 answer still has that value (:func:`MaRDMO.exchange.document.read_document`):
 an answer the user changed is the user's own.
 
+A record may also say who confirmed the page and when (``confirmed``,
+#361): the user checked the imported answers against the source.
+:func:`confirm` sets it and :func:`unconfirm` takes it back; a new import
+of the page writes a new record, without it.
+
 - A page switched to another item, or deleted, loses its record
   (:func:`~MaRDMO.project.records.forget_page`); :func:`provenance_of` checks
   that the page still has the item.
@@ -36,7 +41,7 @@ from rdmo.projects.models import Value
 from ..core.constants import BASE_URI
 from .records import DOMAIN, PageRecords
 
-__all__ = ['ATTRIBUTE', 'Provenance', 'provenance_of', 'record', 'recorded_pages']
+__all__ = ['ATTRIBUTE', 'Provenance', 'confirm', 'provenance_of', 'record', 'recorded_pages', 'unconfirm']
 
 # The attribute of the provenance's answers (in the questionnaire's attributes.xml, no question)
 ATTRIBUTE = f'{BASE_URI}domain/mardmo-provenance'
@@ -52,16 +57,21 @@ class Provenance:
     *claims* are dicts with the keys of a claim of the document but
     ``item`` (``key``, ``row``, ``basis``, ``evidence``, ``reason``,
     ``verified``) and ``value``, what the answer was at the import.
+    *confirmed* is ``None`` or who confirmed the page and when
+    (``{'user': username, 'date': ISO time}``, #361).
     '''
 
     item: str
     producer: dict = field(default_factory=dict)
     date: str = ''
     claims: list = field(default_factory=list)
+    confirmed: dict | None = None
 
     def dumps(self):
-        return json.dumps({'item': self.item, 'producer': self.producer, 'date': self.date, 'claims': self.claims},
-                          ensure_ascii=False)
+        data = {'item': self.item, 'producer': self.producer, 'date': self.date, 'claims': self.claims}
+        if self.confirmed:
+            data['confirmed'] = self.confirmed
+        return json.dumps(data, ensure_ascii=False)
 
     @classmethod
     def loads(cls, text):
@@ -81,7 +91,16 @@ class Provenance:
         if not (isinstance(item, str) and item and isinstance(producer, dict) and isinstance(date, str)
                 and isinstance(claims, list) and all(map(_valid_claim, claims))):
             return None
-        return cls(item=item, producer=producer, date=date, claims=claims)
+        confirmed = data.get('confirmed')
+        if confirmed is not None and not _valid_confirmation(confirmed):
+            return None
+        return cls(item=item, producer=producer, date=date, claims=claims, confirmed=confirmed)
+
+
+def _valid_confirmation(confirmed):
+    '''Whether *confirmed* (from JSON) has the shape :func:`confirm` writes.'''
+    return (isinstance(confirmed, dict) and set(confirmed) == {'user', 'date'}
+            and all(isinstance(confirmed[key], str) and confirmed[key] for key in confirmed))
 
 
 def _valid_claim(claim):
@@ -109,6 +128,25 @@ def _provenance_of(project, section, page):
     holds = Value.objects.filter(project=project, snapshot=None, attribute__uri=f'{DOMAIN}{section}/id',
                                  set_prefix='', set_index=page, external_id=provenance.item).exists()
     return provenance if holds else None
+
+
+def confirm(project, section, page, user, date):
+    '''Note that *user* (a username) confirmed the page at *date* (ISO time); ``False`` if the page has no record.'''
+    return bool(STORE.safely(_set_confirmed, project, section, page, {'user': user, 'date': date}))
+
+
+def unconfirm(project, section, page):
+    '''Take back the confirmation of the page; ``False`` if the page has no record.'''
+    return bool(STORE.safely(_set_confirmed, project, section, page, None))
+
+
+def _set_confirmed(project, section, page, confirmed):
+    provenance = _provenance_of(project, section, page)
+    if provenance is None:
+        return False
+    provenance.confirmed = confirmed
+    project_id = getattr(project, 'pk', project)
+    return STORE.save(project_id, section, page, provenance.dumps(), STORE.entry(project_id, section, page))
 
 
 def recorded_pages(project):

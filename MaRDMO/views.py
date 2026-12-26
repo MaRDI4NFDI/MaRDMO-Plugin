@@ -10,6 +10,8 @@ Provides:
 - ``show_progress``  — HTML view that renders a live progress page for a running task
 - ``show_success``   — HTML view that renders the completed-task result page
 - ``check_tex``      — POST endpoint: the portal's verdict on a formula typed into the interview (#190)
+- ``show_review``    — JSON: the pages of a project whose imported answers need checking (#361)
+- ``confirm_page``   — POST endpoint: confirm a page, or take the confirmation back (#361)
 
 Success page (``show_success``)
 --------------------------------
@@ -34,9 +36,11 @@ edge properties.
 
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse, Http404
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
+from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST
+from rdmo.projects.models import Project
 
 from . import VERSION
 from .core.config import get_item_url
@@ -48,6 +52,8 @@ from .export.store import (
     _job_belongs_to_session,
 )
 from .components.tex_check import check_formula
+from .exchange.review import page_review, review
+from .project.provenance import confirm, unconfirm
 
 
 @login_required
@@ -187,3 +193,54 @@ def check_tex(request):
     if not tex.strip() or len(tex) > TEX_CHECK_MAX_LENGTH:
         return JsonResponse({'error': 'tex'}, status=400)
     return JsonResponse(check_formula(tex))
+
+
+def _project(request, project_id, permission):
+    '''The project *project_id* if the user may see its answers and has *permission* on it; else 404.'''
+    project = get_object_or_404(Project, pk=project_id)
+    if not (request.user.has_perm('projects.view_value_object', project)
+            and request.user.has_perm(permission, project)):
+        raise Http404()
+    return project
+
+
+@login_required
+@require_GET
+def show_review(request, project_id):
+    '''The review of the imported answers of the project (#361).
+
+    For those who may see the project's answers.  The scripts of the
+    questionnaire mark the claims with it, the export lists the pages to
+    confirm.
+
+    Returns:
+        JSON ``{"pages": [...], "pending": n}``: the pages as
+        :func:`MaRDMO.exchange.review.review` lists them, and how many of
+        them nobody confirmed yet.
+    '''
+    project = _project(request, project_id, 'projects.view_value_object')
+    pages = review(project)
+    return JsonResponse({'pages': pages, 'pending': sum(not page['confirmed'] for page in pages)})
+
+
+@login_required
+@require_POST
+def confirm_page(request, project_id, section, page, undo=False):
+    '''Confirm that the user checked the imported answers of a page, or take that back (*undo*) (#361).
+
+    For those who may change the project's answers, with Django's CSRF
+    token.  The record says who confirmed and when
+    (:func:`MaRDMO.project.provenance.confirm`).
+
+    Returns:
+        JSON: the page as :func:`MaRDMO.exchange.review.review` lists it;
+        404 for a page that needs no review.
+    '''
+    project = _project(request, project_id, 'projects.change_value_object')
+    if page_review(project, section, page) is None:
+        raise Http404()
+    if undo:
+        unconfirm(project, section, page)
+    else:
+        confirm(project, section, page, request.user.get_username(), timezone.now().isoformat(timespec='seconds'))
+    return JsonResponse(page_review(project, section, page))

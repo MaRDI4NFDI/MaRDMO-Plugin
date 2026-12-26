@@ -147,6 +147,31 @@ row when rows before it are deleted. A page that is deleted or now holds
 another item loses its claims; snapshots, copies and RDMO's export and import
 of the project carry them (`MaRDMO.project.provenance`).
 
+**The review (#361).** Before imported answers reach the MaRDI Portal, the
+user checks them page by page (a page is an item, what the portal receives)
+and confirms each page. A page needs this while it has `stated` or
+`inferred` claims whose answers still have their value at the import
+(`MaRDMO.exchange.review`). These pages need none:
+
+- pages whose claims are all `external`, taken from the portal or Wikidata;
+- pages whose claimed answers the user has all changed;
+- copied tabs, because RDMO does not copy the record;
+- every page of a project imported without a `provenance` block.
+
+The review reads the answers each time instead of relying on events, so it
+also holds for a project edited where MaRDMO does not run (another site of a
+multisite RDMO).
+
+The confirmation is part of the page's record: it says who confirmed and
+when, and it can be taken back. A new import of the page writes a new record
+without it. The download never carries it. Two views serve the
+questionnaire and the export:
+
+| View | Method, URL | What it does |
+|---|---|---|
+| `show_review` | GET `services/review/<project>/` | `{"pages": [...], "pending": n}`: the pages to review with their claims, the tab's name, the producer and the confirmation. For those who may see the project's answers. |
+| `confirm_page` | POST `services/review/<project>/<section>/<page>/confirm/` and `…/undo/` | Confirms the page or takes the confirmation back, and returns the page. For those who may change the answers, with the CSRF token. A page that needs no review gives 404. |
+
 ## Writing
 
 - The project must be empty and of the document's catalog.

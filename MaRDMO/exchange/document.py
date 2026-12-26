@@ -393,26 +393,30 @@ def _plain(entry):
     return entry
 
 
-def _kept_claims(project, read):
-    '''The provenance block of the claims of *project* whose answers still have their value at the import, or ``None``.
+def held_claims(project, read=None):
+    '''Every ``(section, page, item, provenance, claims)`` of the pages of *project* that have a record.
 
-    *read* are the pages as :func:`_read_pages` gives them.  A claim on a
-    row names the row it was made on if that still holds the value, else the
-    first that does: a deleted row does not shift the others.  An answer the
-    user changed is the user's own and has no claim.
+    *section* is the section's key (``model``), *page* the page's index,
+    *item* the page as the document has it, *provenance* the page's
+    :class:`~MaRDMO.project.provenance.Provenance` and *claims* those of its
+    claims whose answers still have their value at the import, as claims of
+    the document.  A claim on a row names the row it was made on if that
+    still holds the value, else the first that does: a deleted row does not
+    shift the others.  An answer the user changed is the user's own and has
+    no claim.  *read* are the pages as :func:`_read_pages` gives them, read
+    here if not given (only if the project has records).
     '''
     recorded = recorded_pages(project)
     if not recorded:
-        return None
-    claims, origin = [], None
-    for section, page, item in read:
+        return
+    for section, page, item in (_read_pages(project) if read is None else read):
         place = (section_of(section.uri), page)
         if place not in recorded:
             continue
         provenance = provenance_of(project, *place)
         if provenance is None:
             continue
-        origin = origin or provenance
+        claims = []
         for kept in provenance.claims:
             row = _still(kept, item, section)
             if row is False:
@@ -422,6 +426,15 @@ def _kept_claims(project, read):
                 claim['row'] = row
             claim.update({key: kept[key] for key in _KEPT[2:] if key in kept})
             claims.append(claim)
+        yield place[0], page, item, provenance, claims
+
+
+def _kept_claims(project, read):
+    '''The provenance block of the claims of *project* that still hold (:func:`held_claims`), or ``None``.'''
+    claims, origin = [], None
+    for __, __, __, provenance, held in held_claims(project, read):
+        origin = origin or provenance
+        claims.extend(held)
     if not claims:
         return None
     block = {'producer': origin.producer}
