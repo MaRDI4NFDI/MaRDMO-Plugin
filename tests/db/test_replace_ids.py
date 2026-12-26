@@ -37,7 +37,9 @@ def exported(project):
          # its citation data: a new author (by ORCID), an author from Wikidata, a journal not exported
          answer('publication/author/id', 'user:author-orcid', set_index=0, collection_index=0),
          answer('publication/author/id', 'wikidata:Q42', set_index=0, collection_index=1),
-         answer('publication/journal/id', 'user:journal-issn', set_index=0, collection_index=0))
+         answer('publication/journal/id', 'user:journal-issn', set_index=0, collection_index=0),
+         # and its language from Wikidata
+         answer('publication/language/id', 'wikidata:Q1860', set_index=0, collection_index=0))
     replace_ids(model, {
         'Item0000000001': {'label': 'alpha', 'description': 'first quantity', 'old_id': 'user', 'new_qid': 'Q1',
                            'user_ids': ['user:alpha']},
@@ -49,6 +51,8 @@ def exported(project):
                            'new_qid': 'Q4', 'user_ids': ['user:author-orcid']},
         'Item0000000005': {'label': 'Douglas Adams', 'description': 'writer', 'old_id': 'wikidata:Q42',
                            'new_qid': 'Q5'},
+        'Item0000000006': {'label': 'English', 'description': 'West Germanic language', 'old_id': 'wikidata:Q1860',
+                           'new_qid': 'Q6'},
     })
     return model
 
@@ -87,3 +91,8 @@ def test_authors_of_publications_get_their_portal_id_in_the_citation_data(export
 
 def test_a_journal_not_exported_keeps_its_id(exported):
     assert get(exported, 'publication/journal/id', set_index=0, collection_index=0)[1] == 'user:journal-issn'
+
+
+def test_the_language_of_a_publication_gets_its_portal_id_in_the_citation_data(exported):
+    """Like authors and journals: a second export does not create it again."""
+    assert get(exported, 'publication/language/id', set_index=0, collection_index=0)[1] == 'mardi:Q6'

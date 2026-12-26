@@ -506,7 +506,9 @@ def reuse(project, duplicate, label, description):
 
     Every answer with one of the item's IDs gets ``mardi:<QID>`` and the text
     "Label (Description)" of the portal item; the name and description of
-    its page become the portal item's.  Written with ``update()``, without
+    its page become the portal item's.  The authors, journals and languages
+    of publications have their ID as the text of the citation data
+    (:func:`_reuse_citation`).  Written with ``update()``, without
     MaRDMO's handlers (they would ask the portal), as
     :func:`~MaRDMO.export.items.replace_ids` after an export.
 
@@ -520,6 +522,7 @@ def reuse(project, duplicate, label, description):
                  .select_related('attribute'))
     changed = Value.objects.filter(project=project, snapshot=None, external_id__in=identifiers).update(
         external_id=f'mardi:{duplicate.qid}', text=item_text(label, description, f'mardi:{duplicate.qid}'))
+    changed += _reuse_citation(project, identifiers, duplicate.qid, label, description)
     for page in pages:
         section = page.attribute.uri.rsplit('/', 1)[0]
         if section.endswith('/publication'):
@@ -530,6 +533,30 @@ def reuse(project, duplicate, label, description):
             changed += Value.objects.filter(
                 project=project, snapshot=None, attribute__uri=f'{section}/{field_name}', set_prefix=prefix,
             ).update(text=text)
+    return changed
+
+
+def _reuse_citation(project, identifiers, qid, label, description):
+    '''The authors, journals and languages of publications with one of *identifiers* become the portal item *qid*.
+
+    Their ID is the text of a hidden answer of the citation (``Author ID``,
+    ``Journal ID``, ``Language ID``), not an ``external_id``: it becomes
+    ``mardi:<QID>``, and the name and description beside it (same set and
+    collection index) the portal item's.  Without this, "Use this item" for
+    a publication's language changed nothing and the item stayed listed.
+    '''
+    questions = get_questions('publication')['Publication']
+    changed = 0
+    for entity in ('Author', 'Journal', 'Language'):
+        uri = f'{BASE_URI}{questions[f"{entity} ID"]["uri"]}'
+        for value in Value.objects.filter(project=project, snapshot=None, attribute__uri=uri, text__in=identifiers):
+            place = {'set_prefix': value.set_prefix, 'set_index': value.set_index,
+                     'collection_index': value.collection_index}
+            changed += Value.objects.filter(pk=value.pk).update(text=f'mardi:{qid}')
+            for key, text in (('Name', label), ('Description', description)):
+                changed += Value.objects.filter(
+                    project=project, snapshot=None, attribute__uri=f'{BASE_URI}{questions[f"{entity} {key}"]["uri"]}',
+                    **place).update(text=text)
     return changed
 
 
