@@ -55,7 +55,7 @@ def test_labels_from_the_portal_are_escaped():
 
 def test_the_layout_hides_the_plain_text_of_its_option():
     layout = option_help('mardi:Q1', 'alpha (first)')
-    assert layout.startswith('<style>') and '.interview-select-option:has(.mardmo-option)' in layout
+    assert layout.startswith('<style>') and '.project-questionnaire-select-option:has(.mardmo-option)' in layout
     assert 'class="mardmo-option"' in layout
 
 

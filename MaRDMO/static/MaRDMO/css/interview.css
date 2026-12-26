@@ -1,8 +1,8 @@
-/* MaRDMO in RDMO's interview: the look of its scripts (templates/MaRDMO/partials/_interview_scripts.html). */
+/* MaRDMO in RDMO's questionnaire: the look of its scripts (templates/MaRDMO/partials/_interview_scripts.html). */
 
 /* The preview of LaTeX (js/math-preview.js).  RDMO lays out a field and its buttons in a row: the
    rendering goes into a line of its own */
-.interview-input:has(> .mardmo-math-preview) { flex-wrap: wrap; }
+.project-questionnaire-input:has(> .mardmo-math-preview) { flex-wrap: wrap; }
 .mardmo-math-preview { flex: 0 0 100%; max-width: 100%; margin-top: 4px; overflow-x: auto; overflow-y: hidden; }
 .mardmo-math-preview mjx-container[display="true"] { margin: 0.25em 0 !important; text-align: left !important; }
 .mardmo-math-preview-stale { opacity: 0.4; }
@@ -51,6 +51,6 @@
 
 /* Tabs with MaRDMO's name (js/tabs.js), only in the catalogs with tab names (the script marks the page).
    A tab keeps its name: no "Edit tab" */
-html.mardmo-tabs .interview-page-tabs-buttons .fa-pencil { display: none !important; }
+html.mardmo-tabs .sticky-top > .d-flex > button.link.bi-pencil { display: none !important; }
 /* RDMO's form while the script fills it in */
 html.mardmo-tabs-busy .modal, html.mardmo-tabs-busy .modal-backdrop { opacity: 0 !important; }

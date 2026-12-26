@@ -74,12 +74,12 @@ PROJECT_IMPORTS.update({
 # All option set providers of MaRDMO (the questionnaire's option sets name them by key)
 OPTIONSET_PROVIDERS.update(MARDMO_OPTIONSET_PROVIDERS)
 
-# MaRDMO's scripts in the interview of MaRDMO projects: rendered formulas, dropdown layout, spinner, tabs made at once
+# MaRDMO's scripts in the questionnaire of MaRDMO projects: rendered formulas, dropdown layout, spinner, tabs made at once
 MIDDLEWARE += ['MaRDMO.middleware.MaRDMOInterview']
 
 ```
 
-The middleware adds MaRDMO's scripts to the interview of MaRDMO projects. An instance with an RDMO theme of its own can add them with the template tag `{% mardmo_interview_scripts project %}` in its interview template instead ([Configuration](https://mardi4nfdi.github.io/MaRDMO-Plugin/configuration/#interview-scripts-middleware-or-template-tag)).
+The middleware adds MaRDMO's scripts to the questionnaire of MaRDMO projects. An instance with an RDMO theme of its own can add them with the template tag `{% mardmo_interview_scripts project %}` in its project page template (`projects/project_detail.html`, block `js`) instead ([Configuration](https://mardi4nfdi.github.io/MaRDMO-Plugin/configuration/#interview-scripts-middleware-or-template-tag)).
 
 In addition add the following urlpattern to `config/urls.py`:
 

@@ -205,24 +205,29 @@ explanation as a note, e.g. *Missing close brace*
 (`partials/_mathjax_errors.html`).  Formulas that MathJax itself cannot
 render are shown the same way instead of MathJax's error box.
 
-**In the interview**, the TeX of the formula and symbol questions is rendered
+**In the questionnaire**, the TeX of the formula and symbol questions is rendered
 below their fields while it is typed (`MaRDMO/js/math-preview.js`, with
 MaRDMO's MathJax).  The questionnaire marks these questions by an
 empty `<span class="mardmo-math">` in their help.  MaRDMO's middleware
 (`MaRDMO.middleware.MaRDMOInterview`, named in the settings), or the tag
-`mardmo_interview_scripts` in the interview template of an operator's theme
+`mardmo_interview_scripts` in the project page template of an operator's theme
 (see the installation in the README), adds the
 script, with the layout of filled dropdowns (`MaRDMO/js/selected-layout.js`; see [Providers](providers.md)) and a spinner while MaRDMO fills the
 documentation from the MaRDI Portal or Wikidata (`MaRDMO/js/fill-indicator.js`:
 a save of a `mardi:` or `wikidata:` item that takes longer than 400 ms covers the
-interview until the save and RDMO's reload of the page are answered) and the
-tabs made at once (`MaRDMO/js/tabs.js`, see [Item IDs](ids.md)), to RDMO's interview page before its `</body>`,
+questionnaire until the save and RDMO's reload of the page are answered) and the
+tabs made at once (`MaRDMO/js/tabs.js`, see [Item IDs](ids.md)), to RDMO's project page before its `</body>`,
 only for a project of a MaRDMO catalog, as the Django Debug
-Toolbar adds its own, and leaves every other response as it is.  MaRDMO
+Toolbar adds its own, and leaves every other response as it is.  In RDMO 3
+the project page is one React app: every address below `/projects/<id>/`
+(the overview, the questionnaire, "Export / Import") is that page, and the
+app changes between them without loading the page.  So the scripts come
+with each of them, whichever the user opens first, and watch the page for
+the questionnaire's fields.  MaRDMO
 replaces no template of RDMO: it does not depend on the order of
-`INSTALLED_APPS`, and another plugin may replace the interview's template.
-The tag adds the same scripts in RDMO's block `extra_body` without
-changing a response; the middleware leaves a page that has them as it is.
+`INSTALLED_APPS`, and another plugin may replace the project page's template.
+The tag adds the same scripts in RDMO's block `js` of
+`projects/project_detail.html` without changing a response; the middleware leaves a page that has them as it is.
 With neither, `manage.py check` warns (MaRDMO.W001).  The script loads MathJax only on a page with a marked
 question; the field is only read.
 

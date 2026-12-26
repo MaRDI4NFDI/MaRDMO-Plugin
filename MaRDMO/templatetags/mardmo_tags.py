@@ -47,16 +47,17 @@ register = template.Library()
 
 @register.simple_tag(takes_context=True)
 def mardmo_interview_scripts(context, project):
-    '''MaRDMO's scripts for RDMO's interview of *project*, or nothing if its catalog is not one of MaRDMO's (#349).
+    '''MaRDMO's scripts for RDMO's project page of *project*, or nothing if its catalog is not one of MaRDMO's (#349).
 
     An alternative to MaRDMO's middleware (:mod:`MaRDMO.middleware`) for an
-    operator with an RDMO theme: the theme's interview template puts it
-    into RDMO's block ``extra_body``::
+    operator with an RDMO theme: the theme's ``projects/project_detail.html``
+    (RDMO 3's project page, the React app with the questionnaire) puts it
+    into RDMO's block ``js``::
 
-        {% load mardmo_tags %}
-        {% block extra_body %}{{ block.super }}{% mardmo_interview_scripts project %}{% endblock %}
+        {% extends 'projects/project_detail.html' %}{% load mardmo_tags %}
+        {% block js %}{{ block.super }}{% mardmo_interview_scripts project %}{% endblock %}
 
-    The interview has loaded the project's catalog already: no query.  The
+    The page has loaded the project already: one query for its catalog at most.  The
     middleware, if it is in the settings as well, leaves the page as it is.
     '''
     catalog = catalog_name(getattr(getattr(project, 'catalog', None), 'uri', None))

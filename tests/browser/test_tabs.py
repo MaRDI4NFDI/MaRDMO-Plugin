@@ -1,7 +1,8 @@
 '''Tabs are made at once with MaRDMO's name, and keep it (MaRDMO/js/tabs.js, core.tabs).
 
-"+ Quantity" and "Copy tab" make the tab without RDMO's form; MaRDMO gives it
+"Add tab" and "Copy tab" make the tab without RDMO's form; MaRDMO gives it
 the name of its section and number (QQK2, QQK3); "Edit tab" is not shown.
+RDMO 3's tab bar and its forms, which stay in the page and are shown (#406).
 '''
 import pytest
 from rdmo.projects.models import Value
@@ -14,8 +15,22 @@ from tests.browser.conftest import screenshot
 interview = test_dropdown.interview
 
 
+# RDMO 3's tab bar (PageHead): the tabs, and the buttons next to them
+BAR = '.project-questionnaire-page .sticky-top'
+TAB = BAR + ' .nav-link'
+ADD = BAR + ' > .d-flex > button.bi-plus-lg'
+COPY = BAR + ' > .d-flex > button.bi-copy'
+EDIT = BAR + ' > .d-flex > button.bi-pencil'
+# The name field of the form shown (Create tab, Copy tab)
+OPEN_INPUT = "document.querySelector('.project-questionnaire-page .modal.show .modal-body .form-group input.form-control')"
+
+
 def tabs(page):
-    return [text.strip() for text in page.locator('.interview-page-tabs .nav-tabs li:not(:last-child) a').all_inner_texts()]
+    return [text.strip() for text in page.locator(TAB).all_inner_texts()]
+
+
+def has_tab(name):
+    return f"[...document.querySelectorAll('{TAB}')].some((tab) => tab.innerText.trim() === '{name}')"
 
 
 def stored(documentation):
@@ -27,36 +42,34 @@ def test_a_new_and_a_copied_tab_are_made_at_once_with_mardmos_name(interview, in
     documentation, user, url = interview
     page = interview_as(user)
     page.goto(url)
-    add = page.locator('.interview-page-tabs a.add-set')
+    add = page.locator(ADD)
     add.wait_for(timeout=30000)
     add.click()
-    page.wait_for_function("document.querySelectorAll('.interview-page-tabs .nav-tabs li').length === 3", timeout=10000)
-    page.wait_for_function("[...document.querySelectorAll('.interview-page-tabs .nav-tabs li a')]"
-                           ".some((a) => a.innerText.trim() === 'QQK2')", timeout=10000)
-    assert page.locator('.interview-page-tabs .nav-tabs li.active a').inner_text().strip() == 'QQK2'
-    assert page.locator('.modal.in, .modal.show').count() == 0
-    screenshot(page.locator('.interview-page-tabs'), 'tabs-made')
+    page.wait_for_function(f"document.querySelectorAll('{TAB}').length === 2", timeout=10000)
+    page.wait_for_function(has_tab('QQK2'), timeout=10000)
+    assert page.locator(TAB + '.active').inner_text().strip() == 'QQK2'
+    page.wait_for_function("!document.querySelector('.modal.show')", timeout=5000)
+    screenshot(page.locator(BAR), 'tabs-made')
 
-    page.locator('.interview-page-tabs-buttons button.fa-copy').click()
-    page.wait_for_function("[...document.querySelectorAll('.interview-page-tabs .nav-tabs li a')]"
-                           ".some((a) => a.innerText.trim() === 'QQK3')", timeout=10000)
+    page.locator(COPY).click()
+    page.wait_for_function(has_tab('QQK3'), timeout=10000)
     assert 'QQK2' in tabs(page) and 'QQK3' in tabs(page)
     assert stored(documentation)[-2:] == ['QQK2', 'QQK3']
     # A tab keeps its name: no "Edit tab"
-    assert not page.locator('.interview-page-tabs-buttons button.fa-pencil').is_visible()
+    assert not page.locator(EDIT).is_visible()
 
 
 # RDMO sets the form's field to its initial value once more after the script filled it: an answer
 # saved at that moment renders the interview again (a name typed just before the click)
 EMPTY_ONCE = '''
 new MutationObserver(function (records, observer) {
-  var input = document.getElementById('interview-page-tabs-modal-form-title')
+  var input = document.querySelector('.modal.show .modal-body .form-group input.form-control')
   if (!input || input.value !== '…') return
   observer.disconnect()
   var setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set
   setter.call(input, '')
   input.dispatchEvent(new Event('input', { bubbles: true }))
-}).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['value'] })
+}).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['value', 'class'] })
 '''
 
 # RDMO does not take the first submit
@@ -73,9 +86,8 @@ document.addEventListener('click', function ignore(event) {
 # Whether RDMO's form was ever visible (the script hides it while it fills it in)
 WATCH_SHOWN = '''
 setInterval(function () {
-  var modal = document.querySelector('.modal')
-  if (modal && document.getElementById('interview-page-tabs-modal-form-title')
-      && getComputedStyle(modal).opacity !== '0') window.__mardmoFormShown = true
+  var modal = document.querySelector('.project-questionnaire-page .modal.show')
+  if (modal && getComputedStyle(modal).opacity !== '0') window.__mardmoFormShown = true
 }, 20)
 '''
 
@@ -84,13 +96,12 @@ def make_a_tab(page, url, script):
     page.add_init_script(script)
     page.add_init_script(WATCH_SHOWN)
     page.goto(url)
-    add = page.locator('.interview-page-tabs a.add-set')
+    add = page.locator(ADD)
     add.wait_for(timeout=30000)
     add.click()
-    page.wait_for_function("[...document.querySelectorAll('.interview-page-tabs .nav-tabs li a')]"
-                           ".some((a) => a.innerText.trim() === 'QQK2')", timeout=10000)
+    page.wait_for_function(has_tab('QQK2'), timeout=10000)
     # RDMO's form is gone, never shown
-    page.wait_for_function("!document.getElementById('interview-page-tabs-modal-form-title')", timeout=5000)
+    page.wait_for_function("!document.querySelector('.modal.show')", timeout=5000)
     assert not page.evaluate("window.__mardmoFormShown || false")
 
 
@@ -105,7 +116,7 @@ def test_the_tab_is_made_also_when_rdmo_empties_the_form_or_ignores_its_submit(i
 # RDMO opens no form at all: the click does not reach it (MaRDMO's listener, on the document, still sees it)
 NO_FORM = '''
 new MutationObserver(function () {
-  var add = document.querySelector('.interview-page-tabs a.add-set')
+  var add = document.querySelector('.project-questionnaire-page .sticky-top > .d-flex > button.bi-plus-lg')
   if (!add || add.__mardmoStopped) return
   add.__mardmoStopped = true
   add.addEventListener('click', function (event) {
@@ -132,7 +143,7 @@ def test_without_rdmos_form_nothing_stays_hidden(interview, interview_as):
     page = interview_as(user)
     page.add_init_script(NO_FORM)
     page.goto(url)
-    add = page.locator('.interview-page-tabs a.add-set')
+    add = page.locator(ADD)
     add.wait_for(timeout=30000)
     add.click()
     assert page.evaluate(BUSY)
@@ -147,10 +158,10 @@ def test_a_form_rdmo_keeps_open_is_shown_after_all(interview, interview_as):
     page.add_init_script(IGNORE_EVERY_SUBMIT)
     page.add_init_script(WATCH_SHOWN)
     page.goto(url)
-    add = page.locator('.interview-page-tabs a.add-set')
+    add = page.locator(ADD)
     add.wait_for(timeout=30000)
     add.click()
     # Hidden while MaRDMO submits it, shown after 5 s: the user can make the tab by hand
     page.wait_for_function(f'!{BUSY} && window.__mardmoFormShown', timeout=10000)
-    assert page.locator('#interview-page-tabs-modal-form-title').input_value() == '…'
+    assert page.evaluate(OPEN_INPUT + '.value') == '…'
     assert stored(documentation) == ['Q1']

@@ -1,7 +1,8 @@
-'''MaRDMO's scripts come into RDMO's interview of a MaRDMO project by a middleware or a template tag (#349).
+'''MaRDMO's scripts come into RDMO's project page of a MaRDMO project by a middleware or a template tag (#349).
 
 The rendering of LaTeX (#190) and the layout of filled dropdowns (#226);
-every other response stays as it is.  The tag in RDMO's real interview:
+every other response stays as it is.  In RDMO 3 the questionnaire is a
+route of the project page (#406).  The tag in RDMO's real page:
 tests/db/test_interview_page.py.
 '''
 import html
@@ -27,8 +28,8 @@ def mardmo_project(monkeypatch):
     monkeypatch.setattr('MaRDMO.middleware.mardmo_catalog', lambda pk: 'mardmo-model-catalog' if pk == 1 else None)
 
 
-def respond(rf, response, url_name='project_interview', method='get', pk=1):
-    request = getattr(rf, method)(f'/projects/{pk}/interview/')
+def respond(rf, response, url_name='project', method='get', pk=1):
+    request = getattr(rf, method)(f'/projects/{pk}/questionnaire/')
     request.resolver_match = SimpleNamespace(url_name=url_name, kwargs={'pk': pk}) if url_name else None
     return MaRDMOInterview(lambda request: response)(request)
 
@@ -58,14 +59,20 @@ def test_the_spinner_of_the_fill_in_gets_its_texts(rf):
     assert 'data-text-wikidata="MaRDMO is filling in the documentation from Wikidata…"' in page
 
 
+@pytest.mark.parametrize('url_name', ['project', 'project_export', 'project_import', 'project_snapshot_export'])
+def test_every_address_of_rdmos_project_page_gets_the_scripts(rf, url_name):
+    # RDMO 3: one React app answers them all, the questionnaire is one of its routes (#406)
+    assert respond(rf, HttpResponse(PAGE), url_name).content.count(b'math-preview.js') == 1
+
+
 @pytest.mark.parametrize('response, url_name, method', [
-    pytest.param(HttpResponse(PAGE), 'project', 'get', id='another page'),
+    pytest.param(HttpResponse(PAGE), 'projects', 'get', id='another page'),
     pytest.param(HttpResponse(PAGE), None, 'get', id='no view'),
-    pytest.param(HttpResponse(PAGE), 'project_interview', 'post', id='a POST'),
-    pytest.param(HttpResponse(PAGE, status=404), 'project_interview', 'get', id='an error'),
-    pytest.param(HttpResponseRedirect('/projects/1/'), 'project_interview', 'get', id='a redirect'),
-    pytest.param(JsonResponse({'html': '</body>'}), 'project_interview', 'get', id='JSON'),
-    pytest.param(HttpResponse(b'<p>no end</p>'), 'project_interview', 'get', id='no end of body'),
+    pytest.param(HttpResponse(PAGE), 'project', 'post', id='a POST'),
+    pytest.param(HttpResponse(PAGE, status=404), 'project', 'get', id='an error'),
+    pytest.param(HttpResponseRedirect('/projects/1/'), 'project', 'get', id='a redirect'),
+    pytest.param(JsonResponse({'html': '</body>'}), 'project', 'get', id='JSON'),
+    pytest.param(HttpResponse(b'<p>no end</p>'), 'project', 'get', id='no end of body'),
 ])
 def test_every_other_response_stays_as_it_is(rf, response, url_name, method):
     before = response.content
@@ -137,8 +144,8 @@ def theme(settings, tmp_path, templates):
     return override_settings(TEMPLATES=[{**settings.TEMPLATES[0], 'DIRS': [tmp_path, *settings.TEMPLATES[0].get('DIRS', [])]}])
 
 
-USES_TAG = f"{{% extends 'projects/project_interview.html' %}}{{% load mardmo_tags %}}" \
-           f"{{% block extra_body %}}{{{{ block.super }}}}{{% {TAG} project %}}{{% endblock %}}"
+USES_TAG = f"{{% extends 'projects/project_detail.html' %}}{{% load mardmo_tags %}}" \
+           f"{{% block js %}}{{{{ block.super }}}}{{% {TAG} project %}}{{% endblock %}}"
 
 
 def test_rdmos_interview_does_not_use_the_tag():
@@ -146,24 +153,25 @@ def test_rdmos_interview_does_not_use_the_tag():
 
 
 def test_a_theme_whose_interview_uses_the_tag(settings, tmp_path):
-    with theme(settings, tmp_path, {'projects/project_interview.html': USES_TAG}):
+    with theme(settings, tmp_path, {'projects/project_detail.html': USES_TAG}):
         assert interview_uses_tag()
 
 
 def test_a_theme_whose_base_uses_the_tag(settings, tmp_path):
-    base = "{% extends 'core/base.html' %}{% load mardmo_tags %}{% block extra_body %}" \
+    # RDMO 3's project page extends core/base.html; the theme's base extends RDMO's
+    base = "{% extends 'core/base.html' %}{% load mardmo_tags %}{% block js %}{{ block.super }}" \
            f"{{% {TAG} project %}}{{% endblock %}}"
-    with theme(settings, tmp_path, {'core/page.html': base}):
+    with theme(settings, tmp_path, {'core/base.html': base}):
         assert interview_uses_tag()
 
 
 def test_a_theme_without_the_tag(settings, tmp_path):
-    plain = "{% extends 'projects/project_interview.html' %}{% block extra_body %}<p>theme</p>{% endblock %}"
-    with theme(settings, tmp_path, {'projects/project_interview.html': plain}):
+    plain = "{% extends 'projects/project_detail.html' %}{% block js %}{{ block.super }}<script></script>{% endblock %}"
+    with theme(settings, tmp_path, {'projects/project_detail.html': plain}):
         assert not interview_uses_tag()
 
 
 def test_the_check_is_silent_when_the_theme_uses_the_tag(settings, tmp_path):
-    with theme(settings, tmp_path, {'projects/project_interview.html': USES_TAG}), \
+    with theme(settings, tmp_path, {'projects/project_detail.html': USES_TAG}), \
             override_settings(MIDDLEWARE=['django.middleware.common.CommonMiddleware']):
         assert check_middleware() == []

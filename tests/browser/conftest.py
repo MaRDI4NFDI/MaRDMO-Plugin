@@ -57,8 +57,10 @@ def pytest_collection_modifyitems(config, items):
 class OneRequestAtATime(ThreadedWSGIServer):
     '''A live server that answers one request after another, each on a connection of its own.
 
-    RDMO's interview sends several requests at once; in a thread each, they
-    would share the test's database connection at the same time.  Here the
+    RDMO 3's project page (the questionnaire, the export, the import: one
+    React app, #406) sends several requests at once; in a thread each, they
+    would share the test's database connection at the same time, and some
+    of them lost the login (401) or failed.  Here the
     server thread answers them in turn (it has the test's connection), and
     closes every connection after its answer (HTTP/1.0), so a connection the
     browser keeps open does not hold up the next request.
@@ -81,7 +83,7 @@ class InterviewServerThread(LiveServerThread):
     server_class = OneRequestAtATime
 
 
-def live_server(settings, thread_class=LiveServerThread):
+def live_server(settings, thread_class=InterviewServerThread):
     '''Start a live server (*thread_class*) on the test's database connection; yield its URL.'''
     settings.ALLOWED_HOSTS = ['localhost']
     # The connection itself, not django.db.connection (a proxy to the thread's own)
@@ -101,14 +103,14 @@ def live_server(settings, thread_class=LiveServerThread):
 
 @pytest.fixture
 def server(db, settings):
-    '''The URL of a live server on the test's database connection.'''
+    '''The URL of a live server on the test's database connection (:class:`OneRequestAtATime`).'''
     yield from live_server(settings)
 
 
 @pytest.fixture
-def interview_server(db, settings):
-    '''The URL of a live server for RDMO's interview (:class:`OneRequestAtATime`).'''
-    yield from live_server(settings, InterviewServerThread)
+def interview_server(server):
+    '''The URL of the live server for RDMO's questionnaire: the same as :func:`server`.'''
+    return server
 
 
 @pytest.fixture(scope='session')

@@ -24,14 +24,15 @@ Either of two ways adds them:
     ```
 
 - **The template tag**, for an instance with an RDMO theme of its own that
-  would rather not add a middleware.  In the theme's interview template
-  (`projects/project_interview.html`), in RDMO's block `extra_body`:
+  would rather not add a middleware.  In RDMO 3 the questionnaire is part of
+  the project page, one app in the browser: the tag goes into the theme's
+  project page (`projects/project_detail.html`), in RDMO's block `js`:
 
     ```django
-    {% extends 'projects/project_interview.html' %}
+    {% extends 'projects/project_detail.html' %}
     {% load mardmo_tags %}
 
-    {% block extra_body %}
+    {% block js %}
         {{ block.super }}
         {% mardmo_interview_scripts project %}
     {% endblock %}

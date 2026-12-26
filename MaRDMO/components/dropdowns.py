@@ -681,10 +681,12 @@ def rank_by_search_term(option, term):
 _SOURCE_TAGS = {'mardi': 'mardi', 'wikidata': 'wikidata', 'user': 'project', 'new': 'new', NOT_FOUND: 'new'}
 BADGES = {'mardi': ('#dbe9ff', '#1a3d7c'), 'wikidata': ('#dcf3e3', '#1e5e33'),
            'project': ('#fff1cc', '#7a5a00'), 'new': ('#ece3fb', '#4b2c83')}
-# Hides the plain text of a laid-out option (RDMO shows the text, then the help); a browser
-# without :has() shows both, the text stays readable
-_HIDE_TEXT = ('<style>.interview-select-option:has(.mardmo-option) > span:first-child {display: none}'
-              '.interview-select-option:has(.mardmo-option) > span.ml-10 {margin-left: 0}</style>')
+# Hides the plain text of a laid-out option (RDMO 3 shows the text, then the help below it, small
+# and grey: the layout is shown as text instead); a browser without :has() shows both, the text
+# stays readable
+_OPTION = '.project-questionnaire-select-option:has(.mardmo-option)'
+_HIDE_TEXT = (f'<style>{_OPTION} > span:first-child {{display: none}}'
+              f'{_OPTION} > .help-text {{font-size: inherit; color: inherit; margin-bottom: 0}}</style>')
 
 
 def option_help(identifier, text, typed=False):

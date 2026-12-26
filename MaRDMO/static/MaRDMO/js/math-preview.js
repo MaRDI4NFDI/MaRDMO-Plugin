@@ -1,4 +1,4 @@
-/* MaRDMO: the LaTeX of the formula and symbol questions, rendered below their fields in RDMO's interview.
+/* MaRDMO: the LaTeX of the formula and symbol questions, rendered below their fields in RDMO's questionnaire.
 
 The questionnaire marks these questions by an empty <span class="mardmo-math"> in their help text
 (RDMO shows a question's help as HTML).  For each value of a marked question, the TeX typed is
@@ -14,14 +14,18 @@ Errors (the portal's, or MathJax's where the portal has none) appear only when t
 typing or leaves the field; meanwhile the last formula that could be rendered stays, dimmed, so a
 half-typed \begin{align} does not flash an error.
 
-MathJax is loaded only on a page with a marked question.  The interview is drawn by React, which
-redraws its fields; a MutationObserver puts the rendering back where it is gone.
+MathJax is loaded only on a page with a marked question.  The questionnaire is drawn by React, which
+redraws its fields and changes pages without loading the page (RDMO 3, #406); a MutationObserver puts
+the rendering back where it is gone.  The fields of RDMO's dialogs inside a question (reuse an answer)
+are not the question's: they are left alone.
 */
 (function () {
   'use strict'
 
   var script = document.currentScript
   var MARKER = '.mardmo-math'
+  var QUESTION = '.project-questionnaire-question' // RDMO 3's question
+  var FIELD = '.project-questionnaire-input' // its field and buttons, one per value
   var PREVIEW = 'mardmo-math-preview'
   var RENDER_WAIT = 300 // ms after the last key: render
   var CHECK_WAIT = 1000 // ms after the last key: ask the portal
@@ -61,24 +65,25 @@ redraws its fields; a MutationObserver puts the rendering back where it is gone.
   }
 
   function marked(element) {
-    var question = element.closest && element.closest('.interview-question')
+    if (!element.closest || element.closest('.modal')) return null
+    var question = element.closest(QUESTION)
     return question && question.querySelector(MARKER) ? question : null
   }
 
   // The inputs of the marked questions (one per value)
   function inputs() {
     var found = []
-    document.querySelectorAll('.interview-question').forEach(function (question) {
+    document.querySelectorAll(QUESTION).forEach(function (question) {
       if (!question.querySelector(MARKER)) return
-      question.querySelectorAll('.interview-input input[type="text"], .interview-input textarea').forEach(function (input) {
-        found.push(input)
+      question.querySelectorAll(FIELD + ' input[type="text"], ' + FIELD + ' textarea').forEach(function (input) {
+        if (!input.closest('.modal')) found.push(input)
       })
     })
     return found
   }
 
   function previewOf(input) {
-    var container = input.closest('.interview-input')
+    var container = input.closest(FIELD)
     if (!container) return null
     var preview = container.querySelector(':scope > .' + PREVIEW)
     if (!preview) {
