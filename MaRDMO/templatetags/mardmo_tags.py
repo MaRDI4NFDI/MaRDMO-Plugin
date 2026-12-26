@@ -61,7 +61,7 @@ def mardmo_interview_scripts(context, project):
     middleware, if it is in the settings as well, leaves the page as it is.
     '''
     catalog = catalog_name(getattr(getattr(project, 'catalog', None), 'uri', None))
-    return interview_scripts(catalog, context.get('request')) if catalog else ''
+    return interview_scripts(catalog, context.get('request'), getattr(project, 'pk', None)) if catalog else ''
 
 
 # Option names the preview shows ({% translate value|option_name %}): data size units

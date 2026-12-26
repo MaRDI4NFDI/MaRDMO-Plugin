@@ -216,7 +216,8 @@ script, with the layout of filled dropdowns (`MaRDMO/js/selected-layout.js`; see
 documentation from the MaRDI Portal or Wikidata (`MaRDMO/js/fill-indicator.js`:
 a save of a `mardi:` or `wikidata:` item that takes longer than 400 ms covers the
 questionnaire until the save and RDMO's reload of the page are answered) and the
-tabs made at once (`MaRDMO/js/tabs.js`, see [Item IDs](ids.md)), to RDMO's project page before its `</body>`,
+tabs made at once (`MaRDMO/js/tabs.js`, see [Item IDs](ids.md)) and the review of imported answers
+(`MaRDMO/js/review.js`, see [Exchange Format](exchange-format.md#provenance)), to RDMO's project page before its `</body>`,
 only for a project of a MaRDMO catalog, as the Django Debug
 Toolbar adds its own, and leaves every other response as it is.  In RDMO 3
 the project page is one React app: every address below `/projects/<id>/`

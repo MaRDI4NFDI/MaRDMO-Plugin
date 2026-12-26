@@ -54,3 +54,19 @@
 html.mardmo-tabs .sticky-top > .d-flex > button.link.bi-pencil { display: none !important; }
 /* RDMO's form while the script fills it in */
 html.mardmo-tabs-busy .modal, html.mardmo-tabs-busy .modal-backdrop { opacity: 0 !important; }
+
+/* The review of imported answers (js/review.js, #361), in RDMO's colours (Bootstrap's variables) */
+.mardmo-review-inferred { border-left: 3px solid var(--bs-warning); padding-left: 0.75rem; }
+.mardmo-review-box { border-left: 3px solid var(--bs-border-color); padding-left: 0.75rem; }
+.mardmo-review-quote { font-style: italic; padding-left: 0.5rem; }
+.mardmo-review-quote::before { content: '\201C'; }
+.mardmo-review-quote::after { content: '\201D'; }
+.mardmo-review-producer { font-size: 0.875em; }
+/* In a question narrower than the page only the icon: the label would squeeze the question's text */
+.project-questionnaire-question:not(.col-md-12) .mardmo-review-label { display: none; }
+/* … and the buttons go to the next line rather than break a word of the question's text */
+.project-questionnaire-question:not(.col-md-12):has(.mardmo-review-source) .project-questionnaire-question-text > .d-flex { flex-wrap: wrap; }
+.project-questionnaire-question:not(.col-md-12):has(.mardmo-review-source) .project-questionnaire-question-text h3 { overflow-wrap: normal; word-break: normal; }
+.project-questionnaire-page .sticky-top .nav-link[data-mardmo-review="pending"]::after {
+  content: ''; display: inline-block; width: 0.45em; height: 0.45em; margin-left: 0.35em;
+  vertical-align: super; border-radius: 50%; background: var(--bs-warning); }

@@ -11,8 +11,12 @@ import pytest
 from django.test import Client
 from django.urls import reverse
 from rdmo.projects.models import Membership, Value
+from rdmo.questions.models import Page
 
-from MaRDMO.exchange.review import pending, review
+from MaRDMO.core.constants import BASE_URI
+
+from MaRDMO.exchange.layout import layout
+from MaRDMO.exchange.review import _places, pending, review
 from MaRDMO.project import provenance as store
 from MaRDMO.project.provenance import Provenance, confirm, provenance_of, unconfirm
 from MaRDMO.project.records import page_answers
@@ -37,12 +41,42 @@ def test_the_pages_with_stated_or_inferred_claims_need_a_review(project):
     assert model['date'] == '2026-12-23T18:30:00Z'
     assert model['confirmed'] is None
     # The claims as the user reads them: no item, no "verified" of the producer
-    assert model['claims'] == [
+    assert [{key: value for key, value in claim.items() if key != 'places'} for claim in model['claims']] == [
         {'key': 'Name', 'basis': 'stated', 'evidence': {'page': 1, 'locator': 'Section 2', 'quote': 'the logistic model'}},
         {'key': 'model-to-formulation', 'row': 1, 'basis': 'inferred', 'reason': 'solved'},
     ]
     assert model['name'] == answer(documentation, 'model', set_prefix='', set_index=0).text
     assert places(pending(documentation)) == places(pages)
+
+
+def question(documentation, path):
+    '''The IDs of the questions of the catalog that ask the attribute *path*.'''
+    uri = f'{BASE_URI}domain/{path}'
+    return [entry.id for entry in documentation.catalog.questions if entry.attribute and entry.attribute.uri == uri]
+
+
+def test_each_claim_names_where_rdmos_questionnaire_shows_it(project):
+    '''RDMO 3's element question-help-<set>-[<questionset>-]<question>: the question and the set.'''
+    documentation, __ = written(project)
+    model, formulation = review(documentation)
+    name, relation = model['claims']
+    assert name['places'] == [{'question': q, 'set': '0-0'} for q in question(documentation, 'model/name')]
+    # A block's row: its questions in the row's set
+    assert {place['set'] for place in relation['places']} == {'0-0-0'}
+    assert {place['question'] for place in relation['places']} == {
+        *question(documentation, 'model/formulation-relation'), *question(documentation, 'model/formulation-relatant')}
+    element = formulation['claims'][0]
+    assert element['row'] == 2 and {place['set'] for place in element['places']} == {'0-0-0-1'}
+    # The page of RDMO that shows the section
+    page = Page.objects.get(attribute__uri=f'{BASE_URI}domain/model', sections__catalogs=documentation.catalog)
+    assert model['rdmo_page'] == page.id
+
+
+def test_a_claim_on_a_row_beyond_the_last_has_no_place(project):
+    section = next(entry for entry in layout(project('mardmo-model-catalog').catalog).values()
+                   if entry.uri.endswith('/formulation'))
+    assert _places(section, 0, {'key': 'element', 'row': 9}, [], {}) == []
+    assert _places(section, 0, {'key': 'no such key'}, [], {}) == []
 
 
 def test_external_claims_need_none(project):

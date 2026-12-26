@@ -47,6 +47,8 @@ from django.core.checks import Warning as CheckWarning
 from django.template import TemplateDoesNotExist, TemplateSyntaxError, engines
 from django.template.loader import render_to_string
 from django.template.loader_tags import ExtendsNode
+from django.urls import NoReverseMatch, reverse
+from django.utils.translation import gettext as _
 
 from . import VERSION
 from .components.dropdowns import BADGES
@@ -66,10 +68,45 @@ _BODY_END = b'</body>'
 _MARKER = MARKER.encode()
 
 
-def interview_scripts(catalog, request=None):
-    '''MaRDMO's scripts for the interview of a project of the MaRDMO catalog *catalog* (its name), as HTML.'''
-    context = {'badges': json.dumps(BADGES), 'tab_names': catalog in TAB_PREFIXES, 'mardmo_version': VERSION}
+def interview_scripts(catalog, request=None, project=None):
+    '''MaRDMO's scripts for the interview of a project of the MaRDMO catalog *catalog* (its name), as HTML.
+
+    *project* (its ID) gives the review of imported answers its URL (#361);
+    without it, or without MaRDMO's URLs in the instance, there is no review.
+    '''
+    context = {'badges': json.dumps(BADGES), 'tab_names': catalog in TAB_PREFIXES, 'mardmo_version': VERSION,
+               'review_url': review_url(project), 'review_texts': json.dumps(review_texts())}
     return render_to_string(SCRIPTS, context, request=request)
+
+
+def review_url(project):
+    '''The URL of the review of the project *project* (its ID), or ``None`` (no project, or no URLs of MaRDMO).'''
+    if project is None:
+        return None
+    try:
+        return reverse('mardmo_review', args=[int(project)])
+    except (NoReverseMatch, TypeError, ValueError):
+        return None
+
+
+def review_texts():
+    '''The texts of the review in the questionnaire (MaRDMO/js/review.js), in the language of the request.'''
+    return {
+        'pending': _('Answers of this tab come from a source (stated: {stated}, inferred: {inferred}). '
+                     'Please check them against the source, then confirm.'),
+        'confirm': _('I checked this tab'),
+        'confirmed': _('Checked by {user} on {date}.'),
+        'undo': _('Undo'),
+        'failed': _('The confirmation could not be saved. Please try again.'),
+        'tab pending': _('Imported answers to check'),
+        'source': _('Source'),
+        'source title': _('Where this answer comes from'),
+        'stated': _('Stated in the source'),
+        'inferred': _('Inferred from the source'),
+        'page': _('page {page}'),
+        'reason': _('Reason: {reason}'),
+        'producer': _('Imported from {producer} ({date})'),
+    }
 
 
 def catalog_name(uri):
@@ -89,7 +126,7 @@ class MaRDMOInterview:
         catalog = mardmo_catalog(request.resolver_match.kwargs.get('pk')) if self.applies(request, response) else None
         if catalog:
             position = response.content.rfind(_BODY_END)
-            scripts = interview_scripts(catalog, request).encode(response.charset)
+            scripts = interview_scripts(catalog, request, request.resolver_match.kwargs.get('pk')).encode(response.charset)
             response.content = response.content[:position] + scripts + response.content[position:]
             if response.has_header('Content-Length'):
                 response['Content-Length'] = str(len(response.content))

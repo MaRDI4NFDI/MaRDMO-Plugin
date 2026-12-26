@@ -26,8 +26,10 @@ export waits for them.
 '''
 from rdmo.projects.models import Value
 
-from ..project.records import DOMAIN
-from .document import held_claims
+from ..project.records import DOMAIN, page_answers, section_of
+from .document import fields_of, held_claims
+from .layout import layout
+from .provenance import ID_KEY
 
 __all__ = ['CHECKED', 'page_review', 'pending', 'review']
 
@@ -43,19 +45,29 @@ def review(project):
 
     Each is a dict with ``section`` (its key), ``page`` (its index),
     ``item`` (the item's ID), ``name`` (the tab's name as RDMO shows it),
-    ``producer`` and ``date`` of the document, ``claims`` (``key``,
-    ``row`` if on a row, ``basis``, ``evidence`` or ``reason``) and
-    ``confirmed`` (``None``, or ``user`` and ``date``).
+    ``rdmo_page`` (the ID of RDMO's page of the section, ``None`` if the
+    catalog has none), ``producer`` and ``date`` of the document,
+    ``claims`` (``key``, ``row`` if on a row, ``basis``, ``evidence`` or
+    ``reason``, and ``places``: where RDMO's questionnaire shows the answer,
+    :func:`_places`) and ``confirmed`` (``None``, or ``user`` and ``date``).
     '''
-    pages = []
+    pages, sections, catalog = [], None, None
     for section, page, item, provenance, claims in held_claims(project):
-        checked = [{key: claim[key] for key in _SHOWN if key in claim}
-                   for claim in claims if claim.get('basis') in CHECKED]
+        checked = [claim for claim in claims if claim.get('basis') in CHECKED]
         if not checked:
             continue
+        if sections is None:
+            sections = {section_of(entry.uri): entry for entry in layout(project.catalog).values()}
+            catalog = _catalog(project.catalog)
+        layout_section = sections[section]
+        answers = list(page_answers(project, section, page).select_related('attribute'))
+        shown = [{**{key: claim[key] for key in _SHOWN if key in claim},
+                  'places': _places(layout_section, page, claim, answers, catalog['questions'])}
+                 for claim in checked]
         pages.append({'section': section, 'page': page, 'item': item.get('id', ''),
-                      'name': _tab_name(project, section, page), 'producer': provenance.producer,
-                      'date': provenance.date, 'claims': checked, 'confirmed': provenance.confirmed})
+                      'name': _tab_name(project, section, page), 'rdmo_page': catalog['pages'].get(layout_section.uri),
+                      'producer': provenance.producer, 'date': provenance.date, 'claims': shown,
+                      'confirmed': provenance.confirmed})
     return pages
 
 
@@ -67,6 +79,57 @@ def pending(project):
 def page_review(project, section, page):
     '''The page *page* of *section* as :func:`review` lists it, or ``None`` if it needs no review.'''
     return next((entry for entry in review(project) if (entry['section'], entry['page']) == (section, page)), None)
+
+
+def _catalog(catalog):
+    '''``{'questions': {attribute URI: [question IDs]}, 'pages': {attribute URI: page ID}}`` of *catalog*.'''
+    questions, pages = {}, {}
+    for question in catalog.questions:
+        if question.attribute is not None:
+            questions.setdefault(question.attribute.uri, []).append(question.id)
+    for page in catalog.pages:
+        if page.attribute is not None:
+            pages.setdefault(page.attribute.uri, page.id)
+    return {'questions': questions, 'pages': pages}
+
+
+def _places(section, page, claim, answers, questions):
+    '''Where RDMO's questionnaire shows the answer of *claim* on *page* of *section*: ``[{question, set}]``.
+
+    RDMO 3 gives each question of a set the element ``question-help-<set>-<question>``,
+    with ``<set>`` the set's prefix and index (``"0"``, ``"0-0"`` …) and, in a
+    questionset, the questionset's ID before the question's.  A place has
+    the question's ID and that ``<set>`` (``"0-0"``); a script finds the
+    question by both.  The answers of a block's row lie in the row's set: the
+    *n*-th row is the *n*-th block that has answers among *answers* (the
+    page's), as the document counts them.  An answer no question asks (a
+    publication's citation data) has no place.
+    '''
+    answers_of, groups, blocks = fields_of(section)
+    key, row, block = claim['key'], claim.get('row'), None
+    if key == ID_KEY:
+        fields = [section.id_field]
+    elif key in blocks:
+        fields = list(blocks[key].values())
+        uris = {field.uri: field for field in fields}
+        filled = sorted({position[1] for value in answers if value.attribute.uri in uris
+                         and (value.option_id or value.text)
+                         for position in [uris[value.attribute.uri].position(value)] if position[0] == page})
+        if row is None or not 1 <= row <= len(filled):
+            return []
+        block = filled[row - 1]
+    elif key in groups:
+        fields = list(groups[key].values())
+    elif key in answers_of:
+        fields = [answers_of[key]]
+    else:
+        return []
+    places = []
+    for field in fields:
+        prefix, index, __ = field.storage(page, block or 0)
+        where = (f'{prefix}|{index}' if prefix else str(index)).replace('|', '-')
+        places += [{'question': question, 'set': where} for question in questions.get(field.uri, [])]
+    return places
 
 
 def _tab_name(project, section, page):
