@@ -1,6 +1,6 @@
-{% load i18n static %}
+{% load i18n static mardmo_tags %}
 {# The preview of an export to the MaRDI Portal (MaRDMOExportProvider) or of a query (MaRDMOQueryProvider), shown in RDMO's export step: every form posts to the export's submit() #}
-<link rel="stylesheet" href="{% static 'MaRDMO/css/mardmo.css' %}?v={{ mardmo_version }}">
+<link rel="stylesheet" href="{% mardmo_static 'MaRDMO/css/mardmo.css' %}">
 {% include "MaRDMO/partials/_mathjax_safe_config.html" %}
 {% include "MaRDMO/partials/_mathjax_errors.html" %}
 {% static 'MaRDMO/js/mathjax/es5/tex-mml-chtml.js' as mathjax %}

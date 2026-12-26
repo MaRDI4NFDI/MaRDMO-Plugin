@@ -167,3 +167,32 @@ def test_the_first_of_two_pages_with_one_id_is_the_item():
     same = {problem.page.tab: problem.message for problem in checks.err if 'Same' in problem.message}
     assert same == {'QQK2': 'Same Item as Page QQK1 (delete one of them)',
                     'QQK4': 'Same Item as Page QQK3 (delete one of them)'}
+
+
+def import_from_parent(child, client):
+    '''RDMO 3's import of all answers of the parent project (ParentImport): choose it, then confirm its preview.'''
+    url = f'/api/v1/projects/projects/{child.pk}/imports/parent/'
+    preview = client.post(url, {'ancestor': child.parent_id})
+    assert preview.status_code == 200, preview.content[:500]
+    data = preview.json()
+    fields = [f'values.{index}' for index in range(len(data['values']))]
+    response = client.post(url, {'import': 'import', 'token': data['token'], 'fields': fields})
+    assert response.status_code == 200 and response.json() == {'success': True}, response.content[:500]
+
+
+def test_answers_imported_from_the_parent_project_are_copies(model, project, client, django_user_model):
+    '''A tab of an own item that the child project holds already gets an ID of its own (#409); links stay first.'''
+    child = project('mardmo-model-catalog')
+    child.parent = model
+    child.save()
+    Membership.objects.create(project=child, user=django_user_model.objects.get(username='owner'), role='owner')
+    # taken over from the parent earlier, into the child's second tab: the same item
+    save(child, answer('quantity', 'QQK2', set_index=1),
+         answer('quantity/id', 'not found', external_id='user:aaa', set_index=1),
+         answer('quantity/name', 'reaction rate', set_prefix='1'))
+    import_from_parent(child, client)
+    first, second = ids_of(child)
+    assert first == 'user:aaa' and second.startswith('user:') and second != 'user:aaa'
+    assert relation(child) == 'user:aaa'                    # the task's link goes with the first tab
+    assert ids_of(child, 'task') == ['user:task']           # an item the child had not: its ID as in the parent
+    assert ids_of(model) == ['user:aaa']                    # the parent stays as it was

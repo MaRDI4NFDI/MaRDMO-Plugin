@@ -37,7 +37,7 @@ def test_the_preview_lists_the_tabs_to_check_and_greys_out_the_export(white, cli
     # As the problems name it: the section, the item's name, the tab
     assert re.search(r'Mathematical Model, .+ \(MM1\)', text(part))
     # To the model's page of the questionnaire
-    assert [href for label, href in links(part) if label == 'To interview'] == [
+    assert [href for label, href in links(part) if label == 'To the questionnaire'] == [
         f'/projects/{white.pk}/questionnaire/{_model_page(white)}/']
     assert '1 tab with imported answers to check' in text(element(html, id='before-export'))
     assert export_button(html) == 'disabled'

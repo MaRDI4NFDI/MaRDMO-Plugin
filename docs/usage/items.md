@@ -2,7 +2,7 @@
 
 A documentation consists of **items**: models, formulas, quantities, tasks,
 algorithms, software, publications, and so on.  Each item has its own tab in
-the interview, and the items are linked to each other by **relations**
+the questionnaire, and the items are linked to each other by **relations**
 ("the model contains the formula").  This page explains how to add items,
 where to change them, and how MaRDMO keeps the links between them.
 
@@ -223,7 +223,7 @@ what is wrong with it; it is not saved.  For a new publication the field
 keeps what you selected (`doi:…`, `arxiv:…`, `zbmath:…`), and MaRDMO looks
 up its citation (title, authors, journal, …) in the background from the
 MaRDI Portal, Wikidata, Crossref, DataCite, zbMATH and doi.org; you can go
-on with the interview meanwhile.  The export gives the new publication every
+on with the questionnaire meanwhile.  The export gives the new publication every
 identifier the sources know of it: its DOI, its arXiv ID, its zbMATH
 numbers.  If no citation was found, the preview says why: if a source did
 not answer, it names that source (open the preview again later); if all
@@ -263,7 +263,7 @@ it a second time, so the preview lists such items at the top, in the box
 **Before you export** under **Items already on the MaRDI Portal**, and
 the export button stays disabled until none is left.  Each item shows its
 source (*new* or *Wikidata*), name and short description; below it where you
-entered it (page and tab, linked to the interview), the portal item to check
+entered it (page and tab, linked to the questionnaire), the portal item to check
 (linked to the MaRDI Portal), and your decision.  Nothing is chosen at first;
 a choice shows its button next to it (hover over a choice to read what it
 does):
@@ -276,7 +276,7 @@ does):
   of item (another class, community or profile type than MaRDMO would give
   it); otherwise it is greyed out, and hovering over it or the small **i**
   next to it says why.
-- **Redefine**, then **To interview** (opens in a new window): give
+- **Redefine**, then **To the questionnaire** (opens in a new window): give
   your item another name or short description on its tab.  For an item you
   selected from Wikidata, choose another item or make it a new item there: a
   new name would not change the Wikidata item.  An item of your own with the
@@ -325,11 +325,11 @@ The preview checks everything the export checks, also against the MaRDI
 Portal (for example a symbol that stands for another quantity there).  What
 it finds is listed at the top, in the box **Before you export** under
 **Errors, inconsistencies and incomplete documentation**, by tab, each linked
-to the tab's place in the preview and to its page in the interview.  In the
+to the tab's place in the preview and to its page in the questionnaire.  In the
 preview itself a missing answer is marked in red where it belongs (instead
 of *NOT DOCUMENTED*, which marks only what may be left out).  The export button is disabled
 (hover over it to read why; **To the top** next to it leads back to the box)
-until the list is empty: fix the points in the interview and open the
+until the list is empty: fix the points in the questionnaire and open the
 preview again.  If the MaRDI Portal does not answer, the preview says so;
 try again shortly with **Check again**.
 
@@ -337,7 +337,7 @@ Items of the MaRDI Portal are not created by the export, so what they lack
 does not stop it: a reference of a portal software, the size of a portal
 data set, or an invalid value the portal item has already.  The box lists
 these under **Portal items you could complete (optional)**, marked in blue,
-and the export button stays enabled.  If you complete them in the interview,
+and the export button stays enabled.  If you complete them in the questionnaire,
 the export adds what you entered to the portal item.  What you add to a
 portal item must be complete and valid, as everything MaRDMO writes: a
 relation you add needs what a relation of a new item needs (e.g. the

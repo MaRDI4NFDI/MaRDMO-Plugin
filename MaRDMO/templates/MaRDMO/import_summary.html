@@ -1,7 +1,7 @@
-{% load i18n static %}
+{% load i18n static mardmo_tags %}
 {# MaRDMO's summary of the document, shown in RDMO's import step (DocumentImport, execute_script_tags) #}
-<link rel="stylesheet" href="{% static 'MaRDMO/css/mardmo.css' %}?v={{ mardmo_version }}">
-<link rel="stylesheet" href="{% static 'MaRDMO/css/result.css' %}?v={{ mardmo_version }}">
+<link rel="stylesheet" href="{% mardmo_static 'MaRDMO/css/mardmo.css' %}">
+<link rel="stylesheet" href="{% mardmo_static 'MaRDMO/css/result.css' %}">
 {# SVG output: the graph renders its formulas with MathJax.tex2svgPromise (result_graph.js) #}
 <script>
 window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'none' } };

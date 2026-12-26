@@ -7,6 +7,8 @@ Provides:
 
 - ``mardmo_interview_scripts`` — tag: MaRDMO's scripts for RDMO's interview of a
   MaRDMO project, for a theme that does not use the middleware (#349)
+- ``mardmo_static``         — tag: the URL of a static file with MaRDMO's version,
+  so that browsers load it again after an update (#410)
 
 - ``option_name``           — filter: name of an RDMO option URI (e.g. ``"kilobyte"``)
 - ``get_item``              — filter: ``dict[key]`` (``None`` if absent)
@@ -30,10 +32,12 @@ marked.
 '''
 
 from django import template
+from django.templatetags.static import static
 from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _, gettext_noop as N_, ngettext
 
+from .. import VERSION
 from ..core.config import get_options
 from ..middleware import catalog_name, interview_scripts
 from ..core.ids import identifier_text, is_own_item
@@ -43,6 +47,18 @@ from ..components.validators import formula_comment_problem
 from ..components.tex_check import FAILED, NOT_VERIFIED, failure_hint
 
 register = template.Library()
+
+
+@register.simple_tag
+def mardmo_static(path):
+    '''The URL of the static file *path* with MaRDMO's version, as ``{% static %}`` gives it plus ``v=<version>``.
+
+    RDMO 3's storage adds its own version (``?v=<rdmo version>``) when
+    DEBUG is off: MaRDMO's is then joined with ``&`` (#410), so that both an
+    update of RDMO and one of MaRDMO make browsers load the file again.
+    '''
+    url = static(path)
+    return f"{url}{'&' if '?' in url else '?'}v={VERSION}"
 
 
 @register.simple_tag(takes_context=True)

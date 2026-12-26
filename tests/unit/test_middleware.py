@@ -206,3 +206,19 @@ def test_the_check_is_silent_when_the_theme_uses_the_tag(settings, tmp_path):
     with theme(settings, tmp_path, {'projects/project_detail.html': USES_TAG}), \
             override_settings(MIDDLEWARE=['django.middleware.common.CommonMiddleware']):
         assert check_middleware() == []
+
+
+@pytest.mark.parametrize('debug, query', [(True, '?v={mardmo}'), (False, '?v={rdmo}&v={mardmo}')])
+def test_static_urls_carry_mardmos_version_once_next_to_rdmos(settings, debug, query):
+    '''RDMO 3's storage adds ?v=<rdmo version> when DEBUG is off: MaRDMO's version is joined with & (#410).'''
+    from rdmo import __version__ as rdmo_version
+
+    from MaRDMO import VERSION
+    settings.DEBUG = debug
+    url = Template("{% load mardmo_tags %}{% mardmo_static 'MaRDMO/js/review.js' %}").render(Context())
+    url = html.unescape(url)                    # in the page: &amp;, as in every attribute
+    assert url == '/static/MaRDMO/js/review.js' + query.format(rdmo=rdmo_version, mardmo=VERSION)
+    # every script and stylesheet of MaRDMO's own on the project page carries MaRDMO's version
+    scripts = html.unescape(interview_scripts('mardmo-model-catalog'))
+    own = re.findall(r'(?:src|href)="(/static/MaRDMO/(?:js|css)/[^"]+)"', scripts)
+    assert own and all(url.endswith(f'v={VERSION}') for url in own), own

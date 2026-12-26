@@ -77,7 +77,7 @@ def test_use_portal_item_in_the_browser(documentation, page_as):
 
     # Nothing chosen: no button.  The task cannot become software: only "Redefine", and why (hover, and the (i))
     assert not mass.get_by_role('button', name='Apply').is_visible()
-    assert not mass.get_by_role('link', name='To interview').is_visible()
+    assert not mass.get_by_role('link', name='To the questionnaire').is_visible()
     assert weighing.get_by_label('Use this item').is_disabled()
     assert 'MaRDMO would give it the class computational task' in weighing.locator(
         'label', has_text='Use this item').get_attribute('title')
@@ -90,14 +90,14 @@ def test_use_portal_item_in_the_browser(documentation, page_as):
     assert not why.is_visible()
     assert mass.locator('.mardmo-why').count() == 0
     weighing.locator('label', has_text='Redefine').click()
-    to_interview = weighing.get_by_role('link', name='To interview')
+    to_interview = weighing.get_by_role('link', name='To the questionnaire')
     assert to_interview.is_visible() and to_interview.get_attribute('target') == '_blank'
     assert f'/projects/{model.pk}/questionnaire/' in to_interview.get_attribute('href')
 
     # The quantity can become Q5: choosing shows "Apply", which does it
     mass.locator('label', has_text='Use this item').click()
     assert mass.get_by_role('button', name='Apply').is_visible()
-    assert not mass.get_by_role('link', name='To interview').is_visible()
+    assert not mass.get_by_role('link', name='To the questionnaire').is_visible()
     screenshot(box, 'duplicates-decisions')
     screenshot(page, 'duplicates-preview', full_page=True)
     mass.get_by_role('button', name='Apply').click()

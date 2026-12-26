@@ -42,7 +42,6 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST
 from rdmo.projects.models import Project
 
-from . import VERSION
 from .core.config import get_item_url
 from .export.success import graph_texts, group_by_class, result_graph, split_statements
 from .export.store import (
@@ -93,9 +92,8 @@ def show_progress(request, job_id):
         job_id:  Unique job identifier string passed to the template.
 
     Returns:
-        Rendered ``MaRDMO/progress.html`` response with context ``job_id``,
-        ``mardmo_version`` (appended to the script URL so browsers load the
-        current script after an update) and ``kind`` (``export``, or
+        Rendered ``MaRDMO/progress.html`` response with context ``job_id``
+        and ``kind`` (``export``, or
         ``import`` for a document's import, :mod:`MaRDMO.documents`), which
         chooses the texts.
     """
@@ -106,7 +104,7 @@ def show_progress(request, job_id):
     return render(
         request,
         "MaRDMO/progress.html",
-        {"job_id": job_id, "mardmo_version": VERSION, "kind": job.get("kind", "export")},
+        {"job_id": job_id, "kind": job.get("kind", "export")},
     )
 
 
@@ -161,8 +159,6 @@ def show_success(request, job_id):
             "counts": job_data.get("counts", {}),
             "mardi_uri": mardi_uri,
             "graph_data": graph_data,
-            # Appended to the stylesheet's URL: a new version is loaded, not the cached one
-            "mardmo_version": VERSION,
             # The graph's texts, for its script
             "graph_texts": graph_texts(),
         },

@@ -72,7 +72,7 @@ What it finds is shown at the top, in the box **Before you export**
   [Exchange Format](exchange-format.md#provenance));
 - **Errors, inconsistencies and incomplete documentation**: the problems
   (`MaRDMO.export.problems.Problem`) by section and page, each page linked to its
-  place in the preview and to its page in the interview
+  place in the preview and to its page in the questionnaire
   (`MaRDMO.project.pages.interview_urls`; RDMO opens a page, not a tab, so the tab is
   named).  The export's own problems have no page and are listed under *Export*;
 - **Portal items you could complete** (optional, below).
@@ -109,7 +109,7 @@ relation without type or target, an item without page, the same item twice) is a
 problem everywhere.
 
 Hints never disable the export: with hints only, the box is blue and says *Nothing
-prevents the export*.  What the user completes in the interview is added to the
+prevents the export*.  What the user completes in the questionnaire is added to the
 portal item.
 
 #### Items already on the MaRDI Portal
@@ -118,9 +118,9 @@ Before the template, `MaRDMO.export.duplicates.preview_duplicates` looks up the 
 the export would create, with the same rules as the export (see [Payload
 Construction](#6-payload-construction); the results are cached, so the export reuses
 them).  Each item found is listed with where it is entered (page and tab, linked to
-the interview), the portal item to check (its QID, linked), and a decision between
-**Use this item** and **Redefine**.  Choosing shows one button, **Apply** or **To
-interview**, so no click on the switch changes answers.  When "Use this item" is not
+the questionnaire), the portal item to check (its QID, linked), and a decision between
+**Use this item** and **Redefine**.  Choosing shows one button, **Apply** or **To the
+questionnaire**, so no click on the switch changes answers.  When "Use this item" is not
 possible, it is greyed out, and an **i** explains why and what to do:
 
 | Case (`row.action`) | Use this item | Redefine |
