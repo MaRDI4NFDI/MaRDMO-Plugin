@@ -25,6 +25,9 @@ of the page writes a new record, without it.
   that the page still has the item.
 - MaRDMO's own later writes change nothing: a claim is compared by value,
   not by the answer it was made on.
+- A copied tab, within the project or taken over from another one, gets
+  the claims of its original, with its own item and not confirmed
+  (:func:`~MaRDMO.project.records.copy_records`, #361).
 
 A record never breaks what MaRDMO does
 (:meth:`~MaRDMO.project.records.PageRecords.safely`).  Without the attribute
@@ -167,6 +170,14 @@ class _ProvenanceRecords(PageRecords):
     def forget(self, entry, value, deleted):
         provenance = Provenance.loads(entry.text)
         return deleted or provenance is None or provenance.item != (value.external_id or '')
+
+    def copied(self, text, original, page, item):
+        '''A copied tab rests on the same source: its claims, with the copy's item, not confirmed (#361).'''
+        provenance = Provenance.loads(text)
+        if provenance is None or provenance.item != original or not item:
+            return None
+        return Provenance(item=item, producer=provenance.producer, date=provenance.date,
+                          claims=provenance.claims).dumps()
 
 
 STORE = _ProvenanceRecords(ATTRIBUTE, 'provenance', 'where the imported answers come from')

@@ -18,6 +18,11 @@ changed is changed on the portal; the export's checks already read them
 - A page switched to another item, or deleted, loses its baseline
   (:func:`~MaRDMO.project.records.forget_page`); :func:`baseline_of` checks
   that the page still has the item.
+- A copied tab of a portal item, within the project or taken over from
+  another one, gets the baseline of its original, its answers on the
+  copy's page, with curating off: two tabs of one item are not both
+  curated without the user's decision
+  (:func:`~MaRDMO.project.records.copy_records`, #361).
 - Only items of the MaRDI Portal: a Wikidata item becomes a new item at the
   export.
 
@@ -254,6 +259,24 @@ class _BaselineRecords(PageRecords):
                                   key=_place)
         entry.text = baseline.dumps()
         entry.save()
+
+    def copied(self, text, original, page, item):
+        # A copy of a portal item keeps its ID: the same item, its answers on the copy's page, not curated
+        baseline = Baseline.loads(text)
+        if baseline is None or original != f'mardi:{baseline.qid}' or item != original:
+            return None
+        answers = [_on_page(answer, page) for answer in baseline.answers]
+        return Baseline(qid=baseline.qid, answers=sorted(answers, key=_place)).dumps()
+
+
+def _on_page(answer, page):
+    '''The baseline answer *answer* moved to the page *page* (the first number of its place).'''
+    attribute, set_prefix, set_index, *rest = answer
+    if set_prefix:
+        set_prefix = '|'.join([str(page), *set_prefix.split('|')[1:]])
+    else:
+        set_index = page
+    return (attribute, set_prefix, set_index, *rest)
 
 
 STORE = _BaselineRecords(ATTRIBUTE, 'baseline', 'what it loads from the MaRDI Portal')

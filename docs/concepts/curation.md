@@ -55,6 +55,14 @@ project; MaRDMO 0.8.1 has no tables (#350).
   touch it (RDMO's set operations take only the attributes of the catalog's
   questions): `forget_page` follows the tabs.  Older projects have no
   baseline: nothing of theirs can be curated.
+- **Copied tabs** (#361): a copy of a portal item's tab gets the baseline of
+  its original, on its own page, with curating off. This covers "Copy tab",
+  a new tab from another project, and taking a tab over into an existing one
+  that has no item or the same item. Two tabs of one item are not both
+  curated unless the user switches curating on for the copy. MaRDMO reads
+  the original from RDMO's copy request. Under ASGI it cannot read the
+  request at that point, and on a site without MaRDMO no MaRDMO code runs, so
+  in both cases the copy gets no baseline and the item is only protected.
 
 The baseline holds copies, not links to RDMO's answers: RDMO deletes and
 recreates answers.  At the export, curating will turn the baseline answers and

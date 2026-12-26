@@ -43,10 +43,13 @@ Provides:
 - ``mardmo_router_pre_save``    — receiver wired to Django's ``pre_save`` on ``Value``
 '''
 
+import io
+import json
 from contextvars import ContextVar
 
 from django.conf import settings
 from django.core.signals import request_finished, request_started
+from django.db import DatabaseError, transaction
 from django.db.models.signals import post_delete, pre_save
 from django.dispatch import receiver
 from django.urls import Resolver404, resolve
@@ -54,7 +57,7 @@ from rdmo.projects.models import Project, Value
 from rdmo.projects.signals import value_created, value_updated
 from .core.catalogs import catalog_of
 from .project.baseline import recording
-from .project.records import forget_page
+from .project.records import copied_tab, copy_records, forget_page
 from .project import provenance  # noqa: F401 (its records follow the pages, records.forget_page)
 from .core.tabs import tab_name
 from .project.writes import batched_writes, is_internal_write
@@ -87,6 +90,12 @@ def _catalog_name(instance):
 # Path of the request handled in the current context, set by request_started
 _request_path = ContextVar('mardmo_request_path', default=None)
 
+# What a copy request of RDMO names (its JSON body): the tab copied and the tab copied into
+_copy_request = ContextVar('mardmo_copy_request', default=None)
+
+# The copy request's body is small (a tab's answer); a larger one is not read
+_COPY_BODY_LIMIT = 64 * 1024
+
 # The interview saves answers through RDMO's project value API (create, update)
 _INTERVIEW_VALUE_VIEWS = {
     'v1-projects:project-value-list',
@@ -105,6 +114,33 @@ def _remember_request_path(sender, environ=None, scope=None, **kwargs):  # pylin
     else:
         path = None
     _request_path.set(path)
+    _copy_request.set(_read_copy_request(environ, path) if environ is not None else None)
+
+
+def _read_copy_request(environ, path):
+    '''The JSON body of RDMO's copy request, if this is one (WSGI); else ``None``.
+
+    The body names the tab that is copied (``copy_set_value``) and where
+    to: a tab to fill (``id``) or the new tab (``attribute``,
+    ``set_index``).  Django has not read the body yet: it is read here and
+    put back for the view.  Under ASGI the body is not at hand here, and a
+    copied tab gets no records (#361).
+    '''
+    if environ.get('REQUEST_METHOD') != 'POST' or not (path or '').endswith('/values/set/'):
+        return None
+    try:
+        length = int(environ.get('CONTENT_LENGTH') or 0)
+    except ValueError:
+        return None
+    if not 0 < length <= _COPY_BODY_LIMIT or 'json' not in environ.get('CONTENT_TYPE', ''):
+        return None
+    body = environ['wsgi.input'].read(length)
+    environ['wsgi.input'] = io.BytesIO(body)
+    try:
+        data = json.loads(body)
+    except ValueError:
+        return None
+    return data if isinstance(data, dict) else None
 
 
 # RDMO's "Copy tab" and taking over a tab from another project
@@ -117,15 +153,17 @@ def _forget_request_path(sender, **kwargs):  # pylint: disable=unused-argument
 
     After RDMO copied a tab, the copies of own items first get IDs of their
     own (:func:`~MaRDMO.project.identity.give_copies_their_ids`, #186): RDMO writes the
-    copy without signals, and this is the first moment MaRDMO can act.
+    copy without signals, and this is the first moment MaRDMO can act.  Then
+    the copy gets the records of its original (:func:`_copy_records`, #361).
 
     This signal knows neither the user nor RDMO's answer, so on an RDMO with
     several sites only projects of the current site are touched (as RDMO
     filters by site); a copy from another site's instance keeps its
     original's ID.  A signal of RDMO for copied sets would replace this.
     '''
-    path = _request_path.get()
+    path, data = _request_path.get(), _copy_request.get()
     _request_path.set(None)
+    _copy_request.set(None)
     if not path:
         return
     try:
@@ -139,7 +177,30 @@ def _forget_request_path(sender, **kwargs):  # pylint: disable=unused-argument
         projects = projects.filter(site_id=settings.SITE_ID)
     project = projects.select_related('catalog').first()
     if project is not None and getattr(catalog_of(project), 'documents', False):
+        copied = _copied_tab(project.pk, data)
         give_copies_their_ids(project.pk)
+        if copied:
+            source_project, section, source_page, original, page = copied
+            copy_records(project.pk, section, page, source_project, source_page, original)
+
+
+def _copied_tab(project_id, data):
+    '''Original and copy of the tab the copy request *data* names (:func:`~MaRDMO.project.records.copied_tab`).'''
+    if not data or data.get('copy_set_value') is None:
+        return None
+    try:
+        source = int(data['copy_set_value'])
+        target = int(data['id']) if data.get('id') is not None else None
+        attribute = int(data['attribute']) if data.get('attribute') is not None else None
+        set_index = int(data['set_index']) if data.get('set_index') is not None else None
+    except (TypeError, ValueError):
+        return None
+    try:
+        with transaction.atomic():
+            return copied_tab(project_id, source, target, attribute, set_index)
+    except DatabaseError:
+        # The records are no reason to fail RDMO's copy
+        return None
 
 
 # RDMO's import of a project file, into a new project or an existing one: since RDMO 3 the

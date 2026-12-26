@@ -155,8 +155,16 @@ and confirms each page. A page needs this while it has `stated` or
 
 - pages whose claims are all `external`, taken from the portal or Wikidata;
 - pages whose claimed answers the user has all changed;
-- copied tabs, because RDMO does not copy the record;
 - every page of a project imported without a `provenance` block.
+
+A copied tab gets the claims of its original, with its own item and
+without the confirmation, so it is reviewed on its own. This covers "Copy
+tab", a new tab from another project, and taking a tab over into an
+existing one that has no item. A tab taken over into one with another item
+gets no claims, because RDMO keeps that tab's item. MaRDMO reads the
+original from RDMO's copy request. Under ASGI it cannot read the request at
+that point, and on a site without MaRDMO no MaRDMO code runs, so in both
+cases the copy gets no claims.
 
 The review reads the answers each time instead of relying on events, so it
 also holds for a project edited where MaRDMO does not run (another site of a

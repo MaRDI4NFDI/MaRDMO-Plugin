@@ -10,7 +10,8 @@ their place).  So it lives and dies with the project: snapshots, copies and
 RDMO's export and import of a project carry it, and deleting a project
 deletes it.  RDMO's interview never shows it, and deleting or copying a tab
 does not touch it (RDMO's set operations take only the attributes of the
-catalog's questions): the router tells the stores (:func:`forget_page`).
+catalog's questions): the router tells the stores (:func:`forget_page`,
+:func:`copy_records`).
 
 - :func:`forget_page`: a page whose ID answer was deleted, or now holds
   another item, loses what each store says it loses
@@ -18,6 +19,10 @@ catalog's questions): the router tells the stores (:func:`forget_page`).
 - :func:`follow_internal_write`: MaRDMO's own later write to a page, which
   each store may take in (:meth:`PageRecords.follow`), so that it does not
   look like the user's change.
+- :func:`copy_records`: a tab RDMO copied, within the project or from
+  another one, gets the records of its original as each store makes them
+  over to the copy (:meth:`PageRecords.copied`, #361).  The router finds
+  original and copy (:func:`copied_tab`).
 
 A record never breaks what MaRDMO does (:meth:`PageRecords.safely`): each
 access runs in a savepoint of its own, and a database error is logged once
@@ -141,6 +146,13 @@ class PageRecords:
     def follow(self, entry, value):
         '''Take MaRDMO's own write of *value* into the record *entry* of its page; by default nothing.'''
 
+    def copied(self, text, original, page, item):
+        '''The record *text* of a page with the ID *original*, made over to its copy on *page* with the ID *item*.
+
+        ``None`` copies nothing, the default.
+        '''
+        return None
+
 
 def forget_page(value, deleted=False):
     '''Drop what the stores keep for the page whose ID answer *value* was *deleted*, or now holds another item.'''
@@ -172,3 +184,68 @@ def _follow(store, value, section):
     entry = store.entry(value.project_id, section, page_of(value))
     if entry is not None:
         store.follow(entry, value)
+
+
+def _tab_id(project_id, section, page):
+    '''The ID of the page *page* of *section* (its ID answer's external ID), or ``''``.'''
+    value = Value.objects.filter(project_id=project_id, snapshot=None, attribute__uri=f'{DOMAIN}{section}/id',
+                                 set_prefix='', set_index=page).first()
+    return (value.external_id or '') if value else ''
+
+
+def copied_tab(project_id, source_id, target_id=None, attribute_id=None, set_index=None):
+    '''Original and copy of a tab RDMO copied into project *project_id*: ``(project, section, page, ID, page)``.
+
+    Read before MaRDMO gives the copy an ID of its own.  *source_id* is the
+    tab's answer RDMO copied (its ``copy_set_value``), the target the tab's
+    answer *target_id* (taken over into a tab) or the new tab of
+    *attribute_id* at *set_index*.  ``None`` unless the copy holds the
+    original's item: a copy RDMO refused, or a tab taken over into one that
+    already had another item, gets no records.
+    '''
+    source = Value.objects.filter(pk=source_id, snapshot=None, set_prefix='').select_related('attribute').first()
+    section = section_of(source.attribute.uri) if source and source.attribute else None
+    if not section or source.attribute.uri != f'{DOMAIN}{section}':
+        return None
+    targets = Value.objects.filter(project_id=project_id, snapshot=None, set_prefix='', attribute=source.attribute)
+    if target_id is not None:
+        target = targets.filter(pk=target_id).first()
+    elif attribute_id == source.attribute_id and type(set_index) is int:
+        target = targets.filter(set_index=set_index).first()
+    else:
+        target = None
+    if target is None or (source.project_id, source.set_index) == (project_id, target.set_index):
+        return None
+    original = _tab_id(source.project_id, section, source.set_index)
+    if not original or _tab_id(project_id, section, target.set_index) != original:
+        return None
+    return source.project_id, section, source.set_index, original, target.set_index
+
+
+def copy_records(project_id, section, copy, source_project_id, source_page, original):
+    '''Give the tab *copy* of *section* in project *project_id* the records of its original.
+
+    The original is the page *source_page* of project *source_project_id*
+    with the ID *original*; the ID the page *copy* has now (MaRDMO may have
+    given it one of its own) is the copy's.  A page that has a record of a store
+    keeps it.  Returns the keys of the stores that copied.
+    '''
+    item = _tab_id(project_id, section, copy)
+    return [store.key for store in _STORES
+            if store.safely(_copy, store, project_id, section, copy, item, source_project_id, source_page, original)]
+
+
+def _copy(store, project_id, section, page, item, source_project_id, source_page, original):
+    if store.entry(project_id, section, page) is not None:
+        return False
+    entry = store.entry(source_project_id, section, source_page)
+    text = store.copied(entry.text, original, page, item) if entry else None
+    if not (text and store.save(project_id, section, page, text)):
+        return False
+    # The copy's own answers of the tab (its name, its ID) as the copy holds them
+    copied = store.entry(project_id, section, page)
+    for value in Value.objects.filter(project_id=project_id, snapshot=None, set_prefix='', set_index=page,
+                                      attribute__uri__in=[f'{DOMAIN}{section}', f'{DOMAIN}{section}/id']
+                                      ).select_related('attribute', 'option'):
+        store.follow(copied, value)
+    return True
