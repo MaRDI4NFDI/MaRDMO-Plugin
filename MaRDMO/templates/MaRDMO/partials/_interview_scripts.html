@@ -10,7 +10,10 @@ mardmo_interview_scripts of an operator's theme (#349):
 - a spinner while MaRDMO fills the documentation from the MaRDI Portal or
   Wikidata after an item of theirs is selected (MaRDMO/js/fill-indicator.js);
 - tabs made at once with MaRDMO's name, no "Edit tab" (MaRDMO/js/tabs.js),
-  in the catalogs with tab names (MaRDMO.core.tabs; tab_names).
+  in the catalogs with tab names (MaRDMO.core.tabs; tab_names);
+- the review of imported answers: their source, the mark of inferred ones,
+  the confirmation per tab (MaRDMO/js/review.js, #361), if the instance has
+  MaRDMO's URLs (review_url).
 Only the interview of a project of a MaRDMO catalog gets them (MaRDMO.middleware).
 Their look is in MaRDMO/css/interview.css, linked before the scripts: it is
 loaded before they run.  Its link carries data-mardmo-interview
@@ -23,3 +26,4 @@ loaded before they run.  Its link carries data-mardmo-interview
         data-text-mardi="{% translate 'MaRDMO is filling in the documentation from the MaRDI Portal…' %}"
         data-text-wikidata="{% translate 'MaRDMO is filling in the documentation from Wikidata…' %}" defer></script>
 <script src="{% static 'MaRDMO/js/tabs.js' %}" data-active="{{ tab_names|yesno:'true,false' }}" defer></script>
+{% if review_url %}<script src="{% static 'MaRDMO/js/review.js' %}?v={{ mardmo_version }}" data-url="{{ review_url }}" data-texts="{{ review_texts }}" defer></script>{% endif %}

@@ -180,6 +180,37 @@ questionnaire and the export:
 | `show_review` | GET `services/review/<project>/` | `{"pages": [...], "pending": n}`: the pages to review with their claims, the tab's name, the producer and the confirmation. For those who may see the project's answers. |
 | `confirm_page` | POST `services/review/<project>/<section>/<page>/confirm/` and `…/undo/` | Confirms the page or takes the confirmation back, and returns the page. For those who may change the answers, with the CSRF token. A page that needs no review gives 404. |
 
+Each claim of the review also names where RDMO's questionnaire shows its
+answer (`places`: the question and its set). RDMO 3 gives each question an
+element `question-help-<set>-[<questionset>-]<question>`, and a block's row
+lies in the row's set. Each page also names the RDMO page of its section
+(`rdmo_page`).
+
+**In the questionnaire** (`MaRDMO/js/review.js`, added by MaRDMO's middleware or
+template tag with the other scripts, RDMO 3 only):
+
+- A question with an imported answer gets **Source** beside RDMO's **Help**.
+  It opens a box below the question, as RDMO's help does. The box shows the
+  basis ("Stated in the source" with page, place and quote, or "Inferred
+  from the source" with the reason) and the producer with its date.
+- An inferred answer of a tab not yet confirmed has a yellow line at its
+  side, visible without a click.
+- Below the tab bar, a bar counts the tab's stated and inferred answers, with
+  **I checked this tab**. Once the tab is confirmed, the bar says who
+  checked it and when, with **Undo**. The confirmed tab keeps its Source
+  buttons but loses the yellow lines.
+- In RDMO's tab bar, the tabs of the page that still need checking get a
+  yellow dot.
+- After the questionnaire saves an answer, the script asks for the review
+  again: a changed answer is the user's own and drops out.
+
+The script uses RDMO's Bootstrap classes and colours (alert, link button,
+help text) and gets its texts, in the request's language, from MaRDMO's
+catalog. A documentation without imported answers shows nothing. The script
+depends on the HTML of RDMO 3's questionnaire (the help elements, the tab bar
+and the question header), so `tests/browser/test_review.py` must be run with
+every RDMO update.
+
 ## Writing
 
 - The project must be empty and of the document's catalog.

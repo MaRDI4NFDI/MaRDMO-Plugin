@@ -14,6 +14,8 @@ import pytest
 from django.http import HttpResponse, HttpResponseRedirect, JsonResponse, StreamingHttpResponse
 from django.template import Context, Template
 from django.test import override_settings
+from django.urls import NoReverseMatch
+from django.utils import translation
 
 from MaRDMO.components.dropdowns import BADGES
 from MaRDMO.core.constants import BASE_URI
@@ -57,6 +59,31 @@ def test_the_spinner_of_the_fill_in_gets_its_texts(rf):
     assert page.count('fill-indicator.js') == 1 and page.index('fill-indicator.js') < page.index('</body>')
     assert 'data-text-mardi="MaRDMO is filling in the documentation from the MaRDI Portal…"' in page
     assert 'data-text-wikidata="MaRDMO is filling in the documentation from Wikidata…"' in page
+
+
+def review_script(page):
+    '''The data-url and the texts of the review's script in *page*, or ``None`` without it.'''
+    found = re.search(r'review\.js[^"]*" data-url="([^"]*)" data-texts="([^"]*)"', page)
+    return (found.group(1), json.loads(html.unescape(found.group(2)))) if found else None
+
+
+def test_the_review_of_imported_answers_gets_the_projects_url_and_its_texts(rf):
+    url, texts = review_script(respond(rf, HttpResponse(PAGE)).content.decode())
+    assert url == '/services/review/1/'
+    assert texts['confirm'] == 'I checked this tab' and texts['source'] == 'Source'
+    assert '{stated}' in texts['pending'] and '{inferred}' in texts['pending']
+
+
+def test_without_a_project_or_mardmos_urls_there_is_no_review(monkeypatch):
+    assert review_script(interview_scripts('mardmo-model-catalog')) is None
+    monkeypatch.setattr('MaRDMO.middleware.reverse', lambda *args, **kwargs: (_ for _ in ()).throw(NoReverseMatch()))
+    assert review_script(interview_scripts('mardmo-model-catalog', project=1)) is None
+
+
+def test_the_review_speaks_the_language_of_the_request():
+    with translation.override('de'):
+        assert review_script(interview_scripts('mardmo-model-catalog', project=7))[1]['confirm'] == \
+            'Ich habe diesen Tab geprüft'
 
 
 @pytest.mark.parametrize('url_name', ['project', 'project_export', 'project_import', 'project_snapshot_export'])
@@ -125,6 +152,10 @@ def test_the_tag_gives_the_scripts_for_a_project_of_a_mardmo_catalog():
     page = render_tag(project)
     assert page.count('math-preview.js') == 1 and page.count(MARKER) == 1
     assert re.search(r'tabs\.js[^"]*" data-active="true"', page)
+    # A project without a primary key (not saved) has no review
+    assert review_script(page) is None
+    project.pk = 5
+    assert review_script(render_tag(project))[0] == '/services/review/5/'
 
 
 @pytest.mark.parametrize('project', [

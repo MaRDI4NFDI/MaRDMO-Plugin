@@ -766,7 +766,7 @@ msgstr "Die neuen Items konnten nicht in eine Reihenfolge zum Anlegen gebracht w
 msgid "author"
 msgstr "Autor/in"
 
-#: MaRDMO/export/portal_errors.py:43 MaRDMO/templatetags/mardmo_tags.py:310
+#: MaRDMO/export/portal_errors.py:43 MaRDMO/templatetags/mardmo_tags.py:311
 msgid "journal"
 msgstr "Zeitschrift"
 
@@ -1067,6 +1067,58 @@ msgstr[1] "%(count)s Ergebnisse im MaRDI Portal"
 msgid "No results in the MaRDI Portal"
 msgstr "Keine Ergebnisse im MaRDI Portal"
 
+#: MaRDMO/middleware.py:95
+msgid "Answers of this tab come from a source (stated: {stated}, inferred: {inferred}). Please check them against the source, then confirm."
+msgstr "Antworten dieses Tabs stammen aus einer Quelle (dort genannt: {stated}, daraus erschlossen: {inferred}). Bitte prüfen Sie sie anhand der Quelle und bestätigen Sie dann."
+
+#: MaRDMO/middleware.py:97
+msgid "I checked this tab"
+msgstr "Ich habe diesen Tab geprüft"
+
+#: MaRDMO/middleware.py:98
+msgid "Checked by {user} on {date}."
+msgstr "Geprüft von {user} am {date}."
+
+#: MaRDMO/middleware.py:99
+msgid "Undo"
+msgstr "Rückgängig"
+
+#: MaRDMO/middleware.py:100
+msgid "The confirmation could not be saved. Please try again."
+msgstr "Die Bestätigung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+
+#: MaRDMO/middleware.py:101
+msgid "Imported answers to check"
+msgstr "Importierte Antworten zu prüfen"
+
+#: MaRDMO/middleware.py:102
+msgid "Source"
+msgstr "Quelle"
+
+#: MaRDMO/middleware.py:103
+msgid "Where this answer comes from"
+msgstr "Woher diese Antwort stammt"
+
+#: MaRDMO/middleware.py:104
+msgid "Stated in the source"
+msgstr "In der Quelle genannt"
+
+#: MaRDMO/middleware.py:105
+msgid "Inferred from the source"
+msgstr "Aus der Quelle erschlossen"
+
+#: MaRDMO/middleware.py:106
+msgid "page {page}"
+msgstr "Seite {page}"
+
+#: MaRDMO/middleware.py:107
+msgid "Reason: {reason}"
+msgstr "Begründung: {reason}"
+
+#: MaRDMO/middleware.py:108
+msgid "Imported from {producer} ({date})"
+msgstr "Importiert aus {producer} ({date})"
+
 #: MaRDMO/model/checks.py:51
 msgid "Invalid Formula {number}: {problem}"
 msgstr "Ungültige Formel {number}: {problem}"
@@ -1199,53 +1251,53 @@ msgstr "Widersprüchliche Eigenschaften: {a} und {b} können nicht beide ausgew�
 msgid "Interdisciplinary Workflow"
 msgstr "Interdisziplinärer Workflow"
 
-#: MaRDMO/templatetags/mardmo_tags.py:67
+#: MaRDMO/templatetags/mardmo_tags.py:68
 msgid "kilobyte"
 msgstr "Kilobyte"
 
-#: MaRDMO/templatetags/mardmo_tags.py:67
+#: MaRDMO/templatetags/mardmo_tags.py:68
 msgid "megabyte"
 msgstr "Megabyte"
 
-#: MaRDMO/templatetags/mardmo_tags.py:67
+#: MaRDMO/templatetags/mardmo_tags.py:68
 msgid "gigabyte"
 msgstr "Gigabyte"
 
-#: MaRDMO/templatetags/mardmo_tags.py:67
+#: MaRDMO/templatetags/mardmo_tags.py:68
 msgid "terabyte"
 msgstr "Terabyte"
 
-#: MaRDMO/templatetags/mardmo_tags.py:67
+#: MaRDMO/templatetags/mardmo_tags.py:68
 msgid "items"
 msgstr "Einträge"
 
-#: MaRDMO/templatetags/mardmo_tags.py:122
+#: MaRDMO/templatetags/mardmo_tags.py:123
 msgid "item without page"
 msgstr "Item ohne Seite"
 
-#: MaRDMO/templatetags/mardmo_tags.py:190
+#: MaRDMO/templatetags/mardmo_tags.py:191
 msgid "the MaRDI Portal's TeX check failed on this formula; it is exported unchecked"
 msgstr "die TeX-Prüfung des MaRDI Portals ist an dieser Formel gescheitert; sie wird ungeprüft exportiert"
 
-#: MaRDMO/templatetags/mardmo_tags.py:198
+#: MaRDMO/templatetags/mardmo_tags.py:199
 msgid "not verified by the MaRDI Portal"
 msgstr "nicht vom MaRDI Portal geprüft"
 
-#: MaRDMO/templatetags/mardmo_tags.py:308
+#: MaRDMO/templatetags/mardmo_tags.py:309
 msgid "publication"
 msgstr "Publikation"
 
-#: MaRDMO/templatetags/mardmo_tags.py:313
+#: MaRDMO/templatetags/mardmo_tags.py:314
 msgid "{count} author"
 msgid_plural "{count} authors"
 msgstr[0] "{count} Autor/in"
 msgstr[1] "{count} Autor/innen"
 
-#: MaRDMO/views.py:131
+#: MaRDMO/views.py:137
 msgid "Not ready"
 msgstr "Noch nicht fertig"
 
-#: MaRDMO/views.py:132
+#: MaRDMO/views.py:138
 msgid "Job not found."
 msgstr "Der Export wurde nicht gefunden."
 
@@ -1807,11 +1859,11 @@ msgstr "Quantitätsart-ID"
 msgid "cf. page \"%(tab)s\""
 msgstr "vgl. Seite \"%(tab)s\""
 
-#: MaRDMO/templates/MaRDMO/partials/_interview_scripts.html:23
+#: MaRDMO/templates/MaRDMO/partials/_interview_scripts.html:26
 msgid "MaRDMO is filling in the documentation from the MaRDI Portal…"
 msgstr "MaRDMO füllt die Dokumentation aus dem MaRDI Portal aus…"
 
-#: MaRDMO/templates/MaRDMO/partials/_interview_scripts.html:24
+#: MaRDMO/templates/MaRDMO/partials/_interview_scripts.html:27
 msgid "MaRDMO is filling in the documentation from Wikidata…"
 msgstr "MaRDMO füllt die Dokumentation aus Wikidata aus…"
 
