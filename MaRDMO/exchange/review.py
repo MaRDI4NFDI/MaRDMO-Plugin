@@ -17,8 +17,9 @@ MaRDMO runs (another site of a multisite RDMO) is judged by what it holds.
 - Claims taken from the MaRDI Portal or Wikidata (``external``) need none.
 - A project imported without a ``provenance`` block has no records and
   needs none: it is the user's own data.
-- A copied tab has no record (RDMO does not copy the answers no question
-  asks), so its answers are the user's own.
+- A copied tab gets the record of its original, not confirmed
+  (:func:`MaRDMO.project.records.copy_records`): its answers rest on the
+  same source and need their own review.
 
 :func:`pending` gives the pages of :func:`review` not confirmed yet: the
 export waits for them.
