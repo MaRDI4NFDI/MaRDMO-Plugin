@@ -2,7 +2,8 @@
 
 :func:`run` runs the checks and, when they find nothing, the export's own
 checks on the payload (invalid values, statements and symbols on the MaRDI
-Portal, the order of the items).  The preview shows what it finds and
+Portal, the order of the items).  Imported answers nobody confirmed yet
+stop the export too (#361).  The preview shows what it finds and
 offers the export only when nothing is left; the export runs it once more,
 since the documentation or the portal may have changed in between.
 '''
@@ -37,6 +38,9 @@ class Gate:
                      check, the statements of existing items); the message.
         duplicates:  Items of the documentation are on the portal already
                      (the preview's list); the export's checks were not run.
+        unconfirmed: The tabs whose imported answers nobody confirmed yet
+                     (:func:`MaRDMO.exchange.review.pending`, #361); the
+                     export's checks were not run.
         internal:    The export failed for a reason that is MaRDMO's, not the
                      documentation's (shown as a problem too).
         payload:     The payload and the write order, when nothing was found.
@@ -45,6 +49,7 @@ class Gate:
     hints: list = field(default_factory=list)
     unreachable: str | None = None
     duplicates: bool = False
+    unconfirmed: list = field(default_factory=list)
     internal: bool = False
     payload: dict | None = None
     dependency: dict | None = None
@@ -52,7 +57,7 @@ class Gate:
     @property
     def clear(self):
         '''Nothing prevents the export (hints do not).'''
-        return not (self.problems or self.unreachable or self.duplicates)
+        return not (self.problems or self.unreachable or self.duplicates or self.unconfirmed)
 
     @property
     def groups(self):
@@ -85,7 +90,7 @@ def _groups(problems):
     return groups
 
 
-def run(project, answers, prepare_class, checks_class, preview=False, duplicates=None):
+def run(project, answers, prepare_class, checks_class, preview=False, duplicates=None, unconfirmed=()):
     '''Run the checks and, if they pass, the export's own checks on a copy of *answers*.
 
     Args:
@@ -96,6 +101,10 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
         preview:       Use the preview's shorter limits for the portal requests.
         duplicates:    The preview's :class:`~MaRDMO.export.duplicates.Report`; with
                        rows, the export's checks are not run.
+        unconfirmed:   The tabs whose imported answers wait for a confirmation
+                       (:func:`MaRDMO.exchange.review.pending`, read by the caller:
+                       ``export`` does not use ``exchange``); with any, the
+                       export's checks are not run.
 
     Returns:
         :class:`Gate`.
@@ -112,6 +121,7 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
         gate.duplicates = bool(duplicates.rows)
         if duplicates.failed and not gate.unreachable:
             gate.unreachable = _('Could not check which items are on the MaRDI Portal already.')
+    gate.unconfirmed = list(unconfirmed)
     if not gate.clear:
         return gate
 

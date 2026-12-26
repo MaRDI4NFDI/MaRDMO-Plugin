@@ -43,8 +43,10 @@ _SHOWN = ('key', 'row', 'basis', 'evidence', 'reason')
 def review(project):
     '''The pages of *project* with stated or inferred claims that still hold, in the catalog's order.
 
-    Each is a dict with ``section`` (its key), ``page`` (its index),
+    Each is a dict with ``section`` (its key), ``title`` (the section's
+    title, as the preview names sections), ``page`` (its index),
     ``item`` (the item's ID), ``name`` (the tab's name as RDMO shows it),
+    ``label`` (the item's name on the page, ``''`` without),
     ``rdmo_page`` (the ID of RDMO's page of the section, ``None`` if the
     catalog has none), ``producer`` and ``date`` of the document,
     ``claims`` (``key``, ``row`` if on a row, ``basis``, ``evidence`` or
@@ -64,8 +66,9 @@ def review(project):
         shown = [{**{key: claim[key] for key in _SHOWN if key in claim},
                   'places': _places(layout_section, page, claim, answers, catalog['questions'])}
                  for claim in checked]
-        pages.append({'section': section, 'page': page, 'item': item.get('id', ''),
-                      'name': _tab_name(project, section, page), 'rdmo_page': catalog['pages'].get(layout_section.uri),
+        pages.append({'section': section, 'title': layout_section.title, 'page': page, 'item': item.get('id', ''),
+                      'name': _tab_name(project, section, page), 'label': _label(project, section, page),
+                      'rdmo_page': catalog['pages'].get(layout_section.uri),
                       'producer': provenance.producer, 'date': provenance.date, 'claims': shown,
                       'confirmed': provenance.confirmed})
     return pages
@@ -130,6 +133,13 @@ def _places(section, page, claim, answers, questions):
         where = (f'{prefix}|{index}' if prefix else str(index)).replace('|', '-')
         places += [{'question': question, 'set': where} for question in questions.get(field.uri, [])]
     return places
+
+
+def _label(project, section, page):
+    '''The name of the page's item (its answer of ``<section>/name``), or ``''``.'''
+    value = Value.objects.filter(project=project, snapshot=None, attribute__uri=f'{DOMAIN}{section}/name',
+                                 set_prefix=str(page)).first()
+    return (value.text if value else '') or ''
 
 
 def _tab_name(project, section, page):

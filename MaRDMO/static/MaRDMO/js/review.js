@@ -5,12 +5,14 @@ checks them tab by tab and confirms each tab before anything reaches the MaRDI P
 comes from MaRDMO's view (MaRDMO.views.show_review, MaRDMO.exchange.review): the tabs with such
 answers, their claims, and where RDMO's questionnaire shows each answer.
 
-- A question with an imported answer gets a "Source" button beside RDMO's "Help" (only its icon in
-  a question narrower than the page, whose text would else be squeezed). It opens a box
-  below the question, as RDMO's help does: the basis, the quote with its page and place in the
+- A question with an imported answer gets a badge beside RDMO's "Help", in the style of MaRDMO's
+  badges in the dropdowns: a notebook and the basis, "stated" (MaRDI blue) or "inferred" (yellow),
+  grey once the tab is confirmed; only the icon in a question narrower than the page, whose text
+  would else be squeezed. A claim on several questions (a relation of a block row and its item) has
+  one badge, on its first question. The badge opens a box below the question, as RDMO's help does: the basis, the quote with its page and place in the
   source, or the reason of an inference, and who produced the answers.
-- An inferred answer of a tab not yet confirmed is marked without a click (a coloured line at its
-  side).
+- An inferred answer of a tab not yet confirmed is marked without a click (a yellow line at its
+  side; along the whole block row for a claim on several questions of the row).
 - Below the tab bar, a bar says how many answers of the tab rest on the source, with "I checked this
   tab"; once confirmed, who confirmed and when, with "Undo".
 - The tabs of the page that still need checking get a dot in RDMO's tab bar.
@@ -149,16 +151,26 @@ draws nothing.
     var current = pages.filter(function (entry) { return entry.page === tab })[0]
     if (!current) return
     drawBar(current)
-    var questions = new Map()
+    // One badge per claim, on the first of its questions; an inferred claim of several questions of
+    // one block row (a relation and its item) is marked along the row
+    var anchors = new Map()
     current.claims.forEach(function (claim) {
+      var found = []
       claim.places.forEach(function (place) {
-        questionsOf(place).forEach(function (question) {
-          if (!questions.has(question)) questions.set(question, [])
-          if (questions.get(question).indexOf(claim) < 0) questions.get(question).push(claim)
-        })
+        questionsOf(place).forEach(function (question) { if (found.indexOf(question) < 0) found.push(question) })
       })
+      if (!found.length) return
+      found.sort(function (a, b) { return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1 })
+      var anchor = found[0]
+      if (!anchors.has(anchor)) anchors.set(anchor, [])
+      anchors.get(anchor).push(claim)
+      if (claim.basis === 'inferred' && !current.confirmed) {
+        var row = found.length > 1 ? anchor.closest('.project-questionnaire-block') : null
+        var marked = row && found.every(function (question) { return row.contains(question) }) ? row : anchor
+        marked.classList.add('mardmo-review-inferred')
+      }
     })
-    questions.forEach(function (claims, question) { drawSource(question, claims, current) })
+    anchors.forEach(function (claims, question) { drawSource(question, claims, current) })
   }
 
   function drawBar(page) {
@@ -166,7 +178,7 @@ draws nothing.
     var bar = element('div', 'mardmo-review-bar alert d-flex align-items-center gap-3 '
       + (page.confirmed ? 'alert-success' : 'alert-warning'))
     bar.setAttribute('role', 'status')
-    bar.appendChild(element('i', 'bi ' + (page.confirmed ? 'bi-check2-circle' : 'bi-quote')))
+    bar.appendChild(element('i', 'bi ' + (page.confirmed ? 'bi-check2-circle' : 'bi-journal-text')))
     var message = element('div', 'flex-grow-1')
     var button = element('button', 'btn btn-sm flex-shrink-0 ' + (page.confirmed ? 'btn-outline-secondary' : 'btn-primary'))
     button.type = 'button'
@@ -196,16 +208,16 @@ draws nothing.
     var help = question.querySelector('[id^="question-help-"]')
     if (!head || !help) return
     var key = help.id
-    if (!page.confirmed && claims.some(function (claim) { return claim.basis === 'inferred' })) {
-      question.classList.add('mardmo-review-inferred')
-    }
-    var button = element('button', 'mardmo-review-source link text-muted flex-shrink-0 text-nowrap')
+    // The badge says the basis: inferred if any claim of the question is, stated otherwise; grey once confirmed
+    var basis = claims.some(function (claim) { return claim.basis === 'inferred' }) ? 'inferred' : 'stated'
+    var button = element('button', 'mardmo-review-source mardmo-review-badge flex-shrink-0 text-nowrap '
+      + 'mardmo-review-badge--' + (page.confirmed ? 'confirmed' : basis))
     button.type = 'button'
     button.title = text('source title')
     button.setAttribute('aria-expanded', open.has(key) ? 'true' : 'false')
-    button.setAttribute('aria-label', text('source'))
-    button.appendChild(element('span', 'mardmo-review-label', text('source') + ' '))
-    button.appendChild(element('i', 'bi bi-quote'))
+    button.setAttribute('aria-label', text('source') + ': ' + text(basis))
+    button.appendChild(element('i', 'bi bi-journal-text'))
+    button.appendChild(element('span', 'mardmo-review-label', ' ' + text(basis + ' short')))
     var spacer = head.querySelector('.ms-auto')
     head.insertBefore(button, spacer ? spacer.nextSibling : null)
 

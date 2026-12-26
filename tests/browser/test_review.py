@@ -44,9 +44,14 @@ def test_a_tab_with_imported_answers_is_checked_and_confirmed(imported, intervie
     bar.wait_for(timeout=30000)
     assert 'alert-warning' in bar.get_attribute('class')
     assert '(stated: 1, inferred: 1)' in bar.inner_text()
-    # The name (stated) and the two questions of the inferred relation's row
-    assert page.locator(SOURCE).count() == 3
-    assert page.locator(INFERRED).count() == 2
+    # One badge per claim: the name (stated), and the inferred relation on the first question of its row
+    assert page.locator(SOURCE).count() == 2
+    assert page.locator(SOURCE).nth(0).inner_text().strip() == 'stated'
+    assert page.locator(SOURCE).nth(1).inner_text().strip() == 'inferred'
+    assert 'mardmo-review-badge--inferred' in page.locator(SOURCE).nth(1).get_attribute('class')
+    # The inferred relation is marked along its block row, not at each of its questions
+    assert page.locator(INFERRED).count() == 1
+    assert 'project-questionnaire-block' in page.locator(INFERRED).get_attribute('class')
     assert page.locator(DOT).count() == 1
 
     page.locator(SOURCE).first.click()
@@ -61,7 +66,8 @@ def test_a_tab_with_imported_answers_is_checked_and_confirmed(imported, intervie
     assert provenance_of(documentation, 'model', 0).confirmed['user'] == 'owner'
     # Confirmed: no marks, no dot; the sources stay
     assert page.locator(INFERRED).count() == 0 and page.locator(DOT).count() == 0
-    assert page.locator(SOURCE).count() == 3
+    assert page.locator(SOURCE).count() == 2
+    assert page.locator('.mardmo-review-badge--confirmed').count() == 2
     screenshot(page.locator(BAR), 'review-confirmed')
 
     page.locator(BAR).locator('button').click()
@@ -83,7 +89,7 @@ def test_a_changed_answer_drops_out_of_the_review(imported, interview_as):
     field.press('Tab')
     page.wait_for_function(f"(document.querySelector('{BAR}') || {{innerText: ''}}).innerText.includes('stated: 0')",
                            timeout=15000)
-    assert page.locator(SOURCE).count() == 2
+    assert page.locator(SOURCE).count() == 1
 
 
 def test_the_review_speaks_german(imported, interview_as):
@@ -92,7 +98,8 @@ def test_the_review_speaks_german(imported, interview_as):
     page.goto(url)
     page.locator(BAR).wait_for(timeout=30000)
     assert page.locator(BAR).locator('button').inner_text() == 'Ich habe diesen Tab geprüft'
-    assert page.locator(SOURCE).first.inner_text().strip() == 'Quelle'
+    assert page.locator(SOURCE).first.inner_text().strip() == 'genannt'
+    assert page.locator(SOURCE).first.get_attribute('aria-label') == 'Quelle: In der Quelle genannt'
 
 
 def test_a_documentation_without_imported_answers_shows_nothing(interview, interview_as):

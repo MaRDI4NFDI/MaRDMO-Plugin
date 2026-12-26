@@ -64,6 +64,12 @@ What it finds is shown at the top, in the box **Before you export**
 (`partials/_before_export.html`):
 
 - **Items already on the MaRDI Portal** (below);
+- **Imported answers to check** (#361): the tabs whose answers were imported from a
+  source (stated in it, or inferred from it) and that nobody has confirmed yet
+  (`MaRDMO.exchange.review.pending`). Each tab is listed with its number of imported
+  answers and a link to its page in the questionnaire. The user confirms the tab
+  there with "I checked this tab" (see
+  [Exchange Format](exchange-format.md#provenance));
 - **Errors, inconsistencies and incomplete documentation**: the problems
   (`MaRDMO.export.problems.Problem`) by section and page, each page linked to its
   place in the preview and to its page in the interview
@@ -71,14 +77,21 @@ What it finds is shown at the top, in the box **Before you export**
   named).  The export's own problems have no page and are listed under *Export*;
 - **Portal items you could complete** (optional, below).
 
-The first two prevent the export: its button stays on the page but is disabled, and
+The first three prevent the export: its button stays on the page but is disabled, and
 its hover text says why:
 
 | Case | The preview says |
 |---|---|
 | problems | fix the points under *Before you export*, then open the preview again |
 | items on the MaRDI Portal already | decide on them first |
+| imported answers not confirmed | check them and confirm each tab in the questionnaire |
 | the MaRDI Portal did not answer (duplicate lookup, TeX check, statements of existing items) | the portal is not reachable at the moment; **Check again** opens the preview again |
+
+The export button runs the same checks again, because a tab may have been changed
+or its confirmation undone since the preview. Unconfirmed tabs then end the export
+with "Imported answers not checked" and the list of tabs. The export provider
+(`main.py`) reads the review and hands it to the pipeline as `unconfirmed`, because
+the `export` layer does not use `exchange`.
 
 The portal requests of the preview give up sooner than those of the export: one retry
 after 2 seconds, 30 seconds per check (`MaRDMO.sources.http.check_limits`).

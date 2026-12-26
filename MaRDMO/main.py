@@ -11,6 +11,7 @@ Provides:
 - :func:`preview_context` — the context of the preview of both.
 '''
 
+from django.urls import reverse
 from django.utils.translation import gettext, gettext_lazy as _, ngettext
 
 from rdmo.core.plugins import PluginResponse, PluginSession
@@ -29,6 +30,7 @@ from .export.oauth2 import credentials, portal_client, start_upload
 from .project.pages import add_tab_names, interview_urls
 from .export.problems import attach as attach_problems, report_lines
 from .export import pipeline
+from .exchange.review import pending
 
 from .search.sparql import SEARCH_LIMIT
 from .search.worker import search
@@ -168,6 +170,8 @@ class _Step:
 # so it found nothing then (#152)
 CHANGED_HINT = _('Something changed since the preview. Open the preview again, fix the points it lists, '
                  'then export.')
+UNCONFIRMED_HINT = _('Answers imported from a source wait for your check. Check them in the questionnaire and '
+                     'confirm each tab ("I checked this tab"), then export. Nothing was exported.')
 UNREACHABLE_HINT = _('The MaRDI Portal is not reachable at the moment, so the documentation could not be '
                      'checked completely. Nothing was exported; please try again shortly.')
 
@@ -212,7 +216,7 @@ class MaRDMOExportProvider(_Step, Export):
         duplicates = preview_duplicates(self.project, answers, prepare_class())
         # Everything the export checks, so a clean preview exports (#152)
         gate = pipeline.run(self.project, answers, prepare_class, checks_class,
-                            preview=True, duplicates=duplicates)
+                            preview=True, duplicates=duplicates, unconfirmed=self._unconfirmed())
         # The red marks of the pages are these problems (#152), the blue ones the hints (#167)
         attach_problems(answers, gate.problems + gate.hints)
         return self.html('MaRDMO/preview.html', preview_context(
@@ -269,7 +273,12 @@ class MaRDMOExportProvider(_Step, Export):
         MaRDI Portal).  The payload waits in the session for :meth:`start_upload`.
         """
         answers, __ = self.get_post_data()
-        gate = pipeline.run(self.project, answers, catalog.prepare_class, catalog.checks_class)
+        gate = pipeline.run(self.project, answers, catalog.prepare_class, catalog.checks_class,
+                            unconfirmed=self._unconfirmed())
+        if gate.unconfirmed:
+            return self.error(_('Imported answers not checked'), UNCONFIRMED_HINT,
+                              *[f'{_(page["title"])}, {page["label"]} ({page["name"]})' if page['label']
+                                else f'{_(page["title"])}, {page["name"]}' for page in gate.unconfirmed], back=True)
         if gate.unreachable:
             return self.error(_('MaRDI Portal not reachable'), gate.unreachable, UNREACHABLE_HINT, back=True)
         if gate.internal:
@@ -281,6 +290,20 @@ class MaRDMOExportProvider(_Step, Export):
         self.session.set('export', {'project': self.project.pk, 'payload': gate.payload,
                                     'dependency': list(topological_order(gate.dependency))})
         return self.client.redirect(next_method='start_upload')
+
+    def _unconfirmed(self):
+        '''The tabs of the project whose imported answers nobody confirmed yet, with the URL of their page (#361).
+
+        Read here, not by the pipeline (``export`` does not use ``exchange``):
+        :func:`MaRDMO.exchange.review.pending`.  The answers are read now, so a
+        tab confirmed or changed since the preview counts as it is.
+        '''
+        base = reverse('project', args=[self.project.pk]) + 'questionnaire/'
+        # The sections as the checks name them (the problems of the preview)
+        names = getattr(_documenting(self.project).checks_class, 'section_map', {}) or {}
+        return [{**page, 'title': names.get(page['section'], page['title']),
+                 'url': f"{base}{page['rdmo_page']}/" if page['rdmo_page'] else ''}
+                for page in pending(self.project)]
 
     def start_upload(self):
         """After the portal's login (called by RDMO's callback): start the upload of the waiting export.
