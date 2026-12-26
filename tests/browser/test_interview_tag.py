@@ -1,7 +1,8 @@
 '''MaRDMO's interview scripts from a theme's template tag instead of the middleware, in a real browser (#349).
 
-A theme's interview template adds the scripts with ``{% mardmo_interview_scripts project %}``
-in RDMO's block ``extra_body``.  Without the middleware the formula preview
+A theme's project page (``projects/project_detail.html``, RDMO 3's React app
+with the questionnaire, #406) adds the scripts with
+``{% mardmo_interview_scripts project %}`` in RDMO's block ``js``.  Without the middleware the formula preview
 works as with it; with both, the scripts come once.  The settings are set
 before the live server starts, which builds its middleware from them.
 '''
@@ -11,14 +12,14 @@ from playwright.sync_api import expect
 from MaRDMO.middleware import MARKER, PATH
 from tests.browser.test_math_preview import formula_field, formula_page  # noqa: F401 (fixture)
 
-THEME_PAGE = ("{% extends 'projects/project_interview.html' %}{% load mardmo_tags %}"
-              "{% block extra_body %}{{ block.super }}{% mardmo_interview_scripts project %}{% endblock %}")
+THEME_PAGE = ("{% extends 'projects/project_detail.html' %}{% load mardmo_tags %}"
+              "{% block js %}{{ block.super }}{% mardmo_interview_scripts project %}{% endblock %}")
 
 
 def use_theme(settings, tmp_path):
     folder = tmp_path / 'projects'
     folder.mkdir(exist_ok=True)
-    (folder / 'project_interview.html').write_text(THEME_PAGE)
+    (folder / 'project_detail.html').write_text(THEME_PAGE)
     settings.TEMPLATES = [{**settings.TEMPLATES[0], 'DIRS': [tmp_path, *settings.TEMPLATES[0].get('DIRS', [])]}]
 
 

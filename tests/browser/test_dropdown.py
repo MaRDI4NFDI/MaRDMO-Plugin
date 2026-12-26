@@ -1,4 +1,4 @@
-'''MaRDMO's dropdowns in RDMO's interview: badge, label and description; the answer stays plain (#142).
+'''MaRDMO's dropdowns in RDMO's questionnaire: badge, label and description; the answer stays plain (#142).
 
 The options come from MaRDMO's provider and query layer as in the
 interview; only the searches of the MaRDI Portal and Wikidata are given.
@@ -39,7 +39,7 @@ def interview(project, django_user_model, monkeypatch):
     save(documentation, answer('quantity', 'Q1', set_index=0))
     page = Page.objects.filter(attribute__uri=f'{BASE_URI}domain/quantity',
                                sections__catalogs=documentation.catalog).first()
-    return documentation, user, f'/projects/{documentation.pk}/interview/{page.pk}/'
+    return documentation, user, f'/projects/{documentation.pk}/questionnaire/{page.pk}/'
 
 
 def test_the_options_show_badge_label_and_description(interview, interview_as):

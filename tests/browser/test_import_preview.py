@@ -9,6 +9,12 @@ from tests.browser.conftest import screenshot
 from tests.db.test_documents import reference
 
 
+def upload(page, project, document):
+    '''Upload *document* in RDMO 3's "Export / Import" area of *project*: RDMO's import step shows MaRDMO's summary (#405).'''
+    page.goto(f'/projects/{project.pk}/transfer/')
+    page.locator('input[type=file]').first.set_input_files(document)
+
+
 @pytest.fixture
 def owner(django_user_model):
     return django_user_model.objects.create_user('owner', password='owner')
@@ -23,9 +29,7 @@ def test_the_summary_shows_the_document_as_list_and_graph(owner, project, page_a
     document.write_text(json.dumps(reference('white_2006')))
 
     page = page_as(owner)
-    page.goto(f'/projects/{empty.pk}/import/mardmo-document/')
-    page.locator('input[type=file]').set_input_files(document)
-    page.locator('form[enctype="multipart/form-data"] .btn-primary').click()
+    upload(page, empty, document)
     expect(page.locator('#view-list')).to_contain_text('opiate-using career ODE system')
     expect(page.locator('#view-graph')).to_be_hidden()
     # One folded section per class, its count in the heading; a click unfolds it
@@ -123,9 +127,7 @@ def test_a_link_to_an_item_unfolds_its_section(owner, project, page_as, tmp_path
     document = tmp_path / 'white_2006.json'
     document.write_text(json.dumps(reference('white_2006')))
     page = page_as(owner)
-    page.goto(f'/projects/{empty.pk}/import/mardmo-document/')
-    page.locator('input[type=file]').set_input_files(document)
-    page.locator('form[enctype="multipart/form-data"] .btn-primary').click()
+    upload(page, empty, document)
     page.locator('#mardmo-part-model summary').click()
     # the model's governing equation links to the formula, whose section is still folded
     link = page.locator('#mardmo-part-model a[href^="#mardmo-item-"]', has_text='opiate-using career ODE system')

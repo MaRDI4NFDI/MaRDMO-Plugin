@@ -1,6 +1,6 @@
-'''The LaTeX of the formula and symbol questions, rendered below their fields in RDMO's interview (#190).
+'''The LaTeX of the formula and symbol questions, rendered below their fields in RDMO's questionnaire (#190).
 
-MaRDMO's template extends RDMO's interview page with MaRDMO/js/math-preview.js;
+MaRDMO's middleware adds MaRDMO/js/math-preview.js to RDMO's project page;
 the questionnaire marks the formula and symbol questions in their help.  After
 a pause in typing, the script asks MaRDMO's tex_check view for the portal's
 verdict; here the browser answers it (``verdicts``), the view is
@@ -32,7 +32,7 @@ def formula_page(project, django_user_model):
     save(documentation, answer('formulation', 'F1', set_index=0))
     page = Page.objects.filter(attribute__uri=f'{BASE_URI}domain/formulation',
                                sections__catalogs=documentation.catalog).first()
-    return user, f'/projects/{documentation.pk}/interview/{page.pk}/'
+    return user, f'/projects/{documentation.pk}/questionnaire/{page.pk}/'
 
 
 @pytest.fixture
@@ -52,12 +52,12 @@ def opened(formula_page, interview_as):
 
 
 def question(page, text):
-    return page.locator('.interview-question', has=page.locator('.interview-question-text', has_text=text))
+    return page.locator('.project-questionnaire-question', has=page.locator('.project-questionnaire-question-text', has_text=text))
 
 
 def formula_field(page):
     formula = question(page, 'Defining formula')
-    field = formula.locator('.interview-input input').first
+    field = formula.locator('.project-questionnaire-input input.form-control').first
     field.wait_for(timeout=30000)
     return formula, field, formula.locator('.mardmo-math-preview')
 
@@ -164,7 +164,7 @@ def test_leaving_the_field_shows_the_error_at_once(opened):
 def test_questions_without_the_marker_get_no_rendering(opened):
     page, verdicts, asked = opened
     name = question(page, 'Name of the Formula')
-    field = name.locator('.interview-input input').first
+    field = name.locator('.project-questionnaire-input input.form-control').first
     field.wait_for(timeout=30000)
     field.fill(r'\alpha')
     page.wait_for_timeout(2500)

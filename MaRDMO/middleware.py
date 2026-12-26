@@ -1,36 +1,43 @@
-'''MaRDMO's scripts in RDMO's interview: by a middleware, or by a template tag of the operator's theme (#349).
+'''MaRDMO's scripts in RDMO's project page: by a middleware, or by a template tag of the operator's theme (#349).
 
 The formula and symbol questions show the TeX typed rendered below their
 field (MaRDMO/js/math-preview.js, #190); a filled dropdown of MaRDMO shows the
 layout of its option, badge, label and description, as the open dropdown does
 (MaRDMO/js/selected-layout.js, #226); while MaRDMO fills the documentation from
 the MaRDI Portal or Wikidata, a spinner covers the interview
-(MaRDMO/js/fill-indicator.js).  The scripts (:func:`interview_scripts`) come
-into RDMO's interview page in one of two ways:
+(MaRDMO/js/fill-indicator.js).
+
+In RDMO 3 the project page is one React app (#406): ``ProjectDetailView``
+answers every address below ``/projects/<id>/``, and the questionnaire, the
+overview and the export are routes of the browser, reached without a new
+request.  So the scripts come with every page of that view (:data:`PROJECT_PAGES`),
+whichever the user opens first, and wait for the questionnaire: they watch the
+page (MutationObserver) and do nothing elsewhere.  They come into the page in
+one of two ways:
 
 - **The middleware** (:class:`MaRDMOInterview`), the default: it adds them
   before the page's ``</body>``, as the Django Debug Toolbar adds its own.
   MaRDMO replaces no template of RDMO, so it does not depend on the order of
-  ``INSTALLED_APPS``, and another plugin may replace the interview's
+  ``INSTALLED_APPS``, and another plugin may replace the project page's
   template.  Every other response stays as it is.  The settings name it::
 
       MIDDLEWARE += ['MaRDMO.middleware.MaRDMOInterview']
 
 - **The template tag** ``mardmo_interview_scripts`` (:mod:`MaRDMO.templatetags.mardmo_tags`),
-  for an operator with an RDMO theme of their own: the theme's interview
-  template puts it into RDMO's block ``extra_body``::
+  for an operator with an RDMO theme of their own: the theme's
+  ``projects/project_detail.html`` puts it into RDMO's block ``js``::
 
-      {% load mardmo_tags %}
-      {% block extra_body %}{{ block.super }}{% mardmo_interview_scripts project %}{% endblock %}
+      {% extends 'projects/project_detail.html' %}{% load mardmo_tags %}
+      {% block js %}{{ block.super }}{% mardmo_interview_scripts project %}{% endblock %}
 
-  No response is changed, and no query is made: the interview has its
+  No response is changed, and no query is made: the page has its
   project.  A page that already has the scripts (:data:`MARKER`) is left as
   it is by the middleware, so both may be used.
 
 With neither, ``manage.py check`` warns (:func:`check_middleware`).
 
-Only the interview of a project of a MaRDMO catalog gets them
-(:func:`catalog_name`): the interview of every other project stays
+Only the page of a project of a MaRDMO catalog gets them
+(:func:`catalog_name`): the page of every other project stays
 exactly as RDMO sends it.
 '''
 import json
@@ -47,9 +54,9 @@ from .core.catalogs import catalog_of
 from .core.tabs import TAB_PREFIXES
 
 PATH = 'MaRDMO.middleware.MaRDMOInterview'
-# RDMO's interview page (rdmo.projects.urls)
-INTERVIEW = 'project_interview'
-INTERVIEW_TEMPLATE = 'projects/project_interview.html'
+# The addresses of RDMO's project page, the React app with the questionnaire (rdmo.projects.urls, ProjectDetailView)
+PROJECT_PAGES = frozenset({'project', 'project_export', 'project_import', 'project_snapshot_export'})
+PROJECT_TEMPLATE = 'projects/project_detail.html'
 SCRIPTS = 'MaRDMO/partials/_interview_scripts.html'
 # The attribute of the scripts' first tag (in SCRIPTS): a page with it has them already
 MARKER = 'data-mardmo-interview'
@@ -72,7 +79,7 @@ def catalog_name(uri):
 
 
 class MaRDMOInterview:
-    '''Add MaRDMO's scripts to RDMO's interview page of MaRDMO projects (see the module).'''
+    '''Add MaRDMO's scripts to RDMO's project page of MaRDMO projects (see the module).'''
 
     def __init__(self, get_response):
         self.get_response = get_response
@@ -90,9 +97,9 @@ class MaRDMOInterview:
 
     @staticmethod
     def applies(request, response):
-        '''Whether *response* is RDMO's interview page as HTML, unchanged so far and without the scripts (the tag's).'''
+        '''Whether *response* is RDMO's project page as HTML, unchanged so far and without the scripts (the tag's).'''
         match = getattr(request, 'resolver_match', None)
-        return (match is not None and match.url_name == INTERVIEW and request.method == 'GET'
+        return (match is not None and match.url_name in PROJECT_PAGES and request.method == 'GET'
                 and response.status_code == 200 and not response.streaming
                 and not response.has_header('Content-Encoding')
                 and response.get('Content-Type', '').startswith('text/html')
@@ -100,15 +107,15 @@ class MaRDMOInterview:
 
 
 def mardmo_catalog(pk):
-    '''The name of the MaRDMO catalog of the project *pk* (any, also the search), or ``None``: only its interview gets MaRDMO's scripts.'''
+    '''The name of the MaRDMO catalog of the project *pk* (any, also the search), or ``None``: only its page gets MaRDMO's scripts.'''
     from rdmo.projects.models import Project  # noqa: PLC0415 (the app registry is ready only when a request comes)
     if pk is None:
         return None
     return catalog_name(Project.objects.filter(pk=pk).values_list('catalog__uri', flat=True).first())
 
 
-def interview_uses_tag(name=INTERVIEW_TEMPLATE):
-    '''Whether the interview's template *name*, or a template it extends, uses the template tag (:data:`TAG`).
+def interview_uses_tag(name=PROJECT_TEMPLATE):
+    '''Whether the project page's template *name*, or a template it extends, uses the template tag (:data:`TAG`).
 
     The template of the operator's theme comes first; one that extends a
     template of the same name (RDMO's) is followed to it.
@@ -130,14 +137,14 @@ def interview_uses_tag(name=INTERVIEW_TEMPLATE):
 
 
 def check_middleware(app_configs=None, **kwargs):
-    '''Warn when neither the middleware nor the template tag adds the scripts: the interview would not render LaTeX.'''
+    '''Warn when neither the middleware nor the template tag adds the scripts: the questionnaire would not render LaTeX.'''
     if PATH in getattr(settings, 'MIDDLEWARE', []) or interview_uses_tag():
         return []
     return [CheckWarning(
-        'MaRDMO\'s scripts are not added to the interview (neither its middleware is in MIDDLEWARE nor the '
-        f'interview template uses the tag {TAG}): the LaTeX of formulas and symbols is not rendered, a filled '
+        'MaRDMO\'s scripts are not added to the questionnaire (neither its middleware is in MIDDLEWARE nor the '
+        f'project page\'s template uses the tag {TAG}): the LaTeX of formulas and symbols is not rendered, a filled '
         'dropdown shows its text without layout, and no spinner shows while MaRDMO fills pages.',
         hint=f"Add MIDDLEWARE += ['{PATH}'] to the settings (config/settings/local.py), or put "
-             f"{{% {TAG} project %}} into the block extra_body of your theme's interview template.",
+             f"{{% {TAG} project %}} into the block js of your theme's projects/project_detail.html.",
         id='MaRDMO.W001',
     )]

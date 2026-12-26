@@ -1,4 +1,4 @@
-/* MaRDMO: the layout of a filled dropdown in RDMO's interview, as the open dropdown shows its options (#226).
+/* MaRDMO: the layout of a filled dropdown in RDMO's questionnaire, as the open dropdown shows its options (#226).
 
 The open dropdown shows an option of MaRDMO with a badge of its source, its label in bold and its
 description in grey (the option's help, #142).  RDMO shows a filled dropdown by the stored text only,
@@ -11,7 +11,7 @@ Only texts that end with a source tag ([mardi], [wikidata], [project]) are laid 
 before the tag, and the fields of other plugins, stay as they are.  The text is read as
 MaRDMO.core.values.extract_parts reads it: the tag from the end, then the description from the end of
 the rest (the closing bracket and the one that opens it, after a space); "No Description Provided!" is
-not shown.  The interview is drawn by React, which redraws its fields; a MutationObserver puts the
+not shown.  The questionnaire is drawn by React, which redraws its fields; a MutationObserver puts the
 layout back where it is gone.
 */
 (function () {
@@ -95,7 +95,7 @@ layout back where it is gone.
 
   // The stored text of a filled dropdown: the first span of RDMO's option (OptionText)
   function textOf(value) {
-    var option = value.querySelector('.interview-select-option')
+    var option = value.querySelector('.project-questionnaire-select-option')
     return option && option.firstElementChild
   }
 
