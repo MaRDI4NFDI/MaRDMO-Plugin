@@ -16,6 +16,8 @@
     {# The export button stays, greyed out, until nothing prevents the export (#141, #152); why is its hover text #}
     {% if gate.duplicates %}
         {% trans "Decide on the items already on the MaRDI Portal first (at the top, Before you export); then the export is possible." as blocked %}
+    {% elif gate.unconfirmed %}
+        {% trans "Check the imported answers of the tabs at the top (Before you export) and confirm each tab in the questionnaire; then the export is possible." as blocked %}
     {% elif gate.unreachable %}
         {% trans "The MaRDI Portal is not reachable at the moment, so the documentation could not be checked completely. Please try again shortly." as blocked %}
     {% else %}

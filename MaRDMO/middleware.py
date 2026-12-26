@@ -102,6 +102,8 @@ def review_texts():
         'source': _('Source'),
         'source title': _('Where this answer comes from'),
         'stated': _('Stated in the source'),
+        'stated short': _('stated'),
+        'inferred short': _('inferred'),
         'inferred': _('Inferred from the source'),
         'page': _('page {page}'),
         'reason': _('Reason: {reason}'),

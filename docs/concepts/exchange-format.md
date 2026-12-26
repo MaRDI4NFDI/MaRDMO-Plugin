@@ -189,20 +189,33 @@ lies in the row's set. Each page also names the RDMO page of its section
 **In the questionnaire** (`MaRDMO/js/review.js`, added by MaRDMO's middleware or
 template tag with the other scripts, RDMO 3 only):
 
-- A question with an imported answer gets **Source** beside RDMO's **Help**.
-  It opens a box below the question, as RDMO's help does. The box shows the
+- A question with an imported answer gets a **badge** beside RDMO's
+  **Help**, in the style of MaRDMO's badges in the dropdowns. The badge shows
+  a notebook and the basis: "stated" in MaRDI blue or "inferred" in yellow,
+  and grey once the tab is confirmed. In a question narrower than the page
+  it shows only the icon. A claim on several questions, such as a relation of
+  a block row and its item, gets one badge, on its first question. The badge
+  opens a box below the question, as RDMO's help does. The box shows the
   basis ("Stated in the source" with page, place and quote, or "Inferred
   from the source" with the reason) and the producer with its date.
 - An inferred answer of a tab not yet confirmed has a yellow line at its
-  side, visible without a click.
+  side, visible without a click. For a claim on several questions of a block
+  row, the line runs along the whole row.
 - Below the tab bar, a bar counts the tab's stated and inferred answers, with
   **I checked this tab**. Once the tab is confirmed, the bar says who
-  checked it and when, with **Undo**. The confirmed tab keeps its Source
-  buttons but loses the yellow lines.
+  checked it and when, with **Undo**. The confirmed tab keeps its badges, in
+  grey, but loses the yellow lines.
 - In RDMO's tab bar, the tabs of the page that still need checking get a
   yellow dot.
 - After the questionnaire saves an answer, the script asks for the review
   again: a changed answer is the user's own and drops out.
+
+**At the export** (#361): the export to the MaRDI Portal waits until every tab
+of the review is confirmed. The preview lists the unconfirmed tabs under
+"Before you export", with links into the questionnaire, and greys out the
+export button. The export button checks again (see [Export](export.md)). The
+file export (the MaRDMO document) does not wait, because it sends nothing to
+the portal.
 
 The script uses RDMO's Bootstrap classes and colours (alert, link button,
 help text) and gets its texts, in the request's language, from MaRDMO's
