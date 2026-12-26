@@ -1,0 +1,13 @@
+{% load i18n %}
+{# What stops an export to the MaRDI Portal (or a query), shown in RDMO's export step #}
+<h2 class="h4">{{ title }}</h2>
+{% for error in errors %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endfor %}
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% if back %}
+    <button type="submit" name="check" value="check" class="btn btn-primary">{% translate 'Back to the preview' %}</button>
+    {% endif %}
+    <button type="submit" name="cancel" value="cancel" class="btn btn-outline-secondary">{% translate 'Cancel' %}</button>
+</form>

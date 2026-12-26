@@ -163,3 +163,19 @@ def page_as(browser, server):
     yield open_page
     for context in contexts:
         context.close()
+
+
+def open_export(page, documentation):
+    '''Open the export to the MaRDI Portal of *documentation* in RDMO's "Export / Import" area.
+
+    RDMO's page loads first, then the preview from the export's API: it runs
+    the export's checks on a server that answers one request at a time, so
+    the wait is longer than Playwright's default.
+    '''
+    from playwright.sync_api import expect  # noqa: PLC0415 (only with Playwright)
+
+    from tests.support.html import EXPORT_PAGE_URL  # noqa: PLC0415
+    page.goto(EXPORT_PAGE_URL.format(documentation.pk))
+    # The preview's form, or MaRDMO's error in the export step (not an error box of RDMO's page)
+    expect(page.locator('.project-export .mardmo-export-form, .project-export .alert-danger').first).to_be_visible(
+        timeout=60_000)

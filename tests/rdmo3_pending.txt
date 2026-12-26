@@ -1,43 +1,10 @@
 # Tests that fail on RDMO 3 until the port is done (#398): node ID and the issue that makes it pass.
 # tests/conftest.py marks them as expected to fail (strict): a test that passes again must leave this list.
 
-tests/db/test_german.py::test_problems_are_german	#404
-tests/db/test_german.py::test_the_export_page_is_german	#404
-tests/db/test_german.py::test_the_preview_is_german	#404
 tests/db/test_interview_page.py::test_a_theme_adds_the_scripts_with_the_tag_without_the_middleware	#406
 tests/db/test_interview_page.py::test_another_plugins_interview_template_keeps_mardmos_scripts	#406
 tests/db/test_interview_page.py::test_the_interview_is_rdmos_with_mardmos_scripts	#406
 tests/db/test_interview_page.py::test_the_tag_adds_nothing_to_the_interview_of_another_catalog	#406
 tests/db/test_interview_page.py::test_the_tag_and_the_middleware_together_add_the_scripts_once	#406
 tests/db/test_math_preview.py::test_the_interview_page_is_rdmos_with_maRDMOs_script	#406
-tests/db/test_oauth2.py::test_a_callback_with_another_state_is_refused	#404
-tests/db/test_oauth2.py::test_a_callback_without_login_is_an_integration_error	#404
-tests/db/test_oauth2.py::test_a_login_without_export_request_is_reported	#404
-tests/db/test_oauth2.py::test_a_refused_token_exchange_is_reported	#404
-tests/db/test_oauth2.py::test_the_export_goes_through_the_portal_login_to_the_result	#404
-tests/db/test_portal_duplicates.py::test_a_failed_lookup_asks_to_try_again	#404
-tests/db/test_portal_duplicates.py::test_duplicates_are_listed_and_block_the_export	#404
-tests/db/test_portal_duplicates.py::test_use_portal_item_rewrites_every_answer_and_the_page	#404
-tests/db/test_portal_duplicates.py::test_without_duplicates_the_preview_has_no_section	#404
-tests/db/test_preview_gate.py::test_a_formula_the_tex_check_fails_on_passes_unverified	#404
-tests/db/test_preview_gate.py::test_a_missing_relation_is_marked_not_not_documented	#404
-tests/db/test_preview_gate.py::test_an_unanswered_tex_check_asks_to_try_again	#404
-tests/db/test_preview_gate.py::test_an_unreachable_portal_asks_to_try_again	#404
-tests/db/test_preview_gate.py::test_complete_documentation_can_be_exported	#404
-tests/db/test_preview_gate.py::test_only_hints_leave_the_export_possible	#404
-tests/db/test_preview_gate.py::test_problems_are_listed_with_links_and_the_export_is_disabled	#404
-tests/db/test_preview_gate.py::test_the_export_checks_again_and_names_what_changed	#404
-tests/db/test_preview_gate.py::test_what_only_the_export_finds_is_listed	#404
-tests/db/test_publication_duplicates.py::test_a_portal_item_with_that_description_is_the_publication	#404
-tests/db/test_publication_duplicates.py::test_the_preview_asks_to_try_again_when_the_doi_lookup_failed	#404
-tests/db/test_publication_duplicates.py::test_the_preview_lists_a_publication_with_the_doi_of_a_portal_item	#404
-tests/db/test_synthetic_preview.py::test_the_preview_offers_the_export[synthetic_algorithm]	#404
-tests/db/test_synthetic_preview.py::test_the_preview_offers_the_export[synthetic_large_algorithm]	#404
-tests/db/test_synthetic_preview.py::test_the_preview_offers_the_export[synthetic_large_model]	#404
-tests/db/test_synthetic_preview.py::test_the_preview_offers_the_export[synthetic_large_workflow]	#404
-tests/db/test_synthetic_preview.py::test_the_preview_offers_the_export[synthetic_model]	#404
-tests/db/test_synthetic_preview.py::test_the_preview_offers_the_export[synthetic_model_basics]	#404
-tests/db/test_synthetic_preview.py::test_the_preview_offers_the_export[synthetic_publications]	#404
-tests/db/test_synthetic_preview.py::test_the_preview_offers_the_export[synthetic_publications_wide]	#404
-tests/db/test_synthetic_preview.py::test_the_preview_offers_the_export[synthetic_workflow]	#404
 tests/unit/test_middleware.py::test_a_theme_whose_base_uses_the_tag	#406

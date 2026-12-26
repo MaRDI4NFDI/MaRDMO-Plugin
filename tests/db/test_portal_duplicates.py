@@ -10,7 +10,8 @@ from MaRDMO.core.constants import BASE_URI
 from MaRDMO.core.config import get_items
 from MaRDMO.sources.portal import PortalItems
 from tests.db.conftest import answer, save
-from tests.support.html import attribute, element, elements, export_button, links, preview_page, text
+from tests.support.html import (answered, attribute, element, elements, export_button, export_page, links,
+                                preview_page, text)
 
 ITEMS = get_items()
 
@@ -85,20 +86,21 @@ def test_duplicates_are_listed_and_block_the_export(model, client, portal):
     # The items with their source
     assert {name: text(element(row, cls='mardmo-source')) for name, row in rows.items()} == {
         'mass': 'new', 'weighing': 'new', 'ecology': 'Wikidata'}
-    # Where they are entered (the interview); the portal item to check, without its label
+    # Where they are entered (the questionnaire); the portal item to check, without its label
     for row in rows.values():
-        assert all(href.startswith(f'/projects/{model.pk}/interview/')
+        assert all(href.startswith(f'/projects/{model.pk}/questionnaire/')
                    for _, href in links(element(row, cls='mardmo-duplicate__where')))
     assert 'QQK1' in text(rows['mass']) and 'CT1' in text(rows['weighing'])
     assert [label for label, _ in links(element(rows['ecology'], cls='mardmo-duplicate__portal'))] == ['Q60093']
     assert 'branch of biology' not in html
-    # The quantity may become Q5: only its "Use this item" can be chosen, and its form names the item and Q5
+    # The quantity may become Q5: only its "Use this item" can be chosen, and its form (to the export's
+    # submit) names the item and Q5
     assert {name: attribute(element(row, tag='input', cls='mardmo-decision__use'), 'disabled') is None
             for name, row in rows.items()} == {'mass': True, 'weighing': False, 'ecology': False}
     form = element(rows['mass'], tag='form')
     assert {attribute(node, 'name'): attribute(node, 'value') for node in elements(form, tag='input', type='hidden')
-            if attribute(node, 'name') != 'csrfmiddlewaretoken'} == {'format': 'wikibase', 'item': 'user:mass', 'qid': 'Q5'}
-    assert elements(form, tag='input', name='csrfmiddlewaretoken')
+            if attribute(node, 'name') != 'csrfmiddlewaretoken'} == {'item': 'user:mass', 'qid': 'Q5'}
+    assert attribute(form, 'action') is None and element(form, tag='button', name='reuse')
     # The task: Q6 is software; the Wikidata field: its twin is software too
     assert 'Its class on the MaRDI Portal is software; MaRDMO would give it the class computational task.' in text(
         element(rows['weighing'], cls='mardmo-why'))
@@ -106,7 +108,8 @@ def test_duplicates_are_listed_and_block_the_export(model, client, portal):
 
 
 def reuse(client, model, item='user:mass', qid='Q5'):
-    return client.post(f'/services/reuse/{model.pk}/', {'format': 'wikibase', 'item': item, 'qid': qid})
+    '''"Apply" of "Use this item": posted to the export's submit(), as RDMO's export step does.'''
+    return export_page(client, model, reuse='reuse', item=item, qid=qid)
 
 
 def stored(model, path, **fields):
@@ -116,8 +119,11 @@ def stored(model, path, **fields):
 
 def test_use_portal_item_rewrites_every_answer_and_the_page(model, client, portal):
     portal(by_label={('mass', 'physical quantity'): 'Q5'}, markers={'Q5': markers()})
-    response = reuse(client, model)
-    assert response.status_code == 302 and response.url == f'/projects/{model.pk}/export/wikibase/#before-export'
+    # The preview again, its checks run again: the quantity is no longer listed
+    html = answered(reuse(client, model))
+    assert 'mass' not in [text(element(row, cls='mardmo-item__label'))
+                          for row in elements(html, tag='li', cls='mardmo-duplicate')]
+    assert element(html, tag='form', cls='mardmo-export-form')
     assert stored(model, 'quantity/id') == ('mardi:Q5', 'mass (physical quantity) [mardi]')
     assert stored(model, 'task/quantity-relatant') == ('mardi:Q5', 'mass (physical quantity) [mardi]')
     assert stored(model, 'quantity/name')[1] == 'mass'
@@ -126,7 +132,7 @@ def test_use_portal_item_rewrites_every_answer_and_the_page(model, client, porta
 
 def test_use_portal_item_takes_the_label_of_a_wikidata_twin(model, client, portal):
     portal(by_wikidata={'Q7150': 'Q60093'}, markers={'Q60093': markers()})
-    assert reuse(client, model, 'wikidata:Q7150', 'Q60093').status_code == 302
+    assert element(answered(reuse(client, model, 'wikidata:Q7150', 'Q60093')), id='title')
     assert stored(model, 'field/id') == ('mardi:Q60093', 'ecology (branch of biology) [mardi]')
     assert stored(model, 'field/description')[1] == 'branch of biology'
 
@@ -139,7 +145,7 @@ def test_use_portal_item_takes_the_label_of_a_wikidata_twin(model, client, porta
 ])
 def test_use_portal_item_is_refused_unless_the_preview_offers_it(model, client, portal, item, qid, found):
     portal(**found)
-    assert reuse(client, model, item, qid).status_code == 400
+    assert 'The portal item cannot be used' in text(answered(reuse(client, model, item, qid)))
     assert stored(model, 'quantity/id')[0] == 'user:mass' and stored(model, 'task/id')[0] == 'user:task'
 
 
@@ -149,14 +155,15 @@ def test_use_portal_item_needs_permission_to_change_answers(model, portal, djang
     Membership.objects.create(project=model, user=guest, role='guest')
     client = Client()
     client.force_login(guest)
-    assert reuse(client, model).status_code == 403
+    response = reuse(client, model)
+    # RDMO may refuse the guest the export already (404), else MaRDMO refuses the change
+    assert response.status_code == 404 or 'You may not change the answers' in text(answered(response))
     assert stored(model, 'quantity/id')[0] == 'user:mass'
 
 
-def test_use_portal_item_needs_post_and_the_csrf_token(model, portal):
+def test_use_portal_item_needs_the_csrf_token(model, portal):
     portal(by_label={('mass', 'physical quantity'): 'Q5'}, markers={'Q5': markers()})
     client = Client(enforce_csrf_checks=True)
     client.force_login(model.values.first().project.owners[0])
-    assert client.get(f'/services/reuse/{model.pk}/').status_code == 405
     assert reuse(client, model).status_code == 403
     assert stored(model, 'quantity/id')[0] == 'user:mass'

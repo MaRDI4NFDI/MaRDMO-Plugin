@@ -1,15 +1,14 @@
 '''Django views for the MaRDMO plugin.
 
-Provides the endpoints used by the questionnaire frontend to
-communicate with background workers (the preview page of the export
-providers: :func:`MaRDMO.main.render_preview`).
+Provides the endpoints used by the questionnaire and by the pages of the
+export to the MaRDI Portal (the preview itself is shown by the export,
+:class:`MaRDMO.main.MaRDMOExportProvider`).
 
 Provides:
 
 - ``get_progress``   — JSON endpoint that returns current task progress for polling
 - ``show_progress``  — HTML view that renders a live progress page for a running task
 - ``show_success``   — HTML view that renders the completed-task result page
-- ``reuse_portal_item`` — POST endpoint of the preview's "Use this item" (#141)
 - ``check_tex``      — POST endpoint: the portal's verdict on a formula typed into the interview (#190)
 
 Success page (``show_success``)
@@ -35,17 +34,12 @@ edge properties.
 
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse, Http404
-from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse
+from django.shortcuts import render
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST
 
-from rdmo.core.plugins import get_plugin
-from rdmo.projects.models import Project
-
 from . import VERSION
 from .core.config import get_item_url
-from .main import MaRDMOExportProvider
 from .export.success import graph_texts, group_by_class, result_graph, split_statements
 from .export.store import (
     _progress_store,
@@ -53,8 +47,6 @@ from .export.store import (
     _unregister_job_for_session,
     _job_belongs_to_session,
 )
-from .export.duplicates import preview_duplicates, reuse, same_duplicate
-from .core.catalogs import catalog_of
 from .components.tex_check import check_formula
 
 
@@ -169,54 +161,6 @@ def show_success(request, job_id):
             "graph_texts": graph_texts(),
         },
     )
-
-
-def _refuse(request, error):
-    return render(request, 'core/error.html',
-                  {'title': _('The portal item cannot be used'), 'errors': [error]}, status=400)
-
-
-@login_required
-@require_POST
-def reuse_portal_item(request, project_id):
-    """Make an item of the documentation the MaRDI Portal item it duplicates (#141).
-
-    The preview's "Use this item" posts ``format`` (the export's key),
-    ``item`` (the item's ID) and ``qid`` (the portal item).  Nothing of the
-    request is trusted: the duplicate is looked up again and must allow the
-    reuse (:func:`~MaRDMO.export.duplicates.decide`).  The user needs RDMO's
-    permission to change the project's answers; Django checks the CSRF token.
-
-    Returns:
-        A redirect to the preview's box "Before you export", or an error page.
-    """
-    project = get_object_or_404(Project, pk=project_id)
-    if not request.user.has_perm('projects.change_value_object', project):
-        return render(request, 'core/error.html',
-                      {'title': _('Permission denied'),
-                       'errors': [_('You may not change the answers of this project.')]}, status=403)
-
-    export_format = request.POST.get('format', '')
-    provider = get_plugin('PROJECT_EXPORTS', export_format)
-    catalog = catalog_of(project)
-    if not isinstance(provider, MaRDMOExportProvider) or not (catalog and catalog.documents):
-        return _refuse(request, _('This export cannot use portal items.'))
-
-    provider.request, provider.project, provider.snapshot = request, project, None
-    answers, _options = provider.get_post_data()
-    prepare = catalog.prepare_class()
-    row = same_duplicate(preview_duplicates(project, answers, prepare).rows,
-                         request.POST.get('item', ''), request.POST.get('qid', ''))
-    if row is None:
-        return _refuse(request, _('The item is not, or no longer, a duplicate of this portal item.'))
-    if row.action != 'reuse':
-        return _refuse(request, ' '.join(row.reasons) or _('This item cannot become the portal item.'))
-    if not row.portal_label:
-        return _refuse(request, _('The label of the portal item could not be looked up; please try again.'))
-
-    reuse(project, row.duplicate, row.portal_label, row.portal_description)
-    # Back to the box at the top: the preview runs its checks again, the item is no longer listed
-    return redirect(reverse('project_export', args=[project.pk, export_format]) + '#before-export')
 
 
 # Longer texts are no formulas typed into the interview; they are not sent to the portal

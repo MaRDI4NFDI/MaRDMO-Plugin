@@ -1,0 +1,16 @@
+{# Loads MathJax (src) once; when RDMO shows MaRDMO's HTML again (another step of the same page), MathJax #}
+{# typesets the new formulas instead. Include after the configuration (_mathjax_safe_config, _mathjax_errors). #}
+<script>
+(function () {
+    if (window.MathJax && window.MathJax.startup && window.MathJax.startup.document) {
+        window.MathJax.typesetClear();
+        window.MathJax.startup.pageReady();
+        return;
+    }
+    var script = document.createElement('script');
+    script.id = 'MathJax-script';
+    script.async = true;
+    script.src = '{{ src|escapejs }}';
+    document.head.appendChild(script);
+})();
+</script>

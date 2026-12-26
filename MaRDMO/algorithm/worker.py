@@ -74,7 +74,7 @@ class PrepareAlgorithm(CatalogExport):
 
         Returns:
             Tuple ``(payload_dict, dependency_order)`` ready for
-            :meth:`~MaRDMO.export.oauth2.OauthProviderMixin.post`.
+            :func:`~MaRDMO.export.oauth2.start_upload`.
         '''
 
         items, dependency = unique_items(data)

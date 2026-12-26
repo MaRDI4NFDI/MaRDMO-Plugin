@@ -1,10 +1,11 @@
-'''The export through the MaRDI Portal's OAuth2 login, on RDMO's real URLs (#138).
+'''The export through the MaRDI Portal's OAuth2 login, on RDMO's real URLs (#138, RDMO 3: #404).
 
 A clean documentation (white_2006) is exported as the user does: the export
-page redirects to the portal's authorization page, the portal calls RDMO's
-callback (``/services/oauth/<provider>/callback/``), which hands over to
-MaRDMO's callback; that exchanges the code for a token, starts the upload
-and leads to the progress page.  The portal is faked: the token exchange,
+button answers with the portal's authorization page (RDMO's frontend goes
+there), the portal calls RDMO's callback (``/services/oauth/<provider>/callback/``);
+RDMO's OAuth client of the export exchanges the code for a token and calls
+the export's ``start_upload``, which starts the upload and leads to the
+progress page.  The portal is faked: the token exchange,
 and the upload with the portal of tests/db/test_upload.py.  The upload
 thread is run in the test, after the callback.
 '''
@@ -23,8 +24,8 @@ CALLBACK = '/services/oauth/wikibase/callback/'
 
 
 def state_of(client):
-    '''The state MaRDMO stored in the session when it sent the user to the portal.'''
-    return next(value for key, value in client.session.items() if key.endswith('.state'))
+    '''The state RDMO's OAuth client stored in the session when it sent the user to the portal.'''
+    return next(value for key, value in client.session.items() if key.endswith('.oauth_state'))
 
 
 @pytest.fixture
@@ -64,8 +65,8 @@ def threads(monkeypatch):
 def authorized(client, documentation):
     '''Export *documentation* up to the portal's authorization page; returns its URL.'''
     response = export_page(client, documentation)
-    assert response.status_code == 302, text(response.content.decode())
-    return response['Location']
+    assert response.status_code == 200 and 'redirect_url' in response.json(), response.content.decode()
+    return response.json()['redirect_url']
 
 
 def test_the_export_goes_through_the_portal_login_to_the_result(white, client, token, threads, monkeypatch):  # noqa: F811
@@ -75,14 +76,15 @@ def test_the_export_goes_through_the_portal_login_to_the_result(white, client, t
     assert query['client_id'] == ['mardmo-tests'] and query['response_type'] == ['code']
     assert query['state'] == [state_of(client)]
 
-    # The portal calls RDMO's callback, RDMO hands over to MaRDMO (it finds the state in the session)
+    # The portal calls RDMO's callback; the export's OAuth client has the state, and calls start_upload
     response = client.get(CALLBACK, {'state': query['state'][0], 'code': 'the-code'})
     assert response.status_code == 302 and response['Location'].startswith('/services/progress/')
     assert token['requests'][0][1] == {'client_id': 'mardmo-tests', 'client_secret': 'mardmo-tests',
                                        'grant_type': 'authorization_code', 'code': 'the-code'}
     job = response['Location'].rstrip('/').rsplit('/', 1)[1]
     assert _progress_store[job]['phase'] == 'starting'
-    assert not any(key.endswith('.state') for key in client.session.keys())
+    # Neither the state nor the token stay in the session: the next export asks the portal again
+    assert not any(key.endswith(('.oauth_state', '.oauth_access_token', '.export')) for key in client.session.keys())
 
     # The upload, as the thread runs it
     fake = Portal()
@@ -114,21 +116,22 @@ def test_a_callback_with_another_state_is_refused(white, client, token, threads)
     authorized(client, white)
     response = client.get(CALLBACK, {'state': 'forged', 'code': 'the-code'})
     page = text(response.content.decode())
-    assert 'OAuth authorization not successful' in page and 'State parameter did not match' in page
+    assert response.status_code == 400 and 'No authorisation was started for this service' in page
     assert token['requests'] == [] and threads == []
 
 
-def test_a_callback_without_login_is_an_integration_error(white, client, token, threads):  # noqa: F811
+def test_a_callback_without_login_is_refused(white, client, token, threads):  # noqa: F811
     '''No state in the session: RDMO finds no provider that started a login.'''
     response = client.get(CALLBACK, {'state': 'any', 'code': 'the-code'})
-    assert response.status_code == 500 and token['requests'] == [] and threads == []
+    assert response.status_code == 400 and token['requests'] == [] and threads == []
 
 
 def test_a_refused_token_exchange_is_reported(white, client, token, threads):  # noqa: F811
     token['answer'] = (401, {'error': 'invalid_client'})
     authorized(client, white)
     response = client.get(CALLBACK, {'state': state_of(client), 'code': 'the-code'})
-    assert 'OAuth process failed' in text(response.content.decode()) and threads == []
+    page = text(response.content.decode())
+    assert 'OAuth error' in page and 'invalid_client' in page and threads == []
 
 
 def test_a_login_without_export_request_is_reported(white, client, token, threads):  # noqa: F811
@@ -136,8 +139,8 @@ def test_a_login_without_export_request_is_reported(white, client, token, thread
     authorized(client, white)
     state = state_of(client)
     session = client.session
-    for key in [key for key in session.keys() if key.endswith('.request')]:
+    for key in [key for key in session.keys() if key.endswith('.export')]:
         del session[key]
     session.save()
     response = client.get(CALLBACK, {'state': state, 'code': 'the-code'})
-    assert 'But no redirect could be found' in text(response.content.decode()) and threads == []
+    assert 'But no export is waiting any more' in text(response.content.decode()) and threads == []

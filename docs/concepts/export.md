@@ -1,18 +1,21 @@
 # Export Pipeline
 
-Clicking "Export to MaRDI Portal" on an RDMO project page starts a two-phase
-pipeline.  The **first click** renders a documentation preview; the **second click**
-(on the button at the bottom of the preview) performs the authenticated upload.
-This page walks through every step in order.
+Opening "Export to MaRDI Portal" in the "Export / Import" area of an RDMO project
+starts a two-phase pipeline.  RDMO 3 shows the export's HTML in its own page and posts
+every form in it to the export's `submit()`, with the name of the button clicked
+(`MaRDMO.main.MaRDMOExportProvider`, answers as `rdmo.core.plugins.PluginResponse`).
+**Opening** the export renders a documentation preview; the **export button** at the
+bottom of the preview performs the authenticated upload.  This page walks through
+every step in order.
 
 ---
 
-## Phase 1 — Preview (first click)
+## Phase 1 — Preview (opening the export)
 
 ### 1. Catalog Check
 
 `render()` looks up the active project catalog in the template map.  If the catalog
-is not one of the MaRDMO catalogs, an error page is returned immediately.
+is not one of the MaRDMO catalogs, an error is shown immediately.
 
 ### 2. Collecting Answers
 
@@ -120,25 +123,27 @@ citation, and the export decides for them (see [Payload
 Construction](#6-payload-construction)).  If the lookup failed, the section says so,
 and the export waits until the portal answers.
 
-**Apply** posts to `services/reuse/<project>/` (`MaRDMO.views.reuse_portal_item`, with
-Django's CSRF token and RDMO's permission `projects.change_value_object`).  The view
-trusts nothing of the request: it looks the duplicate up again and refuses unless the
-preview would offer this action for exactly this item and portal item.  Then
+**Apply** posts `reuse` with the item and the portal item to the export's `submit()`
+(RDMO checks the CSRF token; MaRDMO RDMO's permission `projects.change_value_object`).
+The export trusts nothing of the request: it looks the duplicate up again and refuses
+unless the preview would offer this action for exactly this item and portal item.  Then
 `MaRDMO.export.duplicates.reuse` gives every answer with the item's ID(s) the portal
 item's `mardi:` ID and text, and its page the portal item's label and description (see
-[Item IDs](ids.md#using-a-portal-item-instead)), and the preview opens again at the
-box.  The export then adds what the documentation says to the portal item, with the
+[Item IDs](ids.md#using-a-portal-item-instead)), and the preview is shown again, with
+its checks run again.  The export then adds what the documentation says to the portal item, with the
 markers it lacks.
 
 ---
 
-## Phase 2 — Export (second click)
+## Phase 2 — Export (the export button)
 
 ### 4. Credential Check
 
 `submit()` checks that `oauth2_client_id` and `oauth2_client_secret` are present in
-the Django settings.  If either is missing, an error page is returned before any data
-is processed.
+the Django settings.  If either is missing, an error is shown before any data
+is processed.  The other buttons of the preview do not export: *Cancel* goes back to
+the project, *Check again* (when the portal did not answer) shows the preview again,
+as does *Back to the preview* of an error.
 
 ### 5. Validation Checks
 
@@ -319,11 +324,18 @@ remain (a bug), `pipeline.run()` stops with an internal error that names its ite
 
 ### 8. OAuth2 Authentication
 
-`post()` stores the payload and the item order in the Django session and redirects the
-user to the MaRDI Portal's OAuth2 authorisation endpoint.  After the user approves the
-access, the portal redirects back to MaRDMO's callback URL.  `callback()` validates the
-CSRF state token, exchanges the authorisation code for an access token, and starts the
-background upload (`upload.Upload`).
+The export stores the payload, the item order and the project in its part of the
+session (`rdmo.core.plugins.PluginSession`) and answers with the MaRDI Portal's OAuth2
+authorisation page, where RDMO's page sends the browser.  The login runs with RDMO's
+`rdmo.services.client.OauthClient` (`MaRDMO.export.oauth2.PortalClient`, which sends
+what the portal's consumer expects: no `redirect_uri`, the consumer has its callback
+registered).  After the user approves the access, the portal calls RDMO's callback
+(`/services/oauth/wikibase/callback/`): the client checks the state, exchanges the
+code for an access token and calls the export's `start_upload()`.  That checks that
+the user may still export the project, starts the background upload (`upload.Upload`)
+and leads to the progress page.  The token is used for this upload only and leaves the
+session: every export asks the portal again (the portal answers at once when the
+access was granted before).
 
 ### 9. Background Upload
 

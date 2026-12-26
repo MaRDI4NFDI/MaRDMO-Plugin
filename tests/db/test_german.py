@@ -13,7 +13,7 @@ from django.utils import translation
 
 from MaRDMO.export.upload import in_language
 from tests.db.conftest import without_description
-from tests.support.html import element, export_button, export_page, preview_page, text
+from tests.support.html import answered, element, export_button, export_page, preview_page, text
 
 
 def preview(client, documentation):
@@ -47,7 +47,7 @@ def test_problems_are_german(white, client):
 def test_the_export_page_is_german(white, client):
     assert export_button(preview(client, white)) == 'enabled'
     without_description(white, 'formulation', 1)       # after the preview
-    page = text(export_page(client, white, language='de').content.decode())
+    page = text(answered(export_page(client, white, language='de')))
     assert 'Seit der Vorschau hat sich etwas geändert' in page
     assert 'Formel (Seite F2): Kurzbeschreibung fehlt' in page
 

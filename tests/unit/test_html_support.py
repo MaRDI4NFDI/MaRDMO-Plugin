@@ -9,7 +9,7 @@ PAGE = '''
   <script>var hidden = 1;</script>
 </div>
 <form class="mardmo-export-form">
-  <span title="why"><input type="submit" value="Export" class="btn" disabled aria-describedby="x"></span>
+  <span title="why"><input type="submit" name="export" value="Export" class="btn" disabled aria-describedby="x"></span>
   <input type="submit" name="cancel" value="Cancel">
 </form>
 '''

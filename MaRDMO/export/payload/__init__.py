@@ -116,7 +116,7 @@ class GeneratePayload(StatementsMixin, CreationMixin, VerifyMixin):
         The returned dict maps ``"Item<n>"``, ``"RELATION<n>"``, and
         ``"ALIAS<n>"`` keys to their respective payload entries.  This is the
         top-level structure posted to the Wikibase REST API by
-        :class:`~MaRDMO.export.oauth2.OauthProviderMixin`.
+        :class:`~MaRDMO.export.upload.Upload`.
         '''
         # Get Target Dictionary
         target_dictionary = self.state.dictionary

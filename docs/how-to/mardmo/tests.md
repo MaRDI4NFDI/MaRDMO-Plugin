@@ -37,11 +37,11 @@ parts by ID, class or tag:
 ```python
 from tests.support.html import element, export_button, links, preview_page, text
 
-page = preview_page(client, documentation)          # GET the export page; language='de'
+page = preview_page(client, documentation)          # the export's HTML (RDMO's API, GET); language='de'
 assert export_button(page) == 'disabled'
 problems = element(page, id='export-problems')
 assert 'Missing Short Description' in text(problems)
-assert ('To interview', f'/projects/{documentation.pk}/interview/12/') in links(problems)
+assert ('To interview', f'/projects/{documentation.pk}/questionnaire/12/') in links(problems)
 ```
 
 `rendered_preview(project)` renders the catalog's template without request
@@ -98,11 +98,14 @@ asked for, so a database job cannot pass on SQLite unnoticed.
 ### While MaRDMO is ported to RDMO 3
 
 Until the port is done (#398), the tests that still fail on RDMO 3 are listed
-in `tests/rdmo3_pending.txt`, each with the issue that makes it pass (#404 the
-export to the portal, #405 the JSON document, #406 the questionnaire).
-`tests/conftest.py` marks them as expected to fail, strictly: a listed test
-that passes fails the run, so the pull request that fixes it also removes its
-line.  The browser tests are off in CI until #406.  When the list is empty,
+in `tests/rdmo3_pending.txt`, each with the issue that makes it pass (since
+#404 and #405 only #406, the questionnaire).  `tests/conftest.py` marks them
+as expected to fail, strictly: a listed test that passes fails the run, so the
+pull request that fixes it also removes its line.  The browser tests are off
+in CI until #406: RDMO 3's project page sends many requests at once, and on
+the live server of the browser tests some of them lose the login (an empty
+page, or RDMO's error "Templates: Unauthorized"); they open the export with
+`open_export` (tests/browser/conftest.py), which waits for the preview.  When the list is empty,
 remove it and the hook of `tests/conftest.py`.
 
 Every job fails if the coverage falls below `fail_under` in `pyproject.toml`
