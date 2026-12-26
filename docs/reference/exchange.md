@@ -14,6 +14,10 @@ The exchange format of MaRDMO documentations (see [Exchange Format](../concepts/
 
 ::: MaRDMO.exchange.provenance
 
+## Review of Imported Answers
+
+::: MaRDMO.exchange.review
+
 ## JSON Schema
 
 ::: MaRDMO.exchange.schema
