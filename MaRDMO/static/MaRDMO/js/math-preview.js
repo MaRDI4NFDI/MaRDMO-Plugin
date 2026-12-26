@@ -2,7 +2,7 @@
 
 The questionnaire marks these questions by an empty <span class="mardmo-math"> in their help text
 (RDMO shows a question's help as HTML).  For each value of a marked question, the TeX typed is
-rendered by MaRDMO's MathJax below its field while typing (#190).  The field is only read.
+rendered by MaRDMO's MathJax (SVG) below its field while typing (#190).  The field is only read.
 
 After a pause in typing, MaRDMO's tex_check view gives the MaRDI Portal's verdict (the checks and the
 export use the same, with the same cache):
@@ -39,29 +39,58 @@ are not the question's: they are left alone.
     return (script && script.dataset['text' + name]) || fallback
   }
 
-  // MathJax, loaded once on demand; the safe configuration (_mathjax_safe_config.html) is merged
+  // MathJax's startup promise once it is loaded (by this script or by the export preview or import summary,
+  // which RDMO 3 shows on the same page: _mathjax_load.html)
+  function loaded() {
+    return new Promise(function (resolve, reject) {
+      (function wait() {
+        var startup = window.MathJax && window.MathJax.startup
+        if (startup && startup.promise && startup.document) startup.promise.then(resolve, reject)
+        else setTimeout(wait, 50)
+      })()
+    })
+  }
+
+  // MathJax, loaded once on demand (unless the page has it already); the safe configuration
+  // (_mathjax_safe_config.html) is merged.  The page is not typeset: the export preview and the import
+  // summary typeset their HTML themselves.
   function loadMathJax() {
     if (!mathjax) {
-      mathjax = new Promise(function (resolve, reject) {
+      if (document.getElementById('MathJax-script')) {
+        mathjax = loaded()
+      } else {
         window.MathJax = window.MathJax || {}
-        // An unknown command is an error here (noundefined would show it in red): a typo such as
-        // \fracc gets a message, and a shorthand only the portal knows (\R) its checker's form
-        window.MathJax.tex = Object.assign(window.MathJax.tex || {}, { packages: { '[-]': ['noundefined'] } })
-        window.MathJax.startup = Object.assign(window.MathJax.startup || {}, {
-          typeset: false,
-          ready: function () {
-            window.MathJax.startup.defaultReady()
-            window.MathJax.startup.promise.then(resolve, reject)
-          }
-        })
+        window.MathJax.startup = Object.assign(window.MathJax.startup || {}, { typeset: false })
+        window.MathJax.svg = Object.assign({ fontCache: 'none' }, window.MathJax.svg || {})
         var tag = document.createElement('script')
+        tag.id = 'MathJax-script'
         tag.src = script.dataset.mathjax
         tag.async = true
-        tag.onerror = reject
+        mathjax = new Promise(function (resolve, reject) {
+          tag.onerror = reject
+          loaded().then(resolve, reject)
+        })
         document.head.appendChild(tag)
-      })
+      }
     }
     return mathjax
+  }
+
+  // MathJax's explanation why it cannot render tex, or null: an error, or an unknown command (which
+  // MathJax shows in red; here it is an error, so a typo such as \fracc gets a message and a shorthand
+  // only the portal knows (\R) its checker's form)
+  function problem(tex) {
+    return window.MathJax.tex2mmlPromise(tex).then(function (mml) {
+      var doc = new DOMParser().parseFromString(mml, 'text/xml')
+      var error = doc.querySelector('merror')
+      if (error) return error.getAttribute('data-mjx-error') || error.textContent.trim()
+      var unknown = Array.from(doc.querySelectorAll('mtext[mathcolor="red"]')).find(function (node) {
+        return node.textContent.trim().charAt(0) === '\\'
+      })
+      return unknown ? 'Undefined control sequence ' + unknown.textContent.trim() : null
+    }, function (err) {
+      return err.message
+    })
   }
 
   function marked(element) {
@@ -143,10 +172,12 @@ are not the question's: they are left alone.
   // MathJax's rendering of tex: {node} or {error}
   function typeset(tex) {
     return loadMathJax().then(function () {
-      return window.MathJax.tex2chtmlPromise(tex, { display: true })
-    }).then(function (node) {
-      var error = node.querySelector('mjx-merror')
-      return error ? { error: error.getAttribute('data-mjx-error') || error.textContent } : { node: node }
+      return problem(tex)
+    }).then(function (error) {
+      if (error) return { error: error }
+      return window.MathJax.tex2svgPromise(tex, { display: true }).then(function (node) {
+        return { node: node }
+      })
     })
   }
 

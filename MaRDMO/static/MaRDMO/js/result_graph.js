@@ -44,7 +44,8 @@ async function initGraph() {
     var raw = JSON.parse(document.getElementById('graph-data').textContent);
 
     // Pre-render math literal nodes to PNG background images
-    await MathJax.startup.promise;
+    // Loaded by _mathjax_load.html, or before by another part of RDMO's page
+    await (window.mardmoMathJaxReady ? window.mardmoMathJaxReady() : MathJax.startup.promise);
     await Promise.all(
         raw.nodes
             .filter(function(n) { return n.node_type === 'literal' && n.label.startsWith('\\('); })

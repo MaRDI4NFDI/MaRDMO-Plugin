@@ -1,12 +1,46 @@
-{# Loads MathJax (src) once; when RDMO shows MaRDMO's HTML again (another step of the same page), MathJax #}
-{# typesets the new formulas instead. Include after the configuration (_mathjax_safe_config, _mathjax_errors). #}
+{# Loads MathJax (src) once per page and typesets MaRDMO's HTML.  RDMO 3 shows the questionnaire, the     #}
+{# export preview and the import summary on one page without loading it again: whoever comes first loads #}
+{# MathJax (MaRDMO/js/math-preview.js without typesetting the page), the others reuse it and typeset      #}
+{# their HTML themselves.  Include after the configuration (_mathjax_safe_config, _mathjax_errors).       #}
 <script>
 (function () {
+    // MathJax's startup promise once it is loaded (by this or another script of the page)
+    window.mardmoMathJaxReady = window.mardmoMathJaxReady || function () {
+        return new Promise(function (resolve) {
+            (function wait() {
+                var startup = window.MathJax && window.MathJax.startup;
+                if (startup && startup.promise && startup.document) {
+                    startup.promise.then(resolve);
+                } else {
+                    setTimeout(wait, 50);
+                }
+            })();
+        });
+    };
     if (window.MathJax && window.MathJax.startup && window.MathJax.startup.document) {
-        window.MathJax.typesetClear();
-        window.MathJax.startup.pageReady();
+        // Loaded before this HTML came: typeset it (the loader's configuration may not)
+        window.mardmoMathJaxReady().then(function () {
+            window.MathJax.typesetClear();
+            return window.MathJax.typesetPromise();
+        }).then(function () {
+            return window.mardmoMathFixes ? window.mardmoMathFixes() : null;
+        });
         return;
     }
+    if (document.getElementById('MathJax-script')) {
+        // Being loaded: its startup typesets the page unless the loader said not to
+        window.mardmoMathJaxReady().then(function () {
+            if (window.MathJax.config.startup.typeset === false) {
+                window.MathJax.typesetPromise().then(function () {
+                    return window.mardmoMathFixes ? window.mardmoMathFixes() : null;
+                });
+            }
+        });
+        return;
+    }
+    // SVG output, each formula self-contained: the import summary's graph draws formulas as images
+    window.MathJax = window.MathJax || {};
+    window.MathJax.svg = Object.assign({ fontCache: 'none' }, window.MathJax.svg || {});
     var script = document.createElement('script');
     script.id = 'MathJax-script';
     script.async = true;
