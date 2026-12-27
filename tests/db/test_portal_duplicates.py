@@ -167,3 +167,29 @@ def test_use_portal_item_needs_the_csrf_token(model, portal):
     client.force_login(model.values.first().project.owners[0])
     assert reuse(client, model).status_code == 403
     assert stored(model, 'quantity/id')[0] == 'user:mass'
+
+
+def test_use_portal_item_for_the_language_of_a_publication(model, client, portal):
+    """Its ID is the text of the citation data, not an external_id: it becomes the portal item (#404, staging)."""
+    save(model,
+         answer('publication', 'P1', set_index=0),
+         answer('publication/id', 'doi:10.0000/x [project]', external_id='user:paper', set_index=0),
+         answer('publication/name', 'A paper', set_index=0),
+         answer('publication/description', 'scientific article', set_index=0),
+         answer('publication/language/id', 'wikidata:Q1860', set_index=0),
+         answer('publication/language/name', 'English', set_index=0),
+         answer('publication/language/description', 'West Germanic language', set_index=0))
+    portal(by_label={('English', 'West Germanic language'): 'Q3'}, markers={'Q3': markers()})
+    html = preview_page(client, model)
+    assert 'English' in [text(element(row, cls='mardmo-item__label'))
+                         for row in elements(html, tag='li', cls='mardmo-duplicate')]
+    html = answered(reuse(client, model, 'wikidata:Q1860', 'Q3'))
+    assert 'English' not in [text(element(row, cls='mardmo-item__label'))
+                             for row in elements(html, tag='li', cls='mardmo-duplicate')]
+    assert stored(model, 'publication/language/id', set_index=0)[1] == 'mardi:Q3'
+    # the name and description beside it become the portal item's (here found by its label: the same)
+    assert stored(model, 'publication/language/name', set_index=0)[1] == 'English'
+    from MaRDMO.export.duplicates import _reuse_citation
+    assert _reuse_citation(model, ['mardi:Q3'], 'Q9', 'Englisch', 'westgermanische Sprache') == 3
+    assert [stored(model, f'publication/language/{key}', set_index=0)[1] for key in ('id', 'name', 'description')] == [
+        'mardi:Q9', 'Englisch', 'westgermanische Sprache']
