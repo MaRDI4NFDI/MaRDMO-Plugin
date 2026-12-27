@@ -25,13 +25,14 @@ block; inside a question with a locked answer RDMO offers no further entry
   off after changes is refused unless the user restores the baseline
   (:func:`changes`, :func:`restore`).
 '''
+from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 from rdmo.options.models import Option
 from rdmo.projects.models import Value
 from rest_framework.exceptions import ValidationError
 
-from .baseline import STORE, baseline_of, is_own, locked_places, page_answers
-from .records import page_of, section_of
+from .baseline import STORE, baseline_of, is_own, loaded_pages, locked_places, page_answers
+from .records import DOMAIN, page_of, section_of
 from .writes import get_attribute, internal_write
 
 MESSAGE = _('This answer was loaded from the MaRDI Portal and is protected. To change it, choose "Curate this item '
@@ -118,6 +119,31 @@ def restore(project, section, page):
                 set_index=set_index, collection_index=collection_index,
                 defaults={'text': text, 'external_id': external_id,
                           'option': Option.objects.filter(uri=option).first() if option else None})
+
+
+def portal_pages(project):
+    '''The project's pages of MaRDI Portal items with a baseline, for the bar of the questionnaire's tabs.
+
+    Each is a dict with ``section``, ``page`` (its index), ``qid``,
+    ``curate``, ``locked`` (how many answers are locked), ``changes`` (how
+    many loaded answers say something else now), ``name`` (the tab's name as
+    RDMO shows it), ``label`` (the item's name on the page) and ``rdmo_page``
+    (the ID of RDMO's page of the section, ``None`` if the catalog has none).
+    '''
+    rdmo_pages = {}
+    for rdmo_page in project.catalog.pages:
+        if rdmo_page.attribute is not None:
+            rdmo_pages.setdefault(rdmo_page.attribute.uri, rdmo_page.id)
+    pages = []
+    for (section, page), baseline in sorted(loaded_pages(project).items()):
+        texts = dict(Value.objects.filter(project=project, snapshot=None).filter(
+            Q(attribute__uri=f'{DOMAIN}{section}', set_prefix='', set_index=page)
+            | Q(attribute__uri=f'{DOMAIN}{section}/name', set_prefix=str(page))).values_list('attribute__uri', 'text'))
+        pages.append({'section': section, 'page': page, 'qid': baseline.qid, 'curate': baseline.curate,
+                      'locked': len(locked_places(baseline, section)), 'changes': len(changes(project, section, page)),
+                      'name': texts.get(f'{DOMAIN}{section}') or '', 'label': texts.get(f'{DOMAIN}{section}/name') or '',
+                      'rdmo_page': rdmo_pages.get(f'{DOMAIN}{section}')})
+    return pages
 
 
 def curate(project, section, page, on):

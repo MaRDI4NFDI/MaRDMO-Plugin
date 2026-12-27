@@ -76,3 +76,9 @@ html.mardmo-tabs-busy .modal, html.mardmo-tabs-busy .modal-backdrop { opacity: 0
 .project-questionnaire-page .sticky-top .nav-link[data-mardmo-review="pending"]::after {
   content: ''; display: inline-block; width: 0.45em; height: 0.45em; margin-left: 0.35em;
   vertical-align: super; border-radius: 50%; background: var(--bs-warning); }
+
+/* The portal line of a tab of a MaRDI Portal item (js/curation.js, #241). Review and portal line
+   stand together below the tab bar */
+.mardmo-review-bar + .mardmo-curation-bar { margin-top: -0.5rem; }
+/* A row whose answers are locked: RDMO's "Remove block" would only be refused */
+.project-questionnaire-block[data-mardmo-locked] > .d-flex > .btn-remove-set { display: none !important; }

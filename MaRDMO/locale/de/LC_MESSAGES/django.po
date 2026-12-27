@@ -1075,63 +1075,99 @@ msgstr[1] "%(count)s Ergebnisse im MaRDI Portal"
 msgid "No results in the MaRDI Portal"
 msgstr "Keine Ergebnisse im MaRDI Portal"
 
-#: MaRDMO/middleware.py:94
+#: MaRDMO/middleware.py:102
+msgid "This tab is the MaRDI Portal item {qid}. {locked} answers come from the portal and are locked, so that nothing changes on the portal by mistake."
+msgstr "Dieser Tab ist das Item {qid} des MaRDI Portals. {locked} Antworten stammen aus dem Portal und sind gesperrt, damit sich im Portal nichts versehentlich ändert."
+
+#: MaRDMO/middleware.py:104
+msgid "Curate this item on the MaRDI Portal"
+msgstr "Dieses Item im MaRDI Portal kuratieren"
+
+#: MaRDMO/middleware.py:105
+msgid "You are curating the MaRDI Portal item {qid}: the export sends your changes of the answers loaded from the portal to it. Changed: {changes}."
+msgstr "Sie kuratieren das Item {qid} des MaRDI Portals: Der Export überträgt Ihre Änderungen an den aus dem Portal geladenen Antworten dorthin. Geändert: {changes}."
+
+#: MaRDMO/middleware.py:107
+msgid "Stop curating"
+msgstr "Kuratieren beenden"
+
+#: MaRDMO/middleware.py:108
+msgid "You changed {changes} of the answers loaded from the MaRDI Portal. Stop curating and give them what the portal says again, or keep curating?"
+msgstr "Sie haben {changes} der aus dem MaRDI Portal geladenen Antworten geändert. Kuratieren beenden und den Stand des Portals wiederherstellen, oder weiter kuratieren?"
+
+#: MaRDMO/middleware.py:110
+msgid "Restore the portal's state"
+msgstr "Stand des Portals wiederherstellen"
+
+#: MaRDMO/middleware.py:111
+msgid "Keep curating"
+msgstr "Weiter kuratieren"
+
+#: MaRDMO/middleware.py:112
+msgid "The switch could not be saved. Please try again."
+msgstr "Die Umstellung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+
+#: MaRDMO/middleware.py:113
+msgid "This tab is an item of the MaRDI Portal. Deleting the tab removes the item from this documentation only: MaRDMO deletes nothing on the portal, and the relations of other portal items to it stay there."
+msgstr "Dieser Tab ist ein Item des MaRDI Portals. Das Löschen des Tabs entfernt das Item nur aus dieser Dokumentation: MaRDMO löscht nichts im Portal, und die Beziehungen anderer Items des Portals zu ihm bleiben dort bestehen."
+
+#: MaRDMO/middleware.py:122
 msgid "Answers of this tab come from a source (stated: {stated}, inferred: {inferred}). Please check them against the source, then confirm."
 msgstr "Antworten dieses Tabs stammen aus einer Quelle (dort genannt: {stated}, daraus erschlossen: {inferred}). Bitte prüfen Sie sie anhand der Quelle und bestätigen Sie dann."
 
-#: MaRDMO/middleware.py:96
+#: MaRDMO/middleware.py:124
 msgid "I checked this tab"
 msgstr "Ich habe diesen Tab geprüft"
 
-#: MaRDMO/middleware.py:97
+#: MaRDMO/middleware.py:125
 msgid "Checked by {user} on {date}."
 msgstr "Geprüft von {user} am {date}."
 
-#: MaRDMO/middleware.py:98
+#: MaRDMO/middleware.py:126
 msgid "Undo"
 msgstr "Rückgängig"
 
-#: MaRDMO/middleware.py:99
+#: MaRDMO/middleware.py:127
 msgid "The confirmation could not be saved. Please try again."
 msgstr "Die Bestätigung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
 
-#: MaRDMO/middleware.py:100 MaRDMO/templates/MaRDMO/partials/_before_export.html:154
+#: MaRDMO/middleware.py:128 MaRDMO/templates/MaRDMO/partials/_before_export.html:154
 msgid "Imported answers to check"
 msgstr "Importierte Antworten zu prüfen"
 
-#: MaRDMO/middleware.py:101
+#: MaRDMO/middleware.py:129
 msgid "Source"
 msgstr "Quelle"
 
-#: MaRDMO/middleware.py:102
+#: MaRDMO/middleware.py:130
 msgid "Where this answer comes from"
 msgstr "Woher diese Antwort stammt"
 
-#: MaRDMO/middleware.py:103
+#: MaRDMO/middleware.py:131
 msgid "Stated in the source"
 msgstr "In der Quelle genannt"
 
-#: MaRDMO/middleware.py:104
+#: MaRDMO/middleware.py:132
 msgid "stated"
 msgstr "genannt"
 
-#: MaRDMO/middleware.py:105 MaRDMO/templates/MaRDMO/partials/_document_preview.html:22
+#: MaRDMO/middleware.py:133 MaRDMO/templates/MaRDMO/partials/_document_preview.html:22
 msgid "inferred"
 msgstr "erschlossen"
 
-#: MaRDMO/middleware.py:106
+#: MaRDMO/middleware.py:134
 msgid "Inferred from the source"
 msgstr "Aus der Quelle erschlossen"
 
-#: MaRDMO/middleware.py:107
+#: MaRDMO/middleware.py:135
 msgid "page {page}"
 msgstr "Seite {page}"
 
-#: MaRDMO/middleware.py:108
+#: MaRDMO/middleware.py:136
 msgid "Reason: {reason}"
 msgstr "Begründung: {reason}"
 
-#: MaRDMO/middleware.py:109
+#: MaRDMO/middleware.py:137
 msgid "Imported from {producer} ({date})"
 msgstr "Importiert aus {producer} ({date})"
 
@@ -1263,7 +1299,7 @@ msgstr "Keine Symboltabelle definiert {symbols}: wenn sie für Quantitäten steh
 msgid "Inconsistent properties: {a} and {b} cannot both be selected."
 msgstr "Widersprüchliche Eigenschaften: {a} und {b} können nicht beide ausgewählt werden."
 
-#: MaRDMO/project/protection.py:37
+#: MaRDMO/project/protection.py:38
 msgid "This answer was loaded from the MaRDI Portal and is protected. To change it, choose \"Curate this item on the MaRDI Portal\" above the questions of this tab."
 msgstr "Diese Antwort wurde aus dem MaRDI Portal geladen und ist geschützt. Um sie zu ändern, wählen Sie „Dieses Item im MaRDI Portal kuratieren“ über den Fragen dieses Tabs."
 
@@ -1321,7 +1357,7 @@ msgstr "Noch nicht fertig"
 msgid "Job not found."
 msgstr "Der Export wurde nicht gefunden."
 
-#: MaRDMO/views.py:291
+#: MaRDMO/views.py:284
 msgid "The answers of this item were changed."
 msgstr "Die Antworten dieses Items wurden geändert."
 
@@ -1897,11 +1933,11 @@ msgstr "Quantitätsart-ID"
 msgid "cf. page \"%(tab)s\""
 msgstr "vgl. Seite \"%(tab)s\""
 
-#: MaRDMO/templates/MaRDMO/partials/_interview_scripts.html:26
+#: MaRDMO/templates/MaRDMO/partials/_interview_scripts.html:29
 msgid "MaRDMO is filling in the documentation from the MaRDI Portal…"
 msgstr "MaRDMO füllt die Dokumentation aus dem MaRDI Portal aus…"
 
-#: MaRDMO/templates/MaRDMO/partials/_interview_scripts.html:27
+#: MaRDMO/templates/MaRDMO/partials/_interview_scripts.html:30
 msgid "MaRDMO is filling in the documentation from Wikidata…"
 msgstr "MaRDMO füllt die Dokumentation aus Wikidata aus…"
 

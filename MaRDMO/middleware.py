@@ -52,6 +52,7 @@ from django.utils.translation import gettext as _
 
 from .components.dropdowns import BADGES
 from .core.catalogs import catalog_of
+from .core.config import get_item_url
 from .core.tabs import TAB_PREFIXES
 
 PATH = 'MaRDMO.middleware.MaRDMOInterview'
@@ -74,18 +75,45 @@ def interview_scripts(catalog, request=None, project=None):
     without it, or without MaRDMO's URLs in the instance, there is no review.
     '''
     context = {'badges': json.dumps(BADGES), 'tab_names': catalog in TAB_PREFIXES,
-               'review_url': review_url(project), 'review_texts': json.dumps(review_texts())}
+               'review_url': review_url(project), 'review_texts': json.dumps(review_texts()),
+               'curation_url': _project_url('mardmo_curation', project), 'curation_texts': json.dumps(curation_texts()),
+               'item_url': get_item_url('mardi')}
     return render_to_string(SCRIPTS, context, request=request)
+
+
+def _project_url(name, project):
+    '''The URL *name* of MaRDMO for the project *project* (its ID), or ``None`` (no project, or no URLs of MaRDMO).'''
+    if project is None:
+        return None
+    try:
+        return reverse(name, args=[int(project)])
+    except (NoReverseMatch, TypeError, ValueError):
+        return None
 
 
 def review_url(project):
     '''The URL of the review of the project *project* (its ID), or ``None`` (no project, or no URLs of MaRDMO).'''
-    if project is None:
-        return None
-    try:
-        return reverse('mardmo_review', args=[int(project)])
-    except (NoReverseMatch, TypeError, ValueError):
-        return None
+    return _project_url('mardmo_review', project)
+
+
+def curation_texts():
+    '''The texts of the portal line of a tab in the questionnaire (MaRDMO/js/curation.js, #241).'''
+    return {
+        'locked': _('This tab is the MaRDI Portal item {qid}. {locked} answers come from the portal and are '
+                    'locked, so that nothing changes on the portal by mistake.'),
+        'curate': _('Curate this item on the MaRDI Portal'),
+        'curating': _('You are curating the MaRDI Portal item {qid}: the export sends your changes of the answers '
+                      'loaded from the portal to it. Changed: {changes}.'),
+        'stop': _('Stop curating'),
+        'ask': _('You changed {changes} of the answers loaded from the MaRDI Portal. Stop curating and give them '
+                 'what the portal says again, or keep curating?'),
+        'restore': _("Restore the portal's state"),
+        'keep': _('Keep curating'),
+        'failed': _('The switch could not be saved. Please try again.'),
+        'delete notice': _('This tab is an item of the MaRDI Portal. Deleting the tab removes the item from this '
+                           'documentation only: MaRDMO deletes nothing on the portal, and the relations of other '
+                           'portal items to it stay there.'),
+    }
 
 
 def review_texts():
