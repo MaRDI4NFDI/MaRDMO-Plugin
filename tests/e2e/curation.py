@@ -108,8 +108,14 @@ def curate_model(documentation, project, headers, helpers):
     assert qid_formula not in objects(after, properties['contains'])
     assert qid not in objects(item(qid_c, headers), properties['specialized by'])
     # Model C's tab no longer has the row and shows the Wikibase again: locked, with a new baseline
-    assert not values(again, 'model/model-relatant', set_prefix=str(model_c.index),
-                      external_id=model_a.external_id).exists()
+    left = values(again, 'model/model-relatant', set_prefix=str(model_c.index), external_id=model_a.external_id)
+    assert not left.exists(), {
+        'rows planned': [entry.get('rows') for key, entry in found.payload.items() if key.startswith(curation.EDIT)],
+        'left': list(left.values_list('set_prefix', 'set_index', 'collection_index', 'external_id')),
+        'row of C': list(values(again, 'model/model-relation', set_prefix=str(model_c.index)).values_list(
+            'set_index', 'option__uri')),
+        'baseline of C': getattr(baseline_of(again, 'model', model_c.index), 'qid', None),
+        'page of C': model_c.index}
     assert not baseline_of(again, 'model', model_c.index).curate
     # Locked again, with the answers now as its baseline; nothing more to export, also selected again
     assert not baseline_of(again, 'model', model_a.index).curate
