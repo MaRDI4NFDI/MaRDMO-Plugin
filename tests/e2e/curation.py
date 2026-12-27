@@ -18,6 +18,7 @@ from rdmo.projects.models import Value
 
 from MaRDMO import main
 from MaRDMO.core.config import get_properties
+from MaRDMO.core.constants import BASE_URI
 from MaRDMO.export import curation, pipeline
 from MaRDMO.core.catalogs import catalog_of
 from MaRDMO.project.baseline import baseline_of
@@ -46,13 +47,18 @@ def objects(entity, prop):
     return {statement['value'].get('content') for statement in entity.get('statements', {}).get(prop, [])}
 
 
-def row_to(project, page, relation, relatant_name, prefix):
-    '''The answers of the row of the block *relation* (``model-relation``) of *page* whose relatant is *relatant_name*.'''
-    relatant = values(project, f"{page.section}/{relation.replace('-relation', '-relatant')}", set_prefix=prefix).filter(
-        text__startswith=relatant_name).get()
-    return Value.objects.filter(project=project, snapshot=None, set_prefix=prefix, set_index=relatant.set_index,
-                                attribute__uri__in=[relatant.attribute.uri,
-                                                    relatant.attribute.uri.replace('-relatant', '-relation')])
+def row_to(project, page, relation, option, to, prefix):
+    '''The answers of the one row of the block *relation* (``model-relation``) of *page* with the relation *option*
+    (``mathmoddb/specializes``) to the page *to*: a page may have several rows to one item.'''
+    relatant = relation.replace('-relation', '-relatant')
+    rows = [value.set_index for value in values(project, f'{page.section}/{relation}', set_prefix=prefix,
+                                                option__uri__endswith=option)
+            if values(project, f'{page.section}/{relatant}', set_prefix=prefix, set_index=value.set_index,
+                      external_id=to.external_id).exists()]
+    assert len(rows) == 1, (relation, option, to.name, rows)
+    return Value.objects.filter(project=project, snapshot=None, set_prefix=prefix, set_index=rows[0],
+                                attribute__uri__in=[f'{BASE_URI}domain/{page.section}/{relation}',
+                                                    f'{BASE_URI}domain/{page.section}/{relatant}'])
 
 
 def curate_model(documentation, project, headers, helpers):
@@ -76,8 +82,9 @@ def curate_model(documentation, project, headers, helpers):
     values(again, 'model/name', set_prefix=index).update(text=model_a.name + CURATED)
     values(again, 'model/description', set_prefix=index).update(text=model_a.description + CURATED)
     values(again, 'model/alias', set_prefix=index, text=f'{ADDED} model alias').delete()
-    row_to(again, model_a, 'formulation-relation', formula.name, f'{index}|0').delete()
-    row_to(again, model_a, 'model-relation', model_c.name, index).delete()
+    row_to(again, model_a, 'formulation-relation', 'mathmoddb/contains-governing-equation', formula,
+           f'{index}|0').delete()
+    row_to(again, model_a, 'model-relation', 'mathmoddb/specializes', model_c, index).delete()
 
     found = curated_gate(again, helpers.answers_of)
     assert found.clear, [str(problem) for problem in found.problems]
