@@ -99,6 +99,57 @@ def test_a_deleted_relation_is_removed_by_its_statement_id(si_model):
     assert [change['kind'] for change in gate.curation[0]['changes']] == ['removed']
 
 
+def formulas(documentation):
+    '''The relatants of the SI model's row "contains": selected, all formulas of one relation type share it.'''
+    found = list(documentation.values.filter(attribute__uri__endswith='/domain/model/formulation-relatant',
+                                             set_prefix='0|0', set_index=0).order_by('collection_index'))
+    assert len(found) == 2, found
+    return found
+
+
+@pytest.mark.parametrize('position', [0, 1])
+def test_one_formula_removed_from_a_shared_row_removes_only_its_statement(si_model, position):
+    documentation, qid = si_model
+    removed, kept = (formulas(documentation)[i] for i in (position, 1 - position))
+    removed.delete()
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    [removal] = edits(gate)
+    assert removal['method'] == 'delete' and removal['old'].startswith('contains: ')
+    assert removed.external_id.split(':', 1)[1] in removal['old']
+    assert kept.external_id.split(':', 1)[1] not in removal['old']
+    assert [change['kind'] for change in gate.curation[0]['changes']] == ['removed']
+
+
+def test_the_curation_step_of_the_round_trip(si_model):
+    '''As tests/e2e/curation.py curates model A, offline: label, description and one formula of a shared row
+    (the recorded SI model has no alias); exactly these changes.'''
+    documentation, qid = si_model
+    change(model_answer(documentation, 'name'), text='SI model, curated')
+    change(model_answer(documentation, 'description'), text='a description curated in MaRDMO')
+    formulas(documentation)[1].delete()
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    assert sorted(change['kind'] for entry in gate.curation for change in entry['changes']) == [
+        'description', 'label', 'removed']
+    assert sorted(entry['kind'] for entry in edits(gate)) == ['description', 'label', 'removed']
+
+
+def test_a_shared_row_removed_removes_all_its_statements(si_model):
+    documentation, qid = si_model
+    removed = formulas(documentation)
+    documentation.values.filter(attribute__uri__endswith='/domain/model/formulation-relation', set_prefix='0|0',
+                                set_index=0).delete()
+    for answer in removed:
+        answer.delete()
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    olds = sorted(entry['old'] for entry in edits(gate))
+    assert len(olds) == 2 and all(old.startswith('contains: ') for old in olds)
+    for answer in removed:
+        assert any(answer.external_id.split(':', 1)[1] in old for old in olds)
+
+
 def test_a_relation_of_another_type_replaces_the_old_one(si_model):
     documentation, qid = si_model
     relation = model_answer(documentation, 'model-relation')
