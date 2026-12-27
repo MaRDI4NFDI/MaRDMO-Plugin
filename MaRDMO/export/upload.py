@@ -22,6 +22,8 @@ from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 
 from ..core.config import get_items, get_properties
+from . import curation
+from .curation import EDIT
 from .items import compare_items, replace_ids
 from ..core.ids import item_text
 from .portal_errors import DuplicateOnPortal, explain_error, extract_error_message, handle_policy_violation
@@ -77,13 +79,15 @@ class Upload:
         init = copy.deepcopy(jsons)
         item_keys = list(dependency)
         relation_keys = [k for k in jsons if k.startswith(("RELATION", "ALIAS"))]
-        total = len(item_keys) + len(relation_keys)
+        # The edits of curated items come last: removals after the new statements (#241)
+        edit_keys = sorted(k for k in jsons if k.startswith(EDIT))
+        total = len(item_keys) + len(relation_keys) + len(edit_keys)
         completed = 0
         current_key = None
         error = None
 
         try:
-            for phase, keys in (("items", item_keys), ("relations", relation_keys)):
+            for phase, keys in (("items", item_keys), ("relations", relation_keys), ("curation", edit_keys)):
                 logger.info("[%s] Starting %s upload: %s entries", job_id, phase, len(keys))
                 self.set_progress(completed, total, phase)
                 for key in keys:
@@ -150,6 +154,10 @@ class Upload:
         created = compare_items(init, jsons, get_properties().get('Wikidata QID'))
         if created and project is not None:
             replace_ids(project, created)
+        if project is not None:
+            # The curated pages whose edits all went through get a new baseline and are locked again
+            curation.finish(project, jsons)
+        edited = [entry for key, entry in jsons.items() if key.startswith(EDIT)]
         ids = [
             [info.get('class', ''), item_text(info['label'], info['description']), info['new_qid']]
             for info in created.values()
@@ -157,10 +165,11 @@ class Upload:
         pid_to_name = {qid: name for name, qid in get_properties().items()}
         qid_to_name = {qid: name for name, qid in get_items().items()}
         statements = collect_statements(init, jsons, pid_to_name, qid_to_name)
+        changed = [entry for entry in edited if entry.get('done')]
         if isinstance(error, DuplicateOnPortal):
-            error = error.message(sent=bool(ids or statements))
+            error = error.message(sent=bool(ids or statements or changed))
 
-        if error and not (ids or statements):
+        if error and not (ids or statements or changed):
             _progress_store[job_id] = {
                 "progress": int((completed / total) * 100) if total else 0,
                 "done": True,
@@ -179,7 +188,11 @@ class Upload:
             "error": error,
             "ids": ids,
             "statements": statements,
+            "curated": [{'qid': entry['qid'], 'kind': entry['kind'], 'old': entry['old'], 'new': entry['new']}
+                        for entry in changed],
             "counts": {
+                "edits_done": len(changed),
+                "edits_planned": len(edited),
                 "items_created": len(ids),
                 "items_planned": sum(
                     1 for k, v in init.items() if k.startswith('Item') and not v['id']
@@ -234,6 +247,10 @@ class Upload:
         url = item['url']
         payload = item['payload']
         method = 'post'
+        if key.startswith(EDIT):
+            if item.get('done'):
+                return jsons
+            method = item['method']
         if key.startswith('RELATION') and item.get('exists') == 'partial':
             # The statement is on the portal already: only add the qualifiers it lacks
             method = 'patch'
@@ -248,9 +265,16 @@ class Upload:
         for attempt in range(1, 6):
             try:
                 response = session.request(method, url, json=payload, headers=headers, timeout=120)
+                if key.startswith(EDIT) and method == 'delete' and response.status_code == 404:
+                    # Removed on the portal in the meantime: what the edit wanted
+                    item['done'] = True
+                    return jsons
                 response.raise_for_status()
                 wait = 0.1 + random.uniform(0, 0.5)
                 time.sleep(wait)
+                if key.startswith(EDIT):
+                    item['done'] = True
+                    return jsons
                 return handle_response(response, key, jsons)
 
             except requests.exceptions.Timeout:

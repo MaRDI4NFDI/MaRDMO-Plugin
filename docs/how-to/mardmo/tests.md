@@ -397,7 +397,15 @@ query service after a few seconds, so the tests wait for them (`eventually`).
   (`tests/e2e/foreign.py`: a statement of a property MaRDMO does not know,
   with a qualifier and a reference; a German label and description; an
   alias; on a model a *similar to* another model, with a reference); after
-  everything, all of it must be on the Wikibase as they left it.  The documentations'
+  everything, all of it must be on the Wikibase as they left it.  Last,
+  synthetic_model's model A is selected again and curated
+  (`tests/e2e/curation.py`, #241): label and description changed, the
+  alias and the governing equation of the additions removed, and
+  "specializes model C" removed, which is stated on model C (not curated: it
+  stays, with a hint).  The Wikibase must then have exactly these changes,
+  someone else's edits stay, the page is locked again, and nothing is left to
+  export, also selected again; a description changed by someone else after
+  loading and by the user too is refused, and the Wikibase keeps theirs.  The documentations'
   MaRDI Portal items are not on the local
   Wikibase: the test creates minimal copies of them from what the
   documentation knows (`tests/e2e/portal_copies.py`), and the documentations

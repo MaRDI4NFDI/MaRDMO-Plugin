@@ -1,0 +1,257 @@
+'''Curating a MaRDI Portal item: what the export changes on the portal (#241, MaRDMO.export.curation).
+
+The SI model is selected (recorded portal answers, as tests/db/test_export.py),
+curating is switched on, and its answers are changed as the user does.  The
+export as loaded and the export now are compared, the item on the portal
+(recorded, or changed by someone else in a copy) decides on conflicts.
+'''
+import copy
+import json
+
+import pytest
+from rdmo.options.models import Option
+from rdmo.projects.models import Membership
+
+from MaRDMO import main
+from MaRDMO.core.catalogs import catalog_of
+from MaRDMO.core.config import get_properties
+from MaRDMO.export import curation, pipeline
+from MaRDMO.project.baseline import baseline_of
+from MaRDMO.project.protection import curate
+from MaRDMO.sources.portal import PortalItems
+from tests.db.test_curation_today import model_answer, selected
+from tests.support.html import answered, element, export_button, export_page, preview_page, text
+
+
+@pytest.fixture
+def si_model(project, portal, monkeypatch):
+    '''The SI model selected, curating switched on: ``(documentation, qid)``.'''
+    documentation, qid = selected(project, portal, 'si_model')
+    curate(documentation, 'model', 0, True)
+    return documentation, qid
+
+
+def run(documentation):
+    '''The gate of the export, as the export runs it (with the curated pages).'''
+    provider = main.MaRDMOExportProvider('wikibase', 'x', 'MaRDMO.main.MaRDMOExportProvider')
+    provider.project, provider.snapshot = documentation, None
+    answers, _ = provider.get_post_data()
+    entry = catalog_of(str(documentation.catalog))
+    curated, loaded = main.curated_answers(documentation)
+    return pipeline.run(documentation, answers, entry.prepare_class, entry.checks_class, curated=curated,
+                        loaded=loaded)
+
+
+def edits(gate):
+    return [entry for key, entry in gate.payload.items() if key.startswith(curation.EDIT)]
+
+
+def change(answer, **fields):
+    type(answer).objects.filter(pk=answer.pk).update(**fields)
+
+
+def test_nothing_changed_nothing_to_edit(si_model):
+    documentation, qid = si_model
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    assert edits(gate) == [] and gate.curation == []
+    assert gate.payload[curation.CURATED] == [['model', 0, qid]]
+
+
+@pytest.fixture
+def someone_else(monkeypatch):
+    '''Change the curated item on the portal "since loading": *edit* gets the entity as the portal has it.'''
+    read = curation._portal
+
+    def use(edit):
+        def changed(qids, api_url, deadline):
+            entities = copy.deepcopy(read(qids, api_url, deadline))
+            for entity in entities.values():
+                edit(entity)
+            return entities
+        monkeypatch.setattr(curation, '_portal', changed)
+    return use
+
+
+def test_a_changed_label_and_description_are_set(si_model):
+    documentation, qid = si_model
+    change(model_answer(documentation, 'name'), text='SI model, curated')
+    change(model_answer(documentation, 'description'), text='a description curated in MaRDMO')
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    found = {entry['kind']: entry for entry in edits(gate)}
+    assert found['label']['method'] == 'put' and found['label']['url'].endswith(f'/entities/items/{qid}/labels/en')
+    assert found['label']['payload'] == {'label': 'SI model, curated', 'comment': curation.SUMMARY}
+    assert found['description']['payload']['description'] == 'a description curated in MaRDMO'
+    assert [change['kind'] for change in gate.curation[0]['changes']] == ['label', 'description']
+    assert gate.curation[0]['qid'] == qid
+
+
+def test_a_deleted_relation_is_removed_by_its_statement_id(si_model):
+    documentation, qid = si_model
+    for field in ('model-relation', 'model-relatant'):
+        model_answer(documentation, field).delete()
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    [removal] = edits(gate)
+    assert removal['method'] == 'delete' and f'/entities/items/{qid}/statements/{qid}$' in removal['url']
+    assert removal['old'].startswith('discretized by: ')
+    assert [change['kind'] for change in gate.curation[0]['changes']] == ['removed']
+
+
+def test_a_relation_of_another_type_replaces_the_old_one(si_model):
+    documentation, qid = si_model
+    relation = model_answer(documentation, 'model-relation')
+    change(relation, option=Option.objects.get(uri=relation.option.uri.replace('discretized-by', 'linearized-by')))
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    properties = get_properties()
+    [removal] = edits(gate)
+    assert removal['old'].startswith('discretized by: ')
+    # The new statement is posted as every new statement is
+    new = [entry for key, entry in gate.payload.items() if key.startswith('RELATION')
+           and entry['payload']['statement']['property']['id'] == properties['linearized by']]
+    assert new and new[0]['exists'] != 'true'
+    kinds = sorted(change['kind'] for change in gate.curation[0]['changes'])
+    assert kinds == ['added', 'removed']
+
+
+def test_a_changed_long_description_replaces_the_old_one(project, portal):
+    documentation, qid = selected(project, portal, 'action_potential_model')
+    curate(documentation, 'model', 0, True)
+    change(model_answer(documentation, 'long-description'), text='A long description changed in MaRDMO.')
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    [removal] = edits(gate)
+    assert removal['old'].startswith('description: ') and removal['method'] == 'delete'
+    added = [change for change in gate.curation[0]['changes'] if change['kind'] == 'added']
+    assert added == [{'kind': 'added', 'old': '', 'new': 'description: A long description changed in MaRDMO.'}]
+
+
+def test_a_label_changed_on_the_portal_since_loading_is_a_conflict(si_model, someone_else):
+    documentation, qid = si_model
+    someone_else(lambda entity: entity['labels'].update({'en': {'language': 'en', 'value': 'their label'}}))
+    change(model_answer(documentation, 'name'), text='SI model, curated')
+    gate = run(documentation)
+    assert not gate.clear and gate.payload is None
+    [problem] = gate.problems
+    assert '"their label"' in problem.message and problem.page.section == 'model'
+
+
+def test_a_label_changed_on_the_portal_alike_is_no_edit(si_model, someone_else):
+    documentation, qid = si_model
+    someone_else(lambda entity: entity['labels'].update({'en': {'language': 'en', 'value': 'SI model, curated'}}))
+    change(model_answer(documentation, 'name'), text='SI model, curated')
+    gate = run(documentation)
+    assert gate.clear and edits(gate) == []
+
+
+def test_a_relation_changed_on_the_portal_since_loading_is_a_conflict(si_model, someone_else):
+    documentation, qid = si_model
+    discretized = get_properties()['discretized by']
+
+    def replaced(entity):
+        for claim in entity['claims'][discretized]:
+            claim['mainsnak']['datavalue']['value'] = {'entity-type': 'item', 'id': 'Q1', 'numeric-id': 1}
+    someone_else(replaced)
+    for field in ('model-relation', 'model-relatant'):
+        model_answer(documentation, field).delete()
+    gate = run(documentation)
+    assert not gate.clear
+    assert 'was changed on the MaRDI Portal' in gate.problems[0].message
+
+
+def test_a_relation_with_more_on_the_portal_is_not_removed(si_model, someone_else):
+    documentation, qid = si_model
+    discretized = get_properties()['discretized by']
+
+    def referenced(entity):
+        for claim in entity['claims'][discretized]:
+            claim['references'] = [{'snaks': {}}]
+    someone_else(referenced)
+    for field in ('model-relation', 'model-relatant'):
+        model_answer(documentation, field).delete()
+    gate = run(documentation)
+    assert not gate.clear
+    assert 'qualifiers or references' in gate.problems[0].message
+
+
+def test_a_relation_removed_on_the_portal_already_needs_no_edit(si_model, someone_else):
+    documentation, qid = si_model
+    discretized = get_properties()['discretized by']
+    someone_else(lambda entity: entity['claims'].pop(discretized, None))
+    for field in ('model-relation', 'model-relatant'):
+        model_answer(documentation, field).delete()
+    gate = run(documentation)
+    assert gate.clear and edits(gate) == []
+
+
+def test_without_curating_nothing_is_edited(si_model):
+    documentation, qid = si_model
+    curate(documentation, 'model', 0, False)
+    gate = run(documentation)
+    assert gate.clear and edits(gate) == [] and curation.CURATED not in gate.payload
+
+
+def test_after_the_export_the_page_gets_a_new_baseline_and_is_locked(si_model):
+    documentation, qid = si_model
+    change(model_answer(documentation, 'description'), text='a description curated in MaRDMO')
+    gate = run(documentation)
+    payload = json.loads(json.dumps(gate.payload))
+    for key in payload:
+        if key.startswith(curation.EDIT):
+            payload[key]['done'] = True
+    curation.finish(documentation, payload)
+    baseline = baseline_of(documentation, 'model', 0)
+    assert not baseline.curate
+    assert ['a description curated in MaRDMO'] == [answer[4] for answer in baseline.answers
+                                                   if answer[0].endswith('/domain/model/description')]
+    assert model_answer(documentation, 'description').disabled
+
+
+def test_a_failed_edit_keeps_the_page_curated(si_model):
+    documentation, qid = si_model
+    change(model_answer(documentation, 'description'), text='a description curated in MaRDMO')
+    gate = run(documentation)
+    curation.finish(documentation, json.loads(json.dumps(gate.payload)))
+    assert baseline_of(documentation, 'model', 0).curate
+
+
+# The preview's box and the confirmation
+
+@pytest.fixture
+def owner(si_model, client, django_user_model, monkeypatch):
+    '''The curated SI model of an owner who is logged in; the preview offline, as tests/db/conftest.white.'''
+    documentation, qid = si_model
+    monkeypatch.setattr('MaRDMO.components.tex_check.check_formulas', lambda formulas: {})
+    monkeypatch.setattr('MaRDMO.model.checks.check_formulas', lambda formulas: {})
+    monkeypatch.setattr('MaRDMO.components.publication.worker.PublicationRetriever.get_information',
+                        lambda self, project, snapshot, answers: answers)
+    monkeypatch.setattr('MaRDMO.export.duplicates.find_portal_items', lambda **kwargs: PortalItems())
+    user = django_user_model.objects.create_user('owner', password='owner')
+    Membership.objects.create(project=documentation, user=user, role='owner')
+    client.force_login(user)
+    change(model_answer(documentation, 'description'), text='a description curated in MaRDMO')
+    return documentation, qid
+
+
+def test_the_preview_lists_the_changes_and_asks_for_the_confirmation(owner, client):
+    documentation, qid = owner
+    html = preview_page(client, documentation)
+    box = element(html, id='curation-changes')
+    assert box is not None and 'Changes on the MaRDI Portal' in text(box)
+    assert qid in text(box) and 'a description curated in MaRDMO' in text(box)
+    assert 'I want to change these items on the MaRDI Portal' in text(html)
+    assert export_button(html) == 'enabled'
+
+
+def test_the_export_needs_the_confirmation(owner, client):
+    documentation, qid = owner
+    html = answered(export_page(client, documentation))
+    assert 'Changes on the MaRDI Portal not confirmed' in text(html)
+    assert not any(key.endswith('.export') for key in client.session.keys())
+    response = export_page(client, documentation, export='export', curate='1')
+    assert 'redirect_url' in response.json()
+    waiting = next(value for key, value in client.session.items() if key.endswith('.export'))
+    assert [entry['kind'] for key, entry in waiting['payload'].items() if key.startswith(curation.EDIT)] == [
+        'description']

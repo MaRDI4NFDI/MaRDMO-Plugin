@@ -156,6 +156,8 @@ def show_success(request, job_id):
             "grouped_ids": grouped_ids,
             "relation_stmts": relation_stmts,
             "standard_added": standard_added,
+            # What the export changed on the portal items the user curated (#241)
+            "curated": job_data.get("curated", []),
             # Set when the export failed after some entities were created
             "export_error": job_data.get("error"),
             "counts": job_data.get("counts", {}),

@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 
 from django.utils.translation import gettext as _, gettext_noop as N_
 
+from . import curation
 from .duplicates import PREVIEW_DEADLINE, PREVIEW_RETRY_WAITS
 from ..core.config import get_url
 from .ordering import cycle_groups, is_cyclic
@@ -44,6 +45,9 @@ class Gate:
         internal:    The export failed for a reason that is MaRDMO's, not the
                      documentation's (shown as a problem too).
         payload:     The payload and the write order, when nothing was found.
+        curation:    What curating changes on the portal, per curated item
+                     (:attr:`MaRDMO.export.curation.Plan.items`, #241): the
+                     preview's box, and the export asks for a confirmation.
     '''
     problems: list = field(default_factory=list)
     hints: list = field(default_factory=list)
@@ -53,6 +57,7 @@ class Gate:
     internal: bool = False
     payload: dict | None = None
     dependency: dict | None = None
+    curation: list = field(default_factory=list)
 
     @property
     def clear(self):
@@ -90,7 +95,8 @@ def _groups(problems):
     return groups
 
 
-def run(project, answers, prepare_class, checks_class, preview=False, duplicates=None, unconfirmed=()):
+def run(project, answers, prepare_class, checks_class, preview=False, duplicates=None, unconfirmed=(),
+        curated=None, loaded=None):
     '''Run the checks and, if they pass, the export's own checks on a copy of *answers*.
 
     Args:
@@ -105,6 +111,9 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
                        (:func:`MaRDMO.exchange.review.pending`, read by the caller:
                        ``export`` does not use ``exchange``); with any, the
                        export's checks are not run.
+        curated:       ``{(section, page): Baseline}`` of the pages whose item the user curates (#241).
+        loaded:        The answers with those pages as MaRDMO loaded them (read by the caller,
+                       :func:`MaRDMO.project.baseline.as_loaded`).
 
     Returns:
         :class:`Gate`.
@@ -129,6 +138,8 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
     try:
         with limits:
             payload, dependency = prepare_class().export(copy.deepcopy(answers), get_url('mardi', 'uri'))
+            if curated:
+                found = _curate(project, payload, answers, prepare_class, checks_class, curated, loaded)
     except DocumentationProblem as problem:
         gate.problems = [Problem(EXPORT_SECTION, None, str(message)) for message in problem.args]
         return gate
@@ -148,5 +159,20 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
             'The new items could not be put in an order of creation ({items}); nothing was exported, '
             'please report this to the MaRDMO developers').format(items='; '.join(items) or '?'))]
         return gate
+    if curated:
+        gate.hints += found.hints
+        if found.problems:
+            gate.problems = found.problems
+            return gate
+        payload.update(found.edits)
+        payload[curation.CURATED] = found.pages
+        gate.curation = found.items
     gate.payload, gate.dependency = payload, dependency
     return gate
+
+
+def _curate(project, payload, answers, prepare_class, checks_class, curated, loaded):
+    '''What curating the pages *curated* changes on the portal (:func:`MaRDMO.export.curation.plan`).'''
+    loaded_payload, __ = prepare_class().export(copy.deepcopy(loaded), get_url('mardi', 'uri'))
+    return curation.plan(project, curated, loaded_payload, payload, loaded, answers, get_url('mardi', 'uri'),
+                         get_url('mardi', 'api'), names=getattr(checks_class, 'section_map', None))

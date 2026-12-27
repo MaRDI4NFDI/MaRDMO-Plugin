@@ -1,0 +1,39 @@
+{% load i18n %}
+{# What the export changes on the MaRDI Portal items the user curates (#241, MaRDMO.export.curation): the export asks for a confirmation (the box in the form, preview.html) #}
+{% if gate.curation %}
+<section class="mardmo-curation-changes" id="curation-changes" aria-labelledby="curation-changes-title">
+    <h2 id="curation-changes-title"><i class="bi bi-pencil-square" aria-hidden="true"></i> {% translate "Changes on the MaRDI Portal" %}</h2>
+    <p>
+        {% blocktranslate trimmed %}
+        You curate these items of the MaRDI Portal. The export changes them on the portal as listed here; the
+        rest of each item stays as it is on the portal.
+        {% endblocktranslate %}
+    </p>
+    {% for item in gate.curation %}
+    <div class="card mb-3 mardmo-curated-item">
+        <div class="card-header">
+            <strong>{{ item.label }}</strong>
+            (<a href="{{ mardiURI }}{{ item.qid }}" target="_blank" rel="noopener">{{ item.qid }}</a>)
+            <span class="text-body-secondary">&middot; {% translate item.section %}{% if item.tab %}, {{ item.tab }}{% endif %}</span>
+        </div>
+        <ul class="list-group list-group-flush">
+        {% for change in item.changes %}
+            <li class="list-group-item mardmo-change" data-kind="{{ change.kind }}">
+            {% if change.kind == 'label' or change.kind == 'description' %}
+                <span class="badge text-bg-primary">{% if change.kind == 'label' %}{% translate "Label" %}{% else %}{% translate "Description" %}{% endif %}</span>
+                {% if change.old %}<del>{{ change.old }}</del> &rarr; {% endif %}{% if change.new %}<ins>{{ change.new }}</ins>{% else %}{% translate "(removed)" %}{% endif %}
+            {% elif change.kind == 'removed' %}
+                <span class="badge text-bg-danger">{% translate "removed" %}</span> <del>{{ change.old }}</del>
+            {% elif change.kind == 'added' %}
+                <span class="badge text-bg-success">{% translate "added" %}</span> {{ change.new }}
+            {% else %}
+                <span class="badge text-bg-secondary">{% translate "Alias" %}</span>
+                {% if change.old %}<del>{{ change.old }}</del>{% else %}<ins>{{ change.new }}</ins>{% endif %}
+            {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+</section>
+{% endif %}
