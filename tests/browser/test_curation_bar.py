@@ -101,6 +101,16 @@ def test_deleting_the_tab_says_that_the_portal_keeps_the_item(opened):
     screenshot(page.locator('.modal.show .modal-content'), 'curation-delete-notice')
 
 
+def test_the_notice_comes_also_when_nothing_else_changes_after_the_dialog_shows(opened):
+    '''RDMO shows its dialog a moment after inserting it ("show", a class only); with the page's other loading
+    done before, no other change follows that would draw the notice (as the CI showed).'''
+    documentation, page = opened
+    page.wait_for_function("!document.querySelector('.react-select__loading-indicator')", timeout=30000)
+    page.wait_for_timeout(500)
+    page.locator('.project-questionnaire-page .sticky-top .bi-trash').first.click()
+    expect(page.locator('.modal.show .mardmo-curation-notice')).to_be_visible(timeout=5000)
+
+
 def test_a_portal_tab_with_imported_answers_shows_both_lines(project, portal, interview_as, django_user_model):  # noqa: F811
     '''The review's line first, the portal line below it; neither script draws the other one away.'''
     from MaRDMO.project.provenance import Provenance, record  # noqa: PLC0415
