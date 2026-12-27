@@ -26,7 +26,7 @@ from ..core.config import get_items, get_properties, get_url
 from ..core.properties import get_mathmoddb, get_publication_mapping
 from ..export.items import unique_items
 from ..export.relations import map_entity, resolve_relations
-from ..export.payload import GeneratePayload
+from ..export.payload import GeneratePayload, tab_index
 
 from ..export.worker import CatalogExport
 from ..components.tex_check import annotate_formulas
@@ -147,6 +147,7 @@ class PrepareModel(CatalogExport):
 
         payload = GeneratePayload(
             dependency = dependency,
+            tabs = tab_index(data),
             user_items = items,
             url = url,
             wikibase = {

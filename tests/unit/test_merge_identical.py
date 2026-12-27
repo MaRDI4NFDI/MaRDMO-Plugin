@@ -65,3 +65,18 @@ def test_the_same_statement_on_an_existing_item_is_posted_once():
     assert sorted(key for key in dictionary if key.startswith('RELATION')) == ['RELATION0', 'RELATION1', 'RELATION3']
     assert dictionary['RELATION0']['payload']['statement']['qualifiers'] == [
         qualifier(ASSUMES, 'Item0000000003'), qualifier(ASSUMES, 'Item0000000004')]
+
+
+def test_a_statement_from_two_tabs_keeps_both_origins():
+    '''"A specializes C" on A's tab and "C specialized by A" on C's tab: one statement from both tabs (#241).'''
+    on_a = {'tab': ['model', 0], 'row': {'field': 'IntraClassElement', 'relation': 'IntraClassRelation', 'set': 1,
+                                          'item': 0}}
+    on_c = {'tab': ['model', 2], 'row': {'field': 'IntraClassElement', 'relation': 'IntraClassRelation', 'set': 0,
+                                          'item': 0}}
+    dictionary = {'Item0000000001': {'id': 'Q1'}, 'Item0000000002': {'id': 'Q2'},
+                  'RELATION0': {**relation('Item0000000002'), 'origin': [on_a]},
+                  'RELATION1': {**relation('Item0000000002'), 'origin': [on_c]},
+                  'RELATION2': {**relation('Item0000000002'), 'origin': [on_a]}}
+    merge_identical(dictionary, PROPERTIES)
+    assert [key for key in dictionary if key.startswith('RELATION')] == ['RELATION0']
+    assert dictionary['RELATION0']['origin'] == [on_a, on_c]

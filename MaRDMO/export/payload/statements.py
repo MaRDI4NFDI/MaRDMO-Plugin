@@ -86,7 +86,7 @@ class StatementsMixin:
             )
 
     def add_answer(self, verb, object_and_type,
-                   qualifier = None, subject = None):
+                   qualifier = None, subject = None, row = None):
         '''Add a single statement to the payload.
 
         For items that already exist on the portal (have a real QID), a
@@ -102,6 +102,8 @@ class StatementsMixin:
                              :meth:`add_qualifier`.
             subject:         ``"Item<n>"`` key of the subject item; defaults
                              to the current subject set by :meth:`get_item_key`.
+            row:             Where in the current tab's answers a relation
+                             comes from (:meth:`_origin`), or ``None``.
         '''
         if subject is None:
             subject = self.state.subject_item
@@ -122,7 +124,8 @@ class StatementsMixin:
             self._add_relation(
                 item=subject,
                 statement=statement,
-                qualifier=qualifier
+                qualifier=qualifier,
+                origin=self._origin(row)
             )
         else:
             self._add_to_item_statement(
@@ -178,7 +181,7 @@ class StatementsMixin:
         # Empty Qualifiers if none provided
         if qualifier is None:
             qualifier = []
-        for entry in self.state.subject.get(statement['relatant'], {}).values():
+        for index, entry in self.state.subject.get(statement['relatant'], {}).items():
             # Get Item Key
             entry_item = self.get_item_key(entry, 'object')
             if entry_item in self.state.dictionary:
@@ -195,7 +198,8 @@ class StatementsMixin:
                         'wikibase-item',
                     ],
                     qualifier = qualifier,
-                    subject = subject_item
+                    subject = subject_item,
+                    row = {'field': statement['relatant'], 'relation': None, 'set': None, 'item': index}
                 )
             elif alt_statement:
                 # Add to Payload
@@ -278,7 +282,9 @@ class StatementsMixin:
                         'wikibase-item',
                     ],
                     qualifier = qualifier,
-                    subject = subject_item
+                    subject = subject_item,
+                    row = {'field': statement['relatant'], 'relation': statement['relation'], 'set': key,
+                           'item': key2}
                 )
 
     def add_in_defining_formula(self):
@@ -346,13 +352,29 @@ class StatementsMixin:
             ]
         )
 
-    def _add_relation(self, item, statement, qualifier=None):
+    def _origin(self, row=None):
+        '''The origin of a statement of the current subject: ``[{tab, row}]``, or ``[]`` outside a tab (#241).
+
+        *tab* is ``[section, page]`` of the tab whose answers the statement
+        comes from; *row*, for a relation, where in them:
+        ``{field, relation, set, item}`` (the relatant's key in the answers,
+        the key of the relation type or ``None``, the set and the collection
+        index or ``None``).  Several tabs can give one statement
+        (:func:`~MaRDMO.export.payload.claims.merge_identical` joins them).
+        Never sent to the portal.
+        '''
+        if not self.state.tab:
+            return []
+        return [{'tab': list(self.state.tab), 'row': row}]
+
+    def _add_relation(self, item, statement, qualifier=None, origin=None):
         '''Create a ``RELATION<n>`` entry for a statement on an existing item.
 
         Args:
             item:       Wikibase QID or ``"Item<n>"`` key of the target item.
             statement:  Dict with ``property_id``, ``datatype``, and ``value``.
             qualifier:  Optional qualifier list (default ``[]``).
+            origin:     :meth:`_origin` of the statement (default ``[]``).
         '''
         if qualifier is None:
             qualifier = []
@@ -365,7 +387,8 @@ class StatementsMixin:
                 strip_text(statement['value'], statement['datatype']),
                 statement['datatype'],
                 qualifier
-            )
+            ),
+            'origin': origin or []
         }
         self.state.counter += 1
 

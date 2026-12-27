@@ -50,6 +50,19 @@ def change(answer, **fields):
     type(answer).objects.filter(pk=answer.pk).update(**fields)
 
 
+def test_each_statement_on_a_portal_item_names_the_tab_it_comes_from(si_model):
+    '''The origin of a statement (#241, PR 4): the tab and, for a relation, the row of its answers.'''
+    documentation, qid = si_model
+    payload = run(documentation).payload
+    relations = {key: entry for key, entry in payload.items() if key.startswith('RELATION')}
+    assert relations and all(entry['origin'] for entry in relations.values())
+    discretized = get_properties()['discretized by']
+    [entry] = [entry for entry in relations.values() if entry['payload']['statement']['property']['id'] == discretized
+               and payload[entry['url'].split('/')[-2]].get('id') == qid]
+    assert entry['origin'] == [{'tab': ['model', 0], 'row': {'field': 'IntraClassElement',
+                                                            'relation': 'IntraClassRelation', 'set': 0, 'item': 0}}]
+
+
 def test_nothing_changed_nothing_to_edit(si_model):
     documentation, qid = si_model
     gate = run(documentation)

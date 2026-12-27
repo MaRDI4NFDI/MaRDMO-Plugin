@@ -165,9 +165,13 @@ def merge_identical(dictionary, properties):
         if same not in index:
             index[same] = key
             continue
-        first = dictionary[index[same]]['payload']['statement']
+        kept = dictionary[index[same]]
+        first = kept['payload']['statement']
         if statement.get('qualifiers'):
             first['qualifiers'] = joined(first.get('qualifiers', []), statement['qualifiers'])
+        # The statement comes from the tabs of both (#241)
+        kept['origin'] = (kept.get('origin') or []) + [
+            origin for origin in entry.get('origin') or [] if origin not in (kept.get('origin') or [])]
         del dictionary[key]
 
 

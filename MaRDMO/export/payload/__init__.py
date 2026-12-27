@@ -40,7 +40,23 @@ from .errors import DocumentationProblem, PortalUnavailable
 from .statements import StatementsMixin
 from .verify import VerifyMixin
 
-__all__ = ['DocumentationProblem', 'GeneratePayload', 'PayloadState', 'PortalUnavailable']
+__all__ = ['DocumentationProblem', 'GeneratePayload', 'PayloadState', 'PortalUnavailable', 'tab_index']
+
+
+def tab_index(data):
+    '''``{id(answers of a page): (section, page)}`` of the answers dict *data* (``get_post_data``).
+
+    The payload records with each statement on an existing item the tab whose
+    answers it comes from (its ``origin``, #241): the curation of a tab owns
+    the statements of its answers, whichever item the portal stores them on.
+    '''
+    tabs = {}
+    for section, pages in data.items():
+        if isinstance(pages, dict):
+            for page, entry in pages.items():
+                if isinstance(entry, dict):
+                    tabs[id(entry)] = (section, page)
+    return tabs
 
 
 @dataclass
@@ -50,6 +66,8 @@ class PayloadState:
     dictionary: dict = field(default_factory=dict)
     subject: dict = field(default_factory=dict)
     subject_item: str | None = None
+    # (section, page) of the tab whose answers the current subject comes from, or None (#241)
+    tab: tuple | None = None
 
 
 class GeneratePayload(StatementsMixin, CreationMixin, VerifyMixin):
@@ -61,7 +79,8 @@ class GeneratePayload(StatementsMixin, CreationMixin, VerifyMixin):
         url: str,
         user_items: dict | None = None,
         wikibase: dict | None = None,
-        dependency: dict | None = None
+        dependency: dict | None = None,
+        tabs: dict | None = None
     ):
         '''Initialise the payload builder.
 
@@ -76,12 +95,15 @@ class GeneratePayload(StatementsMixin, CreationMixin, VerifyMixin):
                          optionally ``data_properties``.
             dependency:  Dependency graph ``{item_key: set_of_dependencies}``
                          that controls item-creation order during export.
+            tabs:        :func:`tab_index` of the answers: the origin of the
+                         statements on existing items (#241).
         '''
         # Input Attributes
         self.url: str = url
         self.user_items: dict = user_items
         self.wikibase: dict =  wikibase
         self.dependency: dict= dependency
+        self.tabs: dict = tabs or {}
         # Working Attributes
         self.state: PayloadState = PayloadState()
         # (name, description) → QID of an existing portal item, or None
@@ -180,6 +202,7 @@ class GeneratePayload(StatementsMixin, CreationMixin, VerifyMixin):
         if role == 'subject':
             self.state.subject = value
             self.state.subject_item = item_key
+            self.state.tab = self.tabs.get(id(value))
 
         return item_key
 
