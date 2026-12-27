@@ -100,4 +100,7 @@ versions means following the notes of each version in between.  From MaRDMO
 0.6 or earlier, this includes the new option set providers of
 [0.7.0](https://github.com/MaRDI4NFDI/MaRDMO-Plugin/releases/tag/v0.7.0): the
 settings import MaRDMO's providers as a whole instead of listing them one by
-one.
+one.  From 0.8.x to 0.9.0, `python manage.py mardmo_lock` marks what the
+existing projects loaded from the MaRDI Portal as locked (RDMO's
+`disabled`, [curating](concepts/curation.md#protection)); it can run again at
+any time.

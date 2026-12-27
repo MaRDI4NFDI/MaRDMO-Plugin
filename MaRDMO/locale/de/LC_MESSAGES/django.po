@@ -1263,6 +1263,10 @@ msgstr "Keine Symboltabelle definiert {symbols}: wenn sie für Quantitäten steh
 msgid "Inconsistent properties: {a} and {b} cannot both be selected."
 msgstr "Widersprüchliche Eigenschaften: {a} und {b} können nicht beide ausgewählt werden."
 
+#: MaRDMO/project/protection.py:37
+msgid "This answer was loaded from the MaRDI Portal and is protected. To change it, choose \"Curate this item on the MaRDI Portal\" above the questions of this tab."
+msgstr "Diese Antwort wurde aus dem MaRDI Portal geladen und ist geschützt. Um sie zu ändern, wählen Sie „Dieses Item im MaRDI Portal kuratieren“ über den Fragen dieses Tabs."
+
 #: MaRDMO/search/worker.py:127 MaRDMO/workflow/checks.py:45 MaRDMO/workflow/checks.py:51 MaRDMO/workflow/checks.py:58 MaRDMO/workflow/checks.py:63 MaRDMO/workflow/checks.py:66 MaRDMO/workflow/checks.py:78 MaRDMO/workflow/constants.py:21 MaRDMO/templates/MaRDMO/preview_workflow.html:3
 msgid "Interdisciplinary Workflow"
 msgstr "Interdisziplinärer Workflow"
@@ -1309,13 +1313,17 @@ msgid_plural "{count} authors"
 msgstr[0] "{count} Autor/in"
 msgstr[1] "{count} Autor/innen"
 
-#: MaRDMO/views.py:135
+#: MaRDMO/views.py:137
 msgid "Not ready"
 msgstr "Noch nicht fertig"
 
-#: MaRDMO/views.py:136
+#: MaRDMO/views.py:138
 msgid "Job not found."
 msgstr "Der Export wurde nicht gefunden."
+
+#: MaRDMO/views.py:291
+msgid "The answers of this item were changed."
+msgstr "Die Antworten dieses Items wurden geändert."
 
 #: MaRDMO/workflow/checks.py:17
 msgid "Procedure"
@@ -1533,7 +1541,7 @@ msgstr "Algorithmus, Hardware/Software oder Workflow-Entität fehlt"
 msgid "Back to the preview"
 msgstr "Zurück zur Vorschau"
 
-#: MaRDMO/templates/MaRDMO/export_error.html:12 MaRDMO/templates/MaRDMO/import_form.html:25 MaRDMO/templates/MaRDMO/import_summary.html:73 MaRDMO/templates/MaRDMO/preview.html:40
+#: MaRDMO/templates/MaRDMO/export_error.html:12 MaRDMO/templates/MaRDMO/import_form.html:25 MaRDMO/templates/MaRDMO/import_summary.html:71 MaRDMO/templates/MaRDMO/preview.html:40
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -1546,11 +1554,11 @@ msgstr "Upload unvollständig"
 msgid "Created %(items_created)s of %(items_planned)s new items and %(relations_created)s of %(relations_planned)s statements on existing items (listed below). The created items are linked in your project. Fix the problem and export again to add the rest."
 msgstr "%(items_created)s von %(items_planned)s neuen Items und %(relations_created)s von %(relations_planned)s Aussagen zu vorhandenen Items wurden angelegt (unten aufgeführt). Die angelegten Items sind in Ihrem Projekt verknüpft. Beheben Sie das Problem und exportieren Sie erneut, um den Rest zu ergänzen."
 
-#: MaRDMO/templates/MaRDMO/export_result.html:40 MaRDMO/templates/MaRDMO/import_summary.html:58
+#: MaRDMO/templates/MaRDMO/export_result.html:40 MaRDMO/templates/MaRDMO/import_summary.html:56
 msgid "List"
 msgstr "Liste"
 
-#: MaRDMO/templates/MaRDMO/export_result.html:43 MaRDMO/templates/MaRDMO/import_summary.html:59
+#: MaRDMO/templates/MaRDMO/export_result.html:43 MaRDMO/templates/MaRDMO/import_summary.html:57
 msgid "Graph"
 msgstr "Graph"
 
@@ -1609,7 +1617,7 @@ msgstr "Import abgeschlossen"
 msgid "The document was imported into the project \"%(title)s\". These items could not be filled in, because the MaRDI Portal or Wikidata did not answer:"
 msgstr "Das Dokument wurde in das Projekt „%(title)s“ importiert. Diese Einträge konnten nicht ausgefüllt werden, weil das MaRDI Portal oder Wikidata nicht antwortete:"
 
-#: MaRDMO/templates/MaRDMO/import_result.html:14 MaRDMO/templates/MaRDMO/import_summary.html:23
+#: MaRDMO/templates/MaRDMO/import_result.html:14 MaRDMO/templates/MaRDMO/import_summary.html:21
 msgid "Section"
 msgstr "Abschnitt"
 
@@ -1625,37 +1633,37 @@ msgstr "Ihre IDs sind im Projekt. Um sie auszufüllen, wählen Sie sie im Frageb
 msgid "Go to the project"
 msgstr "Zum Projekt"
 
-#: MaRDMO/templates/MaRDMO/import_summary.html:24
+#: MaRDMO/templates/MaRDMO/import_summary.html:22
 msgid "New"
 msgstr "Neu"
 
-#: MaRDMO/templates/MaRDMO/import_summary.html:25
+#: MaRDMO/templates/MaRDMO/import_summary.html:23
 msgid "MaRDI Portal"
 msgstr "MaRDI Portal"
 
-#: MaRDMO/templates/MaRDMO/import_summary.html:26
+#: MaRDMO/templates/MaRDMO/import_summary.html:24
 msgid "Wikidata"
 msgstr "Wikidata"
 
-#: MaRDMO/templates/MaRDMO/import_summary.html:42
+#: MaRDMO/templates/MaRDMO/import_summary.html:40
 #, python-format
 msgid "Total: %(counter)s item"
 msgid_plural "Total: %(counter)s items"
 msgstr[0] "Insgesamt: %(counter)s Item"
 msgstr[1] "Insgesamt: %(counter)s Items"
 
-#: MaRDMO/templates/MaRDMO/import_summary.html:51
+#: MaRDMO/templates/MaRDMO/import_summary.html:49
 #, python-format
 msgid "%(counter)s new publication gets its identifier; its citation is looked up."
 msgid_plural "%(counter)s new publications get their identifiers; their citations are looked up."
 msgstr[0] "%(counter)s neue Publikation erhält ihren Identifikator; ihre Zitation wird nachgeschlagen."
 msgstr[1] "%(counter)s neue Publikationen erhalten ihre Identifikatoren; ihre Zitationen werden nachgeschlagen."
 
-#: MaRDMO/templates/MaRDMO/import_summary.html:56
+#: MaRDMO/templates/MaRDMO/import_summary.html:54
 msgid "What the document holds"
 msgstr "Was das Dokument enthält"
 
-#: MaRDMO/templates/MaRDMO/import_summary.html:72
+#: MaRDMO/templates/MaRDMO/import_summary.html:70
 msgid "Import"
 msgstr "Importieren"
 

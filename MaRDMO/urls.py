@@ -11,11 +11,22 @@ relative to the prefix under which the instance includes ``MaRDMO.urls`` in its
 - ``import/<job_id>/``          — ``show_import_result``: the items an import could not fill in (#360)
 - ``review/<project_id>/``      — ``show_review``: the pages whose imported answers need checking (#361)
 - ``review/<project_id>/<section>/<page>/confirm/``, ``…/undo/`` — ``confirm_page``: confirm a page, or take it back
+- ``curation/<project_id>/``    — ``show_curation``: the pages of the project's MaRDI Portal items (#241)
+- ``curation/<project_id>/<section>/<page>/on/``, ``…/off/`` — ``switch_curation``: curate a portal item, or stop
 '''
 
 from django.urls import path
 from .documents import show_import_result
-from .views import check_tex, confirm_page, get_progress, show_progress, show_review, show_success
+from .views import (
+    check_tex,
+    confirm_page,
+    get_progress,
+    show_curation,
+    show_progress,
+    show_review,
+    show_success,
+    switch_curation,
+)
 
 urlpatterns = [
     path("progress/<str:job_id>/", show_progress, name="show_progress"),
@@ -27,4 +38,9 @@ urlpatterns = [
     path("review/<int:project_id>/<slug:section>/<int:page>/confirm/", confirm_page, name="mardmo_confirm_page"),
     path("review/<int:project_id>/<slug:section>/<int:page>/undo/", confirm_page, {"undo": True},
          name="mardmo_unconfirm_page"),
+    path("curation/<int:project_id>/", show_curation, name="mardmo_curation"),
+    path("curation/<int:project_id>/<slug:section>/<int:page>/on/", switch_curation, {"on": True},
+         name="mardmo_curate"),
+    path("curation/<int:project_id>/<slug:section>/<int:page>/off/", switch_curation, {"on": False},
+         name="mardmo_stop_curating"),
 ]

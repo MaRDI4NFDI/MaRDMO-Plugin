@@ -53,6 +53,8 @@ from .export.store import (
 from .components.tex_check import check_formula
 from .exchange.review import page_review, review
 from .project.provenance import confirm, unconfirm
+from .project.baseline import baseline_of, loaded_pages, locked_places
+from .project.protection import changes, curate, restore
 
 
 @login_required
@@ -240,3 +242,55 @@ def confirm_page(request, project_id, section, page, undo=False):
     else:
         confirm(project, section, page, request.user.get_username(), timezone.now().isoformat(timespec='seconds'))
     return JsonResponse(page_review(project, section, page))
+
+
+def _portal_page(project, section, page, baseline):
+    '''The state of the page of a portal item, as the questionnaire's script reads it (#241).'''
+    return {'section': section, 'page': page, 'qid': baseline.qid, 'curate': baseline.curate,
+            'locked': len(locked_places(baseline, section)), 'changes': len(changes(project, section, page))}
+
+
+@login_required
+@require_GET
+def show_curation(request, project_id):
+    '''The pages of the project's MaRDI Portal items, and whether each one is curated (#241).
+
+    For those who may see the project's answers; the questionnaire's script
+    draws the portal line of the tab bar with it.
+
+    Returns:
+        JSON ``{"pages": [{"section", "page", "qid", "curate", "locked", "changes"}]}``:
+        how many answers are locked, and how many of the loaded ones were changed.
+    '''
+    project = _project(request, project_id, 'projects.view_value_object')
+    pages = [_portal_page(project, section, page, baseline)
+             for (section, page), baseline in sorted(loaded_pages(project).items())]
+    return JsonResponse({'pages': pages})
+
+
+@login_required
+@require_POST
+def switch_curation(request, project_id, section, page, on):
+    '''Switch "Curate this item on the MaRDI Portal" on or off for a page (#241).
+
+    For those who may change the project's answers, with Django's CSRF
+    token.  Switching off after changes needs ``restore`` (form field): the
+    loaded answers get what the portal said again; without it the answer is
+    409 with the changed places (the user may keep curating instead).
+
+    Returns:
+        JSON: the page as :func:`show_curation` lists it; 404 for a page
+        without portal item; 409 with ``changes`` (see above).
+    '''
+    project = _project(request, project_id, 'projects.change_value_object')
+    if baseline_of(project, section, page) is None:
+        raise Http404()
+    if not on:
+        changed = changes(project, section, page)
+        if changed and not request.POST.get('restore'):
+            return JsonResponse({'error': _('The answers of this item were changed.'),
+                                 'changes': [list(place) for place in changed]}, status=409)
+        if changed:
+            restore(project, section, page)
+    baseline = curate(project, section, page, on)
+    return JsonResponse(_portal_page(project, section, page, baseline))

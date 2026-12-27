@@ -31,6 +31,12 @@ Before an answer is saved, from anywhere, the pre-save router gives the item
 it holds a real ID (:func:`~MaRDMO.project.identity.assign_id`): "not found" (the option
 "new item") becomes ``user:<uuid>``.
 
+What MaRDMO loaded from the MaRDI Portal is protected until curating is
+switched on (#241, :mod:`~MaRDMO.project.protection`): through the
+questionnaire's value API, the pre-save router refuses changing a locked
+answer and keeps RDMO's ``disabled`` as MaRDMO set it, the pre-delete router
+refuses deleting one.
+
 All maps are assembled once at startup.
 
 Provides:
@@ -41,6 +47,7 @@ Provides:
 - ``mardmo_router_post_save``   — receiver wired to ``value_created`` and ``value_updated``
 - ``mardmo_router_post_delete`` — receiver wired to Django's ``post_delete`` on ``Value``
 - ``mardmo_router_pre_save``    — receiver wired to Django's ``pre_save`` on ``Value``
+- ``mardmo_router_pre_delete``  — receiver wired to Django's ``pre_delete`` on ``Value``
 '''
 
 import io
@@ -50,15 +57,16 @@ from contextvars import ContextVar
 from django.conf import settings
 from django.core.signals import request_finished, request_started
 from django.db import DatabaseError, transaction
-from django.db.models.signals import post_delete, pre_save
+from django.db.models.signals import post_delete, pre_delete, pre_save
 from django.dispatch import receiver
 from django.urls import Resolver404, resolve
 from rdmo.projects.models import Project, Value
 from rdmo.projects.signals import value_created, value_updated
 from .core.catalogs import catalog_of
-from .project.baseline import recording
+from .project.baseline import recording, relock
 from .project.records import copied_tab, copy_records, forget_page
 from .project import provenance  # noqa: F401 (its records follow the pages, records.forget_page)
+from .project.protection import keep_flag, refuse_change, refuse_deletion
 from .core.tabs import tab_name
 from .project.writes import batched_writes, is_internal_write
 from .project.identity import (
@@ -178,12 +186,15 @@ def _forget_request_path(sender, **kwargs):  # pylint: disable=unused-argument
             if copied:
                 source_project, section, source_page, original, page = copied
                 copy_records(project.pk, section, page, source_project, source_page, original)
+            # RDMO copied the flag "disabled" too: it stays only where the copy got a baseline (#241)
+            relock(project.pk)
     elif _is_parent_import(match):
         # Answers copied from the parent project are copies as well (#409): a tab whose own item is
         # in the project already gets an ID of its own; the links go with the first tab
         project = _documenting_project(match.kwargs.get('pk'))
         if project is not None:
             give_copies_their_ids(project.pk)
+            relock(project.pk)
 
 
 def _documenting_project(project_id):
@@ -412,10 +423,32 @@ def mardmo_router_pre_save(sender, instance=None, **kwargs):  # pylint: disable=
     # MaRDMO's own writes are not validated (see below)
     if is_internal_write():
         return
+    if not _is_interview_save() or _is_snapshot_rollback(instance):
+        # Validators check input from the interview; everything else (imports,
+        # snapshot rollbacks) is checked by preview, checks and export
+        return
+
+    # What MaRDMO loaded from the MaRDI Portal is protected until curating is switched on;
+    # RDMO's flag "disabled" is MaRDMO's to set in its catalogs (#241)
+    stored = Value.objects.filter(pk=instance.pk).select_related('attribute').first() if instance.pk else None
+    keep_flag(instance, stored)
+    refuse_change(instance, stored)
 
     validator = PRESAVE_VALIDATOR_MAP.get(catalog_name, {}).get(attr_uri)
-    # Validators check input from the interview; everything else (imports,
-    # MaRDMO's own writes, snapshot rollbacks) is checked by preview, checks
-    # and export
-    if validator and _is_interview_save() and not _is_snapshot_rollback(instance):
+    if validator:
         validator(instance)
+
+
+@receiver(pre_delete, sender=Value)
+def mardmo_router_pre_delete(sender, instance=None, **kwargs):  # pylint: disable=unused-argument
+    """Pre-delete router: refuse deleting an answer MaRDMO loaded from the MaRDI Portal while it is protected (#241).
+
+    Only the questionnaire's deletion of one answer (RDMO's value API, also
+    "Remove block", which deletes a row answer by answer); deleting a tab
+    (RDMO's ``delete_set``), a project, MaRDMO's own deletions, imports and
+    snapshots pass.
+    """
+    if not instance or instance.snapshot_id or not _is_interview_save() or is_internal_write():
+        return
+    if _catalog_name(instance):
+        refuse_deletion(instance)

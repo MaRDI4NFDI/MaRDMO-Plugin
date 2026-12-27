@@ -14,7 +14,9 @@ changed is changed on the portal; the export's checks already read them
 - Selecting an item again replaces its page's baseline.
 - MaRDMO's own later writes to such a page keep the baseline current, so
   they do not look like the user's changes
-  (:func:`~MaRDMO.project.records.follow_internal_write`).
+  (:func:`~MaRDMO.project.records.follow_internal_write`); only in the places
+  the baseline has: what MaRDMO writes into a row the user added stays the
+  user's.
 - A page switched to another item, or deleted, loses its baseline
   (:func:`~MaRDMO.project.records.forget_page`); :func:`baseline_of` checks
   that the page still has the item.
@@ -25,6 +27,10 @@ changed is changed on the portal; the export's checks already read them
   (:func:`~MaRDMO.project.records.copy_records`, #361).
 - Only items of the MaRDI Portal: a Wikidata item becomes a new item at the
   export.
+- The baseline locks what it holds while curating is off (#241): whenever a
+  page's baseline is saved, followed or forgotten, RDMO's ``disabled`` is set
+  on exactly its locked answers (:func:`lock`, :func:`locked_places`);
+  :mod:`MaRDMO.project.protection` guards them.
 
 **Storage.**  MaRDMO has no tables of its own (#350: they tied MaRDMO to
 RDMO's project table, which broke deleting projects in a multisite
@@ -47,13 +53,15 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 
+from django.db.models import Q
 from rdmo.projects.models import Value
 
 from ..core.constants import BASE_URI
 from .records import DOMAIN, PageRecords, page_answers, page_of, section_of
 
-__all__ = ['ATTRIBUTE', 'Baseline', 'DOMAIN', 'LoadedRows', 'baseline_of', 'filled_page', 'loaded_rows',
-           'page_answers', 'page_of', 'record', 'recording', 'section_of']
+__all__ = ['ATTRIBUTE', 'Baseline', 'DOMAIN', 'LoadedRows', 'baseline_of', 'filled_page', 'is_own', 'lock',
+           'locked_places', 'loaded_pages', 'loaded_places', 'loaded_rows', 'page_answers', 'page_of', 'record',
+           'recording', 'relock', 'section_of']
 
 # The pages filled while the router's handler runs: {(project ID, section, page): QID}
 _FILLED = ContextVar('mardmo_baseline_filled', default=None)
@@ -240,12 +248,21 @@ def _loaded_rows(project, section, page):
 class _BaselineRecords(PageRecords):
     '''The baselines of the pages: what a page loses, and how MaRDMO's own writes keep them current.'''
 
+    def save(self, project_id, section, page, text, entry=None):
+        saved = super().save(project_id, section, page, text, entry)
+        if saved:
+            lock(project_id, section, page)
+        return saved
+
     def forget(self, entry, value, deleted):
         # A page that still holds the item keeps its baseline
         identifier = value.external_id or ''
         baseline = Baseline.loads(entry.text)
-        return deleted or not (identifier.startswith('mardi:') and baseline
+        gone = deleted or not (identifier.startswith('mardi:') and baseline
                                and baseline.qid == identifier.split(':', 1)[1])
+        if gone:
+            unlock(value.project_id, section_of(value.attribute.uri), value.set_index)
+        return gone
 
     def follow(self, entry, value):
         if _FILLED.get() is not None:
@@ -255,10 +272,14 @@ class _BaselineRecords(PageRecords):
         if baseline is None:
             return
         answer = _copy(value)
+        if _place(answer) not in {_place(kept) for kept in baseline.answers}:
+            # A place the baseline does not have: the user's (e.g. a row the user added)
+            return
         baseline.answers = sorted([kept for kept in baseline.answers if _place(kept) != _place(answer)] + [answer],
                                   key=_place)
         entry.text = baseline.dumps()
         entry.save()
+        lock(value.project_id, section_of(value.attribute.uri), page_of(value))
 
     def copied(self, text, original, page, item):
         # A copy of a portal item keeps its ID: the same item, its answers on the copy's page, not curated
@@ -277,6 +298,91 @@ def _on_page(answer, page):
     else:
         set_index = page
     return (attribute, set_prefix, set_index, *rest)
+
+
+def is_own(uri, set_prefix, section):
+    """Whether the answer at *uri* and *set_prefix* is the page's own tab or ID answer (never locked)."""
+    return not set_prefix and uri in (f'{DOMAIN}{section}', f'{DOMAIN}{section}/id')
+
+
+def locked_places(baseline, section):
+    """``{(attribute, set_prefix, set_index, collection_index)}`` locked by *baseline* of a page of *section*.
+
+    None while curating, or without baseline.  The page's own tab and ID
+    answers stay free: choosing another item for the page changes no statement.
+    """
+    if baseline is None or baseline.curate:
+        return set()
+    return {_place(answer) for answer in baseline.answers if not is_own(answer[0], answer[1], section)}
+
+
+def _page_filter(section, page):
+    """The answers of the page *page* of *section*, as a filter (as :func:`page_answers` selects them)."""
+    tab = f'{DOMAIN}{section}'
+    return ((Q(attribute__uri=tab) | Q(attribute__uri__startswith=f'{tab}/'))
+            & (Q(set_prefix='', set_index=page) | Q(set_prefix=str(page)) | Q(set_prefix__startswith=f'{page}|')))
+
+
+def lock(project, section, page):
+    """Set RDMO's ``disabled`` on the locked answers of the page, and clear it on its other answers.
+
+    ``update()``: the answers keep their ``updated`` time (an open
+    questionnaire can still save the free ones) and no signal is sent.
+    """
+    project_id = getattr(project, 'pk', project)
+    places = locked_places(_baseline_of(project_id, section, page), section)
+    answers = page_answers(project_id, section, page).values_list(
+        'pk', 'attribute__uri', 'set_prefix', 'set_index', 'collection_index', 'disabled')
+    locked, free = [], []
+    for pk, *place, disabled in answers:
+        if (tuple(place) in places) != disabled:
+            (locked if not disabled else free).append(pk)
+    if locked:
+        Value.objects.filter(pk__in=locked).update(disabled=True)
+    if free:
+        Value.objects.filter(pk__in=free).update(disabled=False)
+
+
+def unlock(project, section, page):
+    """Clear RDMO's ``disabled`` on all answers of the page (it loses its baseline)."""
+    Value.objects.filter(project=project, snapshot=None, disabled=True).filter(_page_filter(section, page)).update(
+        disabled=False)
+
+
+def relock(project):
+    """Set RDMO's ``disabled`` anew on every page of the project that has disabled answers or a baseline.
+
+    RDMO copies the flag with the answers it copies (a tab, the import from
+    the parent project): a copy that got no baseline (an own ID, or a copy
+    MaRDMO could not read) must not stay greyed out.
+    """
+    project_id = getattr(project, 'pk', project)
+    pages = set(loaded_pages(project_id))
+    for uri, set_prefix, set_index in Value.objects.filter(
+            project_id=project_id, snapshot=None, disabled=True).values_list('attribute__uri', 'set_prefix',
+                                                                             'set_index').distinct():
+        section = section_of(uri)
+        if section:
+            pages.add((section, int(set_prefix.split('|', 1)[0]) if set_prefix else set_index))
+    for section, page in pages:
+        lock(project_id, section, page)
+
+
+def loaded_pages(project):
+    """``{(section, page): Baseline}`` of the project's pages that have a baseline and still hold its item."""
+    pages = {}
+    for external_id in STORE.entries(getattr(project, 'pk', project)).values_list('external_id', flat=True):
+        _, section, page = (external_id or '::').split(':', 2)
+        baseline = baseline_of(project, section, int(page)) if page.isdigit() else None
+        if baseline is not None:
+            pages[(section, int(page))] = baseline
+    return pages
+
+
+def loaded_places(project):
+    """The places of all answers the project's pages loaded from the MaRDI Portal (curated or not)."""
+    return {_place(answer) for (section, _), baseline in loaded_pages(project).items()
+            for answer in baseline.answers if not is_own(answer[0], answer[1], section)}
 
 
 STORE = _BaselineRecords(ATTRIBUTE, 'baseline', 'what it loads from the MaRDI Portal')

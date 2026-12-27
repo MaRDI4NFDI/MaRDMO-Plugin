@@ -169,3 +169,31 @@ def test_a_copy_of_an_own_item_gets_no_baseline(project, owner, client):
          answer('quantity/name', 'rate', set_prefix='0'))
     copy_tab(client, documentation, tab(documentation, 'quantity', 0), 'quantity', 1)
     assert baselines.STORE.entry(documentation.pk, 'quantity', 1) is None
+
+
+# The flag "disabled" (#241): RDMO copies it with the answers
+
+def disabled(documentation, page):
+    return {value.attribute.uri.rsplit('/', 1)[1] for value in documentation.values.filter(
+        snapshot=None, disabled=True, set_prefix=str(page), attribute__uri__startswith=f'{BASE_URI}domain/quantity/')}
+
+
+def test_a_copied_tab_of_a_portal_item_is_locked_as_its_baseline_says(portal_page, owner, client):
+    owner(portal_page)
+    copy_tab(client, portal_page, tab(portal_page, 'quantity', 0), 'quantity', 1)
+    # The original is curated (unlocked), the copy is not curated (locked)
+    assert disabled(portal_page, 0) == set() and disabled(portal_page, 1) == {'name', 'description'}
+
+
+def test_a_copy_that_gets_no_baseline_is_not_greyed_out(portal_page, owner, client, monkeypatch):
+    '''A copy MaRDMO cannot read (e.g. under ASGI) gets no baseline; the flag RDMO copied goes.'''
+    owner(portal_page)
+    entry = baselines.STORE.entry(portal_page.pk, 'quantity', 0)
+    locked = Baseline.loads(entry.text)
+    locked.curate = False
+    baselines.STORE.save(portal_page.pk, 'quantity', 0, locked.dumps(), entry)
+    assert disabled(portal_page, 0) == {'name', 'description'}
+    monkeypatch.setattr('MaRDMO.router._copied_tab', lambda project_id, data: None)
+    copy_tab(client, portal_page, tab(portal_page, 'quantity', 0), 'quantity', 1)
+    assert baselines.STORE.entry(portal_page.pk, 'quantity', 1) is None
+    assert disabled(portal_page, 1) == set() and disabled(portal_page, 0) == {'name', 'description'}
