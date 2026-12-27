@@ -24,6 +24,13 @@ answer, or selects the item again).  Formulas, symbols and quantities are
 not curated yet (#241, PR 5).  Statements that would be removed from an item
 whose page is not curated stay (a hint says so).  Items are never deleted.
 
+Not only curated tabs: a statement of a tab loaded from the portal that the
+portal no longer has, while the tab still gives it as loaded, was removed on
+the portal since loading (by someone else, perhaps in another project).  The
+export does not post it again; a hint says so (:func:`removed_since_loading`).
+The export as loaded is built for this only when such a statement is posted
+(:func:`missing_loaded`).
+
 The edits are entries ``EDIT<n>`` of the payload, posted after the
 statements and aliases (:class:`~MaRDMO.export.upload.Upload`); the payload's
 ``CURATED`` lists the curated pages, which get a new baseline and are locked
@@ -71,14 +78,18 @@ class Plan:
                   ``tab``, ``section`` and ``changes`` (``kind``: label,
                   description, alias, removed, added; ``old``, ``new``).
         problems: Conflicts and what cannot be curated yet; they stop the export.
-        hints:    Statements removed from items whose page is not curated: they stay.
+        hints:    Statements removed from items whose page is not curated: they stay; statements of
+                  tabs loaded from the portal that were removed there since: ignored.
         pages:    ``[section, page, qid]`` of the curated pages.
+        ignored:  Keys of the ``RELATION`` entries the export leaves out: loaded from the portal and
+                  removed there since loading (:func:`removed_since_loading`).
     '''
     edits: dict = field(default_factory=dict)
     items: list = field(default_factory=list)
     problems: list = field(default_factory=list)
     hints: list = field(default_factory=list)
     pages: list = field(default_factory=list)
+    ignored: list = field(default_factory=list)
 
 
 # The statements of an export
@@ -109,21 +120,71 @@ class Statement:
         return json.loads(self.value) if isinstance(self.value, str) and self.value[:1] in '{[' else self.value
 
 
+def statement_of(payload, entry):
+    '''The :class:`Statement` of the ``RELATION`` *entry* of *payload*.'''
+    subject = _resolve(payload, entry['url'].split('/')[-2])
+    statement = entry['payload']['statement']
+    qualifiers = frozenset(
+        (qualifier['property']['id'], qualifier['property']['data_type'],
+         _hashable(_resolve(payload, qualifier['value']['content'])))
+        for qualifier in statement.get('qualifiers', []))
+    return Statement(subject, statement['property']['id'], statement['property']['data_type'],
+                     _hashable(_resolve(payload, statement['value']['content'])), qualifiers)
+
+
 def statements(payload):
     '''``{subject QID: {Statement}}`` of the statements of *payload* on existing items (its ``RELATION`` entries).'''
     found = {}
     for key, entry in payload.items():
-        if not key.startswith('RELATION'):
+        if key.startswith('RELATION'):
+            statement = statement_of(payload, entry)
+            found.setdefault(statement.subject, set()).add(statement)
+    return found
+
+
+def origins(payload):
+    '''``{Statement: [origin]}``: the tabs and rows the statements of *payload* on existing items come from.'''
+    found = {}
+    for key, entry in payload.items():
+        if key.startswith('RELATION'):
+            known = found.setdefault(statement_of(payload, entry), [])
+            known.extend(origin for origin in entry.get('origin') or [] if origin not in known)
+    return found
+
+
+# Statements removed on the portal since loading
+
+def _from_loaded_tabs(entry, pages):
+    '''Whether every origin of the ``RELATION`` *entry* is a tab loaded from the portal (*pages*).'''
+    return bool(entry.get('origin')) and all(tuple(origin['tab']) in pages for origin in entry['origin'])
+
+
+def missing_loaded(payload, pages):
+    '''Whether *payload* posts a statement of tabs loaded from the portal that the portal does not have.
+
+    Only then the export as loaded is needed for :func:`removed_since_loading`.
+    '''
+    return any(key.startswith('RELATION') and entry.get('exists') == 'false' and _from_loaded_tabs(entry, pages)
+               for key, entry in payload.items())
+
+
+def removed_since_loading(payload, loaded_payload, pages):
+    '''``[(key, Statement, origin)]``: the ``RELATION`` entries of *payload* that were loaded and are gone.
+
+    A statement the portal does not have (``exists`` ``'false'``), whose every
+    origin is a row of a tab loaded from the portal (*pages*) that gave it
+    already as loaded (*loaded_payload*), was removed on the portal since
+    loading, by someone else: the export does not post it again.  A statement
+    of a row the user added is posted.
+    '''
+    known = origins(loaded_payload)
+    found = []
+    for key, entry in payload.items():
+        if not (key.startswith('RELATION') and entry.get('exists') == 'false' and _from_loaded_tabs(entry, pages)):
             continue
-        subject = _resolve(payload, entry['url'].split('/')[-2])
-        statement = entry['payload']['statement']
-        qualifiers = frozenset(
-            (qualifier['property']['id'], qualifier['property']['data_type'],
-             _hashable(_resolve(payload, qualifier['value']['content'])))
-            for qualifier in statement.get('qualifiers', []))
-        found.setdefault(subject, set()).add(Statement(
-            subject, statement['property']['id'], statement['property']['data_type'],
-            _hashable(_resolve(payload, statement['value']['content'])), qualifiers))
+        statement = statement_of(payload, entry)
+        if all(origin in known.get(statement, []) for origin in entry['origin']):
+            found.append((key, statement, entry['origin'][0]))
     return found
 
 
@@ -210,7 +271,8 @@ def _matches(claim, statement):
 
 # The plan
 
-def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url, deadline=None, names=None):
+def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url, deadline=None, names=None,
+         loaded_tabs=None):
     '''What curating the pages *pages* changes on the portal: a :class:`Plan`.
 
     Args:
@@ -224,20 +286,35 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
         api_url:        The portal's action API (the items now).
         deadline:       :func:`time.monotonic` value after which no retry starts.
         names:          ``{section: title}`` as the preview names the sections.
+        loaded_tabs:    ``{(section, page): Baseline}`` of all tabs loaded from the portal (default: *pages*);
+                        the statements of their rows that were removed on the portal since loading are
+                        ignored (:func:`removed_since_loading`).
     '''
     result = Plan()
-    if not pages:
-        return result
     names = names or {}
     tabs = _tabs(project)
     properties = get_properties()
     pid_names = {pid: name for name, pid in properties.items()}
+    labels = _item_labels(loaded_payload, payload)
+
+    for key, statement, origin in removed_since_loading(payload, loaded_payload, loaded_tabs or pages):
+        result.ignored.append(key)
+        section, page = origin['tab']
+        tab, label = tabs.get((section, page), ('', ''))
+        item = labels.get(statement.subject)
+        result.hints.append(Problem(names.get(section, section), PageRef(
+            section, page, label or statement.subject, tab or str(page + 1), f'mardi:{statement.subject}'), _(
+            '"{statement}" of item {item} was removed from the MaRDI Portal since loading; ignored in the '
+            'export.').format(statement=_shown(statement, pid_names, labels),
+                              item=f'{item} ({statement.subject})' if item else statement.subject), hint=True))
+    if not pages:
+        return result
+
     unsupported = {properties.get(name) for name in UNSUPPORTED_PROPERTIES} - {None}
     before, now = statements(loaded_payload), statements(payload)
     aliases_before, aliases_now = aliases(loaded_payload), aliases(payload)
     curated = {baseline.qid for baseline in pages.values()}
     portal = _portal(curated, api_url, deadline or check_deadline())
-    labels = _item_labels(loaded_payload, payload)
 
     for (section, page), baseline in sorted(pages.items()):
         qid = baseline.qid
@@ -398,4 +475,5 @@ def finish(project, payload):
             record(project.pk, section, page, qid)
 
 
-__all__ = ['CURATED', 'EDIT', 'Plan', 'Statement', 'aliases', 'finish', 'plan', 'statements']
+__all__ = ['CURATED', 'EDIT', 'Plan', 'Statement', 'aliases', 'finish', 'missing_loaded', 'origins', 'plan',
+           'removed_since_loading', 'statement_of', 'statements']

@@ -8,6 +8,7 @@ offers the export only when nothing is left; the export runs it once more,
 since the documentation or the portal may have changed in between.
 '''
 import copy
+import logging
 from contextlib import nullcontext
 from dataclasses import dataclass, field
 
@@ -18,8 +19,11 @@ from .duplicates import PREVIEW_DEADLINE, PREVIEW_RETRY_WAITS
 from ..core.config import get_url
 from .ordering import cycle_groups, is_cyclic
 from .payload import DocumentationProblem, PortalUnavailable
+from .payload.claims import sharing
 from .problems import Problem
 from ..sources.http import check_limits
+
+_logger = logging.getLogger(__name__)
 
 # The section of the problems the export's own checks find (they have no page)
 EXPORT_SECTION = N_('Export')
@@ -112,8 +116,10 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
                        ``export`` does not use ``exchange``); with any, the
                        export's checks are not run.
         curated:       ``{(section, page): Baseline}`` of the pages whose item the user curates (#241).
-        loaded:        The answers with those pages as MaRDMO loaded them (read by the caller,
-                       :func:`MaRDMO.project.baseline.as_loaded`).
+        loaded:        The documentation as MaRDMO loaded it, or ``None`` without tabs of portal items
+                       (:class:`MaRDMO.main.LoadedDocumentation`): ``pages``, every tab loaded from the
+                       portal, and ``answers``, the answers with these tabs as loaded (read only when
+                       needed, :func:`_curate`).
 
     Returns:
         :class:`Gate`.
@@ -135,11 +141,12 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
         return gate
 
     limits = check_limits(PREVIEW_RETRY_WAITS, PREVIEW_DEADLINE) if preview else nullcontext()
+    found = None
     try:
-        with limits:
+        with limits, sharing():
             payload, dependency = prepare_class().export(copy.deepcopy(answers), get_url('mardi', 'uri'))
-            if curated:
-                found = _curate(project, payload, answers, prepare_class, checks_class, curated, loaded)
+            if loaded is not None:
+                found = _curate(project, payload, answers, prepare_class, checks_class, curated or {}, loaded)
     except DocumentationProblem as problem:
         gate.problems = [Problem(EXPORT_SECTION, None, str(message)) for message in problem.args]
         return gate
@@ -159,20 +166,38 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
             'The new items could not be put in an order of creation ({items}); nothing was exported, '
             'please report this to the MaRDMO developers').format(items='; '.join(items) or '?'))]
         return gate
-    if curated:
+    if found is not None:
         gate.hints += found.hints
         if found.problems:
             gate.problems = found.problems
             return gate
+        for key in found.ignored:
+            payload.pop(key, None)
         payload.update(found.edits)
-        payload[curation.CURATED] = found.pages
+        if found.pages:
+            payload[curation.CURATED] = found.pages
         gate.curation = found.items
     gate.payload, gate.dependency = payload, dependency
     return gate
 
 
 def _curate(project, payload, answers, prepare_class, checks_class, curated, loaded):
-    '''What curating the pages *curated* changes on the portal (:func:`MaRDMO.export.curation.plan`).'''
-    loaded_payload, __ = prepare_class().export(copy.deepcopy(loaded), get_url('mardi', 'uri'))
-    return curation.plan(project, curated, loaded_payload, payload, loaded, answers, get_url('mardi', 'uri'),
-                         get_url('mardi', 'api'), names=getattr(checks_class, 'section_map', None))
+    '''What curating the pages *curated* changes on the portal (:func:`MaRDMO.export.curation.plan`).
+
+    The export as loaded is built only when it is needed: a tab is curated,
+    or the export posts a statement of a tab loaded from the portal that the
+    portal does not have (removed since loading?).  Without a curated tab, an
+    export as loaded that fails changes nothing: the statements are posted.
+    '''
+    if not (curated or curation.missing_loaded(payload, loaded.pages)):
+        return curation.Plan()
+    try:
+        loaded_payload, __ = prepare_class().export(copy.deepcopy(loaded.answers), get_url('mardi', 'uri'))
+    except DocumentationProblem:
+        if curated:
+            raise
+        _logger.warning('The export as loaded failed; statements removed on the portal are posted again')
+        return curation.Plan()
+    return curation.plan(project, curated, loaded_payload, payload, loaded.answers, answers,
+                         get_url('mardi', 'uri'), get_url('mardi', 'api'),
+                         names=getattr(checks_class, 'section_map', None), loaded_tabs=loaded.pages)

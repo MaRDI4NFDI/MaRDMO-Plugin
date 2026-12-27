@@ -16,6 +16,7 @@ from MaRDMO import main
 from MaRDMO.core.catalogs import catalog_of
 from MaRDMO.core.config import get_properties
 from MaRDMO.export import curation, pipeline
+from MaRDMO.export.payload import claims
 from MaRDMO.project.baseline import baseline_of
 from MaRDMO.project.protection import curate
 from MaRDMO.sources.portal import PortalItems
@@ -319,3 +320,82 @@ def test_the_export_needs_the_confirmation(owner, client):
     waiting = next(value for key, value in client.session.items() if key.endswith('.export'))
     assert [entry['kind'] for key, entry in waiting['payload'].items() if key.startswith(curation.EDIT)] == [
         'description']
+
+
+# Statements removed on the portal since loading (#241, PR 4): not posted again
+
+@pytest.fixture
+def removed_on_the_portal(monkeypatch):
+    '''Someone removed "discretized by" from the item *qid* on the portal after it was loaded.'''
+    fetch = claims.fetch_claims
+
+    def use(qid):
+        discretized = get_properties()['discretized by']
+
+        def without(qids, api_url, deadline, what, cache=None):
+            found = fetch(qids, api_url, deadline, what, cache)
+            if qid in found:
+                found[qid] = {prop: claims_ for prop, claims_ in found[qid].items() if prop != discretized}
+            return found
+        monkeypatch.setattr(claims, 'fetch_claims', without)
+        return discretized
+    return use
+
+
+def posted(gate, qid, prop):
+    return [entry for key, entry in gate.payload.items() if key.startswith('RELATION')
+            and entry['payload']['statement']['property']['id'] == prop
+            and gate.payload[entry['url'].split('/')[-2]].get('id') == qid]
+
+
+IGNORED = 'was removed from the MaRDI Portal since loading; ignored in the export'
+
+
+def test_a_statement_removed_on_the_portal_since_loading_is_not_posted_again(project, portal,
+                                                                           removed_on_the_portal):
+    documentation, qid = selected(project, portal, 'si_model')
+    discretized = removed_on_the_portal(qid)
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    assert posted(gate, qid, discretized) == []
+    [hint] = [hint for hint in gate.hints if IGNORED in hint.message]
+    assert hint.message.startswith('"discretized by: ') and f'({qid})' in hint.message
+    assert hint.page.section == 'model'
+
+
+def test_on_a_curated_tab_too(si_model, removed_on_the_portal):
+    documentation, qid = si_model
+    discretized = removed_on_the_portal(qid)
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    assert posted(gate, qid, discretized) == [] and edits(gate) == []
+    assert any(IGNORED in hint.message for hint in gate.hints)
+
+
+def test_a_row_the_user_added_is_posted(project, portal, removed_on_the_portal):
+    documentation, qid = selected(project, portal, 'si_model')
+    discretized = removed_on_the_portal(qid)
+    # The same relation in a new row: the user gives it, it is posted
+    for field in ('model-relation', 'model-relatant'):
+        answer = model_answer(documentation, field)
+        answer.pk, answer.set_index = None, 1
+        answer.save()
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    [entry] = posted(gate, qid, discretized)
+    assert entry['exists'] == 'false' and len(entry['origin']) == 2
+    assert not any(IGNORED in hint.message for hint in gate.hints)
+
+
+def test_without_a_missing_statement_the_export_is_built_once(project, portal, monkeypatch):
+    documentation, qid = selected(project, portal, 'si_model')
+    prepare = catalog_of(str(documentation.catalog)).prepare_class
+    calls, export = [], prepare.export
+
+    def counted(self, *args, **kwargs):
+        calls.append(1)
+        return export(self, *args, **kwargs)
+    monkeypatch.setattr(prepare, 'export', counted)
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    assert len(calls) == 1

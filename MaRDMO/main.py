@@ -25,7 +25,7 @@ from .project.answers import get_answers, process_question_dict
 from .export.ordering import topological_order
 from .project.pages import describe_items_without_page, distinguish_publications, link_to_pages
 from .project.writes import batched_writes
-from .project.baseline import as_loaded, curated_pages
+from .project.baseline import as_loaded, loaded_pages
 from .export.oauth2 import credentials, portal_client, start_upload
 from .project.pages import add_tab_names, interview_urls
 from .export.problems import attach as attach_problems, report_lines
@@ -112,18 +112,39 @@ def documentation_answers(project, mode = 'submit'):
     return answers, options
 
 
+class LoadedDocumentation:
+    '''The documentation as MaRDMO loaded it from the portal (#241): what the export compares with.
+
+    Attributes:
+        pages: ``{(section, page): Baseline}`` of every tab loaded from the portal.
+    '''
+
+    def __init__(self, project, pages):
+        self.project, self.pages = project, pages
+        self._answers = None
+
+    @property
+    def answers(self):
+        '''The answers with the tabs of :attr:`pages` as loaded; read once, when the export needs them.'''
+        if self._answers is None:
+            with as_loaded(self.pages):
+                self._answers, __ = documentation_answers(self.project)
+        return self._answers
+
+
 def curated_answers(project):
-    '''``(pages, answers)``: the curated pages (#241) and the answers with them as loaded, or ``({}, None)``.
+    '''``(pages, loaded)``: the curated pages (#241) and the :class:`LoadedDocumentation`, or ``({}, None)``.
 
     The export compares the answers with those as MaRDMO loaded them
-    (:func:`MaRDMO.export.curation.plan`).
+    (:func:`MaRDMO.export.curation.plan`): the changes of the curated tabs,
+    and the statements of every tab loaded from the portal that were removed
+    on the portal since.  ``({}, None)`` without tabs of portal items.
     '''
-    pages = curated_pages(project)
+    pages = loaded_pages(project)
     if not pages:
         return {}, None
-    with as_loaded(pages):
-        loaded, __ = documentation_answers(project)
-    return pages, loaded
+    return {place: baseline for place, baseline in pages.items() if baseline.curate}, LoadedDocumentation(project,
+                                                                                                          pages)
 
 
 def preview_context(provider, template, answers, option, submit_label, duplicates=None, gate=None):

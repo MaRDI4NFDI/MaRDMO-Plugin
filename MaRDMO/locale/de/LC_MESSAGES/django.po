@@ -294,7 +294,7 @@ msgstr "Die Dokumentation des Projekts als MaRDMO-Dokument exportieren, das in e
 msgid "Only a project of a MaRDMO documentation catalog (model, model basics, algorithm or workflow) can be exported as a MaRDMO document."
 msgstr "Nur ein Projekt eines MaRDMO-Dokumentationskatalogs (Modell, Modell Basis, Algorithmus oder Workflow) kann als MaRDMO-Dokument exportiert werden."
 
-#: MaRDMO/documents.py:105 MaRDMO/main.py:225 MaRDMO/main.py:366
+#: MaRDMO/documents.py:105 MaRDMO/main.py:246 MaRDMO/main.py:387
 msgid "Catalog Error"
 msgstr "Katalogfehler"
 
@@ -650,43 +650,47 @@ msgstr "Ungültige {identifier} der Publikation: {problem}"
 msgid "Not a publication: {source} has it as \"{kind}\". Document software and data sets on their own pages, or remove this publication"
 msgstr "Keine Publikation: {source} führt sie als „{kind}“. Dokumentieren Sie Software und Datensätze auf eigenen Seiten, oder entfernen Sie diese Publikation"
 
-#: MaRDMO/export/curation.py:153
+#: MaRDMO/export/curation.py:214
 msgid "Could not read the curated items on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Die kuratierten Items konnten im MaRDI Portal nicht gelesen werden (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/curation.py:257
+#: MaRDMO/export/curation.py:307
+msgid "\"{statement}\" of item {item} was removed from the MaRDI Portal since loading; ignored in the export."
+msgstr "„{statement}“ des Items {item} wurde seit dem Laden im MaRDI Portal entfernt; wird beim Export ignoriert."
+
+#: MaRDMO/export/curation.py:334
 msgid "Curating formulas and quantities is not possible yet: restore the changed answers or stop curating the item"
 msgstr "Formeln und Größen können noch nicht kuratiert werden: Stellen Sie die geänderten Antworten wieder her oder beenden Sie das Kuratieren des Items"
 
-#: MaRDMO/export/curation.py:261
+#: MaRDMO/export/curation.py:338
 msgid "Curating formulas and symbols is not possible yet: restore the changed answers or stop curating the item"
 msgstr "Formeln und Symbole können noch nicht kuratiert werden: Stellen Sie die geänderten Antworten wieder her oder beenden Sie das Kuratieren des Items"
 
-#: MaRDMO/export/curation.py:275
+#: MaRDMO/export/curation.py:352
 msgid "The label of the item was changed on the MaRDI Portal since it was loaded (\"{portal}\"); MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "Das Label des Items wurde im MaRDI Portal geändert, seit es geladen wurde („{portal}“); MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:277
+#: MaRDMO/export/curation.py:354
 msgid "The description of the item was changed on the MaRDI Portal since it was loaded (\"{portal}\"); MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "Die Beschreibung des Items wurde im MaRDI Portal geändert, seit es geladen wurde („{portal}“); MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:282
+#: MaRDMO/export/curation.py:359
 msgid "A portal item needs a label"
 msgstr "Ein Item des Portals braucht ein Label"
 
-#: MaRDMO/export/curation.py:299
+#: MaRDMO/export/curation.py:376
 msgid "\"{statement}\" has qualifiers or references on the MaRDI Portal that MaRDMO does not show: remove it on the portal, or restore your answer"
 msgstr "„{statement}“ hat im MaRDI Portal Qualifikatoren oder Referenzen, die MaRDMO nicht anzeigt: Entfernen Sie die Aussage im Portal oder stellen Sie Ihre Antwort wieder her"
 
-#: MaRDMO/export/curation.py:302
+#: MaRDMO/export/curation.py:379
 msgid "\"{statement}\" was changed on the MaRDI Portal since the item was loaded; MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "„{statement}“ wurde im MaRDI Portal geändert, seit das Item geladen wurde; MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:331 MaRDMO/templates/MaRDMO/import_summary.html:23
+#: MaRDMO/export/curation.py:408 MaRDMO/templates/MaRDMO/import_summary.html:23
 msgid "MaRDI Portal"
 msgstr "MaRDI Portal"
 
-#: MaRDMO/export/curation.py:332
+#: MaRDMO/export/curation.py:409
 msgid "\"{statement}\" stays on the portal item {qid}: only the items whose tab you curate are changed there"
 msgstr "„{statement}“ bleibt am Item {qid} des Portals: Dort werden nur die Items geändert, deren Tab Sie kuratieren"
 
@@ -710,35 +714,35 @@ msgstr "Das Wikidata-Item {qid} dieser Dokumentation hat dasselbe Label und dies
 msgid "The markers of the portal item could not be looked up."
 msgstr "Die Kennzeichen des Portal-Items konnten nicht abgefragt werden."
 
-#: MaRDMO/export/payload/__init__.py:157
+#: MaRDMO/export/payload/__init__.py:179
 msgid "Missing Item in Statement!"
 msgstr "Item in der Aussage fehlt!"
 
-#: MaRDMO/export/payload/__init__.py:161
+#: MaRDMO/export/payload/__init__.py:183
 msgid "The Wikidata item {qid} has no English name: add one on Wikidata and open the preview again"
 msgstr "Das Wikidata-Item {qid} hat keinen englischen Namen: ergänzen Sie ihn auf Wikidata und öffnen Sie die Vorschau erneut"
 
-#: MaRDMO/export/payload/__init__.py:168
+#: MaRDMO/export/payload/__init__.py:190
 msgid "A new item has no name ({details}): every new item needs a name and a description"
 msgstr "Ein neues Item hat keinen Namen ({details}): jedes neue Item braucht einen Namen und eine Beschreibung"
 
-#: MaRDMO/export/payload/__init__.py:171
+#: MaRDMO/export/payload/__init__.py:193
 msgid "The new item \"{name}\" has no description: every new item needs a name and a description"
 msgstr "Das neue Item „{name}“ hat keine Beschreibung: jedes neue Item braucht einen Namen und eine Beschreibung"
 
-#: MaRDMO/export/payload/claims.py:55
+#: MaRDMO/export/payload/claims.py:77
 msgid "Could not check which statements already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Aussagen es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:57
+#: MaRDMO/export/payload/claims.py:79
 msgid "Could not check which formulas already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Formeln es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:78
+#: MaRDMO/export/payload/claims.py:100
 msgid "Could not check which aliases already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Aliasse es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:436
+#: MaRDMO/export/payload/claims.py:462
 msgid "\"{label}\" ({qid}): on the MaRDI Portal the symbol {symbol} already stands for {other}. MaRDMO cannot change this: use that quantity for the symbol, or correct it on the MaRDI Portal."
 msgstr "\"{label}\" ({qid}): Auf dem MaRDI Portal steht das Symbol {symbol} schon für {other}. MaRDMO kann das nicht ändern: Verwenden Sie diese Quantität für das Symbol oder korrigieren Sie es auf dem MaRDI Portal."
 
@@ -786,19 +790,19 @@ msgstr "\"{item}\": sein Label endet mit einer Quellenangabe (\"{text}\"); es wu
 msgid "\"{item}\": its description ends with a source tag (\"{text}\"); nothing was exported, please report this to the MaRDMO developers"
 msgstr "\"{item}\": seine Beschreibung endet mit einer Quellenangabe (\"{text}\"); es wurde nichts exportiert, bitte melden Sie das den MaRDMO-Entwicklern"
 
-#: MaRDMO/export/pipeline.py:25
+#: MaRDMO/export/pipeline.py:29
 msgid "Export"
 msgstr "Export"
 
-#: MaRDMO/export/pipeline.py:132
+#: MaRDMO/export/pipeline.py:138
 msgid "Could not check which items are on the MaRDI Portal already."
 msgstr "Es konnte nicht geprüft werden, welche Items es auf dem MaRDI Portal schon gibt."
 
-#: MaRDMO/export/pipeline.py:147
+#: MaRDMO/export/pipeline.py:154
 msgid "The MaRDI Portal did not answer."
 msgstr "Das MaRDI Portal hat nicht geantwortet."
 
-#: MaRDMO/export/pipeline.py:159
+#: MaRDMO/export/pipeline.py:166
 msgid "The new items could not be put in an order of creation ({items}); nothing was exported, please report this to the MaRDMO developers"
 msgstr "Die neuen Items konnten nicht in eine Reihenfolge zum Anlegen gebracht werden ({items}); es wurde nichts exportiert, bitte melden Sie das den MaRDMO-Entwicklern"
 
@@ -995,131 +999,131 @@ msgstr "POST-Anfrage nach %(attempts)s Wiederholungen fehlgeschlagen: %(detail)s
 msgid "The MaRDI Portal could not be reached (no response after several attempts). Please try again later."
 msgstr "Das MaRDI Portal war nicht erreichbar (keine Antwort nach mehreren Versuchen). Bitte versuchen Sie es später erneut."
 
-#: MaRDMO/main.py:183
+#: MaRDMO/main.py:204
 msgid "Something changed since the preview. Open the preview again, fix the points it lists, then export."
 msgstr "Seit der Vorschau hat sich etwas geändert. Öffnen Sie die Vorschau erneut, beheben Sie die aufgeführten Punkte und exportieren Sie dann."
 
-#: MaRDMO/main.py:185
+#: MaRDMO/main.py:206
 msgid "Answers imported from a source wait for your check. Check them in the questionnaire and confirm each tab (\"I checked this tab\"), then export. Nothing was exported."
 msgstr "Aus einer Quelle importierte Antworten warten auf Ihre Prüfung. Prüfen Sie sie im Fragebogen und bestätigen Sie jeden Tab („Ich habe diesen Tab geprüft“), dann exportieren Sie. Es wurde nichts exportiert."
 
-#: MaRDMO/main.py:187
+#: MaRDMO/main.py:208
 msgid "The export changes items of the MaRDI Portal you curate. Confirm the changes in the preview (\"I want to change these items on the MaRDI Portal\"), then export. Nothing was exported."
 msgstr "Der Export ändert Items des MaRDI Portals, die Sie kuratieren. Bestätigen Sie die Änderungen in der Vorschau („Ich möchte diese Items im MaRDI Portal ändern“) und exportieren Sie dann. Es wurde nichts exportiert."
 
-#: MaRDMO/main.py:189
+#: MaRDMO/main.py:210
 msgid "The MaRDI Portal is not reachable at the moment, so the documentation could not be checked completely. Nothing was exported; please try again shortly."
 msgstr "Das MaRDI Portal ist im Moment nicht erreichbar, daher konnte die Dokumentation nicht vollständig geprüft werden. Es wurde nichts exportiert; bitte versuchen Sie es in Kürze erneut."
 
-#: MaRDMO/main.py:208 MaRDMO/main.py:239
+#: MaRDMO/main.py:229 MaRDMO/main.py:260
 msgid "Export to MaRDI Portal"
 msgstr "Zum MaRDI Portal exportieren"
 
-#: MaRDMO/main.py:209
+#: MaRDMO/main.py:230
 msgid "Export the documentation of the project to the MaRDI Portal, after a preview."
 msgstr "Die Dokumentation des Projekts nach einer Vorschau in das MaRDI Portal exportieren."
 
-#: MaRDMO/main.py:225
+#: MaRDMO/main.py:246
 msgid "The catalog is not supported by the MaRDMO Plugin."
 msgstr "Der Katalog wird vom MaRDMO-Plugin nicht unterstützt."
 
-#: MaRDMO/main.py:250 MaRDMO/main.py:377
+#: MaRDMO/main.py:271 MaRDMO/main.py:398
 msgid "Unknown catalog"
 msgstr "Unbekannter Katalog"
 
-#: MaRDMO/main.py:250 MaRDMO/main.py:377
+#: MaRDMO/main.py:271 MaRDMO/main.py:398
 msgid "Cannot handle this catalog type."
 msgstr "Dieser Katalogtyp kann nicht verarbeitet werden."
 
-#: MaRDMO/main.py:256
+#: MaRDMO/main.py:277
 msgid "Missing Credentials"
 msgstr "Zugangsdaten fehlen"
 
-#: MaRDMO/main.py:256
+#: MaRDMO/main.py:277
 msgid "Credentials for MaRDI Portal are missing!"
 msgstr "Die Zugangsdaten für das MaRDI Portal fehlen!"
 
-#: MaRDMO/main.py:268
+#: MaRDMO/main.py:289
 msgid "Permission denied"
 msgstr "Zugriff verweigert"
 
-#: MaRDMO/main.py:268
+#: MaRDMO/main.py:289
 msgid "You may not change the answers of this project."
 msgstr "Sie dürfen die Antworten dieses Projekts nicht ändern."
 
-#: MaRDMO/main.py:273
+#: MaRDMO/main.py:294
 msgid "The item is not, or no longer, a duplicate of this portal item."
 msgstr "Das Item ist kein Duplikat dieses Portal-Items (mehr)."
 
-#: MaRDMO/main.py:275 MaRDMO/templates/MaRDMO/partials/_before_export.html:91
+#: MaRDMO/main.py:296 MaRDMO/templates/MaRDMO/partials/_before_export.html:91
 msgid "This item cannot become the portal item."
 msgstr "Dieses Item kann nicht zum Portal-Item werden."
 
-#: MaRDMO/main.py:277
+#: MaRDMO/main.py:298
 msgid "The label of the portal item could not be looked up; please try again."
 msgstr "Das Label des Portal-Items konnte nicht abgefragt werden; bitte versuchen Sie es erneut."
 
-#: MaRDMO/main.py:281
+#: MaRDMO/main.py:302
 msgid "The portal item cannot be used"
 msgstr "Das Portal-Item kann nicht verwendet werden"
 
-#: MaRDMO/main.py:296
+#: MaRDMO/main.py:317
 msgid "Imported answers not checked"
 msgstr "Importierte Antworten nicht geprüft"
 
-#: MaRDMO/main.py:300
+#: MaRDMO/main.py:321
 msgid "MaRDI Portal not reachable"
 msgstr "MaRDI Portal nicht erreichbar"
 
-#: MaRDMO/main.py:303 MaRDMO/main.py:344
+#: MaRDMO/main.py:324 MaRDMO/main.py:365
 msgid "Export not possible"
 msgstr "Export nicht möglich"
 
-#: MaRDMO/main.py:305
+#: MaRDMO/main.py:326
 msgid "Incomplete or Inconsistent Documentation"
 msgstr "Unvollständige oder widersprüchliche Dokumentation"
 
-#: MaRDMO/main.py:309
+#: MaRDMO/main.py:330
 msgid "Changes on the MaRDI Portal not confirmed"
 msgstr "Änderungen im MaRDI Portal nicht bestätigt"
 
-#: MaRDMO/main.py:340
+#: MaRDMO/main.py:361
 msgid "OAuth authorization successful"
 msgstr "OAuth-Autorisierung erfolgreich"
 
-#: MaRDMO/main.py:341
+#: MaRDMO/main.py:362
 msgid "But no export is waiting any more."
 msgstr "Es wartet aber kein Export mehr."
 
-#: MaRDMO/main.py:345
+#: MaRDMO/main.py:366
 msgid "You may not export this project."
 msgstr "Sie dürfen dieses Projekt nicht exportieren."
 
-#: MaRDMO/main.py:360 MaRDMO/main.py:369
+#: MaRDMO/main.py:381 MaRDMO/main.py:390
 msgid "Query MaRDI Portal"
 msgstr "MaRDI Portal abfragen"
 
-#: MaRDMO/main.py:361
+#: MaRDMO/main.py:382
 msgid "Search the MaRDI Portal for the items the project asks for."
 msgstr "Das MaRDI Portal nach den Items durchsuchen, nach denen das Projekt fragt."
 
-#: MaRDMO/main.py:366
+#: MaRDMO/main.py:387
 msgid "The catalog is not supported by the MaRDMO Query Plugin."
 msgstr "Der Katalog wird vom MaRDMO-Abfrage-Plugin nicht unterstützt."
 
-#: MaRDMO/main.py:392
+#: MaRDMO/main.py:413
 #, python-format
 msgid "More than %(limit)s results in the MaRDI Portal"
 msgstr "Mehr als %(limit)s Ergebnisse im MaRDI Portal"
 
-#: MaRDMO/main.py:394
+#: MaRDMO/main.py:415
 #, python-format
 msgid "%(count)s result in the MaRDI Portal"
 msgid_plural "%(count)s results in the MaRDI Portal"
 msgstr[0] "%(count)s Ergebnis im MaRDI Portal"
 msgstr[1] "%(count)s Ergebnisse im MaRDI Portal"
 
-#: MaRDMO/main.py:397
+#: MaRDMO/main.py:418
 msgid "No results in the MaRDI Portal"
 msgstr "Keine Ergebnisse im MaRDI Portal"
 
