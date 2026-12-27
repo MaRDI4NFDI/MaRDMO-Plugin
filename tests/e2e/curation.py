@@ -5,10 +5,11 @@ synthetic_model is on the Wikibase with the additions of
 tests/e2e/additions.py and someone else's edits (tests/e2e/foreign.py).  It
 is selected again in a new project and curated: its label and description
 are changed, the alias and the governing equation the additions gave it are
-removed.  The export changes exactly that on the Wikibase; someone else's
-edits stay; the page is locked again with a new baseline, and selected again
-once more nothing is left to export.  (Relations the Wikibase states on the
-other item, as "specializes": PR 4.)  Then a
+removed, and so is "specializes model C", which the Wikibase states on model
+C ("specialized by"): it is deleted there, and model C's locked tab loses the
+row (#241, PR 4).  The export changes exactly that on the Wikibase; someone
+else's edits stay; the pages are locked again with a new baseline, and
+selected again once more nothing is left to export.  Then a
 conflict: someone else changes the description on the Wikibase after the
 item was loaded, the user changes it too, and the export refuses: the
 Wikibase keeps the other description.
@@ -69,11 +70,16 @@ def curate_model(documentation, project, headers, helpers):
     properties = get_properties()
     again = helpers.select_again(documentation, project)
     model_a = find(again, 'model', 'MaRDMO synthetic mathematical model A')
+    model_c = find(again, 'model', 'MaRDMO synthetic mathematical model C')
     formula = find(again, 'formulation', f'{ADDED} formula')
-    qid, qid_formula = (page.external_id.split(':', 1)[1] for page in (model_a, formula))
+    qid, qid_c, qid_formula = (page.external_id.split(':', 1)[1] for page in (model_a, model_c, formula))
     before = item(qid, headers)
     assert qid_formula in objects(before, properties['contains'])
     assert f'{ADDED} model alias' in before['aliases']['en']
+    assert qid in objects(item(qid_c, headers), properties['specialized by'])
+    # Model C's tab, loaded from the Wikibase, gives the relation too
+    assert values(again, 'model/model-relatant', set_prefix=str(model_c.index),
+                  external_id=model_a.external_id).exists()
 
     curate(again, 'model', model_a.index, True)
     index = str(model_a.index)
@@ -82,20 +88,29 @@ def curate_model(documentation, project, headers, helpers):
     values(again, 'model/alias', set_prefix=index, text=f'{ADDED} model alias').delete()
     unrelate(again, model_a, 'formulation-relation', 'mathmoddb/contains-governing-equation', formula,
              f'{index}|0')
+    unrelate(again, model_a, 'model-relation', 'mathmoddb/specializes', model_c, index)
 
     found = curated_gate(again, helpers.answers_of)
     assert found.clear, [str(problem) for problem in found.problems]
     kinds = sorted(change['kind'] for entry in found.curation for change in entry['changes'])
-    assert kinds == ['alias', 'description', 'label', 'removed'], found.curation
+    assert kinds == ['alias', 'description', 'label', 'removed', 'removed'], found.curation
+    # The relation is deleted on model C: listed under C, removed on A's tab
+    [on_c] = [entry for entry in found.curation if entry['qid'] == qid_c]
+    assert on_c['changes'][0]['old'].startswith('specialized by: ') and on_c['changes'][0]['via']
     result = helpers.upload(again, found, headers)
     assert result['phase'] == 'done', result.get('error')
-    assert result['counts']['edits_done'] == result['counts']['edits_planned'] == 4, result['counts']
+    assert result['counts']['edits_done'] == result['counts']['edits_planned'] == 5, result['counts']
 
     after = item(qid, headers)
     assert after['labels']['en'] == model_a.name + CURATED
     assert after['descriptions']['en'] == model_a.description + CURATED
     assert f'{ADDED} model alias' not in after['aliases'].get('en', [])
     assert qid_formula not in objects(after, properties['contains'])
+    assert qid not in objects(item(qid_c, headers), properties['specialized by'])
+    # Model C's tab no longer has the row and shows the Wikibase again: locked, with a new baseline
+    assert not values(again, 'model/model-relatant', set_prefix=str(model_c.index),
+                      external_id=model_a.external_id).exists()
+    assert not baseline_of(again, 'model', model_c.index).curate
     # Locked again, with the answers now as its baseline; nothing more to export, also selected again
     assert not baseline_of(again, 'model', model_a.index).curate
     assert helpers.to_post(curated_gate(again, helpers.answers_of).payload) == helpers.nothing

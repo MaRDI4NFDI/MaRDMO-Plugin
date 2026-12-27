@@ -145,6 +145,36 @@ def test_a_conflict_on_the_other_item_drops_every_edit_of_the_tab(items):
     assert 'qualifiers or references' in found.problems[0].message
 
 
+@pytest.mark.parametrize('data_type, value, on_portal, found', [
+    ('quantity', {'amount': '+5', 'unit': '1'}, {'amount': '+5', 'unit': '1'}, True),
+    ('quantity', {'amount': '+5', 'unit': 'Q7'}, {'amount': '5', 'unit': 'https://portal.example.org/entity/Q7'}, True),
+    ('quantity', {'amount': '+5', 'unit': '1'}, {'amount': '+6', 'unit': '1'}, False),
+    ('time', {'time': '+2020-01-01T00:00:00Z', 'precision': 11}, {'time': '+2020-01-01T00:00:00Z', 'precision': 11},
+     True),
+    ('time', {'time': '+2020-01-01T00:00:00Z', 'precision': 11}, {'time': '+2020-01-01T00:00:00Z', 'precision': 9},
+     False),
+    ('monolingualtext', {'text': 'a text', 'language': 'en'}, {'text': 'a text', 'language': 'en'}, True),
+    ('monolingualtext', 'a text', {'text': 'a text', 'language': 'en'}, True),
+    ('monolingualtext', {'text': 'a text', 'language': 'en'}, {'text': 'a text', 'language': 'de'}, False),
+], ids=['quantity', 'unit as URL', 'other amount', 'time', 'other precision', 'monolingual', 'text only',
+        'other language'])
+def test_a_removed_value_of_another_type_is_deleted_if_the_portal_has_it(portal, data_type, value, on_portal, found):
+    portal['claims'] = {'P1': [{'id': 'Q10$v', 'mainsnak': {'property': 'P1', 'datavalue': {'value': on_portal}}}]}
+    result = plan({'RELATION1': relation('Q10', 'P1', value, data_type)}, {})
+    assert [edit['url'] for edit in result.edits.values()] == ([f'{ENTITY}/Q10/statements/Q10$v'] if found else [])
+
+
+def test_the_portal_not_answering_stops_the_export(monkeypatch):
+    import requests  # noqa: PLC0415
+
+    def unreachable(*args, **kwargs):
+        raise requests.ConnectionError('down')
+    monkeypatch.setattr(curation, 'get_entities', unreachable)
+    monkeypatch.setattr(curation, '_tabs', lambda project: {})
+    with pytest.raises(curation.PortalUnavailable, match='Could not read the curated items'):
+        plan({}, {})
+
+
 def test_formulas_are_not_curated_yet(portal):
     formula = get_properties()['defining formula']
     found = plan({'RELATION1': relation('Q10', formula, 'x = 1', 'math')}, {})

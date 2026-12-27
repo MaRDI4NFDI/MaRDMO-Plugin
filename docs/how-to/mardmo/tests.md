@@ -401,10 +401,11 @@ query service after a few seconds, so the tests wait for them (`eventually`).
   synthetic_model's model A is selected again and curated
   (`tests/e2e/curation.py`, #241): label and description changed, the
   alias and the governing equation of the additions removed, and
-  "specializes model C" removed, which is stated on model C (not curated: it
-  stays, with a hint).  The Wikibase must then have exactly these changes,
-  someone else's edits stay, the page is locked again, and nothing is left to
-  export, also selected again; a description changed by someone else after
+  "specializes model C" removed, which the Wikibase states on model C: it is
+  deleted there, and model C's locked tab loses the row (#241, PR 4).  The
+  Wikibase must then have exactly these changes, someone else's edits stay,
+  the pages are locked again, and nothing is left to export, also selected
+  again; a description changed by someone else after
   loading and by the user too is refused, and the Wikibase keeps theirs.  The documentations'
   MaRDI Portal items are not on the local
   Wikibase: the test creates minimal copies of them from what the
