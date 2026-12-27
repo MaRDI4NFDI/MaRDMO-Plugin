@@ -199,7 +199,8 @@ class StatementsMixin:
                     ],
                     qualifier = qualifier,
                     subject = subject_item,
-                    row = {'field': statement['relatant'], 'relation': None, 'set': None, 'item': index}
+                    row = {'field': statement['relatant'], 'relation': None, 'set': None, 'item': index,
+                           'qualifiers': []}
                 )
             elif alt_statement:
                 # Add to Payload
@@ -284,7 +285,7 @@ class StatementsMixin:
                     qualifier = qualifier,
                     subject = subject_item,
                     row = {'field': statement['relatant'], 'relation': statement['relation'], 'set': key,
-                           'item': key2}
+                           'item': key2, 'qualifiers': ['assumption'] if 'assumes' in optional_qualifier else []}
                 )
 
     def add_in_defining_formula(self):
@@ -357,9 +358,10 @@ class StatementsMixin:
 
         *tab* is ``[section, page]`` of the tab whose answers the statement
         comes from; *row*, for a relation, where in them:
-        ``{field, relation, set, item}`` (the relatant's key in the answers,
-        the key of the relation type or ``None``, the set and the collection
-        index or ``None``).  Several tabs can give one statement
+        ``{field, relation, set, item, qualifiers}`` (the relatant's key in
+        the answers, the key of the relation type or ``None``, the set and the
+        collection index or ``None``, the keys of the row's qualifier answers,
+        e.g. ``assumption``).  Several tabs can give one statement
         (:func:`~MaRDMO.export.payload.claims.merge_identical` joins them).
         Never sent to the portal.
         '''

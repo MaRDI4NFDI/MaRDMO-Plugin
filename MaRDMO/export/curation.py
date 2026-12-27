@@ -21,8 +21,15 @@ or description is set if *P* is *B*; whatever someone else changed on the
 portal since loading that the user changed too is a **conflict**: nothing is
 overwritten and the export waits until the user resolves it (restores the
 answer, or selects the item again).  Formulas, symbols and quantities are
-not curated yet (#241, PR 5).  Statements that would be removed from an item
-whose page is not curated stay (a hint says so).  Items are never deleted.
+not curated yet (#241, PR 5).  Items are never deleted.
+
+A curated tab owns the statements of its answers, whichever item the portal
+stores them on (their origin, #241 PR 4): "model A specializes model C"
+removed on A's tab is deleted as "C specialized by A" on C, with the same
+checks.  A locked tab of C that still gives it loses the row once the
+deletion went through (:func:`finish`); a curated tab, or a tab not loaded
+from the portal, that still gives it stops the export (a problem: the tabs
+contradict each other).
 
 Not only curated tabs: a statement of a tab loaded from the portal that the
 portal no longer has, while the tab still gives it as loaded, was removed on
@@ -45,9 +52,9 @@ import requests
 from django.utils.translation import gettext as _
 
 from ..core.config import get_properties
-from ..project.baseline import record
+from ..project.baseline import baseline_of, record
 from ..project.pages import PageRef
-from ..project.protection import portal_pages
+from ..project.protection import portal_pages, remove_row
 from ..sources.http import check_deadline, check_waits
 from ..sources.wikibase import ENTITIES_PER_REQUEST, get_entities
 from .payload.bodies import statement_url
@@ -74,12 +81,12 @@ class Plan:
 
     Attributes:
         edits:    The ``EDIT<n>`` entries of the payload.
-        items:    Per curated item, what the preview shows: ``qid``, ``label``,
+        items:    Per changed item, what the preview shows: ``qid``, ``label``,
                   ``tab``, ``section`` and ``changes`` (``kind``: label,
-                  description, alias, removed, added; ``old``, ``new``).
+                  description, alias, removed, added; ``old``, ``new``; ``via``:
+                  the curated tab, for a change on another item).
         problems: Conflicts and what cannot be curated yet; they stop the export.
-        hints:    Statements removed from items whose page is not curated: they stay; statements of
-                  tabs loaded from the portal that were removed there since: ignored.
+        hints:    Statements of tabs loaded from the portal that were removed there since loading: ignored.
         pages:    ``[section, page, qid]`` of the curated pages.
         ignored:  Keys of the ``RELATION`` entries the export leaves out: loaded from the portal and
                   removed there since loading (:func:`removed_since_loading`).
@@ -311,10 +318,17 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
         return result
 
     unsupported = {properties.get(name) for name in UNSUPPORTED_PROPERTIES} - {None}
-    before, now = statements(loaded_payload), statements(payload)
+    loaded_tabs = loaded_tabs or pages
+    before = statements(loaded_payload)
+    given_before, given_now = origins(loaded_payload), origins(payload)
     aliases_before, aliases_now = aliases(loaded_payload), aliases(payload)
+    owned = {place: (_owned(given_before, place), _owned(given_now, place)) for place in pages}
     curated = {baseline.qid for baseline in pages.values()}
-    portal = _portal(curated, api_url, deadline or check_deadline())
+    # The curated items, and the other items a removed statement is stored on
+    others = {statement.subject for old, new in owned.values() for statement in old - new
+              if isinstance(statement.subject, str) and statement.subject.startswith('Q')}
+    portal = _portal(curated | others, api_url, deadline or check_deadline())
+    elsewhere = {}  # qid of another item -> [change]: shown under that item
 
     for (section, page), baseline in sorted(pages.items()):
         qid = baseline.qid
@@ -322,10 +336,11 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
         ref = PageRef(section, page, label or qid, tab or str(page + 1), f'mardi:{qid}')
         title = names.get(section, section)
         result.pages.append([section, page, qid])
-        changes = []
+        changes, changes_elsewhere = [], []
         entity = portal.get(qid) or {}
-        removed = sorted(before.get(qid, set()) - now.get(qid, set()), key=repr)
-        added = sorted(now.get(qid, set()) - before.get(qid, set()), key=repr)
+        old, new = owned[(section, page)]
+        removed, added = sorted(old - new, key=repr), sorted(new - old, key=repr)
+        owner = [section, page]
 
         def problem(message, title=title, ref=ref):
             result.problems.append(Problem(title, ref, message))
@@ -342,40 +357,58 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
         conflicts = len(result.problems)
         for kind in ('label', 'description'):
             key = 'Name' if kind == 'label' else 'Description'
-            old, new = (_page_text(loaded, section, page, key), _page_text(answers, section, page, key))
-            if old == new:
+            text_old, text_new = (_page_text(loaded, section, page, key), _page_text(answers, section, page, key))
+            if text_old == text_new:
                 continue
             on_portal = _text(entity, f'{kind}s')
-            if on_portal == new:
+            if on_portal == text_new:
                 continue
-            if on_portal != old:
+            if on_portal != text_old:
                 problem((_('The label of the item was changed on the MaRDI Portal since it was loaded ("{portal}"); '
                            'MaRDMO overwrites nothing: restore your answer, or select the item again') if kind == 'label'
                          else _('The description of the item was changed on the MaRDI Portal since it was loaded '
                                 '("{portal}"); MaRDMO overwrites nothing: restore your answer, or select the item '
                                 'again')).format(portal=on_portal))
                 continue
-            if kind == 'label' and not new:
+            if kind == 'label' and not text_new:
                 problem(_('A portal item needs a label'))
                 continue
-            changes.append({'kind': kind, 'old': old, 'new': new})
-            _edit(result, url, qid, 'put' if new else 'delete', f'{kind}s/en',
-                  {kind: new, 'comment': SUMMARY} if new else {'comment': SUMMARY}, kind, old, new)
+            changes.append({'kind': kind, 'old': text_old, 'new': text_new})
+            _edit(result, url, qid, 'put' if text_new else 'delete', f'{kind}s/en',
+                  {kind: text_new, 'comment': SUMMARY} if text_new else {'comment': SUMMARY}, kind, text_old,
+                  text_new, owner)
 
-        claims = entity.get('claims') or {}
         for statement in removed:
             shown = _shown(statement, pid_names, labels)
+            # Another tab that still gives it: a locked one loses the row, any other one keeps it
+            givers = [origin for origin in given_now.get(statement, []) if origin['tab'] != owner]
+            keeping = sorted({tuple(origin['tab']) for origin in givers
+                              if tuple(origin['tab']) in pages or tuple(origin['tab']) not in loaded_tabs})
+            if keeping:
+                other_tab, other_label = tabs.get(keeping[0], ('', ''))
+                problem(_('"{statement}" is still given on the tab "{tab}" ({section}): remove it there as well, or '
+                          'restore it here').format(statement=shown, tab=other_tab or other_label or keeping[0][1] + 1,
+                                                    section=names.get(keeping[0][0], keeping[0][0])))
+                continue
+            subject = statement.subject
+            claims = (portal.get(subject) or {}).get('claims') or {}
             candidates = [(claim, _matches(claim, statement)) for claim in claims.get(statement.property, [])]
             exact = [claim for claim, match in candidates if match == 'exact']
             if exact:
+                rows = [_row_of(origin, statement, loaded_tabs) for origin in givers]
+                change = {'kind': 'removed', 'old': shown, 'new': ''}
+                if subject != qid:
+                    change['via'] = tab or label or qid
+                    changes_elsewhere.append((subject, change))
+                else:
+                    changes.append(change)
                 for claim in exact:
-                    changes.append({'kind': 'removed', 'old': shown, 'new': ''})
-                    _edit(result, url, qid, 'delete', f"statements/{claim['id']}", {'comment': SUMMARY},
-                          'removed', shown, '')
+                    _edit(result, url, subject, 'delete', f"statements/{claim['id']}", {'comment': SUMMARY},
+                          'removed', shown, '', owner, rows=rows)
             elif any(match == 'more' for _claim, match in candidates):
                 problem(_('"{statement}" has qualifiers or references on the MaRDI Portal that MaRDMO does not show: '
                           'remove it on the portal, or restore your answer').format(statement=shown))
-            elif _changed_elsewhere(statement, claims, before.get(qid, set())):
+            elif _changed_elsewhere(statement, claims, before.get(subject, set())):
                 problem(_('"{statement}" was changed on the MaRDI Portal since the item was loaded; MaRDMO '
                           'overwrites nothing: restore your answer, or select the item again').format(
                               statement=shown))
@@ -388,34 +421,58 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
                 changes.append({'kind': 'alias', 'old': alias, 'new': ''})
                 _edit(result, url, qid, 'patch', 'aliases',
                       {'patch': [{'op': 'remove', 'path': f'/en/{portal_aliases.index(alias)}'}], 'comment': SUMMARY},
-                      'alias', alias, '')
+                      'alias', alias, '', owner)
                 portal_aliases.remove(alias)
         for alias in sorted(aliases_now.get(qid, set()) - aliases_before.get(qid, set())):
             changes.append({'kind': 'alias', 'old': '', 'new': alias})
 
         if len(result.problems) > conflicts:
-            # A conflict stops the whole item: nothing of it is shown as a change
-            result.edits = {key: edit for key, edit in result.edits.items() if edit['qid'] != qid}
+            # A conflict stops the whole tab: nothing of it is shown as a change, also on other items
+            result.edits = {key: edit for key, edit in result.edits.items() if edit['owner'] != owner}
             continue
         if changes:
             result.items.append({'qid': qid, 'label': label or qid, 'tab': tab, 'section': title,
                                  'changes': changes})
+        for subject, change in changes_elsewhere:
+            elsewhere.setdefault(subject, []).append(change)
 
-    for subject in sorted(set(before) - curated):
-        if not (isinstance(subject, str) and subject.startswith('Q')):
+    # Changes on other items: under the item, after those of the curated items
+    by_qid = {item['qid']: item for item in result.items}
+    other_tabs = {baseline.qid: place for place, baseline in loaded_tabs.items()}
+    for subject, changes in sorted(elsewhere.items()):
+        if subject in by_qid:
+            by_qid[subject]['changes'].extend(changes)
             continue
-        for statement in sorted(before[subject] - now.get(subject, set()), key=repr):
-            result.hints.append(Problem(_('MaRDI Portal'), None, _(
-                '"{statement}" stays on the portal item {qid}: only the items whose tab you curate are changed '
-                'there').format(statement=_shown(statement, pid_names, labels), qid=subject), hint=True))
+        place = other_tabs.get(subject)
+        tab, label = tabs.get(place, ('', '')) if place else ('', '')
+        result.items.append({'qid': subject, 'label': labels.get(subject) or label or subject, 'tab': tab,
+                             'section': names.get(place[0], place[0]) if place else _('MaRDI Portal'),
+                             'changes': changes})
     return result
 
 
-def _edit(result, url, qid, method, path, body, kind, old, new):
+def _owned(given, place):
+    '''The statements of *given* (:func:`origins`) that come from the tab *place*: ``{Statement}``.'''
+    return {statement for statement, found in given.items() if any(tuple(origin['tab']) == place for origin in found)}
+
+
+def _row_of(origin, statement, loaded_tabs):
+    '''What :func:`finish` removes from a locked tab that gave *statement*: its row and the other item.'''
+    section, page = origin['tab']
+    tab_qid = loaded_tabs[(section, page)].qid
+    other = statement.value if statement.subject == tab_qid else statement.subject
+    return {'tab': [section, page], 'qid': tab_qid, 'row': origin['row'], 'item': f'mardi:{other}'}
+
+
+def _edit(result, url, qid, method, path, body, kind, old, new, owner, rows=None):
+    '''An ``EDIT<n>`` entry of *result*: a change on the item *qid* for the curated tab *owner*.
+
+    *rows*: the rows locked tabs lose once it went through (:func:`finish`).
+    '''
     entity = statement_url(url, qid).rsplit('/statements', 1)[0]
     result.edits[f'{EDIT}{len(result.edits) + 1:04d}'] = {
-        'qid': qid, 'method': method, 'url': f'{entity}/{path}', 'payload': body,
-        'kind': kind, 'old': old, 'new': new, 'done': False}
+        'qid': qid, 'owner': owner, 'method': method, 'url': f'{entity}/{path}', 'payload': body,
+        'kind': kind, 'old': old, 'new': new, 'rows': rows or [], 'done': False}
 
 
 def _page_text(answers, section, page, key):
@@ -466,12 +523,33 @@ def _tabs(project):
 def finish(project, payload):
     '''Give the curated pages of a successful export a new baseline, locked again (#241).
 
-    Only if every edit of the page's item went through; otherwise the page
-    stays curated, and the next export sends what is left.
+    Only if every edit of the page went through, also those on other items
+    (its removed relations stored there); otherwise the page stays curated,
+    and the next export sends what is left.  A locked tab that gave a
+    statement deleted on the portal loses its row (MaRDMO's own write,
+    :func:`~MaRDMO.project.protection.remove_row`) and gets a new baseline:
+    it shows the portal again.
     '''
-    failed = {entry['qid'] for key, entry in payload.items() if key.startswith(EDIT) and not entry.get('done')}
+    edits = [entry for key, entry in payload.items() if key.startswith(EDIT)]
+    failed = {tuple(entry.get('owner') or ()) for entry in edits if not entry.get('done')}
+    failed_items = {entry['qid'] for entry in edits if not entry.get('done') and not entry.get('owner')}
+    changed = {}
+    for entry in edits:
+        if not entry.get('done'):
+            continue
+        for row in entry.get('rows') or []:
+            section, page = row['tab']
+            if baseline_of(project, section, page) is None or baseline_of(project, section, page).qid != row['qid']:
+                continue        # the tab shows another item now
+            if remove_row(project, section, page, row['row'] or {}, row['item']):
+                changed[(section, page)] = row['qid']
+    curated = set()
     for section, page, qid in payload.get(CURATED, []):
-        if qid not in failed:
+        curated.add((section, page))
+        if (section, page) not in failed and qid not in failed_items:
+            record(project.pk, section, page, qid)
+    for (section, page), qid in changed.items():
+        if (section, page) not in curated:
             record(project.pk, section, page, qid)
 
 
