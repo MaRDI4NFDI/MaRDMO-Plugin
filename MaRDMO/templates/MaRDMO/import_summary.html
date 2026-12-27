@@ -3,12 +3,10 @@
 <link rel="stylesheet" href="{% mardmo_static 'MaRDMO/css/mardmo.css' %}">
 <link rel="stylesheet" href="{% mardmo_static 'MaRDMO/css/result.css' %}">
 {# SVG output: the graph renders its formulas with MathJax.tex2svgPromise (result_graph.js) #}
-<script>
-window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'none' } };
-</script>
 {% include "MaRDMO/partials/_mathjax_safe_config.html" %}
 {% include "MaRDMO/partials/_mathjax_errors.html" %}
-<script type="text/javascript" id="MathJax-script" async src="{% static 'MaRDMO/js/mathjax/es5/tex-svg.js' %}"></script>
+{% static 'MaRDMO/js/mathjax/es5/tex-svg.js' as mathjax %}
+{% include "MaRDMO/partials/_mathjax_load.html" with src=mathjax %}
 
 {% if file_name %}<p class="text-muted">{{ file_name }}</p>{% endif %}
 

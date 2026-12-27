@@ -19,7 +19,7 @@ def test_the_interview_page_is_rdmos_with_maRDMOs_script(project, client, django
     assert 'id="main" class="project-main"' in html
     assert html.index('projects/js/project.js') < html.index('MaRDMO/js/math-preview.js')
     # RDMO's static tag adds its version (?v=…)
-    assert re.search(r'data-mathjax="[^"]*MaRDMO/js/mathjax/es5/tex-mml-chtml\.js(\?[^"]*)?"', html)
+    assert re.search(r'data-mathjax="[^"]*MaRDMO/js/mathjax/es5/tex-svg\.js(\?[^"]*)?"', html)
     assert 'data-text-error="MathJax cannot show this formula:"' in html
     # Where it asks for the portal's verdict, with the page's CSRF token
     assert 'data-tex-check="/services/tex-check/"' in html

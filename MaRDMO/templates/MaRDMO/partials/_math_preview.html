@@ -10,7 +10,7 @@ verdict (#190), with the CSRF token of this page.
 {% endcomment %}
 {% include "MaRDMO/partials/_mathjax_safe_config.html" %}
 <script src="{% mardmo_static 'MaRDMO/js/math-preview.js' %}"
-        data-mathjax="{% static 'MaRDMO/js/mathjax/es5/tex-mml-chtml.js' %}"
+        data-mathjax="{% static 'MaRDMO/js/mathjax/es5/tex-svg.js' %}"
         data-tex-check="{% url 'tex_check' %}" data-csrf="{{ csrf_token }}"
         data-text-error="{% translate 'MathJax cannot show this formula:' %}"
         data-text-portal="{% translate 'The MaRDI Portal does not accept this formula:' %}" defer></script>

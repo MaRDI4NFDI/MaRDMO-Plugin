@@ -37,29 +37,32 @@
         return span;
     }
 
+    // After typesetting: also called by _mathjax_load.html when MathJax was loaded before this HTML came
+    window.mardmoMathFixes = function () {
+        var jobs = [];
+        // Also covers formulas MathJax did not even recognise (unbalanced braces)
+        document.querySelectorAll('.mardmo-formula[data-tex]').forEach(function (formula) {
+            var tex = formula.getAttribute('data-tex');
+            jobs.push(texProblem(tex).then(function (message) {
+                if (message) {
+                    formula.replaceChildren(rawFormula(tex, message));
+                }
+            }));
+        });
+        document.querySelectorAll('.mardmo-tex-hint[data-tex]').forEach(function (hint) {
+            jobs.push(texProblem(hint.getAttribute('data-tex')).then(function (message) {
+                if (message) {
+                    hint.textContent = ' – ' + message.toUpperCase();
+                }
+            }));
+        });
+        return Promise.all(jobs);
+    };
+
     window.MathJax = window.MathJax || {};
     window.MathJax.startup = window.MathJax.startup || {};
     window.MathJax.startup.pageReady = function () {
-        return MathJax.startup.defaultPageReady().then(function () {
-            var jobs = [];
-            // Also covers formulas MathJax did not even recognise (unbalanced braces)
-            document.querySelectorAll('.mardmo-formula[data-tex]').forEach(function (formula) {
-                var tex = formula.getAttribute('data-tex');
-                jobs.push(texProblem(tex).then(function (message) {
-                    if (message) {
-                        formula.replaceChildren(rawFormula(tex, message));
-                    }
-                }));
-            });
-            document.querySelectorAll('.mardmo-tex-hint[data-tex]').forEach(function (hint) {
-                jobs.push(texProblem(hint.getAttribute('data-tex')).then(function (message) {
-                    if (message) {
-                        hint.textContent = ' – ' + message.toUpperCase();
-                    }
-                }));
-            });
-            return Promise.all(jobs);
-        });
+        return MathJax.startup.defaultPageReady().then(window.mardmoMathFixes);
     };
 })();
 </script>
