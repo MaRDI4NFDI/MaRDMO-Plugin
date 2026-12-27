@@ -9,6 +9,7 @@
 <div class="mardmo-preview">
     <h2 id="title">{{ title }}</h2>
     {% include "MaRDMO/partials/_before_export.html" %}
+    {% include "MaRDMO/partials/_curation_changes.html" %}
     {% include include_file %}
 </div>
 
@@ -28,6 +29,13 @@
 {# The export button is disabled while something prevents the export #}
 <form method="post" novalidate class="mardmo-export-form mt-5">
     {% csrf_token %}
+    {% if gate.curation %}
+    {# Changing portal items needs the user's word (#241); the export refuses without it #}
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" name="curate" value="1" id="curate-confirm">
+        <label class="form-check-label" for="curate-confirm">{% translate "I want to change these items on the MaRDI Portal" %} (<a href="#curation-changes">{% translate "Changes on the MaRDI Portal" %}</a>)</label>
+    </div>
+    {% endif %}
     {% if not gate or gate.clear %}
     <input type="submit" name="export" value="{{ submit_label }}" class="btn btn-primary" />
     {% else %}

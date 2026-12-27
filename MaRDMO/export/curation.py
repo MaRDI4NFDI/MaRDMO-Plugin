@@ -1,0 +1,401 @@
+'''Curating portal items at the export: what changes on the MaRDI Portal (#241).
+
+A page of a MaRDI Portal item whose curating the user switched on
+(:func:`~MaRDMO.project.baseline.curated_pages`) sends the user's changes to
+the item.  The export is built twice: from the answers as MaRDMO loaded them
+(the baseline, :func:`~MaRDMO.project.baseline.as_loaded`) and from the
+answers as they are now.  Both go through the same export, so the item comes
+out in the portal's terms in both:
+
+- a statement of the curated item in the export as loaded but no longer in
+  the export now was removed by the user; one only in the export now is new
+  and is posted as every statement is (one the portal has is left out);
+- label and description are compared as the pages have them;
+- an alias as loaded but no longer there was removed.
+
+At the export the item is read from the portal once more (:func:`plan`), and
+the baseline (*B*), the answers now (*A*) and the portal now (*P*) are
+compared: a removed statement is deleted by its statement ID if *P* still has
+it exactly (with no qualifiers or references MaRDMO does not show); a label
+or description is set if *P* is *B*; whatever someone else changed on the
+portal since loading that the user changed too is a **conflict**: nothing is
+overwritten and the export waits until the user resolves it (restores the
+answer, or selects the item again).  Formulas, symbols and quantities are
+not curated yet (#241, PR 5).  Statements that would be removed from an item
+whose page is not curated stay (a hint says so).  Items are never deleted.
+
+The edits are entries ``EDIT<n>`` of the payload, posted after the
+statements and aliases (:class:`~MaRDMO.export.upload.Upload`); the payload's
+``CURATED`` lists the curated pages, which get a new baseline and are locked
+again once the export is through (:func:`finish`).
+'''
+import json
+import logging
+import re
+from dataclasses import dataclass, field
+
+import requests
+from django.utils.translation import gettext as _
+
+from ..core.config import get_properties
+from ..project.baseline import record
+from ..project.pages import PageRef
+from ..project.protection import portal_pages
+from ..sources.http import check_deadline, check_waits
+from ..sources.wikibase import ENTITIES_PER_REQUEST, get_entities
+from .payload.bodies import statement_url
+from .payload.errors import PortalUnavailable
+from .problems import Problem
+
+_logger = logging.getLogger(__name__)
+
+# The edits of the payload and the list of its curated pages
+EDIT = 'EDIT'
+CURATED = 'CURATED'
+# The summary of every edit on the portal
+SUMMARY = 'Curated with MaRDMO'
+# Sections and properties MaRDMO does not curate yet (#241, PR 5)
+UNSUPPORTED_SECTIONS = ('formulation', 'quantity')
+UNSUPPORTED_PROPERTIES = ('defining formula', 'in defining formula', 'symbol represents')
+
+_ITEM_KEY = re.compile(r'^Item\d+$')
+
+
+@dataclass
+class Plan:
+    '''What curating changes on the portal.
+
+    Attributes:
+        edits:    The ``EDIT<n>`` entries of the payload.
+        items:    Per curated item, what the preview shows: ``qid``, ``label``,
+                  ``tab``, ``section`` and ``changes`` (``kind``: label,
+                  description, alias, removed, added; ``old``, ``new``).
+        problems: Conflicts and what cannot be curated yet; they stop the export.
+        hints:    Statements removed from items whose page is not curated: they stay.
+        pages:    ``[section, page, qid]`` of the curated pages.
+    '''
+    edits: dict = field(default_factory=dict)
+    items: list = field(default_factory=list)
+    problems: list = field(default_factory=list)
+    hints: list = field(default_factory=list)
+    pages: list = field(default_factory=list)
+
+
+# The statements of an export
+
+def _resolve(payload, value):
+    '''*value* of *payload* with an item placeholder (``Item<n>``) replaced by its QID or what makes it new.'''
+    if isinstance(value, str) and _ITEM_KEY.match(value):
+        item = payload.get(value) or {}
+        return item.get('id') or f"new:{item.get('label', '')}|{item.get('description', '')}"
+    return value
+
+
+def _hashable(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False) if isinstance(value, (dict, list)) else value
+
+
+@dataclass(frozen=True)
+class Statement:
+    '''A statement of an export on an existing item, its items resolved: comparable between two exports.'''
+    subject: str
+    property: str
+    data_type: str
+    value: object
+    qualifiers: frozenset
+
+    @property
+    def content(self):
+        return json.loads(self.value) if isinstance(self.value, str) and self.value[:1] in '{[' else self.value
+
+
+def statements(payload):
+    '''``{subject QID: {Statement}}`` of the statements of *payload* on existing items (its ``RELATION`` entries).'''
+    found = {}
+    for key, entry in payload.items():
+        if not key.startswith('RELATION'):
+            continue
+        subject = _resolve(payload, entry['url'].split('/')[-2])
+        statement = entry['payload']['statement']
+        qualifiers = frozenset(
+            (qualifier['property']['id'], qualifier['property']['data_type'],
+             _hashable(_resolve(payload, qualifier['value']['content'])))
+            for qualifier in statement.get('qualifiers', []))
+        found.setdefault(subject, set()).add(Statement(
+            subject, statement['property']['id'], statement['property']['data_type'],
+            _hashable(_resolve(payload, statement['value']['content'])), qualifiers))
+    return found
+
+
+def aliases(payload):
+    '''``{subject QID: {alias}}`` of the aliases of *payload* added to existing items (its ``ALIAS`` entries).'''
+    found = {}
+    for key, entry in payload.items():
+        if key.startswith('ALIAS'):
+            subject = _resolve(payload, entry['url'].split('/')[-3])
+            found.setdefault(subject, set()).update(entry['payload'].get('aliases', []))
+    return found
+
+
+# The portal now
+
+def _portal(qids, api_url, deadline):
+    '''``{qid: entity}`` (labels, descriptions, aliases and claims) of the curated items on the portal now.'''
+    entities = {}
+    qids = sorted(qids)
+    for start in range(0, len(qids), ENTITIES_PER_REQUEST):
+        try:
+            entities.update(get_entities(api_url, qids[start:start + ENTITIES_PER_REQUEST],
+                                         'labels|descriptions|aliases|claims', languages='en',
+                                         waits=check_waits(), deadline=deadline))
+        except (requests.exceptions.RequestException, ValueError) as error:
+            _logger.warning('The curated items could not be read: %s', error)
+            raise PortalUnavailable(_('Could not read the curated items on the MaRDI Portal (API not reachable). '
+                                      'Nothing was exported; please try again later.')) from error
+    return entities
+
+
+def _text(entity, kind):
+    return ((entity.get(kind) or {}).get('en') or {}).get('value') or ''
+
+
+def _snak_value(snak):
+    '''The value of a portal snak as the payload writes it, or ``None`` (no value).'''
+    value = (snak.get('datavalue') or {}).get('value')
+    if isinstance(value, dict) and value.get('entity-type') == 'item':
+        return value.get('id')
+    if isinstance(value, dict) and 'amount' in value:
+        return {'amount': str(value['amount']).lstrip('+'), 'unit': str(value.get('unit', '1')).rsplit('/', 1)[-1]}
+    if isinstance(value, dict) and 'time' in value:
+        return {'time': value['time'], 'precision': value.get('precision')}
+    return value
+
+
+def _same(statement_value, data_type, snak):
+    '''Whether the portal *snak* holds the statement's value.'''
+    wanted = json.loads(statement_value) if isinstance(statement_value, str) and statement_value[:1] == '{' \
+        else statement_value
+    portal = _snak_value(snak)
+    if portal is None:
+        return False
+    if data_type == 'quantity' and isinstance(wanted, dict):
+        return portal == {'amount': str(wanted.get('amount', '')).lstrip('+'),
+                          'unit': str(wanted.get('unit', '1')).rsplit('/', 1)[-1]}
+    if data_type == 'time' and isinstance(wanted, dict):
+        return portal['time'] == wanted.get('time') and wanted.get('precision', portal['precision']) == \
+            portal['precision']
+    if data_type == 'monolingualtext':
+        text, language = (wanted.get('text'), wanted.get('language', 'en')) if isinstance(wanted, dict) \
+            else (wanted, 'en')
+        return isinstance(portal, dict) and portal.get('text') == text and portal.get('language') == language
+    return portal == wanted
+
+
+def _qualifiers_of(claim):
+    return [(prop, snak) for prop, snaks in (claim.get('qualifiers') or {}).items() for snak in snaks]
+
+
+def _matches(claim, statement):
+    '''``'exact'``, ``'more'`` (the portal's statement has more: qualifiers or references) or ``None``.'''
+    if not _same(statement.value, statement.data_type, claim.get('mainsnak', {})):
+        return None
+    portal = _qualifiers_of(claim)
+    if not all(any(prop == q_prop and _same(q_value, q_type, snak) for prop, snak in portal)
+               for q_prop, q_type, q_value in statement.qualifiers):
+        return None
+    if len(portal) > len(statement.qualifiers) or claim.get('references'):
+        return 'more'
+    return 'exact'
+
+
+# The plan
+
+def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url, deadline=None, names=None):
+    '''What curating the pages *pages* changes on the portal: a :class:`Plan`.
+
+    Args:
+        project:        The project.
+        pages:          ``{(section, page): Baseline}`` of the curated pages.
+        loaded_payload: The payload of the export as loaded.
+        payload:        The payload of the export now.
+        loaded:         The answers as loaded.
+        answers:        The answers now.
+        url:            The portal's URL (the REST API's endpoints).
+        api_url:        The portal's action API (the items now).
+        deadline:       :func:`time.monotonic` value after which no retry starts.
+        names:          ``{section: title}`` as the preview names the sections.
+    '''
+    result = Plan()
+    if not pages:
+        return result
+    names = names or {}
+    tabs = _tabs(project)
+    properties = get_properties()
+    pid_names = {pid: name for name, pid in properties.items()}
+    unsupported = {properties.get(name) for name in UNSUPPORTED_PROPERTIES} - {None}
+    before, now = statements(loaded_payload), statements(payload)
+    aliases_before, aliases_now = aliases(loaded_payload), aliases(payload)
+    curated = {baseline.qid for baseline in pages.values()}
+    portal = _portal(curated, api_url, deadline or check_deadline())
+    labels = _item_labels(loaded_payload, payload)
+
+    for (section, page), baseline in sorted(pages.items()):
+        qid = baseline.qid
+        tab, label = tabs.get((section, page), ('', ''))
+        ref = PageRef(section, page, label or qid, tab or str(page + 1), f'mardi:{qid}')
+        title = names.get(section, section)
+        result.pages.append([section, page, qid])
+        changes = []
+        entity = portal.get(qid) or {}
+        removed = sorted(before.get(qid, set()) - now.get(qid, set()), key=repr)
+        added = sorted(now.get(qid, set()) - before.get(qid, set()), key=repr)
+
+        def problem(message, title=title, ref=ref):
+            result.problems.append(Problem(title, ref, message))
+
+        if section in UNSUPPORTED_SECTIONS and (removed or added or _texts_changed(loaded, answers, section, page)):
+            problem(_('Curating formulas and quantities is not possible yet: restore the changed answers or stop '
+                      'curating the item'))
+            continue
+        if any(statement.property in unsupported for statement in removed + added):
+            problem(_('Curating formulas and symbols is not possible yet: restore the changed answers or stop '
+                      'curating the item'))
+            continue
+
+        conflicts = len(result.problems)
+        for kind in ('label', 'description'):
+            key = 'Name' if kind == 'label' else 'Description'
+            old, new = (_page_text(loaded, section, page, key), _page_text(answers, section, page, key))
+            if old == new:
+                continue
+            on_portal = _text(entity, f'{kind}s')
+            if on_portal == new:
+                continue
+            if on_portal != old:
+                problem((_('The label of the item was changed on the MaRDI Portal since it was loaded ("{portal}"); '
+                           'MaRDMO overwrites nothing: restore your answer, or select the item again') if kind == 'label'
+                         else _('The description of the item was changed on the MaRDI Portal since it was loaded '
+                                '("{portal}"); MaRDMO overwrites nothing: restore your answer, or select the item '
+                                'again')).format(portal=on_portal))
+                continue
+            if kind == 'label' and not new:
+                problem(_('A portal item needs a label'))
+                continue
+            changes.append({'kind': kind, 'old': old, 'new': new})
+            _edit(result, url, qid, 'put' if new else 'delete', f'{kind}s/en',
+                  {kind: new, 'comment': SUMMARY} if new else {'comment': SUMMARY}, kind, old, new)
+
+        claims = entity.get('claims') or {}
+        for statement in removed:
+            shown = _shown(statement, pid_names, labels)
+            candidates = [(claim, _matches(claim, statement)) for claim in claims.get(statement.property, [])]
+            exact = [claim for claim, match in candidates if match == 'exact']
+            if exact:
+                for claim in exact:
+                    changes.append({'kind': 'removed', 'old': shown, 'new': ''})
+                    _edit(result, url, qid, 'delete', f"statements/{claim['id']}", {'comment': SUMMARY},
+                          'removed', shown, '')
+            elif any(match == 'more' for _claim, match in candidates):
+                problem(_('"{statement}" has qualifiers or references on the MaRDI Portal that MaRDMO does not show: '
+                          'remove it on the portal, or restore your answer').format(statement=shown))
+            elif _changed_elsewhere(statement, claims, before.get(qid, set())):
+                problem(_('"{statement}" was changed on the MaRDI Portal since the item was loaded; MaRDMO '
+                          'overwrites nothing: restore your answer, or select the item again').format(
+                              statement=shown))
+        for statement in added:
+            changes.append({'kind': 'added', 'old': '', 'new': _shown(statement, pid_names, labels)})
+
+        portal_aliases = [entry.get('value') for entry in ((entity.get('aliases') or {}).get('en') or [])]
+        for alias in sorted(aliases_before.get(qid, set()) - aliases_now.get(qid, set())):
+            if alias in portal_aliases:
+                changes.append({'kind': 'alias', 'old': alias, 'new': ''})
+                _edit(result, url, qid, 'patch', 'aliases',
+                      {'patch': [{'op': 'remove', 'path': f'/en/{portal_aliases.index(alias)}'}], 'comment': SUMMARY},
+                      'alias', alias, '')
+                portal_aliases.remove(alias)
+        for alias in sorted(aliases_now.get(qid, set()) - aliases_before.get(qid, set())):
+            changes.append({'kind': 'alias', 'old': '', 'new': alias})
+
+        if len(result.problems) > conflicts:
+            # A conflict stops the whole item: nothing of it is shown as a change
+            result.edits = {key: edit for key, edit in result.edits.items() if edit['qid'] != qid}
+            continue
+        if changes:
+            result.items.append({'qid': qid, 'label': label or qid, 'tab': tab, 'section': title,
+                                 'changes': changes})
+
+    for subject in sorted(set(before) - curated):
+        if not (isinstance(subject, str) and subject.startswith('Q')):
+            continue
+        for statement in sorted(before[subject] - now.get(subject, set()), key=repr):
+            result.hints.append(Problem(_('MaRDI Portal'), None, _(
+                '"{statement}" stays on the portal item {qid}: only the items whose tab you curate are changed '
+                'there').format(statement=_shown(statement, pid_names, labels), qid=subject), hint=True))
+    return result
+
+
+def _edit(result, url, qid, method, path, body, kind, old, new):
+    entity = statement_url(url, qid).rsplit('/statements', 1)[0]
+    result.edits[f'{EDIT}{len(result.edits) + 1:04d}'] = {
+        'qid': qid, 'method': method, 'url': f'{entity}/{path}', 'payload': body,
+        'kind': kind, 'old': old, 'new': new, 'done': False}
+
+
+def _page_text(answers, section, page, key):
+    value = ((answers.get(section) or {}).get(page) or {}).get(key)
+    return (value or '').strip() if isinstance(value, str) else ''
+
+
+def _texts_changed(loaded, answers, section, page):
+    return ((loaded.get(section) or {}).get(page)) != ((answers.get(section) or {}).get(page))
+
+
+def _changed_elsewhere(statement, claims, loaded):
+    '''Whether the portal has a statement of the property that the export as loaded did not have: changed since.'''
+    for claim in claims.get(statement.property, []):
+        if not any(_matches(claim, known) for known in loaded if known.property == statement.property):
+            return True
+    return False
+
+
+def _item_labels(*payloads):
+    labels = {}
+    for payload in payloads:
+        for key, entry in payload.items():
+            if key.startswith('Item') and entry.get('id') and entry.get('label'):
+                labels.setdefault(entry['id'], entry['label'])
+    return labels
+
+
+def _shown(statement, pid_names, labels):
+    '''The statement as the preview shows it: "property: value".'''
+    value = statement.content
+    if isinstance(value, dict):
+        value = value.get('text') or value.get('amount') or value.get('time') or json.dumps(value)
+    if isinstance(value, str) and value.startswith('new:'):
+        value = value[4:].split('|', 1)[0]
+    elif isinstance(value, str) and value in labels:
+        value = f'{labels[value]} ({value})'
+    return f"{pid_names.get(statement.property, statement.property)}: {value}"
+
+
+def _tabs(project):
+    '''``{(section, page): (tab, label)}`` of the portal pages of the project.'''
+    return {(entry['section'], entry['page']): (entry['name'], entry['label']) for entry in portal_pages(project)}
+
+
+# After the export
+
+def finish(project, payload):
+    '''Give the curated pages of a successful export a new baseline, locked again (#241).
+
+    Only if every edit of the page's item went through; otherwise the page
+    stays curated, and the next export sends what is left.
+    '''
+    failed = {entry['qid'] for key, entry in payload.items() if key.startswith(EDIT) and not entry.get('done')}
+    for section, page, qid in payload.get(CURATED, []):
+        if qid not in failed:
+            record(project.pk, section, page, qid)
+
+
+__all__ = ['CURATED', 'EDIT', 'Plan', 'Statement', 'aliases', 'finish', 'plan', 'statements']

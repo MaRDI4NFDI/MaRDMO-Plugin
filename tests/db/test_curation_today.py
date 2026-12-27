@@ -1,11 +1,11 @@
-'''What the export does today with changes to a MaRDI Portal item: it only adds (#241).
+'''What the export does with changes to a MaRDI Portal item that is not curated: it only adds (#241).
 
 A portal item selected and then changed on its page (recorded portal answers,
 as tests/db/test_export.py): a changed long description is posted as a
 second one, a deleted relation stays on the portal, a relation of another
 type is posted beside the old one.  The payload has no way to change or
-delete a statement.  Curating portal items (#241) changes this on purpose:
-then these tests change with it.
+delete a statement.  A curated item gets the user's changes instead
+(tests/db/test_curation_export.py).
 '''
 import json
 

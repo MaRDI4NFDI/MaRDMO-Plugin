@@ -8,6 +8,7 @@ the values of one attribute.
 from rdmo.domain.models import Attribute
 
 from ..core.constants import BASE_URI
+from .baseline import loaded_values
 from .rules import route
 from ..core.values import nested_set
 from .writes import get_attribute
@@ -84,6 +85,8 @@ def get_answers(project, val, config):
             )
     except Attribute.DoesNotExist:
         values = []
+    # The export of a curated item reads its pages also as they were loaded (#241)
+    values = loaded_values(values, f"{BASE_URI}{config['uri']}")
 
     if not (config["key1"] or config["key2"]):
         return val

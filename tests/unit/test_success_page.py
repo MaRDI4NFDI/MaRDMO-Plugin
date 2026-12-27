@@ -44,3 +44,12 @@ def test_standard_statements_next_to_relations(page):
 def test_standard_statements_of_new_items_are_not_counted(page):
     html = page({'ids': [['Quantity', 'MaRDMO test quantity a', 'Q21983']], 'statements': [COMMUNITY]})
     assert 'standard statement' not in html
+
+
+def test_the_changes_of_curated_items_are_listed(page):
+    html = page({'ids': [], 'statements': [], 'curated': [
+        {'qid': 'Q10', 'kind': 'description', 'old': 'a model', 'new': 'a curated model'},
+        {'qid': 'Q10', 'kind': 'removed', 'old': 'discretized by: other model (Q11)', 'new': ''}]})
+    assert 'Changed on the MaRDI Portal' in html and 'no new items or relations' not in html
+    assert '<del>a model</del> &rarr; a curated model' in html
+    assert '<del>discretized by: other model (Q11)</del>' in html

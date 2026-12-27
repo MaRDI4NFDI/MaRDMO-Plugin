@@ -31,13 +31,15 @@ more, nothing.  Before the additions, the project selected again is
 downloaded as a MaRDMO document and imported into a new empty project
 through RDMO's menus (:func:`json_round_trip`, #360): the copy is the same
 document, downloaded again too, and exporting it posts nothing.  At the end no item holds a statement twice (:func:`twice`,
-#284).  Wikidata and the citation services are answered
+#284).  Last, synthetic_model's model A is curated (``tests/e2e/curation.py``, #241): the export changes exactly
+what the user changed, and refuses a conflict.  Wikidata and the citation services are answered
 from recordings (``e2e_<name>``, after those of the other tests).
 '''
 import copy
 import json
 import os
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import requests
@@ -58,6 +60,7 @@ from tests.db.test_documents import json_round_trip
 from tests.db.test_export import imported
 
 from .additions import ADDITIONS, in_order, named
+from .curation import curate_model
 from .conftest import eventually
 from .foreign import FOREIGN, edit_as_someone_else, unchanged
 from .portal_copies import catalog_key, copy_portal_items
@@ -286,3 +289,10 @@ def test_export_and_export_again(name, project, recorded, headers, by_name, clie
 
     # Each statement once, also where a relation was entered on both pages (#284)
     assert twice(documentation, again) == []
+
+    # Curating model A (#241): exactly the user's changes on the Wikibase, someone else's edits stay, conflicts refused
+    if name == 'synthetic_model':
+        helpers = SimpleNamespace(answers_of=answers_of, select_again=select_again, upload=upload, to_post=to_post,
+                                  nothing=NOTHING)
+        curate_model(again, project, headers, helpers)
+        assert unchanged(main_item, edits, headers) == []

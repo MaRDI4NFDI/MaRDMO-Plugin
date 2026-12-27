@@ -61,6 +61,7 @@ from .records import DOMAIN, PageRecords, page_answers, page_of, section_of
 
 __all__ = ['ATTRIBUTE', 'Baseline', 'DOMAIN', 'LoadedRows', 'baseline_of', 'filled_page', 'is_own', 'lock',
            'locked_places', 'loaded_pages', 'loaded_places', 'loaded_rows', 'page_answers', 'page_of', 'record',
+           'as_loaded', 'loaded_values', 'curated_pages',
            'recording', 'relock', 'section_of']
 
 # The pages filled while the router's handler runs: {(project ID, section, page): QID}
@@ -383,6 +384,63 @@ def loaded_places(project):
     """The places of all answers the project's pages loaded from the MaRDI Portal (curated or not)."""
     return {_place(answer) for (section, _), baseline in loaded_pages(project).items()
             for answer in baseline.answers if not is_own(answer[0], answer[1], section)}
+
+
+def curated_pages(project):
+    """``{(section, page): Baseline}`` of the pages of the project whose item is being curated (#241)."""
+    return {place: baseline for place, baseline in loaded_pages(project).items() if baseline.curate}
+
+
+@dataclass(frozen=True)
+class LoadedAnswer:
+    '''An answer of a baseline in the shape of RDMO's ``Value``, as the readers of the answers use it.'''
+
+    attribute_uri: str
+    set_prefix: str
+    set_index: int
+    collection_index: int
+    text: str
+    option_uri: str
+    external_id: str
+
+    @property
+    def option(self):
+        return self.option_uri or None
+
+
+_AS_LOADED = ContextVar('mardmo_as_loaded', default=None)
+
+
+@contextmanager
+def as_loaded(pages):
+    '''Inside this block the answers of *pages* (``{(section, page): Baseline}``) are read as MaRDMO loaded them.
+
+    The export of a curated item compares the documentation as it is with
+    the documentation as it was loaded (#241, :func:`loaded_values`).
+    '''
+    token = _AS_LOADED.set(dict(pages))
+    try:
+        yield
+    finally:
+        _AS_LOADED.reset(token)
+
+
+def loaded_values(values, uri):
+    '''*values*, the project's answers of the attribute *uri*, with the pages of :func:`as_loaded` as loaded.
+
+    Outside :func:`as_loaded` *values* as they are.  Inside, the answers of
+    those pages are left out and their baseline's answers of *uri* come in
+    their place (:class:`LoadedAnswer`).
+    '''
+    pages = _AS_LOADED.get()
+    section = section_of(uri)
+    replaced = {page: baseline for (key, page), baseline in (pages or {}).items() if key == section}
+    if not replaced:
+        return values
+    answers = [value for value in values if page_of(value) not in replaced]
+    for baseline in replaced.values():
+        answers.extend(LoadedAnswer(*answer) for answer in baseline.answers if answer[0] == uri)
+    return answers
 
 
 STORE = _BaselineRecords(ATTRIBUTE, 'baseline', 'what it loads from the MaRDI Portal')

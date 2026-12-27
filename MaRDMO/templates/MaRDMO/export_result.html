@@ -32,7 +32,7 @@ window.MathJax = {
         </div>
     {% endif %}
 
-    {% if grouped_ids or relation_stmts %}
+    {% if grouped_ids or relation_stmts or curated %}
 
         <!-- Tab buttons -->
         <div class="result-tabs">
@@ -89,6 +89,16 @@ window.MathJax = {
                             {% if q.obj_url %}<a href="{{q.obj_url}}" target="_blank">{{q.obj}}</a>{% elif q.obj_qid %}<a href="{{mardi_uri}}{{q.obj_qid}}">{{q.obj}}</a>{% else %}{{q.obj}}{% endif %}
                         </p>
                     {% endfor %}
+                {% endfor %}
+            {% endif %}
+            {% if curated %}
+                <p class="result-title result-title-curated">{% translate "Changed on the MaRDI Portal" %}</p>
+                {% for change in curated %}
+                    <p class="result-curated" data-kind="{{ change.kind }}">
+                        <a href="{{mardi_uri}}{{change.qid}}">{{change.qid}}</a>&nbsp;
+                        {% if change.kind == 'label' %}<em>{% translate "Label" %}</em>{% elif change.kind == 'description' %}<em>{% translate "Description" %}</em>{% elif change.kind == 'alias' %}<em>{% translate "Alias" %}</em>{% else %}<em>{% translate "removed" %}</em>{% endif %}:
+                        {% if change.old %}<del>{{ change.old }}</del>{% endif %}{% if change.old and change.new %} &rarr; {% endif %}{% if change.new %}{{ change.new }}{% endif %}
+                    </p>
                 {% endfor %}
             {% endif %}
             {% if standard_added %}

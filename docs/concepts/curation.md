@@ -3,9 +3,9 @@
 MaRDMO is to curate the MaRDI Portal items it documents: change and delete
 their statements, within its scope (#241).  It builds on the *baseline*: what
 MaRDMO loaded for an item.  The baseline also *protects* the item: what MaRDMO
-loaded is locked until the user switches curating on.  Until curating reaches
-the export, the export only adds, as before (`tests/db/test_curation_today.py`
-pins this down).
+loaded is locked until the user switches curating on.  Without curating the
+export only adds, as before (`tests/db/test_curation_today.py` pins this
+down); a curated item gets the user's changes ([The export](#the-export)).
 
 ## The baseline
 
@@ -68,10 +68,10 @@ project; MaRDMO 0.8.1 has no tables (#350).
   in both cases the copy gets no baseline and the item is only protected.
 
 The baseline holds copies, not links to RDMO's answers: RDMO deletes and
-recreates answers.  At the export, curating will turn the baseline answers and
+recreates answers.  At the export, curating turns the baseline answers and
 the current answers into statements with the export's own mapping (including
 its direction, e.g. a model's research problem is a statement of the problem,
-*modelled by*), and compare both with the portal.
+*modelled by*), and compares both with the portal ([The export](#the-export)).
 
 ## Protection
 
@@ -127,6 +127,51 @@ template of a new item (the page then has no baseline, and nothing is locked).
   documentation, not its settings.
 - **"Use this item"** in the preview gives no baseline: the page's answers are
   the user's, nothing is locked.
+
+## The export
+
+A page whose curating is switched on sends the user's changes to its item
+(`MaRDMO.export.curation`, #241).
+
+- **Two exports, one difference.**  The export is built twice: from the
+  answers as MaRDMO loaded them (`as_loaded`: the curated pages' answers come
+  from their baselines; `MaRDMO.main.curated_answers`) and from the answers
+  now.  Both go through the same export, so the item comes out in the portal's
+  terms.  A statement of the curated item in the export as loaded but not in
+  the export now was *removed*; one only in the export now is *added*, posted
+  as every statement is.  Label and description are compared as the pages
+  have them; an alias as loaded but no longer there was removed.  The other
+  pages are the same in both exports, so the difference is the curated pages'
+  alone.
+- **Three-way at the export.**  The item is read from the portal again
+  (labels, descriptions, aliases, claims).  A removed statement is deleted by
+  its statement ID if the portal has it exactly (value and qualifiers); one
+  with more there (qualifiers or references MaRDMO does not show) is not
+  deleted.  A label or description is set if the portal has what was loaded;
+  if it has what the user wrote, nothing is to do.  Whatever someone else
+  changed since loading that the user changed too is a **conflict**: MaRDMO
+  overwrites nothing, the preview lists it, and the export waits until the
+  user restores the answer or selects the item again.  A conflict drops every
+  edit of its item.
+- **Only the curated items.**  A statement stored on another item (a
+  relation stated on the other side, e.g. *specialized by* on the general
+  model) is not removed while that item's tab is not curated: a hint says it
+  stays.  Items are never deleted: deleting a tab removes the item from the
+  documentation only.
+- **Not yet:** formulas, symbols and quantities (the formulation and quantity
+  pages, the formula properties) are refused with a problem until PR 5 of #241.
+- **The preview** lists the changes per item (box "Changes on the MaRDI
+  Portal": label and description old → new, aliases, removed and added
+  statements), and the export asks for a confirmation ("I want to change these
+  items on the MaRDI Portal"); without it, nothing is exported.
+- **The upload** sends the edits (`EDIT<n>` entries of the payload: `PUT`
+  label or description, `DELETE` statement, `PATCH` aliases, each with the
+  summary "Curated with MaRDMO") after the new items and statements, so a
+  replaced value is never missing.  A statement already deleted on the portal
+  counts as done.  The result page lists the changes.
+- **Afterwards** each curated page whose edits all went through gets its
+  answers as the new baseline and is locked again (`finish`); one with a
+  failed edit stays curated, and the next export sends what is left.
 
 **The baseline never breaks the fill-in.**  Each access runs in a savepoint
 of its own (`safely`); a database error is logged once and otherwise

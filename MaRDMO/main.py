@@ -25,6 +25,7 @@ from .project.answers import get_answers, process_question_dict
 from .export.ordering import topological_order
 from .project.pages import describe_items_without_page, distinguish_publications, link_to_pages
 from .project.writes import batched_writes
+from .project.baseline import as_loaded, curated_pages
 from .export.oauth2 import credentials, portal_client, start_upload
 from .project.pages import add_tab_names, interview_urls
 from .export.problems import attach as attach_problems, report_lines
@@ -111,6 +112,20 @@ def documentation_answers(project, mode = 'submit'):
     return answers, options
 
 
+def curated_answers(project):
+    '''``(pages, answers)``: the curated pages (#241) and the answers with them as loaded, or ``({}, None)``.
+
+    The export compares the answers with those as MaRDMO loaded them
+    (:func:`MaRDMO.export.curation.plan`).
+    '''
+    pages = curated_pages(project)
+    if not pages:
+        return {}, None
+    with as_loaded(pages):
+        loaded, __ = documentation_answers(project)
+    return pages, loaded
+
+
 def preview_context(provider, template, answers, option, submit_label, duplicates=None, gate=None):
     """The context of the preview (``MaRDMO/preview.html``) of *provider*.
 
@@ -169,6 +184,8 @@ CHANGED_HINT = _('Something changed since the preview. Open the preview again, f
                  'then export.')
 UNCONFIRMED_HINT = _('Answers imported from a source wait for your check. Check them in the questionnaire and '
                      'confirm each tab ("I checked this tab"), then export. Nothing was exported.')
+CURATE_HINT = _('The export changes items of the MaRDI Portal you curate. Confirm the changes in the preview '
+                '("I want to change these items on the MaRDI Portal"), then export. Nothing was exported.')
 UNREACHABLE_HINT = _('The MaRDI Portal is not reachable at the moment, so the documentation could not be '
                      'checked completely. Nothing was exported; please try again shortly.')
 
@@ -212,8 +229,10 @@ class MaRDMOExportProvider(_Step, Export):
         # Items that are on the MaRDI Portal already, at the top (#141)
         duplicates = preview_duplicates(self.project, answers, prepare_class())
         # Everything the export checks, so a clean preview exports (#152)
+        curated, loaded = curated_answers(self.project)
         gate = pipeline.run(self.project, answers, prepare_class, checks_class,
-                            preview=True, duplicates=duplicates, unconfirmed=self._unconfirmed())
+                            preview=True, duplicates=duplicates, unconfirmed=self._unconfirmed(),
+                            curated=curated, loaded=loaded)
         # The red marks of the pages are these problems (#152), the blue ones the hints (#167)
         attach_problems(answers, gate.problems + gate.hints)
         return self.html('MaRDMO/preview.html', preview_context(
@@ -270,8 +289,9 @@ class MaRDMOExportProvider(_Step, Export):
         MaRDI Portal).  The payload waits in the session for :meth:`start_upload`.
         """
         answers, __ = self.get_post_data()
+        curated, loaded = curated_answers(self.project)
         gate = pipeline.run(self.project, answers, catalog.prepare_class, catalog.checks_class,
-                            unconfirmed=self._unconfirmed())
+                            unconfirmed=self._unconfirmed(), curated=curated, loaded=loaded)
         if gate.unconfirmed:
             return self.error(_('Imported answers not checked'), UNCONFIRMED_HINT,
                               *[f'{_(page["title"])}, {page["label"]} ({page["name"]})' if page['label']
@@ -284,6 +304,9 @@ class MaRDMOExportProvider(_Step, Export):
         if gate.problems:
             return self.error(_('Incomplete or Inconsistent Documentation'),
                               CHANGED_HINT, *report_lines(gate.problems), back=True)
+        if gate.curation and not self.request.POST.get('curate'):
+            # Changing portal items needs the user's word (#241)
+            return self.error(_('Changes on the MaRDI Portal not confirmed'), CURATE_HINT, back=True)
         self.session.set('export', {'project': self.project.pk, 'payload': gate.payload,
                                     'dependency': list(topological_order(gate.dependency))})
         return self.client.redirect(next_method='start_upload')
