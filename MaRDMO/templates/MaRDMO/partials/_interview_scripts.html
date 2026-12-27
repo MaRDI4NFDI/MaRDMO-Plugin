@@ -13,7 +13,10 @@ mardmo_interview_scripts of an operator's theme (#349):
   in the catalogs with tab names (MaRDMO.core.tabs; tab_names);
 - the review of imported answers: their source, the mark of inferred ones,
   the confirmation per tab (MaRDMO/js/review.js, #361), if the instance has
-  MaRDMO's URLs (review_url).
+  MaRDMO's URLs (review_url);
+- the portal line of a tab of a MaRDI Portal item: locked or curated, the
+  switch, the notice when deleting the tab, no "Remove block" for locked rows
+  (MaRDMO/js/curation.js, #241), if the instance has MaRDMO's URLs (curation_url).
 Only the interview of a project of a MaRDMO catalog gets them (MaRDMO.middleware).
 Their look is in MaRDMO/css/interview.css, linked before the scripts: it is
 loaded before they run.  Its link carries data-mardmo-interview
@@ -27,3 +30,4 @@ loaded before they run.  Its link carries data-mardmo-interview
         data-text-wikidata="{% translate 'MaRDMO is filling in the documentation from Wikidata…' %}" defer></script>
 <script src="{% mardmo_static 'MaRDMO/js/tabs.js' %}" data-active="{{ tab_names|yesno:'true,false' }}" defer></script>
 {% if review_url %}<script src="{% mardmo_static 'MaRDMO/js/review.js' %}" data-url="{{ review_url }}" data-texts="{{ review_texts }}" defer></script>{% endif %}
+{% if curation_url %}<script src="{% mardmo_static 'MaRDMO/js/curation.js' %}" data-url="{{ curation_url }}" data-item-url="{{ item_url }}" data-texts="{{ curation_texts }}" defer></script>{% endif %}

@@ -111,6 +111,20 @@ template of a new item (the page then has no baseline, and nothing is locked).
   after changes is refused (409, with the changed places) unless the user
   restores the baseline (`restore`): the loaded answers get what the portal
   said again, and are locked.
+- **The portal line** (`MaRDMO/js/curation.js`, `portal_pages`): a tab of a
+  portal item shows a line below RDMO's tab bar, as the review of imported
+  answers does (#361), and below the review's line when the tab has both.
+  Grey with a lock: the item's QID (a link to the portal), how many answers
+  are locked, and "Curate this item on the MaRDI Portal".  Blue while
+  curating: how many loaded answers were changed, and "Stop curating".  After
+  changes, "Stop curating" asks: "Restore the portal's state" or "Keep
+  curating".  Each switch reloads the page, which stays on its tab, so that
+  RDMO shows the answers with their new `disabled`.  The line also hides
+  "Remove block" of a row with locked answers (RDMO's button ignores
+  `disabled`; the guard would refuse it answer by answer) and adds a notice to
+  RDMO's "Delete tab" dialog that nothing is deleted on the portal.  The
+  switch is a line, not a question: questions hold the content of the
+  documentation, not its settings.
 - **"Use this item"** in the preview gives no baseline: the page's answers are
   the user's, nothing is locked.
 

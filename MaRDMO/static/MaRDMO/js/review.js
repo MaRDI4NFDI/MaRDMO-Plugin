@@ -271,9 +271,10 @@ draws nothing.
     })
   }
 
+  // MaRDMO's own elements: the review's, and the portal line's (curation.js), which draws next to it
   function ours(node) {
     return node.nodeType === 1 && node.className && typeof node.className === 'string'
-      && node.className.indexOf('mardmo-review') >= 0
+      && (node.className.indexOf('mardmo-review') >= 0 || node.className.indexOf('mardmo-curation') >= 0)
   }
 
   new MutationObserver(function (mutations) {

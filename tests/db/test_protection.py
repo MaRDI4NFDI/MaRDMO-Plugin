@@ -22,6 +22,7 @@ from rdmo.domain.models import Attribute
 from rdmo.options.models import Option
 from rdmo.projects.imports.copy import copy_project
 from rdmo.projects.models import Membership, Value
+from rdmo.questions.models import Page
 
 from MaRDMO.core.constants import BASE_URI
 from MaRDMO.export.duplicates import Duplicate, reuse
@@ -200,8 +201,9 @@ def test_curating_unlocks_and_stopping_needs_the_baseline_restored(interview):
     assert curated(documentation)
 
     response = switch(client, documentation, False, restore='1')
-    assert response.status_code == 200 and response.json() | {'locked': 0} == {
-        'section': 'model', 'page': 0, 'qid': 'Q6675167', 'curate': False, 'locked': 0, 'changes': 0}
+    assert response.status_code == 200 and response.json() | {'locked': 0, 'rdmo_page': 0} == {
+        'section': 'model', 'page': 0, 'qid': 'Q6675167', 'curate': False, 'locked': 0, 'changes': 0,
+        'name': 'MM1', 'label': 'susceptible infectious model', 'rdmo_page': 0}
     assert model_answer(documentation, 'description').text == description.text
     assert model_answer(documentation, 'model-relatant').external_id == 'mardi:Q6675231'
     assert model_answer(documentation, 'description').disabled and model_answer(documentation, 'model-relatant').disabled
@@ -218,7 +220,9 @@ def test_the_pages_of_the_portal_items_for_the_script(interview):
     documentation, client = interview
     pages = client.get(reverse('mardmo_curation', args=[documentation.pk])).json()['pages']
     model = next(page for page in pages if page['section'] == 'model')
-    assert model == {'section': 'model', 'page': 0, 'qid': 'Q6675167', 'curate': False, 'locked': 12, 'changes': 0}
+    rdmo_page = Page.objects.filter(attribute__uri=f'{BASE_URI}domain/model', sections__catalogs=documentation.catalog).first()
+    assert model == {'section': 'model', 'page': 0, 'qid': 'Q6675167', 'curate': False, 'locked': 12, 'changes': 0,
+                     'name': 'MM1', 'label': 'susceptible infectious model', 'rdmo_page': rdmo_page.pk}
     assert {page['section'] for page in pages} >= {'model', 'formulation', 'problem', 'quantity'}
 
 

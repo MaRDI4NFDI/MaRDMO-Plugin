@@ -53,8 +53,8 @@ from .export.store import (
 from .components.tex_check import check_formula
 from .exchange.review import page_review, review
 from .project.provenance import confirm, unconfirm
-from .project.baseline import baseline_of, loaded_pages, locked_places
-from .project.protection import changes, curate, restore
+from .project.baseline import baseline_of
+from .project.protection import changes, curate, portal_pages, restore
 
 
 @login_required
@@ -244,12 +244,6 @@ def confirm_page(request, project_id, section, page, undo=False):
     return JsonResponse(page_review(project, section, page))
 
 
-def _portal_page(project, section, page, baseline):
-    '''The state of the page of a portal item, as the questionnaire's script reads it (#241).'''
-    return {'section': section, 'page': page, 'qid': baseline.qid, 'curate': baseline.curate,
-            'locked': len(locked_places(baseline, section)), 'changes': len(changes(project, section, page))}
-
-
 @login_required
 @require_GET
 def show_curation(request, project_id):
@@ -259,13 +253,12 @@ def show_curation(request, project_id):
     draws the portal line of the tab bar with it.
 
     Returns:
-        JSON ``{"pages": [{"section", "page", "qid", "curate", "locked", "changes"}]}``:
-        how many answers are locked, and how many of the loaded ones were changed.
+        JSON ``{"pages": [...]}``, as :func:`MaRDMO.project.protection.portal_pages`
+        lists them: among others how many answers are locked, and how many of
+        the loaded ones were changed.
     '''
     project = _project(request, project_id, 'projects.view_value_object')
-    pages = [_portal_page(project, section, page, baseline)
-             for (section, page), baseline in sorted(loaded_pages(project).items())]
-    return JsonResponse({'pages': pages})
+    return JsonResponse({'pages': portal_pages(project)})
 
 
 @login_required
@@ -292,5 +285,5 @@ def switch_curation(request, project_id, section, page, on):
                                  'changes': [list(place) for place in changed]}, status=409)
         if changed:
             restore(project, section, page)
-    baseline = curate(project, section, page, on)
-    return JsonResponse(_portal_page(project, section, page, baseline))
+    curate(project, section, page, on)
+    return JsonResponse(next(entry for entry in portal_pages(project) if (entry['section'], entry['page']) == (section, page)))
