@@ -14,11 +14,9 @@ item was loaded, the user changes it too, and the export refuses: the
 Wikibase keeps the other description.
 '''
 import requests
-from rdmo.projects.models import Value
 
 from MaRDMO import main
 from MaRDMO.core.config import get_properties
-from MaRDMO.core.constants import BASE_URI
 from MaRDMO.export import curation, pipeline
 from MaRDMO.core.catalogs import catalog_of
 from MaRDMO.project.baseline import baseline_of
@@ -47,18 +45,20 @@ def objects(entity, prop):
     return {statement['value'].get('content') for statement in entity.get('statements', {}).get(prop, [])}
 
 
-def row_to(project, page, relation, option, to, prefix):
-    '''The answers of the one row of the block *relation* (``model-relation``) of *page* with the relation *option*
-    (``mathmoddb/specializes``) to the page *to*: a page may have several rows to one item.'''
+def unrelate(project, page, relation, option, to, prefix):
+    '''Remove the page *to* from the block *relation* (``model-relation``) of *page* with the relation *option*
+    (``mathmoddb/specializes``), as a user does: selected again, relatants of one relation type share a row
+    (MaRDMO/components/fill/adders.py), so only the relatant goes, and the relation with it once the row is empty.'''
     relatant = relation.replace('-relation', '-relatant')
     rows = [value.set_index for value in values(project, f'{page.section}/{relation}', set_prefix=prefix,
                                                 option__uri__endswith=option)
             if values(project, f'{page.section}/{relatant}', set_prefix=prefix, set_index=value.set_index,
                       external_id=to.external_id).exists()]
     assert len(rows) == 1, (relation, option, to.name, rows)
-    return Value.objects.filter(project=project, snapshot=None, set_prefix=prefix, set_index=rows[0],
-                                attribute__uri__in=[f'{BASE_URI}domain/{page.section}/{relation}',
-                                                    f'{BASE_URI}domain/{page.section}/{relatant}'])
+    row = {'set_prefix': prefix, 'set_index': rows[0]}
+    values(project, f'{page.section}/{relatant}', external_id=to.external_id, **row).delete()
+    if not values(project, f'{page.section}/{relatant}', **row).exists():
+        values(project, f'{page.section}/{relation}', **row).delete()
 
 
 def curate_model(documentation, project, headers, helpers):
@@ -82,9 +82,9 @@ def curate_model(documentation, project, headers, helpers):
     values(again, 'model/name', set_prefix=index).update(text=model_a.name + CURATED)
     values(again, 'model/description', set_prefix=index).update(text=model_a.description + CURATED)
     values(again, 'model/alias', set_prefix=index, text=f'{ADDED} model alias').delete()
-    row_to(again, model_a, 'formulation-relation', 'mathmoddb/contains-governing-equation', formula,
-           f'{index}|0').delete()
-    row_to(again, model_a, 'model-relation', 'mathmoddb/specializes', model_c, index).delete()
+    unrelate(again, model_a, 'formulation-relation', 'mathmoddb/contains-governing-equation', formula,
+             f'{index}|0')
+    unrelate(again, model_a, 'model-relation', 'mathmoddb/specializes', model_c, index)
 
     found = curated_gate(again, helpers.answers_of)
     assert found.clear, [str(problem) for problem in found.problems]
