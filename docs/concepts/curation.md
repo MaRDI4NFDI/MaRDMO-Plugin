@@ -1,9 +1,11 @@
 # Curating portal items
 
 MaRDMO is to curate the MaRDI Portal items it documents: change and delete
-their statements, within its scope.  It builds on the *baseline*: what
-MaRDMO loaded for an item.  Until curating is done, the export only adds, as
-before (`tests/db/test_curation_today.py` pins this down).
+their statements, within its scope (#241).  It builds on the *baseline*: what
+MaRDMO loaded for an item.  The baseline also *protects* the item: what MaRDMO
+loaded is locked until the user switches curating on.  Until curating reaches
+the export, the export only adds, as before (`tests/db/test_curation_today.py`
+pins this down).
 
 ## The baseline
 
@@ -42,7 +44,8 @@ project; MaRDMO 0.8.1 has no tables (#350).
 - **Selecting again** replaces a page's baseline.
 - **MaRDMO's own later writes** to such a page (`value_editor`, e.g. the preview
   catching up on a publication's class) update its baseline, so they do not look
-  like the user's changes.  Writes that change only the texts or IDs of the
+  like the user's changes; only in the places the baseline has, so what MaRDMO
+  writes into a row the user added stays the user's.  Writes that change only the texts or IDs of the
   user's answers (names of related items, IDs written back after the export,
   "Use this item") need not: curating compares statements, not texts.
 - **Another item, or none:** a page switched to another item (a portal item
@@ -70,8 +73,49 @@ the current answers into statements with the export's own mapping (including
 its direction, e.g. a model's research problem is a statement of the problem,
 *modelled by*), and compare both with the portal.
 
+## Protection
+
+An answer is *locked* if its page has a baseline, curating the item is
+switched off, and the answer is in a place the baseline has (attribute,
+`set_prefix`, `set_index`, `collection_index`; `MaRDMO.project.protection`).
+A relation row is locked as a whole: type, relatant, assumptions, roles.  The
+page's own tab and ID answers stay free, so a portal item can become the
+template of a new item (the page then has no baseline, and nothing is locked).
+
+- **The look: RDMO's `disabled`.**  RDMO 3 greys out an answer whose
+  `disabled` is set and hides its ✕, erase, copy and reuse buttons.  The
+  baseline sets the flag on exactly the locked answers of its page whenever it
+  is saved, followed or forgotten, or curating is switched (`lock`).  RDMO
+  hides "Add" for a question as soon as one of its answers is disabled, so a
+  locked question takes no further entry (another alias, property or
+  relatant) without curating; new rows and blocks stay free.  RDMO copies the
+  flag with the answers: a project copy, snapshot or XML import is locked as
+  its baseline says.  After RDMO copied a tab or imported from the parent
+  project, the router sets the flags anew (`relock`): a copy that got no
+  baseline is not greyed out.  Projects of 0.8.x have baselines but no
+  flags: `python manage.py mardmo_lock` sets them once after updating.
+- **The safety: MaRDMO's guard.**  RDMO's value API does not enforce
+  `disabled`.  Through the questionnaire's value API, the router refuses
+  changing a locked answer or making a new one in a locked place (pre-save),
+  and deleting one (pre-delete; "Remove block" deletes a row answer by
+  answer), with a message RDMO shows at the question; it keeps `disabled` as
+  MaRDMO set it.  Deleting a tab, a project, imports, snapshots and MaRDMO's
+  own writes pass.
+- **Deleting a tab** of a portal item needs no unlocking: it removes the item
+  from the documentation, nothing on the portal.  The answers that refer to it
+  in the places of other pages' baselines stay (`remove_references`).
+- **The switch** (`MaRDMO.views.show_curation`, `switch_curation`): the
+  questionnaire's script lists the portal pages with how many answers are
+  locked and how many loaded answers were changed, and switches curating a
+  page on or off (anyone who may change the project's answers).  Switching off
+  after changes is refused (409, with the changed places) unless the user
+  restores the baseline (`restore`): the loaded answers get what the portal
+  said again, and are locked.
+- **"Use this item"** in the preview gives no baseline: the page's answers are
+  the user's, nothing is locked.
+
 **The baseline never breaks the fill-in.**  Each access runs in a savepoint
-of its own (`_safely`); a database error is logged once and otherwise
+of its own (`safely`); a database error is logged once and otherwise
 ignored, so the fill-in goes on (on PostgreSQL a failed query would otherwise
 spoil the whole open transaction).  Without the attribute (the questionnaire
 of this version not imported) nothing is recorded, which is logged once; a
