@@ -29,9 +29,9 @@ from ..core.properties import get_mathalgodb, get_mathmoddb
 from ..core.config import get_options, get_url
 from ..core.properties import find_reference
 from ..core.constants import BASE_URI
-from ..core.ids import NOT_FOUND, is_own_item
+from ..core.ids import NOT_FOUND, is_item_id, is_own_item
 from ..project.baseline import loaded_rows
-from ..project.pages import add_tab_names, page_ref
+from ..project.pages import PageRef, add_tab_names, page_ref
 from ..core.patterns import LINE_BREAK_RE
 from .problems import Problem
 from ..components.publication.worker import identifiers_of, lookup_identifier
@@ -283,10 +283,10 @@ class ChecksBase:
             hint = known is None or all(_normalized(value) in known for value in values)
         self.err.append(Problem(section, page, message, field, hint=hint))
 
-    def _portal_values(self, item):
+    def _portal_values(self, item, qualifiers=True):
         '''The values of the statements of the portal item *item* (``mardi:Q…``) as text, or ``None``.
 
-        Main values and qualifiers, normalized as :func:`_normalized`.  If the
+        Main values and, unless *qualifiers* is false, qualifiers, normalized as :func:`_normalized`.  If the
         portal does not answer, ``None``: the finding stays a hint, and
         :attr:`unreachable` keeps the export waiting.
         '''
@@ -299,8 +299,9 @@ class ChecksBase:
         found = set()
         for statements in claims.get(qid, {}).values():
             for statement in statements:
-                snaks = [statement.get('mainsnak', {})] + [
-                    snak for qualifiers in statement.get('qualifiers', {}).values() for snak in qualifiers]
+                snaks = [statement.get('mainsnak', {})]
+                if qualifiers:
+                    snaks += [snak for found_snaks in statement.get('qualifiers', {}).values() for snak in found_snaks]
                 for snak in snaks:
                     found |= _snak_texts(snak)
         return found
@@ -348,6 +349,7 @@ class ChecksBase:
                     field   = relation
                 )
             )
+        self._check_self((data.get(relation) or {}).values(), page_name, relation, from_class, to_class)
 
     def _check_optional_static(self, data, page_name, relation, from_class, to_class):
         '''Append an error if an optional single-value relation is selected but its item has no page.
@@ -370,6 +372,27 @@ class ChecksBase:
                     field   = relation
                 )
             )
+        self._check_self((data.get(relation) or {}).values(), page_name, relation, from_class, to_class)
+
+    def _check_self(self, relatants, page, relation, from_class, to_class):
+        '''Report an item related to itself (#435): a problem, or a hint if its portal item has the relation.
+
+        *relatants* are the resolved targets of *relation*.  The item IDs are
+        compared, not the pages: two tabs of one item are the same item.  A
+        qualifier naming the item is no relation: a quantity can be a symbol
+        of its own definition.
+        '''
+        if page is None or not is_item_id(page.item):
+            return
+        if not any((relatant.item if isinstance(relatant, PageRef) else relatant) == page.item
+                   for relatant in relatants):
+            return
+        hint = False
+        if page.portal:
+            known = self._portal_values(page.item, qualifiers=False)
+            hint = known is None or page.item.split(':', 1)[1] in known
+        self.err.append(Problem(from_class, page, _('An item cannot be related to itself ({item})').format(
+            item=_(to_class)), relation, hint=hint))
 
     def _check_without_section_items(self, items, parent_page, parent_class, item_class, items_field=None):
         '''Validate name and description for inline items that have no dedicated section.
@@ -477,7 +500,8 @@ class ChecksBase:
 
         Checks for: missing block (when *optional* is ``False``), entries
         with no relation type, entries pointing to ``"MISSING OBJECT ITEM"``,
-        and entries pointing to own items without page.
+        entries pointing to own items without page, and the item itself
+        (:meth:`_check_self`).
 
         Args:
             data:       Entity answer dict.
@@ -523,6 +547,8 @@ class ChecksBase:
                     field   = relation
                 )
             )
+
+        self._check_self([v['relatant'] for v in entries.values()], page_name, relation, from_class, to_class)
 
     def id_name_description(self, project, data, catalog):
         '''Check that every entity page has a non-empty ID, Name, and Description.

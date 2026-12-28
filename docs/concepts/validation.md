@@ -43,6 +43,15 @@ without its value, a documentation entry of a process step without its
 text.  A page without recorded answers (filled before MaRDMO 0.8.0, or
 without MaRDMO's fill-in) keeps the hints.
 
+### An item related to itself
+
+No item can be related to itself, whatever the relation: the checks report
+"An item cannot be related to itself" on its page, in every catalog
+(`ChecksBase._check_self`).  They compare the items' IDs, so two tabs of one
+item are the same item.  A relation the portal item has already is a hint,
+as an invalid value of the portal item is.  The symbol table is no relation:
+a quantity can be a symbol of its own definition.
+
 ### Assumptions
 
 An approximation (*approximated by*, *approximates*) holds under

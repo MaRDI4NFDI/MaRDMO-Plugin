@@ -213,6 +213,27 @@ def test_a_relation_of_another_type_replaces_the_old_one(si_model):
     assert kinds == ['added', 'removed']
 
 
+@pytest.mark.parametrize('curated', [True, False])
+def test_a_model_related_to_itself_stops_the_export(si_model, curated):
+    '''Before, "discretized by: SI" was added to SI (#435); also as a new row of the locked tab.'''
+    documentation, qid = si_model
+    relatant = model_answer(documentation, 'model-relatant')
+    if curated:
+        change(relatant, external_id=f'mardi:{qid}', text='susceptible infectious model')
+    else:
+        curate(documentation, 'model', 0, False)
+        for value in (model_answer(documentation, 'model-relation'), relatant):
+            value.pk, value.set_index = None, 7
+            if value.external_id:
+                value.external_id, value.text = f'mardi:{qid}', 'susceptible infectious model'
+            value.save()
+    gate = run(documentation)
+    assert not gate.clear and not gate.internal
+    [problem] = gate.problems
+    assert problem.message == 'An item cannot be related to itself (Mathematical Model)'
+    assert problem.page.tab == 'MM1' and problem.field == 'RelationMM'
+
+
 def test_a_changed_long_description_replaces_the_old_one(project, portal):
     documentation, qid = selected(project, portal, 'action_potential_model')
     curate(documentation, 'model', 0, True)
