@@ -273,6 +273,16 @@ def test_a_replaced_statement_removed_on_the_portal_already_is_posted(portal):
     assert [change['kind'] for change in found.items[0]['changes']] == ['added']
 
 
+def test_a_marker_is_never_removed(portal):
+    '''A software implements an algorithm only while one links to it: its community goes with the link.'''
+    from MaRDMO.core.markers import SECTION_MARKERS  # noqa: PLC0415
+    community = get_properties()['community']
+    qid = SECTION_MARKERS['algorithm']['implementing software'].qids()['community']
+    portal['claims'] = {community: [claim('Q10$m', community, qid)]}
+    found = plan({'RELATION1': relation('Q10', community, qid)}, {})
+    assert found.edits == {} and found.items == [] and found.problems == []
+
+
 # A quantity that becomes a quantity kind
 
 def kinds(old, new):

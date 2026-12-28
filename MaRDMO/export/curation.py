@@ -30,7 +30,11 @@ new defining formula (one per item).  The portal statement is replaced
 (``PUT``) instead of deleted, and the new statement is not posted
 (:attr:`Plan.settled`).  A quantity that becomes a quantity kind (or the
 other way round) gets its class replaced; its relations and QUDT IDs follow
-the answers as every statement does.
+the answers as every statement does.  Otherwise curating never removes a
+marker (class, community, profile type): the export gives an item the
+markers of its sections, which can change with the answers of other tabs
+(a software implements an algorithm only while one links to it), and a
+marker is no answer of the user.
 
 A curated tab owns the statements of its answers, whichever item the portal
 stores them on (their origin, #241 PR 4): "model A specializes model C"
@@ -62,7 +66,7 @@ import requests
 from django.utils.translation import gettext as _
 
 from ..core.config import get_properties
-from ..core.markers import SECTION_MARKERS
+from ..core.markers import MARKER_PROPERTIES, SECTION_MARKERS
 from ..core.properties import get_mathmoddb
 from ..project.baseline import baseline_of, record
 from ..project.pages import PageRef
@@ -124,6 +128,19 @@ def _resolve(payload, value):
     return value
 
 
+def _decoded(value):
+    '''A value of a :class:`Statement` as the export wrote it: a dictionary or list back from JSON, a text as it is.
+
+    A text can start like JSON too: an empty symbol, a formula such as ``[A]`` or ``{}^{14}C``.
+    '''
+    if isinstance(value, str) and value[:1] in ('{', '['):
+        try:
+            return json.loads(value)
+        except ValueError:
+            return value
+    return value
+
+
 def _hashable(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False) if isinstance(value, (dict, list)) else value
 
@@ -139,7 +156,7 @@ class Statement:
 
     @property
     def content(self):
-        return json.loads(self.value) if isinstance(self.value, str) and self.value[:1] in '{[' else self.value
+        return _decoded(self.value)
 
 
 def statement_of(payload, entry):
@@ -256,8 +273,9 @@ def _snak_value(snak):
 
 def _same(statement_value, data_type, snak):
     '''Whether the portal *snak* holds the statement's value.'''
-    wanted = json.loads(statement_value) if isinstance(statement_value, str) and statement_value[:1] == '{' \
-        else statement_value
+    wanted = _decoded(statement_value)
+    if not isinstance(wanted, dict):
+        wanted = statement_value        # a text that happens to be JSON (a formula "[1]") stays a text
     portal = _snak_value(snak)
     if portal is None:
         return False
@@ -333,6 +351,7 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
         return result
 
     single = {properties.get(name) for name in SINGLE_PROPERTIES} - {None}
+    markers = _markers(properties)
     keys_now = _keys(payload)
     loaded_tabs = loaded_tabs or pages
     before = statements(loaded_payload)
@@ -355,7 +374,9 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
         changes, changes_elsewhere = [], []
         entity = portal.get(qid) or {}
         old, new = owned[(section, page)]
-        removed, added = sorted(old - new, key=repr), sorted(new - old, key=repr)
+        removed = sorted((statement for statement in old - new if (statement.property, statement.value) not in markers),
+                         key=repr)
+        added = sorted(new - old, key=repr)
         owner = [section, page]
         classes = _kind_change(qid, section, page, loaded, answers, properties)
         if classes:
@@ -497,6 +518,12 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
                              'changes': changes})
     result.settled = [key for edit in result.edits.values() for key in edit.pop('settles', [])]
     return result
+
+
+def _markers(properties):
+    '''``{(property, QID)}`` of every marker of every catalog (:data:`~MaRDMO.core.markers.SECTION_MARKERS`).'''
+    return {(properties.get(MARKER_PROPERTIES[kind]), qid) for sections in SECTION_MARKERS.values()
+            for markers in sections.values() for kind, qid in markers.qids().items() if qid}
 
 
 def _keys(payload):
@@ -647,7 +674,7 @@ def _shown(statement, pid_names, labels):
     shown = (f"{pid_names.get(statement.property, statement.property)}: "
              f"{_shown_value(statement.content, statement.data_type, labels)}")
     for prop, data_type, value in sorted(statement.qualifiers, key=repr):
-        value = json.loads(value) if isinstance(value, str) and value[:1] in '{[' else value
+        value = _decoded(value)
         shown += f"; {pid_names.get(prop, prop)}: {_shown_value(value, data_type, labels)}"
     return shown
 

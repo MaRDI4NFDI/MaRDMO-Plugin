@@ -196,6 +196,16 @@ A page whose curating is switched on sends the user's changes to its item
   changes on an existing item); its relations and QUDT IDs follow the answers
   as every statement does.  The preview shows formulas and symbols as
   rendered TeX.
+- **Markers stay.**  Apart from that class, curating never removes a marker
+  (class, community, profile type): the export gives an item the markers of
+  its sections, and these can change with the answers of other tabs (a
+  software belongs to the software community only while an algorithm links
+  to it).  A marker is no answer of the user.
+- **Removed is missing.**  On a locked page, what a loaded item lacks is a
+  gap of the portal item: a hint, the export goes on (#283).  On a curated
+  page, what the user removed is a problem like on a new page: a required
+  answer (a symbol's quantity, a quantity's class) cannot be deleted, and a
+  row of a block counts as loaded only if it holds exactly what it held.
 - **The preview** lists the changes per item (box "Changes on the MaRDI
   Portal": label and description old → new, aliases, removed, changed and
   added statements), and the export asks for a confirmation ("I want to change these

@@ -202,6 +202,10 @@ class ChecksBase:
         # The project checked (run) and the rows of its portal pages as MaRDMO loaded them (_missing)
         self.project = None
         self._loaded = {}
+        # The curated pages ({(section, page): …}) and the answers as loaded (MaRDMO.main.LoadedDocumentation,
+        # read only when needed): what the user removed on a curated page is no gap of the portal item (#241)
+        self.curated = {}
+        self.as_loaded = None
 
     # -------------------------------------------------------------------------
     # Helpers
@@ -222,12 +226,21 @@ class ChecksBase:
         prevent the export; the preview offers to complete it.  What a row of
         a block lacks (*rows*: the rows of *field* concerned) is a hint only
         if MaRDMO loaded these rows from the portal: a row the user added is
-        written to the portal and must be complete (#283).
+        written to the portal and must be complete (#283).  What the user
+        removed on a curated page is a problem as well (#241).
         '''
         hint = bool(page is not None and page.portal)
         if hint and rows is not None:
             hint = self._rows_loaded(page, field, rows)
+        elif hint and self._removed_by_curating(page, field):
+            hint = False
         self.err.append(Problem(section, page, message, field, hint=hint))
+
+    def _removed_by_curating(self, page, field):
+        '''Whether the user removed *field* of the curated *page*: the page had it when MaRDMO loaded it (#241).'''
+        if field is None or (page.section, page.index) not in self.curated or self.as_loaded is None:
+            return False
+        return bool(((self.as_loaded.answers.get(page.section) or {}).get(page.index) or {}).get(field))
 
     def _incomplete(self, section, page, message, field=None):
         '''Report an entry the user began and left incomplete (an option without its value): a problem.
