@@ -29,6 +29,9 @@ block; inside a question with a locked answer RDMO offers no further entry
   another item (#241, PR 4).  A locked tab of that item that still gives it
   loses the row afterwards (:func:`remove_row`): the lock means that the tab
   shows the portal, and the portal no longer has it.
+- **An ID that does not fit any more:** a quantity that became a quantity
+  kind (or the other way round) loses its QUDT ID on the portal; the tab
+  loses it too once the export is through (:func:`remove_reference`).
 '''
 from django.apps import apps
 from django.db.models import Q
@@ -207,6 +210,22 @@ def remove_row(project, section, page, row, item_id):
                                          attribute__uri=f'{BASE_URI}{questions[key]["uri"]}',
                                          set_prefix=set_prefix, set_index=set_index).delete()
     return removed
+
+
+def remove_reference(project, section, page, option_uri, text):
+    '''Remove the reference (ID) *text* with the option *option_uri* from the tab *page* of *section*.
+
+    MaRDMO's own write, after the export deleted the ID on the portal because
+    it does not fit the item any more (a QUDT ID after a quantity became a
+    quantity kind, #241): kept, it would stop the next export on a tab that
+    is locked again.  Returns the number of answers removed.
+    '''
+    answers = [answer for answer in page_answers(project, section, page).filter(
+        attribute__uri=f'{DOMAIN}{section}/reference', option__uri=option_uri) if (answer.text or '').strip() == text]
+    with internal_write():
+        for answer in answers:
+            answer.delete()
+    return len(answers)
 
 
 def align_row(project, section, page, row, item_id, source):

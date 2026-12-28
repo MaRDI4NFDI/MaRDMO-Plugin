@@ -65,12 +65,12 @@ from dataclasses import dataclass, field
 import requests
 from django.utils.translation import gettext as _
 
-from ..core.config import get_properties
+from ..core.config import get_options, get_properties
 from ..core.markers import MARKER_PROPERTIES, SECTION_MARKERS
 from ..core.properties import get_mathmoddb
 from ..project.baseline import baseline_of, record
 from ..project.pages import PageRef
-from ..project.protection import align_row, portal_pages, remove_row
+from ..project.protection import align_row, portal_pages, remove_reference, remove_row
 from ..sources.http import check_deadline, check_waits
 from ..sources.wikibase import ENTITIES_PER_REQUEST, get_entities
 from .payload.bodies import statement_url
@@ -88,6 +88,8 @@ SUMMARY = 'Curated with MaRDMO'
 SINGLE_PROPERTIES = ('defining formula',)
 # The kinds of a quantity tab: {option key in mathmoddb: section of the markers}
 QUANTITY_KINDS = {'Quantity': 'quantity', 'QuantityKind': 'quantity kind'}
+# The QUDT ID of each kind: {property: option key of the tab's reference}
+QUDT_REFERENCES = {'QUDT quantity kind ID': 'qudt_quantitykind_id', 'QUDT constant ID': 'qudt_constant_id'}
 
 _ITEM_KEY = re.compile(r'^Item\d+$')
 
@@ -449,9 +451,11 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
                     changes_elsewhere.append((subject, change))
                 else:
                     changes.append(change)
+                # The kind changed: its QUDT ID leaves the portal, and then the tab
+                reference = _qudt_reference(statement, properties) if classes and subject == qid else None
                 for claim in exact:
                     _edit(result, url, subject, 'delete', f"statements/{claim['id']}", {'comment': SUMMARY},
-                          'removed', shown, '', owner, rows=rows)
+                          'removed', shown, '', owner, rows=rows, reference=reference)
             elif any(match == 'more' for _claim, match in candidates):
                 problem(_('"{statement}" has qualifiers or references on the MaRDI Portal that MaRDMO does not show: '
                           'remove it on the portal, or restore your answer').format(statement=shown))
@@ -493,7 +497,8 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
                 # Removed on the portal already: the new statement is posted
                 changes.append({'kind': 'added', 'old': '', 'new': shown_new})
         if classes:
-            _replace_kind(result, url, entity, owner, problem, changes, pid_names, labels, *classes)
+            _replace_kind(result, url, entity, owner, problem, changes, pid_names, labels, *classes,
+                          settles=keys_now.get(classes[1]))
         for statement in added:
             changes.append({'kind': 'added', 'old': '', 'new': _shown(statement, pid_names, labels)})
 
@@ -605,33 +610,52 @@ def _kind_change(qid, section, page, loaded, answers, properties):
     return tuple(Statement(qid, prop, 'wikibase-item', cls, frozenset()) for cls in classes)
 
 
-def _replace_kind(result, url, entity, owner, problem, changes, pid_names, labels, statement_old, statement_new):
+def _replace_kind(result, url, entity, owner, problem, changes, pid_names, labels, statement_old, statement_new,
+                  settles=None):
     '''A quantity that became a quantity kind, or the other way round: its class is replaced.
 
-    The class is a marker; the export gives an existing item none that
-    contradicts its own (:func:`~MaRDMO.core.markers.allowed`), so the plan
-    replaces the portal's statement.
+    The two classes do not contradict each other (one family,
+    :data:`~MaRDMO.core.markers.FAMILIES`), so the export posts the new one
+    besides the old one.  The plan replaces the portal's statement instead
+    and settles the posted ones (*settles*, :attr:`Plan.settled`).  Any
+    further statement of the old class is deleted, so that the item has only
+    the new class afterwards.
     '''
     qid, prop, new_class = statement_old.subject, statement_old.property, statement_new.value
     markers = SECTION_MARKERS['model']
     names = {**labels, **{markers[kind].qids()['class']: markers[kind].cls for kind in QUANTITY_KINDS.values()}}
     shown, shown_new = _shown(statement_old, pid_names, names), _shown(statement_new, pid_names, names)
     claims = ((entity.get('claims') or {}).get(prop) or [])
-    if any(_matches(claim, statement_new) == 'exact' for claim in claims):
-        return
+    there = any(_matches(claim, statement_new) for claim in claims)
     candidates = [(claim, _matches(claim, statement_old)) for claim in claims]
     exact = [claim for claim, match in candidates if match == 'exact']
-    body = {'statement': {'property': {'id': prop, 'data_type': 'wikibase-item'},
-                          'value': {'type': 'value', 'content': new_class}}, 'comment': SUMMARY}
-    if exact:
-        changes.append({'kind': 'changed', 'old': shown, 'new': shown_new})
-        _edit(result, url, qid, 'put', f"statements/{exact[0]['id']}", body, 'changed', shown, shown_new, owner)
-    elif any(match == 'more' for _claim, match in candidates):
+    if any(match == 'more' for _claim, match in candidates):
         problem(_('"{statement}" has qualifiers or references on the MaRDI Portal that MaRDMO does not show: '
                   'remove it on the portal, or restore your answer').format(statement=shown))
-    else:
-        changes.append({'kind': 'added', 'old': '', 'new': shown_new})
-        _edit(result, url, qid, 'post', 'statements', body, 'added', '', shown_new, owner)
+        return
+    if not there:
+        body = {'statement': {'property': {'id': prop, 'data_type': 'wikibase-item'},
+                              'value': {'type': 'value', 'content': new_class}}, 'comment': SUMMARY}
+        if exact:
+            changes.append({'kind': 'changed', 'old': shown, 'new': shown_new})
+            _edit(result, url, qid, 'put', f"statements/{exact.pop(0)['id']}", body, 'changed', shown, shown_new,
+                  owner, settles=settles)
+        else:
+            changes.append({'kind': 'added', 'old': '', 'new': shown_new})
+            _edit(result, url, qid, 'post', 'statements', body, 'added', '', shown_new, owner, settles=settles)
+    elif exact:
+        changes.append({'kind': 'removed', 'old': shown, 'new': ''})
+    for claim in exact:
+        _edit(result, url, qid, 'delete', f"statements/{claim['id']}", {'comment': SUMMARY}, 'removed', shown, '',
+              owner)
+
+
+def _qudt_reference(statement, properties):
+    '''``{option, text}`` of the tab's reference that gave the QUDT ID *statement*, or ``None`` (another property).'''
+    for name, key in QUDT_REFERENCES.items():
+        if statement.property == properties.get(name):
+            return {'option': get_options()[key], 'text': statement.value}
+    return None
 
 
 def _owned(given, place):
@@ -662,15 +686,18 @@ def _aligned_rows(statement, given_now, owner, pages, loaded_tabs):
     return rows
 
 
-def _edit(result, url, qid, method, path, body, kind, old, new, owner, rows=None, settles=None):
+def _edit(result, url, qid, method, path, body, kind, old, new, owner, rows=None, settles=None, reference=None):
     '''An ``EDIT<n>`` entry of *result*: a change on the item *qid* for the curated tab *owner*.
 
     *rows*: the rows locked tabs lose once it went through (:func:`finish`).
+    *reference*: the reference the curated tab itself loses then (:func:`_qudt_reference`).
     *settles*: the ``RELATION`` keys whose statement the edit puts on the portal (:attr:`Plan.settled`).
     '''
     entity = statement_url(url, qid).rsplit('/statements', 1)[0]
     edit = {'qid': qid, 'owner': owner, 'method': method, 'url': f'{entity}/{path}', 'payload': body,
             'kind': kind, 'old': old, 'new': new, 'rows': rows or [], 'done': False}
+    if reference:
+        edit['reference'] = reference
     if settles:
         edit['settles'] = list(settles)
     result.edits[f'{EDIT}{len(result.edits) + 1:04d}'] = edit
@@ -738,15 +765,18 @@ def finish(project, payload):
     :func:`~MaRDMO.project.protection.remove_row`); one that gave a
     statement replaced with other qualifiers gets them in its row
     (:func:`~MaRDMO.project.protection.align_row`).  Either gets a new
-    baseline: it shows the portal again.
+    baseline: it shows the portal again.  A curated quantity whose kind
+    changed loses the QUDT ID deleted on the portal.
     '''
     edits = [entry for key, entry in payload.items() if key.startswith(EDIT)]
     failed = {tuple(entry.get('owner') or ()) for entry in edits if not entry.get('done')}
     failed_items = {entry['qid'] for entry in edits if not entry.get('done') and not entry.get('owner')}
-    changed = {}
+    changed, references = {}, {}
     for entry in edits:
         if not entry.get('done'):
             continue
+        if entry.get('reference'):
+            references.setdefault(tuple(entry['owner']), []).append(entry['reference'])
         for row in entry.get('rows') or []:
             section, page = row['tab']
             if baseline_of(project, section, page) is None or baseline_of(project, section, page).qid != row['qid']:
@@ -761,6 +791,8 @@ def finish(project, payload):
     for section, page, qid in payload.get(CURATED, []):
         curated.add((section, page))
         if (section, page) not in failed and qid not in failed_items:
+            for reference in references.get((section, page), []):
+                remove_reference(project, section, page, reference['option'], reference['text'])
             record(project.pk, section, page, qid)
     for (section, page), qid in changed.items():
         if (section, page) not in curated:

@@ -618,6 +618,75 @@ def test_a_quantity_that_becomes_a_quantity_kind(si_model):
     assert found == [('changed', 'put', 'Q6673793', f"instance of: quantity ({classes['quantity']})",
                       f"instance of: kind of quantity ({classes['quantity kind']})"),
                      ('removed', 'delete', 'Q6673694', 'specialized by: contact rate (Q6673793)', '')]
+    assert posted_classes(gate, qid='Q6673793') == []
+
+
+def posted_classes(gate, qid):
+    '''The values of the "instance of" statements the export posts on the portal item *qid* (besides the edits).'''
+    prop = get_properties()['instance of']
+    found = []
+    for key, entry in gate.payload.items():
+        if key.startswith('RELATION') and entry.get('exists') != 'true':
+            statement = curation.statement_of(gate.payload, entry)
+            if (statement.subject, statement.property) == (qid, prop):
+                found.append(statement.value)
+    return found
+
+
+@pytest.mark.parametrize('has', ['old twice', 'both'])
+def test_a_changed_kind_leaves_only_its_class(si_model, someone_else, has):
+    '''The portal item has the old class twice, or both classes: after the change it has the new one, once (#241).'''
+    documentation, _ = si_model
+    prop = get_properties()['instance of']
+    classes = [SECTION_MARKERS['model'][kind].qids()['class'] for kind in ('quantity', 'quantity kind')]
+
+    def edit(entity):
+        if entity['id'] != 'Q6673793':
+            return
+        [claim] = [claim for claim in entity['claims'][prop]
+                   if claim['mainsnak']['datavalue']['value']['id'] == classes[0]]
+        second = copy.deepcopy(claim)
+        second['id'] = 'Q6673793$second'
+        if has == 'both':
+            second['mainsnak']['datavalue']['value']['id'] = classes[1]
+        entity['claims'][prop].append(second)
+
+    someone_else(edit)
+    curate(documentation, 'quantity', 3, True)
+    kind = documentation.values.get(attribute__uri__endswith='/domain/quantity/is-quantity-or-quantity-kind',
+                                    set_index=3)
+    change(kind, option=Option.objects.get(uri=kind.option.uri + '-kind'))
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    found = sorted((entry['kind'], entry['method']) for entry in edits(gate) if entry['old'].startswith('instance of'))
+    assert found == ([('changed', 'put'), ('removed', 'delete')] if has == 'old twice' else [('removed', 'delete')])
+
+
+@pytest.mark.parametrize('through', [True, False])
+def test_a_changed_kind_takes_its_qudt_id_off_the_tab(si_model, through):
+    '''Before, the ID deleted on the portal stayed in the tab, which was locked again: the next export stopped (#241).'''
+    documentation, _ = si_model
+    references = documentation.values.filter(attribute__uri__endswith='/domain/quantity/reference',
+                                             option__uri__endswith='/qudt-quantitykind-id').exclude(text='')
+    reference = references.order_by('set_prefix').first()
+    page = int(reference.set_prefix)
+    curate(documentation, 'quantity', page, True)
+    kind = documentation.values.get(attribute__uri__endswith='/domain/quantity/is-quantity-or-quantity-kind',
+                                    set_prefix='', set_index=page)
+    change(kind, option=Option.objects.get(uri=kind.option.uri.removesuffix('-kind')))
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    [removed] = [entry for entry in edits(gate) if entry.get('reference')]
+    assert removed['method'] == 'delete' and removed['old'] == f'QUDT quantity kind ID: {reference.text}'
+    payload = done(gate) if through else json.loads(json.dumps(gate.payload))
+    curation.finish(documentation, payload)
+    baseline = baseline_of(documentation, 'quantity', page)
+    left = references.filter(set_prefix=str(page)).count()
+    if through:
+        assert left == 0 and not baseline.curate
+        assert not [answer for answer in baseline.answers if answer[0].endswith('/quantity/reference')]
+    else:
+        assert left == 1 and baseline.curate
 
 
 @pytest.mark.parametrize('field, message', [('symbol', 'Missing Formula Symbol'),

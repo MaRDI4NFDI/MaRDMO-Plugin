@@ -201,10 +201,12 @@ A page whose curating is switched on sends the user's changes to its item
   another quantity on the portal still stops the export.
 - **Formulas, symbols and quantities** are curated like every other page.
   A quantity that becomes a quantity kind (or the other way round) gets its
-  class replaced on the portal (the class is a marker, which the export never
-  changes on an existing item); its relations and QUDT IDs follow the answers
-  as every statement does.  The preview shows formulas and symbols as
-  rendered TeX.
+  class replaced on the portal (the class is a marker, which the export
+  otherwise never changes on an existing item) and has only the new class
+  afterwards; its relations and QUDT IDs follow the answers as every
+  statement does.  A QUDT ID that does not fit the new kind is deleted on the
+  portal and, once the export is through, also removed from the tab.  The
+  preview shows formulas and symbols as rendered TeX.
 - **Markers stay.**  Apart from that class, curating never removes a marker
   (class, community, profile type): the export gives an item the markers of
   its sections, and these can change with the answers of other tabs (a
