@@ -358,7 +358,7 @@ msgstr "Name"
 msgid "Description"
 msgstr "Beschreibung"
 
-#: MaRDMO/exchange/preview.py:88 MaRDMO/templates/MaRDMO/export_result.html:99 MaRDMO/templates/MaRDMO/partials/_alias.html:3 MaRDMO/templates/MaRDMO/partials/_curation_changes.html:34
+#: MaRDMO/exchange/preview.py:88 MaRDMO/templates/MaRDMO/export_result.html:99 MaRDMO/templates/MaRDMO/partials/_alias.html:3 MaRDMO/templates/MaRDMO/partials/_curation_changes.html:35
 msgid "Alias"
 msgstr "Alias"
 
@@ -650,43 +650,43 @@ msgstr "Ungültige {identifier} der Publikation: {problem}"
 msgid "Not a publication: {source} has it as \"{kind}\". Document software and data sets on their own pages, or remove this publication"
 msgstr "Keine Publikation: {source} führt sie als „{kind}“. Dokumentieren Sie Software und Datensätze auf eigenen Seiten, oder entfernen Sie diese Publikation"
 
-#: MaRDMO/export/curation.py:253
+#: MaRDMO/export/curation.py:255
 msgid "Could not read the curated items on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Die kuratierten Items konnten im MaRDI Portal nicht gelesen werden (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/curation.py:347
+#: MaRDMO/export/curation.py:349
 msgid "\"{statement}\" of item {item} was removed from the MaRDI Portal since loading; ignored in the export."
 msgstr "„{statement}“ des Items {item} wurde seit dem Laden im MaRDI Portal entfernt; wird beim Export ignoriert."
 
-#: MaRDMO/export/curation.py:401
+#: MaRDMO/export/curation.py:411
 msgid "The label of the item was changed on the MaRDI Portal since it was loaded (\"{portal}\"); MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "Das Label des Items wurde im MaRDI Portal geändert, seit es geladen wurde („{portal}“); MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:403
+#: MaRDMO/export/curation.py:413
 msgid "The description of the item was changed on the MaRDI Portal since it was loaded (\"{portal}\"); MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "Die Beschreibung des Items wurde im MaRDI Portal geändert, seit es geladen wurde („{portal}“); MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:408
+#: MaRDMO/export/curation.py:418
 msgid "A portal item needs a label"
 msgstr "Ein Item des Portals braucht ein Label"
 
-#: MaRDMO/export/curation.py:423
+#: MaRDMO/export/curation.py:433
 msgid "\"{statement}\" has other qualifiers (assumptions) on the tab \"{tab}\" ({section}): make them the same on both tabs"
 msgstr "„{statement}“ hat im Tab „{tab}“ ({section}) andere Qualifikatoren (Annahmen): Gleichen Sie sie in beiden Tabs an"
 
-#: MaRDMO/export/curation.py:436
+#: MaRDMO/export/curation.py:446
 msgid "\"{statement}\" is still given on the tab \"{tab}\" ({section}): remove it there as well, or restore it here"
 msgstr "„{statement}“ steht noch im Tab „{tab}“ ({section}): Entfernen Sie es auch dort, oder stellen Sie es hier wieder her"
 
-#: MaRDMO/export/curation.py:456 MaRDMO/export/curation.py:486 MaRDMO/export/curation.py:630
+#: MaRDMO/export/curation.py:463 MaRDMO/export/curation.py:488 MaRDMO/export/curation.py:631
 msgid "\"{statement}\" has qualifiers or references on the MaRDI Portal that MaRDMO does not show: remove it on the portal, or restore your answer"
 msgstr "„{statement}“ hat im MaRDI Portal Qualifikatoren oder Referenzen, die MaRDMO nicht anzeigt: Entfernen Sie die Aussage im Portal oder stellen Sie Ihre Antwort wieder her"
 
-#: MaRDMO/export/curation.py:459 MaRDMO/export/curation.py:489
+#: MaRDMO/export/curation.py:466 MaRDMO/export/curation.py:491
 msgid "\"{statement}\" was changed on the MaRDI Portal since the item was loaded; MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "„{statement}“ wurde im MaRDI Portal geändert, seit das Item geladen wurde; MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:531 MaRDMO/templates/MaRDMO/import_summary.html:23
+#: MaRDMO/export/curation.py:534 MaRDMO/templates/MaRDMO/import_summary.html:23
 msgid "MaRDI Portal"
 msgstr "MaRDI Portal"
 
@@ -1347,7 +1347,7 @@ msgstr "Keine Symboltabelle definiert {symbols}: wenn sie für Quantitäten steh
 msgid "Inconsistent properties: {a} and {b} cannot both be selected."
 msgstr "Widersprüchliche Eigenschaften: {a} und {b} können nicht beide ausgewählt werden."
 
-#: MaRDMO/project/protection.py:45
+#: MaRDMO/project/protection.py:48
 msgid "This answer was loaded from the MaRDI Portal and is protected. To change it, choose \"Curate this item on the MaRDI Portal\" above the questions of this tab."
 msgstr "Diese Antwort wurde aus dem MaRDI Portal geladen und ist geschützt. Um sie zu ändern, wählen Sie „Dieses Item im MaRDI Portal kuratieren“ über den Fragen dieses Tabs."
 
@@ -1956,6 +1956,11 @@ msgstr "entfernt im Tab %(tab)s"
 #, python-format
 msgid "changed on the tab %(tab)s"
 msgstr "geändert im Tab %(tab)s"
+
+#: MaRDMO/templates/MaRDMO/partials/_curation_changes.html:33
+#, python-format
+msgid "added on the tab %(tab)s"
+msgstr "hinzugefügt im Tab %(tab)s"
 
 #: MaRDMO/templates/MaRDMO/partials/_defining_formula.html:3
 msgid "Defining formulations"

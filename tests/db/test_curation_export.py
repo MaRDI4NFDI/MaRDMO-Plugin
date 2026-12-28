@@ -502,16 +502,40 @@ def test_a_failed_deletion_leaves_the_other_tab_as_it_was(si_model):
 
 
 def test_the_preview_names_the_curated_tab_of_a_change_on_another_item():
-    '''The box of the preview (its partial): a change on another item says on which tab it was removed.'''
+    '''The box of the preview (its partial): a change on another item says on which tab it was made.'''
     from types import SimpleNamespace  # noqa: PLC0415
     from django.template.loader import render_to_string  # noqa: PLC0415
 
     gate = SimpleNamespace(curation=[{'qid': 'Q20', 'label': 'model C', 'tab': 'MM2', 'section': 'Mathematical Model',
                                       'changes': [{'kind': 'removed', 'old': 'specialized by: model A (Q10)',
-                                                   'new': '', 'via': 'MM1'}]}])
+                                                   'new': '', 'via': 'MM1'},
+                                                  {'kind': 'added', 'old': '', 'new': 'discretized by: model A (Q10)',
+                                                   'via': 'MM1'}]}])
     shown = text(element(render_to_string('MaRDMO/partials/_curation_changes.html', {'gate': gate}),
                          id='curation-changes'))
     assert 'model C' in shown and 'specialized by: model A (Q10)' in shown and 'removed on the tab MM1' in shown
+    assert 'discretized by: model A (Q10)' in shown and 'added on the tab MM1' in shown
+
+
+def turned_around(documentation):
+    '''"discretized by" of the curated tab becomes "discretizes": the portal stores it on the other model.'''
+    change(model_answer(documentation, 'model-relation'),
+           option=Option.objects.get(uri__endswith='mathmoddb/discretizes'))
+
+
+def test_the_preview_shows_an_added_statement_under_the_item_it_is_stored_on(si_model):
+    '''Before, "discretized by: SI" was listed under SI itself, as if it were discretized by itself.'''
+    documentation, qid = si_model
+    tab_of_the_other_item(documentation, qid)
+    other_row(documentation).delete()
+    turned_around(documentation)
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    shown = {item['qid']: item for item in gate.curation}
+    assert [change['kind'] for change in shown[qid]['changes']] == ['removed']
+    [added] = shown[DISCRETE]['changes']
+    assert added['kind'] == 'added' and added['new'].endswith(f'({qid})')
+    assert added['via'] == 'MM1' and shown[DISCRETE]['tab'] == 'MM2'
 
 
 # Formulas, symbols and quantities (#241, PR 5): the SI model's formula Q6674290 (tab formulation 0) and

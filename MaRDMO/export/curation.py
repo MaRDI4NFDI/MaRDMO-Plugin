@@ -390,6 +390,14 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
         def problem(message, title=title, ref=ref):
             result.problems.append(Problem(title, ref, message))
 
+        def listed(subject, change, changes=changes, changes_elsewhere=changes_elsewhere, qid=qid,
+                   via=tab or label or qid):
+            # Under the item the statement is stored on: the item of the tab, or another one
+            if subject == qid:
+                changes.append(change)
+            else:
+                changes_elsewhere.append((subject, {**change, 'via': via}))
+
         conflicts = len(result.problems)
         for kind in ('label', 'description'):
             key = 'Name' if kind == 'label' else 'Description'
@@ -445,12 +453,7 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
             exact = [claim for claim, match in candidates if match == 'exact']
             if exact:
                 rows = [_row_of(origin, statement, loaded_tabs) for origin in givers]
-                change = {'kind': 'removed', 'old': shown, 'new': ''}
-                if subject != qid:
-                    change['via'] = tab or label or qid
-                    changes_elsewhere.append((subject, change))
-                else:
-                    changes.append(change)
+                listed(subject, {'kind': 'removed', 'old': shown, 'new': ''})
                 # The kind changed: its QUDT ID leaves the portal, and then the tab
                 reference = _qudt_reference(statement, properties) if classes and subject == qid else None
                 for claim in exact:
@@ -472,12 +475,7 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
             candidates = [(claim, _matches(claim, statement)) for claim in claims.get(statement.property, [])]
             exact = [claim for claim, match in candidates if match == 'exact']
             if exact:
-                change = {'kind': 'changed', 'old': shown, 'new': shown_new}
-                if subject != qid:
-                    change['via'] = tab or label or qid
-                    changes_elsewhere.append((subject, change))
-                else:
-                    changes.append(change)
+                listed(subject, {'kind': 'changed', 'old': shown, 'new': shown_new})
                 body = {'statement': copy.deepcopy(payload[keys_now[replacement][0]]['payload']['statement']),
                         'comment': SUMMARY}
                 _edit(result, url, subject, 'put', f"statements/{exact[0]['id']}", body, 'changed', shown,
@@ -495,12 +493,12 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
                               statement=shown))
             else:
                 # Removed on the portal already: the new statement is posted
-                changes.append({'kind': 'added', 'old': '', 'new': shown_new})
+                listed(subject, {'kind': 'added', 'old': '', 'new': shown_new})
         if classes:
             _replace_kind(result, url, entity, owner, problem, changes, pid_names, labels, *classes,
                           settles=keys_now.get(classes[1]))
         for statement in added:
-            changes.append({'kind': 'added', 'old': '', 'new': _shown(statement, pid_names, labels)})
+            listed(statement.subject, {'kind': 'added', 'old': '', 'new': _shown(statement, pid_names, labels)})
 
         portal_aliases = [entry.get('value') for entry in ((entity.get('aliases') or {}).get('en') or [])]
         for alias in sorted(aliases_before.get(qid, set()) - aliases_now.get(qid, set())):
