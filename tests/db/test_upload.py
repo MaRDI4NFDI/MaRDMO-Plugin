@@ -81,7 +81,8 @@ def test_the_upload_writes_everything_in_order(name, project, portal, monkeypatc
     expected.update(entry['payload']['statement']['property']['id'] for entry in relations
                     if entry['url'].split('/items/')[1].split('/')[0] in new)
     fake = Portal()
-    monkeypatch.setattr('MaRDMO.export.upload.time.sleep', lambda seconds: None)
+    slept = []
+    monkeypatch.setattr('MaRDMO.export.upload.time.sleep', slept.append)
     request = SimpleNamespace(build_absolute_uri=lambda path: path)
     Upload(f'test-{name}', {'Authorization': 'Bearer token'}, fake).run(
         request, json.loads(json.dumps(payload)), topological_order(dependency), None)
@@ -100,4 +101,6 @@ def test_the_upload_writes_everything_in_order(name, project, portal, monkeypatc
                    if '/statements' in url_json[0] and any(f'/items/Q{900000 + n}/' in url_json[0]
                                                           for n in range(1, len(fake.items) + 1)))
     assert created == expected
+    # A pause after each request, none for an entry on the portal already
+    assert len(slept) == len(fake.items) + len(fake.statements) + len(fake.patches)
     print(f'\n{name}: {len(new)} items, {len(fake.statements)} single statements, {len(fake.patches)} additions')
