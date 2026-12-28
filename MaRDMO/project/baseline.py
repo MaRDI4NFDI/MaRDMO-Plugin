@@ -217,17 +217,28 @@ class LoadedRows:
     is in one row of the same block in the baseline, wherever that row was:
     moving rows changes nothing; a row the user added or changed (another
     relation type, another or a further relatant) is not loaded.  A row that
-    now holds less than it did is loaded.
+    now holds less than it did is loaded: a locked page loses nothing, so
+    what it lacks the portal item lacks.  Not on a curated page (*strict*,
+    #241): there the user removed it, and the row is loaded only if it holds
+    exactly what it held (a row holding nothing of the block is judged as
+    before).
     '''
 
-    def __init__(self, current, recorded):
+    def __init__(self, current, recorded, strict=False):
         self._current = current
         self._recorded = list(recorded.values())
+        self._strict = strict
 
     def __call__(self, row, attributes):
         attributes = set(attributes)
         content = {entry for entry in self._current.get(row, set()) if entry[0] in attributes}
-        return any(content <= {entry for entry in recorded if entry[0] in attributes} for recorded in self._recorded)
+        for recorded in self._recorded:
+            held = {entry for entry in recorded if entry[0] in attributes}
+            # A row it cannot find (nothing of the block, e.g. counted otherwise in a nested block) as before
+            same = content == held if self._strict and content else content <= held
+            if same:
+                return True
+        return False
 
 
 def loaded_rows(project, section, page):
@@ -243,7 +254,7 @@ def _loaded_rows(project, section, page):
         'attribute__uri', 'set_prefix', 'set_index', 'option__uri', 'external_id', 'text')
     recorded = [(attribute, set_prefix, set_index, option, external_id, text)
                 for attribute, set_prefix, set_index, _, text, option, external_id in baseline.answers]
-    return LoadedRows(_rows(current, page), _rows(recorded, page))
+    return LoadedRows(_rows(current, page), _rows(recorded, page), strict=baseline.curate)
 
 
 class _BaselineRecords(PageRecords):

@@ -618,3 +618,13 @@ def test_a_quantity_that_becomes_a_quantity_kind(si_model):
     assert found == [('changed', 'put', 'Q6673793', f"instance of: quantity ({classes['quantity']})",
                       f"instance of: kind of quantity ({classes['quantity kind']})"),
                      ('removed', 'delete', 'Q6673694', 'specialized by: contact rate (Q6673793)', '')]
+
+
+def test_a_symbol_removed_from_its_row_is_missing_on_a_curated_tab(si_model):
+    '''Less in a loaded row is what the portal item lacks on a locked tab (a hint), the user's removal on a curated
+    one: the row must be complete (#241).  Before, the export posted the symbol empty, and the plan broke on it.'''
+    documentation = curated_formula(si_model)
+    formula_answers(documentation, 'symbol')[0].delete()
+    gate = run(documentation)
+    assert not gate.clear and not gate.internal
+    assert [problem.message for problem in gate.problems] == ['Missing Formula Symbol']

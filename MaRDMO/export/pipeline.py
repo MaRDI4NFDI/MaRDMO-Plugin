@@ -125,6 +125,7 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
         :class:`Gate`.
     '''
     checks = checks_class()
+    checks.curated, checks.as_loaded = curated or {}, loaded
     # The statements of portal items with an invalid value are looked up (#167)
     with check_limits(PREVIEW_RETRY_WAITS, PREVIEW_DEADLINE) if preview else nullcontext():
         found = list(checks.run(project=project, data=answers, catalog=str(project.catalog)))
