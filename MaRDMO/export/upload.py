@@ -92,10 +92,10 @@ class Upload:
                 self.set_progress(completed, total, phase)
                 for key in keys:
                     current_key = key
+                    # post_data pauses after each request; an entry on the portal already sends none
                     jsons = self.post_data(key, jsons)
                     completed += 1
                     self.set_progress(completed, total, phase)
-                    time.sleep(0.1)
             current_key = None
         except DuplicateOnPortal as err:
             logger.warning("[%s] Stopped at %s: %s", job_id, current_key, err)
