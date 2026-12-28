@@ -24,6 +24,7 @@ _logger = logging.getLogger(__name__)
 
 # The claims fetched inside :func:`sharing`: the export and the export as loaded (#241) read the same items
 _SHARED = ContextVar('mardmo_shared_claims', default=None)
+_DEFER = ContextVar('mardmo_defer_symbol_conflicts', default=False)
 
 
 @contextmanager
@@ -34,6 +35,24 @@ def sharing():
         yield
     finally:
         _SHARED.reset(token)
+
+
+@contextmanager
+def deferring_symbols():
+    '''Inside this block :func:`check_symbols` marks a symbol that stands for another quantity on the portal
+    (``symbol_conflict``, the message) instead of stopping the export: curating the item may replace the
+    portal's statement (#241, PR 5).  Whoever defers reports what is left (:func:`symbol_conflicts`).'''
+    token = _DEFER.set(True)
+    try:
+        yield
+    finally:
+        _DEFER.reset(token)
+
+
+def symbol_conflicts(dictionary):
+    '''The messages of the ``symbol_conflict`` marks left in *dictionary* (:func:`deferring_symbols`).'''
+    return [entry['symbol_conflict'] for key, entry in dictionary.items()
+            if key.startswith('RELATION') and entry.get('symbol_conflict')]
 
 
 def shared_claims(own):
@@ -458,10 +477,15 @@ def check_symbols(dictionary, properties, fetch):
         other = sorted({qid for _, found in same_symbol for qid in found})
         if other:
             shown = ', '.join(f'{qid} ({labels[qid]})' if labels.get(qid) else qid for qid in other)
-            conflicts.append(_(
+            message = _(
                 '"{label}" ({qid}): on the MaRDI Portal the symbol {symbol} already stands for {other}. '
-                'MaRDMO cannot change this: use that quantity for the symbol, or correct it on the MaRDI Portal.'
-            ).format(label=labels.get(subject) or subject, qid=subject, symbol=symbol, other=shown))
+                'MaRDMO cannot change this: use that quantity for the symbol, curate the item, or correct it on '
+                'the MaRDI Portal.'
+            ).format(label=labels.get(subject) or subject, qid=subject, symbol=symbol, other=shown)
+            if _DEFER.get():
+                entry['symbol_conflict'] = message
+            else:
+                conflicts.append(message)
             continue
         incomplete = next((claim for claim, found in same_symbol
                            if not found and claim['id'] not in taken), None)

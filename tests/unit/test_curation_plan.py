@@ -3,7 +3,7 @@
 The database tests (tests/db/test_curation_export.py) run the real export of
 a portal item; here the payloads, the portal's items and the tabs are made up,
 for what the real ones do not show: aliases, relations stored on another item
-(#241, PR 4), formulas, and how the upload sends the edits.
+(#241, PR 4), replaced statements (#241, PR 5), and how the upload sends the edits.
 '''
 import pytest
 
@@ -175,17 +175,151 @@ def test_the_portal_not_answering_stops_the_export(monkeypatch):
         plan({}, {})
 
 
-def test_formulas_are_not_curated_yet(portal):
+# One change instead of a removed and an added statement (#241, PR 5)
+
+def math_claim(statement_id, prop, value, qualifiers=()):
+    found = claim(statement_id, prop, 'Q0', qualifiers)
+    found['mainsnak'] = {'property': prop, 'datavalue': {'value': value}}
+    return found
+
+
+def test_an_assumption_removed_replaces_the_statement(portal):
+    portal['claims'] = {'P1': [claim('Q10$a', 'P1', 'Q2', [('P9', 'Q5')])]}
+    found = plan({'RELATION1': relation('Q10', 'P1', 'Q2', qualifiers=[('P9', 'Q5')])},
+                 {'RELATION1': relation('Q10', 'P1', 'Q2')})
+    [edit] = found.edits.values()
+    assert edit['method'] == 'put' and edit['url'] == f'{ENTITY}/Q10/statements/Q10$a'
+    assert edit['payload']['statement']['qualifiers'] == []
+    assert found.settled == ['RELATION1'] and 'settles' not in edit
+    assert [change['kind'] for change in found.items[0]['changes']] == ['changed']
+
+
+def test_a_new_defining_formula_replaces_the_old_one(portal):
     formula = get_properties()['defining formula']
-    found = plan({'RELATION1': relation('Q10', formula, 'x = 1', 'math')}, {})
-    assert found.edits == {} and 'formulas' in found.problems[0].message
+    portal['claims'] = {formula: [math_claim('Q10$f', formula, 'x = 1')]}
+    found = plan({'RELATION1': relation('Q10', formula, 'x = 1', 'math')},
+                 {'RELATION7': relation('Q10', formula, 'x = 2', 'math')})
+    [edit] = found.edits.values()
+    assert edit['method'] == 'put' and edit['url'].endswith('/statements/Q10$f')
+    assert edit['payload']['statement']['value']['content'] == 'x = 2'
+    assert found.settled == ['RELATION7']
+    assert found.items[0]['changes'] == [{'kind': 'changed', 'old': r'defining formula: \(x = 1\)',
+                                          'new': r'defining formula: \(x = 2\)'}]
 
 
-def test_a_formulation_page_is_not_curated_yet(portal):
-    loaded = {'formulation': {0: {'Name': 'model', 'Description': 'a model', 'Formula': ['x = 1']}}}
-    answers = {'formulation': {0: {'Name': 'model', 'Description': 'a model', 'Formula': ['x = 2']}}}
-    found = plan({}, {}, section='formulation', loaded=loaded, answers=answers)
-    assert found.edits == {} and found.problems
+@pytest.mark.parametrize('before', [[('P9', 'Q5')], []], ids=['another quantity', 'no quantity yet'])
+def test_a_symbol_that_stands_for_another_quantity_replaces_the_statement(portal, before):
+    symbol = get_properties()['in defining formula']
+    portal['claims'] = {symbol: [math_claim('Q10$s', symbol, 'x', before)]}
+    found = plan({'RELATION1': relation('Q10', symbol, 'x', 'math', qualifiers=before)},
+                 {'RELATION1': relation('Q10', symbol, 'x', 'math', qualifiers=[('P9', 'Q6')])})
+    [edit] = found.edits.values()
+    assert edit['method'] == 'put' and edit['url'].endswith('/statements/Q10$s')
+    assert found.settled == ['RELATION1']
+
+
+def test_two_formulas_of_one_property_are_no_pair(portal):
+    '''Only a property of one statement per item pairs other values: two removed, one added stay as they are.'''
+    portal['claims'] = {'P1': [claim('Q10$a', 'P1', 'Q2'), claim('Q10$b', 'P1', 'Q3')]}
+    found = plan({'RELATION1': relation('Q10', 'P1', 'Q2'), 'RELATION2': relation('Q10', 'P1', 'Q3')},
+                 {'RELATION3': relation('Q10', 'P1', 'Q4')})
+    assert sorted(edit['method'] for edit in found.edits.values()) == ['delete', 'delete'] and found.settled == []
+
+
+def test_a_change_made_on_the_portal_alike_needs_no_edit(portal):
+    portal['claims'] = {'P1': [claim('Q10$a', 'P1', 'Q2', [('P9', 'Q5')])]}
+    found = plan({'RELATION1': relation('Q10', 'P1', 'Q2')},
+                 {'RELATION1': relation('Q10', 'P1', 'Q2', qualifiers=[('P9', 'Q5')])})
+    assert found.edits == {} and found.problems == []
+
+
+def test_a_replaced_statement_with_more_on_the_portal_is_a_problem(portal):
+    portal['claims'] = {'P1': [claim('Q10$a', 'P1', 'Q2', [('P9', 'Q5'), ('P8', 'Q1')])]}
+    found = plan({'RELATION1': relation('Q10', 'P1', 'Q2', qualifiers=[('P9', 'Q5')])},
+                 {'RELATION1': relation('Q10', 'P1', 'Q2')})
+    assert found.edits == {} and 'qualifiers or references' in found.problems[0].message
+
+
+def test_a_conflict_drops_what_the_edits_settle(portal):
+    portal['labels']['en']['value'] = 'their label'
+    portal['claims'] = {'P1': [claim('Q10$a', 'P1', 'Q2', [('P9', 'Q5')])]}
+    answers = {'model': {0: {'Name': 'mine', 'Description': 'a model'}}}
+    found = plan({'RELATION1': relation('Q10', 'P1', 'Q2', qualifiers=[('P9', 'Q5')])},
+                 {'RELATION1': relation('Q10', 'P1', 'Q2')}, answers=answers)
+    assert found.edits == {} and found.settled == [] and len(found.problems) == 1
+
+
+def test_a_replaced_statement_on_another_item_is_listed_there(items):
+    items['Q20']['claims'] = {'P1': [claim('Q20$s', 'P1', 'Q10', [('P9', 'Q5')])]}
+    found = plan({'RELATION1': relation('Q20', 'P1', 'Q10', qualifiers=[('P9', 'Q5')])},
+                 {'RELATION1': relation('Q20', 'P1', 'Q10')})
+    [edit] = found.edits.values()
+    assert edit['method'] == 'put' and edit['url'].endswith('/Q20/statements/Q20$s')
+    [on_c] = [item for item in found.items if item['qid'] == 'Q20']
+    assert on_c['changes'][0]['kind'] == 'changed' and on_c['changes'][0]['via'] == 'MM1'
+
+
+def test_a_replaced_statement_changed_on_the_portal_since_loading_is_a_conflict(portal):
+    portal['claims'] = {'P1': [claim('Q10$a', 'P1', 'Q2', [('P9', 'Q7')])]}
+    found = plan({'RELATION1': relation('Q10', 'P1', 'Q2', qualifiers=[('P9', 'Q5')])},
+                 {'RELATION1': relation('Q10', 'P1', 'Q2')})
+    assert found.edits == {} and 'changed on the MaRDI Portal' in found.problems[0].message
+
+
+def test_a_replaced_statement_removed_on_the_portal_already_is_posted(portal):
+    found = plan({'RELATION1': relation('Q10', 'P1', 'Q2', qualifiers=[('P9', 'Q5')])},
+                 {'RELATION1': relation('Q10', 'P1', 'Q2')})
+    assert found.edits == {} and found.settled == [] and found.problems == []
+    assert [change['kind'] for change in found.items[0]['changes']] == ['added']
+
+
+# A quantity that becomes a quantity kind
+
+def kinds(old, new):
+    from MaRDMO.core.properties import get_mathmoddb  # noqa: PLC0415
+    texts = {'Name': 'model', 'Description': 'a model'}
+    return ({'quantity': {0: {**texts, 'QorQK': get_mathmoddb().get(key=old)['url']}}},
+            {'quantity': {0: {**texts, 'QorQK': get_mathmoddb().get(key=new)['url']}}})
+
+
+@pytest.mark.parametrize('old, new', [('Quantity', 'QuantityKind'), ('QuantityKind', 'Quantity')])
+def test_a_quantity_that_becomes_a_quantity_kind_gets_its_class_replaced(portal, old, new):
+    from MaRDMO.core.markers import SECTION_MARKERS  # noqa: PLC0415
+    markers = SECTION_MARKERS['model']
+    sections = {'Quantity': 'quantity', 'QuantityKind': 'quantity kind'}
+    old_class, new_class = (markers[sections[kind]].qids()['class'] for kind in (old, new))
+    instance = get_properties()['instance of']
+    portal['claims'] = {instance: [claim('Q10$c', instance, old_class), claim('Q10$d', instance, 'Q99')]}
+    loaded, answers = kinds(old, new)
+    found = plan({}, {}, section='quantity', loaded=loaded, answers=answers)
+    [edit] = found.edits.values()
+    assert edit['method'] == 'put' and edit['url'].endswith('/statements/Q10$c')
+    assert edit['payload']['statement']['value']['content'] == new_class
+    assert found.items[0]['changes'] == [{'kind': 'changed', 'old': f'instance of: {markers[sections[old]].cls} '
+                                          f'({old_class})', 'new': f'instance of: {markers[sections[new]].cls} '
+                                          f'({new_class})'}]
+
+
+def test_a_quantity_kind_without_its_class_on_the_portal_gets_the_new_one(portal):
+    loaded, answers = kinds('Quantity', 'QuantityKind')
+    found = plan({}, {}, section='quantity', loaded=loaded, answers=answers)
+    [edit] = found.edits.values()
+    assert edit['method'] == 'post' and edit['url'] == f'{ENTITY}/Q10/statements'
+
+
+def test_a_class_with_more_on_the_portal_is_a_problem(portal):
+    from MaRDMO.core.markers import SECTION_MARKERS  # noqa: PLC0415
+    instance = get_properties()['instance of']
+    portal['claims'] = {instance: [claim('Q10$c', instance, SECTION_MARKERS['model']['quantity'].qids()['class'],
+                                         [('P8', 'Q1')])]}
+    loaded, answers = kinds('Quantity', 'QuantityKind')
+    found = plan({}, {}, section='quantity', loaded=loaded, answers=answers)
+    assert found.edits == {} and 'qualifiers or references' in found.problems[0].message
+
+
+def test_the_same_kind_changes_no_class(portal):
+    loaded, answers = kinds('Quantity', 'Quantity')
+    assert plan({}, {}, section='quantity', loaded=loaded, answers=answers).edits == {}
 
 
 def test_a_conflict_drops_every_edit_of_the_item(portal):

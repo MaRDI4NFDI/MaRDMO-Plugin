@@ -96,7 +96,7 @@ window.MathJax = {
                 {% for change in curated %}
                     <p class="result-curated" data-kind="{{ change.kind }}">
                         <a href="{{mardi_uri}}{{change.qid}}">{{change.qid}}</a>&nbsp;
-                        {% if change.kind == 'label' %}<em>{% translate "Label" %}</em>{% elif change.kind == 'description' %}<em>{% translate "Description" %}</em>{% elif change.kind == 'alias' %}<em>{% translate "Alias" %}</em>{% else %}<em>{% translate "removed" %}</em>{% endif %}:
+                        {% if change.kind == 'label' %}<em>{% translate "Label" %}</em>{% elif change.kind == 'description' %}<em>{% translate "Description" %}</em>{% elif change.kind == 'alias' %}<em>{% translate "Alias" %}</em>{% elif change.kind == 'changed' %}<em>{% translate "changed" %}</em>{% elif change.kind == 'added' %}<em>{% translate "added" %}</em>{% else %}<em>{% translate "removed" %}</em>{% endif %}:
                         {% if change.old %}<del>{{ change.old }}</del>{% endif %}{% if change.old and change.new %} &rarr; {% endif %}{% if change.new %}{{ change.new }}{% endif %}
                     </p>
                 {% endfor %}

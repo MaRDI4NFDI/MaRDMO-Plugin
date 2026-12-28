@@ -16,6 +16,7 @@ from MaRDMO import main
 from MaRDMO.core.catalogs import catalog_of
 from MaRDMO.core.config import get_properties
 from MaRDMO.core.constants import BASE_URI
+from MaRDMO.core.markers import SECTION_MARKERS
 from MaRDMO.export import curation, pipeline
 from MaRDMO.export.payload import claims
 from MaRDMO.project.baseline import baseline_of
@@ -164,6 +165,35 @@ def test_a_shared_row_removed_removes_all_its_statements(si_model):
     assert len(olds) == 2 and all(old.startswith('contains: ') for old in olds)
     for answer in removed:
         assert any(answer.external_id.split(':', 1)[1] in old for old in olds)
+
+
+def entry_id(gate, qid):
+    '''The statement ID of the SI model's "discretized by" on the portal (recorded).'''
+    return f'{qid}$A08F9009-35FC-4BDF-B0F2-BAECC5D9C708'
+
+
+def test_an_assumption_added_to_a_relation_is_added_to_its_statement(si_model):
+    '''The statement gets the qualifier (the export adds it, ``partial``): the plan must not delete it.'''
+    documentation, qid = si_model
+    relation = model_answer(documentation, 'model-relation')
+    formula = formulas(documentation)[0]
+    Value.objects.create(project=documentation, snapshot=None, attribute=type(formula.attribute).objects.get(
+        uri=f'{BASE_URI}domain/model/model-assumption'), set_prefix=relation.set_prefix,
+        set_index=relation.set_index, collection_index=0, text=formula.text, external_id=formula.external_id)
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    discretized = get_properties()['discretized by']
+    found = [entry for key, entry in gate.payload.items() if key.startswith('RELATION')
+             and entry['payload']['statement']['property']['id'] == discretized
+             and gate.payload[entry['url'].split('/')[-2]].get('id') == qid]
+    [entry] = found
+    # Not posted: the edit replaces the portal statement with it, qualifier included
+    assert entry['exists'] == 'true' and 'add_qualifiers' not in entry
+    [replaced] = edits(gate)
+    assert replaced['method'] == 'put' and replaced['url'].endswith(f'/items/{qid}/statements/{entry_id(gate, qid)}')
+    assert replaced['payload']['statement'] == entry['payload']['statement']
+    assert [change['kind'] for change in gate.curation[0]['changes']] == ['changed']
+    assert replaced['new'] == replaced['old'] + f'; assumes: {formula.text.split(" (")[0]} ({formula.external_id[6:]})'
 
 
 def test_a_relation_of_another_type_replaces_the_old_one(si_model):
@@ -482,3 +512,109 @@ def test_the_preview_names_the_curated_tab_of_a_change_on_another_item():
     shown = text(element(render_to_string('MaRDMO/partials/_curation_changes.html', {'gate': gate}),
                          id='curation-changes'))
     assert 'model C' in shown and 'specialized by: model A (Q10)' in shown and 'removed on the tab MM1' in shown
+
+
+# Formulas, symbols and quantities (#241, PR 5): the SI model's formula Q6674290 (tab formulation 0) and
+# its quantities (tabs quantity 0-4)
+
+FORMULA = 'Q6674290'
+
+
+def formula_answers(documentation, field, set_prefix='0|0|0'):
+    '''The answers of *field* (formula, element-symbol, element-quantity) of the formula tab, by row.'''
+    path = {'formula': 'formulation/formula', 'symbol': 'formulation/element/symbol',
+            'quantity': 'formulation/element/quantity'}[field]
+    return list(documentation.values.filter(attribute__uri__endswith=f'/domain/{path}',
+                                            set_prefix__startswith=set_prefix).order_by('set_index'))
+
+
+def curated_formula(si_model):
+    documentation, qid = si_model
+    curate(documentation, 'formulation', 0, True)
+    return documentation
+
+
+def test_a_curated_formula_tab_left_as_loaded_changes_nothing(si_model):
+    '''The formula and the symbols as loaded are the portal's exactly: no edit.'''
+    documentation = curated_formula(si_model)
+    for page in range(5):
+        curate(documentation, 'quantity', page, True)
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    assert edits(gate) == [] and gate.curation == []
+
+
+def test_a_changed_formula_replaces_the_portal_statement(si_model):
+    documentation = curated_formula(si_model)
+    [formula] = formula_answers(documentation, 'formula', '0|0')
+    change(formula, text=formula.text + ' + 0')
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    [replaced] = edits(gate)
+    assert replaced['method'] == 'put' and f'/items/{FORMULA}/statements/{FORMULA}$' in replaced['url']
+    assert replaced['payload']['statement']['value']['content'] == formula.text + ' + 0'
+    assert replaced['old'] == f'defining formula: \\({formula.text}\\)'
+    [changed] = [entry for entry in gate.curation if entry['qid'] == FORMULA]
+    assert [change['kind'] for change in changed['changes']] == ['changed']
+    defining = get_properties()['defining formula']
+    new = [entry for key, entry in gate.payload.items() if key.startswith('RELATION')
+           and entry['payload']['statement']['property']['id'] == defining
+           and gate.payload[entry['url'].split('/')[-2]].get('id') == FORMULA]
+    assert [(entry['exists'], entry['payload']['statement']['value']['content']) for entry in new] == [
+        ('true', formula.text + ' + 0')]
+
+
+def test_symbols_that_swap_their_quantities_replace_their_statements(si_model):
+    '''N and S swap quantities: on the portal they stand for others, curating replaces both statements.'''
+    documentation = curated_formula(si_model)
+    symbols = [answer.text for answer in formula_answers(documentation, 'symbol')]
+    quantities = formula_answers(documentation, 'quantity')
+    n, s = quantities[symbols.index('N')], quantities[symbols.index('S')]
+    (n_text, n_id), (s_text, s_id) = (n.text, n.external_id), (s.text, s.external_id)
+    change(n, text=s_text, external_id=s_id)
+    change(s, text=n_text, external_id=n_id)
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    found = edits(gate)
+    assert sorted(entry['method'] for entry in found) == ['put', 'put']
+    assert sorted(entry['old'].split(';')[0] for entry in found) == [r'in defining formula: \(N\)', r'in defining formula: \(S\)']
+
+
+def test_without_curating_a_symbol_for_another_quantity_still_stops_the_export(project, portal):
+    documentation, qid = selected(project, portal, 'si_model')
+    symbols = [answer.text for answer in formula_answers(documentation, 'symbol')]
+    quantities = formula_answers(documentation, 'quantity')
+    n, s = quantities[symbols.index('N')], quantities[symbols.index('S')]
+    change(n, text=s.text, external_id=s.external_id)
+    change(s, text=n.text, external_id=n.external_id)
+    gate = run(documentation)
+    assert not gate.clear and any('already stands for' in problem.message for problem in gate.problems)
+
+
+def test_a_removed_symbol_is_deleted(si_model):
+    documentation = curated_formula(si_model)
+    symbols = formula_answers(documentation, 'symbol')
+    index = [answer.text for answer in symbols].index('N')
+    symbols[index].delete()
+    formula_answers(documentation, 'quantity')[index].delete()
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    [removal] = edits(gate)
+    assert removal['method'] == 'delete' and removal['old'].startswith(r'in defining formula: \(N\); symbol represents: ')
+
+
+def test_a_quantity_that_becomes_a_quantity_kind(si_model):
+    '''The contact rate (tab quantity 3): its class is replaced, its relation to the kind "rate" removed.'''
+    documentation, qid = si_model
+    curate(documentation, 'quantity', 3, True)
+    kind = documentation.values.get(attribute__uri__endswith='/domain/quantity/is-quantity-or-quantity-kind',
+                                    set_index=3)
+    change(kind, option=Option.objects.get(uri=kind.option.uri + '-kind'))
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    found = sorted((entry['kind'], entry['method'], entry['qid'], entry['old'], entry['new']) for entry in edits(gate))
+    classes = {kind: SECTION_MARKERS['model'][kind].qids()['class'] for kind in ('quantity', 'quantity kind')}
+    # "contact rate specializes rate" is stored on rate (#241, PR 4)
+    assert found == [('changed', 'put', 'Q6673793', f"instance of: quantity ({classes['quantity']})",
+                      f"instance of: kind of quantity ({classes['quantity kind']})"),
+                     ('removed', 'delete', 'Q6673694', 'specialized by: contact rate (Q6673793)', '')]

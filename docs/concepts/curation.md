@@ -180,14 +180,28 @@ A page whose curating is switched on sends the user's changes to its item
   export."  A statement of a row the user added is posted.  The export as
   loaded is built for this only when such a statement is posted, and both
   exports share the claims they read.
-- **Not yet:** formulas, symbols and quantities (the formulation and quantity
-  pages, the formula properties) are refused with a problem until PR 5 of #241.
+- **One change instead of removed and added.**  A removed and an added
+  statement of a curated tab are one change if they differ only in what the
+  portal statement can take: the same item, property and value with other
+  qualifiers (an assumption added or removed; a symbol that stands for
+  another quantity now, or gets the quantity it lacked on the portal), or a
+  new defining formula (an item has one).  The portal statement is replaced
+  (`PUT`, same checks as a deletion), and the new statement is not posted.
+  Without this, the upload would first add the qualifier to the portal
+  statement and then delete it.  Without curating, a symbol that stands for
+  another quantity on the portal still stops the export.
+- **Formulas, symbols and quantities** are curated like every other page.
+  A quantity that becomes a quantity kind (or the other way round) gets its
+  class replaced on the portal (the class is a marker, which the export never
+  changes on an existing item); its relations and QUDT IDs follow the answers
+  as every statement does.  The preview shows formulas and symbols as
+  rendered TeX.
 - **The preview** lists the changes per item (box "Changes on the MaRDI
-  Portal": label and description old → new, aliases, removed and added
-  statements), and the export asks for a confirmation ("I want to change these
+  Portal": label and description old → new, aliases, removed, changed and
+  added statements), and the export asks for a confirmation ("I want to change these
   items on the MaRDI Portal"); without it, nothing is exported.
 - **The upload** sends the edits (`EDIT<n>` entries of the payload: `PUT`
-  label or description, `DELETE` statement, `PATCH` aliases, each with the
+  label or description, `DELETE` or `PUT` statement, `POST` a class, `PATCH` aliases, each with the
   summary "Curated with MaRDMO") after the new items and statements, so a
   replaced value is never missing.  A statement already deleted on the portal
   counts as done.  The result page lists the changes.

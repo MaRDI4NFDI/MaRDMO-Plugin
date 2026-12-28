@@ -358,7 +358,7 @@ msgstr "Name"
 msgid "Description"
 msgstr "Beschreibung"
 
-#: MaRDMO/exchange/preview.py:88 MaRDMO/templates/MaRDMO/export_result.html:99 MaRDMO/templates/MaRDMO/partials/_alias.html:3 MaRDMO/templates/MaRDMO/partials/_curation_changes.html:31
+#: MaRDMO/exchange/preview.py:88 MaRDMO/templates/MaRDMO/export_result.html:99 MaRDMO/templates/MaRDMO/partials/_alias.html:3 MaRDMO/templates/MaRDMO/partials/_curation_changes.html:34
 msgid "Alias"
 msgstr "Alias"
 
@@ -650,47 +650,39 @@ msgstr "Ungültige {identifier} der Publikation: {problem}"
 msgid "Not a publication: {source} has it as \"{kind}\". Document software and data sets on their own pages, or remove this publication"
 msgstr "Keine Publikation: {source} führt sie als „{kind}“. Dokumentieren Sie Software und Datensätze auf eigenen Seiten, oder entfernen Sie diese Publikation"
 
-#: MaRDMO/export/curation.py:221
+#: MaRDMO/export/curation.py:236
 msgid "Could not read the curated items on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Die kuratierten Items konnten im MaRDI Portal nicht gelesen werden (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/curation.py:314
+#: MaRDMO/export/curation.py:329
 msgid "\"{statement}\" of item {item} was removed from the MaRDI Portal since loading; ignored in the export."
 msgstr "„{statement}“ des Items {item} wurde seit dem Laden im MaRDI Portal entfernt; wird beim Export ignoriert."
 
-#: MaRDMO/export/curation.py:349
-msgid "Curating formulas and quantities is not possible yet: restore the changed answers or stop curating the item"
-msgstr "Formeln und Größen können noch nicht kuratiert werden: Stellen Sie die geänderten Antworten wieder her oder beenden Sie das Kuratieren des Items"
-
-#: MaRDMO/export/curation.py:353
-msgid "Curating formulas and symbols is not possible yet: restore the changed answers or stop curating the item"
-msgstr "Formeln und Symbole können noch nicht kuratiert werden: Stellen Sie die geänderten Antworten wieder her oder beenden Sie das Kuratieren des Items"
-
-#: MaRDMO/export/curation.py:367
+#: MaRDMO/export/curation.py:380
 msgid "The label of the item was changed on the MaRDI Portal since it was loaded (\"{portal}\"); MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "Das Label des Items wurde im MaRDI Portal geändert, seit es geladen wurde („{portal}“); MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:369
+#: MaRDMO/export/curation.py:382
 msgid "The description of the item was changed on the MaRDI Portal since it was loaded (\"{portal}\"); MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "Die Beschreibung des Items wurde im MaRDI Portal geändert, seit es geladen wurde („{portal}“); MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:374
+#: MaRDMO/export/curation.py:387
 msgid "A portal item needs a label"
 msgstr "Ein Item des Portals braucht ein Label"
 
-#: MaRDMO/export/curation.py:389
+#: MaRDMO/export/curation.py:402
 msgid "\"{statement}\" is still given on the tab \"{tab}\" ({section}): remove it there as well, or restore it here"
 msgstr "„{statement}“ steht noch im Tab „{tab}“ ({section}): Entfernen Sie es auch dort, oder stellen Sie es hier wieder her"
 
-#: MaRDMO/export/curation.py:409
+#: MaRDMO/export/curation.py:422 MaRDMO/export/curation.py:451 MaRDMO/export/curation.py:589
 msgid "\"{statement}\" has qualifiers or references on the MaRDI Portal that MaRDMO does not show: remove it on the portal, or restore your answer"
 msgstr "„{statement}“ hat im MaRDI Portal Qualifikatoren oder Referenzen, die MaRDMO nicht anzeigt: Entfernen Sie die Aussage im Portal oder stellen Sie Ihre Antwort wieder her"
 
-#: MaRDMO/export/curation.py:412
+#: MaRDMO/export/curation.py:425 MaRDMO/export/curation.py:454
 msgid "\"{statement}\" was changed on the MaRDI Portal since the item was loaded; MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "„{statement}“ wurde im MaRDI Portal geändert, seit das Item geladen wurde; MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:449 MaRDMO/templates/MaRDMO/import_summary.html:23
+#: MaRDMO/export/curation.py:496 MaRDMO/templates/MaRDMO/import_summary.html:23
 msgid "MaRDI Portal"
 msgstr "MaRDI Portal"
 
@@ -730,21 +722,21 @@ msgstr "Ein neues Item hat keinen Namen ({details}): jedes neue Item braucht ein
 msgid "The new item \"{name}\" has no description: every new item needs a name and a description"
 msgstr "Das neue Item „{name}“ hat keine Beschreibung: jedes neue Item braucht einen Namen und eine Beschreibung"
 
-#: MaRDMO/export/payload/claims.py:77
+#: MaRDMO/export/payload/claims.py:96
 msgid "Could not check which statements already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Aussagen es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:79
+#: MaRDMO/export/payload/claims.py:98
 msgid "Could not check which formulas already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Formeln es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:100
+#: MaRDMO/export/payload/claims.py:119
 msgid "Could not check which aliases already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Aliasse es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:462
-msgid "\"{label}\" ({qid}): on the MaRDI Portal the symbol {symbol} already stands for {other}. MaRDMO cannot change this: use that quantity for the symbol, or correct it on the MaRDI Portal."
-msgstr "\"{label}\" ({qid}): Auf dem MaRDI Portal steht das Symbol {symbol} schon für {other}. MaRDMO kann das nicht ändern: Verwenden Sie diese Quantität für das Symbol oder korrigieren Sie es auf dem MaRDI Portal."
+#: MaRDMO/export/payload/claims.py:481
+msgid "\"{label}\" ({qid}): on the MaRDI Portal the symbol {symbol} already stands for {other}. MaRDMO cannot change this: use that quantity for the symbol, curate the item, or correct it on the MaRDI Portal."
+msgstr "\"{label}\" ({qid}): Auf dem MaRDI Portal steht das Symbol {symbol} schon für {other}. MaRDMO kann das nicht ändern: Verwenden Sie diese Quantität für das Symbol, kuratieren Sie das Item oder korrigieren Sie es auf dem MaRDI Portal."
 
 #: MaRDMO/export/payload/creation.py:131
 msgid "Could not check which Wikidata items already exist on the MaRDI Portal (the portal did not answer). Nothing was exported; please try again later."
@@ -798,11 +790,11 @@ msgstr "Export"
 msgid "Could not check which items are on the MaRDI Portal already."
 msgstr "Es konnte nicht geprüft werden, welche Items es auf dem MaRDI Portal schon gibt."
 
-#: MaRDMO/export/pipeline.py:154
+#: MaRDMO/export/pipeline.py:157
 msgid "The MaRDI Portal did not answer."
 msgstr "Das MaRDI Portal hat nicht geantwortet."
 
-#: MaRDMO/export/pipeline.py:166
+#: MaRDMO/export/pipeline.py:169
 msgid "The new items could not be put in an order of creation ({items}); nothing was exported, please report this to the MaRDMO developers"
 msgstr "Die neuen Items konnten nicht in eine Reihenfolge zum Anlegen gebracht werden ({items}); es wurde nichts exportiert, bitte melden Sie das den MaRDMO-Entwicklern"
 
@@ -1678,6 +1670,14 @@ msgstr "Im MaRDI Portal geändert"
 msgid "Label"
 msgstr "Label"
 
+#: MaRDMO/templates/MaRDMO/export_result.html:99 MaRDMO/templates/MaRDMO/partials/_curation_changes.html:29
+msgid "changed"
+msgstr "geändert"
+
+#: MaRDMO/templates/MaRDMO/export_result.html:99 MaRDMO/templates/MaRDMO/partials/_curation_changes.html:32
+msgid "added"
+msgstr "hinzugefügt"
+
 #: MaRDMO/templates/MaRDMO/export_result.html:99 MaRDMO/templates/MaRDMO/partials/_curation_changes.html:26
 msgid "removed"
 msgstr "entfernt"
@@ -1948,9 +1948,10 @@ msgstr "(entfernt)"
 msgid "removed on the tab %(tab)s"
 msgstr "entfernt im Tab %(tab)s"
 
-#: MaRDMO/templates/MaRDMO/partials/_curation_changes.html:29
-msgid "added"
-msgstr "hinzugefügt"
+#: MaRDMO/templates/MaRDMO/partials/_curation_changes.html:30
+#, python-format
+msgid "changed on the tab %(tab)s"
+msgstr "geändert im Tab %(tab)s"
 
 #: MaRDMO/templates/MaRDMO/partials/_defining_formula.html:3
 msgid "Defining formulations"
