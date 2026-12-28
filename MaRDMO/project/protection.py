@@ -165,6 +165,21 @@ def _questions(section):
     return found
 
 
+def _row_answers(project, section, page, row, item_id):
+    '''``(questions, relatant question, [answer])``: the answers that select *item_id* in the relation *row*.'''
+    questions = _questions(section)
+    relatant = questions.get((row or {}).get('field'))
+    if relatant is None:
+        return questions, None, []
+    answers = Value.objects.filter(project=project, snapshot=None, attribute__uri=f'{BASE_URI}{relatant["uri"]}',
+                                   external_id=item_id)
+    if row.get('set') is not None and relatant.get('set_index'):
+        answers = answers.filter(set_index=row['set'])
+    if row.get('item') is not None and relatant.get('collection_index'):
+        answers = answers.filter(collection_index=row['item'])
+    return questions, relatant, [answer for answer in answers if page_of(answer) == page]
+
+
 def remove_row(project, section, page, row, item_id):
     '''Remove the item *item_id* from the relation *row* of the tab *page* of *section*, as MaRDMO's own write.
 
@@ -175,19 +190,10 @@ def remove_row(project, section, page, row, item_id):
     relatant also its relation type and its qualifier answers (assumptions).
     Returns the number of relatant answers removed.
     '''
-    questions = _questions(section)
-    relatant = questions.get(row.get('field'))
-    if relatant is None:
-        return 0
-    answers = Value.objects.filter(project=project, snapshot=None, attribute__uri=f'{BASE_URI}{relatant["uri"]}',
-                                   external_id=item_id)
-    if row.get('set') is not None and relatant.get('set_index'):
-        answers = answers.filter(set_index=row['set'])
-    if row.get('item') is not None and relatant.get('collection_index'):
-        answers = answers.filter(collection_index=row['item'])
+    questions, relatant, answers = _row_answers(project, section, page, row, item_id)
     removed = 0
     with internal_write():
-        for answer in [answer for answer in answers if page_of(answer) == page]:
+        for answer in answers:
             set_prefix, set_index = answer.set_prefix, answer.set_index
             answer.delete()
             removed += 1
@@ -201,6 +207,65 @@ def remove_row(project, section, page, row, item_id):
                                          attribute__uri=f'{BASE_URI}{questions[key]["uri"]}',
                                          set_prefix=set_prefix, set_index=set_index).delete()
     return removed
+
+
+def align_row(project, section, page, row, item_id, source):
+    '''Give the relation *row* of the tab *page* of *section* the qualifier answers of the row *source*.
+
+    MaRDMO's own write, after a relation was replaced on the portal with the
+    qualifiers (assumptions) a curated tab gave it (#241): the locked tab
+    that gives the relation too shows the portal again.  *row* is as for
+    :func:`remove_row`; *source* is ``{tab: [section, page], row}``, the
+    origin of the relation on the curated tab.  A row that holds other
+    relatants as well (they share its qualifiers) keeps them: the item
+    *item_id* moves to a row of its own with the same relation type.
+    Returns the number of rows changed.
+    '''
+    questions, relatant, answers = _row_answers(project, section, page, row, item_id)
+    source_section, source_page = source['tab']
+    source_row = source.get('row') or {}
+    source_questions = _questions(source_section)
+    source_relatant = source_questions.get(source_row.get('field'))
+    if not answers or source_relatant is None:
+        return 0
+    held = Value.objects.filter(project=project, snapshot=None,
+                                attribute__uri=f'{BASE_URI}{source_relatant["uri"]}', set_index=source_row.get('set'))
+    held = [answer for answer in held if page_of(answer) == source_page]
+    if not held:
+        return 0
+    source_prefix, source_set = held[0].set_prefix, held[0].set_index
+    keys = [key for key in row.get('qualifiers') or [] if key in questions and key in source_questions]
+    block = [questions[key]['uri'] for key in (row.get('field'), row.get('relation'), *keys) if key in questions]
+    changed = 0
+    with internal_write():
+        for answer in answers:
+            set_prefix, set_index = answer.set_prefix, answer.set_index
+            here = Value.objects.filter(project=project, snapshot=None, set_prefix=set_prefix, set_index=set_index)
+            if here.filter(attribute__uri=answer.attribute.uri).exclude(pk=answer.pk).exists():
+                # Other relatants share the row and its qualifiers: the item moves to a row of its own
+                used = Value.objects.filter(project=project, snapshot=None, set_prefix=set_prefix,
+                                            attribute__uri__in=[f'{BASE_URI}{uri}' for uri in block])
+                new_index = max(used.values_list('set_index', flat=True)) + 1
+                if row.get('relation') in questions:
+                    for value in here.filter(attribute__uri=f'{BASE_URI}{questions[row["relation"]]["uri"]}'):
+                        value.pk, value.set_index = None, new_index
+                        value.save()
+                answer.set_index, answer.collection_index = new_index, 0
+                answer.save()
+                set_index = new_index
+            else:
+                for key in keys:
+                    here.filter(attribute__uri=f'{BASE_URI}{questions[key]["uri"]}').delete()
+            for key in keys:
+                attribute = get_attribute(f'{BASE_URI}{questions[key]["uri"]}')
+                for value in Value.objects.filter(project=project, snapshot=None, set_prefix=source_prefix,
+                                                  set_index=source_set,
+                                                  attribute__uri=f'{BASE_URI}{source_questions[key]["uri"]}'):
+                    value.pk, value.attribute, value.set_prefix, value.set_index = None, attribute, set_prefix, \
+                        set_index
+                    value.save()
+            changed += 1
+    return changed
 
 
 def curate(project, section, page, on):

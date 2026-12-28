@@ -633,3 +633,148 @@ def test_a_symbol_or_quantity_removed_from_its_row_is_missing_on_a_curated_tab(s
     gate = run(documentation)
     assert not gate.clear and not gate.internal
     assert [problem.message for problem in gate.problems] == [message]
+
+
+# A relation on two tabs with its assumptions: the curated tab's count, the locked tab follows (#241)
+
+def assumed(documentation, set_prefix, formula):
+    '''The assumption *formula* (an answer) in the model relation row of the tab *set_prefix*.'''
+    from rdmo.domain.models import Attribute  # noqa: PLC0415
+    return Value.objects.create(project=documentation, snapshot=None, set_prefix=set_prefix, set_index=0,
+                                collection_index=0, text=formula.text, external_id=formula.external_id,
+                                attribute=Attribute.objects.get(uri=f'{BASE_URI}domain/model/model-assumption'))
+
+
+def assumptions(documentation, set_prefix):
+    return list(documentation.values.filter(set_prefix=set_prefix, attribute__uri__endswith='/model/model-assumption')
+                .values_list('external_id', flat=True))
+
+
+@pytest.fixture
+def assumed_on_both(si_model, monkeypatch):
+    '''"SI discretized by the discrete SI model, assuming F" on the portal and on both tabs as loaded.
+
+    Tab 0 (SI, curated) and tab 1 (the discrete SI model, locked) give the relation with the assumption F;
+    the portal's statement (on SI) has it as qualifier.  Returns ``(documentation, qid, F)``.
+    '''
+    from MaRDMO.project.baseline import record  # noqa: PLC0415
+    documentation, qid = si_model
+    tab_of_the_other_item(documentation, qid)
+    formula = formulas(documentation)[0]
+    assumed(documentation, '0', formula)
+    assumed(documentation, '1', formula)
+    record(documentation.pk, 'model', 0, qid)
+    record(documentation.pk, 'model', 1, DISCRETE)
+    curate(documentation, 'model', 0, True)
+    properties = get_properties()
+    discretized, assumes = properties['discretized by'], properties['assumes']
+    f_qid = formula.external_id.split(':', 1)[1]
+    snak = {'snaktype': 'value', 'property': assumes, 'datatype': 'wikibase-item', 'datavalue': {
+        'type': 'wikibase-entityid', 'value': {'entity-type': 'item', 'id': f_qid, 'numeric-id': int(f_qid[1:])}}}
+
+    def with_assumption(found):
+        for claim in (found.get(qid) or {}).get(discretized, []):
+            claim['qualifiers'] = {assumes: [copy.deepcopy(snak)]}
+            claim['qualifiers-order'] = [assumes]
+    fetch, read = claims.fetch_claims, curation._portal
+
+    def fetched(qids, api_url, deadline, what, cache=None):
+        found = copy.deepcopy(fetch(qids, api_url, deadline, what, cache))
+        with_assumption(found)
+        return found
+
+    def portal(qids, api_url, deadline):
+        entities = copy.deepcopy(read(qids, api_url, deadline))
+        with_assumption({key: entity.get('claims') or {} for key, entity in entities.items()})
+        return entities
+    monkeypatch.setattr(claims, 'fetch_claims', fetched)
+    monkeypatch.setattr(curation, '_portal', portal)
+    return documentation, qid, formula
+
+
+def done(gate):
+    payload = json.loads(json.dumps(gate.payload))
+    for key in payload:
+        if key.startswith(curation.EDIT):
+            payload[key]['done'] = True
+    return payload
+
+
+def test_both_tabs_as_loaded_change_nothing(assumed_on_both):
+    documentation, qid, formula = assumed_on_both
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    assert edits(gate) == []
+
+
+@pytest.mark.parametrize('curated, locked', [(0, 1), (1, 0)])
+def test_an_assumption_removed_on_the_curated_tab_replaces_the_statement_and_the_locked_tab_follows(
+        assumed_on_both, curated, locked):
+    '''Before, the locked tab's assumption joined the curated tab's statement: the change had no effect.'''
+    documentation, qid, formula = assumed_on_both
+    curate(documentation, 'model', 0, curated == 0)
+    curate(documentation, 'model', 1, curated == 1)
+    documentation.values.filter(set_prefix=str(curated), attribute__uri__endswith='/model/model-assumption').delete()
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    [replaced] = edits(gate)
+    assert replaced['method'] == 'put' and f'/items/{qid}/statements/' in replaced['url']
+    assert 'qualifiers' not in replaced['payload']['statement'] or not replaced['payload']['statement']['qualifiers']
+    assert replaced['owner'] == ['model', curated]
+    [row] = replaced['rows']
+    assert row['tab'] == ['model', locked] and row['align']['tab'] == ['model', curated]
+    # After the export the locked tab shows the portal again: without the assumption, new baseline, locked
+    assert assumptions(documentation, str(locked)) == [formula.external_id]
+    curation.finish(documentation, done(gate))
+    assert assumptions(documentation, str(locked)) == []
+    other = baseline_of(documentation, 'model', locked)
+    assert not other.curate and not [answer for answer in other.answers if answer[0].endswith('/model-assumption')]
+
+
+def test_an_assumption_changed_on_the_curated_tab_is_the_only_one(assumed_on_both):
+    '''Before, the old assumption of the locked tab stayed on the portal next to the new one.'''
+    documentation, qid, formula = assumed_on_both
+    other = formulas(documentation)[1]
+    change(documentation.values.get(set_prefix='0', attribute__uri__endswith='/model/model-assumption'),
+           external_id=other.external_id, text=other.text)
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    [replaced] = edits(gate)
+    qualifiers = replaced['payload']['statement']['qualifiers']
+    contents = [qualifier['value']['content'] for qualifier in qualifiers]
+    assert [gate.payload.get(content, {}).get('id') or content for content in contents] == [
+        other.external_id.split(':', 1)[1]]
+    curation.finish(documentation, done(gate))
+    assert assumptions(documentation, '1') == [other.external_id]
+
+
+def test_two_curated_tabs_with_other_assumptions_stop_the_export(assumed_on_both):
+    documentation, qid, formula = assumed_on_both
+    curate(documentation, 'model', 1, True)
+    documentation.values.filter(set_prefix='0', attribute__uri__endswith='/model/model-assumption').delete()
+    gate = run(documentation)
+    assert not gate.clear and not gate.internal
+    assert any('has other qualifiers (assumptions) on the tab' in problem.message for problem in gate.problems)
+
+
+def test_a_row_shared_with_another_relatant_gives_the_item_a_row_of_its_own(assumed_on_both):
+    '''The other relatant keeps the row and its assumption; the item moves, with the relation type.'''
+    from rdmo.domain.models import Attribute  # noqa: PLC0415
+    from MaRDMO.project.protection import align_row  # noqa: PLC0415
+    documentation, qid, formula = assumed_on_both
+    Value.objects.create(project=documentation, snapshot=None, set_prefix='1', set_index=0, collection_index=1,
+                         external_id='mardi:Q1', text='another model',
+                         attribute=Attribute.objects.get(uri=f'{BASE_URI}domain/model/model-relatant'))
+    documentation.values.filter(set_prefix='0', attribute__uri__endswith='/model/model-assumption').delete()
+    row = {'field': 'IntraClassElement', 'relation': 'IntraClassRelation', 'set': 0, 'item': 0,
+           'qualifiers': ['assumption']}
+    assert align_row(documentation, 'model', 1, row, f'mardi:{qid}', {'tab': ['model', 0], 'row': {
+        **row, 'set': 0}}) == 1
+    rows = {}
+    for value in documentation.values.filter(set_prefix='1', attribute__uri__regex=r'/model/model-(relat|assum)'):
+        rows.setdefault(value.set_index, set()).add((value.attribute.uri.rsplit('/', 1)[1],
+                                                     value.external_id or (value.option.uri.rsplit('/', 1)[1]
+                                                                           if value.option else '')))
+    assert rows == {0: {('model-relation', 'discretizes'), ('model-relatant', 'mardi:Q1'),
+                        ('model-assumption', formula.external_id)},
+                    1: {('model-relation', 'discretizes'), ('model-relatant', f'mardi:{qid}')}}

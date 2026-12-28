@@ -80,3 +80,47 @@ def test_a_statement_from_two_tabs_keeps_both_origins():
     merge_identical(dictionary, PROPERTIES)
     assert [key for key in dictionary if key.startswith('RELATION')] == ['RELATION0']
     assert dictionary['RELATION0']['origin'] == [on_a, on_c]
+
+
+# A curated tab's qualifiers are the statement's where a locked tab gives it too (#241)
+
+def given(entry, *tabs):
+    entry['origin'] = [{'tab': list(tab), 'row': None} for tab in tabs]
+    return entry
+
+
+def merged(curated, locked, *entries):
+    from MaRDMO.export.payload.claims import preferring  # noqa: PLC0415
+    dictionary = {'Item0000000001': {'id': 'Q1'}, 'Item0000000002': {'id': 'Q2'}}
+    dictionary.update({f'RELATION{index}': entry for index, entry in enumerate(entries)})
+    with preferring(curated, locked):
+        merge_identical(dictionary, PROPERTIES)
+    return [entry for key, entry in dictionary.items() if key.startswith('RELATION')]
+
+
+def assumptions_of(entry):
+    return [q['value']['content'] for q in entry['payload']['statement']['qualifiers']]
+
+
+def test_the_curated_tabs_assumptions_win_over_a_locked_tabs():
+    curated, locked = {('model', 0)}, {('model', 1)}
+    for order in (0, 1):
+        entries = [given(relation('Item0000000002'), ('model', 0)),
+                   given(relation('Item0000000002', qualifier(ASSUMES, 'Q3')), ('model', 1))]
+        [entry] = merged(curated, locked, *(entries if order == 0 else entries[::-1]))
+        assert assumptions_of(entry) == []
+        assert sorted(tuple(origin['tab']) for origin in entry['origin']) == [('model', 0), ('model', 1)]
+
+
+def test_two_curated_tabs_with_other_assumptions_are_marked():
+    [entry] = merged({('model', 0), ('model', 1)}, set(),
+                     given(relation('Item0000000002', qualifier(ASSUMES, 'Q3')), ('model', 0)),
+                     given(relation('Item0000000002', qualifier(ASSUMES, 'Q4')), ('model', 1)))
+    assert entry['qualifier_conflict'] and assumptions_of(entry) == ['Q3', 'Q4']
+
+
+def test_without_curating_assumptions_are_joined_as_before():
+    [entry] = merged(set(), {('model', 0), ('model', 1)},
+                     given(relation('Item0000000002', qualifier(ASSUMES, 'Q3')), ('model', 0)),
+                     given(relation('Item0000000002', qualifier(ASSUMES, 'Q4')), ('model', 1)))
+    assert assumptions_of(entry) == ['Q3', 'Q4'] and 'qualifier_conflict' not in entry
