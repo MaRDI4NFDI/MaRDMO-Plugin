@@ -30,6 +30,7 @@
                 {% if change.via %}<span class="text-body-secondary">({% blocktranslate trimmed with tab=change.via %}changed on the tab {{ tab }}{% endblocktranslate %})</span>{% endif %}
             {% elif change.kind == 'added' %}
                 <span class="badge text-bg-success">{% translate "added" %}</span> {{ change.new }}
+                {% if change.via %}<span class="text-body-secondary">({% blocktranslate trimmed with tab=change.via %}added on the tab {{ tab }}{% endblocktranslate %})</span>{% endif %}
             {% else %}
                 <span class="badge text-bg-secondary">{% translate "Alias" %}</span>
                 {% if change.old %}<del>{{ change.old }}</del>{% else %}<ins>{{ change.new }}</ins>{% endif %}
