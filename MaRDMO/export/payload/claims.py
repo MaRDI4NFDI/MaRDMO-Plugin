@@ -25,6 +25,8 @@ _logger = logging.getLogger(__name__)
 # The claims fetched inside :func:`sharing`: the export and the export as loaded (#241) read the same items
 _SHARED = ContextVar('mardmo_shared_claims', default=None)
 _DEFER = ContextVar('mardmo_defer_symbol_conflicts', default=False)
+# The curated tabs and the locked tabs loaded from the portal ({(section, page)} each), see :func:`preferring`
+_PREFER = ContextVar('mardmo_prefer_curated_tabs', default=None)
 
 
 @contextmanager
@@ -47,6 +49,38 @@ def deferring_symbols():
         yield
     finally:
         _DEFER.reset(token)
+
+
+@contextmanager
+def preferring(curated, locked):
+    '''Inside this block :func:`merge_identical` takes the qualifiers of a statement from the *curated* tabs
+    alone where *locked* tabs (loaded from the portal, not curated) give it too (#241).
+
+    A relation between two loaded items is on both their tabs ("C specializes B" on C, "B specialized by
+    C" on B), with its assumptions.  A locked tab shows the portal, so where the user changed the
+    assumptions on a curated tab, the locked tab's (the old ones) must not join them.  Two curated tabs
+    that give the statement with other qualifiers are marked (``qualifier_conflict``): the plan stops
+    the export (:func:`MaRDMO.export.curation.plan`).
+    '''
+    token = _PREFER.set((frozenset(curated), frozenset(locked)))
+    try:
+        yield
+    finally:
+        _PREFER.reset(token)
+
+
+def _tabs_kind(entry):
+    '''``'curated'`` or ``'locked'`` if every origin of the RELATION *entry* is such a tab (:func:`preferring`).'''
+    prefer = _PREFER.get()
+    tabs = {tuple(origin['tab']) for origin in entry.get('origin') or []}
+    if not (prefer and tabs):
+        return None
+    curated, locked = prefer
+    if tabs <= curated:
+        return 'curated'
+    if tabs <= locked:
+        return 'locked'
+    return None
 
 
 def symbol_conflicts(dictionary):
@@ -197,7 +231,10 @@ def merge_identical(dictionary, properties):
                 first[3:] = [merged]
         entry['statements'] = kept
 
-    index = {}
+    def texts(qualifiers):
+        return {json.dumps(q, sort_keys=True) for q in qualifiers or []}
+
+    index, kinds = {}, {}
     for key in [key for key in dictionary if key.startswith('RELATION')]:
         entry = dictionary[key]
         statement = entry['payload']['statement']
@@ -205,11 +242,23 @@ def merge_identical(dictionary, properties):
                                           statement['value']['content'], statement.get('qualifiers', []))
         if same not in index:
             index[same] = key
+            kinds[key] = _tabs_kind(entry)
             continue
         kept = dictionary[index[same]]
         first = kept['payload']['statement']
-        if statement.get('qualifiers'):
-            first['qualifiers'] = joined(first.get('qualifiers', []), statement['qualifiers'])
+        # A curated tab's qualifiers are the statement's, not joined with a locked tab's (#241, preferring)
+        kind_kept, kind_new = kinds[index[same]], _tabs_kind(entry)
+        if kind_kept == 'locked' and kind_new == 'curated':
+            first['qualifiers'] = list(statement.get('qualifiers', []))
+            kinds[index[same]] = 'curated'
+        elif kind_kept == 'curated' and kind_new == 'locked':
+            pass
+        else:
+            if kind_kept == kind_new == 'curated' and texts(first.get('qualifiers')) != texts(
+                    statement.get('qualifiers')):
+                kept['qualifier_conflict'] = True
+            if statement.get('qualifiers'):
+                first['qualifiers'] = joined(first.get('qualifiers', []), statement['qualifiers'])
         # The statement comes from the tabs of both (#241)
         kept['origin'] = (kept.get('origin') or []) + [
             origin for origin in entry.get('origin') or [] if origin not in (kept.get('origin') or [])]

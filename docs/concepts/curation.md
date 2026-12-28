@@ -170,6 +170,15 @@ A page whose curating is switched on sends the user's changes to its item
   - If a **curated tab**, or a tab not loaded from the portal, still gives it,
     the export stops with a problem: the two tabs contradict each other.
   - The preview lists the change under C, with the tab it was removed on.
+  - The same holds for the **qualifiers** (assumptions) of a relation on
+    both tabs: the export joins a relation given by several tabs into one
+    statement (#284), but the qualifiers of a curated tab are not joined
+    with those of a locked one (`claims.preferring`), which shows the
+    portal.  The changed statement replaces the portal's (`PUT`), and the
+    locked tab's row gets the new assumptions afterwards
+    (`MaRDMO.project.protection.align_row`; if other relatants share that
+    row, the item moves to a row of its own).  Two curated tabs that give
+    the relation with other assumptions stop the export with a problem.
   Items are never deleted: deleting a tab removes the item from the
   documentation only.
 - **Removed on the portal since loading.**  Not only for curated tabs: a

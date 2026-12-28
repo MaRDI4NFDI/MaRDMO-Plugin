@@ -70,7 +70,7 @@ from ..core.markers import MARKER_PROPERTIES, SECTION_MARKERS
 from ..core.properties import get_mathmoddb
 from ..project.baseline import baseline_of, record
 from ..project.pages import PageRef
-from ..project.protection import portal_pages, remove_row
+from ..project.protection import align_row, portal_pages, remove_row
 from ..sources.http import check_deadline, check_waits
 from ..sources.wikibase import ENTITIES_PER_REQUEST, get_entities
 from .payload.bodies import statement_url
@@ -412,6 +412,19 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
                   {kind: text_new, 'comment': SUMMARY} if text_new else {'comment': SUMMARY}, kind, text_old,
                   text_new, owner)
 
+        for statement in sorted(new, key=repr):
+            # Two curated tabs give the relation with other qualifiers (claims.preferring): which is meant?
+            if not any(payload[key].get('qualifier_conflict') for key in keys_now.get(statement, [])):
+                continue
+            others = sorted({tuple(origin['tab']) for origin in given_now.get(statement, [])
+                             if tuple(origin['tab']) != (section, page) and tuple(origin['tab']) in pages})
+            if others:
+                other_tab, other_label = tabs.get(others[0], ('', ''))
+                problem(_('"{statement}" has other qualifiers (assumptions) on the tab "{tab}" ({section}): make '
+                          'them the same on both tabs').format(
+                              statement=_shown(statement, pid_names, labels),
+                              tab=other_tab or other_label or others[0][1] + 1,
+                              section=names.get(others[0][0], others[0][0])))
         for statement in removed:
             shown = _shown(statement, pid_names, labels)
             # Another tab that still gives it: a locked one loses the row, any other one keeps it
@@ -464,7 +477,8 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
                 body = {'statement': copy.deepcopy(payload[keys_now[replacement][0]]['payload']['statement']),
                         'comment': SUMMARY}
                 _edit(result, url, subject, 'put', f"statements/{exact[0]['id']}", body, 'changed', shown,
-                      shown_new, owner, settles=keys_now[replacement])
+                      shown_new, owner, settles=keys_now[replacement],
+                      rows=_aligned_rows(replacement, given_now, owner, pages, loaded_tabs))
                 for claim in exact[1:]:     # the same statement twice on the portal
                     _edit(result, url, subject, 'delete', f"statements/{claim['id']}", {'comment': SUMMARY},
                           'removed', shown, '', owner)
@@ -633,6 +647,21 @@ def _row_of(origin, statement, loaded_tabs):
     return {'tab': [section, page], 'qid': tab_qid, 'row': origin['row'], 'item': f'mardi:{other}'}
 
 
+def _aligned_rows(statement, given_now, owner, pages, loaded_tabs):
+    '''What :func:`finish` changes on the locked tabs that give the replaced *statement*: their row gets the
+    qualifiers of the curated tab *owner*'s row (``align``), so that it shows the portal again (#241).'''
+    source = next((origin for origin in given_now.get(statement, []) if origin['tab'] == owner), None)
+    if source is None:
+        return []
+    rows = []
+    for origin in given_now.get(statement, []):
+        place = tuple(origin['tab'])
+        if origin['tab'] == owner or place in pages or place not in loaded_tabs:
+            continue
+        rows.append({**_row_of(origin, statement, loaded_tabs), 'align': {'tab': list(owner), 'row': source['row']}})
+    return rows
+
+
 def _edit(result, url, qid, method, path, body, kind, old, new, owner, rows=None, settles=None):
     '''An ``EDIT<n>`` entry of *result*: a change on the item *qid* for the curated tab *owner*.
 
@@ -706,8 +735,10 @@ def finish(project, payload):
     (its removed relations stored there); otherwise the page stays curated,
     and the next export sends what is left.  A locked tab that gave a
     statement deleted on the portal loses its row (MaRDMO's own write,
-    :func:`~MaRDMO.project.protection.remove_row`) and gets a new baseline:
-    it shows the portal again.
+    :func:`~MaRDMO.project.protection.remove_row`); one that gave a
+    statement replaced with other qualifiers gets them in its row
+    (:func:`~MaRDMO.project.protection.align_row`).  Either gets a new
+    baseline: it shows the portal again.
     '''
     edits = [entry for key, entry in payload.items() if key.startswith(EDIT)]
     failed = {tuple(entry.get('owner') or ()) for entry in edits if not entry.get('done')}
@@ -720,7 +751,11 @@ def finish(project, payload):
             section, page = row['tab']
             if baseline_of(project, section, page) is None or baseline_of(project, section, page).qid != row['qid']:
                 continue        # the tab shows another item now
-            if remove_row(project, section, page, row['row'] or {}, row['item']):
+            if row.get('align'):
+                done = align_row(project, section, page, row['row'] or {}, row['item'], row['align'])
+            else:
+                done = remove_row(project, section, page, row['row'] or {}, row['item'])
+            if done:
                 changed[(section, page)] = row['qid']
     curated = set()
     for section, page, qid in payload.get(CURATED, []):

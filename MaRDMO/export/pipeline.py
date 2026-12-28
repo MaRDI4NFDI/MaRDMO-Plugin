@@ -19,7 +19,7 @@ from .duplicates import PREVIEW_DEADLINE, PREVIEW_RETRY_WAITS
 from ..core.config import get_url
 from .ordering import cycle_groups, is_cyclic
 from .payload import DocumentationProblem, PortalUnavailable
-from .payload.claims import deferring_symbols, sharing, symbol_conflicts
+from .payload.claims import deferring_symbols, preferring, sharing, symbol_conflicts
 from .problems import Problem
 from ..sources.http import check_limits
 
@@ -144,7 +144,9 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
     limits = check_limits(PREVIEW_RETRY_WAITS, PREVIEW_DEADLINE) if preview else nullcontext()
     found = None
     try:
-        with limits, sharing(), deferring_symbols():
+        # Where a curated tab and a locked one give a relation, the curated tab's qualifiers count (#241)
+        locked = set(loaded.pages) - set(curated or {}) if loaded is not None else set()
+        with limits, sharing(), deferring_symbols(), preferring(set(curated or {}), locked):
             payload, dependency = prepare_class().export(copy.deepcopy(answers), get_url('mardi', 'uri'))
             if loaded is not None:
                 found = _curate(project, payload, answers, prepare_class, checks_class, curated or {}, loaded)
