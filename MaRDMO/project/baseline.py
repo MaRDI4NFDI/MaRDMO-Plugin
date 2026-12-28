@@ -191,22 +191,22 @@ def _content(attribute, option, external_id, text):
 
 
 def _rows(answers, page):
-    '''The answers of the nested sets (rows) of the page *page*: ``{set_index: {content}}``.
+    '''The answers of the sets (rows) of the page *page*: ``{set_index: {content}}``.
 
-    A row is a set of a block of the page (``set_prefix`` = the page), with
-    the sets nested in it (``set_prefix`` = ``"<page>|<row>|…"``).  The
-    page's own answers are no row.  The blocks of a page number their sets
-    alike: a row is read within its block (:class:`LoadedRows`).
+    A row is a set of a block of the page, numbered as the checks number it
+    (``MaRDMO.export.checks.row_of``): by its own set index, whether the
+    block is the page's (``set_prefix`` = the page: the relations) or nested
+    in a set of it (``"<page>|…"``: the symbol table of a formula, the pairs
+    of a process step).  The page's own answers are no row.  The blocks of a
+    page number their sets alike: a row is read within its block
+    (:class:`LoadedRows`).  Until #241, a nested row counted as the row of
+    the set it is nested in, so the checks found no row after the first.
     '''
     rows = {}
     for attribute, set_prefix, set_index, option, external_id, text in answers:
-        if not set_prefix:
+        if not set_prefix or set_prefix.split('|')[0] != str(page):
             continue
-        parts = set_prefix.split('|')
-        if parts[0] != str(page):
-            continue
-        row = set_index if len(parts) == 1 else int(parts[1])
-        rows.setdefault(row, set()).add(_content(attribute, option, external_id, text))
+        rows.setdefault(set_index, set()).add(_content(attribute, option, external_id, text))
     return rows
 
 
@@ -234,7 +234,7 @@ class LoadedRows:
         content = {entry for entry in self._current.get(row, set()) if entry[0] in attributes}
         for recorded in self._recorded:
             held = {entry for entry in recorded if entry[0] in attributes}
-            # A row it cannot find (nothing of the block, e.g. counted otherwise in a nested block) as before
+            # A row with nothing of the block left as before
             same = content == held if self._strict and content else content <= held
             if same:
                 return True

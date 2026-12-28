@@ -620,11 +620,16 @@ def test_a_quantity_that_becomes_a_quantity_kind(si_model):
                      ('removed', 'delete', 'Q6673694', 'specialized by: contact rate (Q6673793)', '')]
 
 
-def test_a_symbol_removed_from_its_row_is_missing_on_a_curated_tab(si_model):
+@pytest.mark.parametrize('field, message', [('symbol', 'Missing Formula Symbol'),
+                                             ('quantity', 'Missing Formula Quantity')])
+@pytest.mark.parametrize('row', [0, 1, -1])
+def test_a_symbol_or_quantity_removed_from_its_row_is_missing_on_a_curated_tab(si_model, field, message, row):
     '''Less in a loaded row is what the portal item lacks on a locked tab (a hint), the user's removal on a curated
-    one: the row must be complete (#241).  Before, the export posted the symbol empty, and the plan broke on it.'''
+    one: the row must be complete (#241).  Before, the export posted the symbol empty, and the plan broke on it;
+    the rows after the first were not found at all (the symbol table is nested in the formula's set), and a
+    symbol lost its quantity on the portal.'''
     documentation = curated_formula(si_model)
-    formula_answers(documentation, 'symbol')[0].delete()
+    formula_answers(documentation, field)[row].delete()
     gate = run(documentation)
     assert not gate.clear and not gate.internal
-    assert [problem.message for problem in gate.problems] == ['Missing Formula Symbol']
+    assert [problem.message for problem in gate.problems] == [message]
