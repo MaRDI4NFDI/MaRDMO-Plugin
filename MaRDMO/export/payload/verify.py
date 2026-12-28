@@ -134,7 +134,7 @@ class VerifyMixin:
         Items fetched before during this export are taken from the earlier
         answer (the existence check, the qualifier merge and the symbol check need the same).
         '''
-        return claims.fetch_claims(qids, api_url, deadline, what, self._claims)
+        return claims.fetch_claims(qids, api_url, deadline, what, claims.shared_claims(self._claims))
 
     def merge_qualifiers(self, api_url, deadline=None):
         '''Turn new statements that only add qualifiers into additions to the portal statement.

@@ -82,6 +82,9 @@ def export(project):
     order = topological_order(dependency)
     position = {item: index for index, item in enumerate(order)}
     assert all(position[needed] < position[item] for item, needs in dependency.items() for needed in needs)
+    # The origin of a statement (the tab it comes from, #241) is not sent to the portal: not in the golden files
+    for entry in payload.values():
+        entry.pop('origin', None)
     return json.loads(json.dumps({'messages': [], 'hints': hints, 'payload': payload, 'written': sorted(order)},
                                  default=str))
 

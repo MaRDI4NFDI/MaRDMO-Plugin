@@ -9,6 +9,8 @@ fetched by :func:`fetch_claims`.
 import json
 import logging
 import re
+from contextlib import contextmanager
+from contextvars import ContextVar
 
 import requests
 from django.utils.translation import gettext as _
@@ -19,6 +21,26 @@ from ...sources.wikibase import ENTITIES_PER_REQUEST, get_entities
 from .errors import DocumentationProblem, PortalUnavailable
 
 _logger = logging.getLogger(__name__)
+
+# The claims fetched inside :func:`sharing`: the export and the export as loaded (#241) read the same items
+_SHARED = ContextVar('mardmo_shared_claims', default=None)
+
+
+@contextmanager
+def sharing():
+    '''Inside this block every export takes the claims of portal items fetched by an earlier one.'''
+    token = _SHARED.set({})
+    try:
+        yield
+    finally:
+        _SHARED.reset(token)
+
+
+def shared_claims(own):
+    '''The claims cache to use: the one of :func:`sharing`, or *own* outside it.'''
+    shared = _SHARED.get()
+    return own if shared is None else shared
+
 
 QID_RE = re.compile(r'^Q\d+$')
 
@@ -165,9 +187,13 @@ def merge_identical(dictionary, properties):
         if same not in index:
             index[same] = key
             continue
-        first = dictionary[index[same]]['payload']['statement']
+        kept = dictionary[index[same]]
+        first = kept['payload']['statement']
         if statement.get('qualifiers'):
             first['qualifiers'] = joined(first.get('qualifiers', []), statement['qualifiers'])
+        # The statement comes from the tabs of both (#241)
+        kept['origin'] = (kept.get('origin') or []) + [
+            origin for origin in entry.get('origin') or [] if origin not in (kept.get('origin') or [])]
         del dictionary[key]
 
 

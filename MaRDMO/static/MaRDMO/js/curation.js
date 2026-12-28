@@ -228,14 +228,19 @@ texts (data-texts). Without portal items it draws nothing.
       && (node.className.indexOf('mardmo-curation') >= 0 || node.className.indexOf('mardmo-review') >= 0)
   }
 
+  // RDMO shows its dialog a moment after inserting it ("show" is a class only): a drawing in between finds no
+  // ".modal.show", and nothing else may change afterwards, so the class change of a dialog counts as a change too
   new MutationObserver(function (mutations) {
     if (drawing) return
     var changed = mutations.some(function (mutation) {
+      if (mutation.type === 'attributes') {
+        return mutation.target.classList && mutation.target.classList.contains('modal')
+      }
       return Array.prototype.some.call(mutation.addedNodes, function (node) { return !ours(node) })
         || Array.prototype.some.call(mutation.removedNodes, function (node) { return !ours(node) })
     })
     if (changed) schedule()
-  }).observe(document.documentElement, { childList: true, subtree: true })
+  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] })
 
   load()
 })()

@@ -24,13 +24,20 @@ block; inside a question with a locked answer RDMO offers no further entry
 - **The switch:** :func:`curate` switches curating an item on or off; switching
   off after changes is refused unless the user restores the baseline
   (:func:`changes`, :func:`restore`).
+- **MaRDMO's own change of a locked tab:** a relation the user removed on a
+  curated tab is deleted on the portal, also when the portal stores it on
+  another item (#241, PR 4).  A locked tab of that item that still gives it
+  loses the row afterwards (:func:`remove_row`): the lock means that the tab
+  shows the portal, and the portal no longer has it.
 '''
+from django.apps import apps
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 from rdmo.options.models import Option
 from rdmo.projects.models import Value
 from rest_framework.exceptions import ValidationError
 
+from ..core.constants import BASE_URI
 from .baseline import STORE, baseline_of, is_own, loaded_pages, locked_places, page_answers
 from .records import DOMAIN, page_of, section_of
 from .writes import get_attribute, internal_write
@@ -144,6 +151,56 @@ def portal_pages(project):
                       'name': texts.get(f'{DOMAIN}{section}') or '', 'label': texts.get(f'{DOMAIN}{section}/name') or '',
                       'rdmo_page': rdmo_pages.get(f'{DOMAIN}{section}')})
     return pages
+
+
+def _questions(section):
+    '''``{key2: question}`` of the questions of *section* (``key1``) in every catalog's ``questions.json``.'''
+    found = {}
+    for groups in apps.get_app_config('MaRDMO').questions.values():
+        for group in groups.values():
+            if isinstance(group, dict):
+                for question in group.values():
+                    if isinstance(question, dict) and question.get('key1') == section and question.get('key2'):
+                        found.setdefault(question['key2'], question)
+    return found
+
+
+def remove_row(project, section, page, row, item_id):
+    '''Remove the item *item_id* from the relation *row* of the tab *page* of *section*, as MaRDMO's own write.
+
+    *row* is a statement's origin in the tab's answers
+    (``{field, relation, set, item, qualifiers}``, see
+    :meth:`~MaRDMO.export.payload.statements.StatementsMixin._origin`).  The
+    relatant answer that selects *item_id* goes; with the row's last
+    relatant also its relation type and its qualifier answers (assumptions).
+    Returns the number of relatant answers removed.
+    '''
+    questions = _questions(section)
+    relatant = questions.get(row.get('field'))
+    if relatant is None:
+        return 0
+    answers = Value.objects.filter(project=project, snapshot=None, attribute__uri=f'{BASE_URI}{relatant["uri"]}',
+                                   external_id=item_id)
+    if row.get('set') is not None and relatant.get('set_index'):
+        answers = answers.filter(set_index=row['set'])
+    if row.get('item') is not None and relatant.get('collection_index'):
+        answers = answers.filter(collection_index=row['item'])
+    removed = 0
+    with internal_write():
+        for answer in [answer for answer in answers if page_of(answer) == page]:
+            set_prefix, set_index = answer.set_prefix, answer.set_index
+            answer.delete()
+            removed += 1
+            if not row.get('relation') or Value.objects.filter(
+                    project=project, snapshot=None, attribute__uri=f'{BASE_URI}{relatant["uri"]}',
+                    set_prefix=set_prefix, set_index=set_index).exists():
+                continue
+            for key in [row['relation'], *row.get('qualifiers', [])]:
+                if key in questions:
+                    Value.objects.filter(project=project, snapshot=None,
+                                         attribute__uri=f'{BASE_URI}{questions[key]["uri"]}',
+                                         set_prefix=set_prefix, set_index=set_index).delete()
+    return removed
 
 
 def curate(project, section, page, on):

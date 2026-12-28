@@ -10,12 +10,14 @@ import json
 
 import pytest
 from rdmo.options.models import Option
-from rdmo.projects.models import Membership
+from rdmo.projects.models import Membership, Value
 
 from MaRDMO import main
 from MaRDMO.core.catalogs import catalog_of
 from MaRDMO.core.config import get_properties
+from MaRDMO.core.constants import BASE_URI
 from MaRDMO.export import curation, pipeline
+from MaRDMO.export.payload import claims
 from MaRDMO.project.baseline import baseline_of
 from MaRDMO.project.protection import curate
 from MaRDMO.sources.portal import PortalItems
@@ -48,6 +50,20 @@ def edits(gate):
 
 def change(answer, **fields):
     type(answer).objects.filter(pk=answer.pk).update(**fields)
+
+
+def test_each_statement_on_a_portal_item_names_the_tab_it_comes_from(si_model):
+    '''The origin of a statement (#241, PR 4): the tab and, for a relation, the row of its answers.'''
+    documentation, qid = si_model
+    payload = run(documentation).payload
+    relations = {key: entry for key, entry in payload.items() if key.startswith('RELATION')}
+    assert relations and all(entry['origin'] for entry in relations.values())
+    discretized = get_properties()['discretized by']
+    [entry] = [entry for entry in relations.values() if entry['payload']['statement']['property']['id'] == discretized
+               and payload[entry['url'].split('/')[-2]].get('id') == qid]
+    assert entry['origin'] == [{'tab': ['model', 0], 'row': {'field': 'IntraClassElement',
+                                                            'relation': 'IntraClassRelation', 'set': 0, 'item': 0,
+                                                            'qualifiers': ['assumption']}}]
 
 
 def test_nothing_changed_nothing_to_edit(si_model):
@@ -306,3 +322,163 @@ def test_the_export_needs_the_confirmation(owner, client):
     waiting = next(value for key, value in client.session.items() if key.endswith('.export'))
     assert [entry['kind'] for key, entry in waiting['payload'].items() if key.startswith(curation.EDIT)] == [
         'description']
+
+
+# Statements removed on the portal since loading (#241, PR 4): not posted again
+
+@pytest.fixture
+def removed_on_the_portal(monkeypatch):
+    '''Someone removed "discretized by" from the item *qid* on the portal after it was loaded.'''
+    fetch = claims.fetch_claims
+
+    def use(qid):
+        discretized = get_properties()['discretized by']
+
+        def without(qids, api_url, deadline, what, cache=None):
+            found = fetch(qids, api_url, deadline, what, cache)
+            if qid in found:
+                found[qid] = {prop: claims_ for prop, claims_ in found[qid].items() if prop != discretized}
+            return found
+        monkeypatch.setattr(claims, 'fetch_claims', without)
+        return discretized
+    return use
+
+
+def posted(gate, qid, prop):
+    return [entry for key, entry in gate.payload.items() if key.startswith('RELATION')
+            and entry['payload']['statement']['property']['id'] == prop
+            and gate.payload[entry['url'].split('/')[-2]].get('id') == qid]
+
+
+IGNORED = 'was removed from the MaRDI Portal since loading; ignored in the export'
+
+
+def test_a_statement_removed_on_the_portal_since_loading_is_not_posted_again(project, portal,
+                                                                           removed_on_the_portal):
+    documentation, qid = selected(project, portal, 'si_model')
+    discretized = removed_on_the_portal(qid)
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    assert posted(gate, qid, discretized) == []
+    [hint] = [hint for hint in gate.hints if IGNORED in hint.message]
+    assert hint.message.startswith('"discretized by: ') and f'({qid})' in hint.message
+    assert hint.page.section == 'model'
+
+
+def test_on_a_curated_tab_too(si_model, removed_on_the_portal):
+    documentation, qid = si_model
+    discretized = removed_on_the_portal(qid)
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    assert posted(gate, qid, discretized) == [] and edits(gate) == []
+    assert any(IGNORED in hint.message for hint in gate.hints)
+
+
+def test_a_row_the_user_added_is_posted(project, portal, removed_on_the_portal):
+    documentation, qid = selected(project, portal, 'si_model')
+    discretized = removed_on_the_portal(qid)
+    # The same relation in a new row: the user gives it, it is posted
+    for field in ('model-relation', 'model-relatant'):
+        answer = model_answer(documentation, field)
+        answer.pk, answer.set_index = None, 1
+        answer.save()
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    [entry] = posted(gate, qid, discretized)
+    assert entry['exists'] == 'false' and len(entry['origin']) == 2
+    assert not any(IGNORED in hint.message for hint in gate.hints)
+
+
+def test_without_a_missing_statement_the_export_is_built_once(project, portal, monkeypatch):
+    documentation, qid = selected(project, portal, 'si_model')
+    prepare = catalog_of(str(documentation.catalog)).prepare_class
+    calls, export = [], prepare.export
+
+    def counted(self, *args, **kwargs):
+        calls.append(1)
+        return export(self, *args, **kwargs)
+    monkeypatch.setattr(prepare, 'export', counted)
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    assert len(calls) == 1
+
+
+# A relation stored on another item that has a locked tab of its own (#241, PR 4)
+
+DISCRETE = 'Q6675231'
+
+
+def tab_of_the_other_item(documentation, qid):
+    '''A second model tab (page 1) of the discrete SI model, loaded from the portal and locked: "discretizes SI".
+
+    Written as answers with a baseline, as a selection leaves them (the item itself is not loaded from the
+    portal: no recording).
+    '''
+    from rdmo.domain.models import Attribute  # noqa: PLC0415
+    from MaRDMO.project.baseline import record  # noqa: PLC0415
+
+    def put(path, set_prefix='', set_index=0, **fields):
+        Value.objects.create(project=documentation, snapshot=None, set_prefix=set_prefix, set_index=set_index,
+                             attribute=Attribute.objects.get(uri=f'{BASE_URI}domain/{path}'), **fields)
+    put('model', set_index=1, text='MM2')
+    put('model/id', set_index=1, external_id=f'mardi:{DISCRETE}', text='discrete susceptible infectious model')
+    put('model/name', set_prefix='1', text='discrete susceptible infectious model')
+    put('model/description', set_prefix='1', text='discrete-time model of the SI model')
+    put('model/model-relation', set_prefix='1', option=Option.objects.get(uri__endswith='mathmoddb/discretizes'))
+    put('model/model-relatant', set_prefix='1', external_id=f'mardi:{qid}', text='susceptible infectious model')
+    record(documentation.pk, 'model', 1, DISCRETE)
+    assert baseline_of(documentation, 'model', 1) and not baseline_of(documentation, 'model', 1).curate
+
+
+def other_row(documentation):
+    return documentation.values.filter(set_prefix='1', attribute__uri__regex=r'/domain/model/model-relat(ion|ant)$')
+
+
+def test_a_relation_removed_on_the_curated_tab_also_leaves_the_locked_tab_of_the_other_item(si_model):
+    documentation, qid = si_model
+    tab_of_the_other_item(documentation, qid)
+    for field in ('model-relation', 'model-relatant'):
+        model_answer(documentation, field).delete()
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    [removal] = edits(gate)
+    assert removal['old'].startswith('discretized by: ') and removal['owner'] == ['model', 0]
+    assert removal['rows'] == [{'tab': ['model', 1], 'qid': DISCRETE, 'item': f'mardi:{qid}', 'row': {
+        'field': 'IntraClassElement', 'relation': 'IntraClassRelation', 'set': 0, 'item': 0,
+        'qualifiers': ['assumption']}}]
+    # After the export: the row is gone from the other tab, which shows the portal again (new baseline, locked)
+    payload = json.loads(json.dumps(gate.payload))
+    for key in payload:
+        if key.startswith(curation.EDIT):
+            payload[key]['done'] = True
+    assert other_row(documentation).count() == 2
+    curation.finish(documentation, payload)
+    assert other_row(documentation).count() == 0
+    other = baseline_of(documentation, 'model', 1)
+    assert other.qid == DISCRETE and not other.curate
+    assert not [answer for answer in other.answers if answer[0].endswith('/model-relatant')]
+    assert not baseline_of(documentation, 'model', 0).curate
+
+
+def test_a_failed_deletion_leaves_the_other_tab_as_it_was(si_model):
+    documentation, qid = si_model
+    tab_of_the_other_item(documentation, qid)
+    for field in ('model-relation', 'model-relatant'):
+        model_answer(documentation, field).delete()
+    gate = run(documentation)
+    curation.finish(documentation, json.loads(json.dumps(gate.payload)))
+    assert other_row(documentation).count() == 2
+    assert baseline_of(documentation, 'model', 0).curate
+
+
+def test_the_preview_names_the_curated_tab_of_a_change_on_another_item():
+    '''The box of the preview (its partial): a change on another item says on which tab it was removed.'''
+    from types import SimpleNamespace  # noqa: PLC0415
+    from django.template.loader import render_to_string  # noqa: PLC0415
+
+    gate = SimpleNamespace(curation=[{'qid': 'Q20', 'label': 'model C', 'tab': 'MM2', 'section': 'Mathematical Model',
+                                      'changes': [{'kind': 'removed', 'old': 'specialized by: model A (Q10)',
+                                                   'new': '', 'via': 'MM1'}]}])
+    shown = text(element(render_to_string('MaRDMO/partials/_curation_changes.html', {'gate': gate}),
+                         id='curation-changes'))
+    assert 'model C' in shown and 'specialized by: model A (Q10)' in shown and 'removed on the tab MM1' in shown

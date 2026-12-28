@@ -13,7 +13,7 @@ from ..core.config import get_items, get_options, get_properties, get_url
 from ..core.properties import get_mathalgodb, get_mathmoddb, get_publication_mapping
 from ..export.items import unique_items
 from ..export.relations import collect_items_without_section, resolve_relations
-from ..export.payload import GeneratePayload
+from ..export.payload import GeneratePayload, tab_index
 from ..export.payload.bodies import quantity_amount
 
 from ..export.worker import CatalogExport
@@ -197,6 +197,7 @@ class PrepareWorkflow(CatalogExport):
 
         payload = GeneratePayload(
             dependency = dependency,
+            tabs = tab_index(data),
             user_items = items,
             url = url,
             wikibase = {
