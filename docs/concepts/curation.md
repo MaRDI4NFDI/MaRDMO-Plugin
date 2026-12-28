@@ -170,6 +170,8 @@ A page whose curating is switched on sends the user's changes to its item
   - If a **curated tab**, or a tab not loaded from the portal, still gives it,
     the export stops with a problem: the two tabs contradict each other.
   - The preview lists the change under C, with the tab it was removed on.
+    So it does with a relation added or changed on the curated tab that is
+    stored on C.
   - The same holds for the **qualifiers** (assumptions) of a relation on
     both tabs: the export joins a relation given by several tabs into one
     statement (#284), but the qualifiers of a curated tab are not joined
