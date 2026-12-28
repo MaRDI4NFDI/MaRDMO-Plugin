@@ -19,7 +19,7 @@ from .duplicates import PREVIEW_DEADLINE, PREVIEW_RETRY_WAITS
 from ..core.config import get_url
 from .ordering import cycle_groups, is_cyclic
 from .payload import DocumentationProblem, PortalUnavailable
-from .payload.claims import sharing
+from .payload.claims import deferring_symbols, sharing, symbol_conflicts
 from .problems import Problem
 from ..sources.http import check_limits
 
@@ -143,10 +143,13 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
     limits = check_limits(PREVIEW_RETRY_WAITS, PREVIEW_DEADLINE) if preview else nullcontext()
     found = None
     try:
-        with limits, sharing():
+        with limits, sharing(), deferring_symbols():
             payload, dependency = prepare_class().export(copy.deepcopy(answers), get_url('mardi', 'uri'))
             if loaded is not None:
                 found = _curate(project, payload, answers, prepare_class, checks_class, curated or {}, loaded)
+        _settle(payload, found.settled if found is not None else [])
+        if symbol_conflicts(payload):
+            raise DocumentationProblem(*symbol_conflicts(payload))
     except DocumentationProblem as problem:
         gate.problems = [Problem(EXPORT_SECTION, None, str(message)) for message in problem.args]
         return gate
@@ -179,6 +182,17 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
         gate.curation = found.items
     gate.payload, gate.dependency = payload, dependency
     return gate
+
+
+def _settle(payload, keys):
+    '''The ``RELATION`` entries *keys* are put on the portal by an edit (a replaced statement): not posted.'''
+    for key in keys:
+        entry = payload.get(key)
+        if entry is None:
+            continue
+        entry['exists'] = 'true'
+        for name in ('statement_id', 'add_qualifiers', 'symbol_conflict'):
+            entry.pop(name, None)
 
 
 def _curate(project, payload, answers, prepare_class, checks_class, curated, loaded):

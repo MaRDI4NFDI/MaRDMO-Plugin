@@ -9,7 +9,9 @@ removed, and so is "specializes model C", which the Wikibase states on model
 C ("specialized by"): it is deleted there, and model C's locked tab loses the
 row (#241, PR 4).  The export changes exactly that on the Wikibase; someone
 else's edits stay; the pages are locked again with a new baseline, and
-selected again once more nothing is left to export.  Then a
+selected again once more nothing is left to export.  Then a formula
+(#241, PR 5): two of its symbols swap their quantities, the Wikibase
+statements are replaced (``PUT``), not deleted and posted.  Then a
 conflict: someone else changes the description on the Wikibase after the
 item was loaded, the user changes it too, and the export refuses: the
 Wikibase keeps the other description.
@@ -71,6 +73,51 @@ def rows_to(project, page, option, to):
                       external_id=to.external_id).exists()]
 
 
+def symbols_of(entity, prop, represents):
+    '''``{symbol: quantity}`` of the "in defining formula" statements of *entity* (REST API).'''
+    return {statement['value']['content']: next((qualifier['value']['content'] for qualifier
+                                                 in statement.get('qualifiers', [])
+                                                 if qualifier['property']['id'] == represents), None)
+            for statement in entity.get('statements', {}).get(prop, [])}
+
+
+def swap_symbols(project, headers, helpers):
+    '''A formula loaded from the Wikibase: two of its symbols swap their quantities, curated.'''
+    properties = get_properties()
+    for page in values(project, 'formulation/id', set_prefix='').exclude(external_id='').order_by('set_index'):
+        prefix = f'{page.set_index}|0|0'
+        quantities = {answer.set_index: answer for answer in values(project, 'formulation/element/quantity',
+                                                                    set_prefix=prefix)
+                      if answer.external_id.startswith('mardi:')}
+        rows = sorted({answer.external_id: index for index, answer in quantities.items()}.values())
+        if baseline_of(project, 'formulation', page.set_index) is not None and len(rows) >= 2:
+            break
+    else:
+        raise AssertionError('no formula with two symbols for different quantities')
+    index, qid = page.set_index, page.external_id.split(':', 1)[1]
+    first, second = quantities[rows[0]], quantities[rows[1]]
+    symbols = {answer.set_index: answer.text for answer in values(project, 'formulation/element/symbol',
+                                                                  set_prefix=prefix)}
+    wanted = {symbols[rows[0]]: second.external_id[6:], symbols[rows[1]]: first.external_id[6:]}
+    curate(project, 'formulation', index, True)
+    (first_text, first_id), (second_text, second_id) = (first.text, first.external_id), (second.text,
+                                                                                         second.external_id)
+    values(project, 'formulation/element/quantity', pk=first.pk).update(text=second_text, external_id=second_id)
+    values(project, 'formulation/element/quantity', pk=second.pk).update(text=first_text, external_id=first_id)
+
+    found = curated_gate(project, helpers.answers_of)
+    assert found.clear, [str(problem) for problem in found.problems]
+    assert sorted(change['kind'] for entry in found.curation for change in entry['changes']) == [
+        'changed', 'changed'], found.curation
+    result = helpers.upload(project, found, headers)
+    assert result['phase'] == 'done', result.get('error')
+    assert result['counts']['edits_done'] == result['counts']['edits_planned'] == 2, result['counts']
+    on_wikibase = symbols_of(item(qid, headers), properties['in defining formula'], properties['symbol represents'])
+    assert {symbol: on_wikibase.get(symbol) for symbol in wanted} == wanted, on_wikibase
+    assert not baseline_of(project, 'formulation', index).curate
+    assert helpers.to_post(curated_gate(project, helpers.answers_of).payload) == helpers.nothing
+
+
 def curate_model(documentation, project, headers, helpers):
     '''The curation of model A of synthetic_model, *documentation* selected again after the additions.
 
@@ -127,6 +174,8 @@ def curate_model(documentation, project, headers, helpers):
     assert helpers.to_post(curated_gate(again, helpers.answers_of).payload) == helpers.nothing
     last = helpers.select_again(again, project)
     assert helpers.to_post(curated_gate(last, helpers.answers_of).payload) == helpers.nothing
+
+    swap_symbols(last, headers, helpers)
 
     # A conflict: someone else changes the description after the item was loaded
     model_a = find(last, 'model', model_a.name + CURATED)

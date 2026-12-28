@@ -25,6 +25,9 @@
             {% elif change.kind == 'removed' %}
                 <span class="badge text-bg-danger">{% translate "removed" %}</span> <del>{{ change.old }}</del>
                 {% if change.via %}<span class="text-body-secondary">({% blocktranslate trimmed with tab=change.via %}removed on the tab {{ tab }}{% endblocktranslate %})</span>{% endif %}
+            {% elif change.kind == 'changed' %}
+                <span class="badge text-bg-warning">{% translate "changed" %}</span> <del>{{ change.old }}</del> &rarr; <ins>{{ change.new }}</ins>
+                {% if change.via %}<span class="text-body-secondary">({% blocktranslate trimmed with tab=change.via %}changed on the tab {{ tab }}{% endblocktranslate %})</span>{% endif %}
             {% elif change.kind == 'added' %}
                 <span class="badge text-bg-success">{% translate "added" %}</span> {{ change.new }}
             {% else %}
