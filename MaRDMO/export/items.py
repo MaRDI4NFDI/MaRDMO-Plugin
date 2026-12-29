@@ -15,8 +15,9 @@ from ..project.writes import internal_write
 
 
 # Answer keys of a publication's parts: an item under them is an author or a
-# journal (#118), which the export creates with their own statements
-PART_KINDS = {'author': 'author', 'journal': 'journal'}
+# journal (#118), which the export creates with their own statements, or a
+# language (#424).  MaRDMO takes them from the citation, no question asks for them
+PART_KINDS = {'author': 'author', 'journal': 'journal', 'language': 'language'}
 
 
 def item_key(identifier, name, description):
@@ -44,7 +45,7 @@ def unique_items(data, title = None):
     Returns:
         Tuple ``(items, dependency)`` where *items* maps ``"Item<n>"`` keys to
         ``{ID, Name, Description, orcid, zbmath, issn}`` dicts (with ``kind``
-        ``author`` or ``journal`` for the authors and journals of
+        ``author``, ``journal`` or ``language`` for the parts of
         publications, see :data:`PART_KINDS`) and *dependency*
         maps the same keys to empty sets (populated later by
         :class:`~MaRDMO.export.payload.GeneratePayload`).

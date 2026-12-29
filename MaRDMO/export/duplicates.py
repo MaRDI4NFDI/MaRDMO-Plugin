@@ -29,8 +29,8 @@ publication: the export creates it with its identifier in the description
 (#183), as authors and journals with theirs; the user cannot change a publication's name and
 description, they are its citation's.
 
-Authors and journals of publications are not shown: MaRDMO takes them from
-the citation, the user cannot change them.  :func:`_resolve_parts` decides
+Authors, journals and languages of publications are not shown: MaRDMO takes
+them from the citation, the user cannot change them.  :func:`_resolve_parts` decides
 for them in the background.
 '''
 from dataclasses import dataclass, field
@@ -82,7 +82,7 @@ def item_source(value):
     if not identifier:
         return None
     if is_own_item(identifier):
-        source = value.get('kind') or 'not found'
+        source = value['kind'] if value.get('kind') in ('author', 'journal') else 'not found'
     else:
         source = next((source for source in ('mardi', 'wikidata') if source in identifier), None)
     if source == 'author' and not (value.get('zbmath') or value.get('orcid')):
@@ -134,8 +134,8 @@ def look_up(items, waits, deadline):
 
     Items the user documents are :class:`Duplicate` if the portal has them
     (or another item of the documentation has their label and
-    description).  Authors and journals of publications are never reported:
-    the user cannot change them, so :func:`_resolve_parts` decides.
+    description).  Authors, journals and languages of publications are never
+    reported: the user cannot change them, so :func:`_resolve_parts` decides.
 
     Returns:
         ``(found, duplicates)``: the :class:`~MaRDMO.sources.portal.PortalItems`
@@ -276,7 +276,7 @@ def _same_in_documentation(documented, reported):
 
 
 def _resolve_parts(parts, found, waits, deadline):
-    """Decide for the new authors and journals *parts* that are on the portal already.
+    """Decide for the new authors, journals and languages *parts* that are on the portal already.
 
     Sets ``use`` (the portal item's QID: the export adds to it), ``create_as``
     (the description of the new item) or ``omit`` (left out) on the item:
@@ -291,6 +291,9 @@ def _resolve_parts(parts, found, waits, deadline):
     4. a journal without any identifier uses the portal item with its title
        and description if that is not another kind of item, else it is
        left out.
+
+    A language has no namesakes as people have: the portal item with its label
+    and description is that language, with or without a Wikidata QID (#424).
     """
     fallback = {}
     for source, item in parts:
@@ -300,6 +303,9 @@ def _resolve_parts(parts, found, waits, deadline):
             item['use'] = twin
             continue
         if not same:
+            continue
+        if item['kind'] == 'language':
+            item['use'] = same
             continue
         identifier = part_identifier(item)
         if identifier and source != 'wikidata' and identifier[1].lower() in item['Description'].lower():
@@ -345,7 +351,8 @@ class Row:
     portal_markers: dict = field(default_factory=dict)
     # Why the portal item cannot be reused, one line per marker
     reasons: list = field(default_factory=list)
-    # [{'page': title, 'tab': name, 'url': interview URL}] where the item is entered
+    # [{'page': title, 'tab': name, 'url': interview URL}] where the item is entered; empty for an item
+    # MaRDMO filled in without a question: the preview offers no "Redefine" then (#424)
     locations: list = field(default_factory=list)
 
 

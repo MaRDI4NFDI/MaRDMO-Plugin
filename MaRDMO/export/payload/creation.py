@@ -22,7 +22,7 @@ from .errors import DocumentationProblem, PortalUnavailable
 _logger = logging.getLogger(__name__)
 
 
-# Class of new authors and journals of publications (kind, see ids.PART_KINDS)
+# Class of new authors and journals of publications (kind, see items.PART_KINDS)
 _NEW_ITEM_CLASS = {'author': 'Author', 'journal': 'Journal'}
 
 
@@ -91,7 +91,7 @@ class CreationMixin:
 
         self._find_on_portal(todo)
         for id_type, handler, key, value in todo:
-            # Authors and journals: left out, or the portal item (duplicates._resolve_parts)
+            # Authors, journals and languages: left out, or the portal item (duplicates._resolve_parts)
             if value.get('omit'):
                 continue
             if value.get('use'):
