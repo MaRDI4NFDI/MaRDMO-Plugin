@@ -12,7 +12,7 @@ import pytest
 from MaRDMO.algorithm.checks import AlgorithmChecks
 from MaRDMO.workflow.checks import WorkflowChecks
 from MaRDMO.algorithm.catalog import CATALOG_ALGORITHM
-from MaRDMO.core.config import get_options
+from MaRDMO.core.config import get_options, get_properties
 from MaRDMO.export.payload import DocumentationProblem, GeneratePayload, PortalUnavailable
 from MaRDMO.export.problems import Problem, report_lines
 
@@ -60,6 +60,28 @@ def test_an_invalid_value_the_portal_item_has_is_a_hint(claims):
 def test_an_invalid_value_the_user_added_to_a_portal_item_is_a_problem(claims):
     assert found(AlgorithmChecks(), software(PORTAL, **doi('also-not-a-doi')), 'software') == [
         ('Invalid DOI: DOI must have the form 10.XXXX/suffix (e.g. 10.1000/xyz123)', False)]
+
+
+def test_a_url_of_the_portal_item_is_no_doi_of_it(monkeypatch):
+    '''The type of a documentation entry or a reference changed to DOI, its text kept (#445).'''
+    url = 'https://numpy.org/'
+    properties = get_properties()
+    monkeypatch.setattr('MaRDMO.export.checks.fetch_claims', lambda *args, **kwargs: {'Q5': {
+        properties['uses']: [{'mainsnak': {'datavalue': {'value': {'id': 'Q9'}}},
+                              'qualifiers': {properties['URL']: [{'datavalue': {'value': url}}],
+                                             properties['DOI']: [{'datavalue': {'value': 'not-a-doi'}}]}}],
+        properties['described at URL']: [{'mainsnak': {'datavalue': {'value': url}}}]}})
+    options = get_options()
+
+    def documented(option, text):
+        checks = WorkflowChecks()
+        page = checks._page('processstep', 0, {'ID': PORTAL, 'Name': 'a step', 'Tab': 'PS1'})
+        checks._check_doc_entries({0: [options[option], text]}, options, page, 'Software Requirements')
+        return [problem.hint for problem in checks.err]
+    assert documented('DOI', url) == [False]                # the portal has it as URL: written, so a problem
+    assert documented('DOI', 'not-a-doi') == [True]         # the portal's own invalid DOI: a hint
+    assert documented('URL', 'not-a-doi') == [False]
+    assert [hint for _, hint in found(AlgorithmChecks(), software(PORTAL, **doi(url)), 'software')] == [False]
 
 
 def test_an_invalid_value_of_an_own_item_is_a_problem_without_lookup(claims):

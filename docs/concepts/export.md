@@ -129,7 +129,8 @@ lacks (a reference, a short description, the size of a data set, …) is a **hin
 (`Problem.hint`, `ChecksBase._missing`): listed in the blue part of the box and marked
 in blue at its field.  An invalid value is a hint only if the portal item has it
 already (`ChecksBase._invalid` looks up the item's statements): MaRDMO does not write
-it.  One the user added is written, so it is a problem.  A broken structure (a
+it.  Where the user chooses the kind of the value, it must be of the same kind there: a
+URL of the item is not its DOI (#445).  One the user added is written, so it is a problem.  A broken structure (a
 relation without type or target, an item without page, the same item twice) is a
 problem everywhere.
 

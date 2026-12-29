@@ -26,15 +26,15 @@ marked with ``N_`` so that the catalog has them (see :mod:`MaRDMO.export.problem
 from django.utils.translation import gettext as _, gettext_noop as N_
 
 from ..core.properties import get_mathalgodb, get_mathmoddb
-from ..core.config import get_options, get_url
+from ..core.config import get_options, get_properties, get_url
 from ..core.properties import find_reference
-from ..core.constants import BASE_URI
+from ..core.constants import BASE_URI, BENCHMARK_REFERENCES, SOFTWARE_REFERENCES
 from ..core.ids import NOT_FOUND, is_item_id, is_own_item
 from ..project.baseline import loaded_rows
 from ..project.pages import PageRef, add_tab_names, page_ref
 from ..core.patterns import LINE_BREAK_RE
 from .problems import Problem
-from ..components.publication.worker import identifiers_of, lookup_identifier
+from ..components.publication.worker import IDENTIFIER_PROPERTIES, identifiers_of, lookup_identifier
 from ..components.publication.types import not_publication
 from ..components.publication.utils import SOURCE_NAMES, unanswered_sources
 from ..components.validators import (
@@ -121,6 +121,9 @@ BENCHMARK_REFERENCE_CHECKS = (
     ('DESCRIPTION_URL', N_('Description URL'), 'URL'),
     ('SOURCECODE_URL',  N_('Repository URL'),  'URL'),
 )
+
+# The portal property of each reference option
+REFERENCE_PROPERTIES = {option: name for option, name, _type in (*SOFTWARE_REFERENCES, *BENCHMARK_REFERENCES)}
 
 
 def _normalized(value):
@@ -267,28 +270,30 @@ class ChecksBase:
         attributes = [f'{BASE_URI}domain/{path}' for path in ROW_BLOCKS[(page.section, field)]]
         return all(loaded(row, attributes) for row in rows)
 
-    def _invalid(self, section, page, message, field=None, values=()):
+    def _invalid(self, section, page, message, field=None, values=(), stored_as=None):
         '''Report the invalid *values* of *page*: a problem, or a hint if its MaRDI Portal item has them (#167).
 
         MaRDMO writes to a portal item only what it does not have, so an
         invalid value of the portal item itself is not written and does not
         prevent the export; one the user added does.  The statements of the
         portal item are looked up only for such a value
-        (:meth:`_portal_values`).
+        (:meth:`_portal_values`).  Where the user chooses the kind of the
+        value, *stored_as* names its property (:func:`get_properties`): a
+        URL of the portal item is not its DOI (#445).
         '''
         hint = False
         values = [value for value in values if value not in (None, '')]
         if page is not None and page.portal and values:
-            known = self._portal_values(page.item)
+            known = self._portal_values(page.item, stored_as=stored_as)
             hint = known is None or all(_normalized(value) in known for value in values)
         self.err.append(Problem(section, page, message, field, hint=hint))
 
-    def _portal_values(self, item, qualifiers=True):
+    def _portal_values(self, item, qualifiers=True, stored_as=None):
         '''The values of the statements of the portal item *item* (``mardi:Q…``) as text, or ``None``.
 
-        Main values and, unless *qualifiers* is false, qualifiers, normalized as :func:`_normalized`.  If the
-        portal does not answer, ``None``: the finding stays a hint, and
-        :attr:`unreachable` keeps the export waiting.
+        Main values and, unless *qualifiers* is false, qualifiers, normalized as :func:`_normalized`; with
+        *stored_as*, the name of a property, only its values.  If the portal does not answer, ``None``: the
+        finding stays a hint, and :attr:`unreachable` keeps the export waiting.
         '''
         qid = item.split(':', 1)[1]
         try:
@@ -296,14 +301,17 @@ class ChecksBase:
         except PortalUnavailable as problem:
             self.unreachable = self.unreachable or str(problem.args[0])
             return None
+        wanted = get_properties()[stored_as] if stored_as else None
         found = set()
-        for statements in claims.get(qid, {}).values():
+        for prop, statements in claims.get(qid, {}).items():
             for statement in statements:
-                snaks = [statement.get('mainsnak', {})]
+                snaks = [(prop, statement.get('mainsnak', {}))]
                 if qualifiers:
-                    snaks += [snak for found_snaks in statement.get('qualifiers', {}).values() for snak in found_snaks]
-                for snak in snaks:
-                    found |= _snak_texts(snak)
+                    snaks += [(name, snak) for name, found_snaks in statement.get('qualifiers', {}).items()
+                              for snak in found_snaks]
+                for name, snak in snaks:
+                    if wanted in (None, name):
+                        found |= _snak_texts(snak)
         return found
 
     def _start(self, project, data):
@@ -462,7 +470,7 @@ class ChecksBase:
                     problem = None
                 if problem:
                     self._invalid(section, page_name, _('Invalid {label}: {problem}').format(label=_(label), problem=problem),
-                                  'reference', [entry[1]])
+                                  'reference', [entry[1]], REFERENCE_PROPERTIES[option_key])
 
     def _check_doc_entries(self, doc, options, page_name, context_label, doc_field=None):
         '''Validate that each selected doc entry has a non-empty text value.
@@ -487,11 +495,11 @@ class ChecksBase:
             elif entry[0] == options['URL'] and url_problem(entry[1]):
                 self._invalid(N_('Process Step'), page_name,
                               _('Invalid {item} URL: {problem}').format(item=_(context_label), problem=url_problem(entry[1])),
-                              doc_field, [entry[1]])
+                              doc_field, [entry[1]], 'URL')
             elif entry[0] == options['DOI'] and doi_problem(entry[1]):
                 self._invalid(N_('Process Step'), page_name,
                               _('Invalid {item} DOI: {problem}').format(item=_(context_label), problem=doi_problem(entry[1])),
-                              doc_field, [entry[1]])
+                              doc_field, [entry[1]], 'DOI')
 
     def _check_flexible(
         self, data, page_name, relation, from_class, to_class=None, optional=True
@@ -734,7 +742,7 @@ class ChecksBase:
                     self._invalid(N_('Publication'), page_name,
                                   _('Invalid Publication {identifier}: {problem}').format(
                                       identifier=_(IDENTIFIER_NAMES[scheme]), problem=problem),
-                                  'ID', [text])
+                                  'ID', [text], IDENTIFIER_PROPERTIES[key])
             looked_up = lookup_identifier(ivalue.get('reference'))
             # A citation without title has a description (#219): no name is fine then
             if (looked_up and not invalid and is_own_item(ivalue.get('ID')) and not ivalue.get('Name')
