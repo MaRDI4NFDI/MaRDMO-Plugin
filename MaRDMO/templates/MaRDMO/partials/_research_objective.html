@@ -1,2 +1,2 @@
 {% load i18n mardmo_tags %}
-<b>{% translate "Research Objective" %}</b>: {{ objective }}{% marks values "objective" before=" " %} <br>
+<b>{% translate "Research Objective" %}</b>: {{ objective|default:"-" }}{% marks values "objective" before=" " %} <br>

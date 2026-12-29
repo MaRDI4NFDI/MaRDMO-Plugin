@@ -23,7 +23,9 @@ marks exactly what the checks report.
 ## Pages of MaRDI Portal items
 
 MaRDMO does not create items of the MaRDI Portal, so what such an item lacks
-does not stop the export: it is a blue hint.  What the user adds to it is
+does not stop the export: it is a hint, blue in the preview.  On the tabs of items the
+user does not curate, the preview only counts the items with hints (#442, see
+[Export](export.md#portal-items-you-could-complete)).  What the user adds to it is
 written to the portal, though, and must be complete and valid like a new
 item.  The checks therefore tell the rows of a relation block that
 MaRDMO filled in from the portal from those the user added: when MaRDMO

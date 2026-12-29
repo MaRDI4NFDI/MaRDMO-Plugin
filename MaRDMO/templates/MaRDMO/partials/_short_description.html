@@ -1,2 +1,2 @@
 {% load i18n mardmo_tags %}
-<b>{% translate "Short Description" %}</b>: {{ description }}{% marks values "Description" before=" " %} <br>
+<b>{% translate "Short Description" %}</b>: {{ description|default:"-" }}{% marks values "Description" before=" " %} <br>

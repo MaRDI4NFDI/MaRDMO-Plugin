@@ -251,6 +251,7 @@ that; pages of portal items keep their gaps, which are hints (#167).
 | `tests/static/test_synthetic.py` | every question answered, every option chosen, options with text used with a text, every source of every dropdown (exceptions with reason in `UNAVAILABLE`); every relation of the documentation is a statement of the export, in the direction MaRDMO's `get_relations()` gives |
 | `tests/db/test_export.py` | the export as stored (golden files), as for every project in `tests/data/projects` |
 | `tests/db/test_synthetic_preview.py` | the preview as the user opens it: every page shown, the citations of the new publications looked up (recorded `preview_synthetic_*`), nothing that prevents the export |
+| `tests/db/test_hints_of_curated_items.py` | the preview shows the hints of curated items and of tabs without baseline, and only counts locked items (#442) |
 | `tests/db/test_marks.py` | the red marks and the blue hints, for every question |
 
 ### Build them again
@@ -463,7 +464,7 @@ browser shows, i.e. what CSS and JavaScript do.
 | `test_duplicates.py` | the preview's box "Before you export": the items already on the MaRDI Portal, the decision ("Use this item", "Redefine", the **i**), "Apply" |
 | `test_fill_indicator.py` | the spinner over the interview while MaRDMO fills in a selected portal or Wikidata item (`fill-indicator.js`): shown for a slow fill-in until the page is reloaded, not for a quick save or a new item |
 | `test_formulas.py` | formulas in the preview rendered by MathJax; one it cannot render shown as TeX |
-| `test_hints.py` | the preview's hints for portal items (#167): blue, not a warning, the export stays possible |
+| `test_hints.py` | the preview's hints for portal items (#167): blue, not a warning, the export stays possible; a locked item is only counted (#442) |
 | `test_math_preview.py` | the formula and symbol questions of RDMO's interview: the TeX typed rendered below the field (also with a TeX extension MathJax loads on demand), the portal's verdict (answered by the browser): its message, the checker's form for a shorthand such as `\R`, nothing without a verdict; MathJax's message for TeX it cannot render; no error while typing, the error after a pause or on leaving the field, no request per key; nothing for other questions |
 | `test_protection.py` | the answers loaded from the MaRDI Portal read-only in the questionnaire (#241): RDMO's `disabled` look, a refused change shown at the question |
 | `test_progress.py` | the progress page following an upload (`progress.js`, also in German, errors as text), an upload that stopped partway (its reason, then the result page with what was created), one without result page, a failing status request; the result page and its graph (cytoscape: nodes, filters, fullscreen), someone else's job |

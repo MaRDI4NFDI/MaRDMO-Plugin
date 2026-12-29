@@ -116,7 +116,10 @@ attribute `mardmo-confirmed-symbols`, which no question asks for.  Without the a
 (an older questionnaire) the symbols are listed, but do not prevent the export.
 
 `services.check` lists them among the hints.  Formulas of MaRDI Portal items are not
-asked about: their symbol tables stay as the portal has them.
+asked about, also not as hints on a curated tab: their symbol tables stay as the portal
+has them, and 392 of the 875 MathModDB formulas on the portal have letters without a
+row (2026-12-29), in a sample mostly indices, a differential or another spelling of a
+symbol of the table.
 
 #### Portal items you could complete
 
@@ -130,9 +133,16 @@ it.  One the user added is written, so it is a problem.  A broken structure (a
 relation without type or target, an item without page, the same item twice) is a
 problem everywhere.
 
+The preview shows hints only where the user can act on them (#442): on the tabs of
+items the user curates (see [Curation](curation.md)), and on tabs of portal items without
+a baseline, which are not locked.  The hints of **locked tabs** (loaded from the portal,
+not curated; `Gate.locked_hints`) are only counted: a grey line below the box says how
+many portal items could be completed, and that curating them shows what is missing.
+`services.check` lists the hints of all portal items.
+
 Hints never disable the export: with hints only, the box is blue and says *Nothing
 prevents the export*.  What the user completes in the questionnaire is added to the
-portal item.
+portal item; on a curated tab a value can be corrected as well.
 
 #### Items already on the MaRDI Portal
 

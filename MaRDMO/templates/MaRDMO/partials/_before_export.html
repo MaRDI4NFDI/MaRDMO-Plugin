@@ -1,5 +1,5 @@
 {% load i18n mardmo_tags %}
-{# Above the preview: what prevents the export, the items already on the MaRDI Portal (#141, see duplicates.py) and what the checks found (#152, see pipeline.py), and what portal items could have (#167, optional) #}
+{# Above the preview: what prevents the export, the items already on the MaRDI Portal (#141, see duplicates.py) and what the checks found (#152, see pipeline.py), and what portal items could have (#167, optional); below it, how many locked portal items could be completed (#442) #}
 {% if duplicates.rows or duplicates.failed or gate.unconfirmed or gate.symbols or gate.problems or gate.unreachable or gate.hints %}
 {% with blocked=duplicates.rows|default:duplicates.failed|default:gate.unconfirmed|default:gate.ask_symbols|default:gate.problems|default:gate.unreachable %}
 <section class="mardmo-before-export{% if not blocked %} mardmo-before-export--optional{% endif %}" id="before-export" aria-labelledby="before-export-title">
@@ -258,7 +258,8 @@
             {% blocktranslate trimmed %}
             These items are on the MaRDI Portal already and lack something, or have a value the portal
             should not have. The export does not need it: you can export as it is. What you add in the
-            questionnaire is added to the portal item.
+            questionnaire is added to the portal item; on a tab whose item you curate, you can also
+            correct a value.
             {% endblocktranslate %}
         </p>
         <ul class="mardmo-problems">
@@ -278,4 +279,13 @@
     {% endif %}
 </section>
 {% endwith %}
+{% endif %}
+{% if gate.locked_items %}
+<p class="mardmo-note" id="locked-portal-items">
+    {% blocktranslate trimmed count counter=gate.locked_items %}
+    {{ counter }} portal item could be completed. To see what is missing, choose "Curate this item on the MaRDI Portal" on its tab in the questionnaire.
+    {% plural %}
+    {{ counter }} portal items could be completed. To see what is missing, choose "Curate this item on the MaRDI Portal" on their tabs in the questionnaire.
+    {% endblocktranslate %}
+</p>
 {% endif %}
