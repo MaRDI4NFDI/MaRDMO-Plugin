@@ -64,7 +64,7 @@
                         {% for place in row.locations %}
                             <a href="{{ place.url }}" target="_blank" rel="noopener">{{ place.page }}</a>, {{ place.tab }}<br>
                         {% empty %}
-                            {% translate "relations only" %}
+                            {% translate "not asked: MaRDMO filled in this item" %}
                         {% endfor %}
                     </div>
                     <div class="mardmo-duplicate__portal">
@@ -90,8 +90,8 @@
                                 <input type="radio" name="decision-{{ number }}" id="use-{{ number }}" value="use" class="mardmo-decision__use" disabled>
                                 <label for="use-{{ number }}" title="{% if row.reasons %}{{ row.reasons|join:' ' }}{% else %}{% translate 'This item cannot become the portal item.' %}{% endif %}">{% translate "Use this item" %}</label>
                                 {% endif %}
-                                {# A publication with the DOI of a portal item is that item: there is nothing to redefine (#158) #}
-                                {% if row.duplicate.rule != 'doi' %}
+                                {# A publication with the DOI of a portal item is that item: there is nothing to redefine (#158); nor without a question (#424) #}
+                                {% if row.duplicate.rule != 'doi' and row.locations %}
                                 <input type="radio" name="decision-{{ number }}" id="redefine-{{ number }}" value="redefine" class="mardmo-decision__redefine">
                                 <label for="redefine-{{ number }}" title="{% if row.duplicate.item.identifiers %}{% translate 'Redefine: go back to the questionnaire and check the identifier of the publication.' %}{% elif row.action == 'replace' %}{% translate 'Redefine: go back to the questionnaire and choose another item, or make it a new item.' %}{% elif row.duplicate.rule == 'documentation' %}{% translate 'Redefine: go back to the questionnaire and give your item a new label and description, or select the Wikidata item there.' %}{% else %}{% translate 'Redefine: go back to the questionnaire and give your item a new label and description.' %}{% endif %}">{% translate "Redefine" %}</label>
                                 {% endif %}
@@ -103,7 +103,9 @@
                                 <div class="mardmo-why__text">
                                     {% for reason in row.reasons %}<p>{{ reason }}</p>{% endfor %}
                                     <p>
-                                    {% if row.duplicate.item.identifiers %}
+                                    {% if not row.locations %}
+                                        {% translate "MaRDMO filled in this item, no question asks for it. Open the preview again later, or check the portal item." %}
+                                    {% elif row.duplicate.item.identifiers %}
                                         {% translate "The name and description of a publication are those of its citation. Check its identifier on its page." %}
                                     {% elif row.action == 'rename' and row.duplicate.rule == 'documentation' %}
                                         {% translate "Give your item a new label and description on its page, or select the Wikidata item there." %}
@@ -127,8 +129,10 @@
                                 <button type="submit" name="reuse" value="reuse" class="btn btn-primary btn-sm">{% translate "Apply" %}</button>
                             </form>
                             {% endif %}
-                            <a href="{% if row.locations %}{{ row.locations.0.url }}{% else %}{% url 'project' project.pk %}questionnaire/{% endif %}" target="_blank" rel="noopener"
+                            {% if row.locations %}
+                            <a href="{{ row.locations.0.url }}" target="_blank" rel="noopener"
                                class="btn btn-outline-secondary btn-sm mardmo-button-link mardmo-decision__then mardmo-decision__then--redefine">{% translate "To the questionnaire" %}</a>
+                            {% endif %}
                         </div>
                     </fieldset>
                     {% if row.duplicate.rule == 'doi' %}

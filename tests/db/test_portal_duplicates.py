@@ -169,8 +169,8 @@ def test_use_portal_item_needs_the_csrf_token(model, portal):
     assert stored(model, 'quantity/id')[0] == 'user:mass'
 
 
-def test_use_portal_item_for_the_language_of_a_publication(model, client, portal):
-    """Its ID is the text of the citation data, not an external_id: it becomes the portal item (#404, staging)."""
+def test_the_language_of_a_publication_is_used_without_a_decision(model, client, portal):
+    """MaRDMO filled it in from the citation: a portal item with its label and description is that language (#424)."""
     save(model,
          answer('publication', 'P1', set_index=0),
          answer('publication/id', 'doi:10.0000/x [project]', external_id='user:paper', set_index=0),
@@ -180,16 +180,21 @@ def test_use_portal_item_for_the_language_of_a_publication(model, client, portal
          answer('publication/language/name', 'English', set_index=0),
          answer('publication/language/description', 'West Germanic language', set_index=0))
     portal(by_label={('English', 'West Germanic language'): 'Q3'}, markers={'Q3': markers()})
-    html = preview_page(client, model)
-    assert 'English' in [text(element(row, cls='mardmo-item__label'))
-                         for row in elements(html, tag='li', cls='mardmo-duplicate')]
-    html = answered(reuse(client, model, 'wikidata:Q1860', 'Q3'))
-    assert 'English' not in [text(element(row, cls='mardmo-item__label'))
-                             for row in elements(html, tag='li', cls='mardmo-duplicate')]
-    assert stored(model, 'publication/language/id', set_index=0)[1] == 'mardi:Q3'
-    # the name and description beside it become the portal item's (here found by its label: the same)
-    assert stored(model, 'publication/language/name', set_index=0)[1] == 'English'
+    assert elements(preview_page(client, model), tag='li', cls='mardmo-duplicate') == []
+    # A language ID stays the text of the citation data; the portal item can still take its place (#420)
     from MaRDMO.export.duplicates import _reuse_citation
-    assert _reuse_citation(model, ['mardi:Q3'], 'Q9', 'Englisch', 'westgermanische Sprache') == 3
+    assert _reuse_citation(model, ['wikidata:Q1860'], 'Q9', 'Englisch', 'westgermanische Sprache') == 3
     assert [stored(model, f'publication/language/{key}', set_index=0)[1] for key in ('id', 'name', 'description')] == [
         'mardi:Q9', 'Englisch', 'westgermanische Sprache']
+
+
+@pytest.mark.parametrize('classes, usable', [((), True), ((ITEMS['software'],), False)])
+def test_an_item_no_question_asks_for_cannot_be_redefined(model, client, portal, monkeypatch, classes, usable):
+    portal(by_label={('weighing', 'measure a mass'): 'Q5'}, markers={'Q5': markers(*classes)})
+    [row] = elements(preview_page(client, model), tag='li', cls='mardmo-duplicate')
+    assert 'Redefine' in text(row) and 'To the questionnaire' in text(row)
+    monkeypatch.setattr('MaRDMO.export.duplicates.locations', lambda project, identifiers: {})
+    [row] = elements(preview_page(client, model), tag='li', cls='mardmo-duplicate')
+    assert 'MaRDMO filled in this item' in text(row)
+    assert 'Redefine' not in text(row) and 'To the questionnaire' not in text(row)
+    assert ('Apply' in text(row)) is usable

@@ -131,7 +131,9 @@ possible, it is greyed out, and an **i** explains why and what to do:
 | `rename`, rule `documentation`: an own item with the label and description of a Wikidata item of the same documentation (the portal takes only one) | greyed out | rename it, or select the Wikidata item |
 | `unknown`: the portal item's markers could not be looked up | greyed out | rename it, or open the preview again later |
 
-Authors and journals of publications are not listed: MaRDMO takes them from the
+An item no question asks for has no **Redefine**: MaRDMO filled it in, and the row says so.
+
+Authors, journals and languages of publications are not listed: MaRDMO takes them from the
 citation, and the export decides for them (see [Payload
 Construction](#6-payload-construction)).  If the lookup failed, the section says so,
 and the export waits until the portal answers.
@@ -201,7 +203,7 @@ endpoint:
 The same label and description as a Wikidata item of the same documentation stops the
 export too (the portal takes only one).  All duplicates are listed at once.
 
-Authors and journals of publications never stop the export
+Authors, journals and languages of publications never stop the export
 (`MaRDMO.export.duplicates._resolve_parts`, in this order):
 
 1. a portal item with their Wikidata QID is theirs;
@@ -214,6 +216,9 @@ Authors and journals of publications never stop the export
 4. a journal without any identifier uses the portal item with its title and
    description, unless that is another kind of item: then the publication is exported
    without it.
+
+A language is simpler: the portal item with its Wikidata QID, or with its label and
+description, is that language.
 
 A portal item used for them gets the identifiers and markers it lacks.
 

@@ -694,23 +694,23 @@ msgstr "„{statement}“ wurde im MaRDI Portal geändert, seit das Item geladen
 msgid "MaRDI Portal"
 msgstr "MaRDI Portal"
 
-#: MaRDMO/export/duplicates.py:379
+#: MaRDMO/export/duplicates.py:386
 msgid "Its class on the MaRDI Portal is {portal}; MaRDMO would give it the class {ours}."
 msgstr "Seine Klasse auf dem MaRDI Portal ist {portal}; MaRDMO würde ihm die Klasse {ours} geben."
 
-#: MaRDMO/export/duplicates.py:382
+#: MaRDMO/export/duplicates.py:389
 msgid "It belongs to {portal}; MaRDMO would add {ours}."
 msgstr "Es gehört zu {portal}; MaRDMO würde {ours} hinzufügen."
 
-#: MaRDMO/export/duplicates.py:385
+#: MaRDMO/export/duplicates.py:392
 msgid "Its profile type is {portal}; MaRDMO would add {ours}."
 msgstr "Sein Profiltyp ist {portal}; MaRDMO würde {ours} hinzufügen."
 
-#: MaRDMO/export/duplicates.py:397
+#: MaRDMO/export/duplicates.py:404
 msgid "The Wikidata item {qid} of this documentation has the same label and description, and the MaRDI Portal takes only one item per label and description. Rename yours, or select the Wikidata item."
 msgstr "Das Wikidata-Item {qid} dieser Dokumentation hat dasselbe Label und dieselbe Beschreibung, und das MaRDI Portal nimmt nur ein Item pro Label und Beschreibung an. Benennen Sie Ihres um oder wählen Sie das Wikidata-Item."
 
-#: MaRDMO/export/duplicates.py:402
+#: MaRDMO/export/duplicates.py:409
 msgid "The markers of the portal item could not be looked up."
 msgstr "Die Kennzeichen des Portal-Items konnten nicht abgefragt werden."
 
@@ -1183,7 +1183,7 @@ msgstr "Rückgängig"
 msgid "The confirmation could not be saved. Please try again."
 msgstr "Die Bestätigung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
 
-#: MaRDMO/middleware.py:128 MaRDMO/templates/MaRDMO/partials/_before_export.html:154
+#: MaRDMO/middleware.py:128 MaRDMO/templates/MaRDMO/partials/_before_export.html:158
 msgid "Imported answers to check"
 msgstr "Importierte Antworten zu prüfen"
 
@@ -1824,8 +1824,8 @@ msgid "In the questionnaire"
 msgstr "Im Fragebogen"
 
 #: MaRDMO/templates/MaRDMO/partials/_before_export.html:67
-msgid "relations only"
-msgstr "nur in Beziehungen"
+msgid "not asked: MaRDMO filled in this item"
+msgstr "nicht abgefragt: MaRDMO hat dieses Item ausgefüllt"
 
 #: MaRDMO/templates/MaRDMO/partials/_before_export.html:71
 msgid "On the MaRDI Portal"
@@ -1876,66 +1876,70 @@ msgid "Why can this item not be used?"
 msgstr "Warum lässt sich dieses Item nicht verwenden?"
 
 #: MaRDMO/templates/MaRDMO/partials/_before_export.html:107
+msgid "MaRDMO filled in this item, no question asks for it. Open the preview again later, or check the portal item."
+msgstr "MaRDMO hat dieses Item ausgefüllt, keine Frage fragt danach. Öffnen Sie die Vorschau später erneut, oder prüfen Sie das Item im Portal."
+
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:109
 msgid "The name and description of a publication are those of its citation. Check its identifier on its page."
 msgstr "Name und Beschreibung einer Publikation sind die ihrer Zitation. Prüfen Sie ihren Identifikator auf ihrer Seite."
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:109
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:111
 msgid "Give your item a new label and description on its page, or select the Wikidata item there."
 msgstr "Geben Sie Ihrem Item auf seiner Seite ein neues Label und eine neue Beschreibung, oder wählen Sie dort das Wikidata-Item."
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:111
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:113
 msgid "Choose another item on its page, or make it a new item: the portal item is another kind of item, and a new name would not change its Wikidata QID."
 msgstr "Wählen Sie auf seiner Seite ein anderes Item oder legen Sie ein neues Item an: Das Item des Portals ist eine andere Art von Item, und ein neuer Name würde seine Wikidata-QID nicht ändern."
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:113
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:115
 msgid "Give your item a new label and description on its page, or open the preview again later: then the portal item may be usable."
 msgstr "Geben Sie Ihrem Item auf seiner Seite ein neues Label und eine neue Beschreibung, oder öffnen Sie die Vorschau später erneut: Dann lässt sich das Item des Portals vielleicht verwenden."
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:115
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:117
 msgid "Give your item a new label and description on its page."
 msgstr "Geben Sie Ihrem Item auf seiner Seite ein neues Label und eine neue Beschreibung."
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:127
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:129
 msgid "Apply"
 msgstr "Übernehmen"
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:131 MaRDMO/templates/MaRDMO/partials/_before_export.html:139 MaRDMO/templates/MaRDMO/partials/_before_export.html:167 MaRDMO/templates/MaRDMO/partials/_before_export.html:189 MaRDMO/templates/MaRDMO/partials/_before_export.html:216
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:134 MaRDMO/templates/MaRDMO/partials/_before_export.html:143 MaRDMO/templates/MaRDMO/partials/_before_export.html:171 MaRDMO/templates/MaRDMO/partials/_before_export.html:193 MaRDMO/templates/MaRDMO/partials/_before_export.html:220
 msgid "To the questionnaire"
 msgstr "Zum Fragebogen"
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:136
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:140
 #, python-format
 msgid "The MaRDI Portal has this %(identifier)s as %(qid)s: it is this publication. If the %(identifier)s is wrong, correct it on the publication's page."
 msgstr "Das MaRDI Portal hat diese %(identifier)s als %(qid)s: Es ist diese Publikation. Ist die %(identifier)s falsch, korrigieren Sie sie auf der Seite der Publikation."
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:156
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:160
 msgid "These tabs have answers imported from a source: stated in it, or inferred from it. Check them against the source in the questionnaire and confirm each tab (\"I checked this tab\"), then open the preview again."
 msgstr "Diese Tabs haben aus einer Quelle importierte Antworten: dort genannt oder daraus erschlossen. Prüfen Sie sie im Fragebogen anhand der Quelle und bestätigen Sie jeden Tab („Ich habe diesen Tab geprüft“), dann öffnen Sie die Vorschau erneut."
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:166
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:170
 #, python-format
 msgid "%(counter)s imported answer"
 msgid_plural "%(counter)s imported answers"
 msgstr[0] "%(counter)s importierte Antwort"
 msgstr[1] "%(counter)s importierte Antworten"
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:176
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:180
 msgid "Errors, inconsistencies and incomplete documentation"
 msgstr "Fehler, Widersprüche und unvollständige Dokumentation"
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:180 MaRDMO/templates/MaRDMO/preview.html:23
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:184 MaRDMO/templates/MaRDMO/preview.html:23
 msgid "The MaRDI Portal is not reachable at the moment, so the documentation could not be checked completely. Please try again shortly."
 msgstr "Das MaRDI Portal ist im Moment nicht erreichbar, daher konnte die Dokumentation nicht vollständig geprüft werden. Bitte versuchen Sie es in Kürze erneut."
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:184
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:188
 msgid "Fix these points in the questionnaire, then open the preview again."
 msgstr "Beheben Sie diese Punkte im Fragebogen und öffnen Sie dann die Vorschau erneut."
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:204
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:208
 msgid "Portal items you could complete (optional)"
 msgstr "Items des Portals, die Sie ergänzen könnten (optional)"
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:206
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:210
 msgid "These items are on the MaRDI Portal already and lack something, or have a value the portal should not have. The export does not need it: you can export as it is. What you add in the questionnaire is added to the portal item."
 msgstr "Diese Items gibt es auf dem MaRDI Portal schon, und ihnen fehlt etwas, oder sie haben einen Wert, den das Portal nicht haben sollte. Der Export braucht das nicht: Sie können so exportieren. Was Sie im Fragebogen ergänzen, wird dem Item des Portals hinzugefügt."
 

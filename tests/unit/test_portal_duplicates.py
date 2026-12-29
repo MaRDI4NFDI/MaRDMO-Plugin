@@ -322,6 +322,29 @@ def test_a_journal_without_identifier_uses_a_portal_journal_of_its_title(monkeyp
     assert journal.get(decision[0]) == decision[1]
 
 
+@pytest.mark.parametrize('identifier, found', [
+    ('wikidata:Q1860', PortalItems(by_wikidata={'Q1860': 'Q3'})),
+    # The portal's item has no Wikidata QID (staging, #404); an own item has none either
+    ('wikidata:Q1860', PortalItems(by_label={('English', 'West Germanic language'): 'Q3'})),
+    ('user:english', PortalItems(by_label={('English', 'West Germanic language'): 'Q3'})),
+])
+def test_a_language_with_the_label_and_description_of_a_portal_item_is_that_item(monkeypatch, identifier, found):
+    language = part('language', identifier, 'English', 'West Germanic language')
+    resolve([language], found, monkeypatch=monkeypatch)
+    assert language['use'] == 'Q3' and 'create_as' not in language
+
+
+@pytest.mark.parametrize('identifier', ['wikidata:Q1860', 'user:english'])
+def test_a_language_the_portal_does_not_have_is_created(monkeypatch, identifier):
+    language = part('language', identifier, 'English', 'West Germanic language')
+    monkeypatch.setattr('MaRDMO.export.duplicates.find_portal_items', lambda **kwargs: PortalItems())
+    payload = GeneratePayload(url='https://portal.example.org', dependency={}, user_items={'Item1': language},
+                              wikibase={'items': ITEMS, 'properties': get_properties(), 'relations': {}})
+    payload.process_items()
+    entry = payload.state.dictionary['Item1']
+    assert (entry['id'], entry['label'], entry['description']) == ('', 'English', 'West Germanic language')
+
+
 def test_the_export_uses_creates_or_leaves_out_parts_as_decided(monkeypatch):
     used = part('author', 'user:a', 'A', f'scientist (ORCID iD {ORCID})', orcid=ORCID)
     named = part('author', 'wikidata:Q1', 'B', 'researcher')
