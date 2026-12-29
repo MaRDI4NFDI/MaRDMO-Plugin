@@ -335,7 +335,8 @@ try again shortly with **Check again**.
 
 Items of the MaRDI Portal are not created by the export, so what they lack
 does not stop it: a reference of a portal software, the size of a portal
-data set, or an invalid value the portal item has already.  The box lists
+data set, or an invalid value the portal item has already.  For the items you
+curate (**Curate this item on the MaRDI Portal** on their tab), the box lists
 these under **Portal items you could complete (optional)**, marked in blue,
 and the export button stays enabled.  If you complete them in the questionnaire,
 the export adds what you entered to the portal item.  What you add to a
@@ -343,6 +344,11 @@ portal item must be complete and valid, as everything MaRDMO writes: a
 relation you add needs what a relation of a new item needs (e.g. the
 assumption of an approximation), and an invalid value is red.  Both stop
 the export.  What the portal item came with stays a blue hint.
+
+For the portal items you do not curate, the preview only says how many could be
+completed, in a grey line at the top.  To see what one of them lacks, curate it on
+its tab in the questionnaire and open the preview again.  Tabs of portal items that
+are not protected (e.g. after **Use this item**) are listed in the box as well.
 
 The export checks once more.  If something changed since the preview (in
 your documentation, or on the MaRDI Portal), it stops before anything is

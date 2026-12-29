@@ -794,15 +794,15 @@ msgstr "\"{item}\": seine Beschreibung endet mit einer Quellenangabe (\"{text}\"
 msgid "Export"
 msgstr "Export"
 
-#: MaRDMO/export/pipeline.py:153
+#: MaRDMO/export/pipeline.py:170
 msgid "Could not check which items are on the MaRDI Portal already."
 msgstr "Es konnte nicht geprüft werden, welche Items es auf dem MaRDI Portal schon gibt."
 
-#: MaRDMO/export/pipeline.py:174
+#: MaRDMO/export/pipeline.py:190
 msgid "The MaRDI Portal did not answer."
 msgstr "Das MaRDI Portal hat nicht geantwortet."
 
-#: MaRDMO/export/pipeline.py:186
+#: MaRDMO/export/pipeline.py:202
 msgid "The new items could not be put in an order of creation ({items}); nothing was exported, please report this to the MaRDMO developers"
 msgstr "Die neuen Items konnten nicht in eine Reihenfolge zum Anlegen gebracht werden ({items}); es wurde nichts exportiert, bitte melden Sie das den MaRDMO-Entwicklern"
 
@@ -1930,7 +1930,7 @@ msgstr "Geben Sie Ihrem Item auf seiner Seite ein neues Label und eine neue Besc
 msgid "Apply"
 msgstr "Übernehmen"
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:140 MaRDMO/templates/MaRDMO/partials/_before_export.html:149 MaRDMO/templates/MaRDMO/partials/_before_export.html:177 MaRDMO/templates/MaRDMO/partials/_before_export.html:218 MaRDMO/templates/MaRDMO/partials/_before_export.html:241 MaRDMO/templates/MaRDMO/partials/_before_export.html:268
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:140 MaRDMO/templates/MaRDMO/partials/_before_export.html:149 MaRDMO/templates/MaRDMO/partials/_before_export.html:177 MaRDMO/templates/MaRDMO/partials/_before_export.html:218 MaRDMO/templates/MaRDMO/partials/_before_export.html:241 MaRDMO/templates/MaRDMO/partials/_before_export.html:269
 msgid "To the questionnaire"
 msgstr "Zum Fragebogen"
 
@@ -1981,8 +1981,15 @@ msgid "Portal items you could complete (optional)"
 msgstr "Items des Portals, die Sie ergänzen könnten (optional)"
 
 #: MaRDMO/templates/MaRDMO/partials/_before_export.html:258
-msgid "These items are on the MaRDI Portal already and lack something, or have a value the portal should not have. The export does not need it: you can export as it is. What you add in the questionnaire is added to the portal item."
-msgstr "Diese Items gibt es auf dem MaRDI Portal schon, und ihnen fehlt etwas, oder sie haben einen Wert, den das Portal nicht haben sollte. Der Export braucht das nicht: Sie können so exportieren. Was Sie im Fragebogen ergänzen, wird dem Item des Portals hinzugefügt."
+msgid "These items are on the MaRDI Portal already and lack something, or have a value the portal should not have. The export does not need it: you can export as it is. What you add in the questionnaire is added to the portal item; on a tab whose item you curate, you can also correct a value."
+msgstr "Diese Items gibt es auf dem MaRDI Portal schon, und ihnen fehlt etwas, oder sie haben einen Wert, den das Portal nicht haben sollte. Der Export braucht das nicht: Sie können so exportieren. Was Sie im Fragebogen ergänzen, wird dem Item des Portals hinzugefügt; auf einem Tab, dessen Item Sie kuratieren, können Sie auch einen Wert korrigieren."
+
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:285
+#, python-format
+msgid "%(counter)s portal item could be completed. To see what is missing, choose \"Curate this item on the MaRDI Portal\" on its tab in the questionnaire."
+msgid_plural "%(counter)s portal items could be completed. To see what is missing, choose \"Curate this item on the MaRDI Portal\" on their tabs in the questionnaire."
+msgstr[0] "%(counter)s Item des Portals könnte ergänzt werden. Um zu sehen, was fehlt, wählen Sie „Dieses Item im MaRDI Portal kuratieren“ auf seinem Tab im Fragebogen."
+msgstr[1] "%(counter)s Items des Portals könnten ergänzt werden. Um zu sehen, was fehlt, wählen Sie „Dieses Item im MaRDI Portal kuratieren“ auf ihren Tabs im Fragebogen."
 
 #: MaRDMO/templates/MaRDMO/partials/_curation_changes.html:5 MaRDMO/templates/MaRDMO/preview.html:38
 msgid "Changes on the MaRDI Portal"

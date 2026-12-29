@@ -39,7 +39,10 @@ class Gate:
                      these found nothing, of the export's own checks.
         hints:       What portal items of the documentation could have
                      (:attr:`~MaRDMO.export.problems.Problem.hint`, #167); they do
-                     not prevent the export.
+                     not prevent the export.  Not those of locked tabs.
+        locked_hints: The hints of locked tabs: loaded from the portal, the item
+                     not curated (#442).  The preview only counts the items
+                     (:attr:`locked_items`).
         unreachable: The MaRDI Portal did not answer a check (duplicates, TeX
                      check, the statements of existing items); the message.
         duplicates:  Items of the documentation are on the portal already
@@ -62,6 +65,7 @@ class Gate:
     '''
     problems: list = field(default_factory=list)
     hints: list = field(default_factory=list)
+    locked_hints: list = field(default_factory=list)
     unreachable: str | None = None
     duplicates: bool = False
     unconfirmed: list = field(default_factory=list)
@@ -95,7 +99,17 @@ class Gate:
     @property
     def hint_items(self):
         '''The number of portal items with hints.'''
-        return len({(hint.section, hint.page) for hint in self.hints})
+        return len(_items(self.hints))
+
+    @property
+    def locked_items(self):
+        '''The number of portal items only :attr:`locked_hints` are about: curating them shows what they lack.'''
+        return len(_items(self.locked_hints) - _items(self.hints))
+
+
+def _items(hints):
+    '''The items *hints* are about: two tabs of one item are one.'''
+    return {(hint.page.item or hint.page) if hint.page is not None else hint.section for hint in hints}
 
 
 def _groups(problems):
@@ -141,8 +155,11 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
     # The statements of portal items with an invalid value are looked up (#167)
     with check_limits(PREVIEW_RETRY_WAITS, PREVIEW_DEADLINE) if preview else nullcontext():
         found = list(checks.run(project=project, data=answers, catalog=str(project.catalog)))
+    # The tabs MaRDMO loaded from the portal whose items the user does not curate (#241)
+    locked = set(loaded.pages) - set(curated or {}) if loaded is not None else set()
     gate = Gate(problems=[problem for problem in found if not (problem.hint or problem.symbols)],
-                hints=[problem for problem in found if problem.hint],
+                hints=[problem for problem in found if problem.hint and not _on(locked, problem)],
+                locked_hints=[problem for problem in found if problem.hint and _on(locked, problem)],
                 symbols=[problem for problem in found if problem.symbols])
     gate.ask_symbols = bool(ask_symbols and gate.symbols and available())
     if checks.unreachable:
@@ -159,7 +176,6 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
     found = None
     try:
         # Where a curated tab and a locked one give a relation, the curated tab's qualifiers count (#241)
-        locked = set(loaded.pages) - set(curated or {}) if loaded is not None else set()
         with limits, sharing(), deferring_symbols(), preferring(set(curated or {}), locked):
             payload, dependency = prepare_class().export(copy.deepcopy(answers), get_url('mardi', 'uri'))
             if loaded is not None:
@@ -199,6 +215,11 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
         gate.curation = found.items
     gate.payload, gate.dependency = payload, dependency
     return gate
+
+
+def _on(tabs, problem):
+    '''Whether the page of *problem* is one of *tabs* (``{(section, page)}``).'''
+    return problem.page is not None and (problem.page.section, problem.page.index) in tabs
 
 
 def _settle(payload, keys):
