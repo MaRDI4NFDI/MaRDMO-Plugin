@@ -3,7 +3,7 @@
 The [installation](index.md#installation) covers what every instance needs.
 This page explains the parts an operator may want to know more about or
 change.  After every change, `python manage.py check` reports what is
-missing (`MaRDMO.W001` to `MaRDMO.W005`, see below; `MaRDMO.W004` is gone with
+missing (`MaRDMO.W001` to `MaRDMO.W006`, see below; `MaRDMO.W004` is gone with
 RDMO 3).
 
 ## Interview scripts: middleware or template tag
@@ -57,6 +57,10 @@ project deletes it.  Details: [Curating Portal Items](concepts/curation.md).
   the same way, for the attribute `mardmo-provenance` (MaRDMO-Questionnaire
   2.6.0); without it, `python manage.py check` warns (`MaRDMO.W005`).
   Details: [Exchange Format](concepts/exchange-format.md#provenance).
+- Which symbols of a formula the user confirmed to stand for no quantity is kept
+  the same way, for the attribute `mardmo-confirmed-symbols` (MaRDMO-Questionnaire
+  2.6.0); without it, `python manage.py check` warns (`MaRDMO.W006`).
+  Details: [Export](concepts/export.md#symbols-without-a-quantity).
 - MaRDMO 0.8.0 had two tables of its own; while they are still in the
   database, `python manage.py check` warns (`MaRDMO.W002`) and says how to
   remove them.

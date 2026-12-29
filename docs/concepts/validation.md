@@ -115,7 +115,8 @@ preview (*cf. page …*) and the payload see the same tables; nothing is written
 to the project, and an own row always wins.  A symbol defined with several
 quantities needs a row in every formula that uses it, otherwise the export is
 blocked ("stands for different quantities in this documentation").  Letters of
-a formula that no table defines are a hint.
+a formula that no table defines may be quantities: the preview asks the user to confirm
+them or to add them to a table ([Export](export.md#symbols-without-a-quantity)).
 
 "Uses" means: the symbol occurs in the TeX as a whole symbol.  Every letter of
 a formula is a symbol of its own (`bx` is *b* times *x*); an index, a label or

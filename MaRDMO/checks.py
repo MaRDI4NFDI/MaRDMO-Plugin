@@ -14,6 +14,10 @@
 - ``MaRDMO.W005`` (:func:`check_provenance_attribute`): the attribute of the
   provenance is missing.  MaRDMO then does not keep where the answers of an
   imported document come from (#359, :mod:`MaRDMO.project.provenance`).
+- ``MaRDMO.W006`` (:func:`check_symbols_attribute`): the attribute of the
+  confirmed symbols is missing.  The preview then only reports the symbols
+  without a quantity, and nobody can confirm them (#367,
+  :mod:`MaRDMO.project.confirmed_symbols`).
 
 Without a database (e.g. a check while an image is built) they say nothing.
 (``MaRDMO.W001``, the interview's scripts, is in :mod:`MaRDMO.middleware`.)
@@ -22,6 +26,7 @@ from django.core.checks import Warning as CheckWarning
 from django.db import DEFAULT_DB_ALIAS, DatabaseError, connections
 
 from .project.baseline import ATTRIBUTE
+from .project.confirmed_symbols import ATTRIBUTE as SYMBOLS_ATTRIBUTE
 from .project.provenance import ATTRIBUTE as PROVENANCE_ATTRIBUTE
 
 # The tables of MaRDMO 0.8.0 (its migration 0001_baseline)
@@ -71,3 +76,9 @@ def check_provenance_attribute(app_configs=None, **kwargs):
     '''Warn when the attribute of the provenance is missing.'''
     return _missing(PROVENANCE_ATTRIBUTE, 'MaRDMO does not keep where the answers of an imported document come '
                     'from, so reading the project back gives them without their provenance.', 'MaRDMO.W005')
+
+
+def check_symbols_attribute(app_configs=None, **kwargs):
+    '''Warn when the attribute of the confirmed symbols is missing.'''
+    return _missing(SYMBOLS_ATTRIBUTE, 'nobody can confirm that a symbol of a formula stands for no quantity, so the '
+                    'preview only reports such symbols.', 'MaRDMO.W006')

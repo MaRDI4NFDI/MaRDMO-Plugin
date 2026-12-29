@@ -333,6 +333,6 @@ def ambiguous_message(symbol, tabs):
 
 
 def unknown_message(symbols):
-    '''The hint for letters of a formula that no symbol table defines.'''
+    '''The question about letters of a formula that no symbol table defines, as text.'''
     return _('No symbol table defines {symbols}: if they stand for quantities, enter them in this table').format(
         symbols=', '.join(f'"{symbol}"' for symbol in symbols))

@@ -65,7 +65,7 @@ from rdmo.projects.signals import value_created, value_updated
 from .core.catalogs import catalog_of
 from .project.baseline import recording, relock
 from .project.records import copied_tab, copy_records, forget_page
-from .project import provenance  # noqa: F401 (its records follow the pages, records.forget_page)
+from .project import confirmed_symbols, provenance  # noqa: F401 (their records follow the pages, records.forget_page)
 from .project.protection import keep_flag, refuse_change, refuse_deletion
 from .core.tabs import tab_name
 from .project.writes import batched_writes, is_internal_write

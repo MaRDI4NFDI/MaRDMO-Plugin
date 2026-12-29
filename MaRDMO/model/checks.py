@@ -92,13 +92,13 @@ class ModelChecks(ChecksBase):
 
         A symbol that stands for different quantities in the documentation
         needs a row here (a problem); letters that no table defines may be
-        quantities (a hint).  See :mod:`MaRDMO.model.symbols`.
+        quantities (the user decides, #367).  See :mod:`MaRDMO.model.symbols`.
         '''
         for symbol, tabs in (ivalue.get('SymbolsAmbiguous') or {}).items():
             self._missing(section, page_name, ambiguous_message(symbol, tabs), 'element')
         if ivalue.get('SymbolsUnknown'):
             self.err.append(Problem(section, page_name, unknown_message(ivalue['SymbolsUnknown']), 'element',
-                                    hint=True))
+                                    symbols=tuple(ivalue['SymbolsUnknown'])))
 
     def _check_assumptions(self, ivalue, page_name, relation, section, message):
         '''Report the approximations of *relation* without assumption, and assumptions without page (#283).

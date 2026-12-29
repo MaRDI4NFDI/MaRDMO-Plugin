@@ -19,6 +19,8 @@
         {% trans "Decide on the items already on the MaRDI Portal first (at the top, Before you export); then the export is possible." as blocked %}
     {% elif gate.unconfirmed %}
         {% trans "Check the imported answers of the tabs at the top (Before you export) and confirm each tab in the questionnaire; then the export is possible." as blocked %}
+    {% elif gate.ask_symbols and not gate.problems and not gate.unreachable %}
+        {% trans "Decide on the symbols without a quantity first (at the top, Before you export); then the export is possible." as blocked %}
     {% elif gate.unreachable %}
         {% trans "The MaRDI Portal is not reachable at the moment, so the documentation could not be checked completely. Please try again shortly." as blocked %}
     {% else %}
