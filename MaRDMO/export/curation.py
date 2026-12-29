@@ -68,6 +68,7 @@ from django.utils.translation import gettext as _
 from ..core.config import get_options, get_properties
 from ..core.markers import MARKER_PROPERTIES, SECTION_MARKERS
 from ..core.properties import get_mathmoddb
+from ..core.values import provided
 from ..project.baseline import baseline_of, record
 from ..project.pages import PageRef
 from ..project.protection import align_row, portal_pages, remove_reference, remove_row
@@ -702,8 +703,9 @@ def _edit(result, url, qid, method, path, body, kind, old, new, owner, rows=None
 
 
 def _page_text(answers, section, page, key):
+    # A placeholder ("No Description Provided!") is written where the portal item has none
     value = ((answers.get(section) or {}).get(page) or {}).get(key)
-    return (value or '').strip() if isinstance(value, str) else ''
+    return provided(value.strip()) if isinstance(value, str) else ''
 
 
 def _changed_elsewhere(statement, claims, loaded):

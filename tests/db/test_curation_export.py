@@ -17,6 +17,7 @@ from MaRDMO.core.catalogs import catalog_of
 from MaRDMO.core.config import get_properties
 from MaRDMO.core.constants import BASE_URI
 from MaRDMO.core.markers import SECTION_MARKERS
+from MaRDMO.core.values import NO_DESCRIPTION
 from MaRDMO.export import curation, pipeline
 from MaRDMO.export.payload import claims
 from MaRDMO.project.baseline import baseline_of
@@ -102,6 +103,32 @@ def test_a_changed_label_and_description_are_set(si_model):
     assert found['description']['payload']['description'] == 'a description curated in MaRDMO'
     assert [change['kind'] for change in gate.curation[0]['changes']] == ['label', 'description']
     assert gate.curation[0]['qid'] == qid
+
+
+def test_a_description_is_added_to_an_item_without_one(si_model, monkeypatch):
+    '''The tab shows a placeholder where the portal has none: no change on the portal since loading.'''
+    from MaRDMO.project.baseline import record  # noqa: PLC0415
+    documentation, qid = si_model
+    description = documentation.values.get(attribute__uri=f'{BASE_URI}domain/model/description', set_prefix='0')
+    change(description, text=NO_DESCRIPTION)
+    record(documentation.pk, 'model', 0, qid)
+    curate(documentation, 'model', 0, True)
+    read = curation._portal
+
+    def without(qids, api_url, deadline):
+        entities = copy.deepcopy(read(qids, api_url, deadline))
+        entities[qid]['descriptions'] = {}
+        return entities
+    monkeypatch.setattr(curation, '_portal', without)
+    gate = run(documentation)
+    assert gate.clear and edits(gate) == [], gate.problems
+    change(description, text='model of an infection')
+    gate = run(documentation)
+    assert gate.clear, gate.problems
+    [edit] = edits(gate)
+    assert edit['method'] == 'put' and edit['url'].endswith('/descriptions/en')
+    assert edit['payload']['description'] == 'model of an infection'
+    assert gate.curation[0]['changes'] == [{'kind': 'description', 'old': '', 'new': 'model of an infection'}]
 
 
 def test_a_deleted_relation_is_removed_by_its_statement_id(si_model):
