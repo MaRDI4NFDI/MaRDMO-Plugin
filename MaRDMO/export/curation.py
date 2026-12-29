@@ -71,10 +71,11 @@ from ..core.properties import get_mathmoddb
 from ..core.values import provided
 from ..project.baseline import baseline_of, record
 from ..project.pages import PageRef
-from ..project.protection import align_row, portal_pages, remove_reference, remove_row
+from ..project.protection import align_row, portal_pages, remove_reference, remove_row, set_value
 from ..sources.http import check_deadline, check_waits
 from ..sources.wikibase import ENTITIES_PER_REQUEST, get_entities
 from .payload.bodies import statement_url
+from .payload.claims import SHARED_VALUES
 from .payload.errors import PortalUnavailable
 from .problems import Problem
 
@@ -354,6 +355,7 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
         return result
 
     single = {properties.get(name) for name in SINGLE_PROPERTIES} - {None}
+    shared = {properties.get(name) for name in SHARED_VALUES} - {None}
     markers = _markers(properties)
     keys_now = _keys(payload)
     loaded_tabs = loaded_tabs or pages
@@ -386,7 +388,11 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
             # The class markers: replaced as one change (_replace_kind), not removed and added
             removed = [statement for statement in removed if statement not in classes]
             added = [statement for statement in added if statement not in classes]
-        pairs, removed, added = _pairs(removed, added, single, given_now, owner)
+        locked = {place for place in loaded_tabs if place not in pages}
+        pairs, removed, added = _pairs(removed, added, single | shared, given_now, owner, shared, locked)
+        # The CPU was replaced or removed on the tab: its number of cores stays a fact about it (#447)
+        removed = [statement for statement in removed if statement.property not in shared
+                   or any(new.subject == statement.subject and new.property == statement.property for new in added)]
 
         def problem(message, title=title, ref=ref):
             result.problems.append(Problem(title, ref, message))
@@ -471,23 +477,33 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
             shown, shown_new = _shown(statement, pid_names, labels), _shown(replacement, pid_names, labels)
             subject = statement.subject
             claims = (portal.get(subject) or {}).get('claims') or {}
-            if any(_matches(claim, replacement) == 'exact' for claim in claims.get(statement.property, [])):
+            there = any(_matches(claim, replacement) == 'exact' for claim in claims.get(statement.property, []))
+            if there and statement.property not in shared:
                 continue        # changed on the portal alike: the new statement is there (not posted)
             candidates = [(claim, _matches(claim, statement)) for claim in claims.get(statement.property, [])]
             exact = [claim for claim, match in candidates if match == 'exact']
             if exact:
                 listed(subject, {'kind': 'changed', 'old': shown, 'new': shown_new})
-                body = {'statement': copy.deepcopy(payload[keys_now[replacement][0]]['payload']['statement']),
-                        'comment': SUMMARY}
-                _edit(result, url, subject, 'put', f"statements/{exact[0]['id']}", body, 'changed', shown,
-                      shown_new, owner, settles=keys_now[replacement],
-                      rows=_aligned_rows(replacement, given_now, owner, pages, loaded_tabs))
+                rows = _valued_rows(statement, replacement, given_now, locked, loaded_tabs) \
+                    if statement.property in shared \
+                    else _aligned_rows(replacement, given_now, owner, pages, loaded_tabs)
+                if there:
+                    # The portal has both numbers: the old one goes
+                    _edit(result, url, subject, 'delete', f"statements/{exact[0]['id']}", {'comment': SUMMARY},
+                          'removed', shown, '', owner, rows=rows)
+                else:
+                    body = {'statement': copy.deepcopy(payload[keys_now[replacement][0]]['payload']['statement']),
+                            'comment': SUMMARY}
+                    _edit(result, url, subject, 'put', f"statements/{exact[0]['id']}", body, 'changed', shown,
+                          shown_new, owner, settles=keys_now[replacement], rows=rows)
                 for claim in exact[1:]:     # the same statement twice on the portal
                     _edit(result, url, subject, 'delete', f"statements/{claim['id']}", {'comment': SUMMARY},
                           'removed', shown, '', owner)
             elif any(match == 'more' for _claim, match in candidates):
                 problem(_('"{statement}" has qualifiers or references on the MaRDI Portal that MaRDMO does not show: '
                           'remove it on the portal, or restore your answer').format(statement=shown))
+            elif there:
+                continue        # changed on the portal alike
             elif _changed_elsewhere(statement, claims, before.get(subject, set())):
                 problem(_('"{statement}" was changed on the MaRDI Portal since the item was loaded; MaRDMO '
                           'overwrites nothing: restore your answer, or select the item again').format(
@@ -553,18 +569,21 @@ def _keys(payload):
     return found
 
 
-def _pairs(removed, added, single, given_now, owner):
+def _pairs(removed, added, single, given_now, owner, shared=(), locked=()):
     '''``(pairs, removed, added)``: the statements removed and added that are one change (#241, PR 5).
 
     A removed statement and an added one are a pair if they have the same
     subject, property and value (other qualifiers), or the same subject and
     a property of *single* (a new defining formula); only one of each, and
     only for a removed statement no other tab still gives (:func:`plan`
-    handles those).  Returns the pairs and what is left of *removed* and
+    handles those).  A value of *shared* (the number of cores of a CPU) may
+    still be given by *locked* tabs: they follow (:func:`_valued_rows`).  Returns the pairs and what is left of *removed* and
     *added*.
     '''
     alone = [statement for statement in removed
-             if not any(origin['tab'] != owner for origin in given_now.get(statement, []))]
+             if not any(origin['tab'] != owner and not (statement.property in shared
+                                                        and tuple(origin['tab']) in locked)
+                        for origin in given_now.get(statement, []))]
     pairs = []
     for same in (lambda s: (s.subject, s.property, s.value),
                  lambda s: (s.subject, s.property) if s.property in single else None):
@@ -685,6 +704,14 @@ def _aligned_rows(statement, given_now, owner, pages, loaded_tabs):
     return rows
 
 
+def _valued_rows(statement, replacement, given_now, locked, loaded_tabs):
+    '''What :func:`finish` changes on the *locked* tabs that give *statement*, a value of an item several tabs
+    show (:data:`~MaRDMO.export.payload.claims.SHARED_VALUES`): they get the value of *replacement* (#447).'''
+    return [{'tab': list(origin['tab']), 'qid': loaded_tabs[tuple(origin['tab'])].qid, 'row': origin['row'],
+             'value': replacement.content['amount'].lstrip('+')}
+            for origin in given_now.get(statement, []) if tuple(origin['tab']) in locked]
+
+
 def _edit(result, url, qid, method, path, body, kind, old, new, owner, rows=None, settles=None, reference=None):
     '''An ``EDIT<n>`` entry of *result*: a change on the item *qid* for the curated tab *owner*.
 
@@ -764,7 +791,9 @@ def finish(project, payload):
     statement deleted on the portal loses its row (MaRDMO's own write,
     :func:`~MaRDMO.project.protection.remove_row`); one that gave a
     statement replaced with other qualifiers gets them in its row
-    (:func:`~MaRDMO.project.protection.align_row`).  Either gets a new
+    (:func:`~MaRDMO.project.protection.align_row`); one that gave the old
+    number of cores of a CPU gets the new one
+    (:func:`~MaRDMO.project.protection.set_value`).  Each gets a new
     baseline: it shows the portal again.  A curated quantity whose kind
     changed loses the QUDT ID deleted on the portal.
     '''
@@ -781,7 +810,9 @@ def finish(project, payload):
             section, page = row['tab']
             if baseline_of(project, section, page) is None or baseline_of(project, section, page).qid != row['qid']:
                 continue        # the tab shows another item now
-            if row.get('align'):
+            if row.get('value'):
+                done = set_value(project, section, page, row['row'] or {}, row['value'])
+            elif row.get('align'):
                 done = align_row(project, section, page, row['row'] or {}, row['item'], row['align'])
             else:
                 done = remove_row(project, section, page, row['row'] or {}, row['item'])
