@@ -26,6 +26,10 @@ MaRDMO's reading and writing of a project's answers in RDMO's database.
 
 ::: MaRDMO.project.provenance
 
+## Confirmed Symbols
+
+::: MaRDMO.project.confirmed_symbols
+
 ## Rules
 
 ::: MaRDMO.project.rules

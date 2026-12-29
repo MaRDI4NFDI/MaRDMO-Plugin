@@ -345,7 +345,7 @@ documents of this format:
 | `search(catalog, section, text)` | The options of the section's dropdown: ID, label, description, source |
 | `item(catalog, section, id)` | A document of what the interview fills in for a portal or Wikidata item, with its related items |
 | `publication(identifier)` | A document of the publication `doi:…`, `arxiv:…`, `zbmath:…` or `zenodo:…`: the portal item, or a new publication with its citation |
-| `check(document)` | What the preview finds: problems, hints and duplicates, each with the item's ID and number in the document |
+| `check(document)` | What the preview finds: problems, hints (with the symbols no symbol table defines) and duplicates, each with the item's ID and number in the document |
 | `check_tex(latex)` | The TeX check of a formula |
 | `read`, `write`, `schema` | A project as a document, a document into a project (with the fill-in), the JSON Schema |
 | `score(extraction, truth)` | How well a document matches a ground truth: items, facts, symbols, texts and reuse of portal items |

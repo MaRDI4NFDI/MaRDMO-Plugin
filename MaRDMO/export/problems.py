@@ -5,6 +5,9 @@ hint (#167): something the portal item lacks, or an invalid value it has
 already.  Hints do not prevent the export; the preview lists them as
 optional.
 
+Symbols of a formula without a quantity are a question to the user (#367),
+neither a problem nor a hint: a :class:`Problem` with ``symbols``.
+
 A :class:`Problem` names its section and page (a :class:`~MaRDMO.project.pages.PageRef`,
 or none for a problem of the whole documentation); as text it reads as the
 checks have always reported it: "Formula (Page F4): Missing Short Description".
@@ -14,6 +17,7 @@ it is translated where it is shown.  The message is translated by the check
 that finds it, in the language of the request.
 '''
 from dataclasses import dataclass
+import json
 
 from django.utils.translation import gettext as _, gettext_lazy
 
@@ -34,12 +38,20 @@ class Problem:
         message: What is wrong.
         field:   The answer that is wrong (e.g. ``"Description"``), if known.
         hint:    Only a hint: the portal item could be completed (#167).
+        symbols: The symbols of the page's formula that no symbol table
+                 defines (#367): the user confirms them or adds them to a table.
     '''
     section: str
     page: PageRef | None
     message: str
     field: str | None = None
     hint: bool = False
+    symbols: tuple = ()
+
+    @property
+    def symbols_json(self):
+        '''The symbols as the form of the preview posts them.'''
+        return json.dumps(self.symbols)
 
     def __str__(self):
         if self.page is None:

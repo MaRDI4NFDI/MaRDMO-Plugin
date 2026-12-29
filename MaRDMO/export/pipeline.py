@@ -21,6 +21,7 @@ from .ordering import cycle_groups, is_cyclic
 from .payload import DocumentationProblem, PortalUnavailable
 from .payload.claims import deferring_symbols, preferring, sharing, symbol_conflicts
 from .problems import Problem
+from ..project.confirmed_symbols import available
 from ..sources.http import check_limits
 
 _logger = logging.getLogger(__name__)
@@ -46,6 +47,12 @@ class Gate:
         unconfirmed: The tabs whose imported answers nobody confirmed yet
                      (:func:`MaRDMO.exchange.review.pending`, #361); the
                      export's checks were not run.
+        symbols:     The formulas with symbols that no symbol table defines and
+                     nobody confirmed (:class:`~MaRDMO.export.problems.Problem`
+                     with ``symbols``, #367).
+        ask_symbols: They wait for the user's decision; the export's checks
+                     were not run.  Not if the confirmation cannot be stored
+                     (:func:`MaRDMO.project.confirmed_symbols.available`).
         internal:    The export failed for a reason that is MaRDMO's, not the
                      documentation's (shown as a problem too).
         payload:     The payload and the write order, when nothing was found.
@@ -58,6 +65,8 @@ class Gate:
     unreachable: str | None = None
     duplicates: bool = False
     unconfirmed: list = field(default_factory=list)
+    symbols: list = field(default_factory=list)
+    ask_symbols: bool = False
     internal: bool = False
     payload: dict | None = None
     dependency: dict | None = None
@@ -66,7 +75,8 @@ class Gate:
     @property
     def clear(self):
         '''Nothing prevents the export (hints do not).'''
-        return not (self.problems or self.unreachable or self.duplicates or self.unconfirmed)
+        return not (self.problems or self.unreachable or self.duplicates or self.unconfirmed
+                    or self.ask_symbols)
 
     @property
     def groups(self):
@@ -100,7 +110,7 @@ def _groups(problems):
 
 
 def run(project, answers, prepare_class, checks_class, preview=False, duplicates=None, unconfirmed=(),
-        curated=None, loaded=None):
+        curated=None, loaded=None, ask_symbols=True):
     '''Run the checks and, if they pass, the export's own checks on a copy of *answers*.
 
     Args:
@@ -120,6 +130,8 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
                        (:class:`MaRDMO.main.LoadedDocumentation`): ``pages``, every tab loaded from the
                        portal, and ``answers``, the answers with these tabs as loaded (read only when
                        needed, :func:`_curate`).
+        ask_symbols:   Symbols without a quantity stop the export until the user decides (#367);
+                       ``False`` only reports them (a document that is only checked).
 
     Returns:
         :class:`Gate`.
@@ -129,8 +141,10 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
     # The statements of portal items with an invalid value are looked up (#167)
     with check_limits(PREVIEW_RETRY_WAITS, PREVIEW_DEADLINE) if preview else nullcontext():
         found = list(checks.run(project=project, data=answers, catalog=str(project.catalog)))
-    gate = Gate(problems=[problem for problem in found if not problem.hint],
-                hints=[problem for problem in found if problem.hint])
+    gate = Gate(problems=[problem for problem in found if not (problem.hint or problem.symbols)],
+                hints=[problem for problem in found if problem.hint],
+                symbols=[problem for problem in found if problem.symbols])
+    gate.ask_symbols = bool(ask_symbols and gate.symbols and available())
     if checks.unreachable:
         gate.unreachable = checks.unreachable
     if duplicates is not None:

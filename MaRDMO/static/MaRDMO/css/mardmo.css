@@ -139,7 +139,10 @@
     margin-top: 0.4em;
     font-size: 1.4em;
 }
-.mardmo-before-export__part--duplicates { border-top-color: #ec971f; }
+/* Orange: the user decides (duplicates, imported answers, symbols without a quantity) */
+.mardmo-before-export__part--duplicates,
+.mardmo-before-export__part--imported,
+.mardmo-before-export__part--symbols { border-top-color: #ec971f; }
 .mardmo-before-export__part--problems { border-top-color: #c9302c; }
 .mardmo-before-export__part--hints { border-top-color: #1f6fb2; border-color: #bcd6ec; }
 .mardmo-before-export__summary a.mardmo-before-export__optional { color: #1f6fb2; }
@@ -314,6 +317,16 @@
 .mardmo-problems > li {
     margin-bottom: 0.5em;
 }
+/* Symbols without a quantity (#367): the decision below them, and the confirmed ones at the formula */
+.mardmo-symbols__decision {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: 0.3em;
+}
+.mardmo-decide { color: #9c5700; }
+.mardmo-confirmed-symbols { margin: 0.5em 0 1em 0; }
 /* A link styled as a button: RDMO makes the text of every a.btn white */
 a.btn.mardmo-button-link,
 a.btn.mardmo-button-link:visited,

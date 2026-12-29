@@ -70,6 +70,8 @@ What it finds is shown at the top, in the box **Before you export**
   answers and a link to its page in the questionnaire. The user confirms the tab
   there with "I checked this tab" (see
   [Exchange Format](exchange-format.md#provenance));
+- **Symbols without a quantity** (#367): the formulas and quantity definitions of the
+  user's own items with symbols that no symbol table defines (below);
 - **Errors, inconsistencies and incomplete documentation**: the problems
   (`MaRDMO.export.problems.Problem`) by section and page, each page linked to its
   place in the preview and to its page in the questionnaire
@@ -77,7 +79,7 @@ What it finds is shown at the top, in the box **Before you export**
   named).  The export's own problems have no page and are listed under *Export*;
 - **Portal items you could complete** (optional, below).
 
-The first three prevent the export: its button stays on the page but is disabled, and
+The first four prevent the export: its button stays on the page but is disabled, and
 its hover text says why:
 
 | Case | The preview says |
@@ -85,6 +87,7 @@ its hover text says why:
 | problems | fix the points under *Before you export*, then open the preview again |
 | items on the MaRDI Portal already | decide on them first |
 | imported answers not confirmed | check them and confirm each tab in the questionnaire |
+| symbols without a quantity | decide on them first |
 | the MaRDI Portal did not answer (duplicate lookup, TeX check, statements of existing items) | the portal is not reachable at the moment; **Check again** opens the preview again |
 
 The export button runs the same checks again, because a tab may have been changed
@@ -95,6 +98,25 @@ the `export` layer does not use `exchange`.
 
 The portal requests of the preview give up sooner than those of the export: one retry
 after 2 seconds, 30 seconds per check (`MaRDMO.sources.http.check_limits`).
+
+#### Symbols without a quantity
+
+A letter of a formula that no symbol table defines may be a quantity the user forgot,
+or an index, a function or an integration variable: MaRDMO cannot tell, so the user
+decides.  The box lists each formula with its symbols: the user adds them to a symbol
+table in the questionnaire, or clicks **Confirm**, which posts to the export's
+`submit()`.  It reads the formula again and confirms only the symbols the user saw that
+the formula still has.
+
+A confirmation holds per formula and symbol (`MaRDMO.project.confirmed_symbols`): a
+symbol that comes into the formula later is asked for again, and the next confirmation
+forgets those the formula no longer has.  The formula's page in the preview shows the
+confirmed symbols, with **Undo**.  They are kept as an answer of the project, for the
+attribute `mardmo-confirmed-symbols`, which no question asks for.  Without the attribute
+(an older questionnaire) the symbols are listed, but do not prevent the export.
+
+`services.check` lists them among the hints.  Formulas of MaRDI Portal items are not
+asked about: their symbol tables stay as the portal has them.
 
 #### Portal items you could complete
 

@@ -223,6 +223,12 @@ def formula(tex, verdict=None):
     return format_html('<span class="mardmo-formula" data-tex="{}">\\( {} \\)</span>', tex, tex)
 
 
+@register.simple_tag
+def symbols(found):
+    '''The symbols *found* (TeX), each typeset by MathJax, with commas between (#367).'''
+    return format_html_join(', ', '{}', ((formula(symbol),) for symbol in found))
+
+
 @register.inclusion_tag('MaRDMO/partials/_user_entity.html')
 def user_entity(identifier, name, description, entity_class):
     '''Render one entity for relation lists.

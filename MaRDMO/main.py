@@ -11,6 +11,8 @@ Provides:
 - :func:`preview_context` — the context of the preview of both.
 '''
 
+import json
+
 from django.urls import reverse
 from django.utils.translation import gettext, gettext_lazy as _, ngettext
 
@@ -26,6 +28,7 @@ from .export.ordering import topological_order
 from .project.pages import describe_items_without_page, distinguish_publications, link_to_pages
 from .project.writes import batched_writes
 from .project.baseline import as_loaded, loaded_pages
+from .project import confirmed_symbols
 from .export.oauth2 import credentials, portal_client, start_upload
 from .project.pages import add_tab_names, interview_urls
 from .export.problems import attach as attach_problems, report_lines
@@ -108,6 +111,8 @@ def documentation_answers(project, mode = 'submit'):
 
     prepare = catalog.prepare_class()
     answers = prepare.preview(answers)
+    # Symbols without a quantity the user confirmed are not asked for again (#367)
+    confirmed_symbols.apply(project, answers)
 
     return answers, options
 
@@ -171,7 +176,8 @@ def preview_context(provider, template, answers, option, submit_label, duplicate
         'duplicates': duplicates,
         'gate': gate,
         # The questionnaire pages of the problems' pages, linked in "Before you export"
-        'interview': interview_urls(provider.project, {problem.page.section for problem in gate.problems + gate.hints
+        'interview': interview_urls(provider.project, {problem.page.section for problem in
+                                                   gate.problems + gate.symbols + gate.hints
                                                    if problem.page is not None}) if gate else {},
         'project': provider.project,
         'mardiURI': get_item_url('mardi'),
@@ -205,6 +211,8 @@ CHANGED_HINT = _('Something changed since the preview. Open the preview again, f
                  'then export.')
 UNCONFIRMED_HINT = _('Answers imported from a source wait for your check. Check them in the questionnaire and '
                      'confirm each tab ("I checked this tab"), then export. Nothing was exported.')
+SYMBOLS_HINT = _('Formulas have symbols that no symbol table connects to a quantity. Add them to a table in the '
+                 'questionnaire or confirm them in the preview, then export. Nothing was exported.')
 CURATE_HINT = _('The export changes items of the MaRDI Portal you curate. Confirm the changes in the preview '
                 '("I want to change these items on the MaRDI Portal"), then export. Nothing was exported.')
 UNREACHABLE_HINT = _('The MaRDI Portal is not reachable at the moment, so the documentation could not be '
@@ -271,6 +279,8 @@ class MaRDMOExportProvider(_Step, Export):
             return self.error(_('Unknown catalog'), _('Cannot handle this catalog type.'))
         if 'reuse' in data:
             return self._reuse(catalog, data.get('item', ''), data.get('qid', ''))
+        if 'confirm-symbols' in data or 'unconfirm-symbols' in data:
+            return self._decide_symbols(data)
         if 'export' not in data:
             return self.render()
         if not all(credentials()):
@@ -301,6 +311,36 @@ class MaRDMOExportProvider(_Step, Export):
             return self.render()
         return self.error(_('The portal item cannot be used'), refused, back=True)
 
+    def _decide_symbols(self, data):
+        """Confirm that symbols of a formula stand for no quantity, or take that back (#367).
+
+        The formula is read again: only symbols the user saw that it still
+        has, and that no table defines, are confirmed.  The user needs RDMO's
+        permission to change the project's answers.  Afterwards the preview
+        runs its checks again.
+        """
+        if not self.request.user.has_perm('projects.change_value_object', self.project):
+            return self.error(_('Permission denied'), _('You may not change the answers of this project.'),
+                              back=True)
+        answers, _options = self.get_post_data()
+        section, index = data.get('section', ''), data.get('page', '')
+        pages = answers.get(section)
+        page = pages.get(int(index)) if isinstance(pages, dict) and index.isdecimal() else None
+        if not isinstance(page, dict) or not page.get('ID') or page['ID'] != data.get('item'):
+            return self.error(_('Nothing changed'), _('This formula is no longer in the documentation, or its tab '
+                                                      'has another item now.'), back=True)
+        if 'unconfirm-symbols' in data:
+            confirmed_symbols.unconfirm(self.project, section, int(index))
+            return self.render()
+        try:
+            symbols = json.loads(data.get('symbols', ''))
+        except ValueError:
+            symbols = []
+        if not isinstance(symbols, list) or not confirmed_symbols.confirm(self.project, section, int(index), page,
+                                                                         symbols):
+            return self.error(_('Nothing changed'), _('The confirmation could not be stored.'), back=True)
+        return self.render()
+
     def _submit_catalog(self, catalog):
         """Check the documentation once more and send the user to the portal's login.
 
@@ -317,6 +357,8 @@ class MaRDMOExportProvider(_Step, Export):
             return self.error(_('Imported answers not checked'), UNCONFIRMED_HINT,
                               *[f'{_(page["title"])}, {page["label"]} ({page["name"]})' if page['label']
                                 else f'{_(page["title"])}, {page["name"]}' for page in gate.unconfirmed], back=True)
+        if gate.ask_symbols and not (gate.unreachable or gate.problems):
+            return self.error(_('Symbols without a quantity'), SYMBOLS_HINT, *map(str, gate.symbols), back=True)
         if gate.unreachable:
             return self.error(_('MaRDI Portal not reachable'), gate.unreachable, UNREACHABLE_HINT, back=True)
         if gate.internal:

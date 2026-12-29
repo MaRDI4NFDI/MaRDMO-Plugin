@@ -383,8 +383,9 @@ def check(document, duplicates=True):
     export, ``[{'item', 'number', 'section', 'field', 'message'}]``: *item*
     is the item's ID in the document, *number* its place in ``items`` (from
     1), both ``None`` for a problem of the whole documentation.  ``hints``
-    is what portal items of the document could have, as ``problems``, and
-    first, without item, whether the document was written for another
+    is what portal items of the document could have, and the symbols of its
+    formulas that no symbol table defines (the export asks the user, #367),
+    as ``problems``, and first, without item, whether the document was written for another
     questionnaire series (:func:`~MaRDMO.exchange.document.version_hint`)
     and which claims of its provenance name no item or answer of it
     (:func:`~MaRDMO.exchange.document.provenance_hints`).
@@ -423,10 +424,10 @@ def check(document, duplicates=True):
         declared = catalog_of(project)
         report = preview_duplicates(project, answers, declared.prepare_class()) if duplicates else None
         gate = pipeline.run(project, answers, declared.prepare_class, declared.checks_class, preview=True,
-                            duplicates=report)
+                            duplicates=report, ask_symbols=False)
     return _result(
         problems=[_problem(problem, numbers) for problem in gate.problems],
-        hints=general + [_problem(problem, numbers) for problem in gate.hints],
+        hints=general + [_problem(problem, numbers) for problem in gate.symbols + gate.hints],
         duplicates=[_duplicate(row, numbers) for row in (report.rows if report else [])],
         unreachable=str(gate.unreachable) if gate.unreachable else None,
     )

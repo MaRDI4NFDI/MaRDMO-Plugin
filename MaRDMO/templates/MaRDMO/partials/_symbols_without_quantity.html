@@ -1,0 +1,15 @@
+{% load i18n mardmo_tags %}
+{# The symbols of a formula or definition that no symbol table defines (#367): those to decide on, and those the user confirmed, with a way back #}
+{% if values.SymbolsUnknown %}
+<p><strong class="mardmo-decide">{% translate "Without a quantity:" %}</strong> {% symbols values.SymbolsUnknown %} (<a href="#symbols-without-quantity">{% translate "Before you export" %}</a>)</p>
+{% endif %}
+{% if values.SymbolsConfirmed %}
+<form method="post" class="mardmo-confirmed-symbols">
+    {% csrf_token %}
+    <input type="hidden" name="section" value="{{ values.SymbolsConfirmed.section }}">
+    <input type="hidden" name="page" value="{{ values.SymbolsConfirmed.page }}">
+    <input type="hidden" name="item" value="{{ values.SymbolsConfirmed.item }}">
+    <span class="mardmo-note">{% translate "No quantities (confirmed):" %} {% symbols values.SymbolsConfirmed.symbols %}</span>
+    <button type="submit" name="unconfirm-symbols" value="1" class="btn btn-link btn-sm">{% translate "Undo" %}</button>
+</form>
+{% endif %}
