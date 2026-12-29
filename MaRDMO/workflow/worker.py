@@ -484,23 +484,25 @@ class PrepareWorkflow(CatalogExport):
                 if not cpu_entry.get('ID'):
                     continue
 
-                # Add number of processor cores as a statement on the CPU item
+                cpu_item = payload.get_item_key(cpu_entry, 'object')
+                if cpu_item not in payload.get_dictionary():
+                    continue
+
+                # Add number of processor cores as a statement on the CPU item; its
+                # origin is the hardware tab, the CPU has none of its own (#447)
                 cores = str(entry.get('cores', {}).get(idx) or '').strip()
                 if cores:
-                    payload.get_item_key(cpu_entry)
                     payload.add_answer(
                         verb = self.properties["number of processor cores"],
                         object_and_type = [
                             {"amount": quantity_amount(cores), "unit": "1"},
                             "quantity",
                         ],
+                        subject = cpu_item,
+                        row = {'field': 'cores', 'set': idx},
                     )
-                    payload.get_item_key(value=entry)
 
                 # Add CPU relation with count qualifier on the hardware item
-                cpu_item = payload.get_item_key(cpu_entry, 'object')
-                if cpu_item not in payload.get_dictionary():
-                    continue
                 qualifiers = []
                 count = str(entry.get('number-of-cpu', {}).get(idx) or '').strip()
                 if count:

@@ -19,7 +19,7 @@ from .duplicates import PREVIEW_DEADLINE, PREVIEW_RETRY_WAITS
 from ..core.config import get_url
 from .ordering import cycle_groups, is_cyclic
 from .payload import DocumentationProblem, PortalUnavailable
-from .payload.claims import deferring_symbols, preferring, sharing, symbol_conflicts
+from .payload.claims import deferring_symbols, preferring, sharing, symbol_conflicts, value_conflicts
 from .problems import Problem
 from ..project.confirmed_symbols import available
 from ..sources.http import check_limits
@@ -207,6 +207,11 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
         if found.problems:
             gate.problems = found.problems
             return gate
+    conflicts = value_conflicts(payload, found.ignored if found is not None else ())
+    if conflicts:
+        gate.problems = [Problem(EXPORT_SECTION, None, message) for message in conflicts]
+        return gate
+    if found is not None:
         for key in found.ignored:
             payload.pop(key, None)
         payload.update(found.edits)
@@ -229,7 +234,7 @@ def _settle(payload, keys):
         if entry is None:
             continue
         entry['exists'] = 'true'
-        for name in ('statement_id', 'add_qualifiers', 'symbol_conflict'):
+        for name in ('statement_id', 'add_qualifiers', 'symbol_conflict', 'value_conflict'):
             entry.pop(name, None)
 
 

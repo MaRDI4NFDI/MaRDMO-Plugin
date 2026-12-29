@@ -212,6 +212,25 @@ def remove_row(project, section, page, row, item_id):
     return removed
 
 
+def set_value(project, section, page, row, text):
+    '''Write *text* into the answer of the *row* (``{field, set}``) of the tab *page* of *section*.
+
+    MaRDMO's own write, after a curated tab changed a value of an item that
+    a locked tab shows too (the number of cores of a CPU, #447).  Returns the
+    number of answers changed.
+    '''
+    question = _questions(section).get(row.get('field'))
+    if question is None:
+        return 0
+    answers = [answer for answer in page_answers(project, section, page).filter(
+        attribute__uri=f'{BASE_URI}{question["uri"]}', set_index=row.get('set')) if answer.text != text]
+    with internal_write():
+        for answer in answers:
+            answer.text = text
+            answer.save()
+    return len(answers)
+
+
 def remove_reference(project, section, page, option_uri, text):
     '''Remove the reference (ID) *text* with the option *option_uri* from the tab *page* of *section*.
 

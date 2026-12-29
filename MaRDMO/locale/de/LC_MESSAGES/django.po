@@ -746,6 +746,14 @@ msgstr "Es konnte nicht geprüft werden, welche Aliasse es auf dem MaRDI Portal 
 msgid "\"{label}\" ({qid}): on the MaRDI Portal the symbol {symbol} already stands for {other}. MaRDMO cannot change this: use that quantity for the symbol, curate the item, or correct it on the MaRDI Portal."
 msgstr "\"{label}\" ({qid}): Auf dem MaRDI Portal steht das Symbol {symbol} schon für {other}. MaRDMO kann das nicht ändern: Verwenden Sie diese Quantität für das Symbol, kuratieren Sie das Item oder korrigieren Sie es auf dem MaRDI Portal."
 
+#: MaRDMO/export/payload/claims.py:597
+msgid "\"{label}\": the documentation gives different numbers of processor cores ({numbers}). A CPU has one number of cores: enter the same everywhere."
+msgstr "\"{label}\": Die Dokumentation nennt verschiedene Anzahlen von Prozessorkernen ({numbers}). Eine CPU hat eine Anzahl von Kernen: Geben Sie überall dieselbe an."
+
+#: MaRDMO/export/payload/claims.py:611
+msgid "\"{label}\" ({qid}) has {portal} processor cores on the MaRDI Portal, the documentation says {number}. A CPU has one number of cores: use the number of the portal, or correct it on the MaRDI Portal."
+msgstr "\"{label}\" ({qid}) hat auf dem MaRDI Portal {portal} Prozessorkerne, die Dokumentation nennt {number}. Eine CPU hat eine Anzahl von Kernen: Verwenden Sie die Anzahl des Portals oder korrigieren Sie sie auf dem MaRDI Portal."
+
 #: MaRDMO/export/payload/creation.py:131
 msgid "Could not check which Wikidata items already exist on the MaRDI Portal (the portal did not answer). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Wikidata-Items es auf dem MaRDI Portal schon gibt (das Portal hat nicht geantwortet). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."

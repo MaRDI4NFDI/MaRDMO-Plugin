@@ -181,6 +181,15 @@ A page whose curating is switched on sends the user's changes to its item
     (`MaRDMO.project.protection.align_row`; if other relatants share that
     row, the item moves to a row of its own).  Two curated tabs that give
     the relation with other assumptions stop the export with a problem.
+  - The **number of cores of a CPU** is answered on the hardware tab and
+    stored on the item of the CPU, which has no tab of its own
+    (`claims.SHARED_VALUES`, #447).  An item has one: changed on a curated
+    hardware tab, the new number replaces the portal's, the preview lists it
+    under the CPU, and locked tabs of other hardware with this CPU get it
+    afterwards (`MaRDMO.project.protection.set_value`).  A CPU replaced or
+    removed on the tab keeps its number on the portal.  Without curating, another
+    number than the portal's stops the export, and so do two numbers for one
+    CPU in the documentation (`claims.check_shared_values`).
   Items are never deleted: deleting a tab removes the item from the
   documentation only.
 - **Removed on the portal since loading.**  Not only for curated tabs: a

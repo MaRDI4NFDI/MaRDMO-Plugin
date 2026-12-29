@@ -2,8 +2,9 @@
 
 Each statement once (:func:`merge_identical`); which statements the portal
 has already (:func:`exists_in_claims`), which only add qualifiers to one of
-them (:func:`merge_qualifiers`), and which symbols stand for another
-quantity there (:func:`check_symbols`).  The claims of the portal items are
+them (:func:`merge_qualifiers`), which symbols stand for another
+quantity there (:func:`check_symbols`), and which CPU has another number of
+cores there (:func:`check_shared_values`).  The claims of the portal items are
 fetched by :func:`fetch_claims`.
 '''
 import json
@@ -83,6 +84,15 @@ def _tabs_kind(entry):
     return None
 
 
+def value_conflicts(dictionary, ignored=()):
+    '''The messages of the ``value_conflict`` marks in *dictionary* (:func:`check_shared_values`), each once.
+
+    *ignored*: ``RELATION`` keys the export leaves out (removed on the portal since loading).
+    '''
+    return list(dict.fromkeys(entry['value_conflict'] for key, entry in dictionary.items()
+                              if key not in ignored and entry.get('value_conflict')))
+
+
 def symbol_conflicts(dictionary):
     '''The messages of the ``symbol_conflict`` marks left in *dictionary* (:func:`deferring_symbols`).'''
     return [entry['symbol_conflict'] for key, entry in dictionary.items()
@@ -96,6 +106,10 @@ def shared_claims(own):
 
 
 QID_RE = re.compile(r'^Q\d+$')
+
+# Properties of an item without a tab of its own, answered on the tabs that use it, of which an item has one
+# value: the number of cores of a CPU, answered on every hardware with this CPU (#447)
+SHARED_VALUES = ('number of processor cores',)
 
 # Qualifiers that give a statement its meaning: the same subject, property and
 # object with another (or no) value of these is a statement of its own.  All
@@ -545,3 +559,62 @@ def check_symbols(dictionary, properties, fetch):
             entry['add_qualifiers'] = [qualifier]
     if conflicts:
         raise DocumentationProblem(*conflicts)
+
+
+def check_shared_values(dictionary, properties, fetch):
+    '''An item has one value of each property of :data:`SHARED_VALUES`: another one is a conflict (#447).
+
+    The number of cores is a fact about the CPU, answered on each hardware
+    with it.  Two numbers for one CPU in the documentation, or another number
+    than the portal's, would leave the CPU with both.  A locked tab shows the
+    portal as loaded and is no conflict (:func:`preferring`).  Curating the
+    hardware replaces the portal's number: inside :func:`deferring_symbols`
+    the entries are only marked (``value_conflict``, the message), the plan
+    settles those it replaces, and whoever defers reports what is left
+    (:func:`value_conflicts`).
+
+    Raises:
+        DocumentationProblem: One argument per conflict.
+        PortalUnavailable: If the claims cannot be fetched.
+    '''
+    shared = {properties[name] for name in SHARED_VALUES if name in properties}
+    given = {}      # (item key, property) -> [(entry, value)]
+    for key, entry in dictionary.items():
+        if key.startswith('Item'):
+            for statement in entry.get('statements') or []:
+                if statement[0] in shared:
+                    given.setdefault((key, statement[0]), []).append((entry, statement[2]))
+        elif key.startswith('RELATION') and entry['payload']['statement']['property']['id'] in shared:
+            if _tabs_kind(entry) != 'locked':
+                statement = entry['payload']['statement']
+                given.setdefault((entry['url'].split('/')[-2], statement['property']['id']), []).append(
+                    (entry, statement['value']['content']))
+
+    def number(value):
+        return str(value.get('amount', '')).lstrip('+')
+
+    posted = {}
+    for (item, prop), found in given.items():
+        label = dictionary.get(item, {}).get('label') or item
+        numbers = sorted({number(value) for _entry, value in found})
+        if len(numbers) > 1:
+            for entry, _value in found:
+                entry['value_conflict'] = _(
+                    '"{label}": the documentation gives different numbers of processor cores ({numbers}). '
+                    'A CPU has one number of cores: enter the same everywhere.'
+                ).format(label=label, numbers=', '.join(numbers))
+        elif found[0][0].get('exists') == 'false':
+            qid = resolve_item_reference(dictionary, item)
+            if isinstance(qid, str) and QID_RE.match(qid):
+                posted[(qid, prop)] = (label, *found[0])
+    claims_by_item = fetch(sorted({qid for qid, _prop in posted})) if posted else {}
+    for (qid, prop), (label, entry, value) in posted.items():
+        portal = sorted({number(claim['mainsnak']['datavalue']['value'])
+                         for claim in claims_by_item.get(qid, {}).get(prop, []) if 'datavalue' in claim['mainsnak']})
+        if portal:
+            entry['value_conflict'] = _(
+                '"{label}" ({qid}) has {portal} processor cores on the MaRDI Portal, the documentation says '
+                '{number}. A CPU has one number of cores: use the number of the portal, or correct it on the '
+                'MaRDI Portal.').format(label=label, qid=qid, portal=', '.join(portal), number=number(value))
+    if not _DEFER.get() and value_conflicts(dictionary):
+        raise DocumentationProblem(*value_conflicts(dictionary))

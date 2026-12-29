@@ -107,6 +107,9 @@ class VerifyMixin:
         # Symbols of formulas: complete a symbol without quantity, stop if it
         # stands for another quantity
         self.check_symbols(api_url, deadline)
+        # The number of cores of a CPU: one, not another one than the portal's
+        claims.check_shared_values(self.state.dictionary, self.wikibase['properties'],
+                                   lambda qids: self._fetch_claims(qids, api_url, deadline, 'statements'))
 
     def check_existing_aliases(self, api_url):
         '''Mark every ALIAS entry whose alias the portal item has already (``exists``).
