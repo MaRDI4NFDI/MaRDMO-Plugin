@@ -681,6 +681,27 @@ def test_without_curating_a_symbol_for_another_quantity_still_stops_the_export(p
     assert not gate.clear and any('already stands for' in problem.message for problem in gate.problems)
 
 
+def test_a_symbol_changed_on_the_portal_since_loading_does_not_stop_the_export(project, portal, monkeypatch):
+    '''Someone else gave the symbol N another quantity (perhaps in another project): the tab, not changed by the
+    user, still has the old one.  The export goes on without it.'''
+    documentation, _ = selected(project, portal, 'si_model')
+    properties, fetch = get_properties(), claims.fetch_claims
+    in_formula, represents = properties['in defining formula'], properties['symbol represents']
+
+    def changed(qids, api_url, deadline, what, cache=None):
+        found = copy.deepcopy(fetch(qids, api_url, deadline, what, cache))
+        for claim in found.get(FORMULA, {}).get(in_formula, []):
+            if claim['mainsnak']['datavalue']['value'] == 'N':
+                for snak in claim['qualifiers'][represents]:
+                    snak['datavalue']['value']['id'] = 'Q1'
+        return found
+    monkeypatch.setattr(claims, 'fetch_claims', changed)
+    gate = run(documentation)
+    assert gate.clear, [str(problem) for problem in gate.problems]
+    assert all(entry['exists'] == 'true' for entry in posted(gate, FORMULA, in_formula))
+    assert any(IGNORED in hint.message and '(N' in hint.message for hint in gate.hints)
+
+
 def test_a_removed_symbol_is_deleted(si_model):
     documentation = curated_formula(si_model)
     symbols = formula_answers(documentation, 'symbol')

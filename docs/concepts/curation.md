@@ -204,6 +204,8 @@ A page whose curating is switched on sends the user's changes to its item
   exports share the claims they read.  The same holds for an **alias** the
   portal item no longer has, and for a **qualifier** (an assumption) removed
   from a statement the portal still has.
+  So is a symbol ignored that got another quantity there: it does not stop the
+  export, unless the user changed it too.
 - **One change instead of removed and added.**  A removed and an added
   statement of a curated tab are one change if they differ only in what the
   portal statement can take: the same item, property and value with other

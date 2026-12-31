@@ -182,8 +182,10 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
                 found = _curate(project, payload, answers, prepare_class, checks_class, curated or {}, loaded)
         _settle(payload, found.settled if found is not None else [])
         # A problem of a curated tab drops its edits, also the one of a symbol: the problem is what the user needs
-        if symbol_conflicts(payload) and not (found is not None and found.problems):
-            raise DocumentationProblem(*symbol_conflicts(payload))
+        # A symbol of a loaded tab that got another quantity on the portal since is ignored, not a conflict
+        conflicts = symbol_conflicts(payload, found.ignored if found is not None else ())
+        if conflicts and not (found is not None and found.problems):
+            raise DocumentationProblem(*conflicts)
     except DocumentationProblem as problem:
         gate.problems = [Problem(EXPORT_SECTION, None, str(message)) for message in problem.args]
         return gate
