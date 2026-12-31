@@ -115,14 +115,14 @@ def use_portal_items(documentation):
 def query_service_is_current():
     '''Whether the query service has the wiki's latest edit (the fill-in reads through it).'''
     change = requests.get(get_url('mardi', 'api'), timeout=30, params={
-        'action': 'query', 'list': 'recentchanges', 'rclimit': 1, 'rcprop': 'title|timestamp',
+        'action': 'query', 'list': 'recentchanges', 'rclimit': 1, 'rcprop': 'title|ids',
         'rcnamespace': 120, 'format': 'json'}).json()['query']['recentchanges']
     if not change:
         return True
-    qid, edited = change[0]['title'].split(':', 1)[-1], change[0]['timestamp']
-    rows = query_sparql(f'SELECT ?modified WHERE {{ wd:{qid} schema:dateModified ?modified }}',
-                        get_url('mardi', 'sparql'))
-    return bool(rows) and rows[0]['modified']['value'] >= edited
+    # The revision, not the time: two edits of one second have the same time
+    qid, revision = change[0]['title'].split(':', 1)[-1], change[0]['revid']
+    rows = query_sparql(f'SELECT ?version WHERE {{ wd:{qid} schema:version ?version }}', get_url('mardi', 'sparql'))
+    return bool(rows) and max(int(row['version']['value']) for row in rows) >= revision
 
 
 def first_main_item(documentation):

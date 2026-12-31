@@ -8,6 +8,7 @@ and token to ``MARDMO_E2E_OUT``::
 
 Only the local Wikibase is asked (``--allow-hosts``): nothing reaches the MaRDI Portal.
 '''
+import json
 import os
 import time
 from pathlib import Path
@@ -29,10 +30,24 @@ def out():
     return Path(os.environ['MARDMO_E2E_OUT'])
 
 
+class Headers(dict):
+    '''The export's authorization headers, with the local OAuth 2 token.'''
+
+    def __init__(self, out):
+        super().__init__(Authorization=f"Bearer {(out / 'token').read_text().strip()}")
+        self.out = out
+
+    def refresh(self):
+        '''A new token (the wiki's expire after an hour): for runs longer than that, such as the stress test.'''
+        from tools.local_wikibase.bootstrap import access_token
+        consumer = self.out / 'consumer'
+        if consumer.exists():
+            self['Authorization'] = f'Bearer {access_token(json.loads(consumer.read_text()))}'
+
+
 @pytest.fixture(scope='session')
 def headers(out):
-    '''The export's authorization headers, with the local OAuth 2 token.'''
-    return {'Authorization': f"Bearer {(out / 'token').read_text().strip()}"}
+    return Headers(out)
 
 
 def eventually(check, limit=90, pause=3):
