@@ -142,6 +142,8 @@ A page whose curating is switched on sends the user's changes to its item
   gave as loaded but no longer gives was *removed*; one it gives only now is
   *added*, posted as every statement is.  Label and description are compared
   as the pages have them; an alias as loaded but no longer there was removed.
+  The REST API removes an alias by its place in the list, so the upload reads
+  the list right before (`curation.alias_patch`).
 - **Three-way at the export.**  The item is read from the portal again
   (labels, descriptions, aliases, claims).  A removed statement is deleted by
   its statement ID if the portal has it exactly (value and qualifiers); one
@@ -199,7 +201,11 @@ A page whose curating is switched on sends the user's changes to its item
   says "… was removed from the MaRDI Portal since loading; ignored in the
   export."  A statement of a row the user added is posted.  The export as
   loaded is built for this only when such a statement is posted, and both
-  exports share the claims they read.
+  exports share the claims they read.  The same holds for an **alias** the
+  portal item no longer has, and for a **qualifier** (an assumption) removed
+  from a statement the portal still has.
+  So is a symbol ignored that got another quantity there: it does not stop the
+  export, unless the user changed it too.
 - **One change instead of removed and added.**  A removed and an added
   statement of a curated tab are one change if they differ only in what the
   portal statement can take: the same item, property and value with other

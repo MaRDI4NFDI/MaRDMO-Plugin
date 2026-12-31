@@ -93,10 +93,13 @@ def value_conflicts(dictionary, ignored=()):
                               if key not in ignored and entry.get('value_conflict')))
 
 
-def symbol_conflicts(dictionary):
-    '''The messages of the ``symbol_conflict`` marks left in *dictionary* (:func:`deferring_symbols`).'''
+def symbol_conflicts(dictionary, ignored=()):
+    '''The messages of the ``symbol_conflict`` marks left in *dictionary* (:func:`deferring_symbols`).
+
+    *ignored*: ``RELATION`` keys the export leaves out (changed on the portal since loading).
+    '''
     return [entry['symbol_conflict'] for key, entry in dictionary.items()
-            if key.startswith('RELATION') and entry.get('symbol_conflict')]
+            if key.startswith('RELATION') and key not in ignored and entry.get('symbol_conflict')]
 
 
 def shared_claims(own):

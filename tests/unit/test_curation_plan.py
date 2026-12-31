@@ -5,10 +5,14 @@ a portal item; here the payloads, the portal's items and the tabs are made up,
 for what the real ones do not show: aliases, relations stored on another item
 (#241, PR 4), replaced statements (#241, PR 5), and how the upload sends the edits.
 '''
+from json import dumps
+
 import pytest
+import requests
 
 import MaRDMO.export.upload as upload
 from MaRDMO.core.config import get_properties
+from MaRDMO.core.constants import BASE_URI
 from MaRDMO.export import curation
 from MaRDMO.export.upload import Upload
 from MaRDMO.project.baseline import Baseline
@@ -75,13 +79,56 @@ def plan(before, now, section='model', loaded=None, answers=None, others=None):
                          deadline=1, loaded_tabs=loaded_tabs)
 
 
-def test_a_removed_alias_is_removed_by_its_place_on_the_portal(portal):
+def test_a_removed_alias_is_an_edit_without_its_place(portal):
     found = plan({'ALIAS1': alias('Q10', 'first'), 'ALIAS2': alias('Q10', 'second')},
                  {'ALIAS1': alias('Q10', 'first')})
     [edit] = found.edits.values()
     assert edit['method'] == 'patch' and edit['url'] == f'{ENTITY}/Q10/aliases'
-    assert edit['payload']['patch'] == [{'op': 'remove', 'path': '/en/1'}]
+    assert edit['payload'] == {'comment': curation.SUMMARY} and edit['old'] == 'second'
     assert found.items[0]['changes'] == [{'kind': 'alias', 'old': 'second', 'new': ''}]
+
+
+def with_aliases(*texts):
+    return Baseline(qid='Q10', curate=False, answers=[
+        [f'{BASE_URI}domain/model/alias', '0', 0, index, text, '', ''] for index, text in enumerate(texts)])
+
+
+def test_an_alias_removed_on_the_portal_since_loading_is_not_posted_again():
+    gone, new = ({**alias('Q10', text), 'exists': 'false'} for text in ('gone', 'new'))
+    there = {**alias('Q10', 'there'), 'exists': 'true'}
+    payload = {'ALIAS1': gone, 'ALIAS2': new, 'ALIAS3': there}
+    pages = {('model', 0): with_aliases(' gone', 'there')}
+    assert curation.aliases_removed_since_loading(payload, pages) == [('ALIAS1', 'gone', ('model', 0))]
+    assert curation.missing_loaded(payload, pages)
+    assert not curation.missing_loaded({'ALIAS2': new, 'ALIAS3': there}, pages)
+
+
+def test_the_plan_ignores_it_and_says_so(items):
+    payload = {'ALIAS1': {**alias('Q10', 'gone'), 'exists': 'false'}}
+    found = curation.plan(None, {}, payload, payload, {}, {}, URL, f'{URL}/w/api.php', deadline=1,
+                          loaded_tabs={('model', 0): with_aliases('gone')})
+    assert found.ignored == ['ALIAS1'] and found.edits == {}
+    [hint] = found.hints
+    assert '"gone"' in hint.message and '(Q10)' in hint.message
+
+
+@pytest.mark.parametrize('on_portal, conflicts', [('Q3', 0), ('Q4', 1)])
+def test_the_same_change_of_someone_else_is_no_conflict(portal, on_portal, conflicts):
+    portal['claims'] = {'P1': [claim('Q10$a', 'P1', on_portal)]}
+    found = plan({'RELATION1': relation('Q10', 'P1', 'Q2')}, {'RELATION1': relation('Q10', 'P1', 'Q3')})
+    assert len(found.problems) == conflicts and found.edits == {}
+
+
+@pytest.mark.parametrize('loaded, ignored', [(['Q5', 'Q6'], ['RELATION1']), (['Q5'], [])])
+def test_an_assumption_removed_on_the_portal_since_loading_is_not_added_again(items, loaded, ignored):
+    '''The portal has the statement without the assumption Q6; one the user added (not loaded) is added.'''
+    now = {'RELATION1': {**relation('Q10', 'P1', 'Q2', qualifiers=[('P9', 'Q5'), ('P9', 'Q6')]), 'exists': 'partial'}}
+    before = {'RELATION1': relation('Q10', 'P1', 'Q2', qualifiers=[('P9', qid) for qid in loaded])}
+    tabs = {('model', 0): with_aliases()}
+    assert curation.missing_loaded(now, tabs)
+    found = curation.plan(None, {}, before, now, {}, {}, URL, f'{URL}/w/api.php', deadline=1, loaded_tabs=tabs)
+    assert found.ignored == ignored and len(found.hints) == len(ignored)
+    assert all('assumptions' in hint.message for hint in found.hints)
 
 
 def test_a_statement_with_a_meaning_qualifier_is_removed_only_with_it(portal):
@@ -421,3 +468,44 @@ def test_an_edit_done_is_not_sent_again(sender):
     provider = sender()
     provider.post_data('EDIT0001', {'EDIT0001': {**edit('put'), 'done': True}})
     assert provider.session.requests == []
+
+
+class AliasSession:
+    '''The aliases of an item in the REST API; *moves*: how often someone else changes them before the request.'''
+    def __init__(self, aliases, moves=0):
+        self.aliases, self.moves, self.patches = aliases, moves, []
+
+    def request(self, method, url, json=None, headers=None, timeout=None):
+        if method == 'get':
+            assert url == f'{ENTITY}/Q10/aliases/en'
+            answer = requests.Response()
+            answer.status_code = 200 if self.aliases else 404
+            answer._content = dumps(self.aliases).encode()
+            return answer
+        if self.moves:
+            self.moves -= 1
+            self.aliases.insert(0, f'of someone else {self.moves}')
+        self.patches.append(json['patch'])
+        answer = requests.Response()
+        [test, remove] = json['patch']
+        place = int(test['path'].rsplit('/', 1)[1])
+        assert test['op'] == 'test' and remove == {'op': 'remove', 'path': test['path']}
+        answer.status_code = 200 if self.aliases[place] == test['value'] else 409
+        if answer.status_code == 200:
+            del self.aliases[place]
+        return answer
+
+
+@pytest.mark.parametrize('aliases, moves, left', [
+    (['other', 'gone'], 0, ['other']),
+    (['gone', 'other'], 1, ['of someone else 0', 'other']),
+    (['other'], 0, ['other']),
+    ([], 0, []),
+])
+def test_an_alias_is_removed_by_the_place_it_has_now(monkeypatch, aliases, moves, left):
+    monkeypatch.setattr(upload.time, 'sleep', lambda seconds: None)
+    session = AliasSession(aliases, moves)
+    entry = {'qid': 'Q10', 'method': 'patch', 'url': f'{ENTITY}/Q10/aliases', 'kind': 'alias', 'old': 'gone', 'new': '',
+             'payload': {'comment': curation.SUMMARY}, 'done': False}
+    jsons = Upload('job', {}, session).post_data('EDIT0001', {'EDIT0001': entry})
+    assert jsons['EDIT0001']['done'] and session.aliases == left
