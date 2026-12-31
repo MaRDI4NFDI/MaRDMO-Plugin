@@ -32,7 +32,7 @@ msgstr "Programmiersprache"
 msgid "Missing Reference"
 msgstr "Referenz fehlt"
 
-#: MaRDMO/algorithm/checks.py:169 MaRDMO/algorithm/checks.py:177 MaRDMO/algorithm/checks.py:182 MaRDMO/core/constants.py:52 MaRDMO/export/checks.py:722 MaRDMO/export/checks.py:734 MaRDMO/export/checks.py:744 MaRDMO/export/checks.py:757 MaRDMO/export/success.py:31 MaRDMO/model/checks.py:478 MaRDMO/workflow/checks.py:396 MaRDMO/workflow/checks.py:404 MaRDMO/workflow/checks.py:412 MaRDMO/workflow/checks.py:417 MaRDMO/workflow/constants.py:27
+#: MaRDMO/algorithm/checks.py:169 MaRDMO/algorithm/checks.py:177 MaRDMO/algorithm/checks.py:182 MaRDMO/core/constants.py:52 MaRDMO/export/checks.py:730 MaRDMO/export/checks.py:742 MaRDMO/export/checks.py:752 MaRDMO/export/checks.py:765 MaRDMO/export/success.py:31 MaRDMO/model/checks.py:478 MaRDMO/workflow/checks.py:396 MaRDMO/workflow/checks.py:404 MaRDMO/workflow/checks.py:412 MaRDMO/workflow/checks.py:417 MaRDMO/workflow/constants.py:27
 msgid "Publication"
 msgstr "Publikation"
 
@@ -70,9 +70,17 @@ msgid_plural "{environments} are not supported; supported environments are {supp
 msgstr[0] "{environments} wird nicht unterstützt; unterstützte Umgebungen sind {supported}"
 msgstr[1] "{environments} werden nicht unterstützt; unterstützte Umgebungen sind {supported}"
 
-#: MaRDMO/components/tex_check.py:108
+#: MaRDMO/components/tex_check.py:114
 msgid "the check fails on {commands} in a subscript; \\text{{…}} avoids that"
 msgstr "die Prüfung scheitert an {commands} in einem Index; \\text{{…}} vermeidet das"
+
+#: MaRDMO/components/tex_check.py:115
+msgid "the check fails on {commands} in a subscript"
+msgstr "die Prüfung scheitert an {commands} in einem Index"
+
+#: MaRDMO/components/tex_check.py:119
+msgid "the check fails on the lower limit of an integral in braces without an upper limit; a single sign without braces (\\int_\\Omega) avoids that"
+msgstr "die Prüfung scheitert an der unteren Grenze eines Integrals in Klammern ohne obere Grenze; ein einzelnes Zeichen ohne Klammern (\\int_\\Omega) vermeidet das"
 
 #: MaRDMO/components/validators.py:131
 msgid "URL must start with http:// or https://"
@@ -366,7 +374,7 @@ msgstr "Alias"
 msgid "Detailed description"
 msgstr "Detaillierte Beschreibung"
 
-#: MaRDMO/exchange/preview.py:89 MaRDMO/export/checks.py:662 MaRDMO/templates/MaRDMO/partials/_doc_entries.html:5 MaRDMO/templates/MaRDMO/preview_model_basics.html:79
+#: MaRDMO/exchange/preview.py:89 MaRDMO/export/checks.py:670 MaRDMO/templates/MaRDMO/partials/_doc_entries.html:5 MaRDMO/templates/MaRDMO/preview_model_basics.html:79
 msgid "Reference"
 msgstr "Referenz"
 
@@ -522,175 +530,175 @@ msgstr "Repository-URL"
 msgid "MORwiki ID"
 msgstr "MORwiki-ID"
 
-#: MaRDMO/export/checks.py:160
+#: MaRDMO/export/checks.py:163
 msgid "No citation found for the {identifier} {value}: {sources} did not answer. Open the preview again later"
 msgstr "Keine Zitation zur {identifier} {value} gefunden: keine Antwort von {sources}. Öffnen Sie die Vorschau später erneut"
 
-#: MaRDMO/export/checks.py:164
+#: MaRDMO/export/checks.py:167
 msgid "No source knows the {identifier} {value}: check the {identifier}"
 msgstr "Keine Quelle kennt die {identifier} {value}: prüfen Sie die {identifier}"
 
-#: MaRDMO/export/checks.py:166
+#: MaRDMO/export/checks.py:169
 msgid "No citation found for the {identifier} {value}: check the {identifier}, or open the preview again later"
 msgstr "Keine Zitation zur {identifier} {value} gefunden: prüfen Sie die {identifier}, oder öffnen Sie die Vorschau später erneut"
 
-#: MaRDMO/export/checks.py:342 MaRDMO/export/checks.py:519 MaRDMO/workflow/checks.py:78
+#: MaRDMO/export/checks.py:350 MaRDMO/export/checks.py:527 MaRDMO/workflow/checks.py:78
 msgid "Missing {item}"
 msgstr "{item} fehlt"
 
-#: MaRDMO/export/checks.py:348 MaRDMO/export/checks.py:371 MaRDMO/export/checks.py:546
+#: MaRDMO/export/checks.py:356 MaRDMO/export/checks.py:379 MaRDMO/export/checks.py:554
 msgid "Selected {item} not found in {item} Section"
 msgstr "{item}: ausgewählter Eintrag nicht im Abschnitt {item} gefunden"
 
-#: MaRDMO/export/checks.py:394
+#: MaRDMO/export/checks.py:402
 msgid "An item cannot be related to itself ({item})"
 msgstr "Ein Item kann keine Beziehung zu sich selbst haben ({item})"
 
-#: MaRDMO/export/checks.py:416
+#: MaRDMO/export/checks.py:424
 msgid "(unnamed)"
 msgstr "(ohne Namen)"
 
-#: MaRDMO/export/checks.py:420
+#: MaRDMO/export/checks.py:428
 msgid "Missing {item} Name ({label})"
 msgstr "{item}: Name fehlt ({label})"
 
-#: MaRDMO/export/checks.py:426
+#: MaRDMO/export/checks.py:434
 msgid "Missing {item} Short Description"
 msgstr "{item}: Kurzbeschreibung fehlt"
 
-#: MaRDMO/export/checks.py:427
+#: MaRDMO/export/checks.py:435
 msgid "{item} Short Description Too Long"
 msgstr "{item}: Kurzbeschreibung zu lang"
 
-#: MaRDMO/export/checks.py:428
+#: MaRDMO/export/checks.py:436
 msgid "Equal {item} Name and Short Description Forbidden"
 msgstr "{item}: Name und Kurzbeschreibung dürfen nicht gleich sein"
 
-#: MaRDMO/export/checks.py:452
+#: MaRDMO/export/checks.py:460
 msgid "{label} selected, but no {noun} provided!"
 msgstr "{label} ausgewählt, aber keine {noun} angegeben!"
 
-#: MaRDMO/export/checks.py:464
+#: MaRDMO/export/checks.py:472
 msgid "Invalid {label}: {problem}"
 msgstr "Ungültige Angabe {label}: {problem}"
 
-#: MaRDMO/export/checks.py:484
+#: MaRDMO/export/checks.py:492
 msgid "Value"
 msgstr "Wert"
 
-#: MaRDMO/export/checks.py:485 MaRDMO/export/checks.py:488 MaRDMO/export/checks.py:492 MaRDMO/export/success.py:29 MaRDMO/workflow/checks.py:52 MaRDMO/workflow/checks.py:98 MaRDMO/workflow/checks.py:105 MaRDMO/workflow/checks.py:109 MaRDMO/workflow/checks.py:114 MaRDMO/workflow/checks.py:122 MaRDMO/workflow/checks.py:126 MaRDMO/workflow/checks.py:131 MaRDMO/workflow/checks.py:135 MaRDMO/workflow/checks.py:140 MaRDMO/workflow/checks.py:144 MaRDMO/workflow/checks.py:149 MaRDMO/workflow/checks.py:161 MaRDMO/workflow/checks.py:168 MaRDMO/workflow/checks.py:174 MaRDMO/workflow/checks.py:177 MaRDMO/workflow/checks.py:180 MaRDMO/workflow/constants.py:22 MaRDMO/templates/MaRDMO/preview_workflow.html:56
+#: MaRDMO/export/checks.py:493 MaRDMO/export/checks.py:496 MaRDMO/export/checks.py:500 MaRDMO/export/success.py:29 MaRDMO/workflow/checks.py:52 MaRDMO/workflow/checks.py:98 MaRDMO/workflow/checks.py:105 MaRDMO/workflow/checks.py:109 MaRDMO/workflow/checks.py:114 MaRDMO/workflow/checks.py:122 MaRDMO/workflow/checks.py:126 MaRDMO/workflow/checks.py:131 MaRDMO/workflow/checks.py:135 MaRDMO/workflow/checks.py:140 MaRDMO/workflow/checks.py:144 MaRDMO/workflow/checks.py:149 MaRDMO/workflow/checks.py:161 MaRDMO/workflow/checks.py:168 MaRDMO/workflow/checks.py:174 MaRDMO/workflow/checks.py:177 MaRDMO/workflow/checks.py:180 MaRDMO/workflow/constants.py:22 MaRDMO/templates/MaRDMO/preview_workflow.html:56
 msgid "Process Step"
 msgstr "Prozessschritt"
 
-#: MaRDMO/export/checks.py:486
+#: MaRDMO/export/checks.py:494
 msgid "Missing {item} {label}"
 msgstr "{item}: {label} fehlt"
 
-#: MaRDMO/export/checks.py:489
+#: MaRDMO/export/checks.py:497
 msgid "Invalid {item} URL: {problem}"
 msgstr "{item}: ungültige URL: {problem}"
 
-#: MaRDMO/export/checks.py:493
+#: MaRDMO/export/checks.py:501
 msgid "Invalid {item} DOI: {problem}"
 msgstr "{item}: ungültige DOI: {problem}"
 
-#: MaRDMO/export/checks.py:526
+#: MaRDMO/export/checks.py:534
 msgid "Missing Relation Type ({item})"
 msgstr "Beziehungstyp fehlt ({item})"
 
-#: MaRDMO/export/checks.py:536
+#: MaRDMO/export/checks.py:544
 msgid "Missing Object Item ({item})"
 msgstr "Objekt der Beziehung fehlt ({item})"
 
-#: MaRDMO/export/checks.py:581
+#: MaRDMO/export/checks.py:589
 msgid "Same Item as Page {tab} (delete one of them)"
 msgstr "Dasselbe Item wie Seite {tab} (löschen Sie eine der beiden)"
 
-#: MaRDMO/export/checks.py:594
+#: MaRDMO/export/checks.py:602
 msgid "Same Publication as Page {tab} (delete one of them)"
 msgstr "Dieselbe Publikation wie Seite {tab} (löschen Sie eine der beiden)"
 
-#: MaRDMO/export/checks.py:603
+#: MaRDMO/export/checks.py:611
 msgid "Same Name and Short Description as Page {tab}"
 msgstr "Gleicher Name und gleiche Kurzbeschreibung wie Seite {tab}"
 
-#: MaRDMO/export/checks.py:612
+#: MaRDMO/export/checks.py:620
 msgid "Missing ID"
 msgstr "ID fehlt"
 
-#: MaRDMO/export/checks.py:632
+#: MaRDMO/export/checks.py:640
 msgid "Missing Name"
 msgstr "Name fehlt"
 
-#: MaRDMO/export/checks.py:636
+#: MaRDMO/export/checks.py:644
 msgid "Missing Short Description"
 msgstr "Kurzbeschreibung fehlt"
 
-#: MaRDMO/export/checks.py:637
+#: MaRDMO/export/checks.py:645
 msgid "Short Description Too Long"
 msgstr "Kurzbeschreibung zu lang"
 
-#: MaRDMO/export/checks.py:638
+#: MaRDMO/export/checks.py:646
 msgid "Equal Name and Short Description Forbidden"
 msgstr "Name und Kurzbeschreibung dürfen nicht gleich sein"
 
-#: MaRDMO/export/checks.py:659 MaRDMO/templates/MaRDMO/partials/_detailed_description.html:3
+#: MaRDMO/export/checks.py:667 MaRDMO/templates/MaRDMO/partials/_detailed_description.html:3
 msgid "Detailed Description"
 msgstr "Detaillierte Beschreibung"
 
-#: MaRDMO/export/checks.py:673
+#: MaRDMO/export/checks.py:681
 msgid "Line Breaks Not Allowed in {field}"
 msgstr "Zeilenumbrüche sind in {field} nicht erlaubt"
 
-#: MaRDMO/export/checks.py:724
+#: MaRDMO/export/checks.py:732
 msgid "Missing Publication Identifier (DOI, arXiv ID or zbMATH number)"
 msgstr "Identifikator der Publikation fehlt (DOI, arXiv-ID oder zbMATH-Nummer)"
 
-#: MaRDMO/export/checks.py:735
+#: MaRDMO/export/checks.py:743
 msgid "Invalid Publication {identifier}: {problem}"
 msgstr "Ungültige {identifier} der Publikation: {problem}"
 
-#: MaRDMO/export/checks.py:759
+#: MaRDMO/export/checks.py:767
 msgid "Not a publication: {source} has it as \"{kind}\". Document software and data sets on their own pages, or remove this publication"
 msgstr "Keine Publikation: {source} führt sie als „{kind}“. Dokumentieren Sie Software und Datensätze auf eigenen Seiten, oder entfernen Sie diese Publikation"
 
-#: MaRDMO/export/curation.py:256
+#: MaRDMO/export/curation.py:257
 msgid "Could not read the curated items on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Die kuratierten Items konnten im MaRDI Portal nicht gelesen werden (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/curation.py:350
+#: MaRDMO/export/curation.py:351
 msgid "\"{statement}\" of item {item} was removed from the MaRDI Portal since loading; ignored in the export."
 msgstr "„{statement}“ des Items {item} wurde seit dem Laden im MaRDI Portal entfernt; wird beim Export ignoriert."
 
-#: MaRDMO/export/curation.py:412
+#: MaRDMO/export/curation.py:419
 msgid "The label of the item was changed on the MaRDI Portal since it was loaded (\"{portal}\"); MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "Das Label des Items wurde im MaRDI Portal geändert, seit es geladen wurde („{portal}“); MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:414
+#: MaRDMO/export/curation.py:421
 msgid "The description of the item was changed on the MaRDI Portal since it was loaded (\"{portal}\"); MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "Die Beschreibung des Items wurde im MaRDI Portal geändert, seit es geladen wurde („{portal}“); MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:419
+#: MaRDMO/export/curation.py:426
 msgid "A portal item needs a label"
 msgstr "Ein Item des Portals braucht ein Label"
 
-#: MaRDMO/export/curation.py:434
+#: MaRDMO/export/curation.py:441
 msgid "\"{statement}\" has other qualifiers (assumptions) on the tab \"{tab}\" ({section}): make them the same on both tabs"
 msgstr "„{statement}“ hat im Tab „{tab}“ ({section}) andere Qualifikatoren (Annahmen): Gleichen Sie sie in beiden Tabs an"
 
-#: MaRDMO/export/curation.py:447
+#: MaRDMO/export/curation.py:454
 msgid "\"{statement}\" is still given on the tab \"{tab}\" ({section}): remove it there as well, or restore it here"
 msgstr "„{statement}“ steht noch im Tab „{tab}“ ({section}): Entfernen Sie es auch dort, oder stellen Sie es hier wieder her"
 
-#: MaRDMO/export/curation.py:464 MaRDMO/export/curation.py:489 MaRDMO/export/curation.py:632
+#: MaRDMO/export/curation.py:471 MaRDMO/export/curation.py:504 MaRDMO/export/curation.py:692
 msgid "\"{statement}\" has qualifiers or references on the MaRDI Portal that MaRDMO does not show: remove it on the portal, or restore your answer"
 msgstr "„{statement}“ hat im MaRDI Portal Qualifikatoren oder Referenzen, die MaRDMO nicht anzeigt: Entfernen Sie die Aussage im Portal oder stellen Sie Ihre Antwort wieder her"
 
-#: MaRDMO/export/curation.py:467 MaRDMO/export/curation.py:492
+#: MaRDMO/export/curation.py:474 MaRDMO/export/curation.py:509
 msgid "\"{statement}\" was changed on the MaRDI Portal since the item was loaded; MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "„{statement}“ wurde im MaRDI Portal geändert, seit das Item geladen wurde; MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:535 MaRDMO/templates/MaRDMO/import_summary.html:23
+#: MaRDMO/export/curation.py:553 MaRDMO/templates/MaRDMO/import_summary.html:23
 msgid "MaRDI Portal"
 msgstr "MaRDI Portal"
 
@@ -730,27 +738,27 @@ msgstr "Ein neues Item hat keinen Namen ({details}): jedes neue Item braucht ein
 msgid "The new item \"{name}\" has no description: every new item needs a name and a description"
 msgstr "Das neue Item „{name}“ hat keine Beschreibung: jedes neue Item braucht einen Namen und eine Beschreibung"
 
-#: MaRDMO/export/payload/claims.py:130
+#: MaRDMO/export/payload/claims.py:144
 msgid "Could not check which statements already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Aussagen es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:132
+#: MaRDMO/export/payload/claims.py:146
 msgid "Could not check which formulas already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Formeln es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:153
+#: MaRDMO/export/payload/claims.py:167
 msgid "Could not check which aliases already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Aliasse es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:530
+#: MaRDMO/export/payload/claims.py:544
 msgid "\"{label}\" ({qid}): on the MaRDI Portal the symbol {symbol} already stands for {other}. MaRDMO cannot change this: use that quantity for the symbol, curate the item, or correct it on the MaRDI Portal."
 msgstr "\"{label}\" ({qid}): Auf dem MaRDI Portal steht das Symbol {symbol} schon für {other}. MaRDMO kann das nicht ändern: Verwenden Sie diese Quantität für das Symbol, kuratieren Sie das Item oder korrigieren Sie es auf dem MaRDI Portal."
 
-#: MaRDMO/export/payload/claims.py:597
+#: MaRDMO/export/payload/claims.py:603
 msgid "\"{label}\": the documentation gives different numbers of processor cores ({numbers}). A CPU has one number of cores: enter the same everywhere."
 msgstr "\"{label}\": Die Dokumentation nennt verschiedene Anzahlen von Prozessorkernen ({numbers}). Eine CPU hat eine Anzahl von Kernen: Geben Sie überall dieselbe an."
 
-#: MaRDMO/export/payload/claims.py:611
+#: MaRDMO/export/payload/claims.py:616
 msgid "\"{label}\" ({qid}) has {portal} processor cores on the MaRDI Portal, the documentation says {number}. A CPU has one number of cores: use the number of the portal, or correct it on the MaRDI Portal."
 msgstr "\"{label}\" ({qid}) hat auf dem MaRDI Portal {portal} Prozessorkerne, die Dokumentation nennt {number}. Eine CPU hat eine Anzahl von Kernen: Verwenden Sie die Anzahl des Portals oder korrigieren Sie sie auf dem MaRDI Portal."
 
@@ -806,11 +814,11 @@ msgstr "Export"
 msgid "Could not check which items are on the MaRDI Portal already."
 msgstr "Es konnte nicht geprüft werden, welche Items es auf dem MaRDI Portal schon gibt."
 
-#: MaRDMO/export/pipeline.py:190
+#: MaRDMO/export/pipeline.py:191
 msgid "The MaRDI Portal did not answer."
 msgstr "Das MaRDI Portal hat nicht geantwortet."
 
-#: MaRDMO/export/pipeline.py:202
+#: MaRDMO/export/pipeline.py:203
 msgid "The new items could not be put in an order of creation ({items}); nothing was exported, please report this to the MaRDMO developers"
 msgstr "Die neuen Items konnten nicht in eine Reihenfolge zum Anlegen gebracht werden ({items}); es wurde nichts exportiert, bitte melden Sie das den MaRDMO-Entwicklern"
 

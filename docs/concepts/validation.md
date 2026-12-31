@@ -206,9 +206,11 @@ installation; `core.config.get_url`), e.g. that of a local Wikibase for tests:
       block the export.  This is kept for a day.  Should the portal reject the
       formula when it is saved, the upload reports it.  The preview notes
       *the MaRDI Portal's TeX check failed on this formula; it is exported
-      unchecked* instead of *not verified*, and names the known cause:
-      `\mathrm` or `\operatorname` in a subscript (`T_\mathrm{init}`) make
-      the checker fail, `\text` does not (`tex_check.failure_hint`).
+      unchecked* instead of *not verified*, and names the known causes
+      (`tex_check.failure_hint`): a font command or `\bar` with braces in a
+      subscript (`T_\mathrm{init}`, `x_{\mathbb{R}}`; for upright text,
+      `\text` does not fail), and the lower limit of an integral in braces
+      without an upper limit (`\int_{\Omega}`; `\int_\Omega` does not fail).
 
 **In the preview**, a rejected formula is not handed to MathJax (an unbalanced
 brace would otherwise swallow the rest of the line).  It is shown as raw TeX,

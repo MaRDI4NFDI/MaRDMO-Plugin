@@ -226,6 +226,32 @@ def test_two_formulas_of_one_property_are_no_pair(portal):
     assert sorted(edit['method'] for edit in found.edits.values()) == ['delete', 'delete'] and found.settled == []
 
 
+@pytest.mark.parametrize('first', [[('P9', 'Q5'), ('P8', 'Q6'), ('P7', 'Q7')], [('P9', 'Q5')]],
+                         ids=['adds a qualifier', 'has one less'])
+def test_a_statement_like_one_the_export_deletes_is_posted(portal, first):
+    '''Two new uses of an item for an old one: the old one is deleted, so none of them may count as being in it.'''
+    old = [('P9', 'Q5'), ('P8', 'Q6')]
+    portal['claims'] = {'P1': [claim('Q10$a', 'P1', 'Q2', old)]}
+    now = {'RELATION1': relation('Q10', 'P1', 'Q2', qualifiers=first),
+           'RELATION2': {**relation('Q10', 'P1', 'Q2', qualifiers=[('P9', 'Q8')]), 'exists': 'false'}}
+    now['RELATION1'].update({'exists': 'partial', 'statement_id': 'Q10$a', 'add_qualifiers': [{}]} if len(first) > 1
+                            else {'exists': 'true'})
+    found = plan({'RELATION1': relation('Q10', 'P1', 'Q2', qualifiers=old)}, now)
+    assert [edit['method'] for edit in found.edits.values()] == ['delete']
+    assert [now[key]['exists'] for key in now] == ['false', 'false']
+    assert 'statement_id' not in now['RELATION1'] and 'add_qualifiers' not in now['RELATION1']
+
+
+def test_a_statement_found_in_one_the_export_keeps_stays_there(portal):
+    old = [('P9', 'Q5'), ('P8', 'Q6')]
+    portal['claims'] = {'P1': [claim('Q10$a', 'P1', 'Q2', old), claim('Q10$b', 'P1', 'Q2', [('P9', 'Q7')])]}
+    now = {'RELATION1': {**relation('Q10', 'P1', 'Q2', qualifiers=[('P9', 'Q7')]), 'exists': 'true'},
+           'RELATION2': {**relation('Q10', 'P1', 'Q2', qualifiers=[('P9', 'Q8')]), 'exists': 'false'}}
+    found = plan({'RELATION1': relation('Q10', 'P1', 'Q2', qualifiers=old)}, now)
+    assert [edit['url'][-5:] for edit in found.edits.values()] == ['Q10$a']
+    assert now['RELATION1']['exists'] == 'true'
+
+
 def test_a_change_made_on_the_portal_alike_needs_no_edit(portal):
     portal['claims'] = {'P1': [claim('Q10$a', 'P1', 'Q2', [('P9', 'Q5')])]}
     found = plan({'RELATION1': relation('Q10', 'P1', 'Q2')},

@@ -271,7 +271,8 @@ def sync_text(value):
     Called when the name or short description *value* of a page was saved
     (or cleared) in the interview.  Every answer in the project with the
     page's ID gets the text of :func:`item_text`, except the ID answers of
-    pages (the page's own shows "new item" for an own item).  Written with
+    pages (the page's own shows "new item" for an own item); a software given
+    as programming language on another page is a link as any other.  Written with
     ``update()``: the answers keep their ``updated`` time, so an interview
     open on another page can still save them.
 
@@ -304,5 +305,5 @@ def sync_text(value):
         return
     texts = {uri: text for uri, (_, text) in page.items()}
     Value.objects.filter(project=value.project_id, snapshot=None, external_id=identifier).exclude(
-        attribute__uri__in=id_attributes()
+        attribute__uri__in=[uri for uri in id_attributes() if uri.endswith('/id')]
     ).update(text=item_text(name, texts.get(f'{section}/description'), identifier))

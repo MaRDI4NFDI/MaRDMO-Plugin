@@ -107,6 +107,23 @@ def test_a_publication_on_its_own_tab(interview):
     assert model.values.get(external_id='user:paper', set_prefix='1').text == 'The paper (scientific article) [project]'
 
 
+def test_a_software_given_as_programming_language_follows_its_tab(project):
+    '''A programming language, CPU, instrument or method is chosen as an item itself, but on another page it is a link.'''
+    from MaRDMO.project.identity import sync_text
+    model = project('mardmo-algorithm-catalog')
+    save(model, answer('software/id', 'Python (language) [mardi]', external_id='mardi:Q458', set_index=0),
+         answer('software/name', 'Python', set_prefix='0'), answer('software/description', 'language', set_prefix='0'),
+         answer('software/id', 'NumPy [mardi]', external_id='mardi:Q311', set_index=1),
+         answer('software/programming-language-relatant', 'Python (language) [mardi]', external_id='mardi:Q458',
+                set_prefix='1'))
+    description = model.values.get(attribute__uri=f'{BASE_URI}domain/software/description')
+    model.values.filter(pk=description.pk).update(text='general-purpose language')
+    sync_text(description)
+    assert text(model, 'software/programming-language-relatant') == 'Python (general-purpose language) [mardi]'
+    assert model.values.get(attribute__uri=f'{BASE_URI}domain/software/id', set_index=0).text == \
+        'Python (language) [mardi]'
+
+
 def test_the_sync_is_one_read_and_one_write(project, django_assert_num_queries):
     '''However many answers refer to the item (#105): no query per answer, no signals.'''
     from MaRDMO.project.identity import id_attributes, sync_text
