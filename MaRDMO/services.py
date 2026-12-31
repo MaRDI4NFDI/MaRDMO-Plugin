@@ -47,7 +47,8 @@ from .exchange.schema import json_schema
 from .export import pipeline
 from .export.duplicates import item_ids, preview_duplicates
 from .main import documentation_answers
-from .project.baseline import recording
+from .project.baseline import places, recording
+from .project.records import section_of
 from .project.writes import batched_writes
 from .providers import search_options
 from .router import HANDLER_MAP
@@ -187,11 +188,16 @@ def _fill(project, document, progress=None, failed=None):
     it by the ID alone, get the text of the dropdowns from the name and
     description the handler wrote (:func:`_name_item`).  *progress* and
     *failed* as in :func:`write`.
+
+    A publication is filled in also with relations of its own: a tool links
+    the paper to its models and leaves the rest to MaRDMO.  They stay, as the
+    user's: they are not part of what was loaded from the portal.
     '''
     handlers = HANDLER_MAP.get(catalog_of(project).name, {})
     sections = layout(project.catalog)
     bare = [entry for entry in document.get('items', [])
-            if is_portal_item(entry.get(ID)) and not entry.get(ANSWERS) and not entry.get(BLOCKS)]
+            if is_portal_item(entry.get(ID)) and not entry.get(ANSWERS)
+            and (entry.get(SECTION) == PUBLICATION or not entry.get(BLOCKS))]
     for done, entry in enumerate(bare, 1):
         identifier = entry[ID]
         uri = sections[entry[SECTION]].id_field.uri
@@ -199,8 +205,10 @@ def _fill(project, document, progress=None, failed=None):
         value = project.values.filter(snapshot=None, attribute__uri=uri, set_prefix='',
                                       external_id=identifier).first()
         if handler and value:
-            def fill_in(handler=handler, value=value, section=sections[entry[SECTION]]):
-                with batched_writes(), recording():
+            own = places(project, section_of(uri), value.set_index) if entry.get(BLOCKS) else ()
+
+            def fill_in(handler=handler, value=value, section=sections[entry[SECTION]], own=own):
+                with batched_writes(), recording(own):
                     handler(value)
                 _name_item(project, section, value)
             _attempts(fill_in, failed, {ID: identifier, SECTION: entry[SECTION], 'text': value.text})
