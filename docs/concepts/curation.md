@@ -202,7 +202,8 @@ A page whose curating is switched on sends the user's changes to its item
   export."  A statement of a row the user added is posted.  The export as
   loaded is built for this only when such a statement is posted, and both
   exports share the claims they read.  The same holds for an **alias** the
-  portal item no longer has.
+  portal item no longer has, and for a **qualifier** (an assumption) removed
+  from a statement the portal still has.
 - **One change instead of removed and added.**  A removed and an added
   statement of a curated tab are one change if they differ only in what the
   portal statement can take: the same item, property and value with other

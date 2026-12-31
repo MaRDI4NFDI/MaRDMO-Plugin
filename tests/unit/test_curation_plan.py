@@ -119,6 +119,18 @@ def test_the_same_change_of_someone_else_is_no_conflict(portal, on_portal, confl
     assert len(found.problems) == conflicts and found.edits == {}
 
 
+@pytest.mark.parametrize('loaded, ignored', [(['Q5', 'Q6'], ['RELATION1']), (['Q5'], [])])
+def test_an_assumption_removed_on_the_portal_since_loading_is_not_added_again(items, loaded, ignored):
+    '''The portal has the statement without the assumption Q6; one the user added (not loaded) is added.'''
+    now = {'RELATION1': {**relation('Q10', 'P1', 'Q2', qualifiers=[('P9', 'Q5'), ('P9', 'Q6')]), 'exists': 'partial'}}
+    before = {'RELATION1': relation('Q10', 'P1', 'Q2', qualifiers=[('P9', qid) for qid in loaded])}
+    tabs = {('model', 0): with_aliases()}
+    assert curation.missing_loaded(now, tabs)
+    found = curation.plan(None, {}, before, now, {}, {}, URL, f'{URL}/w/api.php', deadline=1, loaded_tabs=tabs)
+    assert found.ignored == ignored and len(found.hints) == len(ignored)
+    assert all('assumptions' in hint.message for hint in found.hints)
+
+
 def test_a_statement_with_a_meaning_qualifier_is_removed_only_with_it(portal):
     portal['claims'] = {'P1': [claim('Q10$a', 'P1', 'Q2', [('P5', 'Q7')]), claim('Q10$b', 'P1', 'Q2', [('P5', 'Q8')])]}
     found = plan({'RELATION1': relation('Q10', 'P1', 'Q2', qualifiers=[('P5', 'Q8')])}, {})

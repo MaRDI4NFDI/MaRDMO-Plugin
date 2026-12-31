@@ -95,6 +95,9 @@ QUANTITY_KINDS = {'Quantity': 'quantity', 'QuantityKind': 'quantity kind'}
 # The QUDT ID of each kind: {property: option key of the tab's reference}
 QUDT_REFERENCES = {'QUDT quantity kind ID': 'qudt_quantitykind_id', 'QUDT constant ID': 'qudt_constant_id'}
 
+# What the portal lacks of a statement: all of it, or some of its qualifiers
+MISSING = ('false', 'partial')
+
 _ITEM_KEY = re.compile(r'^Item\d+$')
 
 
@@ -211,7 +214,7 @@ def missing_loaded(payload, pages):
     Only then the export as loaded is needed for :func:`removed_since_loading`.
     '''
     return bool(aliases_removed_since_loading(payload, pages)) or any(
-        key.startswith('RELATION') and entry.get('exists') == 'false' and _from_loaded_tabs(entry, pages)
+        key.startswith('RELATION') and entry.get('exists') in MISSING and _from_loaded_tabs(entry, pages)
         for key, entry in payload.items())
 
 
@@ -221,13 +224,15 @@ def removed_since_loading(payload, loaded_payload, pages):
     A statement the portal does not have (``exists`` ``'false'``), whose every
     origin is a row of a tab loaded from the portal (*pages*) that gave it
     already as loaded (*loaded_payload*), was removed on the portal since
-    loading, by someone else: the export does not post it again.  A statement
-    of a row the user added is posted.
+    loading, by someone else: the export does not post it again.  The same
+    holds for a statement the portal has without some of its qualifiers
+    (``'partial'``: an assumption removed there); they are not added again.
+    A statement of a row the user added is posted.
     '''
     known = origins(loaded_payload)
     found = []
     for key, entry in payload.items():
-        if not (key.startswith('RELATION') and entry.get('exists') == 'false' and _from_loaded_tabs(entry, pages)):
+        if not (key.startswith('RELATION') and entry.get('exists') in MISSING and _from_loaded_tabs(entry, pages)):
             continue
         statement = statement_of(payload, entry)
         if all(origin in known.get(statement, []) for origin in entry['origin']):
@@ -373,11 +378,14 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
         section, page = origin['tab']
         tab, label = tabs.get((section, page), ('', ''))
         item = labels.get(statement.subject)
+        message = _('"{statement}" of item {item} was removed from the MaRDI Portal since loading; ignored in the '
+                    'export.') if payload[key]['exists'] == 'false' else _(
+            'Qualifiers (assumptions) of "{statement}" of item {item} were removed from the MaRDI Portal since '
+            'loading; ignored in the export.')
         result.hints.append(Problem(names.get(section, section), PageRef(
-            section, page, label or statement.subject, tab or str(page + 1), f'mardi:{statement.subject}'), _(
-            '"{statement}" of item {item} was removed from the MaRDI Portal since loading; ignored in the '
-            'export.').format(statement=_shown(statement, pid_names, labels),
-                              item=f'{item} ({statement.subject})' if item else statement.subject), hint=True))
+            section, page, label or statement.subject, tab or str(page + 1), f'mardi:{statement.subject}'),
+            message.format(statement=_shown(statement, pid_names, labels),
+                           item=f'{item} ({statement.subject})' if item else statement.subject), hint=True))
     for key, alias, (section, page) in aliases_removed_since_loading(payload, loaded_tabs or pages):
         result.ignored.append(key)
         qid = (loaded_tabs or pages)[(section, page)].qid
