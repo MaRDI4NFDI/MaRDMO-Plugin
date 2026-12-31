@@ -13,10 +13,12 @@ service at http://localhost:8989), in this order:
    the items; the local IDs as ``items_local.json`` and ``properties_local.json``;
 4. a job runner (``runJobs.php --wait``; the jobs keep the search index up to date);
 5. the query service's prefixes for the local concept URI, so that MaRDMO's
-   queries with bare ``wd:``/``wdt:`` work; the query service restarted.
+   queries with bare ``wd:``/``wdt:`` work; the query service restarted, and its
+   proxy and updater.
 
 Writes to *out*: ``items_local.json``, ``properties_local.json``, ``token``
-(the OAuth 2 access token; never printed), ``concept_uri``.  Nothing secret
+(the OAuth 2 access token; never printed), ``consumer`` (its key and secret, for a
+new token when the old one has expired after an hour; never printed), ``concept_uri``.  Nothing secret
 is printed.  Usage::
 
     python -m tools.local_wikibase.bootstrap --work-dir <dir> --out <dir>
@@ -71,8 +73,16 @@ def search_indices():
     print('search indices created')
 
 
-def token():
-    '''The access token of a new owner-only OAuth 2 consumer of the admin.'''
+def access_token(consumer):
+    '''A new access token of *consumer* (``{'key', 'secret'}``); the wiki's tokens expire after an hour.'''
+    answer = requests.post(f'{REST}/oauth2/access_token', timeout=30, data={
+        'grant_type': 'client_credentials', 'client_id': consumer['key'], 'client_secret': consumer['secret']})
+    answer.raise_for_status()
+    return answer.json()['access_token']
+
+
+def new_consumer():
+    '''A new owner-only OAuth 2 consumer of the admin: ``{'key', 'secret'}``.'''
     code, output = maintenance(
         f'{PHP}/extensions/OAuth/maintenance/createOAuthConsumer.php', '--user', 'admin',
         '--name', 'MaRDMO end-to-end tests', '--description', 'MaRDMO end-to-end tests', '--version', '1.0',
@@ -82,11 +92,7 @@ def token():
     consumer = json_with(output, 'key')
     if code != 0 or not consumer:
         raise SystemExit(f'Creating the OAuth consumer failed (exit {code})')
-    answer = requests.post(f'{REST}/oauth2/access_token', timeout=30, data={
-        'grant_type': 'client_credentials', 'client_id': consumer['key'], 'client_secret': consumer['secret']})
-    answer.raise_for_status()
-    print('OAuth 2 token')
-    return answer.json()['access_token']
+    return {'key': consumer['key'], 'secret': consumer['secret']}
 
 
 class Wiki:
@@ -143,6 +149,9 @@ def prefixes(work_dir, out, qid):
     conf.write_text(conf.read_text().replace('https://portal.mardi4nfdi.de/', concept[:-len('entity/')]))
     (Path(out) / 'concept_uri').write_text(concept)
     subprocess.run(['docker', 'restart', 'wdqs'], check=True, capture_output=True, timeout=300)
+    # Its proxy and updater connect to the address the query service had (podman gives it a new one)
+    subprocess.run(['docker', 'restart', 'wdqs-proxy', 'wdqs-updater'], check=True, capture_output=True,
+                   timeout=300)
     for _ in range(60):
         try:
             answer = requests.post(SPARQL, data={'query': 'SELECT * WHERE { ?s ?p ?o } LIMIT 1'}, timeout=30,
@@ -163,9 +172,12 @@ def main():
     arguments = parser.parse_args()
     Path(arguments.out).mkdir(parents=True, exist_ok=True)
     search_indices()
-    access_token = token()
-    (Path(arguments.out) / 'token').write_text(access_token)
-    _, items = vocabulary(Wiki(access_token), arguments.work_dir, arguments.out)
+    consumer = new_consumer()
+    (Path(arguments.out) / 'consumer').write_text(json.dumps(consumer))
+    token = access_token(consumer)
+    (Path(arguments.out) / 'token').write_text(token)
+    print('OAuth 2 token')
+    _, items = vocabulary(Wiki(token), arguments.work_dir, arguments.out)
     job_runner()
     prefixes(arguments.work_dir, arguments.out, next(iter(items.values())))
 

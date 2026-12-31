@@ -361,7 +361,9 @@ makes it ready with `tools/local_wikibase/bootstrap.py`:
 - the search indices, with a higher field limit than MaRDI's 5000, which a
   new index exceeds;
 - an owner-only OAuth 2 consumer with `client_credentials` and its token,
-  so the tests edit as the export does, without the browser;
+  so the tests edit as the export does, without the browser (the token
+  expires after an hour; the stress test gets a new one with the consumer's
+  key and secret before each case);
 - MaRDMO's vocabulary, created from `tests/data/local_wikibase/vocabulary.json`
   (labels, descriptions, datatypes as on the MaRDI Portal); the local IDs as
   `items_local.json` and `properties_local.json`;
@@ -435,6 +437,42 @@ is on `main`; a push to the branch `feature/e2e-nightly` runs as the nightly
 run does, to try it.  The nightly run also exports the
 `synthetic_large_*` documentations (`MARDMO_E2E_LARGE`), as does a push to a
 branch named `feature/e2e-large*`.
+
+### The stress test of the curation
+
+Curating (#241) is also tested on a large scale against the local Wikibase:
+thousands of changes, each exported, compared with the Wikibase and undone.
+This takes hours to days, so it runs on demand only (`MARDMO_STRESS=1`),
+never in CI, and writes what it finds to files instead of stopping at the
+first failure.  `tests/e2e/test_curation_stress.py` has three levels:
+
+1. `level1` (and `swap`): every answer loaded from the Wikibase is changed
+   and deleted, one at a time;
+2. `pairs`: two changes in one export;
+3. `sets`: 3 to 15 changes in one export.
+
+`tests/e2e/test_curation_two_projects.py` is level 4: two projects that
+loaded the same items change them one after the other, and the second one
+must not undo what the first one did.
+
+Each documentation is exported once (`setup`); the levels 2 to 4 draw, with a
+fixed seed, from the changes that went through alone.  For example:
+
+```bash
+export MARDMO_E2E=1 MARDMO_E2E_OUT=<dir> MARDMO_STRESS=1 MARDMO_STRESS_DIR=<results>
+export MARDMO_STRESS_DOC=synthetic_algorithm
+run() { pytest "tests/e2e/$1" --ds=tests.settings_e2e --allow-hosts=127.0.0.1,::1 -s; }
+MARDMO_STRESS_BATCH=setup run test_curation_stress.py
+MARDMO_STRESS_BATCH=level1 run test_curation_stress.py
+export MARDMO_STRESS_SINGLES=<results>/results-synthetic_algorithm.jsonl
+MARDMO_STRESS_DIR=<results>/pairs MARDMO_STRESS_BATCH=pairs run test_curation_stress.py
+MARDMO_STRESS_DIR=<results>/two run test_curation_two_projects.py
+```
+
+The folders of the levels 2 to 4 need copies of `state.json` and
+`snapshot-<doc>.json` of the setup.  A batch started again goes on where it
+stopped.  Run one batch at a time: the documentations share items.  The
+settings are described at the top of the two files.
 
 When MaRDMO's vocabulary changes (`MaRDMO/data/properties.json`,
 `items.json`), make the snapshot again (read-only, about six requests to
