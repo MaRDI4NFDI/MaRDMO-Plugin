@@ -60,7 +60,7 @@ from ..core.constants import BASE_URI
 from .records import DOMAIN, PageRecords, page_answers, page_of, section_of
 
 __all__ = ['ATTRIBUTE', 'Baseline', 'DOMAIN', 'LoadedRows', 'baseline_of', 'filled_page', 'is_own', 'lock',
-           'locked_places', 'loaded_pages', 'loaded_places', 'loaded_rows', 'page_answers', 'page_of', 'record',
+           'locked_places', 'loaded_pages', 'loaded_places', 'loaded_rows', 'page_answers', 'page_of', 'places', 'record',
            'as_loaded', 'loaded_values', 'curated_pages',
            'recording', 'relock', 'section_of']
 
@@ -123,8 +123,11 @@ def _valid_answer(answer):
 
 
 @contextmanager
-def recording():
-    '''Record the baseline of the portal pages filled inside this block (the outermost one records).'''
+def recording(own=()):
+    '''Record the baseline of the portal pages filled inside this block (the outermost one records).
+
+    *own*: the places (:func:`places`) of answers the pages had before, which are not the portal's.
+    '''
     if _FILLED.get() is not None:
         yield
         return
@@ -135,7 +138,7 @@ def recording():
     finally:
         _FILLED.reset(token)
     for (project_id, section, page), qid in filled.items():
-        STORE.safely(record, project_id, section, page, qid)
+        STORE.safely(record, project_id, section, page, qid, own)
 
 
 def filled_page(project, page_uri, page, external_id):
@@ -148,13 +151,23 @@ def filled_page(project, page_uri, page, external_id):
         filled[(project.pk, section, page)] = external_id.split(':', 1)[1]
 
 
-def record(project_id, section, page, qid):
-    '''Copy the answers of the page into its baseline, replacing an earlier one; ``None`` without the attribute.'''
+def places(project, section, page):
+    '''The places of the answers of the page: ``{(attribute, set_prefix, set_index, collection_index)}``.'''
+    return set(page_answers(project, section, page).values_list('attribute__uri', 'set_prefix', 'set_index',
+                                                                'collection_index'))
+
+
+def record(project_id, section, page, qid, own=()):
+    '''Copy the answers of the page into its baseline, replacing an earlier one; ``None`` without the attribute.
+
+    Those at the places *own* are left out: the user's, not the portal's.
+    '''
     entry = STORE.entry(project_id, section, page)
     if entry is None and STORE.attribute() is None:
         return None
     answers = [_copy(value) for value in page_answers(project_id, section, page).select_related('attribute', 'option')]
-    baseline = Baseline(qid=qid, answers=sorted(answers, key=_place))
+    baseline = Baseline(qid=qid, answers=sorted((answer for answer in answers if _place(answer) not in own),
+                                                key=_place))
     STORE.save(project_id, section, page, baseline.dumps(), entry)
     return baseline
 

@@ -300,6 +300,8 @@ because the catalog decides what is documented:
    cannot be filled in (the portal does not answer three times) keeps its ID,
    and a page after the import names it: selecting it again in the
    questionnaire fills it in.
+   A publication may have relations, but no answers: it is filled in too,
+   and its relations stay the user's.
 
 A project with answers is refused (a value without text, option or file, as
 RDMO makes when a page is opened, does not count, and is removed); RDMO's

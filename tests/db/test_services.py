@@ -21,6 +21,7 @@ from MaRDMO.exchange.document import FORMAT, check_document, read_document
 from MaRDMO.exchange.layout import layout
 from MaRDMO.exchange.schema import json_schema
 from MaRDMO.export.duplicates import Duplicate, Report, Row
+from MaRDMO.project.baseline import baseline_of
 from MaRDMO.sources.portal import PortalItems
 from tests.db.conftest import select
 from tests.db.test_exchange import handwritten
@@ -230,6 +231,26 @@ def test_writing_gives_new_publications_their_identifier_and_citation(project, p
     assert found[None] == [('doi', NOWHERE)]             # no source knows it: its identifier only
     relation = next(entry for entry in document['items'] if entry['answers'].get('Name') == joss)['blocks']
     assert relation['publication-to-entity'][0]['ModelEntityRelatant'][0]['id'] == 'user:model'
+
+
+def test_a_portal_publication_with_only_relations_is_filled_in(project, portal):
+    '''A tool links the paper to its models and leaves the rest to MaRDMO; the relation stays the user's.'''
+    portal('publication_dropdown', 'services')
+    written = project(MODEL)
+    document = new_publications()
+    document['items'][0]['id'] = 'mardi:Q78129'
+    del document['items'][1]
+    services.write(written, document)
+    publication = next(entry for entry in read_document(written)['items'] if entry['id'] == 'mardi:Q78129')
+    assert 'two problems in connexion with graphs' in publication['answers']['Name']
+    assert publication['answers']['Description']
+    assert [(row['P2ME'], [item['id'] for item in row['ModelEntityRelatant']])
+            for row in publication['blocks']['publication-to-entity']] == [('invents', ['user:model'])]
+    # Loaded from the portal: its answers, not the relation (it is free, and the export posts it)
+    baseline = baseline_of(written, 'publication', 0)
+    assert baseline.qid == 'Q78129' and any(answer[0].endswith('/publication/name') for answer in baseline.answers)
+    assert not any('user:model' in answer for answer in baseline.answers)
+    assert not written.values.get(external_id='user:model', attribute__uri__contains='/publication/').disabled
 
 
 def test_a_new_publication_is_named_by_its_identifier_as_in_the_interview(project, monkeypatch):
