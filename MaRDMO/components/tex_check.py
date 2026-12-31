@@ -90,23 +90,35 @@ def environment_hint(tex):
     ).format(environments=', '.join(unsupported), supported=', '.join(SUPPORTED_ENVIRONMENTS))
 
 
-# A text command in a subscript (``T_\mathrm{init}``, ``x_{\operatorname{max}}``): the
-# portal's checker fails on it (HTTP 500), ``\text`` works (found 2026-11-17)
-_SUBSCRIPT_COMMAND_RE = re.compile(r'_\s*\{?\s*\\(mathrm|operatorname)\b')
+# What the portal's checker fails on (HTTP 500), although the portal saves and renders it
+# (found 2026-11-17, more 2026-12-31): a font or accent command with braces in a subscript
+# (``T_\mathrm{init}``, ``x_{0,\bar{a}}``), and the lower limit of an integral in braces
+# without an upper one (``\int_{\Omega} w``)
+_SUBSCRIPT_COMMAND_RE = re.compile(
+    r'_\s*(?:\{[^{}]*?)?\\(mathrm|operatorname|mathbf|mathbb|mathcal|mathfrak|mathit|mathsf|boldsymbol|bar)\s*\{')
+_INTEGRAL_RE = re.compile(r'\\int\s*_\s*\{(?:[^{}]|\{[^{}]*\})*\}(?!\s*\^)')
+# Commands for upright text, which ``\text`` replaces
+_TEXT_COMMANDS = {'mathrm', 'operatorname'}
 
 
 def failure_hint(tex):
     '''Explain why the portal's checker may have failed on *tex* (:data:`FAILED`), or ``None``.
 
-    The checker fails (HTTP 500) on ``\\mathrm`` and ``\\operatorname`` in a
-    subscript, although the portal saves and renders such a formula; with
-    ``\\text`` the check works.
+    With ``\\text`` instead of ``\\mathrm`` or ``\\operatorname``, and without
+    the braces of an integral's lower limit (``\\int_\\Omega``), the check
+    works; for the other commands there is no other way to write them.
     '''
-    commands = sorted(set(_SUBSCRIPT_COMMAND_RE.findall(tex or '')))
-    if not commands:
-        return None
-    return _('the check fails on {commands} in a subscript; \\text{{…}} avoids that').format(
-        commands=', '.join(f'\\{command}' for command in commands))
+    commands = set(_SUBSCRIPT_COMMAND_RE.findall(tex or ''))
+    hints = []
+    for found, message in (
+            (commands & _TEXT_COMMANDS, _('the check fails on {commands} in a subscript; \\text{{…}} avoids that')),
+            (commands - _TEXT_COMMANDS, _('the check fails on {commands} in a subscript'))):
+        if found:
+            hints.append(message.format(commands=', '.join(f'\\{command}' for command in sorted(found))))
+    if _INTEGRAL_RE.search(tex or ''):
+        hints.append(_('the check fails on the lower limit of an integral in braces without an upper limit; a single '
+                       'sign without braces (\\int_\\Omega) avoids that'))
+    return '; '.join(hints) or None
 
 
 def _digest(tex):

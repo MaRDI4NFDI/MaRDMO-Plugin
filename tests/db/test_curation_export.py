@@ -652,6 +652,24 @@ def test_symbols_that_swap_their_quantities_replace_their_statements(si_model):
     assert sorted(entry['old'].split(';')[0] for entry in found) == [r'in defining formula: \(N\)', r'in defining formula: \(S\)']
 
 
+def test_the_problem_of_a_curated_formula_is_named_not_its_symbols(si_model, someone_else):
+    '''A problem drops the edits of the tab, also the one of a changed symbol: the user reads the problem.'''
+    documentation = curated_formula(si_model)
+    symbols = [answer.text for answer in formula_answers(documentation, 'symbol')]
+    quantities = formula_answers(documentation, 'quantity')
+    n, s = quantities[symbols.index('N')], quantities[symbols.index('S')]
+    change(n, text=s.text, external_id=s.external_id)
+    s.delete()
+    documentation.values.filter(set_prefix=s.set_prefix, set_index=s.set_index,
+                                attribute__uri__endswith='/element/symbol').delete()
+    someone_else(lambda entity: entity['labels'].update({'en': {'language': 'en', 'value': 'their label'}}))
+    [name] = documentation.values.filter(attribute__uri__endswith='/domain/formulation/name', set_prefix='0')
+    change(name, text='another name')
+    gate = run(documentation)
+    assert not gate.clear and gate.payload is None
+    assert ['"their label"' in problem.message for problem in gate.problems] == [True]
+
+
 def test_without_curating_a_symbol_for_another_quantity_still_stops_the_export(project, portal):
     documentation, qid = selected(project, portal, 'si_model')
     symbols = [answer.text for answer in formula_answers(documentation, 'symbol')]

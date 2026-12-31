@@ -75,7 +75,7 @@ from ..project.protection import align_row, portal_pages, remove_reference, remo
 from ..sources.http import check_deadline, check_waits
 from ..sources.wikibase import ENTITIES_PER_REQUEST, get_entities
 from .payload.bodies import statement_url
-from .payload.claims import SHARED_VALUES
+from .payload.claims import SHARED_VALUES, merge_qualifiers
 from .payload.errors import PortalUnavailable
 from .problems import Problem
 
@@ -369,6 +369,7 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
               if isinstance(statement.subject, str) and statement.subject.startswith('Q')}
     portal = _portal(curated | others, api_url, deadline or check_deadline())
     elsewhere = {}  # qid of another item -> [change]: shown under that item
+    posted = set()  # the statements added that are posted, not put by an edit
 
     for (section, page), baseline in sorted(pages.items()):
         qid = baseline.qid
@@ -514,6 +515,7 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
         if classes:
             _replace_kind(result, url, entity, owner, problem, changes, pid_names, labels, *classes,
                           settles=keys_now.get(classes[1]))
+        posted.update(added)
         for statement in added:
             listed(statement.subject, {'kind': 'added', 'old': '', 'new': _shown(statement, pid_names, labels)})
 
@@ -551,7 +553,46 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
                              'section': names.get(place[0], place[0]) if place else _('MaRDI Portal'),
                              'changes': changes})
     result.settled = [key for edit in result.edits.values() for key in edit.pop('settles', [])]
+    _without_edited(payload, result, [key for statement in posted for key in keys_now.get(statement, [])], portal,
+                    properties)
     return result
+
+
+def _without_edited(payload, result, keys, portal, properties):
+    '''Look again for the statements *keys* of *payload* on the portal, without those the edits delete or replace.
+
+    A statement the user adds can look like one the same export deletes: a
+    process step uses an algorithm with another parameter, and a second row
+    now uses the algorithm too.  The two new uses and the old one are no
+    pair (:func:`_pairs`), so the old one is deleted; a use that only adds a
+    qualifier to it, or is found in it, would be deleted with it.
+    '''
+    edited = {}
+    for edit in result.edits.values():
+        if '/statements/' in edit['url']:
+            edited.setdefault(edit['qid'], set()).add(edit['url'].rsplit('/statements/', 1)[1])
+    again = {}
+    for key in keys:
+        statement, entry = statement_of(payload, payload[key]), payload[key]
+        if key in result.settled or statement.subject not in edited or entry.get('exists') not in ('true', 'partial'):
+            continue
+        claims = [claim for claim in portal[statement.subject]['claims'].get(statement.property, [])
+                  if _same(statement.value, statement.data_type, claim.get('mainsnak', {}))]
+        kept = [claim for claim in claims if claim['id'] not in edited[statement.subject]]
+        if len(kept) == len(claims):
+            continue
+        for name in ('statement_id', 'add_qualifiers'):
+            entry.pop(name, None)
+        entry['exists'] = 'true' if any(_matches(claim, statement) for claim in kept) else 'false'
+        again[key] = entry
+    if not again:
+        return
+
+    def remaining(qids):
+        return {qid: {prop: [claim for claim in claims if claim['id'] not in edited.get(qid, ())]
+                      for prop, claims in ((portal.get(qid) or {}).get('claims') or {}).items()} for qid in qids}
+    items = {key: entry for key, entry in payload.items() if key.startswith('Item')}
+    merge_qualifiers({**items, **again}, properties, remaining)
 
 
 def _markers(properties):

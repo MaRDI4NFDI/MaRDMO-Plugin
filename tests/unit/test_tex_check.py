@@ -87,6 +87,19 @@ def test_failure_hint(tex, hint):
     assert (found is None) if hint is None else (f'on {hint} in a subscript' in found and r'\text{…}' in found)
 
 
+@pytest.mark.parametrize('tex, hints', [
+    (r'\int_{\Omega} w \, \mathrm{d}X', ['lower limit of an integral']),
+    (r'\int_{\Omega_{0}} w', ['lower limit of an integral']),
+    (r'\int_{0}^{1} w', []), (r'\int_{-\infty} ^t w', []), (r'\int_\Omega w', []), (r'\sum_{\Omega} w', []),
+    (r'\frac{\partial \bar{u}}{\partial t}', []), (r'c_{a} \mathbf{x}', []),
+    (r'x_{0,\bar{a}} + y_\mathbf{b}', [r'on \bar, \mathbf in a subscript']),
+    (r'\int_{\mathbb{R}} x_\mathrm{a}', [r'on \mathrm in a subscript; \text', r'on \mathbb in a subscript', 'lower limit']),
+])
+def test_failure_hint_of_integrals_and_fonts(tex, hints):
+    found = tex_check.failure_hint(tex)
+    assert (found is None) if not hints else all(hint in found for hint in hints)
+
+
 def test_the_preview_tells_a_failed_check_from_an_unreachable_portal():
     from MaRDMO.templatetags.mardmo_tags import formula
     failed = formula(r'T_\mathrm{init}', FAILED)
