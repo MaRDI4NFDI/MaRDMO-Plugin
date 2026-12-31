@@ -201,21 +201,67 @@ def add_new_entities(project, question_set, datas, prefix):
         info['value_ids'].append(data.id)
 
 
+def _parts(use):
+    '''What belongs to *use* besides its item: qualifier item, hardware, documentation and parameters.'''
+    return (use.qualifier or '', use.hardware or '',
+            frozenset((entry[0], entry[1]) for entry in (use.doi, use.url) if entry),
+            frozenset(use.parameters.split(' || ')) if use.parameters else frozenset())
+
+
+def _rows_of_uses(project, statement, set_prefix):
+    '''``[(item ID, parts)]`` of the uses in the sets of *set_prefix*, with the parts of :func:`_parts`.'''
+    def by_set(key, *fields):
+        found = {}
+        if statement.get(key):
+            for prefix, set_index, *content in get_id(project, statement[key], ['set_prefix', 'set_index', *fields]):
+                if str(prefix) == str(set_prefix) and content[0]:
+                    found.setdefault(set_index, []).append(content)
+        return found
+
+    platform, hardware = by_set('platform', 'external_id'), by_set('hardware', 'external_id')
+    documentation, parameters = by_set('documentation', 'text', 'option_uri'), by_set('parameter', 'text')
+    return [(_first_part(item), (
+        _first_part(platform[set_index][0][0]) if set_index in platform else '',
+        _first_part(hardware[set_index][0][0]) if set_index in hardware else '',
+        frozenset((option, text) for text, option in documentation.get(set_index, ())),
+        frozenset(text for text, in parameters.get(set_index, ()))))
+        for set_index, items in by_set('relatant', 'external_id').items() for item, in items]
+
+
+def _missing_uses(uses, rows):
+    '''The *uses* that have no row among *rows* (:func:`_rows_of_uses`) yet.
+
+    A process step can use an item several times, with other software or
+    hardware each time (#449): a use is there when a row has its item and its
+    parts.  A row the user changed still stands for a use: for the one of its
+    item without a row that it has most in common with.
+    '''
+    missing, changed = [use for number, use in enumerate(uses) if use not in uses[:number]], []
+    for item, parts in rows:
+        same = next((use for use in missing if use.id == item and _parts(use) == parts), None)
+        if same is None:
+            changed.append((item, parts))
+        else:
+            missing.remove(same)
+    for item, parts in changed:
+        left = [use for use in missing if use.id == item]
+        if left:
+            missing.remove(max(left, key=lambda use: sum(a == b for a, b in zip(_parts(use), parts, strict=True))))
+    return missing
+
+
 def add_relations_static(project, data, props, index, statement):
     '''Write static (fixed-type) relations from *data* into the questionnaire.
 
     Iterates over the relatant lists named by ``props['keys']`` and, for each
-    relatant not already present (checked by external ID and text), adds a
-    new collection entry to ``statement['relatant']``.
+    relatant not already present (checked by its ID), adds a new collection
+    entry to ``statement['relatant']``.
 
-    When ``statement`` contains a ``'platform'`` key and a relatant carries a
-    ``qualifier`` attribute, platform values are written first and the relatant
-    is grouped under the corresponding platform set-index with ``inner_idx``
-    as its collection-index.  The grouping key is ``(qualifier, other)`` so
-    that two relatants with the same platform but different ``other`` payloads
-    land in separate sets.  When ``statement`` also contains a ``'parameter'``
-    key and the relatant has a non-empty ``other`` field, each ``' || '``-split
-    segment of ``other`` is written as a separate parameter entry.
+    When ``statement`` contains a ``'platform'`` key and a relatant is a
+    :class:`~MaRDMO.core.entities.Usage`, it gets a set of its own with its
+    qualifier item, hardware, documentation and parameters (each ``' || '``-split
+    segment is an entry).  An item used several times with other parts has
+    several sets; a use is present when its item and parts are (:func:`_missing_uses`).
     Without a qualifier the original behaviour is preserved:
     ``set_index=0``, ``collection_index=index['idx']``.
 
@@ -253,21 +299,23 @@ def add_relations_static(project, data, props, index, statement):
     # Add Relations and Relatants
     for prop in props['keys']:
         inner_idx = 0
-        for value in getattr(data, prop):
+        values = getattr(data, prop)
+        uses = [value for value in values if isinstance(value, Usage)] if statement.get('platform') else []
+        if uses:
+            values = [value for value in values if value not in uses]
+            values += _missing_uses(uses, _rows_of_uses(project, statement, index['set_prefix']))
+        for value in values:
             assumption_index = None
 
-            # Check if Relatant exists
-            matches = relation_exists(
-                value = value,
-                set_prefix_red = index['set_prefix_reduced'],
-                info = info)
-
-            if matches:
-                # Continue if existing
+            # Continue if the Relatant exists
+            if value not in uses and relation_exists(
+                    value = value,
+                    set_prefix_red = index['set_prefix_reduced'],
+                    info = info):
                 continue
 
             # Add Assumption
-            if statement.get('platform') and isinstance(value, Usage):
+            if value in uses:
                 index['idx'] += 1
                 inner_idx = 0
                 assumption_index = index['idx']
