@@ -49,7 +49,8 @@ portal no longer has, while the tab still gives it as loaded, was removed on
 the portal since loading (by someone else, perhaps in another project).  The
 export does not post it again; a hint says so (:func:`removed_since_loading`).
 The export as loaded is built for this only when such a statement is posted
-(:func:`missing_loaded`).
+(:func:`missing_loaded`).  The same holds for an alias
+(:func:`aliases_removed_since_loading`).
 
 The edits are entries ``EDIT<n>`` of the payload, posted after the
 statements and aliases (:class:`~MaRDMO.export.upload.Upload`); the payload's
@@ -66,15 +67,16 @@ import requests
 from django.utils.translation import gettext as _
 
 from ..core.config import get_options, get_properties
+from ..core.constants import BASE_URI
 from ..core.markers import MARKER_PROPERTIES, SECTION_MARKERS
 from ..core.properties import get_mathmoddb
 from ..core.values import provided
-from ..project.baseline import baseline_of, record
+from ..project.baseline import LoadedAnswer, baseline_of, record
 from ..project.pages import PageRef
 from ..project.protection import align_row, portal_pages, remove_reference, remove_row, set_value
 from ..sources.http import check_deadline, check_waits
 from ..sources.wikibase import ENTITIES_PER_REQUEST, get_entities
-from .payload.bodies import statement_url
+from .payload.bodies import clean_text, statement_url
 from .payload.claims import SHARED_VALUES, merge_qualifiers
 from .payload.errors import PortalUnavailable
 from .problems import Problem
@@ -107,10 +109,11 @@ class Plan:
                   description, alias, removed, added; ``old``, ``new``; ``via``:
                   the curated tab, for a change on another item).
         problems: Conflicts and what cannot be curated yet; they stop the export.
-        hints:    Statements of tabs loaded from the portal that were removed there since loading: ignored.
+        hints:    Statements and aliases of tabs loaded from the portal that were removed there since loading: ignored.
         pages:    ``[section, page, qid]`` of the curated pages.
-        ignored:  Keys of the ``RELATION`` entries the export leaves out: loaded from the portal and
-                  removed there since loading (:func:`removed_since_loading`).
+        ignored:  Keys of the ``RELATION`` and ``ALIAS`` entries the export leaves out: loaded from the portal
+                  and removed there since loading (:func:`removed_since_loading`,
+                  :func:`aliases_removed_since_loading`).
         settled:  Keys of the ``RELATION`` entries an edit replaces a portal statement with: not posted.
     '''
     edits: dict = field(default_factory=dict)
@@ -203,12 +206,13 @@ def _from_loaded_tabs(entry, pages):
 
 
 def missing_loaded(payload, pages):
-    '''Whether *payload* posts a statement of tabs loaded from the portal that the portal does not have.
+    '''Whether *payload* posts a statement or alias of tabs loaded from the portal that the portal does not have.
 
     Only then the export as loaded is needed for :func:`removed_since_loading`.
     '''
-    return any(key.startswith('RELATION') and entry.get('exists') == 'false' and _from_loaded_tabs(entry, pages)
-               for key, entry in payload.items())
+    return bool(aliases_removed_since_loading(payload, pages)) or any(
+        key.startswith('RELATION') and entry.get('exists') == 'false' and _from_loaded_tabs(entry, pages)
+        for key, entry in payload.items())
 
 
 def removed_since_loading(payload, loaded_payload, pages):
@@ -228,6 +232,29 @@ def removed_since_loading(payload, loaded_payload, pages):
         statement = statement_of(payload, entry)
         if all(origin in known.get(statement, []) for origin in entry['origin']):
             found.append((key, statement, entry['origin'][0]))
+    return found
+
+
+def aliases_removed_since_loading(payload, pages):
+    '''``[(key, alias, (section, page))]``: the ``ALIAS`` entries of *payload* that were loaded and are gone.
+
+    An alias the portal item does not have (``exists`` ``'false'``), which a
+    tab of the item had when it was loaded (*pages*, ``{(section, page):
+    Baseline}``), was removed or changed on the portal since, by someone
+    else: the export does not post it again.
+    '''
+    loaded = {}
+    for place, baseline in sorted(pages.items()):
+        for answer in baseline.answers:
+            if answer[0] == f'{BASE_URI}domain/{place[0]}/alias':
+                loaded.setdefault((baseline.qid, clean_text(LoadedAnswer(*answer).text)), place)
+    found = []
+    for key, entry in payload.items():
+        if not (key.startswith('ALIAS') and entry.get('exists') == 'false'):
+            continue
+        subject = _resolve(payload, entry['url'].split('/')[-3])
+        found.extend((key, alias, loaded[(subject, alias)]) for alias in entry['payload'].get('aliases', [])
+                     if (subject, alias) in loaded)
     return found
 
 
@@ -351,6 +378,14 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
             '"{statement}" of item {item} was removed from the MaRDI Portal since loading; ignored in the '
             'export.').format(statement=_shown(statement, pid_names, labels),
                               item=f'{item} ({statement.subject})' if item else statement.subject), hint=True))
+    for key, alias, (section, page) in aliases_removed_since_loading(payload, loaded_tabs or pages):
+        result.ignored.append(key)
+        qid = (loaded_tabs or pages)[(section, page)].qid
+        tab, label = tabs.get((section, page), ('', ''))
+        result.hints.append(Problem(names.get(section, section), PageRef(
+            section, page, label or qid, tab or str(page + 1), f'mardi:{qid}'), _(
+            'The alias "{alias}" of item {item} was removed from the MaRDI Portal since loading; ignored in the '
+            'export.').format(alias=alias, item=f'{label} ({qid})' if label else qid), hint=True))
     if not pages:
         return result
 
@@ -524,9 +559,7 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
             if alias in portal_aliases:
                 changes.append({'kind': 'alias', 'old': alias, 'new': ''})
                 _edit(result, url, qid, 'patch', 'aliases',
-                      {'patch': [{'op': 'remove', 'path': f'/en/{portal_aliases.index(alias)}'}], 'comment': SUMMARY},
-                      'alias', alias, '', owner)
-                portal_aliases.remove(alias)
+                      {'comment': SUMMARY}, 'alias', alias, '', owner)
         for alias in sorted(aliases_now.get(qid, set()) - aliases_before.get(qid, set())):
             changes.append({'kind': 'alias', 'old': '', 'new': alias})
 
@@ -753,6 +786,22 @@ def _valued_rows(statement, replacement, given_now, locked, loaded_tabs):
             for origin in given_now.get(statement, []) if tuple(origin['tab']) in locked]
 
 
+def alias_patch(edit, current):
+    '''The body that removes the alias of *edit* from the English aliases *current* of its item, or ``None`` (gone).
+
+    The REST API removes an alias by its place.  The place is that of the
+    list the REST API has right before the request (:meth:`~MaRDMO.export.upload.Upload.post_data`):
+    the action API can give the aliases in another order, and someone else
+    can change them after the preview.  The ``test`` makes the portal refuse
+    the request (409) if another alias is there by then.
+    '''
+    if edit['old'] not in current:
+        return None
+    path = f"/en/{current.index(edit['old'])}"
+    return {**edit['payload'], 'patch': [{'op': 'test', 'path': path, 'value': edit['old']},
+                                         {'op': 'remove', 'path': path}]}
+
+
 def _edit(result, url, qid, method, path, body, kind, old, new, owner, rows=None, settles=None, reference=None):
     '''An ``EDIT<n>`` entry of *result*: a change on the item *qid* for the curated tab *owner*.
 
@@ -871,5 +920,5 @@ def finish(project, payload):
             record(project.pk, section, page, qid)
 
 
-__all__ = ['CURATED', 'EDIT', 'Plan', 'Statement', 'aliases', 'finish', 'missing_loaded', 'origins', 'plan',
-           'removed_since_loading', 'statement_of', 'statements']
+__all__ = ['CURATED', 'EDIT', 'Plan', 'Statement', 'alias_patch', 'aliases', 'aliases_removed_since_loading', 'finish',
+           'missing_loaded', 'origins', 'plan', 'removed_since_loading', 'statement_of', 'statements']

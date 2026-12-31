@@ -264,6 +264,15 @@ class Upload:
         response = None
         for attempt in range(1, 6):
             try:
+                if key.startswith(EDIT) and item['kind'] == 'alias':
+                    # Removed by its place in the list: the place it has now
+                    response = session.request('get', f'{url}/en', headers=headers, timeout=120)
+                    if response.status_code != 404:     # the item has no English alias
+                        response.raise_for_status()
+                    payload = curation.alias_patch(item, response.json() if response.status_code != 404 else [])
+                    if payload is None:
+                        item['done'] = True     # removed on the portal in the meantime
+                        return jsons
                 response = session.request(method, url, json=payload, headers=headers, timeout=120)
                 if key.startswith(EDIT) and method == 'delete' and response.status_code == 404:
                     # Removed on the portal in the meantime: what the edit wanted
@@ -298,6 +307,9 @@ class Upload:
                     continue
                 if isinstance(status, int) and status >= 500:
                     time.sleep(1.5 ** attempt + random.uniform(0, 0.5))
+                    continue
+                if status == 409 and key.startswith(EDIT) and item['kind'] == 'alias':
+                    # Another alias is at this place by now: look again
                     continue
                 if status == 422:
                     return handle_policy_violation(resp, key, jsons)

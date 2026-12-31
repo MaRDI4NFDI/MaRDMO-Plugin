@@ -662,43 +662,47 @@ msgstr "Ungültige {identifier} der Publikation: {problem}"
 msgid "Not a publication: {source} has it as \"{kind}\". Document software and data sets on their own pages, or remove this publication"
 msgstr "Keine Publikation: {source} führt sie als „{kind}“. Dokumentieren Sie Software und Datensätze auf eigenen Seiten, oder entfernen Sie diese Publikation"
 
-#: MaRDMO/export/curation.py:257
+#: MaRDMO/export/curation.py:284
 msgid "Could not read the curated items on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Die kuratierten Items konnten im MaRDI Portal nicht gelesen werden (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/curation.py:351
+#: MaRDMO/export/curation.py:378
 msgid "\"{statement}\" of item {item} was removed from the MaRDI Portal since loading; ignored in the export."
 msgstr "„{statement}“ des Items {item} wurde seit dem Laden im MaRDI Portal entfernt; wird beim Export ignoriert."
 
-#: MaRDMO/export/curation.py:419
+#: MaRDMO/export/curation.py:387
+msgid "The alias \"{alias}\" of item {item} was removed from the MaRDI Portal since loading; ignored in the export."
+msgstr "Der Alias „{alias}“ des Items {item} wurde seit dem Laden im MaRDI Portal entfernt; wird beim Export ignoriert."
+
+#: MaRDMO/export/curation.py:454
 msgid "The label of the item was changed on the MaRDI Portal since it was loaded (\"{portal}\"); MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "Das Label des Items wurde im MaRDI Portal geändert, seit es geladen wurde („{portal}“); MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:421
+#: MaRDMO/export/curation.py:456
 msgid "The description of the item was changed on the MaRDI Portal since it was loaded (\"{portal}\"); MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "Die Beschreibung des Items wurde im MaRDI Portal geändert, seit es geladen wurde („{portal}“); MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:426
+#: MaRDMO/export/curation.py:461
 msgid "A portal item needs a label"
 msgstr "Ein Item des Portals braucht ein Label"
 
-#: MaRDMO/export/curation.py:441
+#: MaRDMO/export/curation.py:476
 msgid "\"{statement}\" has other qualifiers (assumptions) on the tab \"{tab}\" ({section}): make them the same on both tabs"
 msgstr "„{statement}“ hat im Tab „{tab}“ ({section}) andere Qualifikatoren (Annahmen): Gleichen Sie sie in beiden Tabs an"
 
-#: MaRDMO/export/curation.py:454
+#: MaRDMO/export/curation.py:489
 msgid "\"{statement}\" is still given on the tab \"{tab}\" ({section}): remove it there as well, or restore it here"
 msgstr "„{statement}“ steht noch im Tab „{tab}“ ({section}): Entfernen Sie es auch dort, oder stellen Sie es hier wieder her"
 
-#: MaRDMO/export/curation.py:471 MaRDMO/export/curation.py:504 MaRDMO/export/curation.py:692
+#: MaRDMO/export/curation.py:506 MaRDMO/export/curation.py:539 MaRDMO/export/curation.py:725
 msgid "\"{statement}\" has qualifiers or references on the MaRDI Portal that MaRDMO does not show: remove it on the portal, or restore your answer"
 msgstr "„{statement}“ hat im MaRDI Portal Qualifikatoren oder Referenzen, die MaRDMO nicht anzeigt: Entfernen Sie die Aussage im Portal oder stellen Sie Ihre Antwort wieder her"
 
-#: MaRDMO/export/curation.py:474 MaRDMO/export/curation.py:509
+#: MaRDMO/export/curation.py:509 MaRDMO/export/curation.py:544
 msgid "\"{statement}\" was changed on the MaRDI Portal since the item was loaded; MaRDMO overwrites nothing: restore your answer, or select the item again"
 msgstr "„{statement}“ wurde im MaRDI Portal geändert, seit das Item geladen wurde; MaRDMO überschreibt nichts: Stellen Sie Ihre Antwort wieder her oder wählen Sie das Item erneut aus"
 
-#: MaRDMO/export/curation.py:553 MaRDMO/templates/MaRDMO/import_summary.html:23
+#: MaRDMO/export/curation.py:586 MaRDMO/templates/MaRDMO/import_summary.html:23
 msgid "MaRDI Portal"
 msgstr "MaRDI Portal"
 
@@ -991,27 +995,27 @@ msgstr "Unerwarteter Fehler: {error}"
 msgid "Error while posting to the MaRDI Portal: {error}"
 msgstr "Fehler beim Senden an das MaRDI Portal: {error}"
 
-#: MaRDMO/export/upload.py:307
+#: MaRDMO/export/upload.py:319
 #, python-format
 msgid "POST request failed (HTTP %(status)s): %(detail)s"
 msgstr "POST-Anfrage fehlgeschlagen (HTTP %(status)s): %(detail)s"
 
-#: MaRDMO/export/upload.py:316
+#: MaRDMO/export/upload.py:328
 #, python-format
 msgid "The MaRDI Portal refused the request %(attempts)s times (HTTP 403: %(detail)s). This is usually temporary; please try again later. If it keeps happening, check that your account may edit the MaRDI Portal."
 msgstr "Das MaRDI Portal hat die Anfrage %(attempts)s-mal abgelehnt (HTTP 403: %(detail)s). Das ist meist vorübergehend; bitte versuchen Sie es später erneut. Wenn es weiter passiert, prüfen Sie, ob Ihr Konto das MaRDI Portal bearbeiten darf."
 
-#: MaRDMO/export/upload.py:325
+#: MaRDMO/export/upload.py:337
 #, python-format
 msgid "The MaRDI Portal did not accept the request after %(attempts)s attempts (HTTP %(status)s). This is usually temporary; please try again later."
 msgstr "Das MaRDI Portal hat die Anfrage nach %(attempts)s Versuchen nicht angenommen (HTTP %(status)s). Das ist meist vorübergehend; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/upload.py:333
+#: MaRDMO/export/upload.py:345
 #, python-format
 msgid "POST request failed after %(attempts)s retries: %(detail)s"
 msgstr "POST-Anfrage nach %(attempts)s Wiederholungen fehlgeschlagen: %(detail)s"
 
-#: MaRDMO/export/upload.py:340
+#: MaRDMO/export/upload.py:352
 msgid "The MaRDI Portal could not be reached (no response after several attempts). Please try again later."
 msgstr "Das MaRDI Portal war nicht erreichbar (keine Antwort nach mehreren Versuchen). Bitte versuchen Sie es später erneut."
 
