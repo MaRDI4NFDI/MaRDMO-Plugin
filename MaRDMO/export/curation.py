@@ -394,7 +394,7 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
     markers = _markers(properties)
     keys_now = _keys(payload)
     loaded_tabs = loaded_tabs or pages
-    before = statements(loaded_payload)
+    before, now = statements(loaded_payload), statements(payload)
     given_before, given_now = origins(loaded_payload), origins(payload)
     aliases_before, aliases_now = aliases(loaded_payload), aliases(payload)
     owned = {place: (_owned(given_before, place), _owned(given_now, place)) for place in pages}
@@ -505,7 +505,7 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
             elif any(match == 'more' for _claim, match in candidates):
                 problem(_('"{statement}" has qualifiers or references on the MaRDI Portal that MaRDMO does not show: '
                           'remove it on the portal, or restore your answer').format(statement=shown))
-            elif _changed_elsewhere(statement, claims, before.get(subject, set())):
+            elif _changed_elsewhere(statement, claims, before.get(subject, ()), now.get(subject, ())):
                 problem(_('"{statement}" was changed on the MaRDI Portal since the item was loaded; MaRDMO '
                           'overwrites nothing: restore your answer, or select the item again').format(
                               statement=shown))
@@ -540,7 +540,7 @@ def plan(project, pages, loaded_payload, payload, loaded, answers, url, api_url,
                           'remove it on the portal, or restore your answer').format(statement=shown))
             elif there:
                 continue        # changed on the portal alike
-            elif _changed_elsewhere(statement, claims, before.get(subject, set())):
+            elif _changed_elsewhere(statement, claims, before.get(subject, ()), now.get(subject, ())):
                 problem(_('"{statement}" was changed on the MaRDI Portal since the item was loaded; MaRDMO '
                           'overwrites nothing: restore your answer, or select the item again').format(
                               statement=shown))
@@ -825,12 +825,16 @@ def _page_text(answers, section, page, key):
     return provided(value.strip()) if isinstance(value, str) else ''
 
 
-def _changed_elsewhere(statement, claims, loaded):
-    '''Whether the portal has a statement of the property that the export as loaded did not have: changed since.'''
-    for claim in claims.get(statement.property, []):
-        if not any(_matches(claim, known) for known in loaded if known.property == statement.property):
-            return True
-    return False
+def _changed_elsewhere(statement, claims, loaded, now=()):
+    '''Whether the portal has a statement of the property that the export as loaded did not have: changed since.
+
+    Not one the user gives *now* exactly so: someone else made the same change
+    (perhaps in another project), and nothing is left to do.
+    '''
+    prop = statement.property
+    return any(not any(_matches(claim, known) for known in loaded if known.property == prop)
+               and not any(_matches(claim, given) == 'exact' for given in now if given.property == prop)
+               for claim in claims.get(prop, []))
 
 
 def _item_labels(*payloads):

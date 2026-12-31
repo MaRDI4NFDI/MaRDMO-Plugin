@@ -112,6 +112,13 @@ def test_the_plan_ignores_it_and_says_so(items):
     assert '"gone"' in hint.message and '(Q10)' in hint.message
 
 
+@pytest.mark.parametrize('on_portal, conflicts', [('Q3', 0), ('Q4', 1)])
+def test_the_same_change_of_someone_else_is_no_conflict(portal, on_portal, conflicts):
+    portal['claims'] = {'P1': [claim('Q10$a', 'P1', on_portal)]}
+    found = plan({'RELATION1': relation('Q10', 'P1', 'Q2')}, {'RELATION1': relation('Q10', 'P1', 'Q3')})
+    assert len(found.problems) == conflicts and found.edits == {}
+
+
 def test_a_statement_with_a_meaning_qualifier_is_removed_only_with_it(portal):
     portal['claims'] = {'P1': [claim('Q10$a', 'P1', 'Q2', [('P5', 'Q7')]), claim('Q10$b', 'P1', 'Q2', [('P5', 'Q8')])]}
     found = plan({'RELATION1': relation('Q10', 'P1', 'Q2', qualifiers=[('P5', 'Q8')])}, {})
