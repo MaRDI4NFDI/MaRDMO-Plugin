@@ -102,3 +102,7 @@ The following steps happen each time the user types in an autocomplete field:
 5. **Duplicates** — a Wikidata result with the same label (ignoring case) and the same description as a MaRDI Portal result is left out: it is the same item, and the export would ask the user to select the MaRDI Portal one.  Results without a description are never merged, since a label alone does not make two items the same.
 
 6. **Merge and return** — for Tier 2 and 3 providers, the matching items the user has already entered in the project are put before the external results, and the list is returned to the autocomplete widget.  These project items are read from the database on every request (two queries, regardless of how many entity types the provider covers), so an item saved a moment ago is offered right away.
+
+## In Other Templates
+
+`MaRDMO.providers.ComponentProvider` (beta) is the same search for templates that are not MaRDMO's: the entry of its key in the setting `MARDMO_COMPONENTS` says which item types it searches on the MaRDI Portal and where the picked item's ID, label, description, type and link are written (`MaRDMO.components.embed`).  How to set it up: [Configuration](../configuration.md#search-in-your-own-template).
