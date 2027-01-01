@@ -23,7 +23,8 @@ admin would import it; other tests compare the plugin with it.  Without
 | `tests/db` | with a database and the questionnaire: providers, handlers, hydration, preview, export |
 | `tests/browser` | pages in a real browser (opt-in locally, see [Browser tests](#browser-tests-pages-in-a-real-browser)) |
 | `tests/live` | the recordings against the real portal (opt-in, see [Live check](#live-check-does-the-portal-still-answer-as-recorded)) |
-| `tests/support` | helpers, no tests: reading pages (`html.py`), recordings, the providers' calls |
+| `tests/support` | helpers, no tests: reading pages (`html.py`), recordings, the providers' calls, the tables of the shared code |
+| `tests/samples` | no tests: an example module for material samples, see [The neutral base](#the-neutral-base-tables-words-and-a-module-of-its-own) |
 
 Every test starts in English with an empty cache (`tests/conftest.py`), so
 a test does not depend on the language or the answers of the tests before.
@@ -145,6 +146,25 @@ Move the code to the layer it belongs to — what the lower layer needs goes
 down, not the import up — instead of naming the import as another exception.
 A new folder or module at the top level of `MaRDMO/` must be put into a layer
 of the contract (it is exhaustive); a new catalog goes into the catalog layer.
+
+## The neutral base: tables, words and a module of its own
+
+The shared code (everything but the catalogs' packages `model`, `algorithm`,
+`workflow` and `search`) is to know no single catalog, so that others can
+write a module of their own.  Three tests keep the way there safe:
+
+| Test | What it says |
+|---|---|
+| `tests/unit/test_tables.py` | The tables of the shared code (searches, item types, markers, tab names, relations, …) are those of `tests/data/tables.json`.  Moving a table to a catalog changes only where `tests/support/tables.py` reads it, never the file. |
+| `tests/static/test_neutral_base.py` | How often each shared file names sections or item classes of a single catalog (`KNOWN`).  A number may only get smaller. |
+| `tests/db/test_own_module.py` | A module for material samples (`tests/samples`), written as somebody else would: search, fill-in, curating, checks, preview, export, JSON documents.  What does not work yet is marked with the step that will make it work; the mark is strict and has to go then. |
+
+A change that is meant to change a table, such as a new dropdown, writes the
+file again; its difference belongs to the pull request:
+
+```bash
+TABLES=1 pytest tests/unit/test_tables.py
+```
 
 ## Golden files: when the export changes
 
