@@ -1,0 +1,11 @@
+{
+  "Sample": {
+    "uri": "domain/sample",
+    "ID": {"key1": "sample", "key2": "ID", "uri": "domain/sample/id", "set_index": true, "external_id": true},
+    "Name": {"key1": "sample", "key2": "Name", "uri": "domain/sample/name", "set_prefix": true},
+    "Description": {"key1": "sample", "key2": "Description", "uri": "domain/sample/description", "set_prefix": true},
+    "Mass": {"key1": "sample", "key2": "Mass", "uri": "domain/sample/mass", "set_prefix": true},
+    "taken-from": {"key1": "sample", "key2": "takenfrom", "uri": "domain/sample/taken-from", "set_prefix": true,
+                   "collection_index": true, "external_id": true}
+  }
+}
