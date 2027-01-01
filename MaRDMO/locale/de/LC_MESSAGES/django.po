@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: MaRDMO/algorithm/checks.py:35 MaRDMO/algorithm/checks.py:42 MaRDMO/algorithm/checks.py:49 MaRDMO/algorithm/checks.py:170 MaRDMO/core/constants.py:49 MaRDMO/export/success.py:28 MaRDMO/search/worker.py:146 MaRDMO/workflow/checks.py:202 MaRDMO/workflow/checks.py:207 MaRDMO/workflow/checks.py:215 MaRDMO/workflow/checks.py:397 MaRDMO/workflow/constants.py:23 MaRDMO/templates/MaRDMO/preview_workflow.html:93
+#: MaRDMO/algorithm/checks.py:35 MaRDMO/algorithm/checks.py:42 MaRDMO/algorithm/checks.py:49 MaRDMO/algorithm/checks.py:170 MaRDMO/core/constants.py:59 MaRDMO/export/success.py:28 MaRDMO/search/worker.py:146 MaRDMO/workflow/checks.py:202 MaRDMO/workflow/checks.py:207 MaRDMO/workflow/checks.py:215 MaRDMO/workflow/checks.py:397 MaRDMO/workflow/constants.py:23 MaRDMO/templates/MaRDMO/preview_workflow.html:93
 msgid "Algorithm"
 msgstr "Algorithmus"
 
@@ -16,11 +16,11 @@ msgstr "Algorithmus"
 msgid "Algorithmic Task"
 msgstr "Algorithmische Aufgabe"
 
-#: MaRDMO/algorithm/checks.py:43 MaRDMO/algorithm/checks.py:94 MaRDMO/algorithm/checks.py:101 MaRDMO/algorithm/checks.py:102 MaRDMO/algorithm/checks.py:107 MaRDMO/algorithm/checks.py:112 MaRDMO/core/constants.py:50 MaRDMO/exchange/preview.py:92 MaRDMO/export/success.py:28 MaRDMO/workflow/checks.py:216 MaRDMO/workflow/checks.py:234 MaRDMO/workflow/checks.py:242 MaRDMO/workflow/checks.py:243 MaRDMO/workflow/checks.py:246 MaRDMO/workflow/constants.py:24 MaRDMO/templates/MaRDMO/preview_algorithm.html:19 MaRDMO/templates/MaRDMO/preview_algorithm.html:54 MaRDMO/templates/MaRDMO/preview_algorithm.html:72 MaRDMO/templates/MaRDMO/preview_workflow.html:109 MaRDMO/templates/MaRDMO/preview_workflow.html:117 MaRDMO/templates/MaRDMO/preview_workflow.html:135
+#: MaRDMO/algorithm/checks.py:43 MaRDMO/algorithm/checks.py:94 MaRDMO/algorithm/checks.py:101 MaRDMO/algorithm/checks.py:102 MaRDMO/algorithm/checks.py:107 MaRDMO/algorithm/checks.py:112 MaRDMO/core/constants.py:60 MaRDMO/exchange/preview.py:92 MaRDMO/export/success.py:28 MaRDMO/workflow/checks.py:216 MaRDMO/workflow/checks.py:234 MaRDMO/workflow/checks.py:242 MaRDMO/workflow/checks.py:243 MaRDMO/workflow/checks.py:246 MaRDMO/workflow/constants.py:24 MaRDMO/templates/MaRDMO/preview_algorithm.html:19 MaRDMO/templates/MaRDMO/preview_algorithm.html:54 MaRDMO/templates/MaRDMO/preview_algorithm.html:72 MaRDMO/templates/MaRDMO/preview_workflow.html:109 MaRDMO/templates/MaRDMO/preview_workflow.html:117 MaRDMO/templates/MaRDMO/preview_workflow.html:135
 msgid "Software"
 msgstr "Software"
 
-#: MaRDMO/algorithm/checks.py:68 MaRDMO/algorithm/checks.py:95 MaRDMO/algorithm/checks.py:129 MaRDMO/core/constants.py:51 MaRDMO/export/success.py:28
+#: MaRDMO/algorithm/checks.py:68 MaRDMO/algorithm/checks.py:95 MaRDMO/algorithm/checks.py:129 MaRDMO/core/constants.py:61 MaRDMO/export/success.py:28
 msgid "Benchmark"
 msgstr "Benchmark"
 
@@ -32,7 +32,7 @@ msgstr "Programmiersprache"
 msgid "Missing Reference"
 msgstr "Referenz fehlt"
 
-#: MaRDMO/algorithm/checks.py:169 MaRDMO/algorithm/checks.py:177 MaRDMO/algorithm/checks.py:182 MaRDMO/core/constants.py:52 MaRDMO/export/checks.py:730 MaRDMO/export/checks.py:742 MaRDMO/export/checks.py:752 MaRDMO/export/checks.py:765 MaRDMO/export/success.py:31 MaRDMO/model/checks.py:478 MaRDMO/workflow/checks.py:396 MaRDMO/workflow/checks.py:404 MaRDMO/workflow/checks.py:412 MaRDMO/workflow/checks.py:417 MaRDMO/workflow/constants.py:27
+#: MaRDMO/algorithm/checks.py:169 MaRDMO/algorithm/checks.py:177 MaRDMO/algorithm/checks.py:182 MaRDMO/core/constants.py:62 MaRDMO/export/checks.py:730 MaRDMO/export/checks.py:742 MaRDMO/export/checks.py:752 MaRDMO/export/checks.py:765 MaRDMO/export/success.py:31 MaRDMO/model/checks.py:478 MaRDMO/workflow/checks.py:396 MaRDMO/workflow/checks.py:404 MaRDMO/workflow/checks.py:412 MaRDMO/workflow/checks.py:417 MaRDMO/workflow/constants.py:27
 msgid "Publication"
 msgstr "Publikation"
 
@@ -262,23 +262,23 @@ msgstr "Geben Sie die Größe als Zahl ein (z. B. 12 oder 1.5)."
 msgid "Archival year must be a 4-digit year (e.g. 2030)."
 msgstr "Das Archivierungsjahr muss eine vierstellige Jahreszahl sein (z. B. 2030)."
 
-#: MaRDMO/core/constants.py:44 MaRDMO/export/success.py:27 MaRDMO/model/checks.py:175 MaRDMO/model/checks.py:182 MaRDMO/model/checks.py:189 MaRDMO/model/checks.py:195 MaRDMO/model/checks.py:199 MaRDMO/search/worker.py:138
+#: MaRDMO/core/constants.py:54 MaRDMO/export/success.py:27 MaRDMO/model/checks.py:175 MaRDMO/model/checks.py:182 MaRDMO/model/checks.py:189 MaRDMO/model/checks.py:195 MaRDMO/model/checks.py:199 MaRDMO/search/worker.py:138
 msgid "Mathematical Model"
 msgstr "Mathematisches Modell"
 
-#: MaRDMO/core/constants.py:45 MaRDMO/export/success.py:27 MaRDMO/model/checks.py:183 MaRDMO/model/checks.py:220 MaRDMO/model/checks.py:226 MaRDMO/model/checks.py:230 MaRDMO/model/checks.py:240
+#: MaRDMO/core/constants.py:55 MaRDMO/export/success.py:27 MaRDMO/model/checks.py:183 MaRDMO/model/checks.py:220 MaRDMO/model/checks.py:226 MaRDMO/model/checks.py:230 MaRDMO/model/checks.py:240
 msgid "Computational Task"
 msgstr "Berechnungsaufgabe"
 
-#: MaRDMO/core/constants.py:46 MaRDMO/export/success.py:27 MaRDMO/model/checks.py:196 MaRDMO/model/checks.py:227 MaRDMO/model/checks.py:264 MaRDMO/model/checks.py:266 MaRDMO/model/checks.py:271 MaRDMO/model/checks.py:275 MaRDMO/model/checks.py:276 MaRDMO/model/checks.py:279 MaRDMO/model/checks.py:282 MaRDMO/model/checks.py:284 MaRDMO/model/checks.py:285 MaRDMO/model/checks.py:286
+#: MaRDMO/core/constants.py:56 MaRDMO/export/success.py:27 MaRDMO/model/checks.py:196 MaRDMO/model/checks.py:227 MaRDMO/model/checks.py:264 MaRDMO/model/checks.py:266 MaRDMO/model/checks.py:271 MaRDMO/model/checks.py:275 MaRDMO/model/checks.py:276 MaRDMO/model/checks.py:279 MaRDMO/model/checks.py:282 MaRDMO/model/checks.py:284 MaRDMO/model/checks.py:285 MaRDMO/model/checks.py:286
 msgid "Formula"
 msgstr "Formel"
 
-#: MaRDMO/core/constants.py:47 MaRDMO/model/checks.py:305 MaRDMO/model/checks.py:310 MaRDMO/model/checks.py:312 MaRDMO/model/checks.py:316 MaRDMO/model/checks.py:318 MaRDMO/model/checks.py:322 MaRDMO/model/checks.py:329 MaRDMO/model/checks.py:334 MaRDMO/model/checks.py:337 MaRDMO/model/checks.py:341 MaRDMO/model/checks.py:344 MaRDMO/model/checks.py:347 MaRDMO/model/checks.py:349 MaRDMO/model/checks.py:350 MaRDMO/model/checks.py:359
+#: MaRDMO/core/constants.py:57 MaRDMO/model/checks.py:305 MaRDMO/model/checks.py:310 MaRDMO/model/checks.py:312 MaRDMO/model/checks.py:316 MaRDMO/model/checks.py:318 MaRDMO/model/checks.py:322 MaRDMO/model/checks.py:329 MaRDMO/model/checks.py:334 MaRDMO/model/checks.py:337 MaRDMO/model/checks.py:341 MaRDMO/model/checks.py:344 MaRDMO/model/checks.py:347 MaRDMO/model/checks.py:349 MaRDMO/model/checks.py:350 MaRDMO/model/checks.py:359
 msgid "Quantity [Kind]"
 msgstr "Quantität [-sart]"
 
-#: MaRDMO/core/constants.py:48 MaRDMO/export/success.py:30 MaRDMO/model/checks.py:407 MaRDMO/model/checks.py:429 MaRDMO/workflow/checks.py:115
+#: MaRDMO/core/constants.py:58 MaRDMO/export/success.py:30 MaRDMO/model/checks.py:407 MaRDMO/model/checks.py:429 MaRDMO/workflow/checks.py:115
 msgid "Academic Discipline"
 msgstr "Akademische Disziplin"
 
@@ -302,7 +302,7 @@ msgstr "Die Dokumentation des Projekts als MaRDMO-Dokument exportieren, das in e
 msgid "Only a project of a MaRDMO documentation catalog (model, model basics, algorithm or workflow) can be exported as a MaRDMO document."
 msgstr "Nur ein Projekt eines MaRDMO-Dokumentationskatalogs (Modell, Modell Basis, Algorithmus oder Workflow) kann als MaRDMO-Dokument exportiert werden."
 
-#: MaRDMO/documents.py:105 MaRDMO/main.py:254 MaRDMO/main.py:429
+#: MaRDMO/documents.py:105 MaRDMO/main.py:257 MaRDMO/main.py:432
 msgid "Catalog Error"
 msgstr "Katalogfehler"
 
@@ -746,27 +746,27 @@ msgstr "Ein neues Item hat keinen Namen ({details}): jedes neue Item braucht ein
 msgid "The new item \"{name}\" has no description: every new item needs a name and a description"
 msgstr "Das neue Item „{name}“ hat keine Beschreibung: jedes neue Item braucht einen Namen und eine Beschreibung"
 
-#: MaRDMO/export/payload/claims.py:144
+#: MaRDMO/export/payload/claims.py:147
 msgid "Could not check which statements already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Aussagen es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:146
+#: MaRDMO/export/payload/claims.py:149
 msgid "Could not check which formulas already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Formeln es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:167
+#: MaRDMO/export/payload/claims.py:170
 msgid "Could not check which aliases already exist on the MaRDI Portal (API not reachable). Nothing was exported; please try again later."
 msgstr "Es konnte nicht geprüft werden, welche Aliasse es auf dem MaRDI Portal schon gibt (API nicht erreichbar). Es wurde nichts exportiert; bitte versuchen Sie es später erneut."
 
-#: MaRDMO/export/payload/claims.py:544
+#: MaRDMO/export/payload/claims.py:547
 msgid "\"{label}\" ({qid}): on the MaRDI Portal the symbol {symbol} already stands for {other}. MaRDMO cannot change this: use that quantity for the symbol, curate the item, or correct it on the MaRDI Portal."
 msgstr "\"{label}\" ({qid}): Auf dem MaRDI Portal steht das Symbol {symbol} schon für {other}. MaRDMO kann das nicht ändern: Verwenden Sie diese Quantität für das Symbol, kuratieren Sie das Item oder korrigieren Sie es auf dem MaRDI Portal."
 
-#: MaRDMO/export/payload/claims.py:603
+#: MaRDMO/export/payload/claims.py:606
 msgid "\"{label}\": the documentation gives different numbers of processor cores ({numbers}). A CPU has one number of cores: enter the same everywhere."
 msgstr "\"{label}\": Die Dokumentation nennt verschiedene Anzahlen von Prozessorkernen ({numbers}). Eine CPU hat eine Anzahl von Kernen: Geben Sie überall dieselbe an."
 
-#: MaRDMO/export/payload/claims.py:616
+#: MaRDMO/export/payload/claims.py:619
 msgid "\"{label}\" ({qid}) has {portal} processor cores on the MaRDI Portal, the documentation says {number}. A CPU has one number of cores: use the number of the portal, or correct it on the MaRDI Portal."
 msgstr "\"{label}\" ({qid}) hat auf dem MaRDI Portal {portal} Prozessorkerne, die Dokumentation nennt {number}. Eine CPU hat eine Anzahl von Kernen: Verwenden Sie die Anzahl des Portals oder korrigieren Sie sie auf dem MaRDI Portal."
 
@@ -822,11 +822,11 @@ msgstr "Export"
 msgid "Could not check which items are on the MaRDI Portal already."
 msgstr "Es konnte nicht geprüft werden, welche Items es auf dem MaRDI Portal schon gibt."
 
-#: MaRDMO/export/pipeline.py:191
+#: MaRDMO/export/pipeline.py:193
 msgid "The MaRDI Portal did not answer."
 msgstr "Das MaRDI Portal hat nicht geantwortet."
 
-#: MaRDMO/export/pipeline.py:203
+#: MaRDMO/export/pipeline.py:205
 msgid "The new items could not be put in an order of creation ({items}); nothing was exported, please report this to the MaRDMO developers"
 msgstr "Die neuen Items konnten nicht in eine Reihenfolge zum Anlegen gebracht werden ({items}); es wurde nichts exportiert, bitte melden Sie das den MaRDMO-Entwicklern"
 
@@ -1023,151 +1023,151 @@ msgstr "POST-Anfrage nach %(attempts)s Wiederholungen fehlgeschlagen: %(detail)s
 msgid "The MaRDI Portal could not be reached (no response after several attempts). Please try again later."
 msgstr "Das MaRDI Portal war nicht erreichbar (keine Antwort nach mehreren Versuchen). Bitte versuchen Sie es später erneut."
 
-#: MaRDMO/main.py:210
+#: MaRDMO/main.py:213
 msgid "Something changed since the preview. Open the preview again, fix the points it lists, then export."
 msgstr "Seit der Vorschau hat sich etwas geändert. Öffnen Sie die Vorschau erneut, beheben Sie die aufgeführten Punkte und exportieren Sie dann."
 
-#: MaRDMO/main.py:212
+#: MaRDMO/main.py:215
 msgid "Answers imported from a source wait for your check. Check them in the questionnaire and confirm each tab (\"I checked this tab\"), then export. Nothing was exported."
 msgstr "Aus einer Quelle importierte Antworten warten auf Ihre Prüfung. Prüfen Sie sie im Fragebogen und bestätigen Sie jeden Tab („Ich habe diesen Tab geprüft“), dann exportieren Sie. Es wurde nichts exportiert."
 
-#: MaRDMO/main.py:214
+#: MaRDMO/main.py:217
 msgid "Formulas have symbols that no symbol table connects to a quantity. Add them to a table in the questionnaire or confirm them in the preview, then export. Nothing was exported."
 msgstr "Formeln haben Symbole, die keine Symboltabelle mit einer Quantität verbindet. Tragen Sie sie im Fragebogen in eine Tabelle ein oder bestätigen Sie sie in der Vorschau, dann exportieren Sie. Es wurde nichts exportiert."
 
-#: MaRDMO/main.py:216
+#: MaRDMO/main.py:219
 msgid "The export changes items of the MaRDI Portal you curate. Confirm the changes in the preview (\"I want to change these items on the MaRDI Portal\"), then export. Nothing was exported."
 msgstr "Der Export ändert Items des MaRDI Portals, die Sie kuratieren. Bestätigen Sie die Änderungen in der Vorschau („Ich möchte diese Items im MaRDI Portal ändern“) und exportieren Sie dann. Es wurde nichts exportiert."
 
-#: MaRDMO/main.py:218
+#: MaRDMO/main.py:221
 msgid "The MaRDI Portal is not reachable at the moment, so the documentation could not be checked completely. Nothing was exported; please try again shortly."
 msgstr "Das MaRDI Portal ist im Moment nicht erreichbar, daher konnte die Dokumentation nicht vollständig geprüft werden. Es wurde nichts exportiert; bitte versuchen Sie es in Kürze erneut."
 
-#: MaRDMO/main.py:237 MaRDMO/main.py:268
+#: MaRDMO/main.py:240 MaRDMO/main.py:271
 msgid "Export to MaRDI Portal"
 msgstr "Zum MaRDI Portal exportieren"
 
-#: MaRDMO/main.py:238
+#: MaRDMO/main.py:241
 msgid "Export the documentation of the project to the MaRDI Portal, after a preview."
 msgstr "Die Dokumentation des Projekts nach einer Vorschau in das MaRDI Portal exportieren."
 
-#: MaRDMO/main.py:254
+#: MaRDMO/main.py:257
 msgid "The catalog is not supported by the MaRDMO Plugin."
 msgstr "Der Katalog wird vom MaRDMO-Plugin nicht unterstützt."
 
-#: MaRDMO/main.py:279 MaRDMO/main.py:440
+#: MaRDMO/main.py:282 MaRDMO/main.py:443
 msgid "Unknown catalog"
 msgstr "Unbekannter Katalog"
 
-#: MaRDMO/main.py:279 MaRDMO/main.py:440
+#: MaRDMO/main.py:282 MaRDMO/main.py:443
 msgid "Cannot handle this catalog type."
 msgstr "Dieser Katalogtyp kann nicht verarbeitet werden."
 
-#: MaRDMO/main.py:287
+#: MaRDMO/main.py:290
 msgid "Missing Credentials"
 msgstr "Zugangsdaten fehlen"
 
-#: MaRDMO/main.py:287
+#: MaRDMO/main.py:290
 msgid "Credentials for MaRDI Portal are missing!"
 msgstr "Die Zugangsdaten für das MaRDI Portal fehlen!"
 
-#: MaRDMO/main.py:299 MaRDMO/main.py:323
+#: MaRDMO/main.py:302 MaRDMO/main.py:326
 msgid "Permission denied"
 msgstr "Zugriff verweigert"
 
-#: MaRDMO/main.py:299 MaRDMO/main.py:323
+#: MaRDMO/main.py:302 MaRDMO/main.py:326
 msgid "You may not change the answers of this project."
 msgstr "Sie dürfen die Antworten dieses Projekts nicht ändern."
 
-#: MaRDMO/main.py:304
+#: MaRDMO/main.py:307
 msgid "The item is not, or no longer, a duplicate of this portal item."
 msgstr "Das Item ist kein Duplikat dieses Portal-Items (mehr)."
 
-#: MaRDMO/main.py:306 MaRDMO/templates/MaRDMO/partials/_before_export.html:97
+#: MaRDMO/main.py:309 MaRDMO/templates/MaRDMO/partials/_before_export.html:97
 msgid "This item cannot become the portal item."
 msgstr "Dieses Item kann nicht zum Portal-Item werden."
 
-#: MaRDMO/main.py:308
+#: MaRDMO/main.py:311
 msgid "The label of the portal item could not be looked up; please try again."
 msgstr "Das Label des Portal-Items konnte nicht abgefragt werden; bitte versuchen Sie es erneut."
 
-#: MaRDMO/main.py:312
+#: MaRDMO/main.py:315
 msgid "The portal item cannot be used"
 msgstr "Das Portal-Item kann nicht verwendet werden"
 
-#: MaRDMO/main.py:330 MaRDMO/main.py:341
+#: MaRDMO/main.py:333 MaRDMO/main.py:344
 msgid "Nothing changed"
 msgstr "Nichts geändert"
 
-#: MaRDMO/main.py:330
+#: MaRDMO/main.py:333
 msgid "This formula is no longer in the documentation, or its tab has another item now."
 msgstr "Diese Formel ist nicht mehr in der Dokumentation, oder ihr Tab hat inzwischen ein anderes Item."
 
-#: MaRDMO/main.py:341
+#: MaRDMO/main.py:344
 msgid "The confirmation could not be stored."
 msgstr "Die Bestätigung konnte nicht gespeichert werden."
 
-#: MaRDMO/main.py:357
+#: MaRDMO/main.py:360
 msgid "Imported answers not checked"
 msgstr "Importierte Antworten nicht geprüft"
 
-#: MaRDMO/main.py:361 MaRDMO/templates/MaRDMO/partials/_before_export.html:187
+#: MaRDMO/main.py:364 MaRDMO/templates/MaRDMO/partials/_before_export.html:187
 msgid "Symbols without a quantity"
 msgstr "Symbole ohne Quantität"
 
-#: MaRDMO/main.py:363
+#: MaRDMO/main.py:366
 msgid "MaRDI Portal not reachable"
 msgstr "MaRDI Portal nicht erreichbar"
 
-#: MaRDMO/main.py:366 MaRDMO/main.py:407
+#: MaRDMO/main.py:369 MaRDMO/main.py:410
 msgid "Export not possible"
 msgstr "Export nicht möglich"
 
-#: MaRDMO/main.py:368
+#: MaRDMO/main.py:371
 msgid "Incomplete or Inconsistent Documentation"
 msgstr "Unvollständige oder widersprüchliche Dokumentation"
 
-#: MaRDMO/main.py:372
+#: MaRDMO/main.py:375
 msgid "Changes on the MaRDI Portal not confirmed"
 msgstr "Änderungen im MaRDI Portal nicht bestätigt"
 
-#: MaRDMO/main.py:403
+#: MaRDMO/main.py:406
 msgid "OAuth authorization successful"
 msgstr "OAuth-Autorisierung erfolgreich"
 
-#: MaRDMO/main.py:404
+#: MaRDMO/main.py:407
 msgid "But no export is waiting any more."
 msgstr "Es wartet aber kein Export mehr."
 
-#: MaRDMO/main.py:408
+#: MaRDMO/main.py:411
 msgid "You may not export this project."
 msgstr "Sie dürfen dieses Projekt nicht exportieren."
 
-#: MaRDMO/main.py:423 MaRDMO/main.py:432
+#: MaRDMO/main.py:426 MaRDMO/main.py:435
 msgid "Query MaRDI Portal"
 msgstr "MaRDI Portal abfragen"
 
-#: MaRDMO/main.py:424
+#: MaRDMO/main.py:427
 msgid "Search the MaRDI Portal for the items the project asks for."
 msgstr "Das MaRDI Portal nach den Items durchsuchen, nach denen das Projekt fragt."
 
-#: MaRDMO/main.py:429
+#: MaRDMO/main.py:432
 msgid "The catalog is not supported by the MaRDMO Query Plugin."
 msgstr "Der Katalog wird vom MaRDMO-Abfrage-Plugin nicht unterstützt."
 
-#: MaRDMO/main.py:455
+#: MaRDMO/main.py:458
 #, python-format
 msgid "More than %(limit)s results in the MaRDI Portal"
 msgstr "Mehr als %(limit)s Ergebnisse im MaRDI Portal"
 
-#: MaRDMO/main.py:457
+#: MaRDMO/main.py:460
 #, python-format
 msgid "%(count)s result in the MaRDI Portal"
 msgid_plural "%(count)s results in the MaRDI Portal"
 msgstr[0] "%(count)s Ergebnis im MaRDI Portal"
 msgstr[1] "%(count)s Ergebnisse im MaRDI Portal"
 
-#: MaRDMO/main.py:460
+#: MaRDMO/main.py:463
 msgid "No results in the MaRDI Portal"
 msgstr "Keine Ergebnisse im MaRDI Portal"
 
@@ -1673,7 +1673,7 @@ msgstr "Algorithmus, Hardware/Software oder Workflow-Entität fehlt"
 msgid "Back to the preview"
 msgstr "Zurück zur Vorschau"
 
-#: MaRDMO/templates/MaRDMO/export_error.html:12 MaRDMO/templates/MaRDMO/import_form.html:25 MaRDMO/templates/MaRDMO/import_summary.html:71 MaRDMO/templates/MaRDMO/preview.html:50
+#: MaRDMO/templates/MaRDMO/export_error.html:12 MaRDMO/templates/MaRDMO/import_form.html:25 MaRDMO/templates/MaRDMO/import_summary.html:71 MaRDMO/templates/MaRDMO/preview.html:56
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -1992,7 +1992,7 @@ msgstr[1] "Bestätigen: keine Quantitäten"
 msgid "Errors, inconsistencies and incomplete documentation"
 msgstr "Fehler, Widersprüche und unvollständige Dokumentation"
 
-#: MaRDMO/templates/MaRDMO/partials/_before_export.html:232 MaRDMO/templates/MaRDMO/preview.html:25
+#: MaRDMO/templates/MaRDMO/partials/_before_export.html:232 MaRDMO/templates/MaRDMO/preview.html:29
 msgid "The MaRDI Portal is not reachable at the moment, so the documentation could not be checked completely. Please try again shortly."
 msgstr "Das MaRDI Portal ist im Moment nicht erreichbar, daher konnte die Dokumentation nicht vollständig geprüft werden. Bitte versuchen Sie es in Kürze erneut."
 
@@ -2015,7 +2015,7 @@ msgid_plural "%(counter)s portal items could be completed. To see what is missin
 msgstr[0] "%(counter)s Item des Portals könnte ergänzt werden. Um zu sehen, was fehlt, wählen Sie „Dieses Item im MaRDI Portal kuratieren“ auf seinem Tab im Fragebogen."
 msgstr[1] "%(counter)s Items des Portals könnten ergänzt werden. Um zu sehen, was fehlt, wählen Sie „Dieses Item im MaRDI Portal kuratieren“ auf ihren Tabs im Fragebogen."
 
-#: MaRDMO/templates/MaRDMO/partials/_curation_changes.html:5 MaRDMO/templates/MaRDMO/preview.html:38
+#: MaRDMO/templates/MaRDMO/partials/_curation_changes.html:5 MaRDMO/templates/MaRDMO/preview.html:42
 msgid "Changes on the MaRDI Portal"
 msgstr "Änderungen im MaRDI Portal"
 
@@ -2271,31 +2271,35 @@ msgstr "Keine Quantitäten (bestätigt):"
 msgid "Transferability to..."
 msgstr "Transferierbarkeit zu..."
 
-#: MaRDMO/templates/MaRDMO/preview.html:19
+#: MaRDMO/templates/MaRDMO/preview.html:13
+msgid "This RDMO instance cannot export to the MaRDI Portal: it has no credentials for it. You can document here and check the documentation in this preview. For the export, please contact the administrators of this RDMO instance."
+msgstr "Diese RDMO-Instanz kann nicht in das MaRDI Portal exportieren: Ihr fehlen die Zugangsdaten dafür. Sie können hier dokumentieren und die Dokumentation in dieser Vorschau prüfen. Wenden Sie sich für den Export bitte an die Administration dieser RDMO-Instanz."
+
+#: MaRDMO/templates/MaRDMO/preview.html:23
 msgid "Decide on the items already on the MaRDI Portal first (at the top, Before you export); then the export is possible."
 msgstr "Entscheiden Sie zuerst über die Items, die es auf dem MaRDI Portal schon gibt (oben, Bevor Sie exportieren); dann ist der Export möglich."
 
-#: MaRDMO/templates/MaRDMO/preview.html:21
+#: MaRDMO/templates/MaRDMO/preview.html:25
 msgid "Check the imported answers of the tabs at the top (Before you export) and confirm each tab in the questionnaire; then the export is possible."
 msgstr "Prüfen Sie die importierten Antworten der Tabs oben (Vor dem Export) und bestätigen Sie jeden Tab im Fragebogen; dann ist der Export möglich."
 
-#: MaRDMO/templates/MaRDMO/preview.html:23
+#: MaRDMO/templates/MaRDMO/preview.html:27
 msgid "Decide on the symbols without a quantity first (at the top, Before you export); then the export is possible."
 msgstr "Entscheiden Sie zuerst über die Symbole ohne Quantität (oben, Bevor Sie exportieren); dann ist der Export möglich."
 
-#: MaRDMO/templates/MaRDMO/preview.html:27
+#: MaRDMO/templates/MaRDMO/preview.html:31
 msgid "Fix the points at the top (Before you export), then open the preview again."
 msgstr "Beheben Sie die Punkte oben (Bevor Sie exportieren) und öffnen Sie dann die Vorschau erneut."
 
-#: MaRDMO/templates/MaRDMO/preview.html:38
+#: MaRDMO/templates/MaRDMO/preview.html:42
 msgid "I want to change these items on the MaRDI Portal"
 msgstr "Ich möchte diese Items im MaRDI Portal ändern"
 
-#: MaRDMO/templates/MaRDMO/preview.html:48
+#: MaRDMO/templates/MaRDMO/preview.html:54
 msgid "Check again"
 msgstr "Erneut prüfen"
 
-#: MaRDMO/templates/MaRDMO/preview.html:52
+#: MaRDMO/templates/MaRDMO/preview.html:58
 msgid "To the top"
 msgstr "Nach oben"
 

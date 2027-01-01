@@ -95,24 +95,18 @@ Thereby, the MaRDMO Plugin is installed: "Export to MaRDI Portal", "Query MaRDI 
 ## MaRDI Portal and Wikidata Connections
 
 <!-- --8<-- [start:connection] -->
-Add the following lines to `config/settings/local.py` to connect MaRDMO with the individual databases.
+MaRDMO reads from the MaRDI Portal and Wikidata without any configuration: searching, documenting, the preview and the JSON export need no credentials. Only the export to the MaRDI Portal does. Contact the MaRDI consortium for them and add them to `config/settings/local.py`:
 
 ```python
 MARDMO_PROVIDER = {
     'mardi': {
-        'items': 'data/items.json',
-        'properties': 'data/properties.json',
-        'api': 'https://portal.mardi4nfdi.de/w/api.php',
-        'sparql': 'https://query.portal.mardi4nfdi.de/sparql',
-        'uri': 'https://portal.mardi4nfdi.de',
-        'entity_uri': 'http://portal.mardi4nfdi.de',
         'oauth2_client_id': '',
         'oauth2_client_secret': '',
     }
 }
 ```
 
-Contact the MaRDI consortium for the individual credentials. Wikidata needs no configuration; its endpoints are built into MaRDMO.
+Without credentials the preview says that this instance cannot export, and has no export button. Settings of earlier versions, which also list the addresses of the MaRDI Portal, keep working.
 
 Using another Wikibase than the MaRDI Portal (its IDs, TeX checker, namespace): see [Configuration](https://mardi4nfdi.github.io/MaRDMO-Plugin/configuration/#another-wikibase).
 <!-- --8<-- [end:connection] -->

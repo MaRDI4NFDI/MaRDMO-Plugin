@@ -10,6 +10,16 @@ from django.utils.translation import gettext_noop as N_
 #RDMO BASE URI
 BASE_URI = 'https://rdmo.mardi4nfdi.de/terms/'
 
+# The MaRDI Portal: what MARDMO_PROVIDER['mardi'] leaves out (see core.config.get_provider)
+MARDI_PORTAL = {
+    'items':      'data/items.json',
+    'properties': 'data/properties.json',
+    'api':        'https://portal.mardi4nfdi.de/w/api.php',
+    'sparql':     'https://query.portal.mardi4nfdi.de/sparql',
+    'uri':        'https://portal.mardi4nfdi.de',
+    'entity_uri': 'http://portal.mardi4nfdi.de',
+}
+
 # Wikidata endpoint URLs (internal — not user-configurable)
 WIKIDATA = {
     'uri':    'https://www.wikidata.org',

@@ -6,7 +6,6 @@ during the ``ready()`` phase and registers the signal router.
 '''
 
 from django.apps import AppConfig
-from django.conf import settings
 
 
 class MaRDMOConfig(AppConfig):
@@ -55,15 +54,15 @@ class MaRDMOConfig(AppConfig):
         lookups throughout the plugin.
         '''
 
-        from .core.config import get_data
+        from .core.config import get_data, get_id_file
 
         self.questions = self.load_questions()
         self.mathmoddb          = get_data('data/mathmoddb.json')
         self.mathalgodb         = get_data('data/mathalgodb.json')
         self.publication_mapping = get_data('components/publication/data/mapping.json')
         self.options = get_data('data/options.json')
-        self.items = get_data(settings.MARDMO_PROVIDER['mardi']['items'])
-        self.properties = get_data(settings.MARDMO_PROVIDER['mardi']['properties'])
+        self.items = get_id_file('items')
+        self.properties = get_id_file('properties')
 
         from . import router  # noqa: F401  (registers the signal receivers)
         from django.core import checks

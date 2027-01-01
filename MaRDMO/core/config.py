@@ -13,8 +13,9 @@ from functools import cache
 
 from django.apps import apps
 from django.conf import settings
+from django.core.exceptions import ImproperlyConfigured
 
-from .constants import BASE_URI, TEX_CHECK_URL, WIKIDATA
+from .constants import BASE_URI, MARDI_PORTAL, TEX_CHECK_URL, WIKIDATA
 
 # The MaRDMO package: the data files' paths are relative to it
 PACKAGE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -90,11 +91,57 @@ def catalog_questions(questions, catalog, keep=('Publication',)):
     return result
 
 
+def get_provider(source='mardi'):
+    '''The settings of the Wikibase *source*: ``MARDMO_PROVIDER[source]``, for the MaRDI Portal with its defaults.
+
+    An instance connected to the MaRDI Portal needs no ``MARDMO_PROVIDER``
+    (:data:`~MaRDMO.core.constants.MARDI_PORTAL` has its addresses and ID
+    files) but for the credentials of the export.  If one address is another
+    Wikibase's, nothing is filled in: a forgotten address must not make
+    MaRDMO ask the MaRDI Portal beside that Wikibase.
+
+    Args:
+        source: Provider key — ``"mardi"`` or another key in ``MARDMO_PROVIDER``.
+    '''
+    configured = (getattr(settings, 'MARDMO_PROVIDER', None) or {}).get(source) or {}
+    addresses = {key: url for key, url in MARDI_PORTAL.items() if key not in ('items', 'properties')}
+    if source != 'mardi' or any(configured.get(key, url) != url for key, url in addresses.items()):
+        return configured
+    return {**MARDI_PORTAL, **configured}
+
+
+def _provider_setting(source, key):
+    '''The setting *key* of the Wikibase *source* (:func:`get_provider`), which must be there.'''
+    try:
+        return get_provider(source)[key]
+    except KeyError:
+        raise ImproperlyConfigured(f"MARDMO_PROVIDER[{source!r}] has no {key!r}; a Wikibase other than the MaRDI Portal "
+                                   'needs all of its addresses and ID files.') from None
+
+
+def get_id_file(name):
+    '''The content of the file with the portal's IDs, *name* ``"items"`` or ``"properties"``.'''
+    return get_data(_provider_setting('mardi', name))
+
+
+def documents_with_mardmo():
+    '''Whether the settings offer MaRDMO's questionnaires: one of its exports, or the searches of its dropdowns.
+
+    An instance may use only MaRDMO's search in a template of its own; the
+    checks then do not ask for what only the questionnaires need.
+    '''
+    def paths(name):
+        setting = getattr(settings, name, None)
+        return [str(path) for path in setting.values()] if isinstance(setting, dict) else []
+    return (any(path.startswith('MaRDMO.') for path in paths('PROJECT_EXPORTS'))
+            or 'MaRDMO.providers.MaRDMOProvider' in paths('OPTIONSET_PROVIDERS'))
+
+
 def get_url(source, url_type):
     '''Return a URL for a Wikibase provider.
 
     Wikidata URLs are taken from the internal :data:`~MaRDMO.core.constants.WIKIDATA`
-    constant.  All other sources are read from ``settings.MARDMO_PROVIDER``.
+    constant.  All other sources are read from :func:`get_provider`.
     The TeX check (``"tex_check"``) is optional there: without it, the
     production MaRDI Portal's (:data:`~MaRDMO.core.constants.TEX_CHECK_URL`).
 
@@ -109,8 +156,8 @@ def get_url(source, url_type):
     if source == 'wikidata':
         return WIKIDATA[url_type]
     if url_type == 'tex_check':
-        return settings.MARDMO_PROVIDER[source].get('tex_check') or TEX_CHECK_URL
-    return settings.MARDMO_PROVIDER[source][url_type]
+        return get_provider(source).get('tex_check') or TEX_CHECK_URL
+    return _provider_setting(source, url_type)
 
 
 # The namespace of the pages the profile search finds, unless MARDMO_PROVIDER
@@ -130,14 +177,14 @@ def get_profile_namespace(source):
     Args:
         source: Provider key — a key in ``MARDMO_PROVIDER``.
     '''
-    return settings.MARDMO_PROVIDER[source].get('profile_namespace', PROFILE_NAMESPACE)
+    return get_provider(source).get('profile_namespace', PROFILE_NAMESPACE)
 
 
 def get_item_url(source):
     '''Return the base URL for browsing Wikibase items on a provider's wiki.
 
     Wikidata URI is taken from the internal :data:`~MaRDMO.core.constants.WIKIDATA`
-    constant.  All other sources are read from ``settings.MARDMO_PROVIDER``.
+    constant.  All other sources are read from :func:`get_provider`.
 
     Args:
         source: Provider key — ``"wikidata"`` or a key in ``MARDMO_PROVIDER``.
@@ -147,7 +194,7 @@ def get_item_url(source):
     '''
     if source == 'wikidata':
         return f"{WIKIDATA['uri']}/wiki/Item:"
-    return f"{settings.MARDMO_PROVIDER[source]['uri']}/wiki/Item:"
+    return f"{get_url(source, 'uri')}/wiki/Item:"
 
 
 @cache

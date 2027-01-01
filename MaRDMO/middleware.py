@@ -52,7 +52,7 @@ from django.utils.translation import gettext as _
 
 from .components.dropdowns import BADGES
 from .core.catalogs import catalog_of
-from .core.config import get_item_url
+from .core.config import documents_with_mardmo, get_item_url
 from .core.tabs import TAB_PREFIXES
 
 PATH = 'MaRDMO.middleware.MaRDMOInterview'
@@ -203,8 +203,11 @@ def interview_uses_tag(name=PROJECT_TEMPLATE):
 
 
 def check_middleware(app_configs=None, **kwargs):
-    '''Warn when neither the middleware nor the template tag adds the scripts: the questionnaire would not render LaTeX.'''
-    if PATH in getattr(settings, 'MIDDLEWARE', []) or interview_uses_tag():
+    '''Warn when neither the middleware nor the template tag adds the scripts: the questionnaire would not render LaTeX.
+
+    Not where none of MaRDMO's questionnaires is offered (:func:`~MaRDMO.core.config.documents_with_mardmo`).
+    '''
+    if not documents_with_mardmo() or PATH in getattr(settings, 'MIDDLEWARE', []) or interview_uses_tag():
         return []
     return [CheckWarning(
         'MaRDMO\'s scripts are not added to the questionnaire (neither its middleware is in MIDDLEWARE nor the '

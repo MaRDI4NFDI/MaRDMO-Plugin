@@ -19,12 +19,15 @@
   without a quantity, and nobody can confirm them (#367,
   :mod:`MaRDMO.project.confirmed_symbols`).
 
-Without a database (e.g. a check while an image is built) they say nothing.
+Without a database (e.g. a check while an image is built) they say nothing;
+those on an attribute also where the settings offer none of MaRDMO's
+questionnaires (:func:`~MaRDMO.core.config.documents_with_mardmo`).
 (``MaRDMO.W001``, the interview's scripts, is in :mod:`MaRDMO.middleware`.)
 '''
 from django.core.checks import Warning as CheckWarning
 from django.db import DEFAULT_DB_ALIAS, DatabaseError, connections
 
+from .core.config import documents_with_mardmo
 from .project.baseline import ATTRIBUTE
 from .project.confirmed_symbols import ATTRIBUTE as SYMBOLS_ATTRIBUTE
 from .project.provenance import ATTRIBUTE as PROVENANCE_ATTRIBUTE
@@ -53,6 +56,8 @@ def check_old_tables(app_configs=None, **kwargs):
 def _missing(uri, message, check_id):
     '''A warning *message* when the attribute *uri* is missing: the questionnaire of this version is not imported.'''
     from rdmo.domain.models import Attribute  # noqa: PLC0415 (the app registry is ready only when checks run)
+    if not documents_with_mardmo():
+        return []
     try:
         present = Attribute.objects.filter(uri=uri).exists()
     except DatabaseError:
