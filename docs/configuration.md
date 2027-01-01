@@ -3,7 +3,7 @@
 The [installation](index.md#installation) covers what every instance needs.
 This page explains the parts an operator may want to know more about or
 change.  After every change, `python manage.py check` reports what is
-missing (`MaRDMO.W001` to `MaRDMO.W006`, see below; `MaRDMO.W004` is gone with
+missing (`MaRDMO.W001` to `MaRDMO.W007`, see below; `MaRDMO.W004` is gone with
 RDMO 3).  It asks for the parts of the questionnaires only if the settings offer
 them (an export of MaRDMO or the searches of its dropdowns).
 
@@ -73,6 +73,80 @@ the [installation](index.md#installation)); RDMO offers it in the export and
 import area of the project.  A file may
 have at most 5 MB; `MARDMO_IMPORT_MAX_SIZE` (in bytes) changes the limit.
 How the import works: [Exchange Format](concepts/exchange-format.md#import).
+
+## Search in your own template
+
+!!! note "Beta"
+    The setting may still change with the next releases.
+
+A question of any RDMO template, e.g. of a data management plan, can search
+the MaRDI Portal as MaRDMO's dropdowns do, and the answers next to it are
+filled in from the item the user picks.  This needs neither MaRDMO's
+questionnaires nor credentials: `MaRDMO` in `INSTALLED_APPS` and the
+following in `config/settings/local.py`.
+
+```python
+OPTIONSET_PROVIDERS['PortalSoftware'] = 'MaRDMO.providers.ComponentProvider'
+
+MARDMO_COMPONENTS = {
+    'PortalSoftware': {
+        'search': ['software'],
+        'fill': {
+            'label':       'https://example.org/terms/domain/software/name',
+            'description': 'https://example.org/terms/domain/software/description',
+            'link':        'https://example.org/terms/domain/software/url',
+        },
+    },
+}
+```
+
+The key (`PortalSoftware`) is the provider of an option set; the question with
+the search uses this option set and the widget for a live search
+(autocomplete).
+
+| Entry | Meaning |
+|---|---|
+| `search` | the item types to search, all in one search: `academic discipline`, `algorithm`, `algorithmic task`, `benchmark`, `computational task`, `computer hardware`, `CPU model`, `data set`, `formula`, `kind of quantity`, `mathematical model`, `method`, `process step`, `programming language`, `quantity`, `research problem`, `research tool`, `research workflow`, `software` |
+| `fill` | optional: where `id`, `label`, `description`, `type` and `link` of the item go.  Either the attribute of a text question, or `(attribute, option)`: an option with additional text of a checkbox question |
+| `sites` | optional, for several sites in one installation: the IDs of the sites whose projects it serves; left out: all |
+
+**The filled questions are in the same page or the same block as the
+search.**  Blocks and tabs can repeat, each has an item of its own.  Questions
+on another page, or in a block within the block, are not filled in, and neither
+is a search that takes several answers (use a block for each item).  `python
+manage.py check` names what is wrong in the setting and in the templates
+(`MaRDMO.W007`).
+
+| The user | What happens |
+|---|---|
+| picks an item | its texts are written; a text the item does not have is cleared |
+| picks another item | the texts are overwritten, also edited ones |
+| clears the search | what was filled in is deleted; other options, and texts typed without picking an item, stay |
+| picks an item while the portal does not answer | the texts stay if they belong to this item, else they are deleted |
+
+MaRDMO's own questionnaires are never changed by this setting.
+
+The math data management plan (`MaRDI4NFDI` in
+[rdmo-catalog](https://github.com/rdmorganiser/rdmo-catalog/tree/main/shared/NFDI_catalogs/MaRDI))
+needs no change.  This replaces the plugin `mardi-portal-request`, which must
+be removed from the settings; existing answers stay valid.
+
+```python
+OPTIONSET_PROVIDERS['MaRDIPortalItem'] = 'MaRDMO.providers.ComponentProvider'
+
+SOURCE = 'https://rdmorganiser.github.io/terms/domain/project/dataset/origin/source'
+MARDMO_COMPONENTS = {
+    'MaRDIPortalItem': {
+        'search': ['algorithm', 'mathematical model', 'research workflow'],
+        'fill': {
+            'id':          (SOURCE, 'https://nfdi.mardi.de/terms/options/im00'),
+            'label':       (SOURCE, 'https://nfdi.mardi.de/terms/options/im01'),
+            'description': (SOURCE, 'https://nfdi.mardi.de/terms/options/im02'),
+            'type':        (SOURCE, 'https://nfdi.mardi.de/terms/options/im03'),
+        },
+    },
+}
+```
 
 ## Another Wikibase
 

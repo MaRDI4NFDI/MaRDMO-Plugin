@@ -7,6 +7,9 @@ still list those must be replaced by :data:`MaRDMO.optionsets.OPTIONSET_PROVIDER
 
 RDMO 3 takes a plugin's label from its class; one class serves every key
 here, so each provider sets the label of its search when it is created.
+
+:class:`ComponentProvider` is the search of the MaRDI Portal for templates
+that are not MaRDMO's (beta), see :mod:`MaRDMO.components.embed`.
 '''
 from django.utils.translation import gettext_lazy as _
 from rdmo.options.providers import Provider
@@ -15,6 +18,7 @@ from .core.config import get_items
 from .core.ids import without_tag
 
 from .core.searches import PROVIDERS
+from .components import embed
 from .components.dropdowns import (
     item_by_id, publication_options, query_sources, query_sources_with_user_additions, typed_item_id,
 )
@@ -42,6 +46,32 @@ class MaRDMOProvider(Provider):
             site:    Current site (unused).
         '''
         return search_options(self.config, search, project)
+
+
+class ComponentProvider(Provider):
+    '''Searches the MaRDI Portal in a template of one's own, as its entry of ``MARDMO_COMPONENTS`` says (beta).
+
+    Without a valid entry for its key it finds nothing (``manage.py check``
+    says why); what it fills in: :mod:`MaRDMO.components.embed`.
+    '''
+
+    label = 'MaRDI Portal'
+    search = True
+
+    def __init__(self, key, plugin_type, request=None):
+        super().__init__(key, plugin_type, request)
+        self.component = embed.components().get(key)
+        # RDMO reloads the answers of the page, which now has those filled in
+        self.refresh = bool(self.component and self.component.fill)
+
+    def get_options(self, project, search=None, user=None, site=None):
+        '''Return the portal's items for *search*; none where the component is not switched on for *project*.'''
+        if self.component is None or not self.component.serves(project):
+            return []
+        # An answer of mardi-portal-request, "Label [Algorithm]": its label is searched
+        for name in self.component.search:
+            search = (search or '').removesuffix(f' [{embed.type_name(name)}]')
+        return search_options(self.component.config, search)
 
 
 def search_options(config, search, project=None, failed=None):

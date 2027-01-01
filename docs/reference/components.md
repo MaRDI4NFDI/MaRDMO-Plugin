@@ -23,6 +23,10 @@ publications by DOI have a page of their own ([Publication](publication.md)).
 
 ::: MaRDMO.components.fill.adders
 
+## Search in Other Templates
+
+::: MaRDMO.components.embed
+
 ## Validators
 
 ::: MaRDMO.components.validators

@@ -18,15 +18,20 @@
   confirmed symbols is missing.  The preview then only reports the symbols
   without a quantity, and nobody can confirm them (#367,
   :mod:`MaRDMO.project.confirmed_symbols`).
+- ``MaRDMO.W007`` (:func:`check_components`): MaRDMO's search in a template
+  of one's own (``MARDMO_COMPONENTS``, :mod:`MaRDMO.components.embed`) has a
+  mistake in its setting, or the template has nowhere to fill something in.
 
 Without a database (e.g. a check while an image is built) they say nothing;
 those on an attribute also where the settings offer none of MaRDMO's
 questionnaires (:func:`~MaRDMO.core.config.documents_with_mardmo`).
 (``MaRDMO.W001``, the interview's scripts, is in :mod:`MaRDMO.middleware`.)
 '''
+from django.conf import settings
 from django.core.checks import Warning as CheckWarning
 from django.db import DEFAULT_DB_ALIAS, DatabaseError, connections
 
+from .components import embed
 from .core.config import documents_with_mardmo
 from .project.baseline import ATTRIBUTE
 from .project.confirmed_symbols import ATTRIBUTE as SYMBOLS_ATTRIBUTE
@@ -87,3 +92,33 @@ def check_symbols_attribute(app_configs=None, **kwargs):
     '''Warn when the attribute of the confirmed symbols is missing.'''
     return _missing(SYMBOLS_ATTRIBUTE, 'nobody can confirm that a symbol of a formula stands for no quantity, so the '
                     'preview only reports such symbols.', 'MaRDMO.W006')
+
+
+COMPONENT_PROVIDER = 'MaRDMO.providers.ComponentProvider'
+
+
+def check_components(app_configs=None, **kwargs):
+    '''Warn about mistakes in ``MARDMO_COMPONENTS`` and about templates a component cannot fill in.'''
+    from rdmo.questions.models import Catalog  # noqa: PLC0415 (the app registry is ready only when checks run)
+    entries = getattr(settings, 'MARDMO_COMPONENTS', None) or {}
+    providers = getattr(settings, 'OPTIONSET_PROVIDERS', None)
+    providers = providers if isinstance(providers, dict) else {}
+    found = embed.setting_problems()
+    found += [f'MARDMO_COMPONENTS[{key!r}] is not used: OPTIONSET_PROVIDERS[{key!r}] must be {COMPONENT_PROVIDER!r}.'
+              for key in entries if providers.get(key) != COMPONENT_PROVIDER]
+    found += [f'OPTIONSET_PROVIDERS[{key!r}] finds nothing: it has no entry in MARDMO_COMPONENTS.'
+              for key, path in providers.items() if path == COMPONENT_PROVIDER and key not in entries]
+    if entries and any(app.split('.')[0] == 'mardi_portal_request' for app in settings.INSTALLED_APPS):
+        found.append('mardi_portal_request and MARDMO_COMPONENTS are both installed, and both would fill in the same '
+                     'answers: remove mardi_portal_request.')
+    if embed.components():
+        try:
+            found += embed.template_problems(Catalog.objects.all())
+        except DatabaseError:
+            return [_component_warning(problem) for problem in found]
+    return [_component_warning(problem) for problem in found]
+
+
+def _component_warning(problem):
+    return CheckWarning(problem, hint='See "Search in your own template" in the configuration of MaRDMO.',
+                        id='MaRDMO.W007')
