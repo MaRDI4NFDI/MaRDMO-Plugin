@@ -4,7 +4,8 @@ The [installation](index.md#installation) covers what every instance needs.
 This page explains the parts an operator may want to know more about or
 change.  After every change, `python manage.py check` reports what is
 missing (`MaRDMO.W001` to `MaRDMO.W006`, see below; `MaRDMO.W004` is gone with
-RDMO 3).
+RDMO 3).  It asks for the parts of the questionnaires only if the settings offer
+them (an export of MaRDMO or the searches of its dropdowns).
 
 ## Interview scripts: middleware or template tag
 
@@ -75,9 +76,27 @@ How the import works: [Exchange Format](concepts/exchange-format.md#import).
 
 ## Another Wikibase
 
-`MARDMO_PROVIDER['mardi']` connects MaRDMO with the MaRDI Portal (see the
-[installation](index.md#portal-connection)).  A Wikibase other than the MaRDI
-Portal needs, besides its addresses:
+MaRDMO knows the addresses of the MaRDI Portal; `MARDMO_PROVIDER['mardi']` only
+needs the credentials of the export (see the [installation](index.md#portal-connection)).
+A Wikibase other than the MaRDI Portal needs all of its addresses there; as soon
+as one differs from the MaRDI Portal's, MaRDMO fills in none:
+
+```python
+MARDMO_PROVIDER = {
+    'mardi': {
+        'api': 'https://wikibase.example.org/w/api.php',
+        'sparql': 'https://query.wikibase.example.org/sparql',
+        'uri': 'https://wikibase.example.org',
+        'entity_uri': 'http://wikibase.example.org',
+        'items': '/path/to/items.json',
+        'properties': '/path/to/properties.json',
+        'oauth2_client_id': '',
+        'oauth2_client_secret': '',
+    }
+}
+```
+
+Besides its addresses it needs:
 
 - **Its IDs:** `items` and `properties` are paths relative to the MaRDMO
   package (`data/items.json`, `data/properties.json`).  An absolute path uses

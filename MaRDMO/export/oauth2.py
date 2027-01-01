@@ -16,7 +16,6 @@ with the requests.
 
 import threading
 
-from django.conf import settings
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 from django.utils import translation
@@ -24,7 +23,7 @@ from django.utils.crypto import get_random_string
 
 from rdmo.services.client import OauthClient
 
-from ..core.config import get_url
+from ..core.config import get_provider, get_url
 from .store import _progress_store, _register_job_for_session
 from .upload import Upload, in_language
 
@@ -45,8 +44,11 @@ class PortalClient(OauthClient):
 
 
 def credentials():
-    '''``(client_id, client_secret)`` of the instance's portal consumer (``MARDMO_PROVIDER['mardi']``).'''
-    mardi = settings.MARDMO_PROVIDER['mardi']
+    '''``(client_id, client_secret)`` of the instance's portal consumer (``MARDMO_PROVIDER['mardi']``), or ``None``.
+
+    Only the export needs them.
+    '''
+    mardi = get_provider('mardi')
     return mardi.get('oauth2_client_id'), mardi.get('oauth2_client_secret')
 
 

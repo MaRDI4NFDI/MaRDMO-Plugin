@@ -60,6 +60,20 @@ def test_without_credentials_nothing_is_exported(white, client, settings):  # no
     assert not any(key.endswith('.export') for key in client.session.keys())
 
 
+def test_without_credentials_the_preview_says_so_and_has_no_export_button(white, client, settings):  # noqa: F811
+    '''An instance for documenting only: everything but the export works, and the user knows before the click.'''
+    assert not elements(preview_page(client, white), id='not-connected')
+    del settings.MARDMO_PROVIDER
+    html = preview_page(client, white)
+    assert 'This RDMO instance cannot export to the MaRDI Portal' in text(element(html, id='not-connected'))
+    assert buttons(element(html, tag='form', cls='mardmo-export-form')) == {'cancel'}
+    # The checks are shown all the same, without the hover text of a button that is not there
+    without_description(white, 'formulation', 1)
+    html = preview_page(client, white)
+    assert element(html, id='export-problems') and not elements(html, id='export-blocked')
+    assert buttons(element(html, tag='form', cls='mardmo-export-form')) == {'cancel'}
+
+
 def test_another_catalog_has_no_preview(project, client, django_user_model):
     search = project('mardmo-search-catalog')
     user = django_user_model.objects.create_user('owner', password='owner')

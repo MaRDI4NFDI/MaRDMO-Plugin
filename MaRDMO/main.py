@@ -152,7 +152,7 @@ def curated_answers(project):
                                                                                                           pages)
 
 
-def preview_context(provider, template, answers, option, submit_label, duplicates=None, gate=None):
+def preview_context(provider, template, answers, option, submit_label, duplicates=None, gate=None, connected=True):
     """The context of the preview (``MaRDMO/preview.html``) of *provider*.
 
     Args:
@@ -166,6 +166,8 @@ def preview_context(provider, template, answers, option, submit_label, duplicate
                     rows the export button is disabled (#141).
         gate:       :class:`~MaRDMO.export.pipeline.Gate` of the checks; while it is
                     not clear the export button is disabled (#152).
+        connected:  Whether the instance has the credentials of the export; without
+                    them the preview says so and has no export button.
     """
     return {
         'include_file': template,
@@ -175,6 +177,7 @@ def preview_context(provider, template, answers, option, submit_label, duplicate
         'submit_label': submit_label,
         'duplicates': duplicates,
         'gate': gate,
+        'connected': connected,
         # The questionnaire pages of the problems' pages, linked in "Before you export"
         'interview': interview_urls(provider.project, {problem.page.section for problem in
                                                    gate.problems + gate.symbols + gate.hints
@@ -266,7 +269,7 @@ class MaRDMOExportProvider(_Step, Export):
         attach_problems(answers, gate.problems + gate.hints)
         return self.html('MaRDMO/preview.html', preview_context(
             self, catalog.template, answers, options, _('Export to MaRDI Portal'),
-            duplicates=duplicates, gate=gate))
+            duplicates=duplicates, gate=gate, connected=all(credentials())))
 
     def submit(self):
         """The buttons of the preview (see the class)."""
