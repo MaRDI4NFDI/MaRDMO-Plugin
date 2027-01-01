@@ -1,0 +1,6516 @@
+{
+ "algorithm": {
+  "references": [
+   "DOI",
+   "MORWIKI",
+   "DESCRIPTION_URL",
+   "SOURCECODE_URL"
+  ],
+  "relations of the fill-in": {
+   "A2P": [
+    "solves"
+   ],
+   "A2S": [
+    "implemented_by"
+   ],
+   "Algorithm": [
+    "has_component",
+    "component_of",
+    "has_subclass",
+    "subclass_of",
+    "related_to"
+   ],
+   "P2B": [
+    "manifests"
+   ],
+   "Problem": [
+    "specializes",
+    "specialized_by"
+   ]
+  }
+ },
+ "algorithm and software": {
+  "algorithm relations": {
+   "A2P": [
+    "solves"
+   ],
+   "A2S": [
+    "implemented_by"
+   ],
+   "Algorithm": [
+    "has_component",
+    "component_of",
+    "has_subclass",
+    "subclass_of",
+    "related_to"
+   ]
+  },
+  "algorithm twins": {
+   "component_of": [
+    {
+     "cls": "algorithm",
+     "community": "MathAlgoDB",
+     "profile": "MaRDI algorithm profile"
+    }
+   ],
+   "has_component": [
+    {
+     "cls": "algorithm",
+     "community": "MathAlgoDB",
+     "profile": "MaRDI algorithm profile"
+    }
+   ],
+   "has_subclass": [
+    {
+     "cls": "algorithm",
+     "community": "MathAlgoDB",
+     "profile": "MaRDI algorithm profile"
+    }
+   ],
+   "implemented_by": [
+    {
+     "cls": "software",
+     "community": null,
+     "profile": "MaRDI software profile"
+    }
+   ],
+   "related_to": [
+    {
+     "cls": "algorithm",
+     "community": "MathAlgoDB",
+     "profile": "MaRDI algorithm profile"
+    }
+   ],
+   "solves": [
+    {
+     "cls": "algorithmic task",
+     "community": "MathAlgoDB",
+     "profile": "MaRDI task profile"
+    }
+   ],
+   "subclass_of": [
+    {
+     "cls": "algorithm",
+     "community": "MathAlgoDB",
+     "profile": "MaRDI algorithm profile"
+    }
+   ]
+  },
+  "benchmark references": [
+   [
+    "DOI",
+    "DOI",
+    "external-id"
+   ],
+   [
+    "MORWIKI",
+    "MORwiki ID",
+    "external-id"
+   ],
+   [
+    "SOURCECODE_URL",
+    "source code repository URL",
+    "URL"
+   ],
+   [
+    "DESCRIPTION_URL",
+    "described at URL",
+    "URL"
+   ]
+  ],
+  "software reference options": [
+   "DOI",
+   "SWMATH",
+   "DESCRIPTION_URL",
+   "SOURCECODE_URL"
+  ],
+  "software references": [
+   [
+    "DOI",
+    "DOI",
+    "external-id"
+   ],
+   [
+    "SWMATH",
+    "swMath work ID",
+    "external-id"
+   ],
+   [
+    "SOURCECODE_URL",
+    "source code repository URL",
+    "URL"
+   ],
+   [
+    "DESCRIPTION_URL",
+    "described at URL",
+    "URL"
+   ]
+  ],
+  "software relations": {
+   "S2B": [
+    "tested_by"
+   ],
+   "S2DP": [
+    "depends_on_software"
+   ],
+   "S2PL": [
+    "programmed_in"
+   ]
+  },
+  "software twins": {
+   "depends_on_software": [
+    {
+     "cls": "software",
+     "community": null,
+     "profile": "MaRDI software profile"
+    }
+   ],
+   "programmed_in": [
+    {
+     "cls": "programming language",
+     "community": null,
+     "profile": null
+    }
+   ],
+   "tested_by": [
+    {
+     "cls": "benchmark",
+     "community": "MathAlgoDB",
+     "profile": null
+    }
+   ]
+  }
+ },
+ "catalogs": {
+  "mardmo-algorithm-catalog": {
+   "checks": "AlgorithmChecks",
+   "documents": true,
+   "kind": "algorithm",
+   "markers": "algorithm",
+   "page sections": [
+    "algorithm",
+    "problem",
+    "software",
+    "benchmark",
+    "publication"
+   ],
+   "questions": "algorithm",
+   "section names": {
+    "algorithm": "Algorithm",
+    "benchmark": "Benchmark",
+    "field": "Academic Discipline",
+    "formulation": "Formula",
+    "model": "Mathematical Model",
+    "problem": "Algorithmic Task",
+    "publication": "Publication",
+    "quantity": "Quantity [Kind]",
+    "software": "Software",
+    "task": "Computational Task"
+   },
+   "subset": false,
+   "template": "MaRDMO/preview_algorithm.html",
+   "worker": "PrepareAlgorithm"
+  },
+  "mardmo-interdisciplinary-workflow-catalog": {
+   "checks": "WorkflowChecks",
+   "documents": true,
+   "kind": "workflow",
+   "markers": "workflow",
+   "page sections": [
+    "workflow",
+    "processstep",
+    "algorithm",
+    "software",
+    "hardware",
+    "dataset",
+    "publication"
+   ],
+   "questions": "workflow",
+   "section names": {
+    "algorithm": "Algorithm",
+    "dataset": "Data Set",
+    "hardware": "Hardware",
+    "processstep": "Process Step",
+    "publication": "Publication",
+    "software": "Software",
+    "workflow": "Interdisciplinary Workflow"
+   },
+   "subset": false,
+   "template": "MaRDMO/preview_workflow.html",
+   "worker": "PrepareWorkflow"
+  },
+  "mardmo-model-basics-catalog": {
+   "checks": "ModelChecks",
+   "documents": true,
+   "kind": "model",
+   "markers": "model",
+   "page sections": [
+    "model",
+    "formulation",
+    "quantity",
+    "task",
+    "problem",
+    "field",
+    "publication"
+   ],
+   "questions": "model",
+   "section names": {
+    "algorithm": "Algorithm",
+    "benchmark": "Benchmark",
+    "field": "Academic Discipline",
+    "formulation": "Formula",
+    "model": "Mathematical Model",
+    "problem": "Research Problem",
+    "publication": "Publication",
+    "quantity": "Quantity [Kind]",
+    "software": "Software",
+    "task": "Computational Task"
+   },
+   "subset": true,
+   "template": "MaRDMO/preview_model_basics.html",
+   "worker": "PrepareModel"
+  },
+  "mardmo-model-catalog": {
+   "checks": "ModelChecks",
+   "documents": true,
+   "kind": "model",
+   "markers": "model",
+   "page sections": [
+    "model",
+    "formulation",
+    "quantity",
+    "task",
+    "problem",
+    "field",
+    "publication"
+   ],
+   "questions": "model",
+   "section names": {
+    "algorithm": "Algorithm",
+    "benchmark": "Benchmark",
+    "field": "Academic Discipline",
+    "formulation": "Formula",
+    "model": "Mathematical Model",
+    "problem": "Research Problem",
+    "publication": "Publication",
+    "quantity": "Quantity [Kind]",
+    "software": "Software",
+    "task": "Computational Task"
+   },
+   "subset": false,
+   "template": "MaRDMO/preview_model.html",
+   "worker": "PrepareModel"
+  },
+  "mardmo-search-catalog": {
+   "documents": false,
+   "kind": "search",
+   "questions": null,
+   "subset": false,
+   "template": "MaRDMO/preview_search.html"
+  }
+ },
+ "checks": {
+  "benchmark references": [
+   [
+    "DOI",
+    "DOI",
+    "ID"
+   ],
+   [
+    "MORWIKI",
+    "MORwiki ID",
+    "ID"
+   ],
+   [
+    "DESCRIPTION_URL",
+    "Description URL",
+    "URL"
+   ],
+   [
+    "SOURCECODE_URL",
+    "Repository URL",
+    "URL"
+   ]
+  ],
+  "formula sections": [
+   "formulation",
+   "quantity"
+  ],
+  "reference properties": {
+   "DESCRIPTION_URL": "described at URL",
+   "DOI": "DOI",
+   "MORWIKI": "MORwiki ID",
+   "SOURCECODE_URL": "source code repository URL",
+   "SWMATH": "swMath work ID"
+  },
+  "row blocks": {
+   "formulation | RelationMF": [
+    "formulation/formulation-relation",
+    "formulation/formulation-relatant",
+    "formulation/formulation-assumption"
+   ],
+   "formulation | element": [
+    "formulation/element/symbol",
+    "formulation/element/quantity"
+   ],
+   "hardware | cpu_entries": [
+    "hardware/cpu",
+    "hardware/number-of-cpu",
+    "hardware/cores"
+   ],
+   "model | RelationMM": [
+    "model/model-relation",
+    "model/model-relatant",
+    "model/model-assumption"
+   ],
+   "processstep | algorithm_software_pairs": [
+    "processstep/algorithm-relatant",
+    "processstep/algorithm-parameter",
+    "processstep/software-relatant",
+    "processstep/software-documentation",
+    "processstep/hardware-relatant"
+   ],
+   "processstep | method_instrument_pairs": [
+    "processstep/method-relatant",
+    "processstep/method-parameter",
+    "processstep/method-documentation",
+    "processstep/instrument-relatant"
+   ],
+   "quantity | RelationQQ": [
+    "quantity/quantity-to-quantity/relation",
+    "quantity/quantity-to-quantity/relatant",
+    "quantity/quantity-to-quantity/assumption"
+   ],
+   "quantity | element": [
+    "quantity/element/symbol",
+    "quantity/element/quantity"
+   ],
+   "task | RelationT": [
+    "task/task-relation",
+    "task/task-relatant",
+    "task/task-assumption"
+   ],
+   "workflow | model_task_pairs": [
+    "workflow/model",
+    "workflow/task"
+   ]
+  },
+  "software references": [
+   [
+    "DOI",
+    "DOI",
+    "ID"
+   ],
+   [
+    "SWMATH",
+    "swMATH ID",
+    "ID"
+   ],
+   [
+    "DESCRIPTION_URL",
+    "Description URL",
+    "URL"
+   ],
+   [
+    "SOURCECODE_URL",
+    "Repository URL",
+    "URL"
+   ]
+  ]
+ },
+ "exchange": {
+  "classes": {
+   "Algorithm": "Algorithm",
+   "Benchmark": "Benchmark",
+   "Data Set": "Dataset",
+   "Hardware": "Hardware",
+   "Mathematical Formulation": "Formula",
+   "Mathematical Model": "Mathematical Model",
+   "Problem": "Algorithmic Task",
+   "Process Step": "Process Step",
+   "Publication": "Publication",
+   "Quantity": "Quantity",
+   "Research Field": "Academic Discipline",
+   "Research Problem": "Research Problem",
+   "Software": "Software",
+   "Task": "Computational Task",
+   "Workflow": "Workflow"
+  },
+  "headings": {
+   "field": "Academic Disciplines",
+   "formulation": "Formulas",
+   "model": "Mathematical Models",
+   "problem": "Research Problems",
+   "publication": "Publications",
+   "quantity": "Quantities / Quantity Kinds",
+   "task": "Computational Tasks"
+  },
+  "labels": {
+   "Alias": "Alias",
+   "BRelatant": "Benchmarks",
+   "Date": "Date",
+   "Dependency": "Dependencies",
+   "Description": "Description",
+   "Entrytype": "Entry type",
+   "File Format": "File format",
+   "Formula": "Defining formula",
+   "Input": "Input data sets",
+   "Issue": "Issue",
+   "Long Description": "Detailed description",
+   "Name": "Name",
+   "Nodes": "Compute nodes",
+   "Objective": "Research objective",
+   "Output": "Output data sets",
+   "PRelatant": "Algorithmic tasks",
+   "PSRelatant": "Process steps",
+   "Page": "Pages",
+   "Programming Language": "Programming languages",
+   "Properties": "Properties",
+   "QorQK": "Quantity or quantity kind",
+   "RFRelatant": "Academic disciplines",
+   "RPRelatant": "Research problems",
+   "Reference": "Reference",
+   "SRelatant": "Software",
+   "TRelatant": "Computational tasks",
+   "Title": "Title",
+   "Volume": "Volume",
+   "author": "Authors",
+   "element": "Symbol",
+   "formulation-to-formulation": "Related formulas",
+   "journal": "Journal",
+   "language": "Language",
+   "model-to-formulation": "Formulas",
+   "model-to-model": "Related models",
+   "publication-to-entity": "Related items",
+   "quantity-to-quantity": "Related quantities",
+   "quantity-to-quantity-kind": "Quantity kinds",
+   "task-to-formulation": "Formulas",
+   "task-to-quantity": "Quantities"
+  },
+  "order": [
+   "model",
+   "formulation",
+   "quantity",
+   "task",
+   "problem",
+   "field",
+   "publication"
+  ],
+  "portal relations": {
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/analyzes": [
+    "described by source",
+    "analysis",
+    "Q6825292",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/applies": [
+    "described by source",
+    "application",
+    "Q6825298",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/documents": [
+    "described by source",
+    "documentation",
+    "Q6672349",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/invents": [
+    "described by source",
+    "invention",
+    "Q6672344",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/studies": [
+    "described by source",
+    "study",
+    "Q6775621",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/surveys": [
+    "described by source",
+    "review",
+    "Q6672366",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/uses": [
+    "described by source",
+    "use",
+    "Q6480405",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/component-of": [
+    "has part(s)",
+    null,
+    null,
+    true
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/has-component": [
+    "has part(s)",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/has-subclass": [
+    "subclass of",
+    null,
+    null,
+    true
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/implemented-by": [
+    "implemented by",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/manifests": [
+    "manifestation of",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/related-to": [
+    "similar to",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/solves": [
+    "solved by",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/specialized-by": [
+    "specialized by",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/specializes": [
+    "specialized by",
+    null,
+    null,
+    true
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/subclass-of": [
+    "subclass of",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/tested-by": [
+    "tested by",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/approximated-by": [
+    "approximated by",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/approximates": [
+    "approximated by",
+    null,
+    null,
+    true
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/assumes": [
+    "assumes",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contained-in": [
+    "contains",
+    null,
+    null,
+    true
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains": [
+    "contains",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-analytical-solution": [
+    "contains",
+    "analytical solution",
+    "Q6775641",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-boundary-condition": [
+    "contains",
+    "boundary condition",
+    "Q6534259",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-computational-domain": [
+    "contains",
+    "computational domain",
+    "Q6775579",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-constant": [
+    "contains",
+    "constant",
+    "Q6480317",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-constraint-condition": [
+    "contains",
+    "constraint",
+    "Q6534262",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-coupling-condition": [
+    "contains",
+    "coupling condition",
+    "Q6534266",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-final-condition": [
+    "contains",
+    "final condition",
+    "Q6534267",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-governing-equation": [
+    "contains",
+    "governing equation",
+    "Q7270342",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-initial-condition": [
+    "contains",
+    "initial condition",
+    "Q6534264",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-input": [
+    "contains",
+    "input",
+    "Q6480299",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-objective": [
+    "contains",
+    "objective function",
+    "Q6534255",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-output": [
+    "contains",
+    "output",
+    "Q6480295",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-parameter": [
+    "contains",
+    "parameter",
+    "Q6480341",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-strong-formulation": [
+    "contains",
+    "strong formulation",
+    "Q6775640",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-weak-formulation": [
+    "contains",
+    "weak formulation",
+    "Q6775618",
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/discretized-by": [
+    "discretized by",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/discretizes": [
+    "discretized by",
+    null,
+    null,
+    true
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/has-weak-formulation": [
+    "has weak formulation",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-weak-formulation-of": [
+    "has weak formulation",
+    null,
+    null,
+    true
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/linearized-by": [
+    "linearized by",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/linearizes": [
+    "linearized by",
+    null,
+    null,
+    true
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/nondimensionalized-by": [
+    "nondimensionalized by",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/nondimensionalizes": [
+    "nondimensionalized by",
+    null,
+    null,
+    true
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/similar-to": [
+    "similar to",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specialized-by": [
+    "specialized by",
+    null,
+    null,
+    false
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specializes": [
+    "specialized by",
+    null,
+    null,
+    true
+   ]
+  },
+  "single relations": {
+   "Algorithm | PRelatant": [
+    "solved by",
+    true
+   ],
+   "Algorithm | SRelatant": [
+    "implemented by",
+    false
+   ],
+   "Mathematical Model | RPRelatant": [
+    "modelled by",
+    true
+   ],
+   "Mathematical Model | TRelatant": [
+    "used by",
+    false
+   ],
+   "Problem | BRelatant": [
+    "manifestation of",
+    true
+   ],
+   "Process Step | IDSRelatant": [
+    "input data set",
+    false
+   ],
+   "Process Step | ODSRelatant": [
+    "output data set",
+    false
+   ],
+   "Process Step | RFRelatant": [
+    "field of work",
+    false
+   ],
+   "Research Problem | RFRelatant": [
+    "contains",
+    true
+   ],
+   "Software | BRelatant": [
+    "tested by",
+    true
+   ],
+   "Workflow | PSRelatant": [
+    "contains",
+    false
+   ]
+  }
+ },
+ "export": {
+  "class order": [
+   "Mathematical Model",
+   "Research Problem",
+   "Formula",
+   "Computational Task",
+   "Quantity",
+   "Algorithm",
+   "Algorithmic Task",
+   "Software",
+   "Benchmark",
+   "Workflow",
+   "Process Step",
+   "Hardware",
+   "CPU Model",
+   "Dataset",
+   "Experimental Method",
+   "Experimental Equipment",
+   "Academic Discipline",
+   "Programming Language",
+   "Publication",
+   "Author",
+   "Journal"
+  ],
+  "identifier links": {
+   "DOI": "https://doi.org/",
+   "ISSN": "https://portal.issn.org/resource/ISSN/",
+   "MORwiki ID": "https://modelreduction.org/morwiki/",
+   "ORCID iD": "https://orcid.org/",
+   "QUDT constant ID": "https://qudt.org/vocab/constant/",
+   "QUDT quantity kind ID": "https://qudt.org/vocab/quantitykind/",
+   "Wikidata QID": "https://www.wikidata.org/entity/",
+   "swMath work ID": "https://www.swmath.org/software/",
+   "zbMATH author ID": "https://zbmath.org/authors/?q=ai:"
+  },
+  "plain items": {
+   "academicdiscipline": "Academic Discipline",
+   "algorithmictask": "Algorithmic Task",
+   "cpu": "CPU Model",
+   "instrument": "Experimental Equipment",
+   "method": "Experimental Method",
+   "programminglanguage": "Programming Language"
+  },
+  "quantity kinds": {
+   "Quantity": "quantity",
+   "QuantityKind": "quantity kind"
+  },
+  "qudt references": {
+   "QUDT constant ID": "qudt_constant_id",
+   "QUDT quantity kind ID": "qudt_quantitykind_id"
+  }
+ },
+ "markers": {
+  "class families": {
+   "Q127020": [
+    "algorithm"
+   ],
+   "Q159099": [
+    "publication"
+   ],
+   "Q56401": [
+    "publication"
+   ],
+   "Q56422": [
+    "programming language"
+   ],
+   "Q56552": [
+    "publication"
+   ],
+   "Q56583": [
+    "computer hardware"
+   ],
+   "Q56614": [
+    "software"
+   ],
+   "Q56751": [
+    "publication"
+   ],
+   "Q56763": [
+    "publication"
+   ],
+   "Q56854": [
+    "publication"
+   ],
+   "Q56867": [
+    "publication"
+   ],
+   "Q56885": [
+    "data set"
+   ],
+   "Q56887": [
+    "publication"
+   ],
+   "Q56888": [
+    "publication"
+   ],
+   "Q56893": [
+    "publication"
+   ],
+   "Q56927": [
+    "publication"
+   ],
+   "Q56973": [
+    "scientific journal"
+   ],
+   "Q57006": [
+    "publication"
+   ],
+   "Q57162": [
+    "human"
+   ],
+   "Q60231": [
+    "academic discipline"
+   ],
+   "Q64119": [
+    "publication"
+   ],
+   "Q6480276": [
+    "data set"
+   ],
+   "Q6480313": [
+    "data set"
+   ],
+   "Q6480367": [
+    "data set"
+   ],
+   "Q6481447": [
+    "computational task",
+    "formula",
+    "mathematical model",
+    "quantity"
+   ],
+   "Q6482820": [
+    "quantity"
+   ],
+   "Q6486603": [
+    "process step"
+   ],
+   "Q6534207": [
+    "data set"
+   ],
+   "Q6534210": [
+    "research workflow"
+   ],
+   "Q6534211": [
+    "research workflow"
+   ],
+   "Q6534212": [
+    "research workflow"
+   ],
+   "Q6534213": [
+    "research workflow"
+   ],
+   "Q6534214": [
+    "research workflow"
+   ],
+   "Q6534215": [
+    "research workflow"
+   ],
+   "Q6534237": [
+    "quantity"
+   ],
+   "Q6534245": [
+    "quantity"
+   ],
+   "Q6534247": [
+    "computational task"
+   ],
+   "Q6534290": [
+    "computational task",
+    "formula",
+    "mathematical model",
+    "quantity"
+   ],
+   "Q6534292": [
+    "research problem"
+   ],
+   "Q6672074": [
+    "computational task",
+    "formula",
+    "mathematical model",
+    "quantity"
+   ],
+   "Q6672075": [
+    "formula"
+   ],
+   "Q6672076": [
+    "mathematical model"
+   ],
+   "Q6672077": [
+    "formula"
+   ],
+   "Q6672078": [
+    "mathematical model"
+   ],
+   "Q6672079": [
+    "formula"
+   ],
+   "Q6672080": [
+    "mathematical model"
+   ],
+   "Q6672081": [
+    "formula"
+   ],
+   "Q6672082": [
+    "mathematical model"
+   ],
+   "Q6672083": [
+    "formula"
+   ],
+   "Q6672084": [
+    "mathematical model"
+   ],
+   "Q6672085": [
+    "computational task"
+   ],
+   "Q6672086": [
+    "formula"
+   ],
+   "Q6672087": [
+    "computational task"
+   ],
+   "Q6672088": [
+    "formula"
+   ],
+   "Q6672089": [
+    "mathematical model"
+   ],
+   "Q6672090": [
+    "formula"
+   ],
+   "Q6672091": [
+    "mathematical model"
+   ],
+   "Q6672092": [
+    "formula"
+   ],
+   "Q6672093": [
+    "mathematical model"
+   ],
+   "Q6672094": [
+    "formula"
+   ],
+   "Q6672095": [
+    "mathematical model"
+   ],
+   "Q6672097": [
+    "computational task",
+    "formula",
+    "mathematical model",
+    "quantity"
+   ],
+   "Q6672107": [
+    "formula"
+   ],
+   "Q6672110": [
+    "mathematical model"
+   ],
+   "Q6672112": [
+    "mathematical model"
+   ],
+   "Q6672113": [
+    "quantity"
+   ],
+   "Q6672114": [
+    "quantity"
+   ],
+   "Q6672115": [
+    "quantity"
+   ],
+   "Q6672116": [
+    "quantity"
+   ],
+   "Q6672117": [
+    "quantity"
+   ],
+   "Q6775538": [
+    "quantity"
+   ],
+   "Q6775539": [
+    "computational task"
+   ],
+   "Q6775540": [
+    "quantity"
+   ],
+   "Q6775541": [
+    "quantity"
+   ],
+   "Q6775542": [
+    "computational task"
+   ],
+   "Q6775543": [
+    "quantity"
+   ],
+   "Q6775544": [
+    "quantity"
+   ],
+   "Q6775545": [
+    "quantity"
+   ],
+   "Q6775546": [
+    "computational task"
+   ],
+   "Q6775547": [
+    "quantity"
+   ],
+   "Q6775548": [
+    "quantity"
+   ],
+   "Q6775549": [
+    "computational task"
+   ],
+   "Q6775550": [
+    "formula"
+   ],
+   "Q6775551": [
+    "mathematical model"
+   ],
+   "Q6775552": [
+    "quantity"
+   ],
+   "Q6775553": [
+    "quantity"
+   ],
+   "Q6775554": [
+    "quantity"
+   ],
+   "Q6775555": [
+    "quantity"
+   ],
+   "Q6775556": [
+    "quantity"
+   ],
+   "Q6775557": [
+    "quantity"
+   ],
+   "Q6775701": [
+    "algorithmic task"
+   ],
+   "Q6822213": [
+    "computational task",
+    "formula",
+    "mathematical model",
+    "quantity"
+   ],
+   "Q6822417": [
+    "computational task",
+    "formula",
+    "mathematical model",
+    "quantity"
+   ],
+   "Q6824240": [
+    "computational task",
+    "formula",
+    "mathematical model",
+    "quantity"
+   ],
+   "Q6825282": [
+    "benchmark"
+   ],
+   "Q68657": [
+    "research workflow"
+   ],
+   "Q68663": [
+    "mathematical model"
+   ],
+   "Q68669": [
+    "method"
+   ],
+   "Q7171486": [
+    "CPU model"
+   ],
+   "Q7226901": [
+    "research workflow"
+   ],
+   "Q7226902": [
+    "research workflow"
+   ],
+   "Q7226903": [
+    "research workflow"
+   ],
+   "Q7226904": [
+    "research workflow"
+   ],
+   "Q7226905": [
+    "research workflow"
+   ],
+   "Q77076": [
+    "research tool"
+   ],
+   "Q96183": [
+    "formula"
+   ]
+  },
+  "data properties": {
+   "equation": {
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-chemical-constant": "Q6672074",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-deterministic": "Q6672075",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dimensional": "Q6775550",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dimensionless": "Q6672079",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dynamic": "Q6672081",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-integro-differential-equation": "Q6824240",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-linear": "Q6672107",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-mathematical-constant": "Q6672097",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-not-linear": "Q6672086",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-ordinary-differential-equation": "Q6481447",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-partial-differential-equation": "Q6822213",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-physical-constant": "Q6534290",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-space-continuous": "Q6672088",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-space-discrete": "Q6672092",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-static": "Q6672083",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-stochastic": "Q6672077",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-stochastic-differential-equation": "Q6822417",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-time-continuous": "Q6672090",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-time-discrete": "Q6672094"
+   },
+   "model": {
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-chemical-constant": "Q6672074",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-deterministic": "Q6672076",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dimensional": "Q6775551",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dimensionless": "Q6672080",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dynamic": "Q6672082",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-integro-differential-equation": "Q6824240",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-linear": "Q6672112",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-mathematical-constant": "Q6672097",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-not-linear": "Q6672110",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-ordinary-differential-equation": "Q6481447",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-partial-differential-equation": "Q6822213",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-physical-constant": "Q6534290",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-space-continuous": "Q6672089",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-space-discrete": "Q6672093",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-static": "Q6672084",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-stochastic": "Q6672078",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-stochastic-differential-equation": "Q6822417",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-time-continuous": "Q6672091",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-time-discrete": "Q6672095"
+   },
+   "quantity": {
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-chemical-constant": "Q6672074",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-deterministic": "Q6775543",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dimensional": "Q6775552",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dimensionless": "Q6482820",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dynamic": "Q6672114",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-integro-differential-equation": "Q6824240",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-linear": null,
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-mathematical-constant": "Q6672097",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-not-linear": null,
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-ordinary-differential-equation": "Q6481447",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-partial-differential-equation": "Q6822213",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-physical-constant": "Q6534290",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-space-continuous": "Q6672116",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-space-discrete": "Q6672117",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-static": "Q6672115",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-stochastic": "Q6775555",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-stochastic-differential-equation": "Q6822417",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-time-continuous": "Q6775540",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-time-discrete": "Q6775547"
+   },
+   "quantity kind": {
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-chemical-constant": "Q6672074",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-deterministic": "Q6775544",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dimensional": "Q6775553",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dimensionless": "Q6672113",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dynamic": "Q6775554",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-integro-differential-equation": "Q6824240",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-linear": null,
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-mathematical-constant": "Q6672097",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-not-linear": null,
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-ordinary-differential-equation": "Q6481447",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-partial-differential-equation": "Q6822213",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-physical-constant": "Q6534290",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-space-continuous": "Q6775538",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-space-discrete": "Q6775545",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-static": "Q6775557",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-stochastic": "Q6775556",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-stochastic-differential-equation": "Q6822417",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-time-continuous": "Q6775541",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-time-discrete": "Q6775548"
+   },
+   "task": {
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-chemical-constant": "Q6672074",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-deterministic": null,
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dimensional": null,
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dimensionless": null,
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dynamic": null,
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-integro-differential-equation": "Q6824240",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-linear": "Q6672085",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-mathematical-constant": "Q6672097",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-not-linear": "Q6672087",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-ordinary-differential-equation": "Q6481447",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-partial-differential-equation": "Q6822213",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-physical-constant": "Q6534290",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-space-continuous": "Q6775539",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-space-discrete": "Q6775546",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-static": null,
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-stochastic": null,
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-stochastic-differential-equation": "Q6822417",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-time-continuous": "Q6775542",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-time-discrete": "Q6775549"
+   }
+  },
+  "families": {
+   "CPU model": [
+    [],
+    []
+   ],
+   "academic discipline": [
+    [],
+    []
+   ],
+   "algorithm": [
+    [],
+    []
+   ],
+   "algorithmic task": [
+    [],
+    []
+   ],
+   "benchmark": [
+    [],
+    []
+   ],
+   "computational task": [
+    [],
+    [
+     "task"
+    ]
+   ],
+   "computer hardware": [
+    [],
+    []
+   ],
+   "data set": [
+    [
+     "binary data",
+     "text data",
+     "proprietary information",
+     "open data"
+    ],
+    []
+   ],
+   "formula": [
+    [],
+    [
+     "equation"
+    ]
+   ],
+   "human": [
+    [],
+    []
+   ],
+   "mathematical model": [
+    [],
+    [
+     "model"
+    ]
+   ],
+   "method": [
+    [],
+    []
+   ],
+   "process step": [
+    [],
+    []
+   ],
+   "programming language": [
+    [],
+    []
+   ],
+   "publication": [
+    [
+     "scholarly article",
+     "book",
+     "chapter",
+     "monograph",
+     "conference paper",
+     "proceedings",
+     "report",
+     "dissertation",
+     "doctoral thesis",
+     "preprint",
+     "presentation",
+     "poster"
+    ],
+    []
+   ],
+   "quantity": [
+    [
+     "kind of quantity"
+    ],
+    [
+     "quantity",
+     "quantity kind"
+    ]
+   ],
+   "research problem": [
+    [],
+    []
+   ],
+   "research tool": [
+    [],
+    []
+   ],
+   "research workflow": [
+    [
+     "transferable research workflow",
+     "mathematically reproducible research workflow",
+     "runtime reproducible research workflow",
+     "result reproducible research workflow",
+     "original platform reproducible research workflow",
+     "cross-platform reproducible research workflow",
+     "mathematically irreproducible research workflow",
+     "runtime irreproducible research workflow",
+     "result irreproducible research workflow",
+     "original platform irreproducible research workflow",
+     "cross-platform irreproducible research workflow"
+    ],
+    []
+   ],
+   "scientific journal": [
+    [],
+    []
+   ],
+   "software": [
+    [],
+    []
+   ]
+  },
+  "irreproducibility": {
+   "mathematical": "mathematically irreproducible research workflow",
+   "originalplatform": "original platform irreproducible research workflow",
+   "otherplatform": "cross-platform irreproducible research workflow",
+   "result": "result irreproducible research workflow",
+   "runtime": "runtime irreproducible research workflow"
+  },
+  "reproducibility": {
+   "mathematical": "mathematically reproducible research workflow",
+   "originalplatform": "original platform reproducible research workflow",
+   "otherplatform": "cross-platform reproducible research workflow",
+   "result": "result reproducible research workflow",
+   "runtime": "runtime reproducible research workflow"
+  },
+  "sections": {
+   "algorithm": {
+    "algorithm": {
+     "cls": "algorithm",
+     "community": "MathAlgoDB",
+     "profile": "MaRDI algorithm profile",
+     "qids": {
+      "class": "Q127020",
+      "community": "Q6830558",
+      "profile": "Q6503323"
+     }
+    },
+    "author": {
+     "cls": "human",
+     "community": null,
+     "profile": "MaRDI person profile",
+     "qids": {
+      "class": "Q57162",
+      "community": null,
+      "profile": "Q5976445"
+     }
+    },
+    "benchmark": {
+     "cls": "benchmark",
+     "community": "MathAlgoDB",
+     "profile": null,
+     "qids": {
+      "class": "Q6825282",
+      "community": "Q6830558",
+      "profile": null
+     }
+    },
+    "book": {
+     "cls": "book",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56401",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "chapter": {
+     "cls": "chapter",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56552",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "conference paper": {
+     "cls": "conference paper",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56888",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "dissertation": {
+     "cls": "dissertation",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56927",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "doctoral thesis": {
+     "cls": "doctoral thesis",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q64119",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "implementing software": {
+     "cls": "software",
+     "community": "MathAlgoDB",
+     "profile": "MaRDI software profile",
+     "qids": {
+      "class": "Q56614",
+      "community": "Q6830558",
+      "profile": "Q5976450"
+     }
+    },
+    "journal": {
+     "cls": "scientific journal",
+     "community": null,
+     "profile": "MaRDI journal profile",
+     "qids": {
+      "class": "Q56973",
+      "community": null,
+      "profile": "Q6767915"
+     }
+    },
+    "monograph": {
+     "cls": "monograph",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56763",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "poster": {
+     "cls": "poster",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56854",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "preprint": {
+     "cls": "preprint",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q159099",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "presentation": {
+     "cls": "presentation",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56867",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "problem": {
+     "cls": "algorithmic task",
+     "community": "MathAlgoDB",
+     "profile": "MaRDI task profile",
+     "qids": {
+      "class": "Q6775701",
+      "community": "Q6830558",
+      "profile": "Q6534272"
+     }
+    },
+    "proceedings": {
+     "cls": "proceedings",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56893",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "programminglanguage": {
+     "cls": "programming language",
+     "community": null,
+     "profile": null,
+     "qids": {
+      "class": "Q56422",
+      "community": null,
+      "profile": null
+     }
+    },
+    "publication": {
+     "cls": "publication",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56751",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "report": {
+     "cls": "report",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q57006",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "scholarly article": {
+     "cls": "scholarly article",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56887",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "software": {
+     "cls": "software",
+     "community": null,
+     "profile": "MaRDI software profile",
+     "qids": {
+      "class": "Q56614",
+      "community": null,
+      "profile": "Q5976450"
+     }
+    }
+   },
+   "model": {
+    "author": {
+     "cls": "human",
+     "community": null,
+     "profile": "MaRDI person profile",
+     "qids": {
+      "class": "Q57162",
+      "community": null,
+      "profile": "Q5976445"
+     }
+    },
+    "book": {
+     "cls": "book",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56401",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "chapter": {
+     "cls": "chapter",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56552",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "conference paper": {
+     "cls": "conference paper",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56888",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "dissertation": {
+     "cls": "dissertation",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56927",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "doctoral thesis": {
+     "cls": "doctoral thesis",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q64119",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "field": {
+     "cls": "academic discipline",
+     "community": "MathModDB",
+     "profile": "MaRDI research field profile",
+     "qids": {
+      "class": "Q60231",
+      "community": "Q6534265",
+      "profile": "Q6534268"
+     }
+    },
+    "formulation": {
+     "cls": "formula",
+     "community": "MathModDB",
+     "profile": "MaRDI formula profile",
+     "qids": {
+      "class": "Q96183",
+      "community": "Q6534265",
+      "profile": "Q5981696"
+     }
+    },
+    "journal": {
+     "cls": "scientific journal",
+     "community": null,
+     "profile": "MaRDI journal profile",
+     "qids": {
+      "class": "Q56973",
+      "community": null,
+      "profile": "Q6767915"
+     }
+    },
+    "model": {
+     "cls": "mathematical model",
+     "community": "MathModDB",
+     "profile": "MaRDI model profile",
+     "qids": {
+      "class": "Q68663",
+      "community": "Q6534265",
+      "profile": "Q6534270"
+     }
+    },
+    "monograph": {
+     "cls": "monograph",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56763",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "poster": {
+     "cls": "poster",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56854",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "preprint": {
+     "cls": "preprint",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q159099",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "presentation": {
+     "cls": "presentation",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56867",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "problem": {
+     "cls": "research problem",
+     "community": "MathModDB",
+     "profile": "MaRDI research problem profile",
+     "qids": {
+      "class": "Q6534292",
+      "community": "Q6534265",
+      "profile": "Q6534269"
+     }
+    },
+    "proceedings": {
+     "cls": "proceedings",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56893",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "publication": {
+     "cls": "publication",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56751",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "quantity": {
+     "cls": "quantity",
+     "community": "MathModDB",
+     "profile": "MaRDI quantity profile",
+     "qids": {
+      "class": "Q6534237",
+      "community": "Q6534265",
+      "profile": "Q6534271"
+     }
+    },
+    "quantity kind": {
+     "cls": "kind of quantity",
+     "community": "MathModDB",
+     "profile": "MaRDI quantity profile",
+     "qids": {
+      "class": "Q6534245",
+      "community": "Q6534265",
+      "profile": "Q6534271"
+     }
+    },
+    "report": {
+     "cls": "report",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q57006",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "scholarly article": {
+     "cls": "scholarly article",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56887",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "task": {
+     "cls": "computational task",
+     "community": "MathModDB",
+     "profile": "MaRDI task profile",
+     "qids": {
+      "class": "Q6534247",
+      "community": "Q6534265",
+      "profile": "Q6534272"
+     }
+    }
+   },
+   "workflow": {
+    "academicdiscipline": {
+     "cls": "academic discipline",
+     "community": "MathModDB",
+     "profile": "MaRDI research field profile",
+     "qids": {
+      "class": "Q60231",
+      "community": "Q6534265",
+      "profile": "Q6534268"
+     }
+    },
+    "algorithm": {
+     "cls": "algorithm",
+     "community": "MathAlgoDB",
+     "profile": "MaRDI algorithm profile",
+     "qids": {
+      "class": "Q127020",
+      "community": "Q6830558",
+      "profile": "Q6503323"
+     }
+    },
+    "algorithmictask": {
+     "cls": "algorithmic task",
+     "community": "MathAlgoDB",
+     "profile": "MaRDI task profile",
+     "qids": {
+      "class": "Q6775701",
+      "community": "Q6830558",
+      "profile": "Q6534272"
+     }
+    },
+    "author": {
+     "cls": "human",
+     "community": null,
+     "profile": "MaRDI person profile",
+     "qids": {
+      "class": "Q57162",
+      "community": null,
+      "profile": "Q5976445"
+     }
+    },
+    "book": {
+     "cls": "book",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56401",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "chapter": {
+     "cls": "chapter",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56552",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "conference paper": {
+     "cls": "conference paper",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56888",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "cpu": {
+     "cls": "CPU model",
+     "community": null,
+     "profile": null,
+     "qids": {
+      "class": "Q7171486",
+      "community": null,
+      "profile": null
+     }
+    },
+    "dataset": {
+     "cls": "data set",
+     "community": null,
+     "profile": "MaRDI data set profile",
+     "qids": {
+      "class": "Q56885",
+      "community": null,
+      "profile": "Q5984635"
+     }
+    },
+    "dissertation": {
+     "cls": "dissertation",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56927",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "doctoral thesis": {
+     "cls": "doctoral thesis",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q64119",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "hardware": {
+     "cls": "computer hardware",
+     "community": null,
+     "profile": null,
+     "qids": {
+      "class": "Q56583",
+      "community": null,
+      "profile": null
+     }
+    },
+    "implementing software": {
+     "cls": "software",
+     "community": "MathAlgoDB",
+     "profile": "MaRDI software profile",
+     "qids": {
+      "class": "Q56614",
+      "community": "Q6830558",
+      "profile": "Q5976450"
+     }
+    },
+    "instrument": {
+     "cls": "research tool",
+     "community": null,
+     "profile": null,
+     "qids": {
+      "class": "Q77076",
+      "community": null,
+      "profile": null
+     }
+    },
+    "journal": {
+     "cls": "scientific journal",
+     "community": null,
+     "profile": "MaRDI journal profile",
+     "qids": {
+      "class": "Q56973",
+      "community": null,
+      "profile": "Q6767915"
+     }
+    },
+    "method": {
+     "cls": "method",
+     "community": null,
+     "profile": null,
+     "qids": {
+      "class": "Q68669",
+      "community": null,
+      "profile": null
+     }
+    },
+    "monograph": {
+     "cls": "monograph",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56763",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "poster": {
+     "cls": "poster",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56854",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "preprint": {
+     "cls": "preprint",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q159099",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "presentation": {
+     "cls": "presentation",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56867",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "proceedings": {
+     "cls": "proceedings",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56893",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "processstep": {
+     "cls": "process step",
+     "community": null,
+     "profile": null,
+     "qids": {
+      "class": "Q6486603",
+      "community": null,
+      "profile": null
+     }
+    },
+    "programminglanguage": {
+     "cls": "programming language",
+     "community": null,
+     "profile": null,
+     "qids": {
+      "class": "Q56422",
+      "community": null,
+      "profile": null
+     }
+    },
+    "publication": {
+     "cls": "publication",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56751",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "report": {
+     "cls": "report",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q57006",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "scholarly article": {
+     "cls": "scholarly article",
+     "community": null,
+     "profile": "MaRDI publication profile",
+     "qids": {
+      "class": "Q56887",
+      "community": null,
+      "profile": "Q5976449"
+     }
+    },
+    "software": {
+     "cls": "software",
+     "community": null,
+     "profile": "MaRDI software profile",
+     "qids": {
+      "class": "Q56614",
+      "community": null,
+      "profile": "Q5976450"
+     }
+    },
+    "workflow": {
+     "cls": "research workflow",
+     "community": null,
+     "profile": "MaRDI workflow profile",
+     "qids": {
+      "class": "Q68657",
+      "community": null,
+      "profile": "Q6534216"
+     }
+    }
+   }
+  }
+ },
+ "model": {
+  "contradicting properties": [
+   [
+    "is_deterministic",
+    "is_stochastic"
+   ],
+   [
+    "is_dimensionless",
+    "is_dimensional"
+   ],
+   [
+    "is_dynamic",
+    "is_static"
+   ],
+   [
+    "is_linear",
+    "is_not_linear"
+   ],
+   [
+    "is_space_continuous",
+    "is_space_discrete"
+   ],
+   [
+    "is_time_continuous",
+    "is_time_discrete"
+   ],
+   [
+    "is_mathematical_constant",
+    "is_physical_constant"
+   ],
+   [
+    "is_mathematical_constant",
+    "is_chemical_constant"
+   ],
+   [
+    "is_physical_constant",
+    "is_chemical_constant"
+   ],
+   [
+    "is_ordinary_differential_equation",
+    "is_partial_differential_equation"
+   ],
+   [
+    "is_ordinary_differential_equation",
+    "is_stochastic_differential_equation"
+   ],
+   [
+    "is_ordinary_differential_equation",
+    "is_integro_differential_equation"
+   ],
+   [
+    "is_partial_differential_equation",
+    "is_stochastic_differential_equation"
+   ],
+   [
+    "is_partial_differential_equation",
+    "is_integro_differential_equation"
+   ],
+   [
+    "is_stochastic_differential_equation",
+    "is_integro_differential_equation"
+   ]
+  ],
+  "preview map": [
+   [
+    "model",
+    "formulation",
+    "assumption",
+    "assumptionMapped"
+   ],
+   [
+    "task",
+    "formulation",
+    "assumption",
+    "assumptionMapped"
+   ],
+   [
+    "formulation",
+    "formulation",
+    "assumption",
+    "assumptionMapped"
+   ],
+   [
+    "quantity",
+    "formulation",
+    "assumption",
+    "assumptionMapped"
+   ]
+  ],
+  "preview map of quantities": [
+   "formulation",
+   "quantity"
+  ],
+  "properties of a class": {
+   "formulation": [
+    "is_linear",
+    "is_not_linear",
+    "is_dynamic",
+    "is_static",
+    "is_deterministic",
+    "is_stochastic",
+    "is_dimensionless",
+    "is_dimensional",
+    "is_time_continuous",
+    "is_time_discrete",
+    "is_space_continuous",
+    "is_space_discrete",
+    "is_ordinary_differential_equation",
+    "is_partial_differential_equation",
+    "is_stochastic_differential_equation",
+    "is_integro_differential_equation"
+   ],
+   "model": [
+    "is_linear",
+    "is_not_linear",
+    "is_dynamic",
+    "is_static",
+    "is_deterministic",
+    "is_stochastic",
+    "is_dimensionless",
+    "is_dimensional",
+    "is_time_continuous",
+    "is_time_discrete",
+    "is_space_continuous",
+    "is_space_discrete"
+   ],
+   "quantity": [
+    "is_chemical_constant",
+    "is_mathematical_constant",
+    "is_physical_constant",
+    "is_dynamic",
+    "is_static",
+    "is_deterministic",
+    "is_stochastic",
+    "is_dimensionless",
+    "is_dimensional",
+    "is_time_continuous",
+    "is_time_discrete",
+    "is_space_continuous",
+    "is_space_discrete"
+   ],
+   "task": [
+    "is_linear",
+    "is_not_linear",
+    "is_time_continuous",
+    "is_time_discrete",
+    "is_space_continuous",
+    "is_space_discrete"
+   ]
+  },
+  "references": [
+   "qudt_quantitykind_id",
+   "qudt_constant_id"
+  ],
+  "relatant questions": {
+   "Quantity | Quantity": "QQRelatant",
+   "Quantity | QuantityKind": "QQKRelatant",
+   "QuantityKind | Quantity": "QKQRelatant",
+   "QuantityKind | QuantityKind": "QKQKRelatant"
+  },
+  "relation questions": {
+   "Quantity | Quantity": "Q2Q",
+   "Quantity | QuantityKind": "Q2QK",
+   "QuantityKind | Quantity": "QK2Q",
+   "QuantityKind | QuantityKind": "QK2QK"
+  },
+  "relations of the fill-in": {
+   "Field": [
+    "specialized_by",
+    "specializes",
+    "similar_to"
+   ],
+   "Formulation": [
+    "specialized_by",
+    "specializes",
+    "discretized_by",
+    "discretizes",
+    "approximated_by",
+    "approximates",
+    "linearized_by",
+    "linearizes",
+    "nondimensionalized_by",
+    "nondimensionalizes",
+    "similar_to",
+    "has_weak_formulation",
+    "is_weak_formulation_of"
+   ],
+   "MF2MF": [
+    "assumes",
+    "contains_formulation",
+    "contains_boundary_condition",
+    "contains_constraint_condition",
+    "contains_coupling_condition",
+    "contains_initial_condition",
+    "contains_final_condition"
+   ],
+   "MM2MF": [
+    "assumes",
+    "contains_analytical_solution",
+    "contains_governing_equation",
+    "contains_computational_domain",
+    "contains_weak_formulation",
+    "contains_strong_formulation",
+    "contains_formulation",
+    "contains_boundary_condition",
+    "contains_constraint_condition",
+    "contains_coupling_condition",
+    "contains_initial_condition",
+    "contains_final_condition"
+   ],
+   "MM2RP": [
+    "models"
+   ],
+   "MM2T": [
+    "used_by"
+   ],
+   "Model": [
+    "specialized_by",
+    "specializes",
+    "discretized_by",
+    "discretizes",
+    "contained_in_model",
+    "contains_model",
+    "approximated_by",
+    "approximates",
+    "linearized_by",
+    "linearizes",
+    "similar_to",
+    "has_weak_formulation",
+    "is_weak_formulation_of"
+   ],
+   "Problem": [
+    "specialized_by",
+    "specializes",
+    "similar_to"
+   ],
+   "Quantity": [
+    "specialized_by",
+    "specializes",
+    "approximated_by",
+    "approximates",
+    "discretized_by",
+    "discretizes",
+    "linearized_by",
+    "linearizes",
+    "nondimensionalized_by",
+    "nondimensionalizes",
+    "similar_to"
+   ],
+   "RP2RF": [
+    "contained_in_field"
+   ],
+   "T2MF": [
+    "assumes",
+    "contains_analytical_solution",
+    "contains_governing_equation",
+    "contains_computational_domain",
+    "contains_weak_formulation",
+    "contains_strong_formulation",
+    "contains_formulation",
+    "contains_boundary_condition",
+    "contains_constraint_condition",
+    "contains_coupling_condition",
+    "contains_initial_condition",
+    "contains_final_condition"
+   ],
+   "T2Q": [
+    "contains_input",
+    "contains_output",
+    "contains_objective",
+    "contains_parameter",
+    "contains_constant"
+   ],
+   "Task": [
+    "specialized_by",
+    "specializes",
+    "discretized_by",
+    "discretizes",
+    "contained_in_task",
+    "contains_task",
+    "approximated_by",
+    "approximates",
+    "linearized_by",
+    "linearizes",
+    "similar_to"
+   ]
+  },
+  "with assumption": [
+   "specialized_by",
+   "specializes",
+   "approximated_by",
+   "approximates"
+  ]
+ },
+ "modules": {
+  "algorithm": {
+   "fills": {
+    "AT": [
+     "Problem",
+     "_fill_problem_batch"
+    ],
+    "B": [
+     "Benchmark",
+     "_fill_benchmark_batch"
+    ],
+    "S": [
+     "Software",
+     "_fill_software_batch"
+    ]
+   },
+   "relation targets": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/algorithm/problem-relatant": {
+     "prefix": "AT",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/problem/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/problem"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/algorithm/software-relatant": {
+     "prefix": "S",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/software/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/software"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/problem/benchmark-relatant": {
+     "prefix": "B",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/benchmark/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/benchmark"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/software/benchmark-relatant": {
+     "prefix": "B",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/benchmark/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/benchmark"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/software/dependency-relatant": {
+     "prefix": "S",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/software/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/software"
+    }
+   }
+  },
+  "model": {
+   "fills": {
+    "AD": [
+     "Research Field",
+     "_fill_field_batch"
+    ],
+    "CT": [
+     "Task",
+     "_fill_task_batch"
+    ],
+    "F": [
+     "Mathematical Formulation",
+     "_fill_formulation_batch"
+    ],
+    "QQK": [
+     "Quantity",
+     "_fill_quantity_batch"
+    ],
+    "RP": [
+     "Research Problem",
+     "_fill_problem_batch"
+    ]
+   },
+   "relation targets": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/element/quantity": {
+     "prefix": "QQK",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/quantity/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/quantity"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/formulation-assumption": {
+     "prefix": "F",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/formulation/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/formulation"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/formulation-relatant": {
+     "prefix": "F",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/formulation/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/formulation"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/formulation-relatant": {
+     "prefix": "F",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/formulation/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/formulation"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/model-assumption": {
+     "prefix": "F",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/formulation/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/formulation"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/problem-relatant": {
+     "prefix": "RP",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/problem/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/problem"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/task-relatant": {
+     "prefix": "CT",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/task/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/task"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/problem/field-relatant": {
+     "prefix": "AD",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/field/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/field"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/element/quantity": {
+     "prefix": "QQK",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/quantity/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/quantity"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/quantity-to-quantity/assumption": {
+     "prefix": "F",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/formulation/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/formulation"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/formulation-relatant": {
+     "prefix": "F",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/formulation/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/formulation"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/quantity-relatant": {
+     "prefix": "QQK",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/quantity/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/quantity"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/task-assumption": {
+     "prefix": "F",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/formulation/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/formulation"
+    }
+   }
+  },
+  "search": {
+   "fills": {},
+   "relation targets": null
+  },
+  "workflow": {
+   "fills": {
+    "A": [
+     "Algorithm",
+     "_fill_algorithm_batch"
+    ],
+    "DS": [
+     "Data Set",
+     "_fill_data_set_batch"
+    ],
+    "HW": [
+     "Hardware",
+     "_fill_hardware_batch"
+    ],
+    "PS": [
+     "Process Step",
+     "_fill_process_step_batch"
+    ],
+    "S": [
+     "Software",
+     "_fill_software_batch"
+    ]
+   },
+   "relation targets": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/algorithm/software-relatant": {
+     "prefix": "S",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/software/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/software"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/processstep/algorithm-relatant": {
+     "prefix": "A",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/algorithm/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/algorithm"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/processstep/hardware-relatant": {
+     "prefix": "HW",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/hardware/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/hardware"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/processstep/input-data-set-relatant": {
+     "prefix": "DS",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/dataset/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/dataset"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/processstep/output-data-set-relatant": {
+     "prefix": "DS",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/dataset/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/dataset"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/processstep/software-relatant": {
+     "prefix": "S",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/software/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/software"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/software/dependency-relatant": {
+     "prefix": "S",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/software/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/software"
+    },
+    "https://rdmo.mardi4nfdi.de/terms/domain/workflow/step-relatant": {
+     "prefix": "PS",
+     "question_id": "https://rdmo.mardi4nfdi.de/terms/domain/processstep/id",
+     "question_set": "https://rdmo.mardi4nfdi.de/terms/domain/processstep"
+    }
+   }
+  }
+ },
+ "ontologies": {
+  "mathalgodb": {
+   "component_of": [
+    "component of",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/component-of"
+   ],
+   "has_component": [
+    "has component",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/has-component"
+   ],
+   "has_subclass": [
+    "has subclass",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/has-subclass"
+   ],
+   "implemented_by": [
+    "implemented by",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/implemented-by"
+   ],
+   "manifests": [
+    "manifests",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/manifests"
+   ],
+   "related_to": [
+    "related to",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/related-to"
+   ],
+   "solves": [
+    "solves",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/solves"
+   ],
+   "specialized_by": [
+    "specialized by",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/specialized-by"
+   ],
+   "specializes": [
+    "specializes",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/specializes"
+   ],
+   "subclass_of": [
+    "subclass of",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/subclass-of"
+   ],
+   "tested_by": [
+    "tested by",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/tested-by"
+   ]
+  },
+  "mathmoddb": {
+   "Quantity": [
+    "Quantity",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/quantity"
+   ],
+   "QuantityKind": [
+    "Quantity Kind",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/quantity-kind"
+   ],
+   "approximated_by": [
+    "approximated by",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/approximated-by"
+   ],
+   "approximates": [
+    "approximates",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/approximates"
+   ],
+   "assumes": [
+    "assumes",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/assumes"
+   ],
+   "contained_in": [
+    "contained in",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contained-in"
+   ],
+   "contained_in_field": [
+    "contained in",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contained-in"
+   ],
+   "contained_in_model": [
+    "contained in",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contained-in"
+   ],
+   "contained_in_task": [
+    "contained in",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contained-in"
+   ],
+   "contained_in_workflow": [
+    "contained in",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contained-in"
+   ],
+   "contains": [
+    "contains",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains"
+   ],
+   "contains_analytical_solution": [
+    "contains analytical solution",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-analytical-solution"
+   ],
+   "contains_boundary_condition": [
+    "contains boundary condition",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-boundary-condition"
+   ],
+   "contains_computational_domain": [
+    "contains computational domain",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-computational-domain"
+   ],
+   "contains_constant": [
+    "contains constant",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-constant"
+   ],
+   "contains_constraint_condition": [
+    "contains constraint condition",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-constraint-condition"
+   ],
+   "contains_coupling_condition": [
+    "contains coupling condition",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-coupling-condition"
+   ],
+   "contains_final_condition": [
+    "contains final condition",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-final-condition"
+   ],
+   "contains_formulation": [
+    "contains",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains"
+   ],
+   "contains_governing_equation": [
+    "contains governing equation",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-governing-equation"
+   ],
+   "contains_initial_condition": [
+    "contains initial condition",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-initial-condition"
+   ],
+   "contains_input": [
+    "contains input",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-input"
+   ],
+   "contains_model": [
+    "contains",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains"
+   ],
+   "contains_objective": [
+    "contains objective",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-objective"
+   ],
+   "contains_output": [
+    "contains output",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-output"
+   ],
+   "contains_parameter": [
+    "contains parameter",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-parameter"
+   ],
+   "contains_strong_formulation": [
+    "contains strong formulation",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-strong-formulation"
+   ],
+   "contains_task": [
+    "contains",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains"
+   ],
+   "contains_weak_formulation": [
+    "contains weak formulation",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-weak-formulation"
+   ],
+   "contains_workflow": [
+    "contains",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains"
+   ],
+   "discretized_by": [
+    "discretized by",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/discretized-by"
+   ],
+   "discretizes": [
+    "discretizes",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/discretizes"
+   ],
+   "has_weak_formulation": [
+    "has weak formulation",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/has-weak-formulation"
+   ],
+   "is_chemical_constant": [
+    "is chemical constant",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-chemical-constant"
+   ],
+   "is_deterministic": [
+    "is deterministic",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-deterministic"
+   ],
+   "is_dimensional": [
+    "is dimensional",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dimensional"
+   ],
+   "is_dimensionless": [
+    "is dimensionless",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dimensionless"
+   ],
+   "is_dynamic": [
+    "is dynamic",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-dynamic"
+   ],
+   "is_integro_differential_equation": [
+    "is integro-differential equation",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-integro-differential-equation"
+   ],
+   "is_linear": [
+    "is linear",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-linear"
+   ],
+   "is_mathematical_constant": [
+    "is mathematical constant",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-mathematical-constant"
+   ],
+   "is_not_linear": [
+    "is not linear",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-not-linear"
+   ],
+   "is_ordinary_differential_equation": [
+    "is ordinary differential equation",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-ordinary-differential-equation"
+   ],
+   "is_partial_differential_equation": [
+    "is partial differential equation",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-partial-differential-equation"
+   ],
+   "is_physical_constant": [
+    "is physical constant",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-physical-constant"
+   ],
+   "is_space_continuous": [
+    "is space-continuous",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-space-continuous"
+   ],
+   "is_space_discrete": [
+    "is space-discrete",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-space-discrete"
+   ],
+   "is_static": [
+    "is static",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-static"
+   ],
+   "is_stochastic": [
+    "is stochastic",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-stochastic"
+   ],
+   "is_stochastic_differential_equation": [
+    "is stochastic differential equation",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-stochastic-differential-equation"
+   ],
+   "is_time_continuous": [
+    "is time-continuous",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-time-continuous"
+   ],
+   "is_time_discrete": [
+    "is time-discrete",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-time-discrete"
+   ],
+   "is_weak_formulation_of": [
+    "is weak formulation of",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-weak-formulation-of"
+   ],
+   "linearized_by": [
+    "linearized by",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/linearized-by"
+   ],
+   "linearizes": [
+    "linearizes",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/linearizes"
+   ],
+   "models": [
+    "models",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/models"
+   ],
+   "nondimensionalized_by": [
+    "nondimensionalized by",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/nondimensionalized-by"
+   ],
+   "nondimensionalizes": [
+    "nondimensionalizes",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/nondimensionalizes"
+   ],
+   "similar_to": [
+    "similar to",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/similar-to"
+   ],
+   "specialized_by": [
+    "specialized by",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specialized-by"
+   ],
+   "specializes": [
+    "specializes",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specializes"
+   ],
+   "used_by": [
+    "used by",
+    "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/used-by"
+   ]
+  },
+  "publication": {
+   "analyzes": [
+    "analyzes",
+    "https://rdmo.mardi4nfdi.de/terms/options/mardmo/analyzes"
+   ],
+   "applies": [
+    "applies",
+    "https://rdmo.mardi4nfdi.de/terms/options/mardmo/applies"
+   ],
+   "documents": [
+    "documents",
+    "https://rdmo.mardi4nfdi.de/terms/options/mardmo/documents"
+   ],
+   "invents": [
+    "invents",
+    "https://rdmo.mardi4nfdi.de/terms/options/mardmo/invents"
+   ],
+   "studies": [
+    "studies",
+    "https://rdmo.mardi4nfdi.de/terms/options/mardmo/studies"
+   ],
+   "surveys": [
+    "surveys",
+    "https://rdmo.mardi4nfdi.de/terms/options/mardmo/surveys"
+   ],
+   "uses": [
+    "uses",
+    "https://rdmo.mardi4nfdi.de/terms/options/mardmo/uses"
+   ]
+  }
+ },
+ "preview relations": {
+  "algorithm": [
+   {
+    "from_idx": "algorithm",
+    "new_name": "RelationP",
+    "old_name": "PRelatant",
+    "relation": null,
+    "to_idx": "problem"
+   },
+   {
+    "from_idx": "algorithm",
+    "new_name": "RelationS",
+    "old_name": "SRelatant",
+    "relation": null,
+    "to_idx": "software"
+   },
+   {
+    "from_idx": "algorithm",
+    "new_name": "RelationA",
+    "old_name": "IntraClassElement",
+    "relation": "IntraClassRelation",
+    "to_idx": "algorithm"
+   },
+   {
+    "from_idx": "problem",
+    "new_name": "RelationB",
+    "old_name": "BRelatant",
+    "relation": null,
+    "to_idx": "benchmark"
+   },
+   {
+    "from_idx": "problem",
+    "new_name": "RelationP",
+    "old_name": "IntraClassElement",
+    "relation": "IntraClassRelation",
+    "to_idx": "problem"
+   },
+   {
+    "from_idx": "software",
+    "new_name": "RelationB",
+    "old_name": "BRelatant",
+    "relation": null,
+    "to_idx": "benchmark"
+   },
+   {
+    "from_idx": "software",
+    "new_name": "RelationS",
+    "old_name": "dependency",
+    "relation": null,
+    "to_idx": "software"
+   },
+   {
+    "from_idx": "publication",
+    "mapping": "publication",
+    "new_name": "RelationA",
+    "old_name": "ARelatant",
+    "relation": "P2A",
+    "to_idx": "algorithm"
+   },
+   {
+    "from_idx": "publication",
+    "mapping": "publication",
+    "new_name": "RelationBS",
+    "old_name": "BSRelatant",
+    "relation": "P2BS",
+    "to_idx": [
+     "benchmark",
+     "software"
+    ]
+   }
+  ],
+  "model": [
+   {
+    "assumption": false,
+    "from_idx": "model",
+    "new_name": "RelationRP",
+    "old_name": "RPRelatant",
+    "relation": null,
+    "to_idx": "problem"
+   },
+   {
+    "assumption": false,
+    "from_idx": "model",
+    "new_name": "RelationMF",
+    "old_name": "MFRelatant",
+    "relation": "MM2MF",
+    "to_idx": "formulation"
+   },
+   {
+    "assumption": false,
+    "from_idx": "model",
+    "new_name": "RelationT",
+    "old_name": "TRelatant",
+    "relation": null,
+    "to_idx": "task"
+   },
+   {
+    "assumption": true,
+    "from_idx": "model",
+    "new_name": "RelationMM",
+    "old_name": "IntraClassElement",
+    "relation": "IntraClassRelation",
+    "to_idx": "model"
+   },
+   {
+    "assumption": false,
+    "from_idx": "task",
+    "new_name": "RelationMF",
+    "old_name": "MFRelatant",
+    "relation": "T2MF",
+    "to_idx": "formulation"
+   },
+   {
+    "assumption": false,
+    "from_idx": "task",
+    "new_name": "RelationQQK",
+    "old_name": "QRelatant",
+    "relation": "T2Q",
+    "to_idx": "quantity"
+   },
+   {
+    "assumption": true,
+    "from_idx": "task",
+    "new_name": "RelationT",
+    "old_name": "IntraClassElement",
+    "relation": "IntraClassRelation",
+    "to_idx": "task"
+   },
+   {
+    "assumption": true,
+    "from_idx": "formulation",
+    "new_name": "RelationMF",
+    "old_name": "IntraClassElement",
+    "relation": "IntraClassRelation",
+    "to_idx": "formulation"
+   },
+   {
+    "assumption": true,
+    "from_idx": "quantity",
+    "new_name": "RelationQQ",
+    "old_name": "QRelatant-Q",
+    "relation": "Q2Q",
+    "to_idx": "quantity"
+   },
+   {
+    "assumption": false,
+    "from_idx": "quantity",
+    "new_name": "RelationQKQK",
+    "old_name": "QKRelatant-QK",
+    "relation": "QK2QK",
+    "to_idx": "quantity"
+   },
+   {
+    "assumption": false,
+    "from_idx": "quantity",
+    "new_name": "RelationQQK",
+    "old_name": "QKRelatant-Q",
+    "relation": "Q2QK",
+    "to_idx": "quantity"
+   },
+   {
+    "assumption": false,
+    "from_idx": "quantity",
+    "new_name": "RelationQKQ",
+    "old_name": "QRelatant-QK",
+    "relation": "QK2Q",
+    "to_idx": "quantity"
+   },
+   {
+    "assumption": false,
+    "from_idx": "field",
+    "new_name": "RelationRF",
+    "old_name": "IntraClassElement",
+    "relation": "IntraClassRelation",
+    "to_idx": "field"
+   },
+   {
+    "assumption": false,
+    "from_idx": "problem",
+    "new_name": "RelationRF",
+    "old_name": "RFRelatant",
+    "relation": null,
+    "to_idx": "field"
+   },
+   {
+    "assumption": false,
+    "from_idx": "problem",
+    "new_name": "RelationRP",
+    "old_name": "IntraClassElement",
+    "relation": "IntraClassRelation",
+    "to_idx": "problem"
+   },
+   {
+    "assumption": false,
+    "from_idx": "publication",
+    "mapping": "publication",
+    "new_name": "RelationP",
+    "old_name": "EntityRelatant",
+    "relation": "P2E",
+    "to_idx": [
+     "field",
+     "problem",
+     "model",
+     "formulation",
+     "quantity",
+     "task"
+    ]
+   }
+  ],
+  "workflow": [
+   {
+    "assumption": false,
+    "from_idx": "workflow",
+    "grouped": false,
+    "mapping": "mathmoddb",
+    "new_name": "RelationWF",
+    "old_name": "IntraClassElement",
+    "relation": "IntraClassRelation",
+    "to_idx": "workflow"
+   },
+   {
+    "assumption": false,
+    "from_idx": "workflow",
+    "grouped": false,
+    "new_name": "RelationPS",
+    "old_name": "PSRelatant",
+    "relation": null,
+    "to_idx": "processstep"
+   },
+   {
+    "assumption": false,
+    "from_idx": "processstep",
+    "grouped": false,
+    "new_name": "RelationIDS",
+    "old_name": "IDSRelatant",
+    "relation": null,
+    "to_idx": "dataset"
+   },
+   {
+    "assumption": false,
+    "from_idx": "processstep",
+    "grouped": false,
+    "new_name": "RelationODS",
+    "old_name": "ODSRelatant",
+    "relation": null,
+    "to_idx": "dataset"
+   },
+   {
+    "assumption": false,
+    "from_idx": "processstep",
+    "grouped": true,
+    "new_name": "RelationA",
+    "old_name": "ARelatant",
+    "relation": null,
+    "to_idx": "algorithm"
+   },
+   {
+    "assumption": false,
+    "from_idx": "processstep",
+    "grouped": true,
+    "new_name": "RelationS",
+    "old_name": "SRelatant",
+    "relation": null,
+    "to_idx": "software"
+   },
+   {
+    "assumption": false,
+    "from_idx": "processstep",
+    "grouped": true,
+    "new_name": "RelationM",
+    "old_name": "MRelatant",
+    "relation": null,
+    "to_idx": "method"
+   },
+   {
+    "assumption": false,
+    "from_idx": "processstep",
+    "grouped": true,
+    "new_name": "RelationI",
+    "old_name": "IRelatant",
+    "relation": null,
+    "to_idx": "instrument"
+   },
+   {
+    "assumption": false,
+    "from_idx": "processstep",
+    "grouped": true,
+    "new_name": "RelationH",
+    "old_name": "HRelatant",
+    "relation": null,
+    "to_idx": "hardware"
+   },
+   {
+    "assumption": false,
+    "from_idx": "algorithm",
+    "grouped": false,
+    "new_name": "RelationS",
+    "old_name": "SRelatant",
+    "relation": null,
+    "to_idx": "software"
+   },
+   {
+    "assumption": false,
+    "from_idx": "software",
+    "grouped": false,
+    "new_name": "RelationS",
+    "old_name": "dependency",
+    "relation": null,
+    "to_idx": "software"
+   },
+   {
+    "from_idx": "publication",
+    "mapping": "publication",
+    "new_name": "RelationA",
+    "old_name": "ARelatant",
+    "relation": "P2A",
+    "to_idx": "algorithm"
+   },
+   {
+    "from_idx": "publication",
+    "mapping": "publication",
+    "new_name": "RelationHS",
+    "old_name": "HSRelatant",
+    "relation": "P2BS",
+    "to_idx": [
+     "hardware",
+     "software"
+    ]
+   },
+   {
+    "assumption": false,
+    "from_idx": "publication",
+    "mapping": "publication",
+    "new_name": "RelationP",
+    "old_name": "EntityRelatant",
+    "relation": "P2E",
+    "to_idx": [
+     "workflow",
+     "processstep",
+     "dataset"
+    ]
+   }
+  ]
+ },
+ "project": {
+  "generic descriptions": {
+   "algorithm | PRelatant": "algorithmic task",
+   "hardware | cpu": "cpu model",
+   "processstep | IRelatant": "instrument",
+   "processstep | MRelatant": "experimental method",
+   "processstep | RFRelatant": "academic discipline",
+   "software | programminglanguage": "programming language"
+  }
+ },
+ "publication": {
+  "relations of the fill-in": {
+   "P2A": [
+    "analyzes",
+    "applies",
+    "invents",
+    "studies",
+    "surveys"
+   ],
+   "P2BS": [
+    "documents",
+    "uses"
+   ],
+   "P2IWE": [
+    "analyzes",
+    "applies",
+    "documents",
+    "invents",
+    "studies",
+    "surveys",
+    "uses"
+   ],
+   "P2ME": [
+    "documents",
+    "invents",
+    "studies",
+    "surveys",
+    "uses"
+   ]
+  },
+  "routing": {
+   "mardmo-algorithm-catalog": [
+    {
+     "classes": [
+      "algorithm"
+     ],
+     "mapping": "publication_mapping",
+     "props": "P2A",
+     "relatant": "ARelatant",
+     "relation": "P2A"
+    },
+    {
+     "classes": [
+      "software",
+      "benchmark"
+     ],
+     "mapping": "publication_mapping",
+     "props": "P2BS",
+     "relatant": "BSRelatant",
+     "relation": "P2BS"
+    }
+   ],
+   "mardmo-interdisciplinary-workflow-catalog": [
+    {
+     "classes": [
+      "algorithm"
+     ],
+     "mapping": "publication_mapping",
+     "props": "P2A",
+     "relatant": "ARelatant",
+     "relation": "P2A"
+    },
+    {
+     "classes": [
+      "software",
+      "computer hardware"
+     ],
+     "mapping": "publication_mapping",
+     "props": "P2BS",
+     "relatant": "HSRelatant",
+     "relation": "P2BS"
+    },
+    {
+     "classes": [
+      "research workflow",
+      "process step",
+      "data set"
+     ],
+     "mapping": "publication_mapping",
+     "props": "P2IWE",
+     "relatant": "IWERelatant",
+     "relation": "P2IWE"
+    }
+   ],
+   "mardmo-model-basics-catalog": [
+    {
+     "classes": [
+      "mathematical model",
+      "computational task",
+      "formula",
+      "research problem",
+      "academic discipline",
+      "quantity",
+      "kind of quantity"
+     ],
+     "mapping": "publication_mapping",
+     "props": "P2ME",
+     "relatant": "ModelEntityRelatant",
+     "relation": "P2ME"
+    }
+   ],
+   "mardmo-model-catalog": [
+    {
+     "classes": [
+      "mathematical model",
+      "computational task",
+      "formula",
+      "research problem",
+      "academic discipline",
+      "quantity",
+      "kind of quantity"
+     ],
+     "mapping": "publication_mapping",
+     "props": "P2ME",
+     "relatant": "ModelEntityRelatant",
+     "relation": "P2ME"
+    }
+   ]
+  }
+ },
+ "relations": {
+  "algorithm": {
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/analyzes": [
+    "P286",
+    "Q6825292"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/applies": [
+    "P286",
+    "Q6825298"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/documents": [
+    "P286",
+    "Q6672349"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/invents": [
+    "P286",
+    "Q6672344"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/studies": [
+    "P286",
+    "Q6775621"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/surveys": [
+    "P286",
+    "Q6672366"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/uses": [
+    "P286",
+    "Q6480405"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/component-of": [
+    "P265",
+    "backward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/has-component": [
+    "P265",
+    "forward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/has-subclass": [
+    "P36",
+    "backward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/implemented-by": [
+    "P1766"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/manifests": [
+    "P930"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/related-to": [
+    "P1691",
+    "forward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/solves": [
+    "P1578"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/specialized-by": [
+    "P1684",
+    "forward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/specializes": [
+    "P1684",
+    "backward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/subclass-of": [
+    "P36",
+    "forward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathalgodb/tested-by": [
+    "P1750"
+   ]
+  },
+  "model": {
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/analyzes": [
+    "P286",
+    "Q6825292"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/applies": [
+    "P286",
+    "Q6825298"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/documents": [
+    "P286",
+    "Q6672349"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/invents": [
+    "P286",
+    "Q6672344"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/studies": [
+    "P286",
+    "Q6775621"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/surveys": [
+    "P286",
+    "Q6672366"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/uses": [
+    "P286",
+    "Q6480405"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/approximated-by": [
+    "P1655",
+    "forward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/approximates": [
+    "P1655",
+    "backward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/assumes": [
+    "P1674"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contained-in": [
+    "P1560",
+    "backward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains": [
+    "P1560",
+    "forward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-analytical-solution": [
+    "P1560",
+    "Q6775641"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-boundary-condition": [
+    "P1560",
+    "Q6534259"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-computational-domain": [
+    "P1560",
+    "Q6775579"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-constant": [
+    "P1560",
+    "Q6480317"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-constraint-condition": [
+    "P1560",
+    "Q6534262"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-coupling-condition": [
+    "P1560",
+    "Q6534266"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-final-condition": [
+    "P1560",
+    "Q6534267"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-governing-equation": [
+    "P1560",
+    "Q7270342"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-initial-condition": [
+    "P1560",
+    "Q6534264"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-input": [
+    "P1560",
+    "Q6480299"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-objective": [
+    "P1560",
+    "Q6534255"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-output": [
+    "P1560",
+    "Q6480295"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-parameter": [
+    "P1560",
+    "Q6480341"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-strong-formulation": [
+    "P1560",
+    "Q6775640"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains-weak-formulation": [
+    "P1560",
+    "Q6775618"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/discretized-by": [
+    "P1656",
+    "forward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/discretizes": [
+    "P1656",
+    "backward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/has-weak-formulation": [
+    "P1736",
+    "forward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/is-weak-formulation-of": [
+    "P1736",
+    "backward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/linearized-by": [
+    "P1657",
+    "forward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/linearizes": [
+    "P1657",
+    "backward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/nondimensionalized-by": [
+    "P1658",
+    "forward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/nondimensionalizes": [
+    "P1658",
+    "backward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/similar-to": [
+    "P1691",
+    "forward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specialized-by": [
+    "P1684",
+    "forward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/specializes": [
+    "P1684",
+    "backward"
+   ]
+  },
+  "workflow": {
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/analyzes": [
+    "P286",
+    "Q6825292"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/applies": [
+    "P286",
+    "Q6825298"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/documents": [
+    "P286",
+    "Q6672349"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/invents": [
+    "P286",
+    "Q6672344"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/studies": [
+    "P286",
+    "Q6775621"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/surveys": [
+    "P286",
+    "Q6672366"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mardmo/uses": [
+    "P286",
+    "Q6480405"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contained-in": [
+    "P1560",
+    "backward"
+   ],
+   "https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/contains": [
+    "P1560",
+    "forward"
+   ]
+  }
+ },
+ "router": {
+  "post delete": {
+   "mardmo-algorithm-catalog": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/publication": "Information.publication_delete"
+   },
+   "mardmo-interdisciplinary-workflow-catalog": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/publication": "Information.publication_delete"
+   },
+   "mardmo-model-basics-catalog": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/publication": "Information.publication_delete"
+   },
+   "mardmo-model-catalog": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/publication": "Information.publication_delete"
+   }
+  },
+  "post save": {
+   "mardmo-algorithm-catalog": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/algorithm/id": "Information.algorithm",
+    "https://rdmo.mardi4nfdi.de/terms/domain/algorithm/problem-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/algorithm/software-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/benchmark/id": "Information.benchmark",
+    "https://rdmo.mardi4nfdi.de/terms/domain/problem/benchmark-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/problem/id": "Information.problem",
+    "https://rdmo.mardi4nfdi.de/terms/domain/publication/id": "Information.citation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/software/benchmark-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/software/dependency-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/software/id": "Information.software"
+   },
+   "mardmo-interdisciplinary-workflow-catalog": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/algorithm/id": "Information.algorithm",
+    "https://rdmo.mardi4nfdi.de/terms/domain/algorithm/software-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/dataset/id": "Information.data_set",
+    "https://rdmo.mardi4nfdi.de/terms/domain/hardware/cpu": "Information.processor_cores",
+    "https://rdmo.mardi4nfdi.de/terms/domain/hardware/id": "Information.hardware",
+    "https://rdmo.mardi4nfdi.de/terms/domain/processstep/algorithm-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/processstep/hardware-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/processstep/id": "Information.process_step",
+    "https://rdmo.mardi4nfdi.de/terms/domain/processstep/input-data-set-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/processstep/output-data-set-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/processstep/software-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/publication/id": "Information.citation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/software/dependency-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/software/id": "Information.software",
+    "https://rdmo.mardi4nfdi.de/terms/domain/workflow/id": "Information.workflow",
+    "https://rdmo.mardi4nfdi.de/terms/domain/workflow/model": "Information.model",
+    "https://rdmo.mardi4nfdi.de/terms/domain/workflow/step-relatant": "Information.relation"
+   },
+   "mardmo-model-basics-catalog": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/field/id": "Information.field",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/element/quantity": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/formulation-assumption": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/formulation-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/id": "Information.formulation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/formulation-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/id": "Information.model",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/model-assumption": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/problem-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/task-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/problem/field-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/problem/id": "Information.problem",
+    "https://rdmo.mardi4nfdi.de/terms/domain/publication/id": "Information.citation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/element/quantity": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/id": "Information.quantity",
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/quantity-to-quantity/assumption": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/formulation-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/id": "Information.task",
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/quantity-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/task-assumption": "Information.relation"
+   },
+   "mardmo-model-catalog": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/field/id": "Information.field",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/element/quantity": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/formulation-assumption": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/formulation-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/id": "Information.formulation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/formulation-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/id": "Information.model",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/model-assumption": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/problem-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/task-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/problem/field-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/problem/id": "Information.problem",
+    "https://rdmo.mardi4nfdi.de/terms/domain/publication/id": "Information.citation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/element/quantity": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/id": "Information.quantity",
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/quantity-to-quantity/assumption": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/formulation-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/id": "Information.task",
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/quantity-relatant": "Information.relation",
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/task-assumption": "Information.relation"
+   }
+  },
+  "pre save": {
+   "mardmo-algorithm-catalog": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/algorithm/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/benchmark/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/benchmark/reference": "validate_reference",
+    "https://rdmo.mardi4nfdi.de/terms/domain/problem/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/publication/id": "validate_publication_id",
+    "https://rdmo.mardi4nfdi.de/terms/domain/software/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/software/reference": "validate_reference"
+   },
+   "mardmo-interdisciplinary-workflow-catalog": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/algorithm/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/dataset/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/dataset/size": "validate_data_size",
+    "https://rdmo.mardi4nfdi.de/terms/domain/dataset/to-archive": "validate_archive_year",
+    "https://rdmo.mardi4nfdi.de/terms/domain/dataset/to-publish": "validate_doi",
+    "https://rdmo.mardi4nfdi.de/terms/domain/hardware/cores": "validate_count",
+    "https://rdmo.mardi4nfdi.de/terms/domain/hardware/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/hardware/nodes": "validate_count",
+    "https://rdmo.mardi4nfdi.de/terms/domain/hardware/number-of-cpu": "validate_count",
+    "https://rdmo.mardi4nfdi.de/terms/domain/processstep/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/processstep/method-documentation": "validate_reference",
+    "https://rdmo.mardi4nfdi.de/terms/domain/processstep/software-documentation": "validate_reference",
+    "https://rdmo.mardi4nfdi.de/terms/domain/publication/id": "validate_publication_id",
+    "https://rdmo.mardi4nfdi.de/terms/domain/software/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/software/reference": "validate_reference",
+    "https://rdmo.mardi4nfdi.de/terms/domain/workflow/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/workflow/long-description": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/workflow/reproducibility/mathematical": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/workflow/reproducibility/original-platform": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/workflow/reproducibility/other-platform": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/workflow/reproducibility/result": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/workflow/reproducibility/runtime": "validate_single_line"
+   },
+   "mardmo-model-basics-catalog": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/field/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/field/long-description": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/long-description": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/properties": "validate_properties",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/reference": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/long-description": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/properties": "validate_properties",
+    "https://rdmo.mardi4nfdi.de/terms/domain/problem/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/problem/long-description": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/publication/id": "validate_publication_id",
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/long-description": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/properties": "validate_properties",
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/reference": "validate_qudt_id",
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/long-description": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/properties": "validate_properties"
+   },
+   "mardmo-model-catalog": {
+    "https://rdmo.mardi4nfdi.de/terms/domain/field/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/field/long-description": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/long-description": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/properties": "validate_properties",
+    "https://rdmo.mardi4nfdi.de/terms/domain/formulation/reference": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/long-description": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/model/properties": "validate_properties",
+    "https://rdmo.mardi4nfdi.de/terms/domain/problem/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/problem/long-description": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/publication/id": "validate_publication_id",
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/long-description": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/properties": "validate_properties",
+    "https://rdmo.mardi4nfdi.de/terms/domain/quantity/reference": "validate_qudt_id",
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/description": "validate_short_description",
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/long-description": "validate_single_line",
+    "https://rdmo.mardi4nfdi.de/terms/domain/task/properties": "validate_properties"
+   }
+  }
+ },
+ "searches": {
+  "no wikidata": [
+   "process step"
+  ],
+  "noise filtered": [
+   "research problem"
+  ],
+  "profiles": {
+   "academic discipline": "MaRDI research field profile",
+   "algorithm": "MaRDI algorithm profile",
+   "algorithmic task": "MaRDI task profile",
+   "computational task": "MaRDI task profile",
+   "data set": "MaRDI data set profile",
+   "formula": "MaRDI formula profile",
+   "kind of quantity": "MaRDI quantity profile",
+   "mathematical model": "MaRDI model profile",
+   "quantity": "MaRDI quantity profile",
+   "research problem": "MaRDI research problem profile",
+   "research workflow": "MaRDI workflow profile",
+   "software": "MaRDI software profile"
+  },
+  "provider settings": {
+   "Algorithm": "MaRDMO.providers.MaRDMOProvider",
+   "AlgorithmMaRDIOnly": "MaRDMO.providers.MaRDMOProvider",
+   "AlgorithmicProblem": "MaRDMO.providers.MaRDMOProvider",
+   "AlgorithmicProblemMaRDIOnly": "MaRDMO.providers.MaRDMOProvider",
+   "Benchmark": "MaRDMO.providers.MaRDMOProvider",
+   "ComputationalTaskMaRDIOnly": "MaRDMO.providers.MaRDMOProvider",
+   "DataSet": "MaRDMO.providers.MaRDMOProvider",
+   "DataSetMaRDIOnly": "MaRDMO.providers.MaRDMOProvider",
+   "FormulaMaRDIOnly": "MaRDMO.providers.MaRDMOProvider",
+   "Hardware": "MaRDMO.providers.MaRDMOProvider",
+   "HardwareMaRDIOnly": "MaRDMO.providers.MaRDMOProvider",
+   "InstrumentMaRDIOnly": "MaRDMO.providers.MaRDMOProvider",
+   "MathematicalFormulation": "MaRDMO.providers.MaRDMOProvider",
+   "MathematicalModel": "MaRDMO.providers.MaRDMOProvider",
+   "MathematicalModelMaRDIOnly": "MaRDMO.providers.MaRDMOProvider",
+   "MathematicalModelWorkflow": "MaRDMO.providers.MaRDMOProvider",
+   "MethodMaRDIOnly": "MaRDMO.providers.MaRDMOProvider",
+   "ProcessStep": "MaRDMO.providers.MaRDMOProvider",
+   "Publication": "MaRDMO.providers.MaRDMOProvider",
+   "QuantityOrQuantityKind": "MaRDMO.providers.MaRDMOProvider",
+   "QuantityOrQuantityKindMaRDIOnly": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedAlgorithmWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedAlgorithmWithoutCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedAlgorithmicProblemWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedAlgorithmicProblemWithoutCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedBenchmarkOrSoftwareWithoutCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedBenchmarkWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedCPUModelWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedDataSetWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedHardwareOrSoftwareWithoutCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedHardwareWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedInstrumentWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedMathematicalFormulationWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedMathematicalFormulationWithoutCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedMathematicalModelWithoutCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedMethodWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedModelEntityWithoutCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedProgrammingLanguageWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedQuantityKindWithoutCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedQuantityOrQuantityKindWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedQuantityWithoutCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedResearchFieldWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedResearchFieldWithoutCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedResearchProblemWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedResearchProblemWithoutCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedSoftwareWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedStepWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedTaskWithCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedTaskWithoutCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedWorkflowEntityWithoutCreation": "MaRDMO.providers.MaRDMOProvider",
+   "RelatedWorkflowWithoutCreation": "MaRDMO.providers.MaRDMOProvider",
+   "ResearchField": "MaRDMO.providers.MaRDMOProvider",
+   "ResearchFieldMaRDIOnly": "MaRDMO.providers.MaRDMOProvider",
+   "ResearchProblem": "MaRDMO.providers.MaRDMOProvider",
+   "ResearchProblemMaRDIOnly": "MaRDMO.providers.MaRDMOProvider",
+   "Software": "MaRDMO.providers.MaRDMOProvider",
+   "SoftwareMaRDIOnly": "MaRDMO.providers.MaRDMOProvider",
+   "Task": "MaRDMO.providers.MaRDMOProvider",
+   "TaskWorkflow": "MaRDMO.providers.MaRDMOProvider",
+   "Workflow": "MaRDMO.providers.MaRDMOProvider"
+  },
+  "providers": {
+   "Algorithm": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "algorithm"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "algorithm",
+    "label": "Options for Algorithms",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI algorithm profile"
+    ],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q8366"
+    ],
+    "with_answers": false
+   },
+   "AlgorithmMaRDIOnly": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "algorithm"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "algorithm"
+    ],
+    "label": "Options for Algorithms (MaRDI Only)",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": false,
+    "profiles": [
+     "MaRDI algorithm profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q8366"
+    ],
+    "with_answers": false
+   },
+   "AlgorithmicProblem": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "algorithmic task"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [
+     "computational task"
+    ],
+    "item_class": "algorithmic task",
+    "label": "Options for Algorithmic Problems",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI task profile"
+    ],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q3435924"
+    ],
+    "with_answers": false
+   },
+   "AlgorithmicProblemMaRDIOnly": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "algorithmic task"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [
+     "computational task"
+    ],
+    "item_class": [
+     "algorithmic task"
+    ],
+    "label": "Options for Algorithmic Problems (MaRDI Only)",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": false,
+    "profiles": [
+     "MaRDI task profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q3435924"
+    ],
+    "with_answers": false
+   },
+   "Benchmark": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "benchmark"
+    ],
+    "classes_without_profile": [
+     "benchmark"
+    ],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "benchmark",
+    "label": "Options for Benchmarks",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q816747"
+    ],
+    "with_answers": false
+   },
+   "ComputationalTaskMaRDIOnly": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "computational task"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [
+     "algorithmic task"
+    ],
+    "item_class": [
+     "computational task"
+    ],
+    "label": "Options for Computational Tasks (MaRDI Only)",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": false,
+    "profiles": [
+     "MaRDI task profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q140136486"
+    ],
+    "with_answers": false
+   },
+   "DataSet": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "data set"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "data set",
+    "label": "Options for Data Sets",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI data set profile"
+    ],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q1172284"
+    ],
+    "with_answers": false
+   },
+   "DataSetMaRDIOnly": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "data set"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "data set"
+    ],
+    "label": "Options for Data Sets (MaRDI Only)",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": false,
+    "profiles": [
+     "MaRDI data set profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q1172284"
+    ],
+    "with_answers": false
+   },
+   "FormulaMaRDIOnly": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "formula"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "formula"
+    ],
+    "label": "Options for Formulas (MaRDI Only)",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": false,
+    "profiles": [
+     "MaRDI formula profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q11345",
+     "Q1339342",
+     "Q18382796",
+     "Q214070",
+     "Q408891",
+     "Q6498784",
+     "Q976981"
+    ],
+    "with_answers": false
+   },
+   "Hardware": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "computer hardware"
+    ],
+    "classes_without_profile": [
+     "computer hardware"
+    ],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "computer hardware",
+    "label": "Options for Hardware",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q3966",
+     "Q68"
+    ],
+    "with_answers": false
+   },
+   "HardwareMaRDIOnly": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "computer hardware"
+    ],
+    "classes_without_profile": [
+     "computer hardware"
+    ],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "computer hardware"
+    ],
+    "label": "Options for Hardware (MaRDI Only)",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": false,
+    "profiles": [],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q3966",
+     "Q68"
+    ],
+    "with_answers": false
+   },
+   "InstrumentMaRDIOnly": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "research tool"
+    ],
+    "classes_without_profile": [
+     "research tool"
+    ],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "research tool"
+    ],
+    "label": "Options for Instruments (MaRDI Only)",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": false,
+    "profiles": [],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q110994345",
+     "Q1751850",
+     "Q2041172",
+     "Q3099911"
+    ],
+    "with_answers": false
+   },
+   "MathematicalFormulation": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "formula"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "formula",
+    "label": "Options for Mathematical Formulation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI formula profile"
+    ],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q11345",
+     "Q1339342",
+     "Q18382796",
+     "Q214070",
+     "Q408891",
+     "Q6498784",
+     "Q976981"
+    ],
+    "with_answers": false
+   },
+   "MathematicalModel": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "mathematical model"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "mathematical model",
+    "label": "Options for Mathematical Model",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI model profile"
+    ],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q486902"
+    ],
+    "with_answers": false
+   },
+   "MathematicalModelMaRDIOnly": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "mathematical model"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "mathematical model"
+    ],
+    "label": "Options for Mathematical Models (MaRDI Only)",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": false,
+    "profiles": [
+     "MaRDI model profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q486902"
+    ],
+    "with_answers": false
+   },
+   "MathematicalModelWorkflow": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "mathematical model"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "mathematical model",
+    "label": "Options for Mathematical Model (Workflow)",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": false,
+    "profiles": [
+     "MaRDI model profile"
+    ],
+    "refresh": true,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q486902"
+    ],
+    "with_answers": false
+   },
+   "MethodMaRDIOnly": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "method"
+    ],
+    "classes_without_profile": [
+     "method"
+    ],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "method"
+    ],
+    "label": "Options for Methods (MaRDI Only)",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": false,
+    "profiles": [],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q1924397",
+     "Q3247516",
+     "Q3331334",
+     "Q4751159"
+    ],
+    "with_answers": false
+   },
+   "ProcessStep": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "process step"
+    ],
+    "classes_without_profile": [
+     "process step"
+    ],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "process step",
+    "label": "Options for Process Step",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [],
+    "refresh": true,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": null,
+    "with_answers": false
+   },
+   "Publication": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": true,
+    "classes": [
+     "publication",
+     "scholarly article"
+    ],
+    "classes_without_profile": [
+     "publication",
+     "scholarly article"
+    ],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "publication",
+     "scholarly article"
+    ],
+    "label": "Options for Publication",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "with_answers": false
+   },
+   "QuantityOrQuantityKind": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "quantity",
+     "kind of quantity"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "quantity",
+     "kind of quantity"
+    ],
+    "label": "Options for Quantities and Quantity Kinds",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI quantity profile"
+    ],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q1058681",
+     "Q110653654",
+     "Q11348",
+     "Q131030",
+     "Q186509",
+     "Q200726",
+     "Q309314",
+     "Q719375"
+    ],
+    "with_answers": false
+   },
+   "QuantityOrQuantityKindMaRDIOnly": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "quantity",
+     "kind of quantity"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "quantity",
+     "kind of quantity"
+    ],
+    "label": "Options for Quantities and Quantity Kinds (MaRDI Only)",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": false,
+    "profiles": [
+     "MaRDI quantity profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q1058681",
+     "Q110653654",
+     "Q11348",
+     "Q131030",
+     "Q186509",
+     "Q200726",
+     "Q309314",
+     "Q719375"
+    ],
+    "with_answers": false
+   },
+   "RelatedAlgorithmWithCreation": {
+    "answer_class": null,
+    "answers": [
+     "algorithm"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "algorithm"
+    ],
+    "classes_without_profile": [],
+    "creation": true,
+    "excluded_classes": [],
+    "item_class": [
+     "algorithm"
+    ],
+    "label": "Options for related Algorithms with Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI algorithm profile"
+    ],
+    "refresh": false,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q8366"
+    ],
+    "with_answers": true
+   },
+   "RelatedAlgorithmWithoutCreation": {
+    "answer_class": null,
+    "answers": [
+     "algorithm"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "algorithm"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "algorithm",
+    "label": "Options for related Algorithms without Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI algorithm profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q8366"
+    ],
+    "with_answers": true
+   },
+   "RelatedAlgorithmicProblemWithCreation": {
+    "answer_class": null,
+    "answers": [
+     "problem"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "algorithmic task"
+    ],
+    "classes_without_profile": [],
+    "creation": true,
+    "excluded_classes": [
+     "computational task"
+    ],
+    "item_class": "algorithmic task",
+    "label": "Options for related Algorithmic Problems with Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI task profile"
+    ],
+    "refresh": false,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q3435924"
+    ],
+    "with_answers": true
+   },
+   "RelatedAlgorithmicProblemWithoutCreation": {
+    "answer_class": null,
+    "answers": [
+     "problem"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "algorithmic task"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [
+     "computational task"
+    ],
+    "item_class": "algorithmic task",
+    "label": "Options for related Algorithmic Problems without Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI task profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q3435924"
+    ],
+    "with_answers": true
+   },
+   "RelatedBenchmarkOrSoftwareWithoutCreation": {
+    "answer_class": null,
+    "answers": [
+     "benchmark",
+     "software"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "benchmark",
+     "software"
+    ],
+    "classes_without_profile": [
+     "benchmark"
+    ],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "benchmark",
+     "software"
+    ],
+    "label": "Options for related Benchmarks or Software without Creation",
+    "min_search": 1,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI software profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q7397",
+     "Q816747"
+    ],
+    "with_answers": true
+   },
+   "RelatedBenchmarkWithCreation": {
+    "answer_class": null,
+    "answers": [
+     "benchmark"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "benchmark"
+    ],
+    "classes_without_profile": [
+     "benchmark"
+    ],
+    "creation": true,
+    "excluded_classes": [],
+    "item_class": "benchmark",
+    "label": "Options for related Benchmarks with Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [],
+    "refresh": false,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q816747"
+    ],
+    "with_answers": true
+   },
+   "RelatedCPUModelWithCreation": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "CPU model"
+    ],
+    "classes_without_profile": [
+     "CPU model"
+    ],
+    "creation": true,
+    "excluded_classes": [],
+    "item_class": [
+     "CPU model"
+    ],
+    "label": "Options for related CPU Models with Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q122967152",
+     "Q5297",
+     "Q610398"
+    ],
+    "with_answers": true
+   },
+   "RelatedDataSetWithCreation": {
+    "answer_class": null,
+    "answers": [
+     "dataset"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "data set"
+    ],
+    "classes_without_profile": [],
+    "creation": true,
+    "excluded_classes": [],
+    "item_class": "data set",
+    "label": "Options for related Data Sets with Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI data set profile"
+    ],
+    "refresh": false,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q1172284"
+    ],
+    "with_answers": true
+   },
+   "RelatedHardwareOrSoftwareWithoutCreation": {
+    "answer_class": null,
+    "answers": [
+     "hardware",
+     "software"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "computer hardware",
+     "software"
+    ],
+    "classes_without_profile": [
+     "computer hardware"
+    ],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "computer hardware",
+     "software"
+    ],
+    "label": "Options for related Hardware or Software without Creation",
+    "min_search": 1,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI software profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q3966",
+     "Q68",
+     "Q7397"
+    ],
+    "with_answers": true
+   },
+   "RelatedHardwareWithCreation": {
+    "answer_class": null,
+    "answers": [
+     "hardware"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "computer hardware"
+    ],
+    "classes_without_profile": [
+     "computer hardware"
+    ],
+    "creation": true,
+    "excluded_classes": [],
+    "item_class": [
+     "computer hardware"
+    ],
+    "label": "Options for related Hardware with Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [],
+    "refresh": false,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q3966",
+     "Q68"
+    ],
+    "with_answers": true
+   },
+   "RelatedInstrumentWithCreation": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "research tool"
+    ],
+    "classes_without_profile": [
+     "research tool"
+    ],
+    "creation": true,
+    "excluded_classes": [],
+    "item_class": "research tool",
+    "label": "Options for related Instruments with Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [],
+    "refresh": false,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q110994345",
+     "Q1751850",
+     "Q2041172",
+     "Q3099911"
+    ],
+    "with_answers": true
+   },
+   "RelatedMathematicalFormulationWithCreation": {
+    "answer_class": null,
+    "answers": [
+     "formulation"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "formula"
+    ],
+    "classes_without_profile": [],
+    "creation": true,
+    "excluded_classes": [],
+    "item_class": "formula",
+    "label": "Options for related Mathematical Formulations with Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI formula profile"
+    ],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q11345",
+     "Q1339342",
+     "Q18382796",
+     "Q214070",
+     "Q408891",
+     "Q6498784",
+     "Q976981"
+    ],
+    "with_answers": true
+   },
+   "RelatedMathematicalFormulationWithoutCreation": {
+    "answer_class": null,
+    "answers": [
+     "formulation"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "formula"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "formula",
+    "label": "Options for related Mathematical Formulations without Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI formula profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q11345",
+     "Q1339342",
+     "Q18382796",
+     "Q214070",
+     "Q408891",
+     "Q6498784",
+     "Q976981"
+    ],
+    "with_answers": true
+   },
+   "RelatedMathematicalModelWithoutCreation": {
+    "answer_class": null,
+    "answers": [
+     "model"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "mathematical model"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "mathematical model",
+    "label": "Options for related Mathematical Model without Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI model profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q486902"
+    ],
+    "with_answers": true
+   },
+   "RelatedMethodWithCreation": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "method"
+    ],
+    "classes_without_profile": [
+     "method"
+    ],
+    "creation": true,
+    "excluded_classes": [],
+    "item_class": [
+     "method"
+    ],
+    "label": "Options for related Methods with Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [],
+    "refresh": false,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q1924397",
+     "Q3247516",
+     "Q3331334",
+     "Q4751159"
+    ],
+    "with_answers": true
+   },
+   "RelatedModelEntityWithoutCreation": {
+    "answer_class": null,
+    "answers": [
+     "field",
+     "problem",
+     "model",
+     "quantity",
+     "formulation",
+     "task"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "academic discipline",
+     "research problem",
+     "mathematical model",
+     "quantity",
+     "kind of quantity",
+     "formula",
+     "computational task"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [
+     "algorithmic task"
+    ],
+    "item_class": [
+     "academic discipline",
+     "research problem",
+     "mathematical model",
+     "quantity",
+     "kind of quantity",
+     "formula",
+     "computational task"
+    ],
+    "label": "Options for related Model Entities without Creation",
+    "min_search": 3,
+    "noise_filtered": true,
+    "not_found": true,
+    "profiles": [
+     "MaRDI formula profile",
+     "MaRDI model profile",
+     "MaRDI quantity profile",
+     "MaRDI research field profile",
+     "MaRDI research problem profile",
+     "MaRDI task profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": [
+     "Q5",
+     "Q202444",
+     "Q101352",
+     "Q28640",
+     "Q12737077",
+     "Q16521",
+     "Q7187",
+     "Q8054",
+     "Q47461344",
+     "Q13442814",
+     "Q7725634",
+     "Q571",
+     "Q1980247",
+     "Q3331189",
+     "Q1266946",
+     "Q13433827",
+     "Q212971",
+     "Q10870555",
+     "Q1002697",
+     "Q5633421",
+     "Q737498",
+     "Q41298",
+     "Q253623",
+     "Q43305660",
+     "Q30612",
+     "Q11424",
+     "Q5398426",
+     "Q21191270",
+     "Q2431196",
+     "Q482994",
+     "Q134556",
+     "Q7366",
+     "Q7302866",
+     "Q7889",
+     "Q7397",
+     "Q35127",
+     "Q3305213",
+     "Q860861",
+     "Q2668072",
+     "Q486972",
+     "Q79007",
+     "Q41176",
+     "Q13226383",
+     "Q4022",
+     "Q8502",
+     "Q3863",
+     "Q11446",
+     "Q43229",
+     "Q4830453",
+     "Q31855",
+     "Q3918",
+     "Q2020153",
+     "Q618779",
+     "Q4167410",
+     "Q4167836",
+     "Q13406463"
+    ],
+    "wikidata_roots": null,
+    "with_answers": true
+   },
+   "RelatedProgrammingLanguageWithCreation": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "programming language"
+    ],
+    "classes_without_profile": [
+     "programming language"
+    ],
+    "creation": true,
+    "excluded_classes": [],
+    "item_class": [
+     "programming language"
+    ],
+    "label": "Options for related Programming Languages with Creation",
+    "min_search": 1,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [],
+    "refresh": false,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q9143"
+    ],
+    "with_answers": true
+   },
+   "RelatedQuantityKindWithoutCreation": {
+    "answer_class": "QuantityKind",
+    "answers": [
+     "quantity"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "kind of quantity"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [
+     "quantity"
+    ],
+    "item_class": "kind of quantity",
+    "label": "Options for related Quantity Kinds without Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI quantity profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q1058681",
+     "Q110653654",
+     "Q11348",
+     "Q131030",
+     "Q186509",
+     "Q200726",
+     "Q309314",
+     "Q719375"
+    ],
+    "with_answers": true
+   },
+   "RelatedQuantityOrQuantityKindWithCreation": {
+    "answer_class": null,
+    "answers": [
+     "quantity"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "quantity",
+     "kind of quantity"
+    ],
+    "classes_without_profile": [],
+    "creation": true,
+    "excluded_classes": [],
+    "item_class": [
+     "quantity",
+     "kind of quantity"
+    ],
+    "label": "Options for related Quantities or Quantity Kinds with Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI quantity profile"
+    ],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q1058681",
+     "Q110653654",
+     "Q11348",
+     "Q131030",
+     "Q186509",
+     "Q200726",
+     "Q309314",
+     "Q719375"
+    ],
+    "with_answers": true
+   },
+   "RelatedQuantityWithoutCreation": {
+    "answer_class": "Quantity",
+    "answers": [
+     "quantity"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "quantity"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [
+     "kind of quantity"
+    ],
+    "item_class": "quantity",
+    "label": "Options for related Quantities without Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI quantity profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q1058681",
+     "Q110653654",
+     "Q11348",
+     "Q131030",
+     "Q186509",
+     "Q200726",
+     "Q309314",
+     "Q719375"
+    ],
+    "with_answers": true
+   },
+   "RelatedResearchFieldWithCreation": {
+    "answer_class": null,
+    "answers": [
+     "field"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "academic discipline"
+    ],
+    "classes_without_profile": [],
+    "creation": true,
+    "excluded_classes": [],
+    "item_class": "academic discipline",
+    "label": "Options for related Research Fields with Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI research field profile"
+    ],
+    "refresh": false,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q1047113"
+    ],
+    "with_answers": true
+   },
+   "RelatedResearchFieldWithoutCreation": {
+    "answer_class": null,
+    "answers": [
+     "field"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "academic discipline"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "academic discipline",
+    "label": "Options for related Research Fields without Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI research field profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q1047113"
+    ],
+    "with_answers": true
+   },
+   "RelatedResearchProblemWithCreation": {
+    "answer_class": null,
+    "answers": [
+     "problem"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "research problem"
+    ],
+    "classes_without_profile": [],
+    "creation": true,
+    "excluded_classes": [],
+    "item_class": "research problem",
+    "label": "Options for related Research Problems with Creation",
+    "min_search": 3,
+    "noise_filtered": true,
+    "not_found": true,
+    "profiles": [
+     "MaRDI research problem profile"
+    ],
+    "refresh": false,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": [
+     "Q5",
+     "Q202444",
+     "Q101352",
+     "Q28640",
+     "Q12737077",
+     "Q16521",
+     "Q7187",
+     "Q8054",
+     "Q47461344",
+     "Q13442814",
+     "Q7725634",
+     "Q571",
+     "Q1980247",
+     "Q3331189",
+     "Q1266946",
+     "Q13433827",
+     "Q212971",
+     "Q10870555",
+     "Q1002697",
+     "Q5633421",
+     "Q737498",
+     "Q41298",
+     "Q253623",
+     "Q43305660",
+     "Q30612",
+     "Q11424",
+     "Q5398426",
+     "Q21191270",
+     "Q2431196",
+     "Q482994",
+     "Q134556",
+     "Q7366",
+     "Q7302866",
+     "Q7889",
+     "Q7397",
+     "Q35127",
+     "Q3305213",
+     "Q860861",
+     "Q2668072",
+     "Q486972",
+     "Q79007",
+     "Q41176",
+     "Q13226383",
+     "Q4022",
+     "Q8502",
+     "Q3863",
+     "Q11446",
+     "Q43229",
+     "Q4830453",
+     "Q31855",
+     "Q3918",
+     "Q2020153",
+     "Q618779",
+     "Q4167410",
+     "Q4167836",
+     "Q13406463"
+    ],
+    "wikidata_roots": null,
+    "with_answers": true
+   },
+   "RelatedResearchProblemWithoutCreation": {
+    "answer_class": null,
+    "answers": [
+     "problem"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "research problem"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "research problem",
+    "label": "Options for related Research Problems without Creation",
+    "min_search": 3,
+    "noise_filtered": true,
+    "not_found": true,
+    "profiles": [
+     "MaRDI research problem profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": [
+     "Q5",
+     "Q202444",
+     "Q101352",
+     "Q28640",
+     "Q12737077",
+     "Q16521",
+     "Q7187",
+     "Q8054",
+     "Q47461344",
+     "Q13442814",
+     "Q7725634",
+     "Q571",
+     "Q1980247",
+     "Q3331189",
+     "Q1266946",
+     "Q13433827",
+     "Q212971",
+     "Q10870555",
+     "Q1002697",
+     "Q5633421",
+     "Q737498",
+     "Q41298",
+     "Q253623",
+     "Q43305660",
+     "Q30612",
+     "Q11424",
+     "Q5398426",
+     "Q21191270",
+     "Q2431196",
+     "Q482994",
+     "Q134556",
+     "Q7366",
+     "Q7302866",
+     "Q7889",
+     "Q7397",
+     "Q35127",
+     "Q3305213",
+     "Q860861",
+     "Q2668072",
+     "Q486972",
+     "Q79007",
+     "Q41176",
+     "Q13226383",
+     "Q4022",
+     "Q8502",
+     "Q3863",
+     "Q11446",
+     "Q43229",
+     "Q4830453",
+     "Q31855",
+     "Q3918",
+     "Q2020153",
+     "Q618779",
+     "Q4167410",
+     "Q4167836",
+     "Q13406463"
+    ],
+    "wikidata_roots": null,
+    "with_answers": true
+   },
+   "RelatedSoftwareWithCreation": {
+    "answer_class": null,
+    "answers": [
+     "software"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "software"
+    ],
+    "classes_without_profile": [],
+    "creation": true,
+    "excluded_classes": [],
+    "item_class": "software",
+    "label": "Options for related Software with Creation",
+    "min_search": 1,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI software profile"
+    ],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q7397"
+    ],
+    "with_answers": true
+   },
+   "RelatedStepWithCreation": {
+    "answer_class": null,
+    "answers": [
+     "processstep"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "process step"
+    ],
+    "classes_without_profile": [
+     "process step"
+    ],
+    "creation": true,
+    "excluded_classes": [],
+    "item_class": [
+     "process step"
+    ],
+    "label": "Options for related Process Steps with Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": null,
+    "with_answers": true
+   },
+   "RelatedTaskWithCreation": {
+    "answer_class": null,
+    "answers": [
+     "task"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "computational task"
+    ],
+    "classes_without_profile": [],
+    "creation": true,
+    "excluded_classes": [
+     "algorithmic task"
+    ],
+    "item_class": "computational task",
+    "label": "Options for related Tasks with Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI task profile"
+    ],
+    "refresh": false,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q140136486"
+    ],
+    "with_answers": true
+   },
+   "RelatedTaskWithoutCreation": {
+    "answer_class": null,
+    "answers": [
+     "task"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "computational task"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [
+     "algorithmic task"
+    ],
+    "item_class": "computational task",
+    "label": "Options for related Tasks without Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI task profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q140136486"
+    ],
+    "with_answers": true
+   },
+   "RelatedWorkflowEntityWithoutCreation": {
+    "answer_class": null,
+    "answers": [
+     "workflow",
+     "processstep",
+     "dataset"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "research workflow",
+     "process step",
+     "data set"
+    ],
+    "classes_without_profile": [
+     "process step"
+    ],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "research workflow",
+     "process step",
+     "data set"
+    ],
+    "label": "Options for related Workflow Entities without Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI data set profile",
+     "MaRDI workflow profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q115682347",
+     "Q1172284"
+    ],
+    "with_answers": true
+   },
+   "RelatedWorkflowWithoutCreation": {
+    "answer_class": null,
+    "answers": [
+     "workflow"
+    ],
+    "by_identifier": false,
+    "classes": [
+     "research workflow"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "research workflow",
+    "label": "Options for related Workflows without Creation",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI workflow profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q115682347"
+    ],
+    "with_answers": true
+   },
+   "ResearchField": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "academic discipline"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "academic discipline"
+    ],
+    "label": "Options for Research Fields",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI research field profile"
+    ],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q1047113"
+    ],
+    "with_answers": false
+   },
+   "ResearchFieldMaRDIOnly": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "academic discipline"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "academic discipline"
+    ],
+    "label": "Options for Research Fields (MaRDI Only)",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": false,
+    "profiles": [
+     "MaRDI research field profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q1047113"
+    ],
+    "with_answers": false
+   },
+   "ResearchProblem": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "research problem"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "research problem",
+    "label": "Options for Research Problems",
+    "min_search": 3,
+    "noise_filtered": true,
+    "not_found": true,
+    "profiles": [
+     "MaRDI research problem profile"
+    ],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": [
+     "Q5",
+     "Q202444",
+     "Q101352",
+     "Q28640",
+     "Q12737077",
+     "Q16521",
+     "Q7187",
+     "Q8054",
+     "Q47461344",
+     "Q13442814",
+     "Q7725634",
+     "Q571",
+     "Q1980247",
+     "Q3331189",
+     "Q1266946",
+     "Q13433827",
+     "Q212971",
+     "Q10870555",
+     "Q1002697",
+     "Q5633421",
+     "Q737498",
+     "Q41298",
+     "Q253623",
+     "Q43305660",
+     "Q30612",
+     "Q11424",
+     "Q5398426",
+     "Q21191270",
+     "Q2431196",
+     "Q482994",
+     "Q134556",
+     "Q7366",
+     "Q7302866",
+     "Q7889",
+     "Q7397",
+     "Q35127",
+     "Q3305213",
+     "Q860861",
+     "Q2668072",
+     "Q486972",
+     "Q79007",
+     "Q41176",
+     "Q13226383",
+     "Q4022",
+     "Q8502",
+     "Q3863",
+     "Q11446",
+     "Q43229",
+     "Q4830453",
+     "Q31855",
+     "Q3918",
+     "Q2020153",
+     "Q618779",
+     "Q4167410",
+     "Q4167836",
+     "Q13406463"
+    ],
+    "wikidata_roots": null,
+    "with_answers": false
+   },
+   "ResearchProblemMaRDIOnly": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "research problem"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "research problem"
+    ],
+    "label": "Options for Research Problems (MaRDI Only)",
+    "min_search": 3,
+    "noise_filtered": true,
+    "not_found": false,
+    "profiles": [
+     "MaRDI research problem profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": [
+     "Q5",
+     "Q202444",
+     "Q101352",
+     "Q28640",
+     "Q12737077",
+     "Q16521",
+     "Q7187",
+     "Q8054",
+     "Q47461344",
+     "Q13442814",
+     "Q7725634",
+     "Q571",
+     "Q1980247",
+     "Q3331189",
+     "Q1266946",
+     "Q13433827",
+     "Q212971",
+     "Q10870555",
+     "Q1002697",
+     "Q5633421",
+     "Q737498",
+     "Q41298",
+     "Q253623",
+     "Q43305660",
+     "Q30612",
+     "Q11424",
+     "Q5398426",
+     "Q21191270",
+     "Q2431196",
+     "Q482994",
+     "Q134556",
+     "Q7366",
+     "Q7302866",
+     "Q7889",
+     "Q7397",
+     "Q35127",
+     "Q3305213",
+     "Q860861",
+     "Q2668072",
+     "Q486972",
+     "Q79007",
+     "Q41176",
+     "Q13226383",
+     "Q4022",
+     "Q8502",
+     "Q3863",
+     "Q11446",
+     "Q43229",
+     "Q4830453",
+     "Q31855",
+     "Q3918",
+     "Q2020153",
+     "Q618779",
+     "Q4167410",
+     "Q4167836",
+     "Q13406463"
+    ],
+    "wikidata_roots": null,
+    "with_answers": false
+   },
+   "Software": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "software"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "software",
+    "label": "Options for Software",
+    "min_search": 1,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI software profile"
+    ],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q7397"
+    ],
+    "with_answers": false
+   },
+   "SoftwareMaRDIOnly": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "software"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": [
+     "software"
+    ],
+    "label": "Options for Software (MaRDI Only)",
+    "min_search": 1,
+    "noise_filtered": false,
+    "not_found": false,
+    "profiles": [
+     "MaRDI software profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q7397"
+    ],
+    "with_answers": false
+   },
+   "Task": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "computational task"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [
+     "algorithmic task"
+    ],
+    "item_class": "computational task",
+    "label": "Options for Task",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI task profile"
+    ],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q140136486"
+    ],
+    "with_answers": false
+   },
+   "TaskWorkflow": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "computational task"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [
+     "algorithmic task"
+    ],
+    "item_class": "computational task",
+    "label": "Options for Task (Workflow)",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": false,
+    "profiles": [
+     "MaRDI task profile"
+    ],
+    "refresh": false,
+    "search_sources": [
+     "mardi"
+    ],
+    "sources": [
+     "mardi"
+    ],
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q140136486"
+    ],
+    "with_answers": false
+   },
+   "Workflow": {
+    "answer_class": null,
+    "answers": null,
+    "by_identifier": false,
+    "classes": [
+     "research workflow"
+    ],
+    "classes_without_profile": [],
+    "creation": false,
+    "excluded_classes": [],
+    "item_class": "research workflow",
+    "label": "Options for Workflows",
+    "min_search": 3,
+    "noise_filtered": false,
+    "not_found": true,
+    "profiles": [
+     "MaRDI workflow profile"
+    ],
+    "refresh": true,
+    "search_sources": null,
+    "sources": null,
+    "wikidata_noise": null,
+    "wikidata_roots": [
+     "Q115682347"
+    ],
+    "with_answers": false
+   }
+  },
+  "types for other templates": [
+   "CPU model",
+   "academic discipline",
+   "algorithm",
+   "algorithmic task",
+   "benchmark",
+   "computational task",
+   "computer hardware",
+   "data set",
+   "formula",
+   "kind of quantity",
+   "mathematical model",
+   "method",
+   "process step",
+   "programming language",
+   "quantity",
+   "research problem",
+   "research tool",
+   "research workflow",
+   "software"
+  ],
+  "types with short names": [
+   "programming language",
+   "software"
+  ],
+  "wikidata noise": [
+   "Q5",
+   "Q202444",
+   "Q101352",
+   "Q28640",
+   "Q12737077",
+   "Q16521",
+   "Q7187",
+   "Q8054",
+   "Q47461344",
+   "Q13442814",
+   "Q7725634",
+   "Q571",
+   "Q1980247",
+   "Q3331189",
+   "Q1266946",
+   "Q13433827",
+   "Q212971",
+   "Q10870555",
+   "Q1002697",
+   "Q5633421",
+   "Q737498",
+   "Q41298",
+   "Q253623",
+   "Q43305660",
+   "Q30612",
+   "Q11424",
+   "Q5398426",
+   "Q21191270",
+   "Q2431196",
+   "Q482994",
+   "Q134556",
+   "Q7366",
+   "Q7302866",
+   "Q7889",
+   "Q7397",
+   "Q35127",
+   "Q3305213",
+   "Q860861",
+   "Q2668072",
+   "Q486972",
+   "Q79007",
+   "Q41176",
+   "Q13226383",
+   "Q4022",
+   "Q8502",
+   "Q3863",
+   "Q11446",
+   "Q43229",
+   "Q4830453",
+   "Q31855",
+   "Q3918",
+   "Q2020153",
+   "Q618779",
+   "Q4167410",
+   "Q4167836",
+   "Q13406463"
+  ],
+  "wikidata roots": {
+   "CPU model": [
+    "Q122967152",
+    "Q5297",
+    "Q610398"
+   ],
+   "academic discipline": [
+    "Q1047113"
+   ],
+   "algorithm": [
+    "Q8366"
+   ],
+   "algorithmic task": [
+    "Q3435924"
+   ],
+   "benchmark": [
+    "Q816747"
+   ],
+   "computational task": [
+    "Q140136486"
+   ],
+   "computer hardware": [
+    "Q3966",
+    "Q68"
+   ],
+   "data set": [
+    "Q1172284"
+   ],
+   "formula": [
+    "Q976981",
+    "Q6498784",
+    "Q11345",
+    "Q214070",
+    "Q408891",
+    "Q18382796",
+    "Q1339342"
+   ],
+   "kind of quantity": [
+    "Q309314",
+    "Q110653654",
+    "Q131030",
+    "Q1058681",
+    "Q186509",
+    "Q719375",
+    "Q200726",
+    "Q11348"
+   ],
+   "mathematical model": [
+    "Q486902"
+   ],
+   "method": [
+    "Q1924397",
+    "Q4751159",
+    "Q3247516",
+    "Q3331334"
+   ],
+   "programming language": [
+    "Q9143"
+   ],
+   "quantity": [
+    "Q309314",
+    "Q110653654",
+    "Q131030",
+    "Q1058681",
+    "Q186509",
+    "Q719375",
+    "Q200726",
+    "Q11348"
+   ],
+   "research tool": [
+    "Q110994345",
+    "Q3099911",
+    "Q2041172",
+    "Q1751850"
+   ],
+   "research workflow": [
+    "Q115682347"
+   ],
+   "software": [
+    "Q7397"
+   ]
+  }
+ },
+ "tabs": {
+  "mardmo-algorithm-catalog": {
+   "algorithm": "A",
+   "benchmark": "B",
+   "problem": "AT",
+   "publication": "P",
+   "software": "S"
+  },
+  "mardmo-interdisciplinary-workflow-catalog": {
+   "algorithm": "A",
+   "dataset": "DS",
+   "hardware": "HW",
+   "processstep": "PS",
+   "publication": "P",
+   "software": "S",
+   "workflow": "IW"
+  },
+  "mardmo-model-basics-catalog": {
+   "field": "AD",
+   "formulation": "F",
+   "model": "MM",
+   "problem": "RP",
+   "publication": "P",
+   "quantity": "QQK",
+   "task": "CT"
+  },
+  "mardmo-model-catalog": {
+   "field": "AD",
+   "formulation": "F",
+   "model": "MM",
+   "problem": "RP",
+   "publication": "P",
+   "quantity": "QQK",
+   "task": "CT"
+  }
+ },
+ "workflow": {
+  "relations of the fill-in": {
+   "IW2IW": [
+    "contains_workflow",
+    "contained_in_workflow"
+   ],
+   "PS2A": [
+    "uses_algorithm"
+   ],
+   "PS2F": [
+    "field_of_work"
+   ],
+   "PS2IDS": [
+    "input_data_set"
+   ],
+   "PS2M": [
+    "uses_method"
+   ],
+   "PS2ODS": [
+    "output_data_set"
+   ]
+  }
+ }
+}
