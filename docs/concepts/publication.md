@@ -92,7 +92,7 @@ The table below shows which field each source provides and how it maps to the Ma
 | Date | `date` | `published.date-parts` | `dates` (Issued) | `year` | `published.date-parts` |
 | Volume | `volume` | `volume` | `relatedItems[0].volume` | `source.series[0].volume` | `volume` |
 | Issue | `issue` | `issue` | `relatedItems[0].issue` | `source.series[0].issue` | `issue` |
-| Page | `page` | `page` | `firstPage`–`lastPage` | `source.page` | `page` |
+| Page | `page` | `page`, else `article-number` | `firstPage`–`lastPage` | `source.page` | `page`, else `article-number` |
 | DOI | `doi` | `DOI` | `doi` | `links[doi].identifier` | `DOI` |
 | Language | `languagelabel` | `language` | `language` | `language.languages` | `language` |
 | Authors | `authorInfos` (SPARQL) | `author[].given` + `family` + ORCiD | `creators[].givenName` + `familyName`, else `name` ("Family, Given" turned round), else `familyName` alone; no organizations; `nameIdentifiers[ORCID]` | `contributors.authors[].name` + `codes[0]` | `author[].given` + `family` + ORCiD |
@@ -131,3 +131,22 @@ zbMATH's and arXiv's publications are scholarly articles (arXiv's through DataCi
 An item without a class passes; a source that does not answer tells nothing, and the preview asks again.  A new publication whose citation comes from a portal or Wikidata item gets that item's class.  The preview fills in a missing Entrytype, and keeps a stored "not a publication" when it writes a Wikidata publication's citation.
 
 **What is not a publication** is an error at the publication's ID in the preview, also on the page of a portal item, and stops the export: "Not a publication: DataCite has it as "Dataset". Document software and data sets on their own pages, or remove this publication".  The publication dropdown checks its hits the same way, within the search's deadline, and does not offer what is not a publication; if only such items have the identifier, it is offered as new, with a notice in its help ("The MaRDI Portal has this as "data set", not as a publication: …").  If the classes cannot be told in time, the hits stay.
+
+## In Other Templates
+
+A template that is not MaRDMO's can use the same retrieval (beta, [Configuration](../configuration.md#publications)).  It needs the texts only, while the user waits, so it takes fewer steps:
+
+| Step | MaRDMO | Other templates |
+|---|---|---|
+| read and check the identifier | yes | yes |
+| find the publication on the portal | yes | yes |
+| ... and on Wikidata; check its class | yes | no |
+| citation from the portal and Wikidata (SPARQL) | yes, first | no |
+| Crossref, DataCite, zbMATH, doi.org | if neither has it | yes |
+| ORCID iDs | yes | yes |
+| items of the authors and the journal (SPARQL) | yes | no |
+| when | in the background | at once |
+
+`components.publication.lookup.quick_citation` asks the services at the same time and stops waiting as soon as the most trusted one has the publication.  Once any of them has it, those trusted more get `PATIENCE` (2) seconds more, and ORCID at most `ORCID_WAIT` (2) seconds; the whole lookup ends after `LOOKUP_LIMIT` (10) seconds.  arXiv and Zenodo identifiers are asked at DataCite and doi.org only, a zbMATH number at zbMATH (at the others only if zbMATH may not show the title).  A citation is cached for an hour, unless a more trusted service or ORCID did not answer.
+
+The stored answer is always the identifier as typed, also for an item of the portal (its ID is the `external_id`): a portal preprint may have the DOI of its journal article as well, and the typed identifier says which of the two is meant.

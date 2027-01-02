@@ -85,6 +85,21 @@ def _zbmath_numbers(data):
             zbl if isinstance(zbl, str) and ZBL_RE.match(zbl) else None)
 
 
+def _pages(data):
+    '''The pages of a Crossref or CSL record, else its article number (#462).
+
+    Crossref has the number of an article without pages in either field; the
+    portal and Wikidata have it as pages.
+    '''
+    return data.get('page') or data.get('article-number')
+
+
+def _datacite_pages(data):
+    '''The first and last page of a DataCite record, one of them if the other is missing, or ``None``.'''
+    item = (data.get('relatedItems') or [{}])[0]
+    return '-'.join(str(item[key]) for key in ('firstPage', 'lastPage') if item.get(key)) or None
+
+
 def _first(values):
     '''Return the first element of a list (``None`` if empty); other values unchanged.
 
@@ -817,7 +832,7 @@ class Publication:
             # Get Issue
             'issue': data.get('issue'),
             # Get Page
-            'page': data.get('page'),
+            'page': _pages(data),
             # Get Reference
             'reference': {
                 idx: [options['DOI'], data[prop]]
@@ -897,12 +912,7 @@ class Publication:
             # Get Issue
             'issue': (data.get('relatedItems') or [{}])[0].get('issue'),
             # Get Page
-            'page':
-                (
-                    f"{data['relatedItems'][0].get('firstPage', '')}-"
-                    f"{data['relatedItems'][0].get('lastPage', '')}"
-                )
-                if data.get('relatedItems') else None,
+            'page': _datacite_pages(data),
             # Get Reference: the DOI, the arXiv ID of an arXiv paper (#219)
             'reference': _references(options, [('DOI', data.get('doi')), ('ARXIV', _datacite_arxiv_id(data))]),
             # Get Journal
@@ -980,7 +990,7 @@ class Publication:
             # Get Issue
             'issue': data.get('issue'),
             # Get Page
-            'page': data.get('page'),
+            'page': _pages(data),
             # Get Reference
             'reference': {
                 idx: [options['DOI'], data[prop]]

@@ -4,7 +4,10 @@ A question of any template can search the MaRDI Portal: its option set names
 a provider key of the setting ``MARDMO_COMPONENTS``, and
 :class:`MaRDMO.providers.ComponentProvider` searches what the entry says.
 When the user picks an item, its ID, label, description, type and link are
-written to the questions the entry names (``fill``)::
+written to the questions the entry names (``fill``).  A publication is found
+by its identifier (``doi:…``, ``arxiv:…``, ``zbmath:…``, ``zenodo:…``) and
+need not be on the portal: its texts come from the citation services
+(:mod:`MaRDMO.components.publication.lookup`)::
 
     MARDMO_COMPONENTS = {
         'MySoftware': {
@@ -33,6 +36,7 @@ from functools import partial
 import requests
 from django.conf import settings
 from django.db import transaction
+from django.db.models import Q
 from django.dispatch import receiver
 from django.utils import timezone
 from rdmo.projects.models import Value
@@ -41,16 +45,21 @@ from rdmo.questions.models import Page, Question, QuestionSet
 
 from ..core.catalogs import catalog_of
 from ..core.config import get_item_url, get_items, get_properties
+from ..core.ids import NEW_PUBLICATION, identifier_text, new_publication, publication_identifier
 from ..core.searches import PROFILES, PROVIDERS, Search
 from ..sources.http import search_deadline
-from ..sources.wikibase import entities_of, entity_classes
+from ..sources.portal import portal_doi
+from ..sources.wikibase import claim_values, entities_of, entity_classes
+from .publication import lookup
+from .validators import identifier_problem
 
 logger = logging.getLogger(__name__)
 
-# What can be filled in
+# What can be filled in (of a publication: lookup.FIELDS)
 FIELDS = ('id', 'label', 'description', 'type', 'link')
-# The item types that can be searched: those of MaRDMO's own dropdowns (publications are
-# found by their identifier only)
+# The item type that stands alone: found by its identifier, filled in from the citation services
+PUBLICATION = 'publication'
+# The other item types that can be searched: those of MaRDMO's own dropdowns
 TYPES = frozenset(name for search in PROVIDERS.values() if not search.by_identifier for name in search.classes)
 # Types with names of one letter (C, R): searched from the first character on
 SHORT_NAMES = {'software', 'programming language'}
@@ -64,8 +73,9 @@ class Component:
 
     Attributes:
         key:    The provider key the template's option set names.
-        search: The item types that are searched (:data:`TYPES`).
-        fill:   ``{field: (attribute URI, option URI or None)}``, fields of :data:`FIELDS`.
+        search: The item types that are searched (:data:`TYPES`), or :data:`PUBLICATION` alone.
+        fill:   ``{field: (attribute URI, option URI or None)}``, fields of :data:`FIELDS`
+                or, of a publication, :data:`MaRDMO.components.publication.lookup.FIELDS`.
         sites:  The IDs of the sites whose projects it serves (``None``: all).
     '''
     key: str
@@ -74,8 +84,13 @@ class Component:
     sites: tuple | None = None
 
     @property
+    def is_publication(self):
+        '''Whether it finds publications by their identifier.'''
+        return self.search == (PUBLICATION,)
+
+    @property
     def config(self):
-        '''Its search of the MaRDI Portal.'''
+        '''Its search of the MaRDI Portal (not of publications).'''
         return Search('MaRDI Portal', list(self.search), sources=['mardi'], not_found=False, refresh=bool(self.fill),
                       min_search=1 if SHORT_NAMES & set(self.search) else 3)
 
@@ -124,18 +139,26 @@ def _read(key, entry):
     if not _listed(search) or not search:
         found.append("'search' must be a list of item types.")
         search = ()
-    found += [f'unknown item type {name!r} (known: {", ".join(sorted(TYPES))}).' for name in search
-              if name not in TYPES]
+    found += [f'unknown item type {name!r} (known: {", ".join(sorted(TYPES | {PUBLICATION}))}).' for name in search
+              if name not in TYPES and name != PUBLICATION]
+    publication = PUBLICATION in search
+    if publication and len(search) > 1:
+        found.append(f'{PUBLICATION!r} is found by its identifier and cannot be searched with other item types: give '
+                     'it an entry of its own.')
+    fields = lookup.FIELDS if publication else FIELDS
     targets = {}
     if not isinstance(fill, dict):
         found.append("'fill' must be a dictionary.")
         fill = {}
     for name, value in fill.items():
         target = _target(value)
-        if name not in FIELDS:
-            found.append(f'unknown field {name!r} in fill (known: {", ".join(FIELDS)}).')
+        if name not in fields:
+            found.append(f'unknown field {name!r} in fill (known: {", ".join(fields)}).')
         elif target is None:
             found.append(f'fill[{name!r}] must be the URI of an attribute, or (attribute, option).')
+        elif publication and name in lookup.LIST_FIELDS and target[1]:
+            found.append(f'fill[{name!r}] must be the URI of an attribute: it has one answer for each author or '
+                         'journal, which an option cannot take.')
         elif target in targets.values():
             found.append(f'fill[{name!r}] is written to the same place as another field.')
         else:
@@ -185,6 +208,12 @@ def _place(component, parent, search):
                          f'block as {search.uri}.')
         elif question == search:
             found.append(f'{name} is not filled in: {attribute} is the attribute of the search itself.')
+        elif component.is_publication and name in lookup.LIST_FIELDS:
+            if question.is_collection:
+                targets[name] = Target(question.attribute_id, None, 0, question.value_type, question.unit)
+            else:
+                found.append(f'{name} is not filled in: {question.uri} takes one answer only, but there is one for '
+                             'each author or journal.')
         elif option is None and question.is_collection:
             found.append(f'{name} is not filled in: {question.uri} takes several answers.')
         elif option is None:
@@ -245,8 +274,8 @@ def _type_of(entity, search):
                      ''))
 
 
-def portal_item(qid, search):
-    '''``{field: text}`` of the portal item *qid*, ``''`` where it has none; ``None`` if the portal does not answer or does not have it.'''
+def _portal_entity(qid):
+    '''The portal item *qid*; ``None`` if the portal does not answer or does not have it.'''
     try:
         entities = entities_of('mardi', [qid], 'labels|descriptions|claims', deadline=search_deadline())
     except (requests.exceptions.RequestException, ValueError) as error:
@@ -256,13 +285,101 @@ def portal_item(qid, search):
     if not entity or 'missing' in entity:
         logger.warning('The MaRDI Portal does not have the item %s.', qid)
         return None
+    return entity
+
+
+def _english(entity, what):
+    return (entity.get(what) or {}).get('en', {}).get('value', '')
+
+
+def portal_item(qid, search):
+    '''``{field: text}`` of the portal item *qid*, ``''`` where it has none; ``None`` if the portal does not answer or does not have it.'''
+    entity = _portal_entity(qid)
+    if entity is None:
+        return None
     # A merged item is answered with the one it was merged into
     target = entity.get('id', qid)
-
-    def english(what):
-        return (entity.get(what) or {}).get('en', {}).get('value', '')
-    return {'id': target, 'label': english('labels'), 'description': english('descriptions'),
+    return {'id': target, 'label': _english(entity, 'labels'), 'description': _english(entity, 'descriptions'),
             'type': _type_of(entity, search), 'link': f'{get_item_url("mardi")}{target}'}
+
+
+# --- The publication ----------------------------------------------------------------------------
+
+# The identifiers of a publication on the portal (names of properties) and the prefix each is typed with
+_PORTAL_IDENTIFIERS = (('DOI', 'doi'), ('arXiv ID', 'arxiv'), ('zbMATH Open document ID', 'zbmath'),
+                       ('zbMATH DE Number', 'zbmath'))
+
+
+def _valid_identifier(scheme, text):
+    '''``(scheme, identifier)`` as MaRDMO reads *text* typed after the prefix *scheme*, or ``None`` if it is not valid.'''
+    found = publication_identifier(identifier_text(scheme, text))
+    return found if found and found[1] and identifier_problem(*found) is None else None
+
+
+def _portal_identifiers(entity):
+    '''The valid identifiers of the portal item *entity*, the one to look it up by first.'''
+    properties = get_properties()
+    found = [_valid_identifier(scheme, portal_doi(value) if scheme == 'doi' else value)
+             for name, scheme in _PORTAL_IDENTIFIERS for value in claim_values(entity, properties[name])]
+    return [identifier for identifier in found if identifier]
+
+
+def new_publication_item(scheme, identifier):
+    '''``{field: text or list of texts}`` of the publication with the identifier, which the portal does not have.
+
+    ``None`` if no citation service knows it or answers in time.
+    '''
+    citation = lookup.quick_citation(scheme, identifier, lookup.lookup_deadline())
+    if citation is None:
+        return None
+    return {'id': '', **lookup.citation_texts(citation), **lookup.identifier_texts(scheme, identifier)}
+
+
+def portal_publication(qid, typed=None):
+    '''``(texts, complete)`` of the publication *qid* of the portal, as :func:`new_publication_item`.
+
+    Looked up by *typed*, the ``(scheme, identifier)`` the user found it by,
+    else by the identifiers the portal has.  If no service knows it or
+    answers, there are the label as title, the identifier and the link, and
+    *complete* is false; the texts are ``None`` if the portal does not answer either.
+    '''
+    deadline = lookup.lookup_deadline()
+    citation = lookup.quick_citation(*typed, deadline) if typed else None
+    if citation is not None and citation.title:
+        return {**lookup.citation_texts(citation), **lookup.identifier_texts(*typed), 'id': qid}, True
+    entity = _portal_entity(qid)
+    if entity is None:
+        return None, False
+    label = _english(entity, 'labels')
+    # A merged item is answered with the one it was merged into
+    target = entity.get('id', qid)
+    identifiers = [typed] if typed else []
+    identifiers += [identifier for identifier in _portal_identifiers(entity) if identifier != typed]
+    for scheme, identifier in identifiers:
+        citation = lookup.quick_citation(scheme, identifier, deadline)
+        if citation is not None:
+            texts = lookup.citation_texts(citation)
+            return {**texts, 'title': texts['title'] or label, 'id': target,
+                    **lookup.identifier_texts(scheme, identifier, citation)}, True
+    texts = {**dict.fromkeys(lookup.FIELDS, ''), **dict.fromkeys(lookup.LIST_FIELDS, ())}
+    return {**texts, 'title': label, 'id': target, 'link': f'{get_item_url("mardi")}{target}',
+            **(lookup.identifier_texts(*identifiers[0]) if identifiers else {})}, False
+
+
+def _reader(component, picked):
+    '''The function that reads what the answer *picked* is, as ``(texts or None, complete)``; ``None`` if nothing was picked.'''
+    match = PORTAL_ITEM.fullmatch(picked.external_id or '')
+    if match and component.is_publication:
+        typed = publication_identifier(picked.text)
+        return partial(portal_publication, match[1], _valid_identifier(*typed) if typed else None)
+
+    def complete(texts):
+        return texts, texts is not None
+    if match:
+        return lambda: complete(portal_item(match[1], component.search))
+    identifier = new_publication(picked.external_id) if component.is_publication else None
+    identifier = _valid_identifier(*identifier) if identifier else None
+    return (lambda: complete(new_publication_item(*identifier))) if identifier else None
 
 
 # --- The answers --------------------------------------------------------------------------------
@@ -278,48 +395,84 @@ def _clear(where, targets):
 
     An option of a target is the component's own.  A text question may hold
     what the user typed without picking an item: it stays (it does not have
-    the ID of an item, as every answer :func:`_write` fills in does).
+    the ID of an item, as every answer :func:`_write` fills in does, but for
+    the empty ones of a list).
     '''
+    filled_in = Q(external_id__startswith='mardi:') | Q(external_id__startswith=NEW_PUBLICATION) | Q(text='')
     for target in targets.values():
         answers = _answers(where, target)
-        (answers if target.option_id else answers.filter(external_id__startswith='mardi:')).delete()
+        (answers if target.option_id else answers.filter(filled_in)).delete()
 
 
 def _write(where, targets, item, picked):
-    '''Write the texts of *item* to *targets*; a field the item does not have is cleared.'''
+    '''Write the texts of *item* to *targets*; a field the item does not have is cleared.
+
+    A list (the authors) has one answer for each text, in its order, and no
+    others.  An empty text in it is an empty answer: RDMO shows the answers
+    there are one below the other, so a missing one would move the ORCID iDs
+    up to other authors.
+    '''
     for name, target in targets.items():
         answers, text = _answers(where, target), item[name]
-        if not text:
+        if isinstance(text, (list, tuple)):
+            _write_list(where, target, text, picked)
+        elif not text:
             answers.delete()
         elif not answers.update(text=text, external_id=picked.external_id, updated=timezone.now()):
-            Value.objects.create(**where, attribute_id=target.attribute_id, option_id=target.option_id,
-                                 collection_index=target.collection_index, set_collection=picked.set_collection,
-                                 value_type=target.value_type, unit=target.unit, text=text,
-                                 external_id=picked.external_id)
+            _answer(where, target, target.collection_index, text, picked).save()
+
+
+def _write_list(where, target, texts, picked):
+    '''Write *texts* as the answers of *target*, in a few queries: a paper may have a thousand authors.'''
+    answers = _answers(where, target)
+    answers.exclude(collection_index__in=range(len(texts))).delete()
+    known = {answer.collection_index: answer for answer in answers}
+    now, changed, new = timezone.now(), [], []
+    for index, text in enumerate(texts):
+        answer = known.get(index)
+        if answer is None:
+            new.append(_answer(where, target, index, text, picked, created=now, updated=now))
+            continue
+        external_id = picked.external_id if text else ''
+        if (answer.text, answer.external_id) != (text, external_id):
+            answer.text, answer.external_id, answer.updated = text, external_id, now
+            changed.append(answer)
+    Value.objects.bulk_update(changed, ['text', 'external_id', 'updated'], batch_size=500)
+    Value.objects.bulk_create(new, batch_size=500)
+
+
+def _answer(where, target, index, text, picked, **fields):
+    '''A new answer of *target*; an empty one does not carry the ID of what was picked, so RDMO knows it is empty.'''
+    return Value(**where, attribute_id=target.attribute_id, option_id=target.option_id, collection_index=index,
+                 set_collection=picked.set_collection, value_type=target.value_type, unit=target.unit, text=text,
+                 external_id=picked.external_id if text else '', **fields)
 
 
 def fill_in(where, attribute_id, component, targets):
     '''Bring *targets* in the set *where* in line with the item picked there now.
 
     The answer is read again: it may have changed since the signal, and again
-    after the request to the portal.  If the portal does not answer, what is
-    there stays if it belongs to the picked item, and is cleared otherwise.
+    after the requests.  If the portal (for a publication: the citation
+    services) does not answer, what is there stays if it belongs to the picked
+    item; otherwise it is replaced by what is known, or cleared.
     '''
     search = Value.objects.filter(**where, attribute_id=attribute_id)
     picked = search.first()
-    match = PORTAL_ITEM.fullmatch(picked.external_id or '') if picked else None
-    if not match:
+    read = _reader(component, picked) if picked else None
+    if read is None:
         with transaction.atomic():
             _clear(where, targets)
         return
-    item = portal_item(match[1], component.search)
+    item, complete = read()
     with transaction.atomic():
         if not search.select_for_update().filter(pk=picked.pk, external_id=picked.external_id).exists():
             return
+        if not complete and any(_answers(where, target).filter(external_id=picked.external_id).exists()
+                                for target in targets.values()):
+            return
         if item is not None:
             _write(where, targets, item, picked)
-        elif not any(_answers(where, target).filter(external_id=picked.external_id).exists()
-                     for target in targets.values()):
+        else:
             _clear(where, targets)
 
 

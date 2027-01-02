@@ -478,6 +478,21 @@ def graph_citations(doi):
     return publication, unanswered
 
 
+def read_answer(source, response, identifier):
+    '''The citation in the answer *response* of the service *source*; ``None`` without one.
+
+    An unexpected answer counts as "not available", so that the other
+    sources are still used.
+    '''
+    if getattr(response, 'status_code', None) != 200:
+        return None
+    try:
+        return getattr(Publication, f'from_{source}')(response)
+    except Exception:  # pylint: disable=broad-exception-caught
+        logger.exception("Could not read publication %s from %s", identifier, source)
+        return None
+
+
 def service_citations(doi):
     '''The citations of *doi* in Crossref, DataCite, zbMATH and doi.org, asked at the same time.
 
@@ -502,21 +517,14 @@ def service_citations(doi):
         publication[source] = None
         if not answered(results[idx]):
             unanswered.append(source)
-        if hasattr(results[idx], "status_code") and results[idx].status_code == 200:
-            # An unexpected answer from one source counts as "not available";
-            # the other sources are still used
-            try:
-                parsed = getattr(Publication, f"from_{source}")(results[idx])
-            except Exception:  # pylint: disable=broad-exception-caught
-                logger.exception("Could not read publication %s from %s", doi, source)
-                continue
-            # A source with the title is preferred; one that knows the
-            # publication without title is used only if none has it: the
-            # export then gives it no label, as the zbMATH importer does
-            if parsed.label:
-                publication[source] = parsed
-            elif parsed.reference:
-                untitled.setdefault(source, parsed)
+        parsed = read_answer(source, results[idx], doi)
+        # A source with the title is preferred; one that knows the
+        # publication without title is used only if none has it: the
+        # export then gives it no label, as the zbMATH importer does
+        if parsed and parsed.label:
+            publication[source] = parsed
+        elif parsed and parsed.reference:
+            untitled.setdefault(source, parsed)
     if untitled and not any(publication.get(source) for source in ('crossref', 'datacite', 'zbmath', 'doi')):
         first = next(iter(untitled))
         publication[first] = untitled[first]
@@ -658,9 +666,17 @@ def _orcid_authors(doi):
     ORCID only adds missing ORCID iDs to authors from other sources, so any
     failure (service unavailable, unexpected answer) yields ``{}``.
     '''
+    try:
+        return read_orcid_authors(get_orcids(doi), doi)
+    except Exception:  # pylint: disable=broad-exception-caught
+        logger.exception("Could not look up ORCID authors for %s", doi)
+        return {}
+
+
+def read_orcid_authors(response, doi):
+    '''The researchers in ORCID's answer *response* for *doi*, as :func:`_orcid_authors`.'''
     authors = {}
     try:
-        response = get_orcids(doi)
         if response is None or response.status_code != 200:
             return authors
         for idx, entry in enumerate(response.json().get('expanded-result') or []):

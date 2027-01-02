@@ -16,3 +16,7 @@
 
 ## Utils
 ::: MaRDMO.components.publication.utils
+
+## Lookup for Other Templates
+
+::: MaRDMO.components.publication.lookup
