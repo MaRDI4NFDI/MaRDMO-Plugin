@@ -376,7 +376,7 @@ def test_the_templates_above_are_fine(dmp, smp):
 @pytest.mark.parametrize('entry, expected', [
     (['algorithm'], 'must be a dictionary'),
     ({'search': 'algorithm'}, "'search' must be a list"),
-    ({'search': ['publication']}, "unknown item type 'publication'"),
+    ({'search': ['paper']}, "unknown item type 'paper'"),
     ({'search': ['algorithm'], 'fil': {}}, "unknown entry 'fil'"),
     ({'search': ['algorithm'], 'fill': ['label']}, "'fill' must be a dictionary"),
     ({'search': ['algorithm'], 'fill': {'doi': SOURCE}}, "unknown field 'doi'"),

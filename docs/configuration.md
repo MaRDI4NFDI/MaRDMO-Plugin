@@ -106,7 +106,7 @@ the search uses this option set and the widget for a live search
 
 | Entry | Meaning |
 |---|---|
-| `search` | the item types to search, all in one search: `academic discipline`, `algorithm`, `algorithmic task`, `benchmark`, `computational task`, `computer hardware`, `CPU model`, `data set`, `formula`, `kind of quantity`, `mathematical model`, `method`, `process step`, `programming language`, `quantity`, `research problem`, `research tool`, `research workflow`, `software` |
+| `search` | the item types to search, all in one search (publications: [see below](#publications)): `academic discipline`, `algorithm`, `algorithmic task`, `benchmark`, `computational task`, `computer hardware`, `CPU model`, `data set`, `formula`, `kind of quantity`, `mathematical model`, `method`, `process step`, `programming language`, `quantity`, `research problem`, `research tool`, `research workflow`, `software` |
 | `fill` | optional: where `id`, `label`, `description`, `type` and `link` of the item go.  Either the attribute of a text question, or `(attribute, option)`: an option with additional text of a checkbox question |
 | `sites` | optional, for several sites in one installation: the IDs of the sites whose projects it serves; left out: all |
 
@@ -125,6 +125,59 @@ manage.py check` names what is wrong in the setting and in the templates
 | picks an item while the portal does not answer | the texts stay if they belong to this item, else they are deleted |
 
 MaRDMO's own questionnaires are never changed by this setting.
+
+### Publications
+
+A question can also take the identifier of a publication, and its title,
+authors, journal and so on are filled in.  The item type `publication` stands
+alone, in an entry of its own; an entry for items can be used beside it.
+
+```python
+OPTIONSET_PROVIDERS['Publication'] = 'MaRDMO.providers.ComponentProvider'
+
+PUBLICATION = 'https://example.org/terms/domain/publication'
+MARDMO_COMPONENTS = {
+    'Publication': {
+        'search': ['publication'],
+        'fill': {
+            'title':   f'{PUBLICATION}/title',
+            'author':  f'{PUBLICATION}/author/name',
+            'orcid':   f'{PUBLICATION}/author/orcid',
+            'journal': f'{PUBLICATION}/journal',
+            'year':    f'{PUBLICATION}/year',
+            'link':    f'{PUBLICATION}/url',
+        },
+    },
+}
+```
+
+The user types the identifier **with its prefix**, which the help text of the
+question should say: `doi:10.1000/xyz123`, `arxiv:2301.01234`,
+`zbmath:1406.35106` or `zenodo:10720944`.  A title finds nothing.  The
+dropdown offers the publication of the MaRDI Portal, or the identifier itself
+if the portal does not have it; an invalid identifier is offered with the
+reason, and fills in nothing.
+
+| Field | Filled in | Target question |
+|---|---|---|
+| `title` | the title | one answer |
+| `author` | the names, one answer for each author | **several answers** |
+| `orcid` | the ORCID iDs, each in the row of its author; an author without one has an empty answer there | **several answers** |
+| `journal`, `issn` | the journal and its ISSN | **several answers** |
+| `year` | the year | one answer |
+| `identifier` | the identifier with its prefix | one answer |
+| `link` | the page at doi.org, arXiv or zbMATH Open | one answer |
+| `id` | the item of the MaRDI Portal, if there is one | one answer |
+
+The texts come from Crossref, DataCite, zbMATH Open, doi.org and ORCID, which
+the RDMO server must reach.  This usually takes less than a second and is given
+up after 10 seconds.  If none of them answers, the texts stay if they belong to
+this publication; else they are deleted, or for an item of the portal replaced
+by what the portal knows (its label as title, the identifier, the link).
+Picking it again tries again.  The other rules are those of the items above:
+same page or block, a block for each publication, other texts are overwritten.
+
+### The math data management plan
 
 The math data management plan (`MaRDI4NFDI` in
 [rdmo-catalog](https://github.com/rdmorganiser/rdmo-catalog/tree/main/shared/NFDI_catalogs/MaRDI))

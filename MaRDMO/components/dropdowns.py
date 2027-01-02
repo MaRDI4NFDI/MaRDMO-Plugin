@@ -107,6 +107,11 @@ _NOTICES = {
 }
 
 
+def _notice(text):
+    '''*text* as a notice in the help of an option.'''
+    return f'<br><span class="mardmo-notice" style="color:#8a5300;font-size:90%">{html.escape(str(text))}</span>'
+
+
 def with_notice(options, failed):
     '''*options* with a notice in the help of the first one if the search of a source in *failed* failed (#223).
 
@@ -122,10 +127,8 @@ def with_notice(options, failed):
                     if source in {name.split('-', 1)[0] for name in failed or []})
     if not sources or not options:
         return options
-    notice = (f'<br><span class="mardmo-notice" style="color:#8a5300;font-size:90%">'
-              f'{html.escape(str(_NOTICES[sources]))}</span>')
     first = options[0]
-    return [{**first, 'help': (first.get('help') or '') + notice}] + options[1:]
+    return [{**first, 'help': (first.get('help') or '') + _notice(_NOTICES[sources])}] + options[1:]
 
 
 def _items_with_statement(source, statement):
@@ -178,7 +181,7 @@ def publication_statements(scheme, identifier):
     return {'mardi': '|'.join(mardi), 'wikidata': '|'.join(wikidata)}
 
 
-def find_publications(scheme, identifier, failed=None):
+def find_publications(scheme, identifier, failed=None, portal_only=False):
     '''The publications with *identifier*: ``(on the MaRDI Portal, on Wikidata)``, each a list of options.
 
     Both are searched at once (:func:`publication_statements`); results are
@@ -186,10 +189,11 @@ def find_publications(scheme, identifier, failed=None):
     answer finds nothing, and is added to the list *failed*.  A Zbl number the portal does not have is searched
     again by the document's DE number (zbMATH gives newer documents their Zbl
     number after the portal has them).  Several portal items come lowest QID
-    first, the one the duplicate check before the export takes.
+    first, the one the duplicate check before the export takes.  With
+    *portal_only*, Wikidata is not asked.
     '''
     statements = publication_statements(scheme, identifier)
-    sources = [source for source in ('mardi', 'wikidata') if statements[source]]
+    sources = [source for source in (('mardi',) if portal_only else ('mardi', 'wikidata')) if statements[source]]
     text = identifier_text(scheme, identifier)
     with ThreadPool(processes=len(sources)) as pool:
         found = dict(zip(sources, pool.map(
@@ -211,7 +215,7 @@ def _items_by_de_number(zbl):
     return _items_with_statement('mardi', publication_statements('zbmath', de_number)['mardi'])
 
 
-def publication_options(search, failed=None):
+def publication_options(search, failed=None, for_template=False):
     '''The options of the publication dropdown for *search*, the identifier with its prefix (#158, #219).
 
     Only an identifier is searched for (``doi:10.1000/x``, ``arxiv:2301.01234``,
@@ -225,6 +229,14 @@ def publication_options(search, failed=None):
     dropdown.  If the portal or Wikidata did not answer, the first option
     says so (:func:`with_notice`, #223); with *failed*, a list, the sources
     whose search failed are added to it instead.
+
+    With *for_template* the options are for a template of one's own
+    (:mod:`MaRDMO.components.embed`): only the portal is searched and the
+    classes are not checked (neither Wikidata nor SPARQL is asked), and an
+    identifier that is not valid says why in the dropdown, since nothing
+    refuses it there.  The text of every option is the identifier: it is
+    stored, and says by which of its identifiers a portal item was found (a
+    preprint may have the DOI of its journal article, too).
     '''
     identifier = publication_identifier(search)
     if not identifier or not identifier[1]:
@@ -233,13 +245,17 @@ def publication_options(search, failed=None):
     text = identifier_text(scheme, value)
     new_id = new_publication_id(scheme, value)
     new = [{'id': new_id, 'text': text, 'help': option_help(new_id, text, typed=True)}]
-    if identifier_problem(scheme, value):
-        return new
+    problem = identifier_problem(scheme, value)
+    if problem:
+        return [{**new[0], 'help': new[0]['help'] + _notice(problem)}] if for_template else new
     notice = failed is None
     failed = [] if failed is None else failed
-    mardi, wikidata = find_publications(scheme, value, failed)
-    found, other = only_publications(mardi or wikidata)
-    if found:
+    mardi, wikidata = find_publications(scheme, value, failed, portal_only=for_template)
+    found, other = (mardi, None) if for_template else only_publications(mardi or wikidata)
+    if found and for_template:
+        options = [{'id': option['id'], 'text': text, 'help': option_help(option['id'], option['text'])}
+                   for option in found]
+    elif found:
         options = [{**option, 'help': option_help(option['id'], option['text'])} for option in found]
     elif other:
         # Only what is not a publication has it (#224): offered as new, with what it is
@@ -261,7 +277,7 @@ _NOT_PUBLICATION_NOTICES = {
 def _not_publication_notice(kind, source):
     '''The notice that the item with the identifier is *kind* in *source* (as :func:`with_notice`).'''
     text = str(_NOT_PUBLICATION_NOTICES.get(source, _NOT_PUBLICATION_NOTICES['MaRDI Portal'])).format(kind=kind)
-    return f'<br><span class="mardmo-notice" style="color:#8a5300;font-size:90%">{html.escape(text)}</span>'
+    return _notice(text)
 
 
 def only_publications(options):

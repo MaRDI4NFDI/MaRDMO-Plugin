@@ -45,7 +45,7 @@ _FORMATTING_TAG_RE = re.compile(
 )
 
 
-def _single_line(text):
+def single_line(text):
     '''Collapse whitespace (incl. line breaks), remove formatting tags and decode HTML entities in fetched metadata text.
 
     Crossref/DataCite titles and names occasionally contain line breaks, which
@@ -172,18 +172,18 @@ def write_citation(project, set_index, data):
 
     Name, description, entry type, title, date, volume, issue, pages, and the
     languages, journals and authors, each as one answer (metadata text on one
-    line, see :func:`_single_line`).  The preview writes them, and the lookup
+    line, see :func:`single_line`).  The preview writes them, and the lookup
     of a new publication in the background (#158).
     '''
     questions = get_questions('publication')["Publication"]
     for uri, data_key in (ITEMINFOS | CITATIONINFOS).items():
         value_editor(project=project, uri=f'{BASE_URI}{questions[uri]["uri"]}',
-                     info={'text': _single_line(getattr(data, data_key)), 'set_index': set_index})
+                     info={'text': single_line(getattr(data, data_key)), 'set_index': set_index})
     for parts, mapping in ((data.language, LANGUAGES), (data.journal, JOURNALS), (data.authors, AUTHORS)):
         for idx, part in enumerate(parts):
             for uri, data_key in mapping.items():
                 value_editor(project=project, uri=f'{BASE_URI}{questions[uri]["uri"]}',
-                             info={'text': _single_line(getattr(part, data_key)), 'collection_index': idx,
+                             info={'text': single_line(getattr(part, data_key)), 'collection_index': idx,
                                    'set_index': set_index})
 
 
