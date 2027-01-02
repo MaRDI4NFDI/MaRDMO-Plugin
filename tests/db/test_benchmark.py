@@ -56,15 +56,15 @@ def renamed(document):
 def once(document):
     '''*document* with each symbol of one quantity entered once (#179).'''
     document = copy.deepcopy(document)
-    rows = [(item, row) for item in document['items'] for row in (item.get('blocks') or {}).get('element', [])]
+    rows = [(item, row) for item in document['items'] for row in (item.get('blocks') or {}).get('symbols', [])]
     meanings = {}
     for _, row in rows:
-        meanings.setdefault(canonical(row['Element Symbol']), set()).add(str(row['Element Quantity']))
+        meanings.setdefault(canonical(row['symbol']), set()).add(str(row['quantity']))
     seen = set()
     for item, row in rows:
-        symbol = canonical(row['Element Symbol'])
+        symbol = canonical(row['symbol'])
         if len(meanings[symbol]) == 1 and symbol in seen:
-            item['blocks']['element'].remove(row)
+            item['blocks']['symbols'].remove(row)
         seen.add(symbol)
     return document
 
@@ -90,19 +90,19 @@ def test_own_items_are_matched_by_name_and_formula(truth, name):
 def test_a_symbol_entered_once_counts_everywhere(truth, name):
     document = truth(name)
     reduced = once(document)
-    assert sum(len(item.get('blocks', {}).get('element', [])) for item in reduced['items']) < sum(
-        len(item.get('blocks', {}).get('element', [])) for item in document['items'])
+    assert sum(len(item.get('blocks', {}).get('symbols', [])) for item in reduced['items']) < sum(
+        len(item.get('blocks', {}).get('symbols', [])) for item in document['items'])
     assert services.score(reduced, document)['symbols']['f1'] == 1.0
 
 
 def test_a_missing_item(truth):
     document = truth('white_2006')
     extraction = copy.deepcopy(document)
-    gone = next(item for item in extraction['items'] if item['section'] == 'Quantity' and is_user_id(item['id']))
+    gone = next(item for item in extraction['items'] if item['section'] == 'quantity' and is_user_id(item['id']))
     extraction['items'].remove(gone)
     result = services.score(extraction, document)
     assert result['missing'] == [gone['id']] and result['extra'] == []
-    quantities = result['items']['sections']['Quantity']
+    quantities = result['items']['sections']['quantity']
     assert (quantities['correct'], quantities['extracted'], quantities['expected']) == (
         quantities['expected'] - 1, quantities['expected'] - 1, quantities['expected'])
     # Its facts are missing too; the references to it (and the symbols that stand for it) are still right
@@ -113,10 +113,10 @@ def test_a_missing_item(truth):
 def test_a_wrong_property(truth):
     document = truth('white_2006')
     extraction = copy.deepcopy(document)
-    model = next(item for item in extraction['items'] if item['section'] == 'Mathematical Model')
-    model['answers']['Properties'] = ['is-stochastic' if value == 'is-deterministic' else value
-                                      for value in model['answers']['Properties']]
-    properties = services.score(extraction, document)['facts']['keys']['Properties']
+    model = next(item for item in extraction['items'] if item['section'] == 'mathematical-model')
+    model['answers']['properties'] = ['is-stochastic' if value == 'is-deterministic' else value
+                                      for value in model['answers']['properties']]
+    properties = services.score(extraction, document)['facts']['keys']['properties']
     assert properties['expected'] - properties['correct'] == 1
     assert properties['extracted'] - properties['correct'] == 1
 
@@ -134,11 +134,11 @@ def test_a_portal_item_entered_anew(truth):
 def test_a_relation_of_another_type(truth):
     document = truth('white_2006')
     extraction = copy.deepcopy(document)
-    model = next(item for item in extraction['items'] if item['section'] == 'Mathematical Model')
-    row = model['blocks']['model-to-formulation'][0]
-    row['MM2MF'] = 'contains-boundary-condition'
-    relations = services.score(extraction, document)['facts']['keys']['model-to-formulation']
-    assert relations['expected'] - relations['correct'] == len(row['MFRelatant'])
+    model = next(item for item in extraction['items'] if item['section'] == 'mathematical-model')
+    row = model['blocks']['model-to-formula'][0]
+    row['relation'] = 'contains-boundary-condition'
+    relations = services.score(extraction, document)['facts']['keys']['model-to-formula']
+    assert relations['expected'] - relations['correct'] == len(row['items'])
 
 
 def test_an_empty_extraction(truth):
@@ -169,16 +169,16 @@ def test_only_documents_of_one_catalog(truth):
 
 def stands_for(document, identifier):
     '''Whether a symbol row of a formula of *document* stands for the item *identifier*.'''
-    return any(str(row.get('Element Quantity')).find(identifier) >= 0
-               for item in document['items'] for row in (item.get('blocks') or {}).get('element', []))
+    return any(str(row.get('quantity')).find(identifier) >= 0
+               for item in document['items'] for row in (item.get('blocks') or {}).get('symbols', []))
 
 
 def renamed_quantity(document):
     '''The truth, an extraction with one of its quantities under another ID and name, and that quantity's ID.'''
-    quantity = next(item for item in document['items'] if item['section'] == 'Quantity'
+    quantity = next(item for item in document['items'] if item['section'] == 'quantity'
                     and is_user_id(item['id']) and stands_for(document, item['id']))
     extraction = json.loads(json.dumps(document).replace(json.dumps(quantity['id']), json.dumps('my quantity')))
-    next(item for item in extraction['items'] if item['id'] == 'my quantity')['answers']['Name'] = 'xyz'
+    next(item for item in extraction['items'] if item['id'] == 'my quantity')['answers']['name'] = 'xyz'
     return extraction, quantity['id']
 
 
@@ -213,13 +213,13 @@ def test_a_wikidata_item_is_its_portal_twin(truth, monkeypatch):
 
 def test_an_item_entered_by_its_id_has_its_name_from_the_portal(truth, monkeypatch):
     document = truth('mendez_2022')
-    publication = next(item for item in document['items'] if item['section'] == 'Publication')
+    publication = next(item for item in document['items'] if item['section'] == 'publication')
     extraction = copy.deepcopy(document)
     for item in extraction['items']:
         if item['id'] == publication['id']:
             item['id'], item['answers'] = 'mardi:Q1', {}   # the preprint of the article, by its ID only
     extraction = json.loads(json.dumps(extraction).replace(json.dumps(publication['id']), '"mardi:Q1"'))
-    known(monkeypatch, names={'mardi:Q1': publication['answers']['Name']})
+    known(monkeypatch, names={'mardi:Q1': publication['answers']['name']})
     result = services.score(extraction, document)
     assert next(match for match in result['matches'] if match['truth'] == publication['id'])['by'] == 'name'
     assert result['items']['total']['f1'] == 1.0
@@ -243,11 +243,11 @@ def test_optional_items_count_for_nothing(truth, name):
 def test_a_model_of_another_name_is_matched_by_its_links(truth):
     document = truth('white_2006')
     extraction = copy.deepcopy(document)
-    model = next(item for item in extraction['items'] if item['section'] == 'Mathematical Model')
-    model['answers']['Name'], model['id'] = 'xyz', 'my model'
+    model = next(item for item in extraction['items'] if item['section'] == 'mathematical-model')
+    model['answers']['name'], model['id'] = 'xyz', 'my model'
     extraction = json.loads(json.dumps(extraction).replace(json.dumps(model['id']), '"my model"'))
     extraction = json.loads(json.dumps(extraction).replace(
-        json.dumps(next(item['id'] for item in document['items'] if item['section'] == 'Mathematical Model')),
+        json.dumps(next(item['id'] for item in document['items'] if item['section'] == 'mathematical-model')),
         '"my model"'))
     result = services.score(extraction, document)
     assert next(match for match in result['matches'] if match['extraction'] == 'my model')['by'] == 'link'
@@ -256,17 +256,17 @@ def test_a_model_of_another_name_is_matched_by_its_links(truth):
 
 def formula(item):
     '''The (first) formula of *item*.'''
-    entry = item['answers']['Formula']
+    entry = item['answers']['defining-formulas']
     return entry[0] if isinstance(entry, list) else entry
 
 
 def test_formulations_written_as_one_are_found_by_their_parts(truth):
     document = truth('mendez_2022')
-    first, second = (item for item in document['items'] if item['section'] == 'Mathematical Formulation'
-                     and 'initial' in item['answers']['Name'])
+    first, second = (item for item in document['items'] if item['section'] == 'formula'
+                     and 'initial' in item['answers']['name'])
     extraction = copy.deepcopy(document)
     merged = next(item for item in extraction['items'] if item['id'] == first['id'])
-    merged['answers']['Formula'] = f"{formula(first)}, \\quad {formula(second)}"
+    merged['answers']['defining-formulas'] = f"{formula(first)}, \\quad {formula(second)}"
     extraction['items'] = [item for item in extraction['items'] if item['id'] != second['id']]
     extraction = json.loads(json.dumps(extraction).replace(json.dumps(second['id']), json.dumps(first['id'])))
     result = services.score(extraction, document)
@@ -276,15 +276,15 @@ def test_formulations_written_as_one_are_found_by_their_parts(truth):
 
 def test_a_definition_may_stand_in_a_formulation(truth):
     document = truth('tsoularis_2001')
-    quantity = next(item for item in document['items'] if item['section'] == 'Quantity'
-                    and item['answers'].get('Formula'))
+    quantity = next(item for item in document['items'] if item['section'] == 'quantity'
+                    and item['answers'].get('defining-formulas'))
     extraction = copy.deepcopy(document)
     mine = next(item for item in extraction['items'] if item['id'] == quantity['id'])
     defining = formula(mine)
-    del mine['answers']['Formula']
-    mine.get('blocks', {}).pop('element', None)
-    extraction['items'].append({'id': 'my definition', 'section': 'Mathematical Formulation',
-                                'answers': {'Name': 'definition', 'Formula': defining.replace('\\equiv', '=')}})
+    del mine['answers']['defining-formulas']
+    mine.get('blocks', {}).pop('symbols', None)
+    extraction['items'].append({'id': 'my definition', 'section': 'formula',
+                                'answers': {'name': 'definition', 'defining-formulas': defining.replace('\\equiv', '=')}})
     result = services.score(extraction, document)
     assert result['neutral']['my definition'] == 'definition'
     assert result['items']['total']['f1'] == 1.0 and result['symbols']['f1'] == 1.0
@@ -293,14 +293,14 @@ def test_a_definition_may_stand_in_a_formulation(truth):
 def test_only_properties_the_truth_has_or_contradicts_count(truth):
     document = truth('white_2006')
     extraction = copy.deepcopy(document)
-    model = next(item for item in extraction['items'] if item['section'] == 'Mathematical Model')
-    model['answers']['Properties'] = []
+    model = next(item for item in extraction['items'] if item['section'] == 'mathematical-model')
+    model['answers']['properties'] = []
     # A property of which the truth says nothing, neither it nor its opposite
-    other = next(item for item in extraction['items'] if item is not model and item['answers'].get('Properties')
-                 and not {'is-space-continuous', 'is-space-discrete'} & set(item['answers']['Properties']))
-    other['answers']['Properties'] = [*other['answers']['Properties'], 'is-space-continuous']
+    other = next(item for item in extraction['items'] if item is not model and item['answers'].get('properties')
+                 and not {'is-space-continuous', 'is-space-discrete'} & set(item['answers']['properties']))
+    other['answers']['properties'] = [*other['answers']['properties'], 'is-space-continuous']
     result = services.score(extraction, document)
-    assert 'Properties' not in result['facts']['keys'] or result['facts']['keys']['Properties']['f1'] == 1.0
+    assert 'properties' not in result['facts']['keys'] or result['facts']['keys']['properties']['f1'] == 1.0
     assert result['facts']['total']['f1'] == 1.0
 
 
@@ -310,7 +310,7 @@ def test_relations_of_one_kind_count_where_both_have_them(truth):
     for item in extraction['items']:
         item.get('blocks', {}).pop('model-to-model', None)
     extraction['items'].append(copy.deepcopy(next(item for item in extraction['items']
-                                                  if item['section'] == 'Mathematical Model')))
+                                                  if item['section'] == 'mathematical-model')))
     result = services.score(extraction, document)
     assert result['facts']['total']['f1'] == 1.0
 
@@ -343,10 +343,10 @@ def test_the_portal_is_asked_for_twins_and_names(monkeypatch):
 
     monkeypatch.setattr('MaRDMO.services.find_portal_items', find)
     monkeypatch.setattr('MaRDMO.services.portal_labels', labels)
-    documents = ({'items': [{'id': 'wikidata:Q1', 'section': 'Research Field'},
-                            {'id': 'mardi:Q5', 'section': 'Publication', 'answers': {}}]},
-                 {'items': [{'id': 'wikidata:Q2', 'section': 'Research Field', 'answers': {'Name': 'x'}},
-                            {'id': 'user:a', 'section': 'Task', 'blocks': {'b': [{'r': 'wikidata:Q3'}]}}]})
+    documents = ({'items': [{'id': 'wikidata:Q1', 'section': 'academic-discipline'},
+                            {'id': 'mardi:Q5', 'section': 'publication', 'answers': {}}]},
+                 {'items': [{'id': 'wikidata:Q2', 'section': 'academic-discipline', 'answers': {'name': 'x'}},
+                            {'id': 'user:a', 'section': 'computational-task', 'blocks': {'b': [{'r': 'wikidata:Q3'}]}}]})
     twins, names, failed = LOOK_UP(documents)
     assert asked == {'twins': ['wikidata:Q1', 'wikidata:Q2', 'wikidata:Q3'], 'names': ['Q5', 'Q78652']}
     assert twins == {'wikidata:Q1': 'mardi:Q78652'} and not failed
@@ -358,12 +358,12 @@ def test_a_formula_goes_before_a_name(truth):
     document = truth('tsoularis_2001')
     extraction = renamed(document)
     ode, solution = (next(number for number, item in enumerate(document['items'])
-                          if item['answers'].get('Name') == name)
+                          if item['answers'].get('name') == name)
                      for name in ('Richards growth ODE', 'Richards growth equation'))
     mine = extraction['items'][ode]
-    mine['answers']['Name'] = 'Richards growth equation'
-    mine['answers']['Formula'] = [f'{formula(mine)} \\quad t > 0']
-    extraction['items'][solution]['answers']['Name'] = 'solution of the Richards equation'
+    mine['answers']['name'] = 'Richards growth equation'
+    mine['answers']['defining-formulas'] = [f'{formula(mine)} \\quad t > 0']
+    extraction['items'][solution]['answers']['name'] = 'solution of the Richards equation'
     result = services.score(extraction, document)
     pairs = {match['truth']: (match['extraction'], match['by']) for match in result['matches']}
     assert pairs[document['items'][ode]['id']] == (mine['id'], 'formula')

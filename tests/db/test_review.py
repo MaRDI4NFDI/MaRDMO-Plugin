@@ -42,8 +42,8 @@ def test_the_pages_with_stated_or_inferred_claims_need_a_review(project):
     assert model['confirmed'] is None
     # The claims as the user reads them: no item, no "verified" of the producer
     assert [{key: value for key, value in claim.items() if key != 'places'} for claim in model['claims']] == [
-        {'key': 'Name', 'basis': 'stated', 'evidence': {'page': 1, 'locator': 'Section 2', 'quote': 'the logistic model'}},
-        {'key': 'model-to-formulation', 'row': 1, 'basis': 'inferred', 'reason': 'solved'},
+        {'key': 'name', 'basis': 'stated', 'evidence': {'page': 1, 'locator': 'Section 2', 'quote': 'the logistic model'}},
+        {'key': 'model-to-formula', 'row': 1, 'basis': 'inferred', 'reason': 'solved'},
     ]
     assert model['name'] == answer(documentation, 'model', set_prefix='', set_index=0).text
     assert places(pending(documentation)) == places(pages)
@@ -75,12 +75,12 @@ def test_each_claim_names_where_rdmos_questionnaire_shows_it(project):
 def test_a_claim_on_a_row_beyond_the_last_has_no_place(project):
     section = next(entry for entry in layout(project('mardmo-model-catalog').catalog).values()
                    if entry.uri.endswith('/formulation'))
-    assert _places(section, 0, {'key': 'element', 'row': 9}, [], {}) == []
+    assert _places(section, 0, {'key': 'symbols', 'row': 9}, [], {}) == []
     assert _places(section, 0, {'key': 'no such key'}, [], {}) == []
 
 
 def test_external_claims_need_none(project):
-    documentation, __ = written(project, [{'item': 'model', 'key': 'Name', 'basis': 'external'}])
+    documentation, __ = written(project, [{'item': 'model', 'key': 'name', 'basis': 'external'}])
     assert store.recorded_pages(documentation) == {('model', 0)}
     assert review(documentation) == []
 
@@ -94,7 +94,7 @@ def test_changed_answers_need_none(project):
     name = answer(documentation, 'model/name')
     name.text = 'my own name'
     name.save()
-    assert [claim['key'] for claim in review(documentation)[0]['claims']] == ['model-to-formulation']
+    assert [claim['key'] for claim in review(documentation)[0]['claims']] == ['model-to-formula']
     relation = answer(documentation, 'model/formulation-relation', set_prefix='0|0', set_index=0)
     relation.delete()
     # Every claim of the page changed: the page is the user's own

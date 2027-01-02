@@ -5,54 +5,54 @@
  "items": [
   {
    "id": "user:00000000-0000-5000-8000-000000000014",
-   "section": "Mathematical Formulation",
+   "section": "formula",
    "answers": {
-    "Name": "synthetic formulation with a reference",
-    "Description": "formula used only to cover the answer Reference",
-    "Formula": [
+    "name": "synthetic formulation with a reference",
+    "description": "formula used only to cover the answer Reference",
+    "defining-formulas": [
      "x = 1"
     ],
-    "Reference": "a reference of the formula"
+    "reference": "a reference of the formula"
    }
   },
   {
    "id": "user:00000000-0000-5000-8000-000000000011",
-   "section": "Publication",
+   "section": "publication",
    "answers": {
-    "Name": "A synthetic publication with every citation field",
-    "Description": "scientific article",
-    "Reference": [
+    "name": "A synthetic publication with every citation field",
+    "description": "scientific article",
+    "references": [
      {
       "option": "doi",
       "text": "10.0000/synthetic.0001"
      }
     ],
-    "Entrytype": "scholarly article",
-    "Date": "2026-01-01T00:00:00Z",
-    "Volume": "1",
-    "Issue": "2",
-    "Page": "3-4",
-    "Title": "A synthetic publication with every citation field",
-    "language": [
+    "entry-type": "scholarly article",
+    "date": "2026-01-01T00:00:00Z",
+    "volume": "1",
+    "issue": "2",
+    "pages": "3-4",
+    "title": "A synthetic publication with every citation field",
+    "languages": [
      {
-      "ID": "wikidata:Q1860",
-      "Name": "English",
-      "Description": "West Germanic language"
+      "id": "wikidata:Q1860",
+      "name": "English",
+      "description": "West Germanic language"
      }
     ],
     "journal": [
      {
-      "ID": "user:00000000-0000-5000-8000-000000000012",
-      "Name": "Journal of Synthetic Examples",
-      "Description": "scientific journal",
+      "id": "user:00000000-0000-5000-8000-000000000012",
+      "name": "Journal of Synthetic Examples",
+      "description": "scientific journal",
       "issn": "0000-0000"
      }
     ],
-    "author": [
+    "authors": [
      {
-      "ID": "user:00000000-0000-5000-8000-000000000013",
-      "Name": "Ada Example",
-      "Description": "mathematician",
+      "id": "user:00000000-0000-5000-8000-000000000013",
+      "name": "Ada Example",
+      "description": "mathematician",
       "orcid": "0000-0000-0000-0000",
       "zbmath": "example.ada",
       "wikidata": "Q0"

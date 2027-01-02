@@ -26,15 +26,23 @@ Open the file for the submodule the new question belongs to.
 ## Step 2 — Add the entry
 
 Add a new key under the appropriate entity group.  The minimum required fields are
-`key1`, `key2`, and `uri`:
+`name`, `key1`, `key2`, and `uri`:
 
 ```json
 "My New Question": {
+    "name": "my-new-question",
     "key1": "model",
     "key2": "myfield",
     "uri": "domain/model/myfield"
 }
 ```
+
+**`name`** is what JSON documents call the question
+([Exchange Format](../../concepts/exchange-format.md#names)): lower case with
+hyphens, a plural for a list, `relation` and `items` in a relation block. Choose
+it well: a name that is released stays, because other programs write it.
+A question repeated in a block may also need `block`, the block's name, if it
+should differ from the questionset's in the catalog.
 
 Fill in the remaining fields according to steps 3 and 4 below.
 

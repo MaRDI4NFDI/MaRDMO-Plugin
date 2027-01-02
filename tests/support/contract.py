@@ -21,12 +21,12 @@ def schema_path(root, catalog):
 
 
 def _sections(schema):
-    '''``{section title: item schema}`` of a document schema.'''
+    '''``{section: item schema}`` of a document schema.'''
     return {item['properties']['section']['const']: item for item in schema['properties']['items']['items']['oneOf']}
 
 
 def _leaves(item):
-    '''``{key: answer schema}`` of an item schema: answers by title, block columns as ``block.title``.'''
+    '''``{key: answer schema}`` of an item schema: answers by name, block columns as ``block.name``.'''
     properties = item['properties']
     leaves = {f'answers {key}': value for key, value in properties['answers']['properties'].items()}
     for block, rows in properties.get('blocks', {}).get('properties', {}).items():

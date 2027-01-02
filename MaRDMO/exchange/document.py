@@ -35,6 +35,9 @@ VERSION = 'questionnaire'
 
 ID, SECTION, ANSWERS, BLOCKS = 'id', 'section', 'answers', 'blocks'
 
+PUBLICATION, NAME, DESCRIPTION, REFERENCES = 'publication', 'name', 'description', 'references'
+'''The names of the section and the answers that MaRDMO itself reads in a document.'''
+
 
 class DocumentError(ValueError):
     '''A document that cannot be written; :attr:`problems` says why.'''
@@ -116,12 +119,12 @@ def _pages(section, values):
             entry = _entry(item, value)
             if item.block:
                 target = page(index)['blocks'].setdefault(item.block, {}).setdefault(block, {})
-                key = item.title
+                key = item.name
             elif item.group:
                 target = page(index)['groups'].setdefault(item.group, {}).setdefault(position, {})
-                key, position = item.key3, None
+                key, position = item.name, None
             else:
-                target, key = page(index)['fields'], item.title
+                target, key = page(index)['fields'], item.name
             if position is None:
                 target[key] = entry
             else:
@@ -139,7 +142,7 @@ def _item(section, page):
     for group, rows in page['groups'].items():
         answers[group] = _ordered(rows)
     blocks = {name: [plain(row) for row in _ordered(rows)] for name, rows in page['blocks'].items()}
-    item = {ID: page.get('id'), SECTION: section.title}
+    item = {ID: page.get('id'), SECTION: section.name}
     if answers:
         item[ANSWERS] = answers
     if blocks:
@@ -154,17 +157,17 @@ def _indexed(entry):
 # Checking
 
 def fields_of(section):
-    '''``(answers, groups, blocks)`` of *section*: ``{title: field}``, ``{group: {key3: field}}``, ``{block: {title: field}}``.'''
+    '''``(answers, groups, blocks)`` of *section*: ``{name: field}``, ``{group: {name: field}}``, ``{block: {name: field}}``.'''
     answers, groups, blocks = {}, {}, {}
     for item in section.fields:
         if item.is_id:
             continue
         if item.block:
-            blocks.setdefault(item.block, {})[item.title] = item
+            blocks.setdefault(item.block, {})[item.name] = item
         elif item.group:
-            groups.setdefault(item.group, {})[item.key3] = item
+            groups.setdefault(item.group, {})[item.name] = item
         else:
-            answers[item.title] = item
+            answers[item.name] = item
     return answers, groups, blocks
 
 
@@ -238,20 +241,20 @@ def check_document(document, catalog):
         answers, groups, blocks = fields_of(section)
         for key in item.get(ANSWERS) or {}:
             if key not in answers and key not in groups:
-                problems.append(f'{where}: {section.title} has no question {key!r}')
+                problems.append(f'{where}: {section.name} has no question {key!r}')
             elif key in groups:
                 for row in item[ANSWERS][key] or []:
                     for key3 in set(row or {}) - set(groups[key]):
                         problems.append(f'{where}: {key} has no field {key3!r}')
         for name, rows in (item.get(BLOCKS) or {}).items():
             if name not in blocks:
-                problems.append(f'{where}: {section.title} has no block {name!r}')
+                problems.append(f'{where}: {section.name} has no block {name!r}')
                 continue
             for row in rows or []:
                 for key in set(row or {}) - set(blocks[name]):
                     problems.append(f'{where}: block {name} has no question {key!r}')
     for item, question, entry in _walk(document, sections):
-        where = f'item {item.get(ID)}, {question.title}'
+        where = f'item {item.get(ID)}, {question.name}'
         if isinstance(entry, list) and not question.collection_index:
             problems.append(f'{where}: one answer, not a list')
             continue
@@ -310,7 +313,7 @@ def _claim_place(claim, item, section):
     elif key in blocks:
         rows = (item.get(BLOCKS) or {}).get(key) or []
     else:
-        return f'{section.title} has no question or block {key!r}'
+        return f'{section.name} has no question or block {key!r}'
     if row is None:
         return f'which row of {key} is not said'
     if row > len(rows):
@@ -338,7 +341,7 @@ def record_provenance(project, document):
     provenance = document.get(PROVENANCE)
     if not isinstance(provenance, dict) or check_provenance(document) or not provenance.get('claims'):
         return 0
-    read = {(section.title, index): (section, index, item) for section, index, item in _read_pages(project)}
+    read = {(section.name, index): (section, index, item) for section, index, item in _read_pages(project)}
     places, counters = {}, {}
     for entry in document.get('items', []):
         page = counters.get(entry.get(SECTION), 0)
@@ -509,10 +512,10 @@ def write_document(project, document):
     texts = {}
     for item in items:
         answers = item.get(ANSWERS) or {}
-        name = answers.get('Name', '') or _identifier_label(item.get(ID))
+        name = answers.get(NAME, '') or _identifier_label(item.get(ID))
         if not name and is_portal_item(item.get(ID)):
             name = item.get(ID)
-        texts[item.get(ID)] = item_text(name, answers.get('Description', ''), identifier(item))
+        texts[item.get(ID)] = item_text(name, answers.get(DESCRIPTION, ''), identifier(item))
 
     attributes = {a.uri: a for a in Attribute.objects.filter(uri__in=_uris(sections))}
     options = {o.uri: o for o in Option.objects.filter(uri__in=_option_uris(sections))}
@@ -536,8 +539,8 @@ def write_document(project, document):
     counters = {}
     for item in items:
         section = sections[item[SECTION]]
-        page = counters.setdefault(section.title, 0)
-        counters[section.title] += 1
+        page = counters.setdefault(section.name, 0)
+        counters[section.name] += 1
         add(section.uri, '', page, True, text=tab_name(catalog, section.uri, '', page))
         own = identifier(item)
         add(section.id_field.uri, '', page, True, text=_page_text(item, own, texts), external_id=own)
@@ -576,8 +579,8 @@ def _page_text(item, own, texts):
     if not is_user_id(own):
         return texts[item.get(ID)]
     label = _identifier_label(item.get(ID))
-    if not label and item.get(SECTION) == 'Publication':
-        label = _selected_by((item.get(ANSWERS) or {}).get('Reference') or [])
+    if not label and item.get(SECTION) == PUBLICATION:
+        label = _selected_by((item.get(ANSWERS) or {}).get(REFERENCES) or [])
     return item_text(label, '', own) if label else NEW_ITEM
 
 

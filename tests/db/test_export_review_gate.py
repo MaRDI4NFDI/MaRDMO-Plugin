@@ -20,8 +20,8 @@ WHEN = '2026-12-26T12:00:00+00:00'
 
 def imported(documentation, basis='stated'):
     '''Give the first model page of *documentation* a record: its name rests on a source.'''
-    item = next(entry for entry in services.read(documentation)['items'] if entry['section'] == 'Mathematical Model')
-    claim = {'key': 'Name', 'basis': basis, 'value': item['answers']['Name']}
+    item = next(entry for entry in services.read(documentation)['items'] if entry['section'] == 'mathematical-model')
+    claim = {'key': 'name', 'basis': basis, 'value': item['answers']['name']}
     claim.update({'evidence': {'page': 3, 'quote': 'the model'}} if basis == 'stated' else
                  {'reason': 'from the title'} if basis == 'inferred' else {})
     assert record(documentation.pk, 'model', 0, Provenance(item=item['id'], producer={'name': 'test'},

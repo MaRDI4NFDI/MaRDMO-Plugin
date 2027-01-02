@@ -5,11 +5,11 @@
  "items": [
   {
    "id": "mardi:Q78652",
-   "section": "Research Field",
+   "section": "academic-discipline",
    "answers": {
-    "Name": "climatology",
-    "Description": "study of climate",
-    "Alias": [
+    "name": "climatology",
+    "description": "study of climate",
+    "aliases": [
      "climate science",
      "climate research"
     ]
@@ -17,14 +17,14 @@
   },
   {
    "id": "wikidata:Q1011078",
-   "section": "Research Problem",
+   "section": "research-problem",
    "answers": {
-    "Name": "tipping points in the climate system",
-    "Description": "threshold that, when exceeded, can lead to large change in the Earth system",
-    "Alias": [
+    "name": "tipping points in the climate system",
+    "description": "threshold that, when exceeded, can lead to large change in the Earth system",
+    "aliases": [
      "tipping point"
     ],
-    "RFRelatant": [
+    "academic-disciplines": [
      {
       "id": "mardi:Q78652",
       "text": "climatology (study of climate)"
@@ -34,8 +34,8 @@
    "blocks": {
     "problem-to-problem": [
      {
-      "IntraClassRelation": "specializes",
-      "IntraClassElement": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q83418",
         "text": "climate change (change in the statistical distribution of weather patterns for an extended period, not necessarily current or recent)"
@@ -47,11 +47,11 @@
   },
   {
    "id": "mardi:Q83418",
-   "section": "Research Problem",
+   "section": "research-problem",
    "answers": {
-    "Name": "climate change",
-    "Description": "change in the statistical distribution of weather patterns for an extended period, not necessarily current or recent",
-    "Alias": [
+    "name": "climate change",
+    "description": "change in the statistical distribution of weather patterns for an extended period, not necessarily current or recent",
+    "aliases": [
      "climate instability",
      "global warming",
      "anthropogenic climate change",
@@ -59,7 +59,7 @@
      "climatic change",
      "climatic variation"
     ],
-    "RFRelatant": [
+    "academic-disciplines": [
      {
       "id": "mardi:Q78652",
       "text": "climatology (study of climate)"
@@ -69,27 +69,27 @@
   },
   {
    "id": "user:1d87f5e9-b5a0-59b8-9465-89982e0b7f3b",
-   "section": "Mathematical Model",
+   "section": "mathematical-model",
    "answers": {
-    "Name": "stochastic temperature–CO2 energy balance model",
-    "Description": "energy balance model coupling global mean surface temperature to a stochastic delay equation for atmospheric CO2",
-    "Long Description": [
+    "name": "stochastic temperature–CO2 energy balance model",
+    "description": "energy balance model coupling global mean surface temperature to a stochastic delay equation for atmospheric CO2",
+    "detailed-descriptions": [
      "Mathematical model for the global mean surface temperature and the atmospheric CO2 concentration, introduced to study climate tipping points under emission reduction and carbon capture scenarios. The temperature follows a Budyko–Sellers-type energy balance: incoming short-wave radiation with a temperature-dependent albedo (a smooth transition between an ice-covered and an ice-free value), greenhouse forcing, and outgoing long-wave radiation, driven by additive white noise. The CO2 concentration follows a stochastic delay differential equation with a time-dependent emission rate as source, a constant carbon capture rate acting with a time delay as sink, and additive white noise. The coupling is one-way: CO2 drives temperature through the greenhouse forcing."
     ],
-    "Properties": [
+    "properties": [
      "is-stochastic",
      "is-dimensional",
      "is-dynamic",
      "is-not-linear",
      "is-time-continuous"
     ],
-    "RPRelatant": [
+    "research-problems": [
      {
       "id": "wikidata:Q1011078",
       "text": "tipping points in the climate system (threshold that, when exceeded, can lead to large change in the Earth system)"
      }
     ],
-    "TRelatant": [
+    "computational-tasks": [
      {
       "id": "user:11fcdf0c-b760-512f-9546-e6522d9ee87c",
       "text": "simulation of emission reduction scenarios in the stochastic temperature–CO2 model (numerical integration of the coupled stochastic delay equations for temperature and CO2 over 200 years under prescribed emission reduction scenarios)"
@@ -97,10 +97,10 @@
     ]
    },
    "blocks": {
-    "model-to-formulation": [
+    "model-to-formula": [
      {
-      "MM2MF": "contains-governing-equation",
-      "MFRelatant": [
+      "relation": "contains-governing-equation",
+      "items": [
        {
         "id": "user:3212e4f1-34b7-5524-958b-b0f30d8d0590",
         "text": "stochastic energy balance equation for the global mean surface temperature (Budyko–Sellers-type stochastic differential equation with temperature-dependent albedo and logarithmic CO2 forcing)"
@@ -112,8 +112,8 @@
       ]
      },
      {
-      "MM2MF": "contains-initial-condition",
-      "MFRelatant": [
+      "relation": "contains-initial-condition",
+      "items": [
        {
         "id": "user:f7abcaa5-d2ee-5a55-9e06-6105d660d6a5",
         "text": "initial condition for the global mean temperature (condition for the initial global mean temperature)"
@@ -129,14 +129,14 @@
   },
   {
    "id": "user:3212e4f1-34b7-5524-958b-b0f30d8d0590",
-   "section": "Mathematical Formulation",
+   "section": "formula",
    "answers": {
-    "Name": "stochastic energy balance equation for the global mean surface temperature",
-    "Description": "Budyko–Sellers-type stochastic differential equation with temperature-dependent albedo and logarithmic CO2 forcing",
-    "Long Description": [
+    "name": "stochastic energy balance equation for the global mean surface temperature",
+    "description": "Budyko–Sellers-type stochastic differential equation with temperature-dependent albedo and logarithmic CO2 forcing",
+    "detailed-descriptions": [
      "Stochastic differential equation for the evolution of the global mean temperature: the thermal inertia times the change of temperature equals the net energy flux, that is the short-wave solar radiation absorbed by the Earth after reflection by the temperature-dependent albedo, plus the trapping of outgoing radiation by greenhouse gases and the logarithmic forcing by the CO2 concentration relative to its preindustrial level, minus the outgoing long-wave radiation modified by the emissivity, plus a stochastic forcing by a Wiener process that represents unresolved subgrid processes."
     ],
-    "Properties": [
+    "properties": [
      "is-stochastic",
      "is-dimensional",
      "is-dynamic",
@@ -144,99 +144,99 @@
      "is-time-continuous",
      "is-stochastic-differential-equation"
     ],
-    "Formula": [
+    "defining-formulas": [
      "c_T \\, \\mathrm{d}T = \\left( Q_0 \\left( 1 - \\alpha(T) \\right) + S + A \\ln\\left( \\frac{C}{C_p} \\right) - \\epsilon \\sigma T^4 \\right) \\mathrm{d}t + \\eta_T \\, \\mathrm{d}W_T"
     ]
    },
    "blocks": {
-    "element": [
+    "symbols": [
      {
-      "Element Symbol": "T",
-      "Element Quantity": {
+      "symbol": "T",
+      "quantity": {
        "id": "user:e5d62c28-a3ad-5130-9d6c-99dbd326e7cb",
        "text": "global mean temperature (average temperature of the Earth's surface)"
       }
      },
      {
-      "Element Symbol": "t",
-      "Element Quantity": {
+      "symbol": "t",
+      "quantity": {
        "id": "mardi:Q6534304",
        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
       }
      },
      {
-      "Element Symbol": "C",
-      "Element Quantity": {
+      "symbol": "C",
+      "quantity": {
        "id": "user:fdcc413d-3c8e-5f8a-b079-cda89e88ad51",
        "text": "atmospheric CO2 concentration (concentration of carbon dioxide in the Earth's atmosphere)"
       }
      },
      {
-      "Element Symbol": "c_T",
-      "Element Quantity": {
+      "symbol": "c_T",
+      "quantity": {
        "id": "user:f4d30d4b-f753-56ad-b574-245af839afff",
        "text": "thermal inertia of the climate system (heat capacity per unit area of the Earth's climate system)"
       }
      },
      {
-      "Element Symbol": "Q_0",
-      "Element Quantity": {
+      "symbol": "Q_0",
+      "quantity": {
        "id": "user:ba5f23d6-045f-5887-9326-0c7777ce6bfc",
        "text": "solar input (mean incoming solar radiation flux at the top of the atmosphere)"
       }
      },
      {
-      "Element Symbol": "\\alpha",
-      "Element Quantity": {
+      "symbol": "\\alpha",
+      "quantity": {
        "id": "user:e8c149ec-f79c-53ac-8668-a48acfddc1a4",
        "text": "temperature-dependent global albedo (fraction of solar radiation reflected by the Earth as a function of the global mean temperature)"
       }
      },
      {
-      "Element Symbol": "S",
-      "Element Quantity": {
+      "symbol": "S",
+      "quantity": {
        "id": "user:aa369ec1-2a34-5bf2-8bb1-26532f5106a0",
        "text": "greenhouse gas trapping of outgoing radiation (outgoing long-wave radiation trapped by greenhouse gases)"
       }
      },
      {
-      "Element Symbol": "A",
-      "Element Quantity": {
+      "symbol": "A",
+      "quantity": {
        "id": "user:14483e5f-5fb2-5e1d-9a8b-0aad61114124",
        "text": "direct CO2 forcing (radiative forcing of atmospheric CO2 per logarithmic change of its concentration)"
       }
      },
      {
-      "Element Symbol": "C_p",
-      "Element Quantity": {
+      "symbol": "C_p",
+      "quantity": {
        "id": "user:3603367a-e8c1-5163-b145-1395bc625b93",
        "text": "preindustrial CO2 concentration (atmospheric CO2 concentration before industrialization)"
       }
      },
      {
-      "Element Symbol": "\\epsilon",
-      "Element Quantity": {
+      "symbol": "\\epsilon",
+      "quantity": {
        "id": "user:73e414df-ed00-5c47-9787-0a84967171e6",
        "text": "emissivity of the Earth (ratio of the Earth's outgoing long-wave radiation to that of a black body)"
       }
      },
      {
-      "Element Symbol": "\\sigma",
-      "Element Quantity": {
+      "symbol": "\\sigma",
+      "quantity": {
        "id": "mardi:Q7281560",
        "text": "Stefan-Boltzmann constant (ratio between the radiative power of a black body to the fourth power of its temperature)"
       }
      },
      {
-      "Element Symbol": "\\eta_T",
-      "Element Quantity": {
+      "symbol": "\\eta_T",
+      "quantity": {
        "id": "user:db2db691-f91f-5beb-935d-65f661b1c255",
        "text": "temperature noise amplitude (amplitude of the stochastic forcing of the global mean temperature)"
       }
      },
      {
-      "Element Symbol": "W_T",
-      "Element Quantity": {
+      "symbol": "W_T",
+      "quantity": {
        "id": "user:29d514e1-c60b-5be0-8ee2-a8d3403b082c",
        "text": "Wiener process of the global mean temperature (standard Wiener process driving the stochastic forcing of the global mean temperature)"
       }
@@ -246,14 +246,14 @@
   },
   {
    "id": "user:f10fb73c-910a-5c82-be0f-9045ce4f5c4f",
-   "section": "Mathematical Formulation",
+   "section": "formula",
    "answers": {
-    "Name": "stochastic delay equation for the atmospheric CO2 concentration",
-    "Description": "stochastic delay differential equation with time-dependent emission and delayed carbon capture",
-    "Long Description": [
+    "name": "stochastic delay equation for the atmospheric CO2 concentration",
+    "description": "stochastic delay differential equation with time-dependent emission and delayed carbon capture",
+    "detailed-descriptions": [
      "Stochastic delay differential equation for the evolution of the atmospheric CO2 concentration: its change is the emission into the atmosphere, proportional to the current concentration with a time-dependent emission rate, minus the capture of CO2 from the atmosphere by natural processes or technologies, proportional to the concentration one delay earlier with a constant carbon capture rate, plus a stochastic forcing by a Wiener process that represents the uncertainties of the concentration."
     ],
-    "Properties": [
+    "properties": [
      "is-stochastic",
      "is-dimensional",
      "is-dynamic",
@@ -261,57 +261,57 @@
      "is-time-continuous",
      "is-stochastic-differential-equation"
     ],
-    "Formula": [
+    "defining-formulas": [
      "\\mathrm{d}C = \\left( \\beta(t) \\, C(t) - G \\, C(t - \\tau) \\right) \\mathrm{d}t + \\eta_C \\, \\mathrm{d}W_C"
     ]
    },
    "blocks": {
-    "element": [
+    "symbols": [
      {
-      "Element Symbol": "C",
-      "Element Quantity": {
+      "symbol": "C",
+      "quantity": {
        "id": "user:fdcc413d-3c8e-5f8a-b079-cda89e88ad51",
        "text": "atmospheric CO2 concentration (concentration of carbon dioxide in the Earth's atmosphere)"
       }
      },
      {
-      "Element Symbol": "t",
-      "Element Quantity": {
+      "symbol": "t",
+      "quantity": {
        "id": "mardi:Q6534304",
        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
       }
      },
      {
-      "Element Symbol": "\\beta",
-      "Element Quantity": {
+      "symbol": "\\beta",
+      "quantity": {
        "id": "user:7e9c6886-8130-5630-a867-12ca1ae04e89",
        "text": "CO2 emission rate (time-dependent relative rate of CO2 emission into the atmosphere)"
       }
      },
      {
-      "Element Symbol": "G",
-      "Element Quantity": {
+      "symbol": "G",
+      "quantity": {
        "id": "user:306719a2-11f8-5722-816d-d8bcce7c7dbe",
        "text": "carbon capture rate (rate at which CO2 is removed from the atmosphere)"
       }
      },
      {
-      "Element Symbol": "\\tau",
-      "Element Quantity": {
+      "symbol": "\\tau",
+      "quantity": {
        "id": "user:533a42c5-6321-561e-a63f-4d6fc7c65550",
        "text": "carbon capture delay (time between the capture of CO2 and its effect on the atmospheric concentration)"
       }
      },
      {
-      "Element Symbol": "\\eta_C",
-      "Element Quantity": {
+      "symbol": "\\eta_C",
+      "quantity": {
        "id": "user:4aa32f11-4686-570a-9aef-308fbdebbfbd",
        "text": "CO2 noise intensity (intensity of the stochastic fluctuations of the atmospheric CO2 concentration)"
       }
      },
      {
-      "Element Symbol": "W_C",
-      "Element Quantity": {
+      "symbol": "W_C",
+      "quantity": {
        "id": "user:72802e06-981b-5bb1-84d9-a10826ec35da",
        "text": "Wiener process of the CO2 concentration (standard Wiener process driving the stochastic fluctuations of the atmospheric CO2 concentration)"
       }
@@ -321,32 +321,32 @@
   },
   {
    "id": "user:f7abcaa5-d2ee-5a55-9e06-6105d660d6a5",
-   "section": "Mathematical Formulation",
+   "section": "formula",
    "answers": {
-    "Name": "initial condition for the global mean temperature",
-    "Description": "condition for the initial global mean temperature",
-    "Long Description": [
+    "name": "initial condition for the global mean temperature",
+    "description": "condition for the initial global mean temperature",
+    "detailed-descriptions": [
      "Initial condition of the stochastic energy balance equation: at the initial time the global mean temperature equals the given initial global mean temperature, the current global mean temperature in the simulations."
     ],
-    "Properties": [
+    "properties": [
      "is-dimensional"
     ],
-    "Formula": [
+    "defining-formulas": [
      "T(0) = T_{\\text{init}}"
     ]
    },
    "blocks": {
-    "element": [
+    "symbols": [
      {
-      "Element Symbol": "T",
-      "Element Quantity": {
+      "symbol": "T",
+      "quantity": {
        "id": "user:e5d62c28-a3ad-5130-9d6c-99dbd326e7cb",
        "text": "global mean temperature (average temperature of the Earth's surface)"
       }
      },
      {
-      "Element Symbol": "T_{\\text{init}}",
-      "Element Quantity": {
+      "symbol": "T_{\\text{init}}",
+      "quantity": {
        "id": "user:ae183948-a1c4-5432-8d17-f003371c2196",
        "text": "initial global mean temperature (global mean temperature at the initial time)"
       }
@@ -356,46 +356,46 @@
   },
   {
    "id": "user:1243984d-0cb4-525f-b3d2-b0f527f1ccd3",
-   "section": "Mathematical Formulation",
+   "section": "formula",
    "answers": {
-    "Name": "initial history condition for the CO2 concentration",
-    "Description": "condition for the constant CO2 concentration over the delay interval before the initial time",
-    "Long Description": [
+    "name": "initial history condition for the CO2 concentration",
+    "description": "condition for the constant CO2 concentration over the delay interval before the initial time",
+    "detailed-descriptions": [
      "Initial condition of the stochastic delay differential equation for the CO2 concentration: as the equation refers to the concentration one delay earlier, the concentration must be given over the whole delay interval before the initial time, not only at the initial time. It is assumed to be constant over this interval and equal to the initial CO2 concentration, the current level in the simulations."
     ],
-    "Properties": [
+    "properties": [
      "is-dimensional"
     ],
-    "Formula": [
+    "defining-formulas": [
      "C(s) = C_0, \\quad \\forall s \\in [-\\tau, 0]"
     ]
    },
    "blocks": {
-    "element": [
+    "symbols": [
      {
-      "Element Symbol": "C",
-      "Element Quantity": {
+      "symbol": "C",
+      "quantity": {
        "id": "user:fdcc413d-3c8e-5f8a-b079-cda89e88ad51",
        "text": "atmospheric CO2 concentration (concentration of carbon dioxide in the Earth's atmosphere)"
       }
      },
      {
-      "Element Symbol": "s",
-      "Element Quantity": {
+      "symbol": "s",
+      "quantity": {
        "id": "mardi:Q6534304",
        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
       }
      },
      {
-      "Element Symbol": "C_0",
-      "Element Quantity": {
+      "symbol": "C_0",
+      "quantity": {
        "id": "user:20981d08-9dcd-5f21-af45-c70d4cdd99df",
        "text": "initial CO2 concentration (atmospheric CO2 concentration at the initial time)"
       }
      },
      {
-      "Element Symbol": "\\tau",
-      "Element Quantity": {
+      "symbol": "\\tau",
+      "quantity": {
        "id": "user:533a42c5-6321-561e-a63f-4d6fc7c65550",
        "text": "carbon capture delay (time between the capture of CO2 and its effect on the atmospheric concentration)"
       }
@@ -405,72 +405,72 @@
   },
   {
    "id": "user:ed0dd17e-5e1c-512b-b46b-73413775bdc4",
-   "section": "Mathematical Formulation",
+   "section": "formula",
    "answers": {
-    "Name": "deterministic delay differential equation for the atmospheric CO2 concentration",
-    "Description": "delay differential equation for the CO2 concentration without its stochastic term",
-    "Long Description": [
+    "name": "deterministic delay differential equation for the atmospheric CO2 concentration",
+    "description": "delay differential equation for the CO2 concentration without its stochastic term",
+    "detailed-descriptions": [
      "Delay differential equation for the evolution of the atmospheric CO2 concentration, obtained from the stochastic delay differential equation by neglecting the stochastic term: the change of the concentration is the emission into the atmosphere, proportional to the current concentration with a time-dependent emission rate, minus the capture of CO2, proportional to the concentration one delay earlier with a constant carbon capture rate. Without the noise, it allows an upper bound for the CO2 concentration to be derived analytically, which determines whether an emission reduction and carbon capture scenario keeps the concentration below the critical threshold of the climate tipping point; the noise only adds small fluctuations around this bound."
     ],
-    "Properties": [
+    "properties": [
      "is-deterministic",
      "is-dimensional",
      "is-dynamic",
      "is-linear",
      "is-time-continuous"
     ],
-    "Formula": [
+    "defining-formulas": [
      "\\frac{\\mathrm{d}C}{\\mathrm{d}t} = \\beta(t) \\, C(t) - G \\, C(t - \\tau)"
     ]
    },
    "blocks": {
-    "element": [
+    "symbols": [
      {
-      "Element Symbol": "C",
-      "Element Quantity": {
+      "symbol": "C",
+      "quantity": {
        "id": "user:fdcc413d-3c8e-5f8a-b079-cda89e88ad51",
        "text": "atmospheric CO2 concentration (concentration of carbon dioxide in the Earth's atmosphere)"
       }
      },
      {
-      "Element Symbol": "t",
-      "Element Quantity": {
+      "symbol": "t",
+      "quantity": {
        "id": "mardi:Q6534304",
        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
       }
      },
      {
-      "Element Symbol": "\\beta",
-      "Element Quantity": {
+      "symbol": "\\beta",
+      "quantity": {
        "id": "user:7e9c6886-8130-5630-a867-12ca1ae04e89",
        "text": "CO2 emission rate (time-dependent relative rate of CO2 emission into the atmosphere)"
       }
      },
      {
-      "Element Symbol": "G",
-      "Element Quantity": {
+      "symbol": "G",
+      "quantity": {
        "id": "user:306719a2-11f8-5722-816d-d8bcce7c7dbe",
        "text": "carbon capture rate (rate at which CO2 is removed from the atmosphere)"
       }
      },
      {
-      "Element Symbol": "\\tau",
-      "Element Quantity": {
+      "symbol": "\\tau",
+      "quantity": {
        "id": "user:533a42c5-6321-561e-a63f-4d6fc7c65550",
        "text": "carbon capture delay (time between the capture of CO2 and its effect on the atmospheric concentration)"
       }
      }
     ],
-    "formulation-to-formulation": [
+    "formula-to-formula": [
      {
-      "IntraClassRelation": "specializes",
-      "IntraClassElement": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "user:f10fb73c-910a-5c82-be0f-9045ce4f5c4f",
         "text": "stochastic delay equation for the atmospheric CO2 concentration (stochastic delay differential equation with time-dependent emission and delayed carbon capture)"
        }
       ],
-      "Assumption": [
+      "assumptions": [
        {
         "id": "user:cb2c84cf-37f1-5f7a-bbb4-c18e33a54600",
         "text": "vanishing noise of the CO2 concentration (assumption that the stochastic fluctuations of the atmospheric CO2 concentration are neglected)"
@@ -482,25 +482,25 @@
   },
   {
    "id": "user:cb2c84cf-37f1-5f7a-bbb4-c18e33a54600",
-   "section": "Mathematical Formulation",
+   "section": "formula",
    "answers": {
-    "Name": "vanishing noise of the CO2 concentration",
-    "Description": "assumption that the stochastic fluctuations of the atmospheric CO2 concentration are neglected",
-    "Long Description": [
+    "name": "vanishing noise of the CO2 concentration",
+    "description": "assumption that the stochastic fluctuations of the atmospheric CO2 concentration are neglected",
+    "detailed-descriptions": [
      "Assumption that the noise intensity of the atmospheric CO2 concentration is zero, so that its stochastic delay differential equation becomes deterministic; justified as the noise only adds small fluctuations around the deterministic evolution."
     ],
-    "Properties": [
+    "properties": [
      "is-dimensional"
     ],
-    "Formula": [
+    "defining-formulas": [
      "\\eta_C = 0"
     ]
    },
    "blocks": {
-    "element": [
+    "symbols": [
      {
-      "Element Symbol": "\\eta_C",
-      "Element Quantity": {
+      "symbol": "\\eta_C",
+      "quantity": {
        "id": "user:4aa32f11-4686-570a-9aef-308fbdebbfbd",
        "text": "CO2 noise intensity (intensity of the stochastic fluctuations of the atmospheric CO2 concentration)"
       }
@@ -510,26 +510,26 @@
   },
   {
    "id": "mardi:Q6534304",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "time",
-    "Description": "dimension in which events can be ordered from the past through the present into the future",
-    "Reference": [
+    "name": "time",
+    "description": "dimension in which events can be ordered from the past through the present into the future",
+    "references": [
      {
       "option": "qudt-quantitykind-id",
       "text": "Time"
      }
     ],
-    "QorQK": "quantity-kind",
-    "Properties": [
+    "kind": "quantity-kind",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-kind-to-quantity": [
      {
-      "QK2Q": "specialized-by",
-      "QKQRelatant": [
+      "relation": "specialized-by",
+      "items": [
        {
         "id": "mardi:Q6674052",
         "text": "point in time (position of a particular instant in time)"
@@ -537,8 +537,8 @@
       ]
      },
      {
-      "QK2Q": "specialized-by",
-      "QKQRelatant": [
+      "relation": "specialized-by",
+      "items": [
        {
         "id": "mardi:Q6674046",
         "text": "turn over time (time between two events)"
@@ -546,8 +546,8 @@
       ]
      },
      {
-      "QK2Q": "specialized-by",
-      "QKQRelatant": [
+      "relation": "specialized-by",
+      "items": [
        {
         "id": "mardi:Q6674045",
         "text": "period length (length of a period in time units)"
@@ -555,8 +555,8 @@
       ]
      },
      {
-      "QK2Q": "specialized-by",
-      "QKQRelatant": [
+      "relation": "specialized-by",
+      "items": [
        {
         "id": "mardi:Q6673995",
         "text": "free fall time (characteristic time that would take a body to collapse under its own gravitational attraction, if no other forces existed to oppose the collapse)"
@@ -564,8 +564,8 @@
       ]
      },
      {
-      "QK2Q": "specialized-by",
-      "QKQRelatant": [
+      "relation": "specialized-by",
+      "items": [
        {
         "id": "mardi:Q6673969",
         "text": "exposure of an individual (exposure (time) of an individual at a certain age)"
@@ -573,8 +573,8 @@
       ]
      },
      {
-      "QK2Q": "specialized-by",
-      "QKQRelatant": [
+      "relation": "specialized-by",
+      "items": [
        {
         "id": "mardi:Q6673931",
         "text": "duration (physical quantity for describing the temporal distance between events)"
@@ -582,8 +582,8 @@
       ]
      },
      {
-      "QK2Q": "specialized-by",
-      "QKQRelatant": [
+      "relation": "specialized-by",
+      "items": [
        {
         "id": "mardi:Q6673794",
         "text": "time step (incremental time step)"
@@ -591,8 +591,8 @@
       ]
      },
      {
-      "QK2Q": "specialized-by",
-      "QKQRelatant": [
+      "relation": "specialized-by",
+      "items": [
        {
         "id": "mardi:Q6673735",
         "text": "age of a person (time elapsed since a person (an individual) was born)"
@@ -604,20 +604,20 @@
   },
   {
    "id": "user:e5d62c28-a3ad-5130-9d6c-99dbd326e7cb",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "global mean temperature",
-    "Description": "average temperature of the Earth's surface",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "global mean temperature",
+    "description": "average temperature of the Earth's surface",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673697",
         "text": "temperature (physical property of matter that quantitatively expresses the common notions of hot and cold)"
@@ -629,20 +629,20 @@
   },
   {
    "id": "user:fdcc413d-3c8e-5f8a-b079-cda89e88ad51",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "atmospheric CO2 concentration",
-    "Description": "concentration of carbon dioxide in the Earth's atmosphere",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "atmospheric CO2 concentration",
+    "description": "concentration of carbon dioxide in the Earth's atmosphere",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673699",
         "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
@@ -654,20 +654,20 @@
   },
   {
    "id": "user:ae183948-a1c4-5432-8d17-f003371c2196",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "initial global mean temperature",
-    "Description": "global mean temperature at the initial time",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "initial global mean temperature",
+    "description": "global mean temperature at the initial time",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity": [
      {
-      "Q2Q": "specializes",
-      "QQRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "user:e5d62c28-a3ad-5130-9d6c-99dbd326e7cb",
         "text": "global mean temperature (average temperature of the Earth's surface)"
@@ -677,8 +677,8 @@
     ],
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673697",
         "text": "temperature (physical property of matter that quantitatively expresses the common notions of hot and cold)"
@@ -690,20 +690,20 @@
   },
   {
    "id": "user:20981d08-9dcd-5f21-af45-c70d4cdd99df",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "initial CO2 concentration",
-    "Description": "atmospheric CO2 concentration at the initial time",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "initial CO2 concentration",
+    "description": "atmospheric CO2 concentration at the initial time",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity": [
      {
-      "Q2Q": "specializes",
-      "QQRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "user:fdcc413d-3c8e-5f8a-b079-cda89e88ad51",
         "text": "atmospheric CO2 concentration (concentration of carbon dioxide in the Earth's atmosphere)"
@@ -713,8 +713,8 @@
     ],
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673699",
         "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
@@ -726,32 +726,32 @@
   },
   {
    "id": "user:f4d30d4b-f753-56ad-b574-245af839afff",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "thermal inertia of the climate system",
-    "Description": "heat capacity per unit area of the Earth's climate system",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "thermal inertia of the climate system",
+    "description": "heat capacity per unit area of the Earth's climate system",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    }
   },
   {
    "id": "user:ba5f23d6-045f-5887-9326-0c7777ce6bfc",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "solar input",
-    "Description": "mean incoming solar radiation flux at the top of the atmosphere",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "solar input",
+    "description": "mean incoming solar radiation flux at the top of the atmosphere",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "wikidata:Q830654",
         "text": "irradiance (areal density of incoming radiant flux)"
@@ -763,20 +763,20 @@
   },
   {
    "id": "user:73e414df-ed00-5c47-9787-0a84967171e6",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "emissivity of the Earth",
-    "Description": "ratio of the Earth's outgoing long-wave radiation to that of a black body",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "emissivity of the Earth",
+    "description": "ratio of the Earth's outgoing long-wave radiation to that of a black body",
+    "kind": "quantity",
+    "properties": [
      "is-dimensionless"
     ]
    },
    "blocks": {
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "wikidata:Q899670",
         "text": "emissivity (effectiveness of an object in emitting thermal radiation)"
@@ -788,20 +788,20 @@
   },
   {
    "id": "user:0ff17244-8d73-5943-ae04-72a6d082bd00",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "current global albedo",
-    "Description": "fraction of solar radiation reflected by the Earth at present",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "current global albedo",
+    "description": "fraction of solar radiation reflected by the Earth at present",
+    "kind": "quantity",
+    "properties": [
      "is-dimensionless"
     ]
    },
    "blocks": {
     "quantity-to-quantity": [
      {
-      "Q2Q": "specializes",
-      "QQRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "user:e8c149ec-f79c-53ac-8668-a48acfddc1a4",
         "text": "temperature-dependent global albedo (fraction of solar radiation reflected by the Earth as a function of the global mean temperature)"
@@ -811,8 +811,8 @@
     ],
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "wikidata:Q101038",
         "text": "albedo (ratio of reflected radiation to incident radiation)"
@@ -824,20 +824,20 @@
   },
   {
    "id": "user:e07c33b5-b831-5d75-b3ec-254f7e4ca9cc",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "terminal global albedo",
-    "Description": "fraction of solar radiation reflected by the Earth after the melting of ice",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "terminal global albedo",
+    "description": "fraction of solar radiation reflected by the Earth after the melting of ice",
+    "kind": "quantity",
+    "properties": [
      "is-dimensionless"
     ]
    },
    "blocks": {
     "quantity-to-quantity": [
      {
-      "Q2Q": "specializes",
-      "QQRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "user:e8c149ec-f79c-53ac-8668-a48acfddc1a4",
         "text": "temperature-dependent global albedo (fraction of solar radiation reflected by the Earth as a function of the global mean temperature)"
@@ -847,8 +847,8 @@
     ],
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "wikidata:Q101038",
         "text": "albedo (ratio of reflected radiation to incident radiation)"
@@ -860,20 +860,20 @@
   },
   {
    "id": "user:b1912bae-b519-5869-aa86-45e6ea1580d9",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "lower albedo transition temperature",
-    "Description": "temperature at which the transition between the two albedo values begins",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "lower albedo transition temperature",
+    "description": "temperature at which the transition between the two albedo values begins",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673697",
         "text": "temperature (physical property of matter that quantitatively expresses the common notions of hot and cold)"
@@ -885,20 +885,20 @@
   },
   {
    "id": "user:dea84f2a-661a-5790-b9b8-c5ae8f1f1443",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "upper albedo transition temperature",
-    "Description": "temperature at which the transition between the two albedo values ends",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "upper albedo transition temperature",
+    "description": "temperature at which the transition between the two albedo values ends",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673697",
         "text": "temperature (physical property of matter that quantitatively expresses the common notions of hot and cold)"
@@ -910,20 +910,20 @@
   },
   {
    "id": "user:b51b8465-77ab-5af6-b357-f5c2857ee3cb",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "albedo transition rate temperature",
-    "Description": "temperature scale of the smooth transition between the two albedo values",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "albedo transition rate temperature",
+    "description": "temperature scale of the smooth transition between the two albedo values",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673697",
         "text": "temperature (physical property of matter that quantitatively expresses the common notions of hot and cold)"
@@ -935,20 +935,20 @@
   },
   {
    "id": "user:14483e5f-5fb2-5e1d-9a8b-0aad61114124",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "direct CO2 forcing",
-    "Description": "radiative forcing of atmospheric CO2 per logarithmic change of its concentration",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "direct CO2 forcing",
+    "description": "radiative forcing of atmospheric CO2 per logarithmic change of its concentration",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "user:148291bf-d514-5a81-ab73-b5ad7269bfc6",
         "text": "power per area (power transferred through or received by a surface, divided by its area)"
@@ -960,20 +960,20 @@
   },
   {
    "id": "user:aa369ec1-2a34-5bf2-8bb1-26532f5106a0",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "greenhouse gas trapping of outgoing radiation",
-    "Description": "outgoing long-wave radiation trapped by greenhouse gases",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "greenhouse gas trapping of outgoing radiation",
+    "description": "outgoing long-wave radiation trapped by greenhouse gases",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "user:148291bf-d514-5a81-ab73-b5ad7269bfc6",
         "text": "power per area (power transferred through or received by a surface, divided by its area)"
@@ -985,20 +985,20 @@
   },
   {
    "id": "user:f60672d0-857e-5f82-bf86-1b6f219d34b9",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "current CO2 emission rate",
-    "Description": "current relative rate of CO2 emission into the atmosphere",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "current CO2 emission rate",
+    "description": "current relative rate of CO2 emission into the atmosphere",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity": [
      {
-      "Q2Q": "specializes",
-      "QQRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "user:7e9c6886-8130-5630-a867-12ca1ae04e89",
         "text": "CO2 emission rate (time-dependent relative rate of CO2 emission into the atmosphere)"
@@ -1008,8 +1008,8 @@
     ],
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673694",
         "text": "rate (quantity of process intensivity)"
@@ -1021,20 +1021,20 @@
   },
   {
    "id": "user:e3a7472a-ddaf-5395-b5d4-18bab4c9e740",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "emission reduction factor",
-    "Description": "factor by which the CO2 emission rate is reduced to its terminal value",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "emission reduction factor",
+    "description": "factor by which the CO2 emission rate is reduced to its terminal value",
+    "kind": "quantity",
+    "properties": [
      "is-dimensionless"
     ]
    },
    "blocks": {
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673724",
         "text": "integer (number that can be written without a fractional or decimal component)"
@@ -1046,37 +1046,37 @@
   },
   {
    "id": "user:5030fccd-25c9-5f20-ad02-5bd144bca5f6",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "emission reduction time",
-    "Description": "duration of the linear reduction of the CO2 emission rate",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "emission reduction time",
+    "description": "duration of the linear reduction of the CO2 emission rate",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ],
-    "Formula": [
+    "defining-formulas": [
      "\\Delta t \\equiv t_2 - t_1"
     ]
    },
    "blocks": {
-    "element": [
+    "symbols": [
      {
-      "Element Symbol": "\\Delta t",
-      "Element Quantity": {
+      "symbol": "\\Delta t",
+      "quantity": {
        "id": "user:5030fccd-25c9-5f20-ad02-5bd144bca5f6",
        "text": "emission reduction time (duration of the linear reduction of the CO2 emission rate)"
       }
      },
      {
-      "Element Symbol": "t_2",
-      "Element Quantity": {
+      "symbol": "t_2",
+      "quantity": {
        "id": "user:50975089-acd8-5ab4-8d01-c05627d02f1a",
        "text": "end of the emission reduction (time at which the CO2 emission rate reaches its terminal value)"
       }
      },
      {
-      "Element Symbol": "t_1",
-      "Element Quantity": {
+      "symbol": "t_1",
+      "quantity": {
        "id": "user:28f0fe1c-2942-52cb-85c4-3ec7160cc43f",
        "text": "emission inaction period (time until the reduction of the CO2 emission rate begins)"
       }
@@ -1084,8 +1084,8 @@
     ],
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6534304",
         "text": "time (dimension in which events can be ordered from the past through the present into the future)"
@@ -1097,20 +1097,20 @@
   },
   {
    "id": "user:28f0fe1c-2942-52cb-85c4-3ec7160cc43f",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "emission inaction period",
-    "Description": "time until the reduction of the CO2 emission rate begins",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "emission inaction period",
+    "description": "time until the reduction of the CO2 emission rate begins",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6534304",
         "text": "time (dimension in which events can be ordered from the past through the present into the future)"
@@ -1122,20 +1122,20 @@
   },
   {
    "id": "user:306719a2-11f8-5722-816d-d8bcce7c7dbe",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "carbon capture rate",
-    "Description": "rate at which CO2 is removed from the atmosphere",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "carbon capture rate",
+    "description": "rate at which CO2 is removed from the atmosphere",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673694",
         "text": "rate (quantity of process intensivity)"
@@ -1147,20 +1147,20 @@
   },
   {
    "id": "user:533a42c5-6321-561e-a63f-4d6fc7c65550",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "carbon capture delay",
-    "Description": "time between the capture of CO2 and its effect on the atmospheric concentration",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "carbon capture delay",
+    "description": "time between the capture of CO2 and its effect on the atmospheric concentration",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6534304",
         "text": "time (dimension in which events can be ordered from the past through the present into the future)"
@@ -1172,44 +1172,44 @@
   },
   {
    "id": "user:db2db691-f91f-5beb-935d-65f661b1c255",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "temperature noise amplitude",
-    "Description": "amplitude of the stochastic forcing of the global mean temperature",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "temperature noise amplitude",
+    "description": "amplitude of the stochastic forcing of the global mean temperature",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    }
   },
   {
    "id": "user:4aa32f11-4686-570a-9aef-308fbdebbfbd",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "CO2 noise intensity",
-    "Description": "intensity of the stochastic fluctuations of the atmospheric CO2 concentration",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "CO2 noise intensity",
+    "description": "intensity of the stochastic fluctuations of the atmospheric CO2 concentration",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    }
   },
   {
    "id": "user:3603367a-e8c1-5163-b145-1395bc625b93",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "preindustrial CO2 concentration",
-    "Description": "atmospheric CO2 concentration before industrialization",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "preindustrial CO2 concentration",
+    "description": "atmospheric CO2 concentration before industrialization",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity": [
      {
-      "Q2Q": "specializes",
-      "QQRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "user:fdcc413d-3c8e-5f8a-b079-cda89e88ad51",
         "text": "atmospheric CO2 concentration (concentration of carbon dioxide in the Earth's atmosphere)"
@@ -1219,8 +1219,8 @@
     ],
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673699",
         "text": "concentration (abundance of a constituent divided by the total volume of a mixture)"
@@ -1232,56 +1232,56 @@
   },
   {
    "id": "user:e8c149ec-f79c-53ac-8668-a48acfddc1a4",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "temperature-dependent global albedo",
-    "Description": "fraction of solar radiation reflected by the Earth as a function of the global mean temperature",
-    "Long Description": [
+    "name": "temperature-dependent global albedo",
+    "description": "fraction of solar radiation reflected by the Earth as a function of the global mean temperature",
+    "detailed-descriptions": [
      "Global albedo of the Earth that depends on the global mean temperature through the melting of ice: it changes smoothly from the current global albedo at low temperatures to the terminal global albedo at high temperatures, between the lower and the upper albedo transition temperature. The decrease of the albedo with rising temperature is the ice–albedo feedback, which causes the tipping point of the model."
     ],
-    "QorQK": "quantity",
-    "Properties": [
+    "kind": "quantity",
+    "properties": [
      "is-deterministic",
      "is-dimensionless",
      "is-dynamic"
     ],
-    "Formula": [
+    "defining-formulas": [
      "\\alpha(T) \\equiv \\alpha_1 \\left( 1 - \\Sigma(T) \\right) + \\alpha_2 \\, \\Sigma(T)"
     ]
    },
    "blocks": {
-    "element": [
+    "symbols": [
      {
-      "Element Symbol": "\\alpha",
-      "Element Quantity": {
+      "symbol": "\\alpha",
+      "quantity": {
        "id": "user:e8c149ec-f79c-53ac-8668-a48acfddc1a4",
        "text": "temperature-dependent global albedo (fraction of solar radiation reflected by the Earth as a function of the global mean temperature)"
       }
      },
      {
-      "Element Symbol": "T",
-      "Element Quantity": {
+      "symbol": "T",
+      "quantity": {
        "id": "user:e5d62c28-a3ad-5130-9d6c-99dbd326e7cb",
        "text": "global mean temperature (average temperature of the Earth's surface)"
       }
      },
      {
-      "Element Symbol": "\\alpha_1",
-      "Element Quantity": {
+      "symbol": "\\alpha_1",
+      "quantity": {
        "id": "user:0ff17244-8d73-5943-ae04-72a6d082bd00",
        "text": "current global albedo (fraction of solar radiation reflected by the Earth at present)"
       }
      },
      {
-      "Element Symbol": "\\alpha_2",
-      "Element Quantity": {
+      "symbol": "\\alpha_2",
+      "quantity": {
        "id": "user:e07c33b5-b831-5d75-b3ec-254f7e4ca9cc",
        "text": "terminal global albedo (fraction of solar radiation reflected by the Earth after the melting of ice)"
       }
      },
      {
-      "Element Symbol": "\\Sigma",
-      "Element Quantity": {
+      "symbol": "\\Sigma",
+      "quantity": {
        "id": "user:8632385f-bd8f-5c58-9ea3-03602177d9a5",
        "text": "albedo transition function (smooth function of the global mean temperature changing from 0 below the lower to 1 above the upper albedo transition temperature)"
       }
@@ -1289,8 +1289,8 @@
     ],
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "wikidata:Q101038",
         "text": "albedo (ratio of reflected radiation to incident radiation)"
@@ -1302,12 +1302,12 @@
   },
   {
    "id": "user:29d514e1-c60b-5be0-8ee2-a8d3403b082c",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "Wiener process of the global mean temperature",
-    "Description": "standard Wiener process driving the stochastic forcing of the global mean temperature",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "Wiener process of the global mean temperature",
+    "description": "standard Wiener process driving the stochastic forcing of the global mean temperature",
+    "kind": "quantity",
+    "properties": [
      "is-stochastic",
      "is-dimensional",
      "is-dynamic"
@@ -1316,8 +1316,8 @@
    "blocks": {
     "quantity-to-quantity": [
      {
-      "Q2Q": "specializes",
-      "QQRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673855",
         "text": "Wiener process (stochastic process generalizing Brownian motion)"
@@ -1329,81 +1329,81 @@
   },
   {
    "id": "mardi:Q7281560",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "Stefan-Boltzmann constant",
-    "Description": "ratio between the radiative power of a black body to the fourth power of its temperature",
-    "Reference": [
+    "name": "Stefan-Boltzmann constant",
+    "description": "ratio between the radiative power of a black body to the fourth power of its temperature",
+    "references": [
      {
       "option": "qudt-constant-id",
       "text": "StefanBoltzmannConstant"
      }
     ],
-    "QorQK": "quantity",
-    "Properties": [
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    }
   },
   {
    "id": "user:7e9c6886-8130-5630-a867-12ca1ae04e89",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "CO2 emission rate",
-    "Description": "time-dependent relative rate of CO2 emission into the atmosphere",
-    "Long Description": [
+    "name": "CO2 emission rate",
+    "description": "time-dependent relative rate of CO2 emission into the atmosphere",
+    "detailed-descriptions": [
      "Relative rate at which CO2 is emitted into the atmosphere, as a function of time, describing an emission reduction scenario in three periods: a period of inaction in which the rate stays at its current value, a reduction period in which it decreases linearly, and a terminal period in which it stays at its terminal value."
     ],
-    "QorQK": "quantity",
-    "Properties": [
+    "kind": "quantity",
+    "properties": [
      "is-deterministic",
      "is-dimensional",
      "is-dynamic"
     ],
-    "Formula": [
+    "defining-formulas": [
      "\\beta(t) \\equiv \\begin{cases} a, & 0 \\leq t < t_1, \\\\ a + \\frac{b - a}{t_2 - t_1} \\left( t - t_1 \\right), & t_1 \\leq t \\leq t_2, \\\\ b, & t_2 < t \\end{cases}"
     ]
    },
    "blocks": {
-    "element": [
+    "symbols": [
      {
-      "Element Symbol": "\\beta",
-      "Element Quantity": {
+      "symbol": "\\beta",
+      "quantity": {
        "id": "user:7e9c6886-8130-5630-a867-12ca1ae04e89",
        "text": "CO2 emission rate (time-dependent relative rate of CO2 emission into the atmosphere)"
       }
      },
      {
-      "Element Symbol": "t",
-      "Element Quantity": {
+      "symbol": "t",
+      "quantity": {
        "id": "mardi:Q6534304",
        "text": "time (dimension in which events can be ordered from the past through the present into the future)"
       }
      },
      {
-      "Element Symbol": "a",
-      "Element Quantity": {
+      "symbol": "a",
+      "quantity": {
        "id": "user:f60672d0-857e-5f82-bf86-1b6f219d34b9",
        "text": "current CO2 emission rate (current relative rate of CO2 emission into the atmosphere)"
       }
      },
      {
-      "Element Symbol": "b",
-      "Element Quantity": {
+      "symbol": "b",
+      "quantity": {
        "id": "user:1b6c329f-6e9b-586e-bd81-902d02219b2e",
        "text": "terminal CO2 emission rate (relative rate of CO2 emission into the atmosphere after its reduction)"
       }
      },
      {
-      "Element Symbol": "t_1",
-      "Element Quantity": {
+      "symbol": "t_1",
+      "quantity": {
        "id": "user:28f0fe1c-2942-52cb-85c4-3ec7160cc43f",
        "text": "emission inaction period (time until the reduction of the CO2 emission rate begins)"
       }
      },
      {
-      "Element Symbol": "t_2",
-      "Element Quantity": {
+      "symbol": "t_2",
+      "quantity": {
        "id": "user:50975089-acd8-5ab4-8d01-c05627d02f1a",
        "text": "end of the emission reduction (time at which the CO2 emission rate reaches its terminal value)"
       }
@@ -1411,8 +1411,8 @@
     ],
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673694",
         "text": "rate (quantity of process intensivity)"
@@ -1424,12 +1424,12 @@
   },
   {
    "id": "user:72802e06-981b-5bb1-84d9-a10826ec35da",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "Wiener process of the CO2 concentration",
-    "Description": "standard Wiener process driving the stochastic fluctuations of the atmospheric CO2 concentration",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "Wiener process of the CO2 concentration",
+    "description": "standard Wiener process driving the stochastic fluctuations of the atmospheric CO2 concentration",
+    "kind": "quantity",
+    "properties": [
      "is-stochastic",
      "is-dimensional",
      "is-dynamic"
@@ -1438,8 +1438,8 @@
    "blocks": {
     "quantity-to-quantity": [
      {
-      "Q2Q": "specializes",
-      "QQRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673855",
         "text": "Wiener process (stochastic process generalizing Brownian motion)"
@@ -1451,103 +1451,103 @@
   },
   {
    "id": "wikidata:Q830654",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "irradiance",
-    "Description": "areal density of incoming radiant flux",
-    "Reference": [
+    "name": "irradiance",
+    "description": "areal density of incoming radiant flux",
+    "references": [
      {
       "option": "qudt-quantitykind-id",
       "text": "Irradiance"
      }
     ],
-    "QorQK": "quantity-kind",
-    "Properties": [
+    "kind": "quantity-kind",
+    "properties": [
      "is-dimensional"
     ]
    }
   },
   {
    "id": "wikidata:Q899670",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "emissivity",
-    "Description": "effectiveness of an object in emitting thermal radiation",
-    "Reference": [
+    "name": "emissivity",
+    "description": "effectiveness of an object in emitting thermal radiation",
+    "references": [
      {
       "option": "qudt-quantitykind-id",
       "text": "Emissivity"
      }
     ],
-    "QorQK": "quantity-kind",
-    "Properties": [
+    "kind": "quantity-kind",
+    "properties": [
      "is-dimensionless"
     ]
    }
   },
   {
    "id": "wikidata:Q101038",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "albedo",
-    "Description": "ratio of reflected radiation to incident radiation",
-    "QorQK": "quantity-kind",
-    "Properties": [
+    "name": "albedo",
+    "description": "ratio of reflected radiation to incident radiation",
+    "kind": "quantity-kind",
+    "properties": [
      "is-dimensionless"
     ]
    }
   },
   {
    "id": "user:148291bf-d514-5a81-ab73-b5ad7269bfc6",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "power per area",
-    "Description": "power transferred through or received by a surface, divided by its area",
-    "Reference": [
+    "name": "power per area",
+    "description": "power transferred through or received by a surface, divided by its area",
+    "references": [
      {
       "option": "qudt-quantitykind-id",
       "text": "PowerPerArea"
      }
     ],
-    "QorQK": "quantity-kind",
-    "Properties": [
+    "kind": "quantity-kind",
+    "properties": [
      "is-dimensional"
     ]
    }
   },
   {
    "id": "user:1b6c329f-6e9b-586e-bd81-902d02219b2e",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "terminal CO2 emission rate",
-    "Description": "relative rate of CO2 emission into the atmosphere after its reduction",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "terminal CO2 emission rate",
+    "description": "relative rate of CO2 emission into the atmosphere after its reduction",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ],
-    "Formula": [
+    "defining-formulas": [
      "b \\equiv \\frac{a}{n}"
     ]
    },
    "blocks": {
-    "element": [
+    "symbols": [
      {
-      "Element Symbol": "b",
-      "Element Quantity": {
+      "symbol": "b",
+      "quantity": {
        "id": "user:1b6c329f-6e9b-586e-bd81-902d02219b2e",
        "text": "terminal CO2 emission rate (relative rate of CO2 emission into the atmosphere after its reduction)"
       }
      },
      {
-      "Element Symbol": "a",
-      "Element Quantity": {
+      "symbol": "a",
+      "quantity": {
        "id": "user:f60672d0-857e-5f82-bf86-1b6f219d34b9",
        "text": "current CO2 emission rate (current relative rate of CO2 emission into the atmosphere)"
       }
      },
      {
-      "Element Symbol": "n",
-      "Element Quantity": {
+      "symbol": "n",
+      "quantity": {
        "id": "user:e3a7472a-ddaf-5395-b5d4-18bab4c9e740",
        "text": "emission reduction factor (factor by which the CO2 emission rate is reduced to its terminal value)"
       }
@@ -1555,8 +1555,8 @@
     ],
     "quantity-to-quantity": [
      {
-      "Q2Q": "specializes",
-      "QQRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "user:7e9c6886-8130-5630-a867-12ca1ae04e89",
         "text": "CO2 emission rate (time-dependent relative rate of CO2 emission into the atmosphere)"
@@ -1566,8 +1566,8 @@
     ],
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6673694",
         "text": "rate (quantity of process intensivity)"
@@ -1579,20 +1579,20 @@
   },
   {
    "id": "user:50975089-acd8-5ab4-8d01-c05627d02f1a",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "end of the emission reduction",
-    "Description": "time at which the CO2 emission rate reaches its terminal value",
-    "QorQK": "quantity",
-    "Properties": [
+    "name": "end of the emission reduction",
+    "description": "time at which the CO2 emission rate reaches its terminal value",
+    "kind": "quantity",
+    "properties": [
      "is-dimensional"
     ]
    },
    "blocks": {
     "quantity-to-quantity-kind": [
      {
-      "Q2QK": "specializes",
-      "QQKRelatant": [
+      "relation": "specializes",
+      "items": [
        {
         "id": "mardi:Q6534304",
         "text": "time (dimension in which events can be ordered from the past through the present into the future)"
@@ -1604,56 +1604,56 @@
   },
   {
    "id": "user:8632385f-bd8f-5c58-9ea3-03602177d9a5",
-   "section": "Quantity",
+   "section": "quantity",
    "answers": {
-    "Name": "albedo transition function",
-    "Description": "smooth function of the global mean temperature changing from 0 below the lower to 1 above the upper albedo transition temperature",
-    "Long Description": [
+    "name": "albedo transition function",
+    "description": "smooth function of the global mean temperature changing from 0 below the lower to 1 above the upper albedo transition temperature",
+    "detailed-descriptions": [
      "Weight of the terminal global albedo in the temperature-dependent global albedo: it rises from 0 below the lower to 1 above the upper albedo transition temperature, linearly in between, so that the albedo changes from its current to its terminal value as the ice melts. The switches at the two transition temperatures use a smooth approximation of the Heaviside step function by the hyperbolic tangent, whose sharpness is set by the albedo transition rate temperature."
     ],
-    "QorQK": "quantity",
-    "Properties": [
+    "kind": "quantity",
+    "properties": [
      "is-deterministic",
      "is-dimensionless",
      "is-dynamic"
     ],
-    "Formula": [
+    "defining-formulas": [
      "\\Sigma(T) \\equiv \\frac{T - T_1}{T_2 - T_1} \\cdot \\frac{1 + \\tanh\\left( \\frac{T - T_1}{T_\\alpha} \\right)}{2} \\cdot \\frac{1 + \\tanh\\left( \\frac{T_2 - T}{T_\\alpha} \\right)}{2} + \\frac{1 + \\tanh\\left( \\frac{T - T_2}{T_\\alpha} \\right)}{2}"
     ]
    },
    "blocks": {
-    "element": [
+    "symbols": [
      {
-      "Element Symbol": "\\Sigma",
-      "Element Quantity": {
+      "symbol": "\\Sigma",
+      "quantity": {
        "id": "user:8632385f-bd8f-5c58-9ea3-03602177d9a5",
        "text": "albedo transition function (smooth function of the global mean temperature changing from 0 below the lower to 1 above the upper albedo transition temperature)"
       }
      },
      {
-      "Element Symbol": "T",
-      "Element Quantity": {
+      "symbol": "T",
+      "quantity": {
        "id": "user:e5d62c28-a3ad-5130-9d6c-99dbd326e7cb",
        "text": "global mean temperature (average temperature of the Earth's surface)"
       }
      },
      {
-      "Element Symbol": "T_1",
-      "Element Quantity": {
+      "symbol": "T_1",
+      "quantity": {
        "id": "user:b1912bae-b519-5869-aa86-45e6ea1580d9",
        "text": "lower albedo transition temperature (temperature at which the transition between the two albedo values begins)"
       }
      },
      {
-      "Element Symbol": "T_2",
-      "Element Quantity": {
+      "symbol": "T_2",
+      "quantity": {
        "id": "user:dea84f2a-661a-5790-b9b8-c5ae8f1f1443",
        "text": "upper albedo transition temperature (temperature at which the transition between the two albedo values ends)"
       }
      },
      {
-      "Element Symbol": "T_\\alpha",
-      "Element Quantity": {
+      "symbol": "T_\\alpha",
+      "quantity": {
        "id": "user:b51b8465-77ab-5af6-b357-f5c2857ee3cb",
        "text": "albedo transition rate temperature (temperature scale of the smooth transition between the two albedo values)"
       }
@@ -1663,23 +1663,23 @@
   },
   {
    "id": "user:11fcdf0c-b760-512f-9546-e6522d9ee87c",
-   "section": "Task",
+   "section": "computational-task",
    "answers": {
-    "Name": "simulation of emission reduction scenarios in the stochastic temperature–CO2 model",
-    "Description": "numerical integration of the coupled stochastic delay equations for temperature and CO2 over 200 years under prescribed emission reduction scenarios",
-    "Long Description": [
+    "name": "simulation of emission reduction scenarios in the stochastic temperature–CO2 model",
+    "description": "numerical integration of the coupled stochastic delay equations for temperature and CO2 over 200 years under prescribed emission reduction scenarios",
+    "detailed-descriptions": [
      "Numerical solution of the initial value problem for the coupled stochastic delay differential equations of the global mean temperature and the atmospheric CO2 concentration. Starting from the current global mean temperature and CO2 concentration, with a constant CO2 history over the preceding delay interval, the system is simulated over a long time span for a range of emission reduction scenarios, given by the terminal emission rate and the time to reach it, to determine whether the CO2 concentration exceeds the critical threshold beyond which the temperature tips into the warm regime."
     ],
-    "Properties": [
+    "properties": [
      "is-not-linear",
      "is-time-continuous"
     ]
    },
    "blocks": {
-    "task-to-formulation": [
+    "task-to-formula": [
      {
-      "T2MF": "contains-governing-equation",
-      "MFRelatant": [
+      "relation": "contains-governing-equation",
+      "items": [
        {
         "id": "user:3212e4f1-34b7-5524-958b-b0f30d8d0590",
         "text": "stochastic energy balance equation for the global mean surface temperature (Budyko–Sellers-type stochastic differential equation with temperature-dependent albedo and logarithmic CO2 forcing)"
@@ -1691,8 +1691,8 @@
       ]
      },
      {
-      "T2MF": "contains-initial-condition",
-      "MFRelatant": [
+      "relation": "contains-initial-condition",
+      "items": [
        {
         "id": "user:f7abcaa5-d2ee-5a55-9e06-6105d660d6a5",
         "text": "initial condition for the global mean temperature (condition for the initial global mean temperature)"
@@ -1706,8 +1706,8 @@
     ],
     "task-to-quantity": [
      {
-      "T2Q": "contains-input",
-      "QRelatant": [
+      "relation": "contains-input",
+      "items": [
        {
         "id": "mardi:Q6534304",
         "text": "time (dimension in which events can be ordered from the past through the present into the future)"
@@ -1715,8 +1715,8 @@
       ]
      },
      {
-      "T2Q": "contains-output",
-      "QRelatant": [
+      "relation": "contains-output",
+      "items": [
        {
         "id": "user:e5d62c28-a3ad-5130-9d6c-99dbd326e7cb",
         "text": "global mean temperature (average temperature of the Earth's surface)"
@@ -1728,8 +1728,8 @@
       ]
      },
      {
-      "T2Q": "contains-parameter",
-      "QRelatant": [
+      "relation": "contains-parameter",
+      "items": [
        {
         "id": "user:ae183948-a1c4-5432-8d17-f003371c2196",
         "text": "initial global mean temperature (global mean temperature at the initial time)"
@@ -1813,8 +1813,8 @@
       ]
      },
      {
-      "T2Q": "contains-constant",
-      "QRelatant": [
+      "relation": "contains-constant",
+      "items": [
        {
         "id": "mardi:Q7281560",
         "text": "Stefan-Boltzmann constant (ratio between the radiative power of a black body to the fourth power of its temperature)"
@@ -1830,11 +1830,11 @@
   },
   {
    "id": "mardi:Q6985534",
-   "section": "Publication",
+   "section": "publication",
    "answers": {
-    "Name": "Investigating climate tipping points under various emission reduction and carbon capture scenarios with a stochastic climate model",
-    "Description": "scientific article; zbMATH DE number 8038488",
-    "Reference": [
+    "name": "Investigating climate tipping points under various emission reduction and carbon capture scenarios with a stochastic climate model",
+    "description": "scientific article; zbMATH DE number 8038488",
+    "references": [
      {
       "option": "doi",
       "text": "10.1098/RSPA.2021.0697"
@@ -1842,10 +1842,10 @@
     ]
    },
    "blocks": {
-    "publication-to-entity": [
+    "publication-to-item": [
      {
-      "P2ME": "invents",
-      "ModelEntityRelatant": [
+      "relation": "invents",
+      "items": [
        {
         "id": "user:1d87f5e9-b5a0-59b8-9465-89982e0b7f3b",
         "text": "stochastic temperature–CO2 energy balance model (energy balance model coupling global mean surface temperature to a stochastic delay equation for atmospheric CO2)"

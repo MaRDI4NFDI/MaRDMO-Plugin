@@ -1,5 +1,6 @@
 {
     "Workflow": {
+        "name": "workflow",
         "uri": "domain/workflow",
         "ID": {
             "key1": "workflow",
@@ -9,24 +10,28 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "workflow",
             "key2": "Name",
             "uri": "domain/workflow/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "workflow",
             "key2": "Description",
             "uri": "domain/workflow/description",
             "set_prefix": true
         },
         "Objective": {
+            "name": "objective",
             "key1": "workflow",
             "key2": "objective",
             "uri": "domain/workflow/objective",
             "set_prefix": true
         },
         "Long Description": {
+            "name": "detailed-descriptions",
             "key1": "workflow",
             "key2": "descriptionLong",
             "uri": "domain/workflow/long-description",
@@ -34,6 +39,7 @@
             "collection_index": true
         },
         "Model": {
+            "name": "model",
             "key1": "workflow",
             "key2": "model",
             "uri": "domain/workflow/model",
@@ -42,6 +48,7 @@
             "external_id": true
         },
         "Task": {
+            "name": "computational-tasks",
             "key1": "workflow",
             "key2": "task",
             "uri": "domain/workflow/task",
@@ -51,6 +58,7 @@
             "external_id": true
         },
         "PSRelatant": {
+            "name": "process-steps",
             "key1": "workflow",
             "key2": "PSRelatant",
             "uri": "domain/workflow/step-relatant",
@@ -59,6 +67,7 @@
             "external_id": true
         },
         "Mathematical": {
+            "name": "reproducible-mathematically",
             "key1": "workflow",
             "key2": "mathematical",
             "uri": "domain/workflow/reproducibility/mathematical",
@@ -67,6 +76,7 @@
             "option_text": true
         },
         "Runtime": {
+            "name": "reproducible-runtime",
             "key1": "workflow",
             "key2": "runtime",
             "uri": "domain/workflow/reproducibility/runtime",
@@ -75,6 +85,7 @@
             "option_text": true
         },
         "Result": {
+            "name": "reproducible-results",
             "key1": "workflow",
             "key2": "result",
             "uri": "domain/workflow/reproducibility/result",
@@ -83,6 +94,7 @@
             "option_text": true
         },
         "Original Platform": {
+            "name": "reproducible-on-original-platform",
             "key1": "workflow",
             "key2": "originalplatform",
             "uri": "domain/workflow/reproducibility/original-platform",
@@ -91,6 +103,7 @@
             "option_text": true
         },
         "Other Platform": {
+            "name": "reproducible-on-other-platform",
             "key1": "workflow",
             "key2": "otherplatform",
             "uri": "domain/workflow/reproducibility/other-platform",
@@ -99,6 +112,7 @@
             "option_text": true
         },
         "Transferability": {
+            "name": "transferability",
             "key1": "workflow",
             "key2": "transferability",
             "uri": "domain/workflow/transferability",
@@ -107,6 +121,7 @@
             "collection_index": true
         },
         "IntraClassRelation": {
+            "name": "relation",
             "key1": "workflow",
             "key2": "IntraClassRelation",
             "uri": "domain/workflow/workflow-relation",
@@ -114,6 +129,7 @@
             "set_index": true
         },
         "IntraClassElement": {
+            "name": "items",
             "key1": "workflow",
             "key2": "IntraClassElement",
             "uri": "domain/workflow/workflow-relatant",
@@ -124,6 +140,7 @@
         }
     },
     "Software": {
+        "name": "software",
         "uri": "domain/software",
         "ID": {
             "key1": "software",
@@ -133,18 +150,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "software",
             "key2": "Name",
             "uri": "domain/software/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "software",
             "key2": "Description",
             "uri": "domain/software/description",
             "set_prefix": true
         },
         "Programming Language": {
+            "name": "programming-languages",
             "key1": "software",
             "key2": "programminglanguage",
             "uri": "domain/software/programming-language-relatant",
@@ -153,6 +173,7 @@
             "external_id": true
         },
         "Reference": {
+            "name": "references",
             "key1": "software",
             "key2": "reference",
             "uri": "domain/software/reference",
@@ -161,6 +182,7 @@
             "option_text": true
         },
         "Dependency": {
+            "name": "dependencies",
             "key1": "software",
             "key2": "dependency",
             "uri": "domain/software/dependency-relatant",
@@ -170,6 +192,7 @@
         }
     },
     "Hardware": {
+        "name": "hardware",
         "uri": "domain/hardware",
         "ID": {
             "key1": "hardware",
@@ -179,24 +202,29 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "hardware",
             "key2": "Name",
             "uri": "domain/hardware/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "hardware",
             "key2": "Description",
             "uri": "domain/hardware/description",
             "set_prefix": true
         },
         "Nodes": {
+            "name": "nodes",
             "key1": "hardware",
             "key2": "nodes",
             "uri": "domain/hardware/nodes",
             "set_prefix": true
         },
         "CPU": {
+            "name": "cpu",
+            "block": "cpus",
             "key1": "hardware",
             "key2": "cpu",
             "uri": "domain/hardware/cpu",
@@ -205,6 +233,8 @@
             "external_id": true
         },
         "Number of CPU": {
+            "name": "number",
+            "block": "cpus",
             "key1": "hardware",
             "key2": "number-of-cpu",
             "uri": "domain/hardware/number-of-cpu",
@@ -212,6 +242,8 @@
             "set_index": true
         },
         "Cores": {
+            "name": "cores",
+            "block": "cpus",
             "key1": "hardware",
             "key2": "cores",
             "uri": "domain/hardware/cores",
@@ -220,6 +252,7 @@
         }
     },
     "Data Set": {
+        "name": "data-set",
         "uri": "domain/dataset",
         "ID": {
             "key1": "dataset",
@@ -229,18 +262,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "dataset",
             "key2": "Name",
             "uri": "domain/dataset/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "dataset",
             "key2": "Description",
             "uri": "domain/dataset/description",
             "set_prefix": true
         },
         "Size": {
+            "name": "size",
             "key1": "dataset",
             "key2": "Size",
             "uri": "domain/dataset/size",
@@ -248,24 +284,28 @@
             "option_text": true
         },
         "File Format": {
+            "name": "file-format",
             "key1": "dataset",
             "key2": "FileFormat",
             "uri": "domain/dataset/file-format",
             "set_prefix": true
         },
         "Binary or Text": {
+            "name": "binary-or-text",
             "key1": "dataset",
             "key2": "BinaryText",
             "uri": "domain/dataset/binary-or-text",
             "set_prefix": true
         },
         "Proprietary": {
+            "name": "proprietary",
             "key1": "dataset",
             "key2": "Proprietary",
             "uri": "domain/dataset/proprietary",
             "set_prefix": true
         },
         "To Publish": {
+            "name": "to-publish",
             "key1": "dataset",
             "key2": "ToPublish",
             "uri": "domain/dataset/to-publish",
@@ -273,6 +313,7 @@
             "option_text": true
         },
         "To Archive": {
+            "name": "to-archive",
             "key1": "dataset",
             "key2": "ToArchive",
             "uri": "domain/dataset/to-archive",
@@ -281,6 +322,7 @@
         }
     },
     "Process Step": {
+        "name": "process-step",
         "uri": "domain/processstep",
         "ID": {
             "key1": "processstep",
@@ -290,18 +332,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "processstep",
             "key2": "Name",
             "uri": "domain/processstep/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "processstep",
             "key2": "Description",
             "uri": "domain/processstep/description",
             "set_prefix": true
         },
         "Input": {
+            "name": "inputs",
             "key1": "processstep",
             "key2": "IDSRelatant",
             "uri": "domain/processstep/input-data-set-relatant",
@@ -310,6 +355,7 @@
             "external_id": true
         },
         "Output": {
+            "name": "outputs",
             "key1": "processstep",
             "key2": "ODSRelatant",
             "uri": "domain/processstep/output-data-set-relatant",
@@ -318,6 +364,7 @@
             "external_id": true
         },
         "Algorithm": {
+            "name": "algorithms",
             "key1": "processstep",
             "key2": "ARelatant",
             "uri": "domain/processstep/algorithm-relatant",
@@ -327,6 +374,7 @@
             "external_id": true
         },
         "Algorithm-Parameter": {
+            "name": "algorithm-parameters",
             "key1": "processstep",
             "key2": "algorithm-parameter",
             "uri": "domain/processstep/algorithm-parameter",
@@ -335,6 +383,7 @@
             "collection_index": true
         },
         "Software": {
+            "name": "software",
             "key1": "processstep",
             "key2": "SRelatant",
             "uri": "domain/processstep/software-relatant",
@@ -343,6 +392,7 @@
             "external_id": true
         },
         "Software-Documentation": {
+            "name": "software-documentation",
             "key1": "processstep",
             "key2": "software-documentation",
             "uri": "domain/processstep/software-documentation",
@@ -352,6 +402,7 @@
             "option_text": true
         },
         "Hardware": {
+            "name": "hardware",
             "key1": "processstep",
             "key2": "HRelatant",
             "uri": "domain/processstep/hardware-relatant",
@@ -360,6 +411,7 @@
             "external_id": true
         },
         "Method": {
+            "name": "methods",
             "key1": "processstep",
             "key2": "MRelatant",
             "uri": "domain/processstep/method-relatant",
@@ -369,6 +421,7 @@
             "external_id": true
         },
         "Method-Parameter": {
+            "name": "method-parameters",
             "key1": "processstep",
             "key2": "method-parameter",
             "uri": "domain/processstep/method-parameter",
@@ -377,6 +430,7 @@
             "collection_index": true
         },
         "Method-Documentation": {
+            "name": "method-documentation",
             "key1": "processstep",
             "key2": "method-documentation",
             "uri": "domain/processstep/method-documentation",
@@ -386,6 +440,7 @@
             "option_text": true
         },
         "Instrument": {
+            "name": "instrument",
             "key1": "processstep",
             "key2": "IRelatant",
             "uri": "domain/processstep/instrument-relatant",
@@ -394,6 +449,7 @@
             "external_id": true
         },
         "RFRelatant": {
+            "name": "academic-disciplines",
             "key1": "processstep",
             "key2": "RFRelatant",
             "uri": "domain/processstep/field-relatant",
@@ -403,6 +459,7 @@
         }
     },
     "Algorithm": {
+        "name": "algorithm",
         "uri": "domain/algorithm",
         "ID": {
             "key1": "algorithm",
@@ -412,18 +469,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "algorithm",
             "key2": "Name",
             "uri": "domain/algorithm/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "algorithm",
             "key2": "Description",
             "uri": "domain/algorithm/description",
             "set_prefix": true
         },
         "PRelatant": {
+            "name": "algorithmic-tasks",
             "key1": "algorithm",
             "key2": "PRelatant",
             "uri": "domain/algorithm/problem-relatant",
@@ -432,6 +492,7 @@
             "external_id": true
         },
         "SRelatant": {
+            "name": "software",
             "key1": "algorithm",
             "key2": "SRelatant",
             "uri": "domain/algorithm/software-relatant",

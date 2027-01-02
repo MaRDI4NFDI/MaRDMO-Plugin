@@ -284,16 +284,16 @@ def test_the_preview_knows_the_markers_of_the_samples(documented):
 
 def document():
     return {'format': FORMAT, 'catalog': declaration.CATALOG, 'items': [
-        {'section': 'Sample', 'id': 'user:rock', 'answers': {
-            'Name': 'rock', 'Description': 'block of granite', 'Mass': '2500'}},
-        {'section': 'Sample', 'id': 'user:slice', 'answers': {
-            'Name': 'slice 1', 'Description': 'thin slice', 'Mass': '12.5',
+        {'section': 'sample', 'id': 'user:rock', 'answers': {
+            'name': 'rock', 'description': 'block of granite', 'mass': '2500'}},
+        {'section': 'sample', 'id': 'user:slice', 'answers': {
+            'name': 'slice 1', 'description': 'thin slice', 'mass': '12.5',
             'taken-from': [{'id': 'user:rock', 'text': 'rock'}]}}]}
 
 
 def test_its_documents_have_a_schema(samples):
     schema = json_schema(samples.catalog)
-    assert 'Mass' in str(schema)
+    assert 'mass' in str(schema)
 
 
 def test_a_document_is_imported(samples):

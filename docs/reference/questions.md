@@ -13,6 +13,9 @@ Each question entry inside `questions.json` has the following fields:
 
 | Field | Required | Description |
 |---|---|---|
+| `name` | yes | What JSON documents call the question, e.g. `"defining-formulas"` ([Exchange Format](../concepts/exchange-format.md#names)); sections have one too |
+| `block` | no | The name of the block it is repeated in, if it differs from the questionset's in the catalog |
+| `group` | no | The name of the group of answers it belongs to (`"authors"`), for questions with `key3` |
 | `uri` | yes | RDMO attribute URI fragment (without the base URI `https://rdmo.mardi4nfdi.de/terms/`) |
 | `key1` | yes | Top-level key in the answers dict — the entity class name (e.g. `"field"`, `"model"`) |
 | `key2` | yes | Second-level key — the specific question name within the entity (e.g. `"ID"`, `"Name"`) |

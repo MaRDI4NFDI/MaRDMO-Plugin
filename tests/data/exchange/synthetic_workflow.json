@@ -5,16 +5,16 @@
  "items": [
   {
    "id": "user:d305b049-8ede-5c94-a6f8-390df898cd68",
-   "section": "Workflow",
+   "section": "workflow",
    "answers": {
-    "Name": "MaRDMO synthetic workflow A",
-    "Description": "synthetic workflow A of the MaRDMO tests",
-    "Objective": "Test every question of the workflow catalog (MaRDMO synthetic workflow A).",
-    "Long Description": [
+    "name": "MaRDMO synthetic workflow A",
+    "description": "synthetic workflow A of the MaRDMO tests",
+    "objective": "Test every question of the workflow catalog (MaRDMO synthetic workflow A).",
+    "detailed-descriptions": [
      "A synthetic workflow made up for the tests of MaRDMO.",
      "It uses every question of its page."
     ],
-    "PSRelatant": [
+    "process-steps": [
      {
       "id": "user:1837c12a-72ca-548f-ae21-ae75b7bd57f9",
       "text": "MaRDMO synthetic process step A (synthetic process step A of the MaRDMO tests) [project]"
@@ -32,27 +32,27 @@
       "text": "MaRDMO synthetic process step typed (MaRDMO synthetic process step typed (completed for the MaRDMO tests)) [project]"
      }
     ],
-    "Mathematical": {
+    "reproducible-mathematically": {
      "option": "yes",
      "text": "Reproduced by a second run of the synthetic tests."
     },
-    "Runtime": {
+    "reproducible-runtime": {
      "option": "yes",
      "text": "Reproduced by a second run of the synthetic tests."
     },
-    "Result": {
+    "reproducible-results": {
      "option": "yes",
      "text": "Reproduced by a second run of the synthetic tests."
     },
-    "Original Platform": {
+    "reproducible-on-original-platform": {
      "option": "yes",
      "text": "Reproduced by a second run of the synthetic tests."
     },
-    "Other Platform": {
+    "reproducible-on-other-platform": {
      "option": "yes",
      "text": "Reproduced by a second run of the synthetic tests."
     },
-    "Transferability": [
+    "transferability": [
      "other data sets of handwritten digits",
      "other sorting tasks"
     ]
@@ -60,11 +60,11 @@
    "blocks": {
     "workflow-to-model": [
      {
-      "Model": {
+      "model": {
        "id": "mardi:Q6675171",
        "text": "susceptible infectious susceptible model (continuous-time model for the spreading of infectious diseases with temporary resistance considering susceptible and infectious individuals) [mardi]"
       },
-      "Task": [
+      "computational-tasks": [
        {
         "id": "mardi:Q6684556",
         "text": "simulation of complex kinetic systems (study of the time-dependent behavior of complex kinetic systems) [mardi]"
@@ -74,8 +74,8 @@
     ],
     "workflow-to-workflow": [
      {
-      "IntraClassRelation": "contains",
-      "IntraClassElement": [
+      "relation": "contains",
+      "items": [
        {
         "id": "user:3fabaceb-af49-5ef3-be65-4446b49c77d8",
         "text": "MaRDMO synthetic workflow B (synthetic workflow B of the MaRDMO tests) [project]"
@@ -87,34 +87,34 @@
   },
   {
    "id": "user:3fabaceb-af49-5ef3-be65-4446b49c77d8",
-   "section": "Workflow",
+   "section": "workflow",
    "answers": {
-    "Name": "MaRDMO synthetic workflow B",
-    "Description": "synthetic workflow B of the MaRDMO tests",
-    "Objective": "Test every question of the workflow catalog (MaRDMO synthetic workflow B).",
-    "PSRelatant": [
+    "name": "MaRDMO synthetic workflow B",
+    "description": "synthetic workflow B of the MaRDMO tests",
+    "objective": "Test every question of the workflow catalog (MaRDMO synthetic workflow B).",
+    "process-steps": [
      {
       "id": "user:4bc2a032-4d6b-5dac-84d4-86c18501ca9f",
       "text": "MaRDMO synthetic process step B (synthetic process step B of the MaRDMO tests) [project]"
      }
     ],
-    "Mathematical": {
+    "reproducible-mathematically": {
      "option": "no",
      "text": ""
     },
-    "Runtime": {
+    "reproducible-runtime": {
      "option": "no",
      "text": ""
     },
-    "Result": {
+    "reproducible-results": {
      "option": "no",
      "text": ""
     },
-    "Original Platform": {
+    "reproducible-on-original-platform": {
      "option": "no",
      "text": ""
     },
-    "Other Platform": {
+    "reproducible-on-other-platform": {
      "option": "no",
      "text": ""
     }
@@ -122,8 +122,8 @@
    "blocks": {
     "workflow-to-workflow": [
      {
-      "IntraClassRelation": "contained-in",
-      "IntraClassElement": [
+      "relation": "contained-in",
+      "items": [
        {
         "id": "user:d305b049-8ede-5c94-a6f8-390df898cd68",
         "text": "MaRDMO synthetic workflow A (synthetic workflow A of the MaRDMO tests) [project]"
@@ -139,34 +139,34 @@
   },
   {
    "id": "user:b672b25b-1ca0-5237-b8aa-b157222cab94",
-   "section": "Workflow",
+   "section": "workflow",
    "answers": {
-    "Name": "MaRDMO synthetic workflow C",
-    "Description": "synthetic workflow C of the MaRDMO tests",
-    "Objective": "Test every question of the workflow catalog (MaRDMO synthetic workflow C).",
-    "PSRelatant": [
+    "name": "MaRDMO synthetic workflow C",
+    "description": "synthetic workflow C of the MaRDMO tests",
+    "objective": "Test every question of the workflow catalog (MaRDMO synthetic workflow C).",
+    "process-steps": [
      {
       "id": "user:1837c12a-72ca-548f-ae21-ae75b7bd57f9",
       "text": "MaRDMO synthetic process step A (synthetic process step A of the MaRDMO tests) [project]"
      }
     ],
-    "Mathematical": {
+    "reproducible-mathematically": {
      "option": "not_relevant",
      "text": ""
     },
-    "Runtime": {
+    "reproducible-runtime": {
      "option": "not_relevant",
      "text": ""
     },
-    "Result": {
+    "reproducible-results": {
      "option": "not_relevant",
      "text": ""
     },
-    "Original Platform": {
+    "reproducible-on-original-platform": {
      "option": "not_relevant",
      "text": ""
     },
-    "Other Platform": {
+    "reproducible-on-other-platform": {
      "option": "not_relevant",
      "text": ""
     }
@@ -174,14 +174,14 @@
   },
   {
    "id": "mardi:Q6032641",
-   "section": "Workflow",
+   "section": "workflow",
    "answers": {
-    "Name": "Logical Data Analysis for Egyptian Objects",
-    "Description": "Do Destruction Patterns Follow Specific Rules?",
-    "Long Description": [
+    "name": "Logical Data Analysis for Egyptian Objects",
+    "description": "Do Destruction Patterns Follow Specific Rules?",
+    "detailed-descriptions": [
      "A computational workflow applying Logical Data Analysis (LDA) to investigate destruction patterns among ancient Egyptian objects from the Cachette de Karnak. The workflow formalises observed destruction features as a binary context over 333 objects and uses the RAP (Rules and Patterns) algorithm, implemented in **OSCAR** via **Jupyter Notebook**, to extract a minimal implication basis from the data. The derived logical rules are evaluated for statistical and scientific relevance, testing whether damage distributions encode systematic, intentional destruction practice.\\N\\N### Main steps\\N\\N**Extract objects** — extract 333 relevant objects from the Cachette de Karnak database.\\N\\N**Define properties** — define discriminating properties for the subset.\\N\\N**Encode objects** — encode each object as a binary string per property.\\N\\N**Compute rules** — compute the Gröbner basis of the boolean ring to extract logical rules.\\N\\N**Interpret results** — evaluate the statistical and scientific relevance of the derived implications."
     ],
-    "PSRelatant": [
+    "process-steps": [
      {
       "id": "mardi:Q6486604",
       "text": "Extract relevant Objects from Cachette de Karnak Database (333 meaningful objects are extracted from the repository) [mardi]"
@@ -203,38 +203,38 @@
       "text": "Interprete Logical Rules determined from Subset of Objects from the Cachette de Karnak (determine statistical and scientific relevance of rules) [mardi]"
      }
     ],
-    "Mathematical": {
+    "reproducible-mathematically": {
      "option": "yes",
      "text": ""
     },
-    "Runtime": {
+    "reproducible-runtime": {
      "option": "yes",
      "text": ""
     },
-    "Result": {
+    "reproducible-results": {
      "option": "yes",
      "text": ""
     },
-    "Original Platform": {
+    "reproducible-on-original-platform": {
      "option": "yes",
      "text": ""
     },
-    "Other Platform": {
+    "reproducible-on-other-platform": {
      "option": "yes",
      "text": ""
     },
-    "Transferability": [
+    "transferability": [
      "other research fields like hematology"
     ]
    },
    "blocks": {
     "workflow-to-model": [
      {
-      "Model": {
+      "model": {
        "id": "mardi:Q6675403",
        "text": "object comparison model (mathematical model comparing objects using a boolean ring over the object properties) [mardi]"
       },
-      "Task": [
+      "computational-tasks": [
        {
         "id": "mardi:Q6684564",
         "text": "extract logical rules (extract logical rules underlying a boolean ring) [mardi]"
@@ -246,34 +246,34 @@
   },
   {
    "id": "wikidata:Q115706422",
-   "section": "Workflow",
+   "section": "workflow",
    "answers": {
-    "Name": "A reproducibility protocol and dataset on the biomedical sentence similarity v3",
-    "Description": "No Description Provided!",
-    "Objective": "Objective of A reproducibility protocol and dataset on the biomedical sentence similarity v3 (completed for the MaRDMO tests)",
-    "PSRelatant": [
+    "name": "A reproducibility protocol and dataset on the biomedical sentence similarity v3",
+    "description": "No Description Provided!",
+    "objective": "Objective of A reproducibility protocol and dataset on the biomedical sentence similarity v3 (completed for the MaRDMO tests)",
+    "process-steps": [
      {
       "id": "user:4bc2a032-4d6b-5dac-84d4-86c18501ca9f",
       "text": "MaRDMO synthetic process step B (synthetic process step B of the MaRDMO tests) [project]"
      }
     ],
-    "Mathematical": {
+    "reproducible-mathematically": {
      "option": "not_relevant",
      "text": ""
     },
-    "Runtime": {
+    "reproducible-runtime": {
      "option": "not_relevant",
      "text": ""
     },
-    "Result": {
+    "reproducible-results": {
      "option": "not_relevant",
      "text": ""
     },
-    "Original Platform": {
+    "reproducible-on-original-platform": {
      "option": "not_relevant",
      "text": ""
     },
-    "Other Platform": {
+    "reproducible-on-other-platform": {
      "option": "not_relevant",
      "text": ""
     }
@@ -281,11 +281,11 @@
   },
   {
    "id": "user:223ac486-c12c-5b8f-825b-62f71a7befd7",
-   "section": "Software",
+   "section": "software",
    "answers": {
-    "Name": "MaRDMO synthetic software A",
-    "Description": "synthetic software A of the MaRDMO tests",
-    "Programming Language": [
+    "name": "MaRDMO synthetic software A",
+    "description": "synthetic software A of the MaRDMO tests",
+    "programming-languages": [
      {
       "id": "mardi:Q6230810",
       "text": "Python (general-purpose programming language) [mardi]"
@@ -299,7 +299,7 @@
       "text": "MaRDMO synthetic programming language [project]"
      }
     ],
-    "Reference": [
+    "references": [
      {
       "option": "doi",
       "text": "10.5281/zenodo.4011112"
@@ -317,7 +317,7 @@
       "text": "https://github.com/MaRDI4NFDI/MaRDMO-Plugin"
      }
     ],
-    "Dependency": [
+    "dependencies": [
      {
       "id": "user:f074ac27-9848-52a5-9736-0393103c121b",
       "text": "MaRDMO synthetic software B (synthetic software B of the MaRDMO tests) [project]"
@@ -339,11 +339,11 @@
   },
   {
    "id": "user:f074ac27-9848-52a5-9736-0393103c121b",
-   "section": "Software",
+   "section": "software",
    "answers": {
-    "Name": "MaRDMO synthetic software B",
-    "Description": "synthetic software B of the MaRDMO tests",
-    "Reference": [
+    "name": "MaRDMO synthetic software B",
+    "description": "synthetic software B of the MaRDMO tests",
+    "references": [
      {
       "option": "described-at-url",
       "text": "https://portal.mardi4nfdi.de/"
@@ -353,17 +353,17 @@
   },
   {
    "id": "wikidata:Q107380685",
-   "section": "Software",
+   "section": "software",
    "answers": {
-    "Name": "matplotlib-inline",
-    "Description": "Python library",
-    "Reference": [
+    "name": "matplotlib-inline",
+    "description": "Python library",
+    "references": [
      {
       "option": "source-code-repository-url",
       "text": "https://github.com/ipython/matplotlib-inline"
      }
     ],
-    "Dependency": [
+    "dependencies": [
      {
       "id": "wikidata:Q107380679",
       "text": "traitlets (Python library) [wikidata]"
@@ -373,11 +373,11 @@
   },
   {
    "id": "wikidata:Q107380679",
-   "section": "Software",
+   "section": "software",
    "answers": {
-    "Name": "traitlets",
-    "Description": "Python library",
-    "Reference": [
+    "name": "traitlets",
+    "description": "Python library",
+    "references": [
      {
       "option": "described-at-url",
       "text": "https://portal.mardi4nfdi.de/"
@@ -387,11 +387,11 @@
   },
   {
    "id": "mardi:Q6825400",
-   "section": "Software",
+   "section": "software",
    "answers": {
-    "Name": "LAPACK - Linear Algebra PACKage",
-    "Description": "Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).",
-    "Reference": [
+    "name": "LAPACK - Linear Algebra PACKage",
+    "description": "Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).",
+    "references": [
      {
       "option": "swmath",
       "text": "503"
@@ -405,11 +405,11 @@
   },
   {
    "id": "user:dc2d7cc1-310c-5a6b-9fe0-ae2aa4b31732",
-   "section": "Software",
+   "section": "software",
    "answers": {
-    "Name": "MaRDMO synthetic software typed",
-    "Description": "synthetic software typed into a relation",
-    "Reference": [
+    "name": "MaRDMO synthetic software typed",
+    "description": "synthetic software typed into a relation",
+    "references": [
      {
       "option": "described-at-url",
       "text": "https://portal.mardi4nfdi.de/"
@@ -419,27 +419,27 @@
   },
   {
    "id": "mardi:Q6825551",
-   "section": "Software",
+   "section": "software",
    "answers": {
-    "Name": "SciPy (Python) — wrappers and algorithms (dense/sparse)",
-    "Description": "No Description Provided!"
+    "name": "SciPy (Python) — wrappers and algorithms (dense/sparse)",
+    "description": "No Description Provided!"
    }
   },
   {
    "id": "mardi:Q6825690",
-   "section": "Software",
+   "section": "software",
    "answers": {
-    "Name": "Eigen (C++) — header-only dense/sparse linear algebra",
-    "Description": "No Description Provided!"
+    "name": "Eigen (C++) — header-only dense/sparse linear algebra",
+    "description": "No Description Provided!"
    }
   },
   {
    "id": "user:b5df5de0-53dd-5f10-bf50-8acad29b0f94",
-   "section": "Software",
+   "section": "software",
    "answers": {
-    "Name": "MaRDMO synthetic software typed again",
-    "Description": "MaRDMO synthetic software typed again (completed for the MaRDMO tests)",
-    "Reference": [
+    "name": "MaRDMO synthetic software typed again",
+    "description": "MaRDMO synthetic software typed again (completed for the MaRDMO tests)",
+    "references": [
      {
       "option": "described-at-url",
       "text": "https://portal.mardi4nfdi.de/"
@@ -449,17 +449,17 @@
   },
   {
    "id": "mardi:Q6230812",
-   "section": "Software",
+   "section": "software",
    "answers": {
-    "Name": "Jupyter Notebook",
-    "Description": "a web-based interactive computational environment for creating Jupyter notebook documents",
-    "Programming Language": [
+    "name": "Jupyter Notebook",
+    "description": "a web-based interactive computational environment for creating Jupyter notebook documents",
+    "programming-languages": [
      {
       "id": "mardi:Q6230810",
       "text": "Python (general-purpose programming language) [mardi]"
      }
     ],
-    "Reference": [
+    "references": [
      {
       "option": "swmath",
       "text": "21266"
@@ -469,7 +469,7 @@
       "text": "https://github.com/jupyter/notebook"
      }
     ],
-    "Dependency": [
+    "dependencies": [
      {
       "id": "mardi:Q6230810",
       "text": "Python (general-purpose programming language) [mardi]"
@@ -479,11 +479,11 @@
   },
   {
    "id": "mardi:Q6230810",
-   "section": "Software",
+   "section": "software",
    "answers": {
-    "Name": "Python",
-    "Description": "general-purpose programming language",
-    "Reference": [
+    "name": "Python",
+    "description": "general-purpose programming language",
+    "references": [
      {
       "option": "swmath",
       "text": "14460"
@@ -497,135 +497,135 @@
   },
   {
    "id": "user:4d80831e-37f6-5ffb-96df-95b4e5f954eb",
-   "section": "Hardware",
+   "section": "hardware",
    "answers": {
-    "Name": "MaRDMO synthetic hardware A",
-    "Description": "synthetic hardware A of the MaRDMO tests",
-    "Nodes": "4"
+    "name": "MaRDMO synthetic hardware A",
+    "description": "synthetic hardware A of the MaRDMO tests",
+    "nodes": "4"
    },
    "blocks": {
-    "cpu-specification": [
+    "cpus": [
      {
-      "CPU": {
+      "cpu": {
        "id": "mardi:Q6487068",
        "text": "AMD Ryzen 7 4700U (mobile processor by AMD, part of the Ryzen 4000 series, designed for ultrathin laptops) [mardi]"
       },
-      "Number of CPU": "2",
-      "Cores": "8"
+      "number": "2",
+      "cores": "8"
      },
      {
-      "CPU": {
+      "cpu": {
        "id": "wikidata:Q66730546",
        "text": "Xeon E5-4650L (No Description Provided!) [wikidata]"
       },
-      "Number of CPU": "1",
-      "Cores": "8"
+      "number": "1",
+      "cores": "8"
      }
     ]
    }
   },
   {
    "id": "user:57e25884-ae5c-5b65-ad8f-56b6249354e2",
-   "section": "Hardware",
+   "section": "hardware",
    "answers": {
-    "Name": "MaRDMO synthetic hardware B",
-    "Description": "synthetic hardware B of the MaRDMO tests",
-    "Nodes": "1"
+    "name": "MaRDMO synthetic hardware B",
+    "description": "synthetic hardware B of the MaRDMO tests",
+    "nodes": "1"
    },
    "blocks": {
-    "cpu-specification": [
+    "cpus": [
      {
-      "CPU": {
+      "cpu": {
        "id": "user:92929ac8-62b4-5b00-aed3-7e01d2861636",
        "text": "MaRDMO synthetic CPU model [project]"
       },
-      "Number of CPU": "1",
-      "Cores": "4"
+      "number": "1",
+      "cores": "4"
      }
     ]
    }
   },
   {
    "id": "mardi:Q6487066",
-   "section": "Hardware",
+   "section": "hardware",
    "answers": {
-    "Name": "Lenovo IdeaPad Flex 5 14ARE05",
-    "Description": "2-in-1 convertible laptop by Lenovo, featuring a 14-inch touchscreen, AMD Ryzen processor, and flexible hinge for laptop and tablet modes",
-    "Nodes": "1"
+    "name": "Lenovo IdeaPad Flex 5 14ARE05",
+    "description": "2-in-1 convertible laptop by Lenovo, featuring a 14-inch touchscreen, AMD Ryzen processor, and flexible hinge for laptop and tablet modes",
+    "nodes": "1"
    },
    "blocks": {
-    "cpu-specification": [
+    "cpus": [
      {
-      "CPU": {
+      "cpu": {
        "id": "mardi:Q6487068",
        "text": "AMD Ryzen 7 4700U (mobile processor by AMD, part of the Ryzen 4000 series, designed for ultrathin laptops) [mardi]"
       },
-      "Number of CPU": "1",
-      "Cores": "8"
+      "number": "1",
+      "cores": "8"
      }
     ]
    }
   },
   {
    "id": "wikidata:Q65015606",
-   "section": "Hardware",
+   "section": "hardware",
    "answers": {
-    "Name": "Raspberry Pi 4 Model B",
-    "Description": "credit-card-sized single-board computer",
-    "Nodes": "1"
+    "name": "Raspberry Pi 4 Model B",
+    "description": "credit-card-sized single-board computer",
+    "nodes": "1"
    },
    "blocks": {
-    "cpu-specification": [
+    "cpus": [
      {
-      "CPU": {
+      "cpu": {
        "id": "wikidata:Q126327631",
        "text": "Broadcom BCM2711 (ARM system-on-a-chip by Broadcom released in 2020) [wikidata]"
       },
-      "Number of CPU": "1",
-      "Cores": "8"
+      "number": "1",
+      "cores": "8"
      }
     ]
    }
   },
   {
    "id": "user:7299150a-485c-56fb-9882-aca024a5d308",
-   "section": "Hardware",
+   "section": "hardware",
    "answers": {
-    "Name": "MaRDMO synthetic hardware typed",
-    "Description": "MaRDMO synthetic hardware typed (completed for the MaRDMO tests)",
-    "Nodes": "1"
+    "name": "MaRDMO synthetic hardware typed",
+    "description": "MaRDMO synthetic hardware typed (completed for the MaRDMO tests)",
+    "nodes": "1"
    },
    "blocks": {
-    "cpu-specification": [
+    "cpus": [
      {
-      "CPU": {
+      "cpu": {
        "id": "mardi:Q6487068",
        "text": "AMD Ryzen 7 4700U (mobile processor by AMD, part of the Ryzen 4000 series, designed for ultrathin laptops) [mardi]"
       },
-      "Number of CPU": "1",
-      "Cores": "8"
+      "number": "1",
+      "cores": "8"
      }
     ]
    }
   },
   {
    "id": "user:853ba538-34db-54ab-b519-afeb521ff3c7",
-   "section": "Data Set",
+   "section": "data-set",
    "answers": {
-    "Name": "MaRDMO synthetic data set A",
-    "Description": "synthetic data set A of the MaRDMO tests",
-    "Size": {
+    "name": "MaRDMO synthetic data set A",
+    "description": "synthetic data set A of the MaRDMO tests",
+    "size": {
      "option": "kilobyte",
      "text": "12"
     },
-    "File Format": "HDF5",
-    "Binary or Text": "binary",
-    "Proprietary": "yes",
-    "To Publish": {
+    "file-format": "HDF5",
+    "binary-or-text": "binary",
+    "proprietary": "yes",
+    "to-publish": {
      "option": "yes",
      "text": "10.5281/zenodo.4011113"
     },
-    "To Archive": {
+    "to-archive": {
      "option": "yes",
      "text": "2030"
     }
@@ -633,22 +633,22 @@
   },
   {
    "id": "user:e22cb6a9-30a4-5924-bd39-3b14202e3e55",
-   "section": "Data Set",
+   "section": "data-set",
    "answers": {
-    "Name": "MaRDMO synthetic data set B",
-    "Description": "synthetic data set B of the MaRDMO tests",
-    "Size": {
+    "name": "MaRDMO synthetic data set B",
+    "description": "synthetic data set B of the MaRDMO tests",
+    "size": {
      "option": "megabyte",
      "text": "3.5"
     },
-    "File Format": "CSV",
-    "Binary or Text": "text",
-    "Proprietary": "no",
-    "To Publish": {
+    "file-format": "CSV",
+    "binary-or-text": "text",
+    "proprietary": "no",
+    "to-publish": {
      "option": "no",
      "text": ""
     },
-    "To Archive": {
+    "to-archive": {
      "option": "no",
      "text": ""
     }
@@ -656,22 +656,22 @@
   },
   {
    "id": "user:63eb3373-96b4-502e-ae6e-3835714a6999",
-   "section": "Data Set",
+   "section": "data-set",
    "answers": {
-    "Name": "MaRDMO synthetic data set C",
-    "Description": "synthetic data set C of the MaRDMO tests",
-    "Size": {
+    "name": "MaRDMO synthetic data set C",
+    "description": "synthetic data set C of the MaRDMO tests",
+    "size": {
      "option": "gigabyte",
      "text": "7"
     },
-    "File Format": "HDF5",
-    "Binary or Text": "binary",
-    "Proprietary": "no",
-    "To Publish": {
+    "file-format": "HDF5",
+    "binary-or-text": "binary",
+    "proprietary": "no",
+    "to-publish": {
      "option": "no",
      "text": ""
     },
-    "To Archive": {
+    "to-archive": {
      "option": "no",
      "text": ""
     }
@@ -679,22 +679,22 @@
   },
   {
    "id": "user:4f1701a4-f099-5875-b71e-2231c33efed9",
-   "section": "Data Set",
+   "section": "data-set",
    "answers": {
-    "Name": "MaRDMO synthetic data set D",
-    "Description": "synthetic data set D of the MaRDMO tests",
-    "Size": {
+    "name": "MaRDMO synthetic data set D",
+    "description": "synthetic data set D of the MaRDMO tests",
+    "size": {
      "option": "terabyte",
      "text": "1"
     },
-    "File Format": "CSV",
-    "Binary or Text": "text",
-    "Proprietary": "yes",
-    "To Publish": {
+    "file-format": "CSV",
+    "binary-or-text": "text",
+    "proprietary": "yes",
+    "to-publish": {
      "option": "no",
      "text": ""
     },
-    "To Archive": {
+    "to-archive": {
      "option": "yes",
      "text": "2040"
     }
@@ -702,22 +702,22 @@
   },
   {
    "id": "user:ff1da0ba-3eca-5094-b260-527536c7e187",
-   "section": "Data Set",
+   "section": "data-set",
    "answers": {
-    "Name": "MaRDMO synthetic data set E",
-    "Description": "synthetic data set E of the MaRDMO tests",
-    "Size": {
+    "name": "MaRDMO synthetic data set E",
+    "description": "synthetic data set E of the MaRDMO tests",
+    "size": {
      "option": "items",
      "text": "60000"
     },
-    "File Format": "CSV",
-    "Binary or Text": "text",
-    "Proprietary": "no",
-    "To Publish": {
+    "file-format": "CSV",
+    "binary-or-text": "text",
+    "proprietary": "no",
+    "to-publish": {
      "option": "no",
      "text": ""
     },
-    "To Archive": {
+    "to-archive": {
      "option": "no",
      "text": ""
     }
@@ -725,15 +725,15 @@
   },
   {
    "id": "mardi:Q6033287",
-   "section": "Data Set",
+   "section": "data-set",
    "answers": {
-    "Name": "mnist_784",
-    "Description": "OpenML dataset with id 554",
-    "To Publish": {
+    "name": "mnist_784",
+    "description": "OpenML dataset with id 554",
+    "to-publish": {
      "option": "no",
      "text": ""
     },
-    "To Archive": {
+    "to-archive": {
      "option": "no",
      "text": ""
     }
@@ -741,22 +741,22 @@
   },
   {
    "id": "wikidata:Q17069496",
-   "section": "Data Set",
+   "section": "data-set",
    "answers": {
-    "Name": "MNIST database",
-    "Description": "database of handwritten digits",
-    "Size": {
+    "name": "MNIST database",
+    "description": "database of handwritten digits",
+    "size": {
      "option": "items",
      "text": "100"
     },
-    "File Format": "CSV",
-    "Binary or Text": "text",
-    "Proprietary": "no",
-    "To Publish": {
+    "file-format": "CSV",
+    "binary-or-text": "text",
+    "proprietary": "no",
+    "to-publish": {
      "option": "no",
      "text": ""
     },
-    "To Archive": {
+    "to-archive": {
      "option": "no",
      "text": ""
     }
@@ -764,22 +764,22 @@
   },
   {
    "id": "user:003ee0d8-1857-5948-9cef-a010dd6e99ad",
-   "section": "Data Set",
+   "section": "data-set",
    "answers": {
-    "Name": "MaRDMO synthetic data set typed",
-    "Description": "MaRDMO synthetic data set typed (completed for the MaRDMO tests)",
-    "Size": {
+    "name": "MaRDMO synthetic data set typed",
+    "description": "MaRDMO synthetic data set typed (completed for the MaRDMO tests)",
+    "size": {
      "option": "items",
      "text": "100"
     },
-    "File Format": "CSV",
-    "Binary or Text": "text",
-    "Proprietary": "no",
-    "To Publish": {
+    "file-format": "CSV",
+    "binary-or-text": "text",
+    "proprietary": "no",
+    "to-publish": {
      "option": "no",
      "text": ""
     },
-    "To Archive": {
+    "to-archive": {
      "option": "no",
      "text": ""
     }
@@ -787,22 +787,22 @@
   },
   {
    "id": "mardi:Q6032638",
-   "section": "Data Set",
+   "section": "data-set",
    "answers": {
-    "Name": "Subset of objects from the Cachette de Karnak (boolean encoded)",
-    "Description": "data set",
-    "Size": {
+    "name": "Subset of objects from the Cachette de Karnak (boolean encoded)",
+    "description": "data set",
+    "size": {
      "option": "kilobyte",
      "text": "25.4"
     },
-    "File Format": "xlsx",
-    "Binary or Text": "text",
-    "Proprietary": "no",
-    "To Publish": {
+    "file-format": "xlsx",
+    "binary-or-text": "text",
+    "proprietary": "no",
+    "to-publish": {
      "option": "yes",
      "text": ""
     },
-    "To Archive": {
+    "to-archive": {
      "option": "yes",
      "text": "2033"
     }
@@ -810,22 +810,22 @@
   },
   {
    "id": "mardi:Q6032639",
-   "section": "Data Set",
+   "section": "data-set",
    "answers": {
-    "Name": "Logical Rules extracted from Subset of objects from the Cachette de Karnak",
-    "Description": "data set",
-    "Size": {
+    "name": "Logical Rules extracted from Subset of objects from the Cachette de Karnak",
+    "description": "data set",
+    "size": {
      "option": "kilobyte",
      "text": "51.8"
     },
-    "File Format": "ipynb",
-    "Binary or Text": "text",
-    "Proprietary": "no",
-    "To Publish": {
+    "file-format": "ipynb",
+    "binary-or-text": "text",
+    "proprietary": "no",
+    "to-publish": {
      "option": "yes",
      "text": ""
     },
-    "To Archive": {
+    "to-archive": {
      "option": "yes",
      "text": "2033"
     }
@@ -833,20 +833,20 @@
   },
   {
    "id": "mardi:Q6486605",
-   "section": "Data Set",
+   "section": "data-set",
    "answers": {
-    "Name": "Objects from the Cachette de Karnak",
-    "Description": "data set",
-    "Size": {
+    "name": "Objects from the Cachette de Karnak",
+    "description": "data set",
+    "size": {
      "option": "items",
      "text": "1265"
     },
-    "Proprietary": "no",
-    "To Publish": {
+    "proprietary": "no",
+    "to-publish": {
      "option": "no",
      "text": ""
     },
-    "To Archive": {
+    "to-archive": {
      "option": "no",
      "text": ""
     }
@@ -854,22 +854,22 @@
   },
   {
    "id": "mardi:Q6486606",
-   "section": "Data Set",
+   "section": "data-set",
    "answers": {
-    "Name": "Subset of objects from the Cachette de Karnak",
-    "Description": "data set",
-    "Size": {
+    "name": "Subset of objects from the Cachette de Karnak",
+    "description": "data set",
+    "size": {
      "option": "items",
      "text": "333"
     },
-    "File Format": "xlsx",
-    "Binary or Text": "text",
-    "Proprietary": "no",
-    "To Publish": {
+    "file-format": "xlsx",
+    "binary-or-text": "text",
+    "proprietary": "no",
+    "to-publish": {
      "option": "yes",
      "text": ""
     },
-    "To Archive": {
+    "to-archive": {
      "option": "yes",
      "text": "2033"
     }
@@ -877,22 +877,22 @@
   },
   {
    "id": "mardi:Q6486608",
-   "section": "Data Set",
+   "section": "data-set",
    "answers": {
-    "Name": "Object Properties defined for the Subset of Objects from the Cachette de Karnak",
-    "Description": "data set",
-    "Size": {
+    "name": "Object Properties defined for the Subset of Objects from the Cachette de Karnak",
+    "description": "data set",
+    "size": {
      "option": "items",
      "text": "16"
     },
-    "File Format": "xlsx",
-    "Binary or Text": "text",
-    "Proprietary": "no",
-    "To Publish": {
+    "file-format": "xlsx",
+    "binary-or-text": "text",
+    "proprietary": "no",
+    "to-publish": {
      "option": "yes",
      "text": ""
     },
-    "To Archive": {
+    "to-archive": {
      "option": "yes",
      "text": "2033"
     }
@@ -900,22 +900,22 @@
   },
   {
    "id": "mardi:Q6486612",
-   "section": "Data Set",
+   "section": "data-set",
    "answers": {
-    "Name": "Relevant logical Rules extracted from Subset of objects from the Cachette de Karnak",
-    "Description": "data set",
-    "Size": {
+    "name": "Relevant logical Rules extracted from Subset of objects from the Cachette de Karnak",
+    "description": "data set",
+    "size": {
      "option": "kilobyte",
      "text": "51.8"
     },
-    "File Format": "ipynb",
-    "Binary or Text": "text",
-    "Proprietary": "no",
-    "To Publish": {
+    "file-format": "ipynb",
+    "binary-or-text": "text",
+    "proprietary": "no",
+    "to-publish": {
      "option": "yes",
      "text": ""
     },
-    "To Archive": {
+    "to-archive": {
      "option": "yes",
      "text": "2033"
     }
@@ -923,11 +923,11 @@
   },
   {
    "id": "user:1837c12a-72ca-548f-ae21-ae75b7bd57f9",
-   "section": "Process Step",
+   "section": "process-step",
    "answers": {
-    "Name": "MaRDMO synthetic process step A",
-    "Description": "synthetic process step A of the MaRDMO tests",
-    "Input": [
+    "name": "MaRDMO synthetic process step A",
+    "description": "synthetic process step A of the MaRDMO tests",
+    "inputs": [
      {
       "id": "user:853ba538-34db-54ab-b519-afeb521ff3c7",
       "text": "MaRDMO synthetic data set A (synthetic data set A of the MaRDMO tests) [project]"
@@ -941,7 +941,7 @@
       "text": "MNIST database (database of handwritten digits) [wikidata]"
      }
     ],
-    "Output": [
+    "outputs": [
      {
       "id": "user:e22cb6a9-30a4-5924-bd39-3b14202e3e55",
       "text": "MaRDMO synthetic data set B (synthetic data set B of the MaRDMO tests) [project]"
@@ -951,7 +951,7 @@
       "text": "MaRDMO synthetic data set typed (MaRDMO synthetic data set typed (completed for the MaRDMO tests)) [project]"
      }
     ],
-    "RFRelatant": [
+    "academic-disciplines": [
      {
       "id": "mardi:Q6684705",
       "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
@@ -969,7 +969,7 @@
    "blocks": {
     "computational": [
      {
-      "Algorithm": [
+      "algorithms": [
        {
         "id": "user:188ecadf-7bcd-52b7-8290-bd543bc6cf2c",
         "text": "MaRDMO synthetic algorithm A (synthetic algorithm A of the MaRDMO tests) [project]"
@@ -987,15 +987,15 @@
         "text": "MaRDMO synthetic algorithm typed (MaRDMO synthetic algorithm typed (completed for the MaRDMO tests)) [project]"
        }
       ],
-      "Algorithm-Parameter": [
+      "algorithm-parameters": [
        "tolerance 1e-8",
        "maximal 100 iterations"
       ],
-      "Software": {
+      "software": {
        "id": "user:223ac486-c12c-5b8f-825b-62f71a7befd7",
        "text": "MaRDMO synthetic software A (synthetic software A of the MaRDMO tests) [project]"
       },
-      "Software-Documentation": [
+      "software-documentation": [
        {
         "option": "doi",
         "text": "10.5281/zenodo.4011112"
@@ -1005,73 +1005,73 @@
         "text": "https://www.mardi4nfdi.de/"
        }
       ],
-      "Hardware": {
+      "hardware": {
        "id": "user:4d80831e-37f6-5ffb-96df-95b4e5f954eb",
        "text": "MaRDMO synthetic hardware A (synthetic hardware A of the MaRDMO tests) [project]"
       }
      },
      {
-      "Algorithm": [
+      "algorithms": [
        {
         "id": "user:ca196fc7-b140-5c35-8d24-059fbfae65b9",
         "text": "MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]"
        }
       ],
-      "Software": {
+      "software": {
        "id": "mardi:Q6825400",
        "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
       },
-      "Software-Documentation": [
+      "software-documentation": [
        {
         "option": "url",
         "text": "https://netlib.org/lapack/"
        }
       ],
-      "Hardware": {
+      "hardware": {
        "id": "mardi:Q6487066",
        "text": "Lenovo IdeaPad Flex 5 14ARE05 (2-in-1 convertible laptop by Lenovo, featuring a 14-inch touchscreen, AMD Ryzen processor, and flexible hinge for laptop and tablet modes) [mardi]"
       }
      },
      {
-      "Algorithm": [
+      "algorithms": [
        {
         "id": "user:188ecadf-7bcd-52b7-8290-bd543bc6cf2c",
         "text": "MaRDMO synthetic algorithm A (synthetic algorithm A of the MaRDMO tests) [project]"
        }
       ],
-      "Software": {
+      "software": {
        "id": "wikidata:Q107380685",
        "text": "matplotlib-inline (Python library) [wikidata]"
       },
-      "Software-Documentation": [
+      "software-documentation": [
        {
         "option": "url",
         "text": "https://numpy.org/"
        }
       ],
-      "Hardware": {
+      "hardware": {
        "id": "wikidata:Q65015606",
        "text": "Raspberry Pi 4 Model B (credit-card-sized single-board computer) [wikidata]"
       }
      },
      {
-      "Algorithm": [
+      "algorithms": [
        {
         "id": "user:ca196fc7-b140-5c35-8d24-059fbfae65b9",
         "text": "MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]"
        }
       ],
-      "Software": {
+      "software": {
        "id": "user:b5df5de0-53dd-5f10-bf50-8acad29b0f94",
        "text": "MaRDMO synthetic software typed again (MaRDMO synthetic software typed again (completed for the MaRDMO tests)) [project]"
       },
-      "Software-Documentation": [
+      "software-documentation": [
        {
         "option": "url",
         "text": "https://www.mardi4nfdi.de/"
        }
       ],
-      "Hardware": {
+      "hardware": {
        "id": "user:7299150a-485c-56fb-9882-aca024a5d308",
        "text": "MaRDMO synthetic hardware typed (MaRDMO synthetic hardware typed (completed for the MaRDMO tests)) [project]"
       }
@@ -1081,17 +1081,17 @@
   },
   {
    "id": "user:4bc2a032-4d6b-5dac-84d4-86c18501ca9f",
-   "section": "Process Step",
+   "section": "process-step",
    "answers": {
-    "Name": "MaRDMO synthetic process step B",
-    "Description": "synthetic process step B of the MaRDMO tests",
-    "Input": [
+    "name": "MaRDMO synthetic process step B",
+    "description": "synthetic process step B of the MaRDMO tests",
+    "inputs": [
      {
       "id": "user:63eb3373-96b4-502e-ae6e-3835714a6999",
       "text": "MaRDMO synthetic data set C (synthetic data set C of the MaRDMO tests) [project]"
      }
     ],
-    "Output": [
+    "outputs": [
      {
       "id": "user:4f1701a4-f099-5875-b71e-2231c33efed9",
       "text": "MaRDMO synthetic data set D (synthetic data set D of the MaRDMO tests) [project]"
@@ -1105,7 +1105,7 @@
       "text": "MNIST database (database of handwritten digits) [wikidata]"
      }
     ],
-    "RFRelatant": [
+    "academic-disciplines": [
      {
       "id": "mardi:Q6684705",
       "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
@@ -1115,7 +1115,7 @@
    "blocks": {
     "experimental": [
      {
-      "Method": [
+      "methods": [
        {
         "id": "mardi:Q7278483",
         "text": "method of exhaustion (primitive way of calculating area) [mardi]"
@@ -1129,10 +1129,10 @@
         "text": "MaRDMO synthetic method [project]"
        }
       ],
-      "Method-Parameter": [
+      "method-parameters": [
        "magnification 400x"
       ],
-      "Method-Documentation": [
+      "method-documentation": [
        {
         "option": "doi",
         "text": "10.5281/zenodo.4011114"
@@ -1142,25 +1142,25 @@
         "text": "https://www.mardi4nfdi.de/"
        }
       ],
-      "Instrument": {
+      "instrument": {
        "id": "wikidata:Q196538",
        "text": "microscope (instrument used to see objects that are too small for the naked eye) [wikidata]"
       }
      },
      {
-      "Method": [
+      "methods": [
        {
         "id": "wikidata:Q180809",
         "text": "mass spectrometry (analytical technique based on determining mass to charge ratio of ions) [wikidata]"
        }
       ],
-      "Method-Documentation": [
+      "method-documentation": [
        {
         "option": "url",
         "text": "https://www.mardi4nfdi.de/"
        }
       ],
-      "Instrument": {
+      "instrument": {
        "id": "user:cf0f55c3-bf8e-564d-af19-1fc9b004b184",
        "text": "MaRDMO synthetic instrument [project]"
       }
@@ -1170,23 +1170,23 @@
   },
   {
    "id": "mardi:Q6486610",
-   "section": "Process Step",
+   "section": "process-step",
    "answers": {
-    "Name": "Extract logical Rules from encoded Subset of Objects from the Cachette de Karnak",
-    "Description": "determine the Gröbner basis of the boolean ring over the object properties",
-    "Input": [
+    "name": "Extract logical Rules from encoded Subset of Objects from the Cachette de Karnak",
+    "description": "determine the Gröbner basis of the boolean ring over the object properties",
+    "inputs": [
      {
       "id": "mardi:Q6032638",
       "text": "Subset of objects from the Cachette de Karnak (boolean encoded) (data set) [mardi]"
      }
     ],
-    "Output": [
+    "outputs": [
      {
       "id": "mardi:Q6032639",
       "text": "Logical Rules extracted from Subset of objects from the Cachette de Karnak (data set) [mardi]"
      }
     ],
-    "RFRelatant": [
+    "academic-disciplines": [
      {
       "id": "mardi:Q6032634",
       "text": "boolean algebra (branch of algebra abstracting logical operations) [mardi]"
@@ -1196,17 +1196,17 @@
    "blocks": {
     "computational": [
      {
-      "Algorithm": [
+      "algorithms": [
        {
         "id": "mardi:Q6032636",
         "text": "RAP Algorithm (rules and pattern algorithm) [mardi]"
        }
       ],
-      "Software": {
+      "software": {
        "id": "mardi:Q6230812",
        "text": "Jupyter Notebook (a web-based interactive computational environment for creating Jupyter notebook documents) [mardi]"
       },
-      "Hardware": {
+      "hardware": {
        "id": "mardi:Q6487066",
        "text": "Lenovo IdeaPad Flex 5 14ARE05 (2-in-1 convertible laptop by Lenovo, featuring a 14-inch touchscreen, AMD Ryzen processor, and flexible hinge for laptop and tablet modes) [mardi]"
       }
@@ -1216,23 +1216,23 @@
   },
   {
    "id": "user:3af02369-9450-5ac7-886e-e6ca2e70e458",
-   "section": "Process Step",
+   "section": "process-step",
    "answers": {
-    "Name": "MaRDMO synthetic process step typed",
-    "Description": "MaRDMO synthetic process step typed (completed for the MaRDMO tests)",
-    "Input": [
+    "name": "MaRDMO synthetic process step typed",
+    "description": "MaRDMO synthetic process step typed (completed for the MaRDMO tests)",
+    "inputs": [
      {
       "id": "user:63eb3373-96b4-502e-ae6e-3835714a6999",
       "text": "MaRDMO synthetic data set C (synthetic data set C of the MaRDMO tests) [project]"
      }
     ],
-    "Output": [
+    "outputs": [
      {
       "id": "user:4f1701a4-f099-5875-b71e-2231c33efed9",
       "text": "MaRDMO synthetic data set D (synthetic data set D of the MaRDMO tests) [project]"
      }
     ],
-    "RFRelatant": [
+    "academic-disciplines": [
      {
       "id": "mardi:Q6684705",
       "text": "epidemiology (study of the patterns, causes, and effects of health and disease conditions) [mardi]"
@@ -1242,23 +1242,23 @@
   },
   {
    "id": "mardi:Q6486604",
-   "section": "Process Step",
+   "section": "process-step",
    "answers": {
-    "Name": "Extract relevant Objects from Cachette de Karnak Database",
-    "Description": "333 meaningful objects are extracted from the repository",
-    "Input": [
+    "name": "Extract relevant Objects from Cachette de Karnak Database",
+    "description": "333 meaningful objects are extracted from the repository",
+    "inputs": [
      {
       "id": "mardi:Q6486605",
       "text": "Objects from the Cachette de Karnak (data set) [mardi]"
      }
     ],
-    "Output": [
+    "outputs": [
      {
       "id": "mardi:Q6486606",
       "text": "Subset of objects from the Cachette de Karnak (data set) [mardi]"
      }
     ],
-    "RFRelatant": [
+    "academic-disciplines": [
      {
       "id": "mardi:Q6032633",
       "text": "Egyptology (scientific study of ancient Egypt) [mardi]"
@@ -1268,23 +1268,23 @@
   },
   {
    "id": "mardi:Q6486607",
-   "section": "Process Step",
+   "section": "process-step",
    "answers": {
-    "Name": "Define Properties for the Subset of Objects from the Cachette de Karnak",
-    "Description": "define relevant properties distinguishing the objects",
-    "Input": [
+    "name": "Define Properties for the Subset of Objects from the Cachette de Karnak",
+    "description": "define relevant properties distinguishing the objects",
+    "inputs": [
      {
       "id": "mardi:Q6486606",
       "text": "Subset of objects from the Cachette de Karnak (data set) [mardi]"
      }
     ],
-    "Output": [
+    "outputs": [
      {
       "id": "mardi:Q6486608",
       "text": "Object Properties defined for the Subset of Objects from the Cachette de Karnak (data set) [mardi]"
      }
     ],
-    "RFRelatant": [
+    "academic-disciplines": [
      {
       "id": "mardi:Q6032633",
       "text": "Egyptology (scientific study of ancient Egypt) [mardi]"
@@ -1294,11 +1294,11 @@
   },
   {
    "id": "mardi:Q6486609",
-   "section": "Process Step",
+   "section": "process-step",
    "answers": {
-    "Name": "Encode Subset of Objects from the Cachette de Karnak in binary Strings",
-    "Description": "encode Objects according to the object properties",
-    "Input": [
+    "name": "Encode Subset of Objects from the Cachette de Karnak in binary Strings",
+    "description": "encode Objects according to the object properties",
+    "inputs": [
      {
       "id": "mardi:Q6486606",
       "text": "Subset of objects from the Cachette de Karnak (data set) [mardi]"
@@ -1308,13 +1308,13 @@
       "text": "Object Properties defined for the Subset of Objects from the Cachette de Karnak (data set) [mardi]"
      }
     ],
-    "Output": [
+    "outputs": [
      {
       "id": "mardi:Q6032638",
       "text": "Subset of objects from the Cachette de Karnak (boolean encoded) (data set) [mardi]"
      }
     ],
-    "RFRelatant": [
+    "academic-disciplines": [
      {
       "id": "mardi:Q6032633",
       "text": "Egyptology (scientific study of ancient Egypt) [mardi]"
@@ -1324,23 +1324,23 @@
   },
   {
    "id": "mardi:Q6486611",
-   "section": "Process Step",
+   "section": "process-step",
    "answers": {
-    "Name": "Interprete Logical Rules determined from Subset of Objects from the Cachette de Karnak",
-    "Description": "determine statistical and scientific relevance of rules",
-    "Input": [
+    "name": "Interprete Logical Rules determined from Subset of Objects from the Cachette de Karnak",
+    "description": "determine statistical and scientific relevance of rules",
+    "inputs": [
      {
       "id": "mardi:Q6032639",
       "text": "Logical Rules extracted from Subset of objects from the Cachette de Karnak (data set) [mardi]"
      }
     ],
-    "Output": [
+    "outputs": [
      {
       "id": "mardi:Q6486612",
       "text": "Relevant logical Rules extracted from Subset of objects from the Cachette de Karnak (data set) [mardi]"
      }
     ],
-    "RFRelatant": [
+    "academic-disciplines": [
      {
       "id": "mardi:Q6032633",
       "text": "Egyptology (scientific study of ancient Egypt) [mardi]"
@@ -1350,11 +1350,11 @@
   },
   {
    "id": "user:188ecadf-7bcd-52b7-8290-bd543bc6cf2c",
-   "section": "Algorithm",
+   "section": "algorithm",
    "answers": {
-    "Name": "MaRDMO synthetic algorithm A",
-    "Description": "synthetic algorithm A of the MaRDMO tests",
-    "PRelatant": [
+    "name": "MaRDMO synthetic algorithm A",
+    "description": "synthetic algorithm A of the MaRDMO tests",
+    "algorithmic-tasks": [
      {
       "id": "mardi:Q6825656",
       "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
@@ -1368,7 +1368,7 @@
       "text": "MaRDMO synthetic algorithmic task typed [project]"
      }
     ],
-    "SRelatant": [
+    "software": [
      {
       "id": "user:223ac486-c12c-5b8f-825b-62f71a7befd7",
       "text": "MaRDMO synthetic software A (synthetic software A of the MaRDMO tests) [project]"
@@ -1386,17 +1386,17 @@
   },
   {
    "id": "user:ca196fc7-b140-5c35-8d24-059fbfae65b9",
-   "section": "Algorithm",
+   "section": "algorithm",
    "answers": {
-    "Name": "MaRDMO synthetic algorithm B",
-    "Description": "synthetic algorithm B of the MaRDMO tests",
-    "PRelatant": [
+    "name": "MaRDMO synthetic algorithm B",
+    "description": "synthetic algorithm B of the MaRDMO tests",
+    "algorithmic-tasks": [
      {
       "id": "user:a7dff7b1-d0f6-5fc6-af46-e88f56290a70",
       "text": "MaRDMO synthetic algorithmic task typed [project]"
      }
     ],
-    "SRelatant": [
+    "software": [
      {
       "id": "user:f074ac27-9848-52a5-9736-0393103c121b",
       "text": "MaRDMO synthetic software B (synthetic software B of the MaRDMO tests) [project]"
@@ -1406,17 +1406,17 @@
   },
   {
    "id": "wikidata:Q4860404",
-   "section": "Algorithm",
+   "section": "algorithm",
    "answers": {
-    "Name": "Bareiss algorithm",
-    "Description": "algorithm for calculating determinants",
-    "PRelatant": [
+    "name": "Bareiss algorithm",
+    "description": "algorithm for calculating determinants",
+    "algorithmic-tasks": [
      {
       "id": "mardi:Q6825656",
       "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
      }
     ],
-    "SRelatant": [
+    "software": [
      {
       "id": "mardi:Q6825400",
       "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
@@ -1426,17 +1426,17 @@
   },
   {
    "id": "mardi:Q6825618",
-   "section": "Algorithm",
+   "section": "algorithm",
    "answers": {
-    "Name": "Thomas algorithm (tridiagonal matrix algorithm) for O(n) solution of tridiagonal systems",
-    "Description": "Performs a forward sweep eliminating subdiagonal entries followed by back substitution, exploiting the tridiagonal pattern for linear-time work and storage. Stable for diagonally dominant or SPD problems; otherwise pivoting may be needed.",
-    "PRelatant": [
+    "name": "Thomas algorithm (tridiagonal matrix algorithm) for O(n) solution of tridiagonal systems",
+    "description": "Performs a forward sweep eliminating subdiagonal entries followed by back substitution, exploiting the tridiagonal pattern for linear-time work and storage. Stable for diagonally dominant or SPD problems; otherwise pivoting may be needed.",
+    "algorithmic-tasks": [
      {
       "id": "mardi:Q6825985",
       "text": "Problem Class: Tridiagonal linear systems (No Description Provided!) [mardi]"
      }
     ],
-    "SRelatant": [
+    "software": [
      {
       "id": "mardi:Q6825400",
       "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
@@ -1454,17 +1454,17 @@
   },
   {
    "id": "user:d2b921eb-ae8a-52cd-be33-250ec4feab0a",
-   "section": "Algorithm",
+   "section": "algorithm",
    "answers": {
-    "Name": "MaRDMO synthetic algorithm typed",
-    "Description": "MaRDMO synthetic algorithm typed (completed for the MaRDMO tests)",
-    "PRelatant": [
+    "name": "MaRDMO synthetic algorithm typed",
+    "description": "MaRDMO synthetic algorithm typed (completed for the MaRDMO tests)",
+    "algorithmic-tasks": [
      {
       "id": "mardi:Q6825656",
       "text": "Problem Class: Sorting items under a total order (internal memory) (Given a finite sequence and a total order, permute the sequence so that it is nondecreasing. The objective is to minimize comparisons, moves, and memory usage.) [mardi]"
      }
     ],
-    "SRelatant": [
+    "software": [
      {
       "id": "mardi:Q6825400",
       "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
@@ -1474,31 +1474,31 @@
   },
   {
    "id": "mardi:Q6032636",
-   "section": "Algorithm",
+   "section": "algorithm",
    "answers": {
-    "Name": "RAP Algorithm",
-    "Description": "rules and pattern algorithm"
+    "name": "RAP Algorithm",
+    "description": "rules and pattern algorithm"
    }
   },
   {
    "id": "mardi:Q1591199",
-   "section": "Publication",
+   "section": "publication",
    "answers": {
-    "Name": "Numerical linear algebra algorithms and software",
-    "Description": "scientific article; zbMATH DE number 1546560",
-    "Reference": [
+    "name": "Numerical linear algebra algorithms and software",
+    "description": "scientific article; zbMATH DE number 1546560",
+    "references": [
      {
       "option": "doi",
       "text": "10.1016/S0377-0427(00)00400-3"
      }
     ],
-    "Entrytype": "scholarly article"
+    "entry-type": "scholarly article"
    },
    "blocks": {
     "publication-to-hardware-or-software": [
      {
-      "P2BS": "documents",
-      "HSRelatant": [
+      "relation": "documents",
+      "items": [
        {
         "id": "mardi:Q6825400",
         "text": "LAPACK - Linear Algebra PACKage (Reference dense eigensolvers: QR/QZ (xHSEQR, xGEES, xGGES), symmetric drivers (xSYEV/xSYEVD/xSYEVR), tridiagonal (xSTEBZ/xSTEIN/xSTEDC/xSTEMR).) [mardi]"
@@ -1514,23 +1514,23 @@
   },
   {
    "id": "mardi:Q3835990",
-   "section": "Publication",
+   "section": "publication",
    "answers": {
-    "Name": "LAPACK Users' Guide",
-    "Description": "scientific article; zbMATH DE number 1372110",
-    "Reference": [
+    "name": "LAPACK Users' Guide",
+    "description": "scientific article; zbMATH DE number 1372110",
+    "references": [
      {
       "option": "doi",
       "text": "10.1137/1.9780898719604"
      }
     ],
-    "Entrytype": "scholarly article"
+    "entry-type": "scholarly article"
    },
    "blocks": {
     "publication-to-hardware-or-software": [
      {
-      "P2BS": "documents",
-      "HSRelatant": [
+      "relation": "documents",
+      "items": [
        {
         "id": "mardi:Q6825373",
         "text": "SUITESPARSE: A Suite Of Sparse Matrix Software (No Description Provided!) [mardi]"
@@ -1546,23 +1546,23 @@
   },
   {
    "id": "mardi:Q6824614",
-   "section": "Publication",
+   "section": "publication",
    "answers": {
-    "Name": "Matrix Computations",
-    "Description": "academic book",
-    "Reference": [
+    "name": "Matrix Computations",
+    "description": "academic book",
+    "references": [
      {
       "option": "doi",
       "text": "/10.56021/9781421407944"
      }
     ],
-    "Entrytype": "book"
+    "entry-type": "book"
    },
    "blocks": {
     "publication-to-algorithm": [
      {
-      "P2A": "analyzes",
-      "ARelatant": [
+      "relation": "analyzes",
+      "items": [
        {
         "id": "mardi:Q6825326",
         "text": "BiCGSTAB (stabilized BiCG) for improved smooth convergence on nonsymmetric systems (Enhances BiCG by introducing a stabilization (minimal residual) step to reduce oscillatory behavior; widely used with ILU-type preconditioners.) [mardi]"
@@ -1618,23 +1618,23 @@
   },
   {
    "id": "mardi:Q6825173",
-   "section": "Publication",
+   "section": "publication",
    "answers": {
-    "Name": "LAPACK Users' Guide",
-    "Description": "scholarly monograph",
-    "Reference": [
+    "name": "LAPACK Users' Guide",
+    "description": "scholarly monograph",
+    "references": [
      {
       "option": "doi",
       "text": "/10.1137/1.9780898719604"
      }
     ],
-    "Entrytype": "monograph"
+    "entry-type": "monograph"
    },
    "blocks": {
     "publication-to-algorithm": [
      {
-      "P2A": "analyzes",
-      "ARelatant": [
+      "relation": "analyzes",
+      "items": [
        {
         "id": "mardi:Q6825339",
         "text": "Cholesky (LL^T) factorization for SPD matrices (For SPD matrices A=LL^T (or A=R^TR), enabling fast solves and log-determinants; numerically stable and halves the floating-point work compared to LU for SPD problems. Forms the basis of many preconditioners.) [mardi]"
@@ -1662,23 +1662,23 @@
   },
   {
    "id": "mardi:Q2643268",
-   "section": "Publication",
+   "section": "publication",
    "answers": {
-    "Name": "Heroin epidemics, treatment and ODE modelling",
-    "Description": "scientific article; zbMATH DE number 5182347",
-    "Reference": [
+    "name": "Heroin epidemics, treatment and ODE modelling",
+    "description": "scientific article; zbMATH DE number 5182347",
+    "references": [
      {
       "option": "doi",
       "text": "10.1016/J.MBS.2006.10.008"
      }
     ],
-    "Entrytype": "scholarly article"
+    "entry-type": "scholarly article"
    },
    "blocks": {
     "publication-to-algorithm": [
      {
-      "P2A": "analyzes",
-      "ARelatant": [
+      "relation": "analyzes",
+      "items": [
        {
         "id": "user:188ecadf-7bcd-52b7-8290-bd543bc6cf2c",
         "text": "MaRDMO synthetic algorithm A (synthetic algorithm A of the MaRDMO tests) [project]"
@@ -1686,8 +1686,8 @@
       ]
      },
      {
-      "P2A": "applies",
-      "ARelatant": [
+      "relation": "applies",
+      "items": [
        {
         "id": "mardi:Q6825618",
         "text": "Thomas algorithm (tridiagonal matrix algorithm) for O(n) solution of tridiagonal systems (Performs a forward sweep eliminating subdiagonal entries followed by back substitution, exploiting the tridiagonal pattern for linear-time work and storage. Stable for diagonally dominant or SPD problems; otherwise pivoting may be needed.) [mardi]"
@@ -1695,8 +1695,8 @@
       ]
      },
      {
-      "P2A": "invents",
-      "ARelatant": [
+      "relation": "invents",
+      "items": [
        {
         "id": "user:ca196fc7-b140-5c35-8d24-059fbfae65b9",
         "text": "MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]"
@@ -1704,8 +1704,8 @@
       ]
      },
      {
-      "P2A": "studies",
-      "ARelatant": [
+      "relation": "studies",
+      "items": [
        {
         "id": "user:188ecadf-7bcd-52b7-8290-bd543bc6cf2c",
         "text": "MaRDMO synthetic algorithm A (synthetic algorithm A of the MaRDMO tests) [project]"
@@ -1713,8 +1713,8 @@
       ]
      },
      {
-      "P2A": "surveys",
-      "ARelatant": [
+      "relation": "surveys",
+      "items": [
        {
         "id": "mardi:Q6825618",
         "text": "Thomas algorithm (tridiagonal matrix algorithm) for O(n) solution of tridiagonal systems (Performs a forward sweep eliminating subdiagonal entries followed by back substitution, exploiting the tridiagonal pattern for linear-time work and storage. Stable for diagonally dominant or SPD problems; otherwise pivoting may be needed.) [mardi]"
@@ -1724,8 +1724,8 @@
     ],
     "publication-to-hardware-or-software": [
      {
-      "P2BS": "documents",
-      "HSRelatant": [
+      "relation": "documents",
+      "items": [
        {
         "id": "user:223ac486-c12c-5b8f-825b-62f71a7befd7",
         "text": "MaRDMO synthetic software A (synthetic software A of the MaRDMO tests) [project]"
@@ -1737,8 +1737,8 @@
       ]
      },
      {
-      "P2BS": "uses",
-      "HSRelatant": [
+      "relation": "uses",
+      "items": [
        {
         "id": "user:4d80831e-37f6-5ffb-96df-95b4e5f954eb",
         "text": "MaRDMO synthetic hardware A (synthetic hardware A of the MaRDMO tests) [project]"
@@ -1750,10 +1750,10 @@
       ]
      }
     ],
-    "publication-to-remaining-workflow-entities": [
+    "publication-to-other-item": [
      {
-      "P2IWE": "analyzes",
-      "IWERelatant": [
+      "relation": "analyzes",
+      "items": [
        {
         "id": "user:d305b049-8ede-5c94-a6f8-390df898cd68",
         "text": "MaRDMO synthetic workflow A (synthetic workflow A of the MaRDMO tests) [project]"
@@ -1761,8 +1761,8 @@
       ]
      },
      {
-      "P2IWE": "applies",
-      "IWERelatant": [
+      "relation": "applies",
+      "items": [
        {
         "id": "user:1837c12a-72ca-548f-ae21-ae75b7bd57f9",
         "text": "MaRDMO synthetic process step A (synthetic process step A of the MaRDMO tests) [project]"
@@ -1770,8 +1770,8 @@
       ]
      },
      {
-      "P2IWE": "documents",
-      "IWERelatant": [
+      "relation": "documents",
+      "items": [
        {
         "id": "user:853ba538-34db-54ab-b519-afeb521ff3c7",
         "text": "MaRDMO synthetic data set A (synthetic data set A of the MaRDMO tests) [project]"
@@ -1779,8 +1779,8 @@
       ]
      },
      {
-      "P2IWE": "invents",
-      "IWERelatant": [
+      "relation": "invents",
+      "items": [
        {
         "id": "user:3fabaceb-af49-5ef3-be65-4446b49c77d8",
         "text": "MaRDMO synthetic workflow B (synthetic workflow B of the MaRDMO tests) [project]"
@@ -1788,8 +1788,8 @@
       ]
      },
      {
-      "P2IWE": "studies",
-      "IWERelatant": [
+      "relation": "studies",
+      "items": [
        {
         "id": "mardi:Q6032641",
         "text": "Logical Data Analysis for Egyptian Objects (Do Destruction Patterns Follow Specific Rules?) [mardi]"
@@ -1797,8 +1797,8 @@
       ]
      },
      {
-      "P2IWE": "surveys",
-      "IWERelatant": [
+      "relation": "surveys",
+      "items": [
        {
         "id": "user:4bc2a032-4d6b-5dac-84d4-86c18501ca9f",
         "text": "MaRDMO synthetic process step B (synthetic process step B of the MaRDMO tests) [project]"
@@ -1806,8 +1806,8 @@
       ]
      },
      {
-      "P2IWE": "uses",
-      "IWERelatant": [
+      "relation": "uses",
+      "items": [
        {
         "id": "mardi:Q6033287",
         "text": "mnist_784 (OpenML dataset with id 554) [mardi]"
@@ -1819,55 +1819,55 @@
   },
   {
    "id": "wikidata:Q106245557",
-   "section": "Publication",
+   "section": "publication",
    "answers": {
-    "Name": "seg1d: A Python package for Automated segmentation of one-dimensional (1D) data",
-    "Description": "scientific article published on 21 August 2020",
-    "Reference": [
+    "name": "seg1d: A Python package for Automated segmentation of one-dimensional (1D) data",
+    "description": "scientific article published on 21 August 2020",
+    "references": [
      {
       "option": "doi",
       "text": "10.21105/JOSS.02404"
      }
     ],
-    "Entrytype": "scholarly article",
-    "Date": "2020-08-21T00:00:00Z",
-    "Volume": "5",
-    "Issue": "52",
-    "Page": "2404",
-    "Title": "seg1d: A Python package for Automated segmentation of one-dimensional (1D) data",
+    "entry-type": "scholarly article",
+    "date": "2020-08-21T00:00:00Z",
+    "volume": "5",
+    "issue": "52",
+    "pages": "2404",
+    "title": "seg1d: A Python package for Automated segmentation of one-dimensional (1D) data",
     "journal": [
      {
-      "ID": "wikidata:Q50817797",
-      "Name": "Journal of Open Source Software",
-      "Description": "academic journal published by Open Journals, covering computer software",
+      "id": "wikidata:Q50817797",
+      "name": "Journal of Open Source Software",
+      "description": "academic journal published by Open Journals, covering computer software",
       "issn": "2475-9066"
      }
     ],
-    "author": [
+    "authors": [
      {
-      "ID": "wikidata:Q61088351",
-      "Name": "Mathew Schwartz",
-      "Description": "researcher ORCID ID = 0000-0003-3662-7203",
+      "id": "wikidata:Q61088351",
+      "name": "Mathew Schwartz",
+      "description": "researcher ORCID ID = 0000-0003-3662-7203",
       "orcid": "0000-0003-3662-7203"
      },
      {
-      "ID": "mardi:Q1890089",
-      "Name": "Todd C. Pataky",
-      "Description": "No Description Provided!",
+      "id": "mardi:Q1890089",
+      "name": "Todd C. Pataky",
+      "description": "No Description Provided!",
       "orcid": "0000-0002-8292-7189"
      },
      {
-      "ID": "user:c8a119d6-739c-5709-8bdc-77cb95ee7d6c",
-      "Name": "Cyril Donnelly",
-      "Description": "scientist"
+      "id": "user:c8a119d6-739c-5709-8bdc-77cb95ee7d6c",
+      "name": "Cyril Donnelly",
+      "description": "scientist"
      }
     ]
    },
    "blocks": {
     "publication-to-algorithm": [
      {
-      "P2A": "applies",
-      "ARelatant": [
+      "relation": "applies",
+      "items": [
        {
         "id": "user:ca196fc7-b140-5c35-8d24-059fbfae65b9",
         "text": "MaRDMO synthetic algorithm B (synthetic algorithm B of the MaRDMO tests) [project]"
@@ -1879,56 +1879,56 @@
   },
   {
    "id": "user:6a8708e2-3cd3-56a2-b549-9057bd238d8b",
-   "section": "Publication",
+   "section": "publication",
    "answers": {
-    "Name": "GeoRacoon: A Python package for scalable, parallelized geospatial raster analysis",
-    "Description": "scientific article (doi: 10.21105/joss.10797)",
-    "Reference": [
+    "name": "GeoRacoon: A Python package for scalable, parallelized geospatial raster analysis",
+    "description": "scientific article (doi: 10.21105/joss.10797)",
+    "references": [
      {
       "option": "doi",
       "text": "10.21105/joss.10797"
      }
     ],
-    "Entrytype": "scholarly article",
-    "Date": "2026-10-23T00:00:00Z",
-    "Volume": "11",
-    "Issue": "126",
-    "Page": "10797",
-    "Title": "GeoRacoon: A Python package for scalable, parallelized geospatial raster analysis",
+    "entry-type": "scholarly article",
+    "date": "2026-10-23T00:00:00Z",
+    "volume": "11",
+    "issue": "126",
+    "pages": "10797",
+    "title": "GeoRacoon: A Python package for scalable, parallelized geospatial raster analysis",
     "journal": [
      {
-      "ID": "wikidata:Q50817797",
-      "Name": "Journal of Open Source Software",
-      "Description": "academic journal published by Open Journals, covering computer software",
+      "id": "wikidata:Q50817797",
+      "name": "Journal of Open Source Software",
+      "description": "academic journal published by Open Journals, covering computer software",
       "issn": "2475-9066"
      }
     ],
-    "author": [
+    "authors": [
      {
-      "ID": "user:78353f05-021b-5b82-9485-e6c716752059",
-      "Name": "Simon Landauer",
-      "Description": "scientist (ORCID iD 0009-0002-5031-8378)",
+      "id": "user:78353f05-021b-5b82-9485-e6c716752059",
+      "name": "Simon Landauer",
+      "description": "scientist (ORCID iD 0009-0002-5031-8378)",
       "orcid": "0009-0002-5031-8378"
      },
      {
-      "ID": "mardi:Q6716670",
-      "Name": "Pascal Niklaus",
-      "Description": "No Description Provided!",
+      "id": "mardi:Q6716670",
+      "name": "Pascal Niklaus",
+      "description": "No Description Provided!",
       "orcid": "0000-0002-2360-1357"
      },
      {
-      "ID": "mardi:Q6693844",
-      "Name": "Jonas Ismael Liechti",
-      "Description": "No Description Provided!",
+      "id": "mardi:Q6693844",
+      "name": "Jonas Ismael Liechti",
+      "description": "No Description Provided!",
       "orcid": "0000-0003-3447-3060"
      }
     ]
    },
    "blocks": {
-    "publication-to-remaining-workflow-entities": [
+    "publication-to-other-item": [
      {
-      "P2IWE": "documents",
-      "IWERelatant": [
+      "relation": "documents",
+      "items": [
        {
         "id": "user:e22cb6a9-30a4-5924-bd39-3b14202e3e55",
         "text": "MaRDMO synthetic data set B (synthetic data set B of the MaRDMO tests) [project]"

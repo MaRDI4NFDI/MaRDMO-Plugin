@@ -41,19 +41,19 @@ An item is a page of a section, a tab in the interview.
 ```json
 {
   "id": "user:05752fd0-e021-5707-b679-b60a1726ed32",
-  "section": "Mathematical Formulation",
+  "section": "formula",
   "answers": {
-    "Name": "opiate-using career ODE system",
-    "Description": "system of ordinary differential equations describing the opiate-using career",
-    "Properties": ["is-deterministic", "is-dynamic", "is-ordinary-differential-equation"],
-    "Formula": ["\\frac{dS}{dt} = \\Lambda - \\frac{\\beta_1 U_1 S}{N} - \\mu S"]
+    "name": "opiate-using career ODE system",
+    "description": "system of ordinary differential equations describing the opiate-using career",
+    "properties": ["is-deterministic", "is-dynamic", "is-ordinary-differential-equation"],
+    "defining-formulas": ["\\frac{dS}{dt} = \\Lambda - \\frac{\\beta_1 U_1 S}{N} - \\mu S"]
   },
   "blocks": {
-    "element": [
-      {"Element Symbol": "S", "Element Quantity": {"id": "mardi:Q6673882", "text": "number of susceptible individuals (number)"}}
+    "symbols": [
+      {"symbol": "S", "quantity": {"id": "mardi:Q6673882", "text": "number of susceptible individuals (number)"}}
     ],
-    "formulation-to-formulation": [
-      {"IntraClassRelation": "contains", "IntraClassElement": [{"id": "user:9161c805-…", "text": "susceptibles in …"}]}
+    "formula-to-formula": [
+      {"relation": "contains", "items": [{"id": "user:9161c805-…", "text": "susceptibles in …"}]}
     ]
   }
 }
@@ -62,9 +62,9 @@ An item is a page of a section, a tab in the interview.
 | Key | Meaning |
 |---|---|
 | `id` | `mardi:Q…`, `wikidata:Q…` or `user:<uuid>` (see [Item IDs](ids.md)). Any other string is a name of the item within the document; it gets a new `user:` ID when the document is written. |
-| `section` | The section's title in `questions.json` (`Research Problem` in the model catalogs, `Problem` in the algorithm catalog). |
-| `answers` | The answers of the page, by question title in `questions.json`. |
-| `blocks` | The answers of the questionsets that are repeated on a page, by the questionset's name in the catalog: the relations, the elements of a formula. |
+| `section` | The section's name (`research-problem` in the model catalogs, `algorithmic-task` in the algorithm catalog). |
+| `answers` | The answers of the page, by the question's name. |
+| `blocks` | The answers of the questionsets that are repeated on a page, by the block's name: the relations, the symbols of a formula. |
 
 An answer is:
 
@@ -75,13 +75,36 @@ An answer is:
 | options with text | `{"option": "doi", "text": "10.1016/J.MBS.2006.10.008"}` |
 | an item | `{"id": "mardi:Q…", "text": "Label (Description)"}`, or only the ID |
 | several answers | a list of these |
-| the authors, journal, language of a publication | a list of objects, by the fields of `questions.json` (`key3`) |
+| the authors, journal, language of a publication | a list of objects (`id`, `name`, `description`, an author's `orcid`, `zbmath` and `wikidata`, a journal's `issn`) |
 
 The publication's questions are shared by all catalogs, but each catalog
-has only the relations of its own items: the model catalogs `P2ME` and
-`ModelEntityRelatant`, the algorithm catalog `P2A`, `ARelatant`, `P2BS` and
-`BSRelatant`, the workflow catalog `P2A`, `ARelatant`, `P2BS`,
-`HSRelatant`, `P2IWE` and `IWERelatant`.
+has only the relations of its own items: the model catalogs
+`publication-to-item`; the algorithm catalog `publication-to-algorithm` and
+`publication-to-benchmark-or-software`; the workflow catalog
+`publication-to-algorithm`, `publication-to-hardware-or-software` and
+`publication-to-other-item`.
+
+### Names
+
+Every section, question, block and group of answers has a name in
+`questions.json`, which the documents and the schemas use (`"name"`, and for
+blocks and groups `"block"` and `"group"`). MaRDMO's code keeps its own
+titles. The names follow these rules:
+
+- Lower case, words joined by hyphens: `detailed-descriptions`.
+- Sections are named as in the interview: `formula`, `computational-task`.
+- A list has a plural (`aliases`), a single answer a singular (`description`).
+- A relation has the same columns in every block: `relation`, `items` and, where
+  it can have them, `assumptions`. The block says what it relates:
+  `model-to-formula`.
+- An answer that links items without a kind of relation is named after the
+  items: `research-problems`, `process-steps`.
+
+The schemas list all names of a catalog. `tests/static/test_exchange_names.py`
+holds the questions to these rules. A module of one's own may leave the names
+out: its titles are then used, in lower case and with hyphens.
+
+### References
 
 The text of a reference to an item of the document may be left out. It
 is then taken from the item's name and description. A reference to an
@@ -101,9 +124,9 @@ they are; a document without it is the same document without the claims.
   "producer": {"name": "mardmo-llm", "version": "0.3.0", "model": "zib/konrad-1x", "guide": "0.5.0"},
   "date": "2026-12-23T18:30:00Z",
   "claims": [
-    {"item": "m1", "key": "Name", "basis": "stated",
+    {"item": "m1", "key": "name", "basis": "stated",
      "evidence": {"page": 1, "locator": "Abstract", "quote": "…"}, "verified": true},
-    {"item": "m1", "key": "model-to-formulation", "row": 2, "basis": "inferred", "reason": "…"},
+    {"item": "m1", "key": "model-to-formula", "row": 2, "basis": "inferred", "reason": "…"},
     {"item": "q4", "key": "id", "basis": "external"}
   ]
 }
@@ -120,7 +143,7 @@ A claim:
 | Key | Meaning |
 |---|---|
 | `item` | The ID of the item in the document. |
-| `key` | The key of an answer (`Name`); the key of a block or of a group of answers (`model-to-formulation`, `author`) with `row`; or `id` for the ID chosen for the item ("this quantity is mardi:Q…" is the producer's decision). |
+| `key` | The name of an answer (`name`, `defining-formulas`); the name of a block or of a group of answers (`model-to-formula`, `authors`) with `row`; or `id` for the ID chosen for the item ("this quantity is mardi:Q…" is the producer's decision). |
 | `row` | The row of the block or group, counted from 1. The whole row is one claim. |
 | `basis` | `stated` in the source, with `evidence`; `inferred` from it, with a `reason`; `external`, taken from the MaRDI Portal or Wikidata. |
 | `evidence` | `page` (a number from 1), `locator` (where on the page, as the source names it: "Eq. (2)", "Table 1"), `quote` (at most 300 characters). |
@@ -384,8 +407,9 @@ exporting the copy creates nothing (`tests/e2e/test_round_trip.py`).
 ## Versions
 
 The format has a major version, the number in `format`
-(`mardmo-documentation/1`). Its keys are the titles of the catalog's
-questions, so the catalog decides what changes:
+(`mardmo-documentation/1`). Its keys are the names in `questions.json`
+([Names](#names)). They stay when a question's text or its title in the
+code changes, so only these changes concern the format:
 
 - A new optional answer, block or section, or a new option, keeps the major
   version: a document that was valid stays valid.
@@ -408,7 +432,7 @@ catalog no longer has is a problem of the check, as any unknown key.
 
 | Version | MaRDMO | Change |
 |---|---|---|
-| `mardmo-documentation/1` | 0.9.0 | The format, its JSON Schemas per catalog and the contract (#319, #358). A catalog has only the publication relations of its own items. Documents say their questionnaire series (`questionnaire`, optional) and where their answers come from (`provenance`, optional, #359). |
+| `mardmo-documentation/1` | 0.9.0 | The format, its JSON Schemas per catalog and the contract (#319, #358). A catalog has only the publication relations of its own items. Documents say their questionnaire series (`questionnaire`, optional) and where their answers come from (`provenance`, optional, #359). Sections, answers and blocks have names of their own, not the titles of MaRDMO's code. |
 
 ## Contract
 

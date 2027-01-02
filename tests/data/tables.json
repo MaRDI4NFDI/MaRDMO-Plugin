@@ -420,21 +420,21 @@
  },
  "exchange": {
   "classes": {
-   "Algorithm": "Algorithm",
-   "Benchmark": "Benchmark",
-   "Data Set": "Dataset",
-   "Hardware": "Hardware",
-   "Mathematical Formulation": "Formula",
-   "Mathematical Model": "Mathematical Model",
-   "Problem": "Algorithmic Task",
-   "Process Step": "Process Step",
-   "Publication": "Publication",
-   "Quantity": "Quantity",
-   "Research Field": "Academic Discipline",
-   "Research Problem": "Research Problem",
-   "Software": "Software",
-   "Task": "Computational Task",
-   "Workflow": "Workflow"
+   "academic-discipline": "Academic Discipline",
+   "algorithm": "Algorithm",
+   "algorithmic-task": "Algorithmic Task",
+   "benchmark": "Benchmark",
+   "computational-task": "Computational Task",
+   "data-set": "Dataset",
+   "formula": "Formula",
+   "hardware": "Hardware",
+   "mathematical-model": "Mathematical Model",
+   "process-step": "Process Step",
+   "publication": "Publication",
+   "quantity": "Quantity",
+   "research-problem": "Research Problem",
+   "software": "Software",
+   "workflow": "Workflow"
   },
   "headings": {
    "field": "Academic Disciplines",
@@ -446,46 +446,47 @@
    "task": "Computational Tasks"
   },
   "labels": {
-   "Alias": "Alias",
-   "BRelatant": "Benchmarks",
-   "Date": "Date",
-   "Dependency": "Dependencies",
-   "Description": "Description",
-   "Entrytype": "Entry type",
-   "File Format": "File format",
-   "Formula": "Defining formula",
-   "Input": "Input data sets",
-   "Issue": "Issue",
-   "Long Description": "Detailed description",
-   "Name": "Name",
-   "Nodes": "Compute nodes",
-   "Objective": "Research objective",
-   "Output": "Output data sets",
-   "PRelatant": "Algorithmic tasks",
-   "PSRelatant": "Process steps",
-   "Page": "Pages",
-   "Programming Language": "Programming languages",
-   "Properties": "Properties",
-   "QorQK": "Quantity or quantity kind",
-   "RFRelatant": "Academic disciplines",
-   "RPRelatant": "Research problems",
-   "Reference": "Reference",
-   "SRelatant": "Software",
-   "TRelatant": "Computational tasks",
-   "Title": "Title",
-   "Volume": "Volume",
-   "author": "Authors",
-   "element": "Symbol",
-   "formulation-to-formulation": "Related formulas",
+   "academic-disciplines": "Academic disciplines",
+   "algorithmic-tasks": "Algorithmic tasks",
+   "aliases": "Alias",
+   "authors": "Authors",
+   "benchmarks": "Benchmarks",
+   "computational-tasks": "Computational tasks",
+   "date": "Date",
+   "defining-formulas": "Defining formula",
+   "dependencies": "Dependencies",
+   "description": "Description",
+   "detailed-descriptions": "Detailed description",
+   "entry-type": "Entry type",
+   "file-format": "File format",
+   "formula-to-formula": "Related formulas",
+   "inputs": "Input data sets",
+   "issue": "Issue",
    "journal": "Journal",
-   "language": "Language",
-   "model-to-formulation": "Formulas",
+   "kind": "Quantity or quantity kind",
+   "languages": "Language",
+   "model-to-formula": "Formulas",
    "model-to-model": "Related models",
-   "publication-to-entity": "Related items",
+   "name": "Name",
+   "nodes": "Compute nodes",
+   "objective": "Research objective",
+   "outputs": "Output data sets",
+   "pages": "Pages",
+   "process-steps": "Process steps",
+   "programming-languages": "Programming languages",
+   "properties": "Properties",
+   "publication-to-item": "Related items",
    "quantity-to-quantity": "Related quantities",
    "quantity-to-quantity-kind": "Quantity kinds",
-   "task-to-formulation": "Formulas",
-   "task-to-quantity": "Quantities"
+   "reference": "Reference",
+   "references": "Reference",
+   "research-problems": "Research problems",
+   "software": "Software",
+   "symbols": "Symbol",
+   "task-to-formula": "Formulas",
+   "task-to-quantity": "Quantities",
+   "title": "Title",
+   "volume": "Volume"
   },
   "order": [
    "model",
@@ -793,47 +794,47 @@
    ]
   },
   "single relations": {
-   "Algorithm | PRelatant": [
+   "algorithm | algorithmic-tasks": [
     "solved by",
     true
    ],
-   "Algorithm | SRelatant": [
+   "algorithm | software": [
     "implemented by",
     false
    ],
-   "Mathematical Model | RPRelatant": [
-    "modelled by",
-    true
-   ],
-   "Mathematical Model | TRelatant": [
-    "used by",
-    false
-   ],
-   "Problem | BRelatant": [
+   "algorithmic-task | benchmarks": [
     "manifestation of",
     true
    ],
-   "Process Step | IDSRelatant": [
-    "input data set",
+   "mathematical-model | computational-tasks": [
+    "used by",
     false
    ],
-   "Process Step | ODSRelatant": [
-    "output data set",
-    false
+   "mathematical-model | research-problems": [
+    "modelled by",
+    true
    ],
-   "Process Step | RFRelatant": [
+   "process-step | academic-disciplines": [
     "field of work",
     false
    ],
-   "Research Problem | RFRelatant": [
+   "process-step | inputs": [
+    "input data set",
+    false
+   ],
+   "process-step | outputs": [
+    "output data set",
+    false
+   ],
+   "research-problem | academic-disciplines": [
     "contains",
     true
    ],
-   "Software | BRelatant": [
+   "software | benchmarks": [
     "tested by",
     true
    ],
-   "Workflow | PSRelatant": [
+   "workflow | process-steps": [
     "contains",
     false
    ]

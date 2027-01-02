@@ -38,7 +38,7 @@ catalog (e.g. a documentation of ``tests/data/projects``):
    document that is the defining formula of a quantity of the other
    (``\\equiv``, ``:=`` and ``=`` alike) counts for nothing, on either side.
 4. **Facts** are what an item says beyond its texts: an option
-   (``Properties: is-deterministic``), a reference to an item, a field of
+   (``properties: is-deterministic``), a reference to an item, a field of
    a group, and every row of a relation block with its type and
    assumptions.  References of the extraction are read as the truth's
    items they were matched to.  Only the facts of matched items count, and
@@ -89,21 +89,22 @@ LINK_VOTES = 2
 LINK_SHARE = 0.5
 '''The share of its links to matched items that an item matched by its links needs.'''
 
-FORMULA, NAME, PROPERTIES = 'Formula', 'Name', 'Properties'
-ELEMENT_SYMBOL, ELEMENT_QUANTITY = 'Element Symbol', 'Element Quantity'
-FORMULATION, QUANTITY = 'Mathematical Formulation', 'Quantity'
+FORMULA, NAME, PROPERTIES = 'defining-formulas', 'name', 'properties'
+ELEMENT_SYMBOL, ELEMENT_QUANTITY = 'symbol', 'quantity'
+FORMULATION, QUANTITY = 'formula', 'quantity'
 
-ROOTS = ('Publication', 'Mathematical Model')
+ROOTS = ('publication', 'mathematical-model')
 '''The sections whose items are always required; the others are required if these reach them.'''
 
-LINKED = ('Mathematical Model', 'Task', 'Research Problem')
+LINKED = ('mathematical-model', 'computational-task', 'research-problem')
 '''The sections whose items can be matched by their links.'''
 
-NEIGHBOURS = ('Publication', 'Mathematical Model', 'Task', 'Research Problem', 'Research Field', FORMULATION)
+NEIGHBOURS = ('publication', 'mathematical-model', 'computational-task', 'research-problem', 'academic-discipline',
+              FORMULATION)
 '''The sections whose items count as links for the match by links (quantities do not: too many alike).'''
 
-INTRA = {'model-to-model', 'formulation-to-formulation', 'quantity-to-quantity', 'quantity-to-quantity-kind',
-         'quantity-kind-to-quantity', 'problem-to-problem', 'field-to-field', 'task-to-task'}
+INTRA = {'model-to-model', 'formula-to-formula', 'quantity-to-quantity', 'quantity-to-quantity-kind',
+         'quantity-kind-to-quantity', 'problem-to-problem', 'discipline-to-discipline', 'task-to-task'}
 '''The blocks of relations between items of one kind: optional.'''
 
 OPPOSITES = {pair for first, second in data_properties_check

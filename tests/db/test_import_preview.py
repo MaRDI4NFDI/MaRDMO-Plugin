@@ -176,11 +176,11 @@ def test_the_graph_s_statements_are_properties_of_the_portal():
 # A tool's notes on its statements (documents.offer)
 
 NOTES = [
-    {'item': 'user:9161c805-5eaa-5c56-8b77-e98679172bde', 'field': 'Formula', 'basis': 'stated', 'page': 3,
+    {'item': 'user:9161c805-5eaa-5c56-8b77-e98679172bde', 'field': 'defining-formulas', 'basis': 'stated', 'page': 3,
      'locator': 'Eq. (1)', 'quote': 'dS/dt = Λ − β1 U1 S/N − μS', 'verified': True},
-    {'item': 'user:9161c805-5eaa-5c56-8b77-e98679172bde', 'field': 'Description', 'basis': 'stated', 'page': 4,
+    {'item': 'user:9161c805-5eaa-5c56-8b77-e98679172bde', 'field': 'description', 'basis': 'stated', 'page': 4,
      'locator': '', 'quote': 'susceptibles leave at rate mu', 'verified': False},
-    {'item': 'user:d5953f06-0c6f-53d7-b8ff-9c6f4f665212', 'field': 'Properties', 'basis': 'inferred',
+    {'item': 'user:d5953f06-0c6f-53d7-b8ff-9c6f4f665212', 'field': 'properties', 'basis': 'inferred',
      'reason': 'The equations are ordinary differential equations in time.'},
 ]
 
@@ -239,7 +239,7 @@ def test_notes_are_shown_at_their_items(model_catalog):
                        'formulation')
     susceptibles = next(entry for entry in formulas if entry.item.label.startswith('susceptibles'))
     assert [note.kind for note in susceptibles.notes] == ['found', 'not-found']
-    assert [note.field for note in susceptibles.flagged] == ['Description']
+    assert [note.field for note in susceptibles.flagged] == ['description']
 
 
 @pytest.mark.urls(__name__)
@@ -299,10 +299,10 @@ def test_answers_have_short_names(model_catalog):
 MODEL = 'user:d5953f06-0c6f-53d7-b8ff-9c6f4f665212'
 SYSTEM = 'user:05752fd0-e021-5707-b679-b60a1726ed32'
 ROW_NOTES = [
-    {'item': SYSTEM, 'field': 'element #1', 'basis': 'inferred', 'reason': 'S is the susceptibles.'},
-    {'item': MODEL, 'field': 'model-to-formulation #1', 'basis': 'inferred', 'reason': 'Eq. (1) governs.'},
-    {'item': MODEL, 'field': 'RPRelatant', 'basis': 'inferred', 'reason': 'The paper is on addiction.'},
-    {'item': MODEL, 'field': 'model-to-formulation #9', 'basis': 'inferred', 'reason': 'No such row.'},
+    {'item': SYSTEM, 'field': 'symbols #1', 'basis': 'inferred', 'reason': 'S is the susceptibles.'},
+    {'item': MODEL, 'field': 'model-to-formula #1', 'basis': 'inferred', 'reason': 'Eq. (1) governs.'},
+    {'item': MODEL, 'field': 'research-problems', 'basis': 'inferred', 'reason': 'The paper is on addiction.'},
+    {'item': MODEL, 'field': 'model-to-formula #9', 'basis': 'inferred', 'reason': 'No such row.'},
     {'item': MODEL, 'field': 'Unknown Key', 'basis': 'inferred', 'reason': 'Not of the catalog.'},
 ]
 

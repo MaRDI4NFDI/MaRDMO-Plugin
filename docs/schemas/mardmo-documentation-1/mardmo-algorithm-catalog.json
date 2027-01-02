@@ -30,20 +30,20 @@
         ]
        },
        "section": {
-        "const": "Algorithm"
+        "const": "algorithm"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "description": "Name of the algorithm",
           "type": "string"
          },
-         "Description": {
+         "description": {
           "description": "Short description of the algorithm",
           "type": "string"
          },
-         "PRelatant": {
+         "algorithmic-tasks": {
           "description": "Algorithmic tasks solved by the algorithm",
           "type": "array",
           "items": {
@@ -70,7 +70,7 @@
            ]
           }
          },
-         "SRelatant": {
+         "software": {
           "description": "Software implementing the algorithm",
           "type": "array",
           "items": {
@@ -108,7 +108,7 @@
           "items": {
            "type": "object",
            "properties": {
-            "IntraClassRelation": {
+            "relation": {
              "description": "The algorithm...",
              "enum": [
               "has-component",
@@ -118,7 +118,7 @@
               "related-to"
              ]
             },
-            "IntraClassElement": {
+            "items": {
              "description": "...another algorithm.",
              "type": "array",
              "items": {
@@ -170,20 +170,20 @@
         ]
        },
        "section": {
-        "const": "Problem"
+        "const": "algorithmic-task"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "description": "Name of the algorithmic task",
           "type": "string"
          },
-         "Description": {
+         "description": {
           "description": "Short description of the algorithmic task",
           "type": "string"
          },
-         "BRelatant": {
+         "benchmarks": {
           "description": "Benchmarks that instantiate the algorithmic task",
           "type": "array",
           "items": {
@@ -216,19 +216,19 @@
        "blocks": {
         "type": "object",
         "properties": {
-         "problem-to-problem": {
+         "task-to-task": {
           "type": "array",
           "items": {
            "type": "object",
            "properties": {
-            "IntraClassRelation": {
+            "relation": {
              "description": "The algorithmic task...",
              "enum": [
               "specializes",
               "specialized-by"
              ]
             },
-            "IntraClassElement": {
+            "items": {
              "description": "...another algorithmic task.",
              "type": "array",
              "items": {
@@ -280,20 +280,20 @@
         ]
        },
        "section": {
-        "const": "Software"
+        "const": "software"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "description": "Name of the software",
           "type": "string"
          },
-         "Description": {
+         "description": {
           "description": "Short description of the software",
           "type": "string"
          },
-         "Reference": {
+         "references": {
           "description": "References of the software",
           "type": "array",
           "items": {
@@ -317,7 +317,7 @@
            "additionalProperties": false
           }
          },
-         "BRelatant": {
+         "benchmarks": {
           "description": "Benchmarks tested by the software",
           "type": "array",
           "items": {
@@ -344,7 +344,7 @@
            ]
           }
          },
-         "Programming Language": {
+         "programming-languages": {
           "description": "Programming languages of the software",
           "type": "array",
           "items": {
@@ -371,7 +371,7 @@
            ]
           }
          },
-         "Dependency": {
+         "dependencies": {
           "description": "Software the software depends on",
           "type": "array",
           "items": {
@@ -419,20 +419,20 @@
         ]
        },
        "section": {
-        "const": "Benchmark"
+        "const": "benchmark"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "description": "Name of the benchmark",
           "type": "string"
          },
-         "Description": {
+         "description": {
           "description": "Short description of the benchmark",
           "type": "string"
          },
-         "Reference": {
+         "references": {
           "description": "References of the benchmark",
           "type": "array",
           "items": {
@@ -477,18 +477,18 @@
         ]
        },
        "section": {
-        "const": "Publication"
+        "const": "publication"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "type": "string"
          },
-         "Description": {
+         "description": {
           "type": "string"
          },
-         "Reference": {
+         "references": {
           "type": "array",
           "items": {
            "type": "object",
@@ -598,36 +598,36 @@
            "additionalProperties": false
           }
          },
-         "Entrytype": {
+         "entry-type": {
           "type": "string"
          },
-         "Date": {
+         "date": {
           "type": "string"
          },
-         "Volume": {
+         "volume": {
           "type": "string"
          },
-         "Issue": {
+         "issue": {
           "type": "string"
          },
-         "Page": {
+         "pages": {
           "type": "string"
          },
-         "Title": {
+         "title": {
           "type": "string"
          },
-         "language": {
+         "languages": {
           "type": "array",
           "items": {
            "type": "object",
            "properties": {
-            "ID": {
+            "id": {
              "type": "string"
             },
-            "Name": {
+            "name": {
              "type": "string"
             },
-            "Description": {
+            "description": {
              "type": "string"
             }
            },
@@ -639,13 +639,13 @@
           "items": {
            "type": "object",
            "properties": {
-            "ID": {
+            "id": {
              "type": "string"
             },
-            "Name": {
+            "name": {
              "type": "string"
             },
-            "Description": {
+            "description": {
              "type": "string"
             },
             "issn": {
@@ -655,18 +655,18 @@
            "additionalProperties": false
           }
          },
-         "author": {
+         "authors": {
           "type": "array",
           "items": {
            "type": "object",
            "properties": {
-            "ID": {
+            "id": {
              "type": "string"
             },
-            "Name": {
+            "name": {
              "type": "string"
             },
-            "Description": {
+            "description": {
              "type": "string"
             },
             "orcid": {
@@ -693,7 +693,7 @@
           "items": {
            "type": "object",
            "properties": {
-            "P2A": {
+            "relation": {
              "description": "The publication...",
              "enum": [
               "analyzes",
@@ -703,7 +703,7 @@
               "surveys"
              ]
             },
-            "ARelatant": {
+            "items": {
              "description": "...an algorithm.",
              "type": "array",
              "items": {
@@ -739,14 +739,14 @@
           "items": {
            "type": "object",
            "properties": {
-            "P2BS": {
+            "relation": {
              "description": "The publication...",
              "enum": [
               "documents",
               "uses"
              ]
             },
-            "BSRelatant": {
+            "items": {
              "description": "...a benchmark or software.",
              "type": "array",
              "items": {

@@ -9,7 +9,13 @@ into a :class:`Section` per section of the catalog with a :class:`Field` per
 question, from which :mod:`MaRDMO.exchange.document` reads and writes
 documents and :mod:`MaRDMO.exchange.schema` makes the JSON Schema.  New
 questions need no code: their ``questions.json`` entry is enough.
+
+A document calls everything by the ``name`` of ``questions.json``
+(``"name": "defining-formulas"``), not by the title, which is MaRDMO's own
+key: a title can change, a name is part of the format.  The rules for names
+are in ``docs/concepts/exchange-format.md``.
 '''
+import re
 from dataclasses import dataclass, field
 
 from django.utils import translation
@@ -29,13 +35,15 @@ class Field:
     '''A question of a section, as the exchange format has it.
 
     Attributes:
-        title:      Its title in ``questions.json`` (``"Name"``, ``"MFRelatant"``), the key in the document.
+        name:       Its name in the document (``"name"``, ``"items"``): ``name`` of ``questions.json``.
+        title:      Its title in ``questions.json`` (``"Name"``, ``"MFRelatant"``), the key in MaRDMO.
         uri:        Its attribute's URI.
-        key2:       ``key2`` of ``questions.json``: the name of a group of fields with ``key3``.
-        key3:       ``key3`` of ``questions.json``: its key within that group.
         set_prefix, set_index, collection_index, external_id, option_text: Its flags.
         depth:      The questionsets between page and question (0: in the page itself).
-        block:      The collection questionset it is repeated in (``"formulation-to-formulation"``), or ``None``.
+        block:      The block it is repeated in (``"formula-to-formula"``), or ``None``: ``block`` of
+                    ``questions.json``, else the name of the collection questionset in the catalog.
+        group:      The group it belongs to (``"authors"``, ``"journal"``), or ``None``: ``group`` of
+                    ``questions.json``, else ``key2`` of a question with ``key3``.
         text:       The text of its question in English (``''`` for answers stored without a question).
         checkbox:   Its question is a checkbox: RDMO stores each option at its position (collection index).
         options:    ``{slug: option URI}`` of its options (none for search dropdowns).  The slug is the
@@ -43,10 +51,9 @@ class Field:
                     question (a publication's references) take every option of MaRDMO, by the
                     path of its URI (``"doi"``, ``"mathmoddb/is-deterministic"``).
     '''
+    name: str
     title: str
     uri: str
-    key2: str
-    key3: str | None
     set_prefix: bool
     set_index: bool
     collection_index: bool
@@ -54,6 +61,7 @@ class Field:
     option_text: bool
     depth: int
     block: str | None
+    group: str | None = None
     options: dict = field(default_factory=dict, compare=False)
     checkbox: bool = False
     text: str = field(default='', compare=False)
@@ -68,11 +76,6 @@ class Field:
     def is_id(self):
         '''The ID of the page: the item itself.'''
         return self.external_id and self.set_index and not (self.set_prefix or self.collection_index)
-
-    @property
-    def group(self):
-        '''The name of the group it belongs to (authors, journal), or ``None``.'''
-        return self.key2 if self.key3 and not self.block else None
 
     def index_of(self, position, slug):
         '''The collection index of the *position*-th answer, the option *slug*, of the list.'''
@@ -105,11 +108,13 @@ class Section:
     '''A section of a catalog: its items are the pages (tabs) of the section.
 
     Attributes:
-        title:  Its title in ``questions.json`` (``"Mathematical Formulation"``).
+        name:   Its name in the document (``"formula"``): ``name`` of ``questions.json``.
+        title:  Its title in ``questions.json`` (``"Mathematical Formulation"``), the key in MaRDMO.
         key:    Its ``key1`` (``"formulation"``).
         uri:    The attribute of its pages.
         fields: Its questions, :class:`Field`, in the order of ``questions.json``.
     '''
+    name: str
     title: str
     key: str
     uri: str
@@ -205,8 +210,17 @@ def _foreign_relations(name):
     return set().union(*titles.values()) - titles.get(name, set())
 
 
+def _name(config, title):
+    '''The name in the document of the section or question *config*: its ``name``, else made from its *title*.
+
+    The questions of MaRDMO all have a name (``tests/static/test_exchange_names.py``);
+    a module of one's own can do without.
+    '''
+    return config.get('name') or re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
+
+
 def layout(catalog):
-    '''The :class:`Section` of every section of *catalog* (an RDMO catalog of MaRDMO), by title.
+    '''The :class:`Section` of every section of *catalog* (an RDMO catalog of MaRDMO), by name.
 
     The questions are the ones MaRDMO reads the catalog with: its question
     set and the publication's; the model basics only the questions it has.
@@ -222,16 +236,16 @@ def layout(catalog):
         raise ValueError(f'{catalog}: not a catalog MaRDMO documents with')
     publication = get_questions('publication')
     foreign = _foreign_relations(entry.name)
-    publication = {title: {name: question for name, question in config.items() if name not in foreign}
-                   for title, config in publication.items()}
+    publication = {section: {title: question for title, question in config.items() if title not in foreign}
+                   for section, config in publication.items()}
     questions = get_questions(entry.questions) | publication
     if entry.subset:
         questions = catalog_questions(questions, catalog)
     chains, options, asked = _chains(catalog), _options(catalog), _questions(catalog)
     sections, everything = {}, None
-    for title, config in questions.items():
+    for section, config in questions.items():
         fields = []
-        for name, question in config.items():
+        for title, question in config.items():
             if not isinstance(question, dict) or not (question.get('key1') or question.get('key2')):
                 continue
             uri = f'{BASE_URI}{question["uri"]}'
@@ -244,11 +258,16 @@ def layout(catalog):
             if any(qs is not None and qs.is_collection for qs in chain[:-1]):
                 raise ValueError(f'{uri}: repeated in a collection that is not its last questionset')
             last = chain[-1] if chain else None
-            block = last.uri_path.rsplit('/', 1)[1] if last is not None and last.is_collection else None
-            fields.append(Field(name, uri, question.get('key2'), question.get('key3'),
-                                *flags(question), depth=len(chain), block=block, options=own,
+            block = group = None
+            if last is not None and last.is_collection:
+                block = question.get('block') or last.uri_path.rsplit('/', 1)[1]
+            elif question.get('key3'):
+                group = question.get('group') or question.get('key2')
+            fields.append(Field(_name(question, title), title, uri,
+                                *flags(question), depth=len(chain), block=block, group=group, options=own,
                                 checkbox=getattr(asked.get(uri), 'widget_type', '') == 'checkbox',
                                 text=_text(asked.get(uri))))
-        sections[title] = Section(title, next(f for f in config.values() if isinstance(f, dict))['key1'],
-                                  f'{BASE_URI}{config["uri"]}', tuple(fields))
+        name = _name(config, section)
+        sections[name] = Section(name, section, next(f for f in config.values() if isinstance(f, dict))['key1'],
+                                 f'{BASE_URI}{config["uri"]}', tuple(fields))
     return sections
