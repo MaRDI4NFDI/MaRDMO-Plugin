@@ -143,8 +143,11 @@ class PageRecords:
         '''Whether the record *entry* goes, now that the ID answer *value* of its page changed or was *deleted*.'''
         return True
 
-    def follow(self, entry, value):
-        '''Take MaRDMO's own write of *value* into the record *entry* of its page; by default nothing.'''
+    def follow(self, entry, value, created=False):
+        '''Take MaRDMO's own write of *value* (a new answer if *created*) into the record *entry* of its page.
+
+        By default nothing.
+        '''
 
     def copied(self, text, original, page, item):
         '''The record *text* of a page with the ID *original*, made over to its copy on *page* with the ID *item*.
@@ -169,21 +172,21 @@ def _forget(store, value, section, deleted):
         entry.delete()
 
 
-def follow_internal_write(value):
-    '''Let the stores take MaRDMO's own write of *value* into the record of its page.'''
+def follow_internal_write(value, created=False):
+    '''Let the stores take MaRDMO's own write of *value* (a new answer if *created*) into the record of its page.'''
     if value.snapshot_id:
         return
     section = section_of(value.attribute.uri)
     if not section:
         return
     for store in _STORES:
-        store.safely(_follow, store, value, section)
+        store.safely(_follow, store, value, section, created)
 
 
-def _follow(store, value, section):
+def _follow(store, value, section, created):
     entry = store.entry(value.project_id, section, page_of(value))
     if entry is not None:
-        store.follow(entry, value)
+        store.follow(entry, value, created)
 
 
 def _tab_id(project_id, section, page):

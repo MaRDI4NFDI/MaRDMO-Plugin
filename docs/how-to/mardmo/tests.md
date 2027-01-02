@@ -272,6 +272,7 @@ that; pages of portal items keep their gaps, which are hints (#167).
 | `tests/db/test_export.py` | the export as stored (golden files), as for every project in `tests/data/projects` |
 | `tests/db/test_synthetic_preview.py` | the preview as the user opens it: every page shown, the citations of the new publications looked up (recorded `preview_synthetic_*`), nothing that prevents the export |
 | `tests/db/test_hints_of_curated_items.py` | the preview shows the hints of curated items and of tabs without baseline, and only counts locked items (#442) |
+| `tests/db/test_locked_tabs.py` | a locked tab takes nothing new, publications included; additions of an import or an earlier version are kept, listed and can be removed, and the export waits (#468) |
 | `tests/db/test_marks.py` | the red marks and the blue hints, for every question |
 
 ### Build them again
@@ -527,7 +528,7 @@ browser shows, i.e. what CSS and JavaScript do.
 | `test_protection.py` | the answers loaded from the MaRDI Portal read-only in the questionnaire (#241): RDMO's `disabled` look, a refused change shown at the question |
 | `test_progress.py` | the progress page following an upload (`progress.js`, also in German, errors as text), an upload that stopped partway (its reason, then the result page with what was created), one without result page, a failing status request; the result page and its graph (cytoscape: nodes, filters, fullscreen), someone else's job |
 | `test_review.py` | the review of imported answers in the questionnaire (`review.js`, #361): the bar below the tab bar, one badge per claim ("stated", "inferred", grey once confirmed) with quote and page, the mark of an inferred relation along its block row, the dot at the tab; confirming and undoing; a changed answer drops out after its save; in German; nothing for a documentation without imported answers |
-| `test_curation_bar.py` | the portal line of a portal item's tab (`curation.js`, #241): grey with the QID's link and "Curate", locked answers without "Remove block"; curating (blue), the count of changes, "Stop curating" asking "Restore" or "Keep", the restored answers; the notice in RDMO's "Delete tab" dialog; below the review's line on a tab with imported answers, without the two scripts redrawing each other |
+| `test_curation_bar.py` | the portal line of a portal item's tab (`curation.js`, #241): grey with the QID's link and "Curate", locked answers without "Remove block"; curating (blue), the count of changes, "Stop curating" asking "Restore" or "Keep", the restored answers; the notice in RDMO's "Delete tab" dialog; below the review's line on a tab with imported answers, without the two scripts redrawing each other; nothing can be added to a locked tab, additions can be removed (#468) |
 | `test_tabs.py` | new and copied tabs made at once with MaRDMO's name, without RDMO's form (`tabs.js`), also when RDMO empties the form or ignores a submit; the interview shown again when RDMO opens no form, the form shown when RDMO keeps it open |
 
 The pages come from a live server on the test database; the portal and the

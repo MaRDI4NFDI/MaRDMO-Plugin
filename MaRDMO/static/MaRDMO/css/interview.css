@@ -80,5 +80,15 @@ html.mardmo-tabs-busy .modal, html.mardmo-tabs-busy .modal-backdrop { opacity: 0
 /* The portal line of a tab of a MaRDI Portal item (js/curation.js, #241). Review and portal line
    stand together below the tab bar */
 .mardmo-review-bar + .mardmo-curation-bar { margin-top: -0.5rem; }
+/* On a locked tab nothing can be added (#468): the server would refuse it. Questions without an answer
+   look like RDMO's disabled ones (js/curation.js makes them inert) */
+[data-mardmo-locked-tab] .question-add-value-button,
+[data-mardmo-locked-tab] .add-set-button,
+[data-mardmo-locked-tab] .copy-set-button { display: none !important; }
+.project-questionnaire-widgets[data-mardmo-empty] .buttons { display: none !important; }
+.project-questionnaire-widgets[data-mardmo-empty] .form-control { background-color: var(--bs-secondary-bg); }
+.project-questionnaire-widgets[data-mardmo-empty] .react-select__control { background-color: #f2f2f2;
+  border-color: #e6e6e6; }
+.project-questionnaire-widgets[data-mardmo-empty] .form-check { opacity: 0.5; }
 /* A row whose answers are locked: RDMO's "Remove block" would only be refused */
 .project-questionnaire-block[data-mardmo-locked] > .d-flex > .btn-remove-set { display: none !important; }

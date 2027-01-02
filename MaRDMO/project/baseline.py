@@ -14,9 +14,10 @@ changed is changed on the portal; the export's checks already read them
 - Selecting an item again replaces its page's baseline.
 - MaRDMO's own later writes to such a page keep the baseline current, so
   they do not look like the user's changes
-  (:func:`~MaRDMO.project.records.follow_internal_write`); only in the places
-  the baseline has: what MaRDMO writes into a row the user added stays the
-  user's.
+  (:func:`~MaRDMO.project.records.follow_internal_write`).  A new answer
+  MaRDMO writes joins the baseline of a locked page, where nobody else can add
+  any (#468); on a curated page it stays the user's (e.g. in a row the user
+  added).
 - A page switched to another item, or deleted, loses its baseline
   (:func:`~MaRDMO.project.records.forget_page`); :func:`baseline_of` checks
   that the page still has the item.
@@ -289,7 +290,7 @@ class _BaselineRecords(PageRecords):
             unlock(value.project_id, section_of(value.attribute.uri), value.set_index)
         return gone
 
-    def follow(self, entry, value):
+    def follow(self, entry, value, created=False):
         if _FILLED.get() is not None:
             # While a page is filled, the baseline is copied at the end
             return
@@ -297,8 +298,8 @@ class _BaselineRecords(PageRecords):
         if baseline is None:
             return
         answer = _copy(value)
-        if _place(answer) not in {_place(kept) for kept in baseline.answers}:
-            # A place the baseline does not have: the user's (e.g. a row the user added)
+        if _place(answer) not in {_place(kept) for kept in baseline.answers} and (baseline.curate or not created):
+            # A place the baseline does not have: the user's (e.g. a row the user added, or an import brought)
             return
         baseline.answers = sorted([kept for kept in baseline.answers if _place(kept) != _place(answer)] + [answer],
                                   key=_place)

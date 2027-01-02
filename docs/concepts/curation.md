@@ -2,10 +2,12 @@
 
 MaRDMO is to curate the MaRDI Portal items it documents: change and delete
 their statements, within its scope (#241).  It builds on the *baseline*: what
-MaRDMO loaded for an item.  The baseline also *protects* the item: what MaRDMO
-loaded is locked until the user switches curating on.  Without curating the
-export only adds, as before (`tests/db/test_curation_today.py` pins this
-down); a curated item gets the user's changes ([The export](#the-export)).
+MaRDMO loaded for an item.  The baseline also *protects* the item: its tab is
+locked until the user switches curating on, also for additions (#468).  A
+curated item gets the user's changes ([The export](#the-export)).  The export
+itself only adds to an item that is not curated
+(`tests/db/test_curation_today.py` pins this down), e.g. a relation the user
+gave on the tab of a new item.
 
 ## The baseline
 
@@ -44,8 +46,9 @@ project; MaRDMO 0.8.1 has no tables (#350).
 - **Selecting again** replaces a page's baseline.
 - **MaRDMO's own later writes** to such a page (`value_editor`, e.g. the preview
   catching up on a publication's class) update its baseline, so they do not look
-  like the user's changes; only in the places the baseline has, so what MaRDMO
-  writes into a row the user added stays the user's.  Writes that change only the texts or IDs of the
+  like the user's changes.  A new answer MaRDMO writes joins the baseline of a
+  locked page; on a curated page it stays the user's (e.g. in a row the user
+  added).  Writes that change only the texts or IDs of the
   user's answers (names of related items, IDs written back after the export,
   "Use this item") need not: curating compares statements, not texts.
 - **Another item, or none:** a page switched to another item (a portal item
@@ -75,20 +78,33 @@ its direction, e.g. a model's research problem is a statement of the problem,
 
 ## Protection
 
-An answer is *locked* if its page has a baseline, curating the item is
-switched off, and the answer is in a place the baseline has (attribute,
-`set_prefix`, `set_index`, `collection_index`; `MaRDMO.project.protection`).
-A relation row is locked as a whole: type, relatant, assumptions, roles.  The
-page's own tab and ID answers stay free, so a portal item can become the
-template of a new item (the page then has no baseline, and nothing is locked).
+A page is *locked* if it has a baseline and curating its item is switched off
+(`MaRDMO.project.protection`).  **On a locked page nothing can be changed,
+deleted or added**, whatever the kind of item, publications included (#468).
+What counts is the page the user works on, not the item at the other end: a
+research problem can be added to a new or curated model also if the problem's
+own page is locked, and a new paper can be linked to a locked item on the
+paper's page.  The page's own tab and ID answers stay free, so a portal item
+can become the template of a new item (the page then has no baseline, and
+nothing is locked).
+
+An answer is *locked* if it is in a place the baseline of a locked page has
+(attribute, `set_prefix`, `set_index`, `collection_index`).  Any other answer
+of a locked page is an *addition*: brought by an import, or given in an earlier
+version.  It is kept, and the user can remove it.
+
+Not locked are the pages of portal items **without baseline**: "Use this item"
+in the preview, items an imported document describes with answers of its own,
+and projects made before the baseline.  They cannot be curated; selecting the
+item again gives a baseline.
 
 - **The look: RDMO's `disabled`.**  RDMO 3 greys out an answer whose
   `disabled` is set and hides its ✕, erase, copy and reuse buttons.  The
   baseline sets the flag on exactly the locked answers of its page whenever it
   is saved, followed or forgotten, or curating is switched (`lock`).  RDMO
-  hides "Add" for a question as soon as one of its answers is disabled, so a
-  locked question takes no further entry (another alias, property or
-  relatant) without curating; new rows and blocks stay free.  RDMO copies the
+  hides "Add" for a question as soon as one of its answers is disabled.  RDMO
+  can disable stored answers only: what has no answer yet, MaRDMO's script
+  closes (see the portal line).  RDMO copies the
   flag with the answers: a project copy, snapshot or XML import is locked as
   its baseline says.  After RDMO copied a tab or imported from the parent
   project, the router sets the flags anew (`relock`): a copy that got no
@@ -98,7 +114,7 @@ template of a new item (the page then has no baseline, and nothing is locked).
   (`MaRDMO.project.moved`).
 - **The safety: MaRDMO's guard.**  RDMO's value API does not enforce
   `disabled`.  Through the questionnaire's value API, the router refuses
-  changing a locked answer or making a new one in a locked place (pre-save),
+  changing a locked answer or adding one to a locked page (pre-save),
   and deleting one (pre-delete; "Remove block" deletes a row answer by
   answer), with a message RDMO shows at the question; it keeps `disabled` as
   MaRDMO set it.  Deleting a tab, a project, imports, snapshots and MaRDMO's
@@ -108,27 +124,37 @@ template of a new item (the page then has no baseline, and nothing is locked).
   in the places of other pages' baselines stay (`remove_references`).
 - **The switch** (`MaRDMO.views.show_curation`, `switch_curation`): the
   questionnaire's script lists the portal pages with how many answers are
-  locked and how many loaded answers were changed, and switches curating a
+  locked and how many were changed or added, and switches curating a
   page on or off (anyone who may change the project's answers).  Switching off
-  after changes is refused (409, with the changed places) unless the user
-  restores the baseline (`restore`): the loaded answers get what the portal
-  said again, and are locked.
+  after changes or additions is refused (409, with their places) unless the
+  user restores the baseline (`restore`): the loaded answers get what the
+  portal said again, additions are removed, and the page is locked.
 - **The portal line** (`MaRDMO/js/curation.js`, `portal_pages`): a tab of a
   portal item shows a line below RDMO's tab bar, as the review of imported
   answers does (#361), and below the review's line when the tab has both.
-  Grey with a lock: the item's QID (a link to the portal), how many answers
-  are locked, and "Curate this item on the MaRDI Portal".  Blue while
-  curating: how many loaded answers were changed, and "Stop curating".  After
-  changes, "Stop curating" asks: "Restore the portal's state" or "Keep
-  curating".  Each switch reloads the page, which stays on its tab, so that
-  RDMO shows the answers with their new `disabled`.  The line also hides
-  "Remove block" of a row with locked answers (RDMO's button ignores
-  `disabled`; the guard would refuse it answer by answer) and adds a notice to
-  RDMO's "Delete tab" dialog that nothing is deleted on the portal.  The
+  Grey with a lock: the item's QID (a link to the portal), that it is locked,
+  and "Curate this item on the MaRDI Portal".  Orange: the locked page has
+  answers MaRDMO did not load (`unloaded`: additions, or loaded answers changed
+  in MaRDMO 0.8.x, which locked nothing); how many, with "Restore the portal's
+  state" and "Curate …".  Blue while curating: how many answers were changed or
+  added, and "Stop curating".  After changes, "Stop curating" asks: "Restore
+  the portal's state" or "Keep curating".  Each switch reloads the page, which
+  stays on its tab, so that RDMO shows the answers with their new `disabled`.
+  On a locked page the script also hides "Add answer", "Add block", "Copy
+  block" and "Remove block" of a row with locked answers, and makes questions
+  without an answer `inert` and grey, except the one that selects the item.  It
+  adds a notice to RDMO's "Delete tab" dialog that nothing is deleted on the
+  portal.  The
   switch is a line, not a question: questions hold the content of the
   documentation, not its settings.
 - **"Use this item"** in the preview gives no baseline: the page's answers are
   the user's, nothing is locked.
+
+- **The export waits** while a locked page has answers MaRDMO did not load
+  (`added_pages`, `Gate.additions`): the preview lists them per page under
+  "Additions to locked portal items", and the user curates the item or restores
+  the portal's state.  So nothing an import brought is lost, and nothing
+  reaches a portal item the user did not unlock on its page.
 
 ## The export
 

@@ -50,6 +50,10 @@ class Gate:
         unconfirmed: The tabs whose imported answers nobody confirmed yet
                      (:func:`MaRDMO.exchange.review.pending`, #361); the
                      export's checks were not run.
+        additions:   The locked tabs of portal items with additions
+                     (:func:`MaRDMO.project.protection.added_pages`, #468): the
+                     user curates the item or removes them; the export's checks
+                     were not run.
         symbols:     The formulas with symbols that no symbol table defines and
                      nobody confirmed (:class:`~MaRDMO.export.problems.Problem`
                      with ``symbols``, #367).
@@ -69,6 +73,7 @@ class Gate:
     unreachable: str | None = None
     duplicates: bool = False
     unconfirmed: list = field(default_factory=list)
+    additions: list = field(default_factory=list)
     symbols: list = field(default_factory=list)
     ask_symbols: bool = False
     internal: bool = False
@@ -80,7 +85,7 @@ class Gate:
     def clear(self):
         '''Nothing prevents the export (hints do not).'''
         return not (self.problems or self.unreachable or self.duplicates or self.unconfirmed
-                    or self.ask_symbols)
+                    or self.additions or self.ask_symbols)
 
     @property
     def groups(self):
@@ -124,7 +129,7 @@ def _groups(problems):
 
 
 def run(project, answers, prepare_class, checks_class, preview=False, duplicates=None, unconfirmed=(),
-        curated=None, loaded=None, ask_symbols=True):
+        curated=None, loaded=None, ask_symbols=True, additions=()):
     '''Run the checks and, if they pass, the export's own checks on a copy of *answers*.
 
     Args:
@@ -146,6 +151,9 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
                        needed, :func:`_curate`).
         ask_symbols:   Symbols without a quantity stop the export until the user decides (#367);
                        ``False`` only reports them (a document that is only checked).
+        additions:     The locked tabs of portal items with additions
+                       (:func:`MaRDMO.project.protection.added_pages`); with any, the
+                       export's checks are not run (#468).
 
     Returns:
         :class:`Gate`.
@@ -169,6 +177,7 @@ def run(project, answers, prepare_class, checks_class, preview=False, duplicates
         if duplicates.failed and not gate.unreachable:
             gate.unreachable = _('Could not check which items are on the MaRDI Portal already.')
     gate.unconfirmed = list(unconfirmed)
+    gate.additions = list(additions)
     if not gate.clear:
         return gate
 

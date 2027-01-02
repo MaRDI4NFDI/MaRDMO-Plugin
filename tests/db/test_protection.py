@@ -3,8 +3,8 @@
 A portal item selected (the recording of the SI model, tests/db/test_hydration.py)
 has a baseline.  Its loaded answers carry RDMO's ``disabled`` (RDMO's
 questionnaire greys them out), and through the questionnaire's value API they
-cannot be changed or deleted while curating is off; new answers can be added,
-the page's item can be changed, and the page deleted.  The switch (the views
+cannot be changed or deleted while curating is off, and nothing can be added
+(#468, tests/db/test_locked_tabs.py); the page's item can be changed, and the page deleted.  The switch (the views
 ``mardmo_curate`` and ``mardmo_stop_curating``) unlocks them; switching off
 after changes needs the baseline restored.
 
@@ -123,6 +123,7 @@ def test_the_flag_is_mardmos_through_the_api(interview):
     description = model_answer(documentation, 'description')
     assert put(client, documentation, description, disabled=False).status_code == 200
     assert model_answer(documentation, 'description').disabled
+    switch(client, documentation, True)
     response = request(client.post, values_url(documentation), json.dumps({
         'attribute': Attribute.objects.get(uri=f'{BASE_URI}domain/model/alias').pk, 'set_prefix': '0',
         'set_index': 0, 'collection_index': 0, 'text': 'an alias of the user', 'value_type': 'text',
@@ -133,9 +134,10 @@ def test_the_flag_is_mardmos_through_the_api(interview):
     assert request(client.delete, values_url(documentation, added)).status_code == 204
 
 
-def test_a_new_row_on_a_locked_page_is_the_users(interview):
-    '''A new row is free, also what MaRDMO itself writes into it later (only the baseline's places follow).'''
+def test_a_new_row_on_a_curated_page_is_the_users(interview):
+    '''A new row is the user's, also what MaRDMO itself writes into it later (only the baseline's places follow).'''
     documentation, client = interview
+    switch(client, documentation, True)
     response = request(client.post, values_url(documentation), json.dumps({
         'attribute': Attribute.objects.get(uri=f'{BASE_URI}domain/model/model-relatant').pk, 'set_prefix': '0',
         'set_index': 1, 'collection_index': 0, 'text': 'another model', 'external_id': 'mardi:Q6675231',
@@ -203,7 +205,7 @@ def test_curating_unlocks_and_stopping_needs_the_baseline_restored(interview):
     response = switch(client, documentation, False, restore='1')
     assert response.status_code == 200 and response.json() | {'locked': 0, 'rdmo_page': 0} == {
         'section': 'model', 'page': 0, 'qid': 'Q6675167', 'curate': False, 'locked': 0, 'changes': 0,
-        'name': 'MM1', 'label': 'susceptible infectious model', 'rdmo_page': 0}
+        'added': 0, 'name': 'MM1', 'label': 'susceptible infectious model', 'rdmo_page': 0}
     assert model_answer(documentation, 'description').text == description.text
     assert model_answer(documentation, 'model-relatant').external_id == 'mardi:Q6675231'
     assert model_answer(documentation, 'description').disabled and model_answer(documentation, 'model-relatant').disabled
@@ -222,7 +224,7 @@ def test_the_pages_of_the_portal_items_for_the_script(interview):
     model = next(page for page in pages if page['section'] == 'model')
     rdmo_page = Page.objects.filter(attribute__uri=f'{BASE_URI}domain/model', sections__catalogs=documentation.catalog).first()
     assert model == {'section': 'model', 'page': 0, 'qid': 'Q6675167', 'curate': False, 'locked': 12, 'changes': 0,
-                     'name': 'MM1', 'label': 'susceptible infectious model', 'rdmo_page': rdmo_page.pk}
+                     'added': 0, 'name': 'MM1', 'label': 'susceptible infectious model', 'rdmo_page': rdmo_page.pk}
     assert {page['section'] for page in pages} >= {'model', 'formulation', 'problem', 'quantity'}
 
 

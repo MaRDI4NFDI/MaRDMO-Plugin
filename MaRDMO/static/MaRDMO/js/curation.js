@@ -1,12 +1,17 @@
 /* MaRDMO: the portal line of a tab of a MaRDI Portal item in RDMO's questionnaire (#241).
 
-What MaRDMO loaded from the MaRDI Portal for an item is locked (MaRDMO.project.protection): RDMO
-greys the answers out (their "disabled"), MaRDMO's server refuses changing them. The user switches
-curating an item on and off here. The pages come from MaRDMO's view (MaRDMO.views.show_curation).
+The tab of an item loaded from the MaRDI Portal is locked (MaRDMO.project.protection): RDMO greys the
+loaded answers out (their "disabled"), and MaRDMO's server refuses changing them and adding others
+(#468). The user switches curating an item on and off here. The pages come from MaRDMO's view
+(MaRDMO.views.show_curation).
 
 - Below the tab bar (below the review's line of #361, if the tab has one), a line says that the tab is
-  a portal item and its loaded answers are locked, with "Curate this item on the MaRDI Portal"; while
-  curating, how many loaded answers were changed, with "Stop curating".
+  a portal item and locked, with "Curate this item on the MaRDI Portal"; while curating, how many
+  answers were changed or added, with "Stop curating".
+- On a locked tab nothing can be added: no "Add answer", "Add block", "Copy block", and the questions
+  without an answer are greyed out and cannot be used ("inert"; RDMO can disable stored answers only).
+  The question that selects the item stays free. Additions from an import or an earlier version stay
+  usable, so that the user can remove them; the line counts them, with "Restore the portal's state".
 - Stopping after changes asks in the line: restore the portal's state (the loaded answers get what the
   portal says again, and are locked), or keep curating.
 - After switching, the page is loaded again: RDMO shows the answers locked or free (it keeps the tab).
@@ -126,7 +131,49 @@ texts (data-texts). Without portal items it draws nothing.
 
   // Drawing
 
+  // The tab's own question, which selects the item: its answers are at the tab itself, and the server
+  // never locks them. It is a question of the page, not of a question set.
+  function selectsItem(question) {
+    return !question.closest('.project-questionnaire-questionset, .project-questionnaire-block')
+      && !!question.querySelector('.react-select')
+  }
+
+  // Whether the question shows an answer the user may still remove (an addition), or RDMO's own lock
+  function isAnswered(question) {
+    if (question.querySelector('.react-select__single-value, .react-select__multi-value, input:checked')) return true
+    return Array.prototype.some.call(question.querySelectorAll('input, textarea, select'), function (field) {
+      if (field.closest('.react-select') || field.type === 'checkbox' || field.type === 'radio') return false
+      return field.value !== ''
+    })
+  }
+
+  // On a locked tab nothing can be added (interview.css hides the buttons)
+  function lock() {
+    var container = document.querySelector(PAGE)
+    if (container) container.setAttribute('data-mardmo-locked-tab', '')
+    document.querySelectorAll(PAGE + ' .project-questionnaire-question').forEach(function (question) {
+      if (selectsItem(question) || isAnswered(question)) return
+      question.querySelectorAll('.project-questionnaire-widgets').forEach(function (widgets) {
+        widgets.setAttribute('inert', '')
+        widgets.setAttribute('data-mardmo-empty', '')
+      })
+    })
+    // A row whose answers are locked: no "Remove block"
+    document.querySelectorAll(PAGE + ' .project-questionnaire-block').forEach(function (block) {
+      if (block.querySelector('input:disabled, textarea:disabled, select:disabled')) {
+        block.setAttribute('data-mardmo-locked', '')
+      }
+    })
+  }
+
   function clear() {
+    document.querySelectorAll('[data-mardmo-locked-tab]').forEach(function (node) {
+      node.removeAttribute('data-mardmo-locked-tab')
+    })
+    document.querySelectorAll('[data-mardmo-empty]').forEach(function (node) {
+      node.removeAttribute('data-mardmo-empty')
+      node.removeAttribute('inert')
+    })
     document.querySelectorAll('.mardmo-curation-bar, .mardmo-curation-notice').forEach(function (node) { node.remove() })
     document.querySelectorAll('[data-mardmo-locked]').forEach(function (node) {
       node.removeAttribute('data-mardmo-locked')
@@ -138,14 +185,7 @@ texts (data-texts). Without portal items it draws nothing.
     var page = current()
     if (!page) return
     drawBar(page)
-    if (!page.curate) {
-      // A row whose answers are locked: no "Remove block" (interview.css hides it)
-      document.querySelectorAll(PAGE + ' .project-questionnaire-block').forEach(function (block) {
-        if (block.querySelector('input:disabled, textarea:disabled, select:disabled')) {
-          block.setAttribute('data-mardmo-locked', '')
-        }
-      })
-    }
+    if (!page.curate) lock()
     drawNotice(page)
   }
 
@@ -158,14 +198,15 @@ texts (data-texts). Without portal items it draws nothing.
 
   function drawBar(page) {
     var curating = page.curate
+    var added = !curating && page.added > 0
     var bar = element('div', 'mardmo-curation-bar alert d-flex align-items-center gap-3 '
-      + (curating ? 'alert-primary' : 'alert-secondary'))
+      + (curating ? 'alert-primary' : added ? 'alert-warning' : 'alert-secondary'))
     bar.setAttribute('role', 'status')
     bar.appendChild(element('i', 'bi ' + (curating ? 'bi-pencil-square' : 'bi-lock')))
     var message = element('div', 'flex-grow-1')
     var question = asking && asking.section === page.section && asking.page === page.page ? asking : null
     var parts = (question ? text('ask', { changes: question.changes })
-      : text(curating ? 'curating' : 'locked', { locked: page.locked, changes: page.changes })).split('{qid}')
+      : text(curating ? 'curating' : added ? 'added' : 'locked', { added: page.added, changes: page.changes })).split('{qid}')
     parts.forEach(function (part, index) {
       if (index) {
         var link = element('a', '', page.qid)
@@ -184,6 +225,9 @@ texts (data-texts). Without portal items it draws nothing.
     } else if (curating) {
       bar.appendChild(button(text('stop'), 'btn-outline-secondary', function () { send(page, false, false) }))
     } else {
+      if (added) {
+        bar.appendChild(button(text('restore'), 'btn-outline-danger', function () { send(page, false, true) }))
+      }
       bar.appendChild(button(text('curate'), 'btn-outline-primary', function () { send(page, true, false) }))
     }
     // Below the tab bar, and below the review's line of the tab
