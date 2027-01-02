@@ -8,6 +8,7 @@ and :class:`~MaRDMO.components.publication.entities.Publication` dataclasses.
 Provides:
 
 - ``get_citation``            — primary entry point: fetch full citation data for a DOI
+- ``graph_citations``, ``service_citations``, ``add_orcid_ids``, ``match_authors_and_journal`` — its steps
 - ``extract_authors``         — parse author list from API response
 - ``extract_journals``        — parse journal info from API response
 - ``match_portal_items``      — give authors and journals the ID of the portal or Wikidata item with their identifier
@@ -400,15 +401,43 @@ def get_citation(doi):
 def _lookup_citation(doi):
     '''Look up *doi* in all sources (see :func:`get_citation`).
 
+    The steps, in this order: :func:`graph_citations`, :func:`service_citations`
+    (if neither the MaRDI Portal nor Wikidata has the publication),
+    :func:`add_orcid_ids` and :func:`match_authors_and_journal`.  A
+    publication on the MaRDI Portal needs only the first.
+
     Returns:
         Tuple ``(publication, complete, unanswered)``; *complete* is ``True``
         if the MaRDI Portal and Wikidata answered and some source knows the
         publication; *unanswered* lists the sources that did not answer
         (keys of :data:`SOURCE_NAMES`, #277).
     '''
+    publication, unanswered = graph_citations(doi)
+    graphs_answered = not unanswered
+
+    if publication['mardi']:
+        return publication, graphs_answered, unanswered
+
+    if not publication['wikidata']:
+        citations, silent = service_citations(doi)
+        publication.update(citations)
+        unanswered += silent
+
+    _enrich(publication, doi)
+
+    return publication, graphs_answered and trusted_source(publication) is not None, unanswered
+
+
+def graph_citations(doi):
+    '''The citations of *doi* on the MaRDI Portal and Wikidata, asked by SPARQL at the same time.
+
+    Returns:
+        Tuple ``(citations, unanswered)``: ``{source: Publication or None}``
+        and the sources that did not answer.
+    '''
     publication = {}
 
-    # Define MaRDI Portal / Wikidata / MathAlgoDB SPARQL Queries
+    # Define MaRDI Portal / Wikidata SPARQL Queries
     # The DOI as a SPARQL string: a quotation mark or backslash in it would end the string early
     literal = json.dumps(doi)
     mardi_query = get_sparql_query(
@@ -427,7 +456,7 @@ def _lookup_citation(doi):
         scholarly=WIKIDATA['scholarly'],
     )
 
-    # Get Citation Data from MaRDI Portal / Wikidata / MathAlgoDB; a failed
+    # Get Citation Data from MaRDI Portal / Wikidata; a failed
     # query gives None (strict), so the result is not cached
     results = query_sparql_pool(
         {
@@ -446,154 +475,169 @@ def _lookup_citation(doi):
             except Exception:  # pylint: disable=broad-exception-caught
                 logger.exception("Could not read publication %s from %s", doi, key)
 
-    # Return if Publication found on MaRDI
-    if publication['mardi']:
-        return publication, not unanswered, unanswered
+    return publication, unanswered
 
-    if not publication['wikidata']:
-        # If no Citation Data in KGs get information from CrossRef, DataCite, DOI, zbMath
-        with ThreadPool(processes=4) as pool:
-            results = pool.map(
-                lambda fn: fn(doi),
-                [
-                    get_crossref_data,
-                    get_datacite_data,
-                    get_zbmath_data,
-                    get_doi_data
-                ]
-            )
 
-        untitled = {}
-        for idx, source in enumerate(['crossref', 'datacite', 'zbmath', 'doi']):
-            publication[source] = None
-            if not answered(results[idx]):
-                unanswered.append(source)
-            if hasattr(results[idx], "status_code") and results[idx].status_code == 200:
-                # An unexpected answer from one source counts as "not available";
-                # the other sources are still used
-                try:
-                    parsed = getattr(Publication, f"from_{source}")(results[idx])
-                except Exception:  # pylint: disable=broad-exception-caught
-                    logger.exception("Could not read publication %s from %s", doi, source)
-                    continue
-                # A source with the title is preferred; one that knows the
-                # publication without title is used only if none has it: the
-                # export then gives it no label, as the zbMATH importer does
-                if parsed.label:
-                    publication[source] = parsed
-                elif parsed.reference:
-                    untitled.setdefault(source, parsed)
-        if untitled and not any(publication.get(source) for source in ('crossref', 'datacite', 'zbmath', 'doi')):
-            first = next(iter(untitled))
-            publication[first] = untitled[first]
+def service_citations(doi):
+    '''The citations of *doi* in Crossref, DataCite, zbMATH and doi.org, asked at the same time.
 
-    _enrich(publication, doi)
+    Returns:
+        As :func:`graph_citations`.
+    '''
+    publication, unanswered = {}, []
 
-    found = any(publication.get(source) for source in CITATION_SOURCE_KEYS)
-    graphs_answered = not {'mardi', 'wikidata'} & set(unanswered)
-    return publication, graphs_answered and found, unanswered
+    with ThreadPool(processes=4) as pool:
+        results = pool.map(
+            lambda fn: fn(doi),
+            [
+                get_crossref_data,
+                get_datacite_data,
+                get_zbmath_data,
+                get_doi_data
+            ]
+        )
+
+    untitled = {}
+    for idx, source in enumerate(['crossref', 'datacite', 'zbmath', 'doi']):
+        publication[source] = None
+        if not answered(results[idx]):
+            unanswered.append(source)
+        if hasattr(results[idx], "status_code") and results[idx].status_code == 200:
+            # An unexpected answer from one source counts as "not available";
+            # the other sources are still used
+            try:
+                parsed = getattr(Publication, f"from_{source}")(results[idx])
+            except Exception:  # pylint: disable=broad-exception-caught
+                logger.exception("Could not read publication %s from %s", doi, source)
+                continue
+            # A source with the title is preferred; one that knows the
+            # publication without title is used only if none has it: the
+            # export then gives it no label, as the zbMATH importer does
+            if parsed.label:
+                publication[source] = parsed
+            elif parsed.reference:
+                untitled.setdefault(source, parsed)
+    if untitled and not any(publication.get(source) for source in ('crossref', 'datacite', 'zbmath', 'doi')):
+        first = next(iter(untitled))
+        publication[first] = untitled[first]
+
+    return publication, unanswered
+
+
+def trusted_source(publication):
+    '''The most trusted source that knows the publication (a key of *publication*), or ``None``.'''
+    return next((source for source in CITATION_SOURCE_KEYS if publication.get(source)), None)
 
 
 def _enrich(publication, doi=None):
-    '''Complete the citation of the most trusted source in *publication*: ORCID iDs, authors and journal on the portals.
+    '''Complete the citation of the most trusted source in *publication*: ORCID iDs, authors and journal on the portals.'''
+    add_orcid_ids(publication, doi)
+    match_authors_and_journal(publication)
 
-    The ORCID iDs of the researchers who list *doi* (none without DOI); the
-    authors and the journal the MaRDI Portal or Wikidata have already.
+
+def add_orcid_ids(publication, doi=None):
+    '''Give the authors of the most trusted source in *publication* their missing ORCID iDs.
+
+    Those of the researchers who list *doi* (none without DOI), kept as
+    ``publication['orcid']``.
     '''
-    # Get Authors assigned to publication from ORCID
     publication['orcid'] = _orcid_authors(doi) if doi else {}
-
-    # Add (missing) ORCID IDs to authors
-    for choice in ['mardi', 'wikidata', 'crossref', 'datacite', 'zbmath', 'doi']:
-        if publication.get(choice):
-            assign_orcid(publication, choice)
-            break
-    else:
-        choice = None
-
-    # Additional Queries for chosen information source
+    choice = trusted_source(publication)
     if choice:
-        # Check if Authors already in MaRDI Portal or Wikidata
-        orcid_id = ' '.join(
-            f'"{author.orcid_id}"' if author.orcid_id else '""'
-            for author in publication[choice].authors
+        assign_orcid(publication, choice)
+
+
+def match_authors_and_journal(publication):
+    '''Give the authors and the journal of the most trusted source in *publication* their items.
+
+    Those the MaRDI Portal or Wikidata have already, found by their
+    identifiers (SPARQL); a journal without name is left out.
+    '''
+    choice = trusted_source(publication)
+    if not choice:
+        return
+
+    # Check if Authors already in MaRDI Portal or Wikidata
+    orcid_id = ' '.join(
+        f'"{author.orcid_id}"' if author.orcid_id else '""'
+        for author in publication[choice].authors
+    )
+    zbmath_id = ' '.join(
+        f'"{author.zbmath_id}"' if author.zbmath_id and author.zbmath_id != 'None' else '""'
+        for author in publication[choice].authors
+    )
+    wikidata_id = ' '.join(
+        f'"{author.wikidata_id}"' if author.wikidata_id else '""'
+        for author in publication[choice].authors
+    )
+
+    properties = get_properties()
+    if orcid_id and zbmath_id and wikidata_id:
+        _try_enrichment(
+            'authors',
+            additional_queries,
+            publication,
+            choice,
+            'authors',
+            {
+                'mardi': [
+                    orcid_id,
+                    zbmath_id,
+                    properties['ORCID iD'],
+                    properties['zbMATH author ID'],
+                    properties['Wikidata QID'],
+                    wikidata_id
+                ],
+                'wikidata': [
+                    orcid_id,
+                    zbmath_id,
+                    'P496',
+                    'P1556',
+                    '',
+                    wikidata_id
+                ],
+            },
+            extract_authors
         )
-        zbmath_id = ' '.join(
-            f'"{author.zbmath_id}"' if author.zbmath_id and author.zbmath_id != 'None' else '""'
-            for author in publication[choice].authors
+
+    # Check if Journal already in MaRDI Portal or Wikidata
+    journal_id = wikidata_id = ""
+    if publication[choice].journal:
+        if publication[choice].journal[0].issn:
+            journal_id = f'"{publication[choice].journal[0].issn}"'
+        if (
+            publication[choice].journal[0].id
+            and 'wikidata' in publication[choice].journal[0].id
+        ):
+            wikidata_id = f'"{publication[choice].journal[0].id.split(":")[1]}"'
+
+    if journal_id or wikidata_id:
+        _try_enrichment(
+            'journal',
+            additional_queries,
+            publication,
+            choice,
+            'journal',
+            {
+                'mardi': [
+                    journal_id,
+                    properties['ISSN'],
+                    properties['Wikidata QID'],
+                    wikidata_id
+                ],
+                'wikidata': [
+                    journal_id,
+                    'P236',
+                    '',
+                    wikidata_id
+                ],
+            },
+            extract_journals
         )
-        wikidata_id = ' '.join(
-            f'"{author.wikidata_id}"' if author.wikidata_id else '""'
-            for author in publication[choice].authors
-        )
 
-        properties = get_properties()
-        if orcid_id and zbmath_id and wikidata_id:
-            _try_enrichment(
-                'authors',
-                additional_queries,
-                publication,
-                choice,
-                'authors',
-                {
-                    'mardi': [
-                        orcid_id,
-                        zbmath_id,
-                        properties['ORCID iD'],
-                        properties['zbMATH author ID'],
-                        properties['Wikidata QID'],
-                        wikidata_id
-                    ],
-                    'wikidata': [
-                        orcid_id,
-                        zbmath_id,
-                        'P496',
-                        'P1556',
-                        '',
-                        wikidata_id
-                    ],
-                },
-                extract_authors
-            )
-
-        # Check if Journal already in MaRDI Portal or Wikidata
-        journal_id = wikidata_id = ""
-        if publication[choice].journal:
-            if publication[choice].journal[0].issn:
-                journal_id = f'"{publication[choice].journal[0].issn}"'
-            if (
-                publication[choice].journal[0].id
-                and 'wikidata' in publication[choice].journal[0].id
-            ):
-                wikidata_id = f'"{publication[choice].journal[0].id.split(":")[1]}"'
-
-        if journal_id or wikidata_id:
-            _try_enrichment(
-                'journal',
-                additional_queries,
-                publication,
-                choice,
-                'journal',
-                {
-                    'mardi': [
-                        journal_id,
-                        properties['ISSN'],
-                        properties['Wikidata QID'],
-                        wikidata_id
-                    ],
-                    'wikidata': [
-                        journal_id,
-                        'P236',
-                        '',
-                        wikidata_id
-                    ],
-                },
-                extract_journals
-            )
-
-        # A journal known only by its ISSN, which neither the MaRDI Portal nor Wikidata has,
-        # has no name to export: the publication is documented without it (#274)
-        publication[choice].journal = [journal for journal in publication[choice].journal if journal.label]
+    # A journal known only by its ISSN, which neither the MaRDI Portal nor Wikidata has,
+    # has no name to export: the publication is documented without it (#274)
+    publication[choice].journal = [journal for journal in publication[choice].journal if journal.label]
 
 
 def _try_enrichment(label, function, *args):
