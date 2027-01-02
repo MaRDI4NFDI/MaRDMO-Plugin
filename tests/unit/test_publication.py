@@ -4,7 +4,7 @@ import pytest
 from MaRDMO.core.ids import is_user_id, part_id
 from MaRDMO.components.publication.entities import Author, Journal, Publication
 from MaRDMO.components.publication.utils import _identifiers, match_portal_items
-from MaRDMO.components.publication.worker import _single_line
+from MaRDMO.components.publication.worker import single_line
 
 
 def author(id=None, label='A. Author', orcid=None, zbmath=None, wikidata=None):
@@ -149,7 +149,7 @@ def test_new_authors_and_journals_get_the_same_id_each_time():
     (None, None),
 ])
 def test_single_line(text, expected):
-    assert _single_line(text) == expected
+    assert single_line(text) == expected
 
 
 # --- Crossref

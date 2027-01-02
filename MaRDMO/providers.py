@@ -71,6 +71,8 @@ class ComponentProvider(Provider):
         # An answer of mardi-portal-request, "Label [Algorithm]": its label is searched
         for name in self.component.search:
             search = (search or '').removesuffix(f' [{embed.type_name(name)}]')
+        if self.component.is_publication:
+            return publication_options(without_tag(search), for_template=True)
         return search_options(self.component.config, search)
 
 
