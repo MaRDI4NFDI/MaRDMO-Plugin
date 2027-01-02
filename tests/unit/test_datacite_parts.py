@@ -112,3 +112,11 @@ def test_the_export_names_an_item_without_name_or_description(payload, item, mes
     with pytest.raises(DocumentationProblem) as error:
         payload.get_item_key(item)
     assert message in str(error.value)
+
+
+@pytest.mark.parametrize('item, page', [
+    ({'firstPage': '12', 'lastPage': '20'}, '12-20'), ({'firstPage': '12'}, '12'), ({'lastPage': None, 'firstPage': None}, None),
+    ({}, None)])
+def test_pages_datacite_has_only_in_part(item, page):
+    '''No lone hyphen where a page is missing (#462).'''
+    assert Publication.from_datacite(response({**RECORD, 'relatedItems': [{'titles': [{'title': 'J'}], **item}]})).page == page

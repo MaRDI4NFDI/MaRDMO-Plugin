@@ -273,7 +273,7 @@ def portal_doi_forms(doi):
     return [doi] if encoded == doi else [doi, encoded]
 
 
-def _portal_doi(stored):
+def portal_doi(stored):
     '''A DOI as the MaRDI Portal has it, in upper case and decoded (:func:`portal_doi_forms`).'''
     stored = stored.upper()
     for character, code in _PORTAL_ENCODED:
@@ -300,7 +300,7 @@ def publication_identifier_form(name, value):
     version and prefix (the portal has some with ``v1``, one with ``ARXIV:``).
     '''
     if name == 'DOI':
-        return _portal_doi(value)
+        return portal_doi(value)
     if name == 'arXiv ID':
         return clean_arxiv_id(value).upper()
     return value.strip().upper()
