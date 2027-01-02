@@ -83,7 +83,9 @@ A question of any RDMO template, e.g. of a data management plan, can search
 the MaRDI Portal as MaRDMO's dropdowns do, and the answers next to it are
 filled in from the item the user picks.  This needs neither MaRDMO's
 questionnaires nor credentials: `MaRDMO` in `INSTALLED_APPS` and the
-following in `config/settings/local.py`.
+following in `config/settings/local.py`.  Step by step, with the
+questions to create: [How to Use MaRDMO in Your Own
+Template](how-to/mardmo/own-template.md).
 
 ```python
 OPTIONSET_PROVIDERS['PortalSoftware'] = 'MaRDMO.providers.ComponentProvider'
