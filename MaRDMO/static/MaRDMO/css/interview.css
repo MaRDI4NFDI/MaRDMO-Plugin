@@ -17,7 +17,9 @@
 .react-select__value-container > span:has(.mardmo-selected),
 .react-select__value-container > span:has(.mardmo-selected) .react-select__single-value { max-width: 100%; min-width: 0; }
 .mardmo-selected { display: block; min-width: 0; max-width: 100%; }
-.mardmo-selected-line { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The padding: the last letter of the italic description leans out of its box and would be cut */
+.mardmo-selected-line { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding-right: 0.25em; }
 /* The badge's colours are those of the open dropdown (MaRDMO.components.dropdowns.BADGES), set by the script */
 .mardmo-selected-badge { display: inline-block; border-radius: 3px; padding: 0 5px; margin-right: 6px; font-size: 80%;
   vertical-align: 1px; }
@@ -86,7 +88,9 @@ html.mardmo-tabs-busy .modal, html.mardmo-tabs-busy .modal-backdrop { opacity: 0
 [data-mardmo-locked-tab] .add-set-button,
 [data-mardmo-locked-tab] .copy-set-button { display: none !important; }
 .project-questionnaire-widgets[data-mardmo-empty] .buttons { display: none !important; }
-.project-questionnaire-widgets[data-mardmo-empty] .form-control { background-color: var(--bs-secondary-bg); }
+/* Text fields as grey as the locked dropdowns beside them (react-select's colours) */
+[data-mardmo-locked-tab] .project-questionnaire-widgets .form-control:disabled,
+.project-questionnaire-widgets[data-mardmo-empty] .form-control { background-color: #f2f2f2; color: #999; }
 .project-questionnaire-widgets[data-mardmo-empty] .react-select__control { background-color: #f2f2f2;
   border-color: #e6e6e6; }
 .project-questionnaire-widgets[data-mardmo-empty] .form-check { opacity: 0.5; }
