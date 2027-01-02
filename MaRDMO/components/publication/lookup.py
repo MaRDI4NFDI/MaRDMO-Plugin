@@ -44,7 +44,7 @@ DOI_SERVICES = ('crossref', 'datacite', 'zbmath', 'doi')
 DATACITE_SERVICES = ('datacite', 'doi')
 
 # What a template can be given of a publication, those with one answer for each author or journal apart
-FIELDS = ('title', 'author', 'orcid', 'journal', 'issn', 'year', 'identifier', 'link', 'id')
+FIELDS = ('title', 'author', 'orcid', 'journal', 'issn', 'volume', 'issue', 'pages', 'year', 'identifier', 'link', 'id')
 LIST_FIELDS = frozenset({'author', 'orcid', 'journal', 'issn'})
 
 _LINKS = {'doi': 'https://doi.org/', 'arxiv': 'https://arxiv.org/abs/', 'zbmath': 'https://zbmath.org/?q=an:'}
@@ -190,6 +190,10 @@ def citation_texts(citation):
         'orcid': _unless_empty([author.orcid_id or '' for author in authors]),
         'journal': [single_line(journal.label) for journal in journals],
         'issn': _unless_empty([journal.issn or '' for journal in journals]),
+        'volume': single_line(str(citation.volume or '')),
+        'issue': single_line(str(citation.issue or '')),
+        # DataCite's first and last page, either of which may be missing ("-", "12-")
+        'pages': single_line(str(citation.page or '')).strip('-'),
         'year': (citation.date or '')[:4],
     }
 

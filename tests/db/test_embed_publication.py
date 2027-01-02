@@ -108,6 +108,8 @@ def test_a_publication_the_portal_does_not_have(plan, interview, pick, recorded)
     assert found['title'].startswith('Lake Water Temperature Modeling in an Era of Climate Change')
     assert found['journal'] == ['Reviews of Geophysics'] and found['issn'] == ['8755-1209']
     assert found['year'] == '2024'
+    # It has an article number instead of pages
+    assert (found['volume'], found['issue'], found.get('pages')) == ('62', '1', None)
     # As the user typed it
     assert found['identifier'] == LAKES and found['link'] == 'https://doi.org/10.1029/2023RG000816'
     assert 'id' not in found
@@ -143,6 +145,8 @@ def test_a_publication_on_the_portal(plan, interview, pick, recorded, typed, ite
     assert ('journal' in found) == bool(journal)
     if journal:
         assert journal in found['journal'][0]
+    if typed == DIJKSTRA:
+        assert (found['volume'], found['issue'], found['pages']) == ('1', '1', '269-271')
 
 
 def test_an_identifier_nobody_knows(plan, interview, pick, recorded):  # noqa: F811
@@ -260,6 +264,23 @@ def test_what_was_filled_in_goes_with_the_publication(plan, interview, pick, ser
     interview.type('publication/journal', 'my own')
     interview.pick('', '' if by == 'clearing' else 'something else')
     assert filled(interview) == {'journal': ['my own']}
+
+
+@pytest.mark.parametrize('found, expected', [
+    (('62', '1', '269-271'), {'volume': '62', 'issue': '1', 'pages': '269-271'}),
+    ((7, None, '12-'), {'volume': '7', 'pages': '12'}),
+    ((None, None, '-'), {}),
+])
+def test_volume_issue_and_pages(plan, interview, pick, services, found, expected):  # noqa: F811
+    interview.start(plan)
+    services['crossref'] = paper()
+    services['crossref'].volume, services['crossref'].issue, services['crossref'].page = found
+    pick('doi:10.1000/x')
+    assert {name: text for name, text in filled(interview).items() if name in ('volume', 'issue', 'pages')} == expected
+    # Another publication without them
+    services['crossref'] = paper('Another', doi='10.1000/y')
+    pick('doi:10.1000/y')
+    assert not {'volume', 'issue', 'pages'} & filled(interview).keys()
 
 
 def test_titles_and_names_as_text(plan, interview, pick, services):  # noqa: F811
