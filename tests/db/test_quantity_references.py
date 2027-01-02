@@ -242,4 +242,3 @@ def test_an_id_nobody_sees_is_not_in_the_document(project):
     read = read_document(documentation)
     assert 'references' not in read['items'][0]['answers']
     assert check_document(read, documentation.catalog) == []
-
