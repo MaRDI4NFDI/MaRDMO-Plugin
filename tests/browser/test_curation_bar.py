@@ -121,7 +121,7 @@ def test_a_portal_tab_with_imported_answers_shows_both_lines(project, portal, in
                                     snapshot=None).external_id
     assert record(documentation.pk, 'model', 0, Provenance(
         item=item, producer={'name': 'test', 'version': '1'}, date='2026-12-27T10:00:00Z',
-        claims=[{'key': 'Name', 'basis': 'stated', 'evidence': {'quote': 'the SI model'}, 'value': name}]))
+        claims=[{'key': 'name', 'basis': 'stated', 'evidence': {'quote': 'the SI model'}, 'value': name}]))
     user = django_user_model.objects.create_user('owner', password='owner')
     Membership.objects.create(project=documentation, user=user, role='owner')
     rdmo_page = Page.objects.filter(attribute__uri=f'{BASE_URI}domain/model',
