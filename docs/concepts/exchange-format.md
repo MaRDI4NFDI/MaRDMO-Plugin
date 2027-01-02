@@ -302,8 +302,8 @@ because the catalog decides what is documented:
 
 1. Create a project of the document's catalog and open it.
 2. Under **Export / Import** (owners and managers of the project), drop the
-   file on RDMO's upload, or choose **MaRDMO document (JSON)** and the file
-   in its form. MaRDMO's steps are shown in RDMO's import step
+   file on **Upload**: RDMO 3 has one upload for the files of all imports, and
+   MaRDMO recognises its document. MaRDMO's steps are shown in RDMO's import step
    (`DocumentImport`: `check()` and `upload()` for RDMO's upload, `render()`
    and `submit()` answering with the HTML of a `PluginResponse`).
 3. The file is checked: at most 5 MB, JSON, a MaRDMO document whose format

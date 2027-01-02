@@ -11,7 +11,10 @@ changed is changed on the portal; the export's checks already read them
   outermost block their answers are copied.  Only pages that were filled,
   not every page written to: an answer the user adds to a portal page is not
   the portal's.
-- Selecting an item again replaces its page's baseline.
+- Selecting an item again replaces its page's baseline.  Selecting another
+  one first removes what the page loaded for the item before
+  (:mod:`MaRDMO.exchange.additions`); a page whose item is cleared keeps its
+  baseline for that, unlocked.
 - MaRDMO's own later writes to such a page keep the baseline current, so
   they do not look like the user's changes
   (:func:`~MaRDMO.project.records.follow_internal_write`).  A new answer
@@ -62,7 +65,7 @@ from .records import DOMAIN, PageRecords, page_answers, page_of, section_of
 
 __all__ = ['ATTRIBUTE', 'Baseline', 'DOMAIN', 'LoadedRows', 'baseline_of', 'filled_page', 'is_own', 'lock',
            'locked_places', 'loaded_pages', 'loaded_places', 'loaded_rows', 'page_answers', 'page_of', 'places', 'record',
-           'as_loaded', 'loaded_values', 'curated_pages',
+           'as_loaded', 'loaded_values', 'curated_pages', 'last_baseline', 'loaded_references',
            'recording', 'relock', 'section_of']
 
 # The pages filled while the router's handler runs: {(project ID, section, page): QID}
@@ -189,6 +192,14 @@ def baseline_of(project, section, page):
     return STORE.safely(_baseline_of, project, section, page)
 
 
+def last_baseline(project, section, page):
+    '''The :class:`Baseline` stored for the page, also if the page holds another item or none by now; else ``None``.'''
+    def read():
+        entry = STORE.entry(getattr(project, 'pk', project), section, page)
+        return Baseline.loads(entry.text) if entry else None
+    return STORE.safely(read)
+
+
 def _baseline_of(project, section, page):
     entry = STORE.entry(getattr(project, 'pk', project), section, page)
     baseline = Baseline.loads(entry.text) if entry else None
@@ -283,6 +294,10 @@ class _BaselineRecords(PageRecords):
     def forget(self, entry, value, deleted):
         # A page that still holds the item keeps its baseline
         identifier = value.external_id or ''
+        if not identifier and not deleted:
+            # Cleared: nothing is locked, but the item chosen next takes the place of what this one loaded
+            unlock(value.project_id, section_of(value.attribute.uri), value.set_index)
+            return False
         baseline = Baseline.loads(entry.text)
         gone = deleted or not (identifier.startswith('mardi:') and baseline
                                and baseline.qid == identifier.split(':', 1)[1])
@@ -409,6 +424,12 @@ def loaded_places(project):
     """The places of all answers the project's pages loaded from the MaRDI Portal (curated or not)."""
     return {_place(answer) for (section, _), baseline in loaded_pages(project).items()
             for answer in baseline.answers if not is_own(answer[0], answer[1], section)}
+
+
+def loaded_references(project, external_id):
+    """The places where the project's pages loaded a reference to the item *external_id* (curated or not)."""
+    return {_place(answer) for baseline in loaded_pages(project).values()
+            for answer in baseline.answers if answer[6] == external_id}
 
 
 def curated_pages(project):

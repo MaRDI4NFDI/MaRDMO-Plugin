@@ -89,7 +89,7 @@ path('services/', include("MaRDMO.urls")),
 
 MaRDMO has no database tables of its own, so it needs no `migrate`. `python manage.py check` reports what is missing (MaRDMO.W001–W003). When updating, follow the notes of the [release](https://github.com/MaRDI4NFDI/MaRDMO-Plugin/releases).
 
-Thereby, the MaRDMO Plugin is installed: "Export to MaRDI Portal", "Query MaRDI Portal" and "MaRDMO document (JSON)" are added to the exports of the project's "Export / Import" area, and "MaRDMO document (JSON)" to its imports.
+Thereby, the MaRDMO Plugin is installed: "Export to MaRDI Portal", "Query MaRDI Portal" and "MaRDMO document (JSON)" are added to the exports of the project's "Export / Import" area, and the "Upload" of its imports takes a MaRDMO document (JSON).
 <!-- --8<-- [end:install] -->
 
 ## MaRDI Portal and Wikidata Connections

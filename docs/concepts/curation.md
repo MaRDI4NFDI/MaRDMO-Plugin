@@ -44,6 +44,14 @@ project; MaRDMO 0.8.1 has no tables (#350).
 - **Only items of the MaRDI Portal.** A Wikidata item becomes a new item at the
   export; own items (`user:`) have no portal statements.
 - **Selecting again** replaces a page's baseline.
+- **Selecting another item** in a tab (`MaRDMO.exchange.additions.selected`,
+  #468) removes what the page loaded for the item before, also if the tab was
+  cleared in between, and loads the new one.  What the user gave stays, and is
+  an addition on a portal item's page; for a single answer (name, description)
+  the new item's counts.  Answers on other pages that refer to the item before
+  follow the tab, but not those the portal has there: a paper about the SI
+  model stays one when the model's tab becomes the SIR model.  The tabs of the
+  related items of the item before stay.
 - **MaRDMO's own later writes** to such a page (`value_editor`, e.g. the preview
   catching up on a publication's class) update its baseline, so they do not look
   like the user's changes.  A new answer MaRDMO writes joins the baseline of a

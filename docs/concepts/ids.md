@@ -140,7 +140,9 @@ Portal or Wikidata, a Wikidata item and its portal twin, a correction, or a
 portal item made the template of a new item.  The answers get the new ID, and
 for a portal or Wikidata item the text of the option chosen; a new item keeps
 the name and description of the tab, so the texts stay.  Links on tabs of
-portal items move too: the export adds them to those portal items.
+portal items the user added move too: the export adds them to those portal
+items.  What MaRDMO loaded there from the portal stays as the portal has it
+(#468), and so do its links.
 
 | Change | Meaning | ID of the tab | Links |
 |---|---|---|---|

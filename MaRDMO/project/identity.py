@@ -20,7 +20,7 @@ from ..core.ids import (
     tab_placeholder,
 )
 from ..core.searches import PROVIDERS
-from .baseline import loaded_places
+from .baseline import loaded_places, loaded_references
 
 
 # Attribute URIs of the answers that hold an item's ID (see id_attributes)
@@ -121,6 +121,10 @@ def follow_tab(value):
     description of the tab, so the texts stay.  Written with ``update()``:
     an interview open on another page can still save them.
 
+    What MaRDMO loaded from the MaRDI Portal on other tabs stays (#468): the
+    portal says that a paper is about the SI model, also when its tab becomes
+    the SIR model.
+
     Several tabs with the old item (a copied portal item, or the same item
     selected twice): its links belong to the first of them, so they follow
     only that one; a later tab, or a tab of another section, moves nothing.
@@ -150,6 +154,10 @@ def follow_tab(value):
         return 0
     links = Value.objects.filter(project=value.project_id, snapshot=None, external_id=old).exclude(
         attribute__uri__in=id_attributes())
+    loaded = loaded_references(value.project, old) if old.startswith('mardi:') else ()
+    if loaded:
+        links = links.exclude(pk__in=[pk for pk, *place in links.values_list(
+            'pk', 'attribute__uri', 'set_prefix', 'set_index', 'collection_index') if tuple(place) in loaded])
     if is_portal_item(new) and value.text:
         return links.update(external_id=new, text=value.text)
     # A new item keeps the texts, with its source (#226); a placeholder has no tag

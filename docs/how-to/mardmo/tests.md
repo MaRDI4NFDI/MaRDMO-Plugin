@@ -274,6 +274,7 @@ that; pages of portal items keep their gaps, which are hints (#167).
 | `tests/db/test_hints_of_curated_items.py` | the preview shows the hints of curated items and of tabs without baseline, and only counts locked items (#442) |
 | `tests/db/test_locked_tabs.py` | a locked tab takes nothing new, publications included; additions of an import or an earlier version are kept, listed and can be removed, and the export waits (#468) |
 | `tests/db/test_import_additions.py` | portal items an imported document describes: loaded from the portal and locked, what the document says beyond the portal kept as additions, its claims too; unchanged if the portal does not answer (#468) |
+| `tests/db/test_switched_tab.py` | a tab switched from one portal item to another (SI to SIR model): what the first loaded goes, also after clearing the tab, the user's own answers and links stay, papers keep what the portal says (#468) |
 | `tests/db/test_marks.py` | the red marks and the blue hints, for every question |
 
 ### Build them again
