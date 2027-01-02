@@ -84,7 +84,9 @@ def _keys(section):
 @pytest.mark.parametrize('name', CATALOGS)
 def test_no_two_questions_of_a_section_share_a_place_in_the_document(db, name):
     for section in layout(Catalog.objects.get(uri__endswith=f'/{name}')).values():
-        assert len(_keys(section)) == len([field for field in section.fields if not field.is_id]), section.name
+        # The parts of a joined answer share theirs: their options tell them apart (layout.joined)
+        places = [field for field in section.fields if not field.is_id and not field.part]
+        assert len(_keys(section)) == len(places), section.name
 
 
 def _used(item):

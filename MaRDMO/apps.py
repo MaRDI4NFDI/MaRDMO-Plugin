@@ -67,15 +67,17 @@ class MaRDMOConfig(AppConfig):
         from . import router  # noqa: F401  (registers the signal receivers)
         from .components import embed  # noqa: F401  (the receiver of the search in other templates)
         from django.core import checks
-        from .checks import (check_baseline_attribute, check_components, check_old_tables,
+        from .checks import (check_baseline_attribute, check_components, check_moved_answers, check_old_tables,
                              check_provenance_attribute, check_symbols_attribute)
         from .middleware import check_middleware
         # manage.py check warns when nothing adds the interview's scripts, when the tables of
         # MaRDMO 0.8.0 are still there, and when the attribute of the baseline (#350), of the provenance (#359)
-        # or of the confirmed symbols (#367) is missing, or when the search in another template is not set up right
+        # or of the confirmed symbols (#367) is missing, when the search in another template is not set up right,
+        # or when answers wait to be moved to their new question (#440)
         checks.register(check_middleware)
         checks.register(check_old_tables)
         checks.register(check_baseline_attribute)
         checks.register(check_provenance_attribute)
         checks.register(check_symbols_attribute)
         checks.register(check_components)
+        checks.register(check_moved_answers)

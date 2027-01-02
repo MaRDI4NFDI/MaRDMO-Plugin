@@ -66,6 +66,7 @@ from .core.catalogs import catalog_of
 from .project.baseline import recording, relock
 from .project.records import copied_tab, copy_records, forget_page
 from .project import confirmed_symbols, provenance  # noqa: F401 (their records follow the pages, records.forget_page)
+from .project.moved import move
 from .project.protection import keep_flag, refuse_change, refuse_deletion
 from .core.tabs import tab_name
 from .project.writes import batched_writes, is_internal_write
@@ -387,7 +388,8 @@ def mardmo_router_pre_save(sender, instance=None, **kwargs):  # pylint: disable=
     (:func:`~MaRDMO.core.tabs.tab_name`), whoever saves it.  Only answers saved through the interview are
     validated; skips fixture loads, snapshots, non-MaRDMO catalogs,
     attributes with no registered validator, and every other save (see
-    :func:`_is_interview_save`).  Calls the matching validator from
+    :func:`_is_interview_save`).  An answer whose question was replaced since
+    it was given goes to the new one first (:func:`~MaRDMO.project.moved.move`).  Calls the matching validator from
     ``PRESAVE_VALIDATOR_MAP``, which raises ``ValidationError`` to reject
     malformed input.
 
@@ -400,6 +402,10 @@ def mardmo_router_pre_save(sender, instance=None, **kwargs):  # pylint: disable=
     # Fixture loads are written as they are
     if kwargs.get('raw'):
         return
+
+    # An answer of an earlier version goes to the question that asks it now, also in snapshots (#440)
+    if instance:
+        move(instance)
 
     # Snapshot copies and rollbacks restore values that were valid when saved
     if not instance or instance.snapshot_id:

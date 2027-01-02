@@ -117,12 +117,14 @@ def test_no_question_uses_the_creatable_select(questionnaire):
 REFERENCE_ORDERS = {
     'software-reference': ['MaRDMO.core.constants'],
     'benchmark-reference': ['MaRDMO.algorithm.constants'],
-    'quantity-reference': ['MaRDMO.model.constants'],
+    'quantity-reference-quantity-kind': ['MaRDMO.model.constants'],
+    'quantity-reference-quantity': ['MaRDMO.model.constants'],
 }
 REFERENCE_LISTS = {
     'software-reference': 'software_reference_ids',
     'benchmark-reference': 'benchmark_reference_ids',
-    'quantity-reference': 'qudt_reference_ids',
+    'quantity-reference-quantity-kind': ('QUANTITY_REFERENCES', 'Reference Quantity Kind'),
+    'quantity-reference-quantity': ('QUANTITY_REFERENCES', 'Reference Quantity'),
 }
 
 
@@ -134,5 +136,8 @@ def test_reference_lists_have_the_order_of_their_options(optionset, module, ques
     in_questionnaire = [option.get(DC_URI) for option in
                         sorted(element.find('options'), key=lambda option: int(option.get('order') or 0))]
     options = load(PACKAGE / 'data' / 'options.json')
-    in_code = [options[key] for key in getattr(importlib.import_module(module), REFERENCE_LISTS[optionset])]
+    name, *question = [REFERENCE_LISTS[optionset]] if isinstance(REFERENCE_LISTS[optionset], str) \
+        else REFERENCE_LISTS[optionset]
+    keys = getattr(importlib.import_module(module), name)
+    in_code = [options[key] for key in (keys[question[0]] if question else keys)]
     assert in_code == in_questionnaire

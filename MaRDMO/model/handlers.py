@@ -12,9 +12,10 @@ from dataclasses import replace
 from functools import partial
 
 from rdmo.options.models import Option
+from rdmo.projects.models import Value
 
 from . import entities
-from .constants import (QUANTITY_WITH_ASSUMPTION, data_properties_check, props, qudt_reference_ids,
+from .constants import (KIND_REFERENCES, QUANTITY_REFERENCES, QUANTITY_WITH_ASSUMPTION, data_properties_check, props, qudt_reference_ids,
                         relatant_uris, relation_uris)
 
 from ..components.fill.base import (
@@ -30,7 +31,7 @@ from ..core.constants import BASE_URI
 from ..core.properties import get_mathmoddb
 from ..core.config import get_questions
 from ..core.patterns import QUDT_ID_STRICT_RE
-from ..project.writes import value_editor
+from ..project.writes import internal_write, value_editor
 from ..core.ids import item_text
 from ..components.fill.adders import add_references, add_relations_flexible, add_relations_static
 
@@ -216,6 +217,27 @@ class Information(BaseInformation):
             instance: RDMO :class:`~rdmo.projects.models.Value` that was just saved.
         '''
         self._entry(instance, 'Quantity', self._fill_quantity_batch)
+
+    def quantity_kind(self, instance):
+        '''Handle the choice between quantity and quantity kind: remove the IDs of the other one (#440).
+
+        RDMO hides their question, so nobody could remove them there.  On a
+        tab that is curated, the baseline keeps them: the export then
+        removes them from the portal item as well (#241).
+
+        Args:
+            instance: RDMO :class:`~rdmo.projects.models.Value` that was just saved.
+        '''
+        chosen = next((question for key, question in KIND_REFERENCES.items()
+                       if instance.option and self.mathmoddb.get(key=key)['url'] == instance.option.uri), None)
+        if chosen is None:
+            return
+        quantity = self.questions['Quantity']
+        others = [f'{self.base}{quantity[question]["uri"]}' for question in QUANTITY_REFERENCES if question != chosen]
+        with internal_write():
+            for value in Value.objects.filter(project=instance.project, snapshot=None, attribute__uri__in=others,
+                                              set_prefix=str(instance.set_index)):
+                value.delete()
 
     def formulation(self, instance):
         '''Handle Mathematical Formulation ID save: hydrate basics and SPARQL data.
@@ -428,9 +450,11 @@ class Information(BaseInformation):
             add_properties(project=project, data=data,
                            uri=f'{self.base}{quantity["Properties"]["uri"]}',
                            set_prefix=set_index)
-            add_references(project=project, data=data,
-                           uri=f'{self.base}{quantity["Reference"]["uri"]}',
-                           set_prefix=set_index, formats=_QUDT_FORMATS)
+            # Also an ID that does not fit the item's kind, or of an item without kind: RDMO shows
+            # the question of the kind only, and MaRDMO reads no other (#440)
+            for question, keys in QUANTITY_REFERENCES.items():
+                add_references(project=project, data=data, uri=f'{self.base}{quantity[question]["uri"]}',
+                               set_prefix=set_index, formats=_QUDT_FORMATS, keys=keys)
 
             write_defining_formula(project, quantity, data, set_index)
 

@@ -304,31 +304,19 @@ class ModelChecks(ChecksBase):
             if not ivalue.get('QorQK'):
                 self._missing(N_('Quantity [Kind]'), page_name, _('Missing Quantity [Kind] Class'), 'QorQK')
 
-            if ivalue.get('reference'):
-                ref = ivalue['reference']
-                if ref.get(0) and not ref[0][1]:
-                    self._incomplete(N_('Quantity [Kind]'), page_name, _('QUDT Quantity Kind ID selected, but no ID provided!'), 'reference')
-                elif ref.get(0) and ref[0][1] and not QUDT_ID_STRICT_RE.match(ref[0][1]):
-                    self._invalid(N_('Quantity [Kind]'), page_name,
-                              _('Invalid QUDT Quantity Kind ID format: "{value}"').format(value=ref[0][1]),
-                              'reference', [ref[0][1]])
-                if ref.get(1) and not ref[1][1]:
-                    self._incomplete(N_('Quantity [Kind]'), page_name, _('QUDT Constant ID selected, but no ID provided!'), 'reference')
-                elif ref.get(1) and ref[1][1] and not QUDT_ID_STRICT_RE.match(ref[1][1]):
-                    self._invalid(N_('Quantity [Kind]'), page_name,
-                              _('Invalid QUDT Constant ID format: "{value}"').format(value=ref[1][1]),
-                              'reference', [ref[1][1]])
-                if ivalue.get('QorQK') == self.mathmoddb.get(key='Quantity')["label"] and ref.get(0):
-                    self._invalid(N_('Quantity [Kind]'), page_name,
-                              _('QUDT Quantity Kind ID limited to Quantity Kinds!'),
-                              'reference', [ref[0][1]])
-                if (
-                    ivalue.get('QorQK') == self.mathmoddb.get(key='QuantityKind')["label"]
-                    and ref.get(1)
-                ):
-                    self._invalid(N_('Quantity [Kind]'), page_name,
-                              _('QUDT Constant ID limited to Quantities!'),
-                              'reference', [ref[1][1]])
+            # An ID of the other kind is not among the answers (PrepareModel.preview, #440)
+            for key, missing, invalid in (
+                ('referenceQuantityKind', _('QUDT Quantity Kind ID selected, but no ID provided!'),
+                 _('Invalid QUDT Quantity Kind ID format: "{value}"')),
+                ('referenceQuantity', _('QUDT Constant ID selected, but no ID provided!'),
+                 _('Invalid QUDT Constant ID format: "{value}"')),
+            ):
+                for reference in (ivalue.get(key) or {}).values():
+                    if not reference[1]:
+                        self._incomplete(N_('Quantity [Kind]'), page_name, missing, key)
+                    elif not QUDT_ID_STRICT_RE.match(reference[1]):
+                        self._invalid(N_('Quantity [Kind]'), page_name, invalid.format(value=reference[1]),
+                                      key, [reference[1]])
 
             if ivalue.get('Formula'):
                 self._check_formula_syntax(ivalue, N_('Quantity [Kind]'), page_name)

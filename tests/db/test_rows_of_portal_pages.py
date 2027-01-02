@@ -104,7 +104,7 @@ def test_an_option_without_its_value_is_a_problem_on_a_portal_page(project, port
     portal_items[GENERAL[0]] = QuantityOrQuantityKind(qclass='QuantityKind')
     documentation = project('mardmo-model-catalog')
     select(documentation, 'model', 'Quantity', GENERAL[0], GENERAL[1])
-    save(documentation, answer('quantity/reference', option='mathmoddb/qudt-quantitykind-id',
+    save(documentation, answer('quantity/reference-quantity-kind', option='mathmoddb/qudt-quantitykind-id',
                                set_prefix='0', collection_index=0))
     assert findings(documentation, 'QUDT Quantity Kind ID selected, but no ID provided!') == [('QQK1', False)]
 

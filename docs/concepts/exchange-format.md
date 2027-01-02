@@ -99,6 +99,12 @@ titles. The names follow these rules:
   `model-to-formula`.
 - An answer that links items without a kind of relation is named after the
   items: `research-problems`, `process-steps`.
+- Questions of which RDMO asks only one, depending on another answer, can
+  share a name: the document has one list, and the option of an entry says
+  which question it belongs to (`layout.joined`). So `references` of a
+  quantity holds `qudt-constant-id` for a `quantity` and
+  `qudt-quantitykind-id` for a `quantity-kind`; an entry whose question is not
+  asked with the item's `kind` is a problem of `check_document`.
 
 The schemas list all names of a catalog. `tests/static/test_exchange_names.py`
 holds the questions to these rules. A module of one's own may leave the names

@@ -63,11 +63,16 @@ data_properties_per_class = {
     ]
 }
 
+# The IDs of each kind of quantity, a question per kind (#440): {question: [IDs, in the order of its options]}
+QUANTITY_REFERENCES = {
+    'Reference Quantity Kind': ['qudt_quantitykind_id'],
+    'Reference Quantity': ['qudt_constant_id'],
+}
+# The question of each kind, by its key in MathModDB
+KIND_REFERENCES = {'QuantityKind': 'Reference Quantity Kind', 'Quantity': 'Reference Quantity'}
+
 # QUDT Reference IDs
-qudt_reference_ids = [
-    'qudt_quantitykind_id',
-    'qudt_constant_id'
-]
+qudt_reference_ids = [key for keys in QUANTITY_REFERENCES.values() for key in keys]
 
 # Dictionary for internal / external section names
 SECTION_MAP = {**SECTION_MAP_BASE, 'problem': N_('Research Problem')}

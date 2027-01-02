@@ -47,8 +47,8 @@ def quantity(kind, *extra):
 
 
 def qudt(option, text):
-    index = {'qudt-quantitykind-id': 0, 'qudt-constant-id': 1}[option]
-    return answer('quantity/reference', text, option=f'mathmoddb/{option}', set_prefix='0', collection_index=index)
+    question = {'qudt-quantitykind-id': 'reference-quantity-kind', 'qudt-constant-id': 'reference-quantity'}[option]
+    return answer(f'quantity/{question}', text, option=f'mathmoddb/{option}', set_prefix='0', collection_index=0)
 
 
 @pytest.mark.parametrize('first, second', data_properties_check, ids=lambda key: key)
@@ -76,12 +76,13 @@ def test_contradicting_properties_are_reported_in_every_section(messages, catalo
     ('quantity', 'qudt-constant-id', 'not an id!', 'Invalid QUDT Constant ID format: "not an id!"'),
     ('quantity-kind', 'qudt-quantitykind-id', '', 'QUDT Quantity Kind ID selected, but no ID provided!'),
     ('quantity', 'qudt-constant-id', '', 'QUDT Constant ID selected, but no ID provided!'),
-    ('quantity', 'qudt-quantitykind-id', 'Mass', 'QUDT Quantity Kind ID limited to Quantity Kinds!'),
-    ('quantity-kind', 'qudt-constant-id', 'SpeedOfLight', 'QUDT Constant ID limited to Quantities!'),
+    # An ID of the other kind is not shown in the interview: nobody could correct it (#440)
+    ('quantity', 'qudt-quantitykind-id', 'not an id!', None),
+    ('quantity-kind', 'qudt-constant-id', '', None),
     ('quantity-kind', 'qudt-quantitykind-id', 'Mass', None),
     ('quantity', 'qudt-constant-id', 'SpeedOfLight', None),
 ])
-def test_a_qudt_id_is_valid_and_fits_the_kind(messages, kind, option, text, expected):
+def test_the_qudt_id_of_the_kind_is_valid(messages, kind, option, text, expected):
     found = [message.split(': ', 1)[1] for message in messages(quantity(kind, qudt(option, text)))
              if 'QUDT' in message]
     assert found == ([expected] if expected else [])

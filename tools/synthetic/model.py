@@ -94,8 +94,8 @@ def describe(doc):
     quantity_b.answer('properties', 'is-mathematical-constant', 'is-stochastic', 'is-dimensionless', 'is-dynamic',
                       'is-space-discrete', 'is-time-discrete')
     quantity_c.answer('properties', 'is-chemical-constant')
-    quantity_a.answer('reference', ('qudt-constant-id', 'SpeedOfLight_Vacuum'))
-    kind_a.answer('reference', ('qudt-quantitykind-id', 'Velocity'))
+    quantity_a.answer('reference-quantity', ('qudt-constant-id', 'SpeedOfLight_Vacuum'))
+    kind_a.answer('reference-quantity-kind', ('qudt-quantitykind-id', 'Velocity'))
     doc.tab('quantity', 'QQK6', FLUID_VELOCITY)
     doc.tab('quantity', 'QQK7', NUMBER_OF_INFECTED)
     # A defining formula of quantity B, with its symbols
@@ -158,7 +158,7 @@ def describe(doc):
         if quantity.id.startswith('user:'):
             continue
         if not quantity.answered('is-quantity-or-quantity-kind'):
-            kind = any(reference for reference in quantity.references() if reference == 'mathmoddb/qudt-quantitykind-id')
+            kind = quantity.answered('reference-quantity-kind')
             quantity.answer('is-quantity-or-quantity-kind', 'quantity-kind' if kind else 'quantity')
         for index, tex in enumerate(quantity.texts('formula') if quantity.id.startswith('wikidata:') else []):
             if tex and r'\equiv' not in tex:

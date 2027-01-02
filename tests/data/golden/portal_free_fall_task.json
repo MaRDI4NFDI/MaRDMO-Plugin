@@ -1,7 +1,5 @@
 {
- "hints": [
-  "Quantity [Kind] (Page QQK6): QUDT Quantity Kind ID limited to Quantity Kinds!"
- ],
+ "hints": [],
  "messages": [],
  "payload": {
   "ALIAS103": {

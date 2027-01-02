@@ -178,6 +178,6 @@ def test_wikidata_quantity_keeps_its_qudt_id_without_class(project, portal):
     model = project('mardmo-model-catalog')
     *_, label, description = CASES['wikidata_quantity']
     select(model, 'model', 'Quantity', 'wikidata:Q3686031', f'{label} ({description}) [wikidata]')
-    reference = model.values.get(attribute__uri=f'{BASE_URI}domain/quantity/reference')
+    reference = model.values.get(attribute__uri=f'{BASE_URI}domain/quantity/reference-quantity-kind')
     assert (reference.option.uri.rsplit('/', 1)[1], reference.text) == ('qudt-quantitykind-id', 'Concentration')
     assert not model.values.filter(attribute__uri=f'{BASE_URI}domain/quantity/is-quantity-or-quantity-kind').exists()

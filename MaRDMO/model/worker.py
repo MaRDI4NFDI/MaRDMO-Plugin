@@ -13,6 +13,7 @@ Provides:
 
 from .symbols import derive_symbols
 from .constants import (
+    KIND_REFERENCES,
     data_properties_check,
     preview_relations,
     preview_map_general,
@@ -22,7 +23,7 @@ from .constants import (
 from .utils import map_entity_quantity
 from ..core.markers import DEPENDENT_PROPERTIES, INDEPENDENT_PROPERTIES, get_data_properties
 
-from ..core.config import get_items, get_properties, get_url
+from ..core.config import get_items, get_properties, get_questions, get_url
 from ..core.properties import get_mathmoddb, get_publication_mapping
 from ..export.items import unique_items
 from ..export.relations import map_entity, resolve_relations
@@ -83,6 +84,7 @@ class PrepareModel(CatalogExport):
         for quantity in answers.get("quantity", {}).values():
             if quantity.get("QorQK"):
                 quantity['QorQK'] = self.mathmoddb.get(url=quantity["QorQK"])['label']
+                self._keep_fitting_references(quantity)
 
         # The symbols defined once complete the tables of the other formulas (#179)
         derive_symbols(answers)
@@ -125,6 +127,19 @@ class PrepareModel(CatalogExport):
         annotate_formulas(answers)
 
         return answers
+
+    def _keep_fitting_references(self, quantity):
+        '''Drop the answers of *quantity* to the question of the other kind (#440).
+
+        The portal has quantities with the QUDT ID of a quantity kind:
+        filled in, it is stored but not shown, as the question is the other
+        kind's.  Nobody could correct it, so it is neither checked nor
+        exported; the portal keeps it.
+        '''
+        questions = get_questions('model')['Quantity']
+        for kind, question in KIND_REFERENCES.items():
+            if quantity['QorQK'] != self.mathmoddb.get(key=kind)['label']:
+                quantity.pop(questions[question]['key2'], None)
 
     def export(self, data, url):
         '''Assemble and return the complete Wikibase payload for a Model documentation export.
@@ -438,19 +453,13 @@ class PrepareModel(CatalogExport):
                 item_class = qtype
             )
 
-            reference = entry.get("reference") or {}
-
-            if qtype == "quantity kind" and reference.get(0):
-                payload.add_answer(
-                    verb = self.properties["QUDT quantity kind ID"],
-                    object_and_type = [reference[0][1], "external-id"],
-                )
-
-            if qtype == "quantity" and reference.get(1):
-                payload.add_answer(
-                    verb = self.properties["QUDT constant ID"],
-                    object_and_type = [reference[1][1], "external-id"],
-                )
+            for key, prop in (("referenceQuantityKind", "QUDT quantity kind ID"),
+                              ("referenceQuantity", "QUDT constant ID")):
+                if reference := (entry.get(key) or {}).get(0):
+                    payload.add_answer(
+                        verb = self.properties[prop],
+                        object_and_type = [reference[1], "external-id"],
+                    )
 
             payload.add_answers(
                 mardmo_property = "Formula",

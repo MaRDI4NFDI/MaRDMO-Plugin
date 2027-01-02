@@ -22,6 +22,10 @@
   of one's own (``MARDMO_COMPONENTS``, :mod:`MaRDMO.components.embed`) has a
   mistake in its setting, or the template has nowhere to fill something in.
 
+- ``MaRDMO.W008`` (:func:`check_moved_answers`): projects still have answers
+  of a question that was replaced (#440, :mod:`MaRDMO.project.moved`); nobody
+  sees them until ``manage.py mardmo_lock`` moved them.
+
 Without a database (e.g. a check while an image is built) they say nothing;
 those on an attribute also where the settings offer none of MaRDMO's
 questionnaires (:func:`~MaRDMO.core.config.documents_with_mardmo`).
@@ -35,6 +39,7 @@ from .components import embed
 from .core.config import documents_with_mardmo
 from .project.baseline import ATTRIBUTE
 from .project.confirmed_symbols import ATTRIBUTE as SYMBOLS_ATTRIBUTE
+from .project.moved import waiting
 from .project.provenance import ATTRIBUTE as PROVENANCE_ATTRIBUTE
 
 # The tables of MaRDMO 0.8.0 (its migration 0001_baseline)
@@ -92,6 +97,22 @@ def check_symbols_attribute(app_configs=None, **kwargs):
     '''Warn when the attribute of the confirmed symbols is missing.'''
     return _missing(SYMBOLS_ATTRIBUTE, 'nobody can confirm that a symbol of a formula stands for no quantity, so the '
                     'preview only reports such symbols.', 'MaRDMO.W006')
+
+
+def check_moved_answers(app_configs=None, **kwargs):
+    '''Warn while projects have answers of a question that was replaced.'''
+    try:
+        left = waiting()
+    except DatabaseError:
+        return []
+    if not left:
+        return []
+    return [CheckWarning(
+        f'{left} answers of earlier MaRDMO versions belong to a question that was replaced: they are neither shown '
+        'nor exported.',
+        hint='Import the questionnaire of this MaRDMO version, then run "python manage.py mardmo_lock".',
+        id='MaRDMO.W008',
+    )]
 
 
 COMPONENT_PROVIDER = 'MaRDMO.providers.ComponentProvider'

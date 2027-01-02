@@ -240,7 +240,7 @@ def remove_reference(project, section, page, option_uri, text):
     is locked again.  Returns the number of answers removed.
     '''
     answers = [answer for answer in page_answers(project, section, page).filter(
-        attribute__uri=f'{DOMAIN}{section}/reference', option__uri=option_uri) if (answer.text or '').strip() == text]
+        attribute__uri__startswith=f'{DOMAIN}{section}/reference', option__uri=option_uri) if (answer.text or '').strip() == text]
     with internal_write():
         for answer in answers:
             answer.delete()

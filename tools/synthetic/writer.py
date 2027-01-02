@@ -328,12 +328,6 @@ class Tab:
         return self.doc._update(value, text=text, option=value.option.uri if value.option else None,
                                 external_id=value.external_id)
 
-    def references(self):
-        '''The option keys of this page's references (``reference`` answers).'''
-        return [uri.rsplit('/options/', 1)[-1] for uri in Value.objects.filter(
-            project=self.doc.project, snapshot=None, attribute__uri=f'{DOMAIN}{self.section}/reference',
-            **self._place('reference')).exclude(option=None).values_list('option__uri', flat=True)]
-
     def texts(self, key, within=()):
         '''The texts of the answers to *key* of this page.'''
         return list(Value.objects.filter(project=self.doc.project, snapshot=None,

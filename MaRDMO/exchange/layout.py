@@ -16,7 +16,7 @@ key: a title can change, a name is part of the format.  The rules for names
 are in ``docs/concepts/exchange-format.md``.
 '''
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from django.utils import translation
 from django.utils.html import strip_tags
@@ -46,6 +46,11 @@ class Field:
                     ``questions.json``, else ``key2`` of a question with ``key3``.
         text:       The text of its question in English (``''`` for answers stored without a question).
         checkbox:   Its question is a checkbox: RDMO stores each option at its position (collection index).
+        part:       Its number among the answers of the same name, ``None`` if it is the only one:
+                    they are one answer in the document (the ``references`` of a quantity and of a quantity
+                    kind), and the option of an entry says which question it belongs to (:func:`joined`).
+        conditions: When RDMO asks it, for a part: ``((attribute URI, option URI), …)``, one of them holds.
+        parts:      The questions of a joined answer, each a :class:`Field` (``()`` for any other).
         options:    ``{slug: option URI}`` of its options (none for search dropdowns).  The slug is the
                     last part of the option's URI (``"is-deterministic"``); answers stored without a
                     question (a publication's references) take every option of MaRDMO, by the
@@ -65,6 +70,9 @@ class Field:
     options: dict = field(default_factory=dict, compare=False)
     checkbox: bool = False
     text: str = field(default='', compare=False)
+    part: int | None = None
+    conditions: tuple = ()
+    parts: tuple = ()
 
     def slug(self, uri):
         '''The slug of the option *uri* (``None`` for none).'''
@@ -82,6 +90,10 @@ class Field:
         if self.checkbox and slug in self.options:
             return list(self.options).index(slug)
         return position
+
+    def part_of(self, slug):
+        '''The question of a joined answer that has the option *slug*; itself without parts.'''
+        return next((part for part in self.parts if slug in part.options), None) if self.parts else self
 
     def storage(self, page, block=0):
         '''The ``(set_prefix, set_index, set_collection)`` of its value on *page* (in *block*).'''
@@ -132,6 +144,39 @@ class Section:
             if item.block:
                 result.setdefault(item.block, []).append(item)
         return result
+
+
+def joined(fields):
+    '''The questions *fields* of one name as one :class:`Field` with all their options.'''
+    options = {slug: uri for item in fields for slug, uri in item.options.items()}
+    texts = list(dict.fromkeys(item.text for item in fields if item.text))
+    return replace(fields[0], options=options, parts=tuple(fields), part=None, conditions=(), text=' / '.join(texts))
+
+
+def _with_parts(fields, asked):
+    '''*fields* of a section, the answers of the same name numbered as parts of one, with their conditions.'''
+    places = {}
+    for item in fields:
+        if not (item.is_id or item.block or item.group):
+            places.setdefault(item.name, []).append(item)
+    found = {}
+    for same in places.values():
+        if len(same) < 2:
+            continue
+        slugs = [slug for item in same for slug in item.options]
+        if len(slugs) != len(set(slugs)) or not all(item.option_text and item.collection_index for item in same):
+            raise ValueError(f'{same[0].name}: several questions of this name whose options do not tell them apart')
+        for number, item in enumerate(same):
+            found[item.uri] = replace(item, part=number, conditions=_conditions(asked.get(item.uri)))
+    return tuple(found.get(item.uri, item) for item in fields)
+
+
+def _conditions(question):
+    '''The conditions of *question* on the option of another answer: ``((attribute URI, option URI), …)``.'''
+    if question is None:
+        return ()
+    return tuple((condition.source.uri, condition.target_option.uri) for condition in question.conditions.all()
+                 if condition.relation == 'eq' and condition.source and condition.target_option)
 
 
 def _chains(catalog):
@@ -269,5 +314,5 @@ def layout(catalog):
                                 text=_text(asked.get(uri))))
         name = _name(config, section)
         sections[name] = Section(name, section, next(f for f in config.values() if isinstance(f, dict))['key1'],
-                                 f'{BASE_URI}{config["uri"]}', tuple(fields))
+                                 f'{BASE_URI}{config["uri"]}', _with_parts(fields, asked))
     return sections

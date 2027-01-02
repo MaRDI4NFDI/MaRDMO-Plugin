@@ -22,6 +22,7 @@ REGISTRATION = Registration(
         ('Research Field', 'ID'): 'field',
         ('Research Problem', 'ID'): 'problem',
         ('Quantity', 'ID'): 'quantity',
+        ('Quantity', 'QorQK'): 'quantity_kind',
         ('Mathematical Formulation', 'ID'): 'formulation',
         ('Task', 'ID'): 'task',
         ('Mathematical Model', 'ID'): 'model',
@@ -66,7 +67,8 @@ REGISTRATION = Registration(
             ('Task', 'Properties'),
         ],
         validate_qudt_id: [
-            ('Quantity', 'Reference'),
+            ('Quantity', 'Reference Quantity Kind'),
+            ('Quantity', 'Reference Quantity'),
         ],
     },
     targets='MaRDMO.model.constants.get_uri_prefix_map',
@@ -89,5 +91,12 @@ REGISTRATION = Registration(
             'relatant': 'ModelEntityRelatant',
         },
     ),
+    # One question for the QUDT IDs until 0.8, now one for each kind of quantity (#440)
+    moved={
+        'domain/quantity/reference': {
+            'qudt_quantitykind_id': ('Quantity', 'Reference Quantity Kind'),
+            'qudt_constant_id': ('Quantity', 'Reference Quantity'),
+        },
+    },
 )
 '''The model catalogs' declaration.'''
