@@ -1,0 +1,18 @@
+SELECT ?id
+(CONCAT("mardi:", STRAFTER(STR(?id), STR(wd:))) AS ?qid)
+(SAMPLE(?label) AS ?item_label) (SAMPLE(?about) AS ?item_description) (SAMPLE(?grams) AS ?mass)
+(GROUP_CONCAT(DISTINCT CONCAT("mardi:", STRAFTER(STR(?source), STR(wd:)), " || ", ?sourceLabel, " || ", ?sourceAbout);
+              separator=" <|> ") AS ?taken_from)
+WHERE {{
+    VALUES ?id {{{0}}}
+    OPTIONAL {{ ?id rdfs:label ?label . FILTER(LANG(?label) = "en") }}
+    OPTIONAL {{ ?id schema:description ?about . FILTER(LANG(?about) = "en") }}
+    OPTIONAL {{ ?id wdt:{mass} ?grams }}
+    OPTIONAL {{
+        ?id wdt:{taken from} ?source .
+        ?source rdfs:label ?sourceLabel . FILTER(LANG(?sourceLabel) = "en")
+        OPTIONAL {{ ?source schema:description ?sourceAboutEn . FILTER(LANG(?sourceAboutEn) = "en") }}
+        BIND(COALESCE(?sourceAboutEn, "No Description Provided!") AS ?sourceAbout)
+    }}
+}}
+GROUP BY ?id

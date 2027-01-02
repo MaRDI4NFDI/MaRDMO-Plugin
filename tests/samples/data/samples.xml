@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The questionnaire of the samples module, as RDMO exports one: attributes, option sets and catalog in one file. -->
+<rdmo xmlns:dc="http://purl.org/dc/elements/1.1/" required="2.1.0" version="2.5.2" created="2027-01-01T22:00:00+01:00">
+	<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<key>sample</key>
+		<path>sample</path>
+		<dc:comment/>
+		<parent/>
+	</attribute>
+	<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample/id">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<key>id</key>
+		<path>sample/id</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample"/>
+	</attribute>
+	<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample/name">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<key>name</key>
+		<path>sample/name</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample"/>
+	</attribute>
+	<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample/description">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<key>description</key>
+		<path>sample/description</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample"/>
+	</attribute>
+	<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample/mass">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<key>mass</key>
+		<path>sample/mass</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample"/>
+	</attribute>
+	<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample/taken-from">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<key>taken-from</key>
+		<path>sample/taken-from</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample"/>
+	</attribute>
+	<optionset dc:uri="https://rdmo.mardi4nfdi.de/terms/options/sample">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<uri_path>sample</uri_path>
+		<dc:comment/>
+		<provider_key>MaterialSample</provider_key>
+		<options/>
+		<conditions/>
+	</optionset>
+	<optionset dc:uri="https://rdmo.mardi4nfdi.de/terms/options/sample-relatant-with-creation">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<uri_path>sample-relatant-with-creation</uri_path>
+		<dc:comment/>
+		<provider_key>RelatedMaterialSampleWithCreation</provider_key>
+		<options/>
+		<conditions/>
+	</optionset>
+	<catalog dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples-catalog">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<uri_path>samples-catalog</uri_path>
+		<dc:comment/>
+		<order>0</order>
+		<title lang="en">Questionnaire for material samples</title>
+		<title lang="de">Fragenkatalog für Materialproben</title>
+		<sections><section dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples/documentation" order="0"/></sections>
+	</catalog>
+	<section dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples/documentation">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<uri_path>samples/documentation</uri_path>
+		<dc:comment/>
+		<title lang="en">Documentation</title>
+		<title lang="de">Dokumentation</title>
+		<pages><page dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples/sample" order="0"/></pages>
+	</section>
+	<page dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples/sample">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<uri_path>samples/sample</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample"/>
+		<is_collection>True</is_collection>
+		<title lang="en">Material sample</title>
+		<title lang="de">Materialprobe</title>
+		<verbose_name lang="en">Add sample</verbose_name>
+		<verbose_name lang="de">Probe hinzufügen</verbose_name>
+		<questionsets/>
+		<questions><question dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples/sample/id" order="0"/><question dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples/sample/name" order="1"/><question dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples/sample/description" order="2"/><question dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples/sample/mass" order="3"/><question dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples/sample/taken-from" order="4"/></questions>
+		<conditions/>
+	</page>
+	<question dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples/sample/id">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<uri_path>samples/sample/id</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample/id"/>
+		<is_collection>False</is_collection>
+		<is_optional>False</is_optional>
+		<text lang="en">Select the sample</text>
+		<text lang="de">Wählen Sie die Probe aus</text>
+		<widget_type>select</widget_type>
+		<value_type>text</value_type>
+		<unit/>
+		<optionsets><optionset dc:uri="https://rdmo.mardi4nfdi.de/terms/options/sample"/></optionsets>
+		<conditions/>
+	</question>
+	<question dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples/sample/name">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<uri_path>samples/sample/name</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample/name"/>
+		<is_collection>False</is_collection>
+		<is_optional>False</is_optional>
+		<text lang="en">Name of the sample</text>
+		<text lang="de">Name der Probe</text>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<unit/>
+		<optionsets/>
+		<conditions/>
+	</question>
+	<question dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples/sample/description">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<uri_path>samples/sample/description</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample/description"/>
+		<is_collection>False</is_collection>
+		<is_optional>False</is_optional>
+		<text lang="en">Short description of the sample</text>
+		<text lang="de">Kurze Beschreibung der Probe</text>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<unit/>
+		<optionsets/>
+		<conditions/>
+	</question>
+	<question dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples/sample/mass">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<uri_path>samples/sample/mass</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample/mass"/>
+		<is_collection>False</is_collection>
+		<is_optional>False</is_optional>
+		<text lang="en">Mass of the sample</text>
+		<text lang="de">Masse der Probe</text>
+		<widget_type>text</widget_type>
+		<value_type>float</value_type>
+		<unit>g</unit>
+		<optionsets/>
+		<conditions/>
+	</question>
+	<question dc:uri="https://rdmo.mardi4nfdi.de/terms/questions/samples/sample/taken-from">
+		<uri_prefix>https://rdmo.mardi4nfdi.de/terms</uri_prefix>
+		<uri_path>samples/sample/taken-from</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/sample/taken-from"/>
+		<is_collection>True</is_collection>
+		<is_optional>True</is_optional>
+		<text lang="en">Samples it was taken from</text>
+		<text lang="de">Proben, aus denen sie entnommen wurde</text>
+		<widget_type>select</widget_type>
+		<value_type>text</value_type>
+		<unit/>
+		<optionsets><optionset dc:uri="https://rdmo.mardi4nfdi.de/terms/options/sample-relatant-with-creation"/></optionsets>
+		<conditions/>
+	</question>
+</rdmo>

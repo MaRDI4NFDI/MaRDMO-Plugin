@@ -177,6 +177,21 @@ def test_a_wikidata_software_brings_portal_twins_and_no_chain(project, twins, fi
     assert page_of(documentation, 'software', TRAITLETS.id, 'software/description').get().text == 'Python library'
 
 
+def test_a_wikidata_algorithm_takes_the_software_the_portal_has(project, twins, filled):
+    '''NumPy implements it: the portal's item, in the relation and as page (filled there); its Wikidata item is none.'''
+    from MaRDMO.algorithm.handlers import Information
+    found, calls = filled
+    solver = ('wikidata:Q900100', 'LU solver', 'algorithm')
+    found[solver[0]] = Algorithm(implemented_by=[NUMPY, TRAITLETS])
+    documentation, item = selected(project, 'mardmo-algorithm-catalog', 'algorithm', solver)
+    Information()._fill_algorithm_batch(documentation, [item], catalog='mardmo-algorithm-catalog')
+
+    assert relatants(documentation, 'algorithm', solver[0], 'algorithm/software-relatant') == [
+        'mardi:Q11', TRAITLETS.id]
+    assert pages(documentation, 'software') == {'mardi:Q11', TRAITLETS.id}
+    assert calls == [('Algorithm', [solver[0]]), ('Software', ['mardi:Q11'])]
+
+
 def test_a_wikidata_item_on_a_page_keeps_its_page(project, twins, filled):
     '''NumPy, already a page with its Wikidata ID, is not replaced: the documentation keeps one NumPy.'''
     from MaRDMO.algorithm.handlers import Information

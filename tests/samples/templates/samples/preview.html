@@ -1,0 +1,11 @@
+{% load i18n mardmo_tags %}
+
+<h1 id="Sample">Material Samples</h1>
+{% for values in answers.sample.values %}
+    {% include "MaRDMO/partials/_name.html" with class="MATERIAL SAMPLE" name=values.Name %}
+    {% include "MaRDMO/partials/_short_description.html" with class="MATERIAL SAMPLE" description=values.Description name=values.Name %}
+    {% include "MaRDMO/partials/_id.html" with class="MATERIAL SAMPLE" id=values.ID %}
+    <p>Mass: {{ values.Mass }} g</p>
+    {% include "MaRDMO/partials/_relation_block_single.html" with anchor="S2S" title="Samples" relation="taken from" relatants=values.RelationS class="MATERIAL SAMPLE" field="RelationS" %}
+    {% remaining_marks values %}
+{% endfor %}

@@ -773,6 +773,49 @@ def test_a_changed_kind_leaves_only_its_class(si_model, someone_else, has):
     assert found == ([('changed', 'put'), ('removed', 'delete')] if has == 'old twice' else [('removed', 'delete')])
 
 
+def contact_rate_as_kind(documentation):
+    '''The contact rate (tab quantity 3) curated into a quantity kind: the gate of the export.'''
+    curate(documentation, 'quantity', 3, True)
+    kind = documentation.values.get(attribute__uri__endswith='/domain/quantity/is-quantity-or-quantity-kind',
+                                    set_index=3)
+    change(kind, option=Option.objects.get(uri=kind.option.uri + '-kind'))
+    return run(documentation)
+
+
+def class_claims(entity, qid='Q6673793'):
+    '''The claims of the class "quantity" of the portal item *qid* (none for another *entity*).'''
+    quantity = SECTION_MARKERS['model']['quantity'].qids()['class']
+    return [claim for claim in entity['claims'].get(get_properties()['instance of'], [])
+            if entity['id'] == qid and claim['mainsnak']['datavalue']['value']['id'] == quantity]
+
+
+def test_a_kind_whose_class_has_a_qualifier_on_the_portal_is_not_replaced(si_model, someone_else):
+    '''MaRDMO does not show the qualifier, so replacing the class would lose it without a word.'''
+    def edit(entity):
+        for claim in class_claims(entity):
+            claim['qualifiers'] = {'P1': [copy.deepcopy(claim['mainsnak'])]}
+    someone_else(edit)
+    gate = contact_rate_as_kind(si_model[0])
+    assert not gate.clear
+    assert [problem.message for problem in gate.problems if 'instance of: quantity' in problem.message
+            and 'has qualifiers or references on the MaRDI Portal' in problem.message]
+
+
+def test_a_changed_kind_is_added_where_the_portal_lost_the_class(si_model, someone_else):
+    def edit(entity):
+        gone = class_claims(entity)
+        if gone:
+            prop = get_properties()['instance of']
+            entity['claims'][prop] = [claim for claim in entity['claims'][prop] if claim not in gone]
+    someone_else(edit)
+    gate = contact_rate_as_kind(si_model[0])
+    assert gate.clear, gate.problems
+    [added] = [entry for entry in edits(gate) if 'instance of' in entry['new']]
+    assert (added['kind'], added['method'], added['qid'], added['old']) == ('added', 'post', 'Q6673793', '')
+    kind = SECTION_MARKERS['model']['quantity kind'].qids()['class']
+    assert added['payload']['statement']['value']['content'] == kind
+
+
 @pytest.mark.parametrize('through', [True, False])
 def test_a_changed_kind_takes_its_qudt_id_off_the_tab(si_model, through):
     '''Before, the ID deleted on the portal stayed in the tab, which was locked again: the next export stopped (#241).'''
