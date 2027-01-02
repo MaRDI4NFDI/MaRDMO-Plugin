@@ -150,12 +150,12 @@ baseline.
   portal item shows a line below RDMO's tab bar, as the review of imported
   answers does (#361), and below the review's line when the tab has both.
   Grey with a lock: the item's QID (a link to the portal), that it is locked,
-  and "Curate this item on the MaRDI Portal".  Orange: the locked page has
+  and "Unlock this item for editing".  Orange: the locked page has
   answers MaRDMO did not load (`unloaded`: additions, or loaded answers changed
   in MaRDMO 0.8.x, which locked nothing); how many, with "Restore the portal's
-  state" and "Curate …".  Blue while curating: how many answers were changed or
-  added, and "Stop curating".  After changes, "Stop curating" asks: "Restore
-  the portal's state" or "Keep curating".  Each switch reloads the page, which
+  state" and "Unlock …".  Blue while curating: how many answers were changed or
+  added, and "Lock again".  After changes, "Lock again" asks: "Restore
+  the portal's state" or "Keep editing".  Each switch reloads the page, which
   stays on its tab, so that RDMO shows the answers with their new `disabled`.
   On a locked page the script also hides "Add answer", "Add block", "Copy
   block" and "Remove block" of a row with locked answers, and makes questions

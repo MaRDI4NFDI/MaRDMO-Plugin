@@ -6,14 +6,14 @@ loaded answers out (their "disabled"), and MaRDMO's server refuses changing them
 (MaRDMO.views.show_curation).
 
 - Below the tab bar (below the review's line of #361, if the tab has one), a line says that the tab is
-  a portal item and locked, with "Curate this item on the MaRDI Portal"; while curating, how many
-  answers were changed or added, with "Stop curating".
+  a portal item and locked, with "Unlock this item for editing"; while curating, how many
+  answers were changed or added, with "Lock again".
 - On a locked tab nothing can be added: no "Add answer", "Add block", "Copy block", and the questions
   without an answer are greyed out and cannot be used ("inert"; RDMO can disable stored answers only).
   The question that selects the item stays free. Additions from an import or an earlier version stay
   usable, so that the user can remove them; the line counts them, with "Restore the portal's state".
 - Stopping after changes asks in the line: restore the portal's state (the loaded answers get what the
-  portal says again, and are locked), or keep curating.
+  portal says again, and are locked), or keep editing.
 - After switching, the page is loaded again: RDMO shows the answers locked or free (it keeps the tab).
 - RDMO's dialog for deleting the tab says that this deletes nothing on the portal.
 - A row of a block whose answers are locked gets no "Remove block" (RDMO offers it for every row;

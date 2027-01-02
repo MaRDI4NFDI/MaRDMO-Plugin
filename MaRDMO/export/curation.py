@@ -286,7 +286,7 @@ def _portal(qids, api_url, deadline):
                                          waits=check_waits(), deadline=deadline))
         except (requests.exceptions.RequestException, ValueError) as error:
             _logger.warning('The curated items could not be read: %s', error)
-            raise PortalUnavailable(_('Could not read the curated items on the MaRDI Portal (API not reachable). '
+            raise PortalUnavailable(_('Could not read the unlocked items on the MaRDI Portal (API not reachable). '
                                       'Nothing was exported; please try again later.')) from error
     return entities
 

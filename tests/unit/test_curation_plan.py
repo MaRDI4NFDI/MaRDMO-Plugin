@@ -218,7 +218,7 @@ def test_the_portal_not_answering_stops_the_export(monkeypatch):
         raise requests.ConnectionError('down')
     monkeypatch.setattr(curation, 'get_entities', unreachable)
     monkeypatch.setattr(curation, '_tabs', lambda project: {})
-    with pytest.raises(curation.PortalUnavailable, match='Could not read the curated items'):
+    with pytest.raises(curation.PortalUnavailable, match='Could not read the unlocked items'):
         plan({}, {})
 
 

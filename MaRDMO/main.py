@@ -218,9 +218,9 @@ UNCONFIRMED_HINT = _('Answers imported from a source wait for your check. Check 
 SYMBOLS_HINT = _('Formulas have symbols that no symbol table connects to a quantity. Add them to a table in the '
                  'questionnaire or confirm them in the preview, then export. Nothing was exported.')
 ADDITIONS_HINT = _('Tabs of MaRDI Portal items are locked, but something was added or changed on them. In the questionnaire, choose '
-                   '"Curate this item on the MaRDI Portal" or "Restore the portal\'s state" on each of these tabs, then export. '
+                   '"Unlock this item for editing" or "Restore the portal\'s state" on each of these tabs, then export. '
                    'Nothing was exported.')
-CURATE_HINT = _('The export changes items of the MaRDI Portal you curate. Confirm the changes in the preview '
+CURATE_HINT = _('The export changes items of the MaRDI Portal you unlocked. Confirm the changes in the preview '
                 '("I want to change these items on the MaRDI Portal"), then export. Nothing was exported.')
 UNREACHABLE_HINT = _('The MaRDI Portal is not reachable at the moment, so the documentation could not be '
                      'checked completely. Nothing was exported; please try again shortly.')

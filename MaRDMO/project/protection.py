@@ -50,12 +50,12 @@ from .baseline import STORE, baseline_of, is_own, loaded_pages, locked_places, p
 from .records import DOMAIN, page_of, section_of
 from .writes import get_attribute, internal_write
 
-MESSAGE = _('This answer was loaded from the MaRDI Portal and is protected. To change it, choose "Curate this item '
-            'on the MaRDI Portal" above the questions of this tab.')
+MESSAGE = _('This answer was loaded from the MaRDI Portal and is protected. To change it, choose "Unlock this item '
+            'for editing" above the questions of this tab.')
 
 
-ADD_MESSAGE = _('This tab is an item of the MaRDI Portal and is locked. To add something, choose "Curate this item '
-                'on the MaRDI Portal" above the questions of this tab.')
+ADD_MESSAGE = _('This tab is an item of the MaRDI Portal and is locked. To add something, choose "Unlock this item '
+                'for editing" above the questions of this tab.')
 
 
 def _place_of(value):

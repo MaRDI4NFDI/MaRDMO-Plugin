@@ -1,8 +1,8 @@
 '''The portal line of a tab of a MaRDI Portal item in RDMO 3's questionnaire (MaRDMO/js/curation.js, #241).
 
 The SI model selected (tests/db/test_baseline.py): its tab shows below the tab
-bar that it is a portal item and locked, with "Curate this item on the MaRDI
-Portal"; nothing can be added to it (#468).  Switching loads the page again on the same
+bar that it is a portal item and locked, with "Unlock this item for
+editing"; nothing can be added to it (#468).  Switching loads the page again on the same
 tab; stopping after changes asks to restore the portal's state or keep
 curating.  Locked rows have no "Remove block"; RDMO's dialog for deleting the
 tab says that nothing is deleted on the portal.
@@ -52,7 +52,7 @@ def test_a_portal_tab_is_locked_with_the_switch(opened):
     assert 'alert-secondary' in bar.get_attribute('class')
     assert 'This tab is the MaRDI Portal item Q6675167. It is locked' in bar.inner_text()
     assert bar.locator('a').get_attribute('href').endswith('Q6675167')
-    assert bar.locator('button').inner_text() == 'Curate this item on the MaRDI Portal'
+    assert bar.locator('button').inner_text() == 'Unlock this item for editing'
     expect(description(page)).to_be_disabled()
     # The rows of loaded relations have no "Remove block"
     blocks = page.locator('.project-questionnaire-block[data-mardmo-locked]')
@@ -79,12 +79,12 @@ def test_curating_unlocks_and_stopping_after_changes_asks(opened):
     page.locator(BAR).locator('button').click()
     expect(page.locator(BAR)).to_contain_text('You changed or added 1 answers', timeout=10000)
     screenshot(page.locator(BAR), 'curation-ask')
-    # Keep curating: nothing changes
-    page.locator(BAR).locator('button', has_text='Keep curating').click()
+    # Keep editing: nothing changes
+    page.locator(BAR).locator('button', has_text='Keep editing').click()
     expect(page.locator(BAR)).to_contain_text('Changed or added: 1.')
     assert loaded_description(documentation) == 'curated by the user'
 
-    page.locator(BAR).locator('button', has_text='Stop curating').click()
+    page.locator(BAR).locator('button', has_text='Lock again').click()
     page.locator(BAR).locator('button', has_text="Restore the portal's state").click()
     page.wait_for_selector(f'{BAR}.alert-secondary', timeout=30000)
     expect(description(page)).to_be_disabled(timeout=10000)

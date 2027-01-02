@@ -194,7 +194,7 @@
         <p>
             {% blocktranslate trimmed %}
             These items are on the MaRDI Portal and their tabs are locked, but something was added or changed on
-            them, e.g. by an import. Choose on each tab in the questionnaire: "Curate this item on the MaRDI Portal"
+            them, e.g. by an import. Choose on each tab in the questionnaire: "Unlock this item for editing"
             to send it to the portal, or "Restore the portal's state". Then open the preview again.
             {% endblocktranslate %}
         </p>
@@ -291,7 +291,7 @@
             {% blocktranslate trimmed %}
             These items are on the MaRDI Portal already and lack something, or have a value the portal
             should not have. The export does not need it: you can export as it is. On a tab whose item you
-            curate, you can add what is missing and correct a value; the export sends it to the portal.
+            unlocked, you can add what is missing and correct a value; the export sends it to the portal.
             {% endblocktranslate %}
         </p>
         <ul class="mardmo-problems">
@@ -315,9 +315,9 @@
 {% if gate.locked_items %}
 <p class="mardmo-note" id="locked-portal-items">
     {% blocktranslate trimmed count counter=gate.locked_items %}
-    {{ counter }} portal item could be completed. To see what is missing, choose "Curate this item on the MaRDI Portal" on its tab in the questionnaire.
+    {{ counter }} portal item could be completed. To see what is missing, choose "Unlock this item for editing" on its tab in the questionnaire.
     {% plural %}
-    {{ counter }} portal items could be completed. To see what is missing, choose "Curate this item on the MaRDI Portal" on their tabs in the questionnaire.
+    {{ counter }} portal items could be completed. To see what is missing, choose "Unlock this item for editing" on their tabs in the questionnaire.
     {% endblocktranslate %}
 </p>
 {% endif %}
