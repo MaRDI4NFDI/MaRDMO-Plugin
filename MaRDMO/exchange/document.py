@@ -24,7 +24,7 @@ from ..core.ids import (NEW_ITEM, TAG_RE, is_item_id, is_portal_item, is_user_id
 from ..core.tabs import tab_name
 from ..project.provenance import Provenance, provenance_of, record, recorded_pages
 from ..project.records import section_of
-from .layout import layout
+from .layout import joined, layout
 from .provenance import ID_KEY, PROVENANCE, check_provenance
 
 FORMAT = 'mardmo-documentation/1'
@@ -128,7 +128,7 @@ def _pages(section, values):
             if position is None:
                 target[key] = entry
             else:
-                target.setdefault(key, {})[position] = entry
+                target.setdefault(key, {})[(item.part or 0, position)] = entry
     return pages
 
 
@@ -138,7 +138,7 @@ def _item(section, page):
         return {key: _ordered(entry) if isinstance(entry, dict) and _indexed(entry) else entry
                 for key, entry in entries.items()}
 
-    answers = plain(page['fields'])
+    answers = plain(_asked(section, page['fields']))
     for group, rows in page['groups'].items():
         answers[group] = _ordered(rows)
     blocks = {name: [plain(row) for row in _ordered(rows)] for name, rows in page['blocks'].items()}
@@ -151,7 +151,34 @@ def _item(section, page):
 
 
 def _indexed(entry):
-    return all(isinstance(key, int) for key in entry)
+    '''Whether *entry* is a list as :func:`_pages` reads it: ``{(part, position): entry}``.'''
+    return all(isinstance(key, tuple) for key in entry)
+
+
+def _asked(section, entries):
+    '''*entries* (the answers of a page, by name) without those of a part that RDMO does not ask on it.
+
+    Nobody sees them in the interview, and the document could not be written again (:func:`check_document`).
+    '''
+    kept = dict(entries)
+    for item in section.fields:
+        if item.part is None or item.name not in kept or _fits(section, item, entries):
+            continue
+        left = {place: entry for place, entry in kept.pop(item.name).items() if place[0] != item.part}
+        if left:
+            kept[item.name] = left
+    return kept
+
+
+def _fits(section, part, answers):
+    '''Whether *answers* (of an item of *section*, by name) let RDMO ask the question *part* of a joined answer.
+
+    Also while the answer it depends on is missing: that is for the checks to report.
+    '''
+    names = {item.uri: item for item in section.fields}
+    given = [(names[uri].slug(option), answers[names[uri].name]) for uri, option in part.conditions
+             if uri in names and answers.get(names[uri].name)]
+    return not given or any(wanted == answer for wanted, answer in given)
 
 
 # Checking
@@ -166,8 +193,10 @@ def fields_of(section):
             blocks.setdefault(item.block, {})[item.name] = item
         elif item.group:
             groups.setdefault(item.group, {})[item.name] = item
-        else:
+        elif item.part is None:
             answers[item.name] = item
+        else:
+            answers[item.name] = joined([*(answers[item.name].parts if item.name in answers else ()), item])
     return answers, groups, blocks
 
 
@@ -264,6 +293,8 @@ def check_document(document, catalog):
                 slug = single.get('option') if isinstance(single, dict) else single
                 if slug not in question.options:
                     problems.append(f'{where}: no option {slug!r}')
+                elif question.parts and not _fits(sections[item[SECTION]], question.part_of(slug), item[ANSWERS]):
+                    problems.append(f'{where}: {slug!r} does not fit {_depends(sections[item[SECTION]], question, slug, item)}')
             if question.external_id:
                 identifier = single if isinstance(single, str) else (single or {}).get('id')
                 if not identifier:
@@ -273,6 +304,13 @@ def check_document(document, catalog):
                 elif identifier not in ids and not (isinstance(single, dict) and single.get('text')):
                     problems.append(f'{where}: {identifier!r} is no item of the document and has no text')
     return problems + check_provenance(document)
+
+
+def _depends(section, question, slug, item):
+    '''The answer of *item* that the option *slug* of the joined *question* does not fit: ``kind 'quantity'``.'''
+    sources = {uri for uri, __ in question.part_of(slug).conditions}
+    return ', '.join(f'{source.name} {item[ANSWERS].get(source.name)!r}' for source in section.fields
+                     if source.uri in sources)
 
 
 def provenance_hints(document, catalog):
@@ -528,6 +566,11 @@ def write_document(project, document):
                             external_id=external_id or '', value_type='text'))
 
     def put(question, entry, page, block=0):
+        if question.parts:
+            for part in question.parts:
+                put(part, [single for single in (entry if isinstance(entry, list) else [entry])
+                           if single.get('option') in part.options], page, block)
+            return
         set_prefix, set_index, set_collection = question.storage(page, block)
         entries = entry if question.collection_index and isinstance(entry, list) else [entry]
         for position, single in enumerate(entries):

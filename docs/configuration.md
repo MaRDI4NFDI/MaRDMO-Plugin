@@ -3,7 +3,7 @@
 The [installation](index.md#installation) covers what every instance needs.
 This page explains the parts an operator may want to know more about or
 change.  After every change, `python manage.py check` reports what is
-missing (`MaRDMO.W001` to `MaRDMO.W007`, see below; `MaRDMO.W004` is gone with
+missing (`MaRDMO.W001` to `MaRDMO.W008`, see below; `MaRDMO.W004` is gone with
 RDMO 3).  It asks for the parts of the questionnaires only if the settings offer
 them (an export of MaRDMO or the searches of its dropdowns).
 
@@ -256,7 +256,11 @@ versions means following the notes of each version in between.  From MaRDMO
 0.6 or earlier, this includes the new option set providers of
 [0.7.0](https://github.com/MaRDI4NFDI/MaRDMO-Plugin/releases/tag/v0.7.0): the
 settings import MaRDMO's providers as a whole instead of listing them one by
-one.  From 0.8.x to 0.9.0, `python manage.py mardmo_lock` marks what the
-existing projects loaded from the MaRDI Portal as locked (RDMO's
-`disabled`, [curating](concepts/curation.md#protection)); it can run again at
-any time.
+one.  From 0.8.x to 0.9.0, run `python manage.py mardmo_lock` after importing the
+questionnaire. It moves the QUDT IDs of the existing projects to the questions
+that ask them now (one for quantities, one for quantity kinds; until then they
+are neither shown nor exported, and `python manage.py check` warns,
+`MaRDMO.W008`), and marks what the projects loaded from the MaRDI Portal as
+locked (RDMO's `disabled`, [curating](concepts/curation.md#protection)). It can
+run again at any time. Project files of earlier versions are moved when they
+are imported.

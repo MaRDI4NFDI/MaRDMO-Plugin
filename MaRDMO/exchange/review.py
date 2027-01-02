@@ -124,7 +124,10 @@ def _places(section, page, claim, answers, questions):
     elif key in groups:
         fields = list(groups[key].values())
     elif key in answers_of:
-        fields = [answers_of[key]]
+        field = answers_of[key]
+        # A joined answer: the questions that have it, the others RDMO does not show (#440)
+        given = {value.attribute.uri for value in answers if value.option_id or value.text}
+        fields = [part for part in field.parts if part.uri in given] if field.parts else [field]
     else:
         return []
     places = []

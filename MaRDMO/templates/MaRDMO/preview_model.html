@@ -209,14 +209,13 @@
 
     <b>{% translate "Class" %}</b>: {{ values.QorQK|default:"-" }}{% marks values "QorQK" before=" " %} <br>
 
-    {% for reference in values.reference.values %}
-        {% if reference.0 == option.qudt_quantitykind_id %}
-            <b>{% translate "QUDT Quantity Kind ID" %}</b>: {{ reference.1|default:"-" }} <br>
-        {% elif reference.0 == option.qudt_constant_id %}
-            <b>{% translate "QUDT Constant ID" %}</b>: {{ reference.1|default:"-" }} <br>
-        {% endif %}
+    {% for reference in values.referenceQuantityKind.values %}
+        <b>{% translate "QUDT Quantity Kind ID" %}</b>: {{ reference.1|default:"-" }} <br>
     {% endfor %}
-    {% marks values "reference" as reference_marks %}{% if reference_marks %}{{ reference_marks }} <br>{% endif %}
+    {% for reference in values.referenceQuantity.values %}
+        <b>{% translate "QUDT Constant ID" %}</b>: {{ reference.1|default:"-" }} <br>
+    {% endfor %}
+    {% marks values "referenceQuantityKind" "referenceQuantity" as reference_marks %}{% if reference_marks %}{{ reference_marks }} <br>{% endif %}
 
     {# Include Quantity [Kind] ID #}
     {% include "MaRDMO/partials/_id.html" with class="QUANTITY / QUANTITY KIND" id=values.ID %}

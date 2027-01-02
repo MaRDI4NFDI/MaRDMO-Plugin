@@ -60,6 +60,7 @@ The declaration holds:
 | `validators` | the pre-save validators of its questions |
 | `targets`, `fills` | where related items go, and how an item of the MaRDI Portal or Wikidata is filled in |
 | `routing` | the relations a publication of the catalog can have |
+| `moved` | answers whose question was replaced by others: the old attribute, and the new question for each option |
 
 The questions are named by `(question set, question)` of its `questions.json`,
 classes and functions by their import path.  What several catalogs share

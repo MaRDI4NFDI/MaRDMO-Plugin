@@ -12740,11 +12740,11 @@
 			<updated>2026-01-01T00:00:00+00:00</updated>
 		</value>
 		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/reference"/>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/reference-quantity"/>
 			<set_prefix>0</set_prefix>
 			<set_index>0</set_index>
 			<set_collection>False</set_collection>
-			<collection_index>1</collection_index>
+			<collection_index>0</collection_index>
 			<text>SpeedOfLight_Vacuum</text>
 			<option dc:uri="https://rdmo.mardi4nfdi.de/terms/options/mathmoddb/qudt-constant-id"/>
 			<file/>
@@ -12755,7 +12755,7 @@
 			<updated>2026-01-01T00:00:00+00:00</updated>
 		</value>
 		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/reference"/>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/reference-quantity-kind"/>
 			<set_prefix>13</set_prefix>
 			<set_index>0</set_index>
 			<set_collection/>
@@ -12770,7 +12770,7 @@
 			<updated>2026-01-01T00:00:00+00:00</updated>
 		</value>
 		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/reference"/>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/reference-quantity-kind"/>
 			<set_prefix>14</set_prefix>
 			<set_index>0</set_index>
 			<set_collection/>
@@ -12785,7 +12785,7 @@
 			<updated>2026-01-01T00:00:00+00:00</updated>
 		</value>
 		<value>
-			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/reference"/>
+			<attribute dc:uri="https://rdmo.mardi4nfdi.de/terms/domain/quantity/reference-quantity-kind"/>
 			<set_prefix>3</set_prefix>
 			<set_index>0</set_index>
 			<set_collection>False</set_collection>

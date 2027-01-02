@@ -103,6 +103,9 @@ class Registration:
                      (:func:`MaRDMO.components.publication.constants.routing`): rules with the
                      ``classes`` of the related items, the relation types
                      (``props``, ``relation``) and the answer (``relatant``).
+        moved:       The answers that moved to another question, by their option:
+                     ``{old attribute: {option key: question}}``
+                     (:mod:`MaRDMO.project.moved`).
     '''
     catalogs: tuple
     questions: dict = field(default_factory=dict)
@@ -113,6 +116,7 @@ class Registration:
     targets: str = ''
     fills: dict = field(default_factory=dict)
     routing: tuple = ()
+    moved: dict = field(default_factory=dict)
 
     @property
     def question_set(self):

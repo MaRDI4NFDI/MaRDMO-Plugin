@@ -16,7 +16,7 @@ msgstr "Algorithmus"
 msgid "Algorithmic Task"
 msgstr "Algorithmische Aufgabe"
 
-#: MaRDMO/algorithm/checks.py:43 MaRDMO/algorithm/checks.py:94 MaRDMO/algorithm/checks.py:101 MaRDMO/algorithm/checks.py:102 MaRDMO/algorithm/checks.py:107 MaRDMO/algorithm/checks.py:112 MaRDMO/core/constants.py:60 MaRDMO/exchange/preview.py:92 MaRDMO/export/success.py:28 MaRDMO/workflow/checks.py:216 MaRDMO/workflow/checks.py:234 MaRDMO/workflow/checks.py:242 MaRDMO/workflow/checks.py:243 MaRDMO/workflow/checks.py:246 MaRDMO/workflow/constants.py:24 MaRDMO/templates/MaRDMO/preview_algorithm.html:19 MaRDMO/templates/MaRDMO/preview_algorithm.html:54 MaRDMO/templates/MaRDMO/preview_algorithm.html:72 MaRDMO/templates/MaRDMO/preview_workflow.html:109 MaRDMO/templates/MaRDMO/preview_workflow.html:117 MaRDMO/templates/MaRDMO/preview_workflow.html:135
+#: MaRDMO/algorithm/checks.py:43 MaRDMO/algorithm/checks.py:94 MaRDMO/algorithm/checks.py:101 MaRDMO/algorithm/checks.py:102 MaRDMO/algorithm/checks.py:107 MaRDMO/algorithm/checks.py:112 MaRDMO/core/constants.py:60 MaRDMO/exchange/preview.py:94 MaRDMO/export/success.py:28 MaRDMO/workflow/checks.py:216 MaRDMO/workflow/checks.py:234 MaRDMO/workflow/checks.py:242 MaRDMO/workflow/checks.py:243 MaRDMO/workflow/checks.py:246 MaRDMO/workflow/constants.py:24 MaRDMO/templates/MaRDMO/preview_algorithm.html:19 MaRDMO/templates/MaRDMO/preview_algorithm.html:54 MaRDMO/templates/MaRDMO/preview_algorithm.html:72 MaRDMO/templates/MaRDMO/preview_workflow.html:109 MaRDMO/templates/MaRDMO/preview_workflow.html:117 MaRDMO/templates/MaRDMO/preview_workflow.html:135
 msgid "Software"
 msgstr "Software"
 
@@ -32,7 +32,7 @@ msgstr "Programmiersprache"
 msgid "Missing Reference"
 msgstr "Referenz fehlt"
 
-#: MaRDMO/algorithm/checks.py:169 MaRDMO/algorithm/checks.py:177 MaRDMO/algorithm/checks.py:182 MaRDMO/core/constants.py:62 MaRDMO/export/checks.py:730 MaRDMO/export/checks.py:742 MaRDMO/export/checks.py:752 MaRDMO/export/checks.py:765 MaRDMO/export/success.py:31 MaRDMO/model/checks.py:478 MaRDMO/workflow/checks.py:396 MaRDMO/workflow/checks.py:404 MaRDMO/workflow/checks.py:412 MaRDMO/workflow/checks.py:417 MaRDMO/workflow/constants.py:27
+#: MaRDMO/algorithm/checks.py:169 MaRDMO/algorithm/checks.py:177 MaRDMO/algorithm/checks.py:182 MaRDMO/core/constants.py:62 MaRDMO/export/checks.py:730 MaRDMO/export/checks.py:742 MaRDMO/export/checks.py:752 MaRDMO/export/checks.py:765 MaRDMO/export/success.py:31 MaRDMO/model/checks.py:466 MaRDMO/workflow/checks.py:396 MaRDMO/workflow/checks.py:404 MaRDMO/workflow/checks.py:412 MaRDMO/workflow/checks.py:417 MaRDMO/workflow/constants.py:27
 msgid "Publication"
 msgstr "Publikation"
 
@@ -274,11 +274,11 @@ msgstr "Berechnungsaufgabe"
 msgid "Formula"
 msgstr "Formel"
 
-#: MaRDMO/core/constants.py:57 MaRDMO/model/checks.py:305 MaRDMO/model/checks.py:310 MaRDMO/model/checks.py:312 MaRDMO/model/checks.py:316 MaRDMO/model/checks.py:318 MaRDMO/model/checks.py:322 MaRDMO/model/checks.py:329 MaRDMO/model/checks.py:334 MaRDMO/model/checks.py:337 MaRDMO/model/checks.py:341 MaRDMO/model/checks.py:344 MaRDMO/model/checks.py:347 MaRDMO/model/checks.py:349 MaRDMO/model/checks.py:350 MaRDMO/model/checks.py:359
+#: MaRDMO/core/constants.py:57 MaRDMO/model/checks.py:305 MaRDMO/model/checks.py:316 MaRDMO/model/checks.py:318 MaRDMO/model/checks.py:322 MaRDMO/model/checks.py:325 MaRDMO/model/checks.py:329 MaRDMO/model/checks.py:332 MaRDMO/model/checks.py:335 MaRDMO/model/checks.py:337 MaRDMO/model/checks.py:338 MaRDMO/model/checks.py:347
 msgid "Quantity [Kind]"
 msgstr "Quantität [-sart]"
 
-#: MaRDMO/core/constants.py:58 MaRDMO/export/success.py:30 MaRDMO/model/checks.py:407 MaRDMO/model/checks.py:429 MaRDMO/workflow/checks.py:115
+#: MaRDMO/core/constants.py:58 MaRDMO/export/success.py:30 MaRDMO/model/checks.py:395 MaRDMO/model/checks.py:417 MaRDMO/workflow/checks.py:115
 msgid "Academic Discipline"
 msgstr "Akademische Disziplin"
 
@@ -374,139 +374,139 @@ msgstr "Alias"
 msgid "Detailed description"
 msgstr "Detaillierte Beschreibung"
 
-#: MaRDMO/exchange/preview.py:89 MaRDMO/export/checks.py:670 MaRDMO/templates/MaRDMO/partials/_doc_entries.html:5 MaRDMO/templates/MaRDMO/preview_model_basics.html:79
+#: MaRDMO/exchange/preview.py:89 MaRDMO/exchange/preview.py:90 MaRDMO/export/checks.py:670 MaRDMO/templates/MaRDMO/partials/_doc_entries.html:5 MaRDMO/templates/MaRDMO/preview_model_basics.html:79
 msgid "Reference"
 msgstr "Referenz"
 
-#: MaRDMO/exchange/preview.py:89 MaRDMO/templates/MaRDMO/partials/_document_preview.html:62
+#: MaRDMO/exchange/preview.py:90 MaRDMO/templates/MaRDMO/partials/_document_preview.html:62
 msgid "Defining formula"
 msgstr "Definierende Formel"
 
-#: MaRDMO/exchange/preview.py:90 MaRDMO/export/success.py:143 MaRDMO/templates/MaRDMO/partials/_document_preview.html:103 MaRDMO/templates/MaRDMO/partials/_properties.html:2
+#: MaRDMO/exchange/preview.py:91 MaRDMO/export/success.py:143 MaRDMO/templates/MaRDMO/partials/_document_preview.html:103 MaRDMO/templates/MaRDMO/partials/_properties.html:2
 msgid "Properties"
 msgstr "Eigenschaften"
 
-#: MaRDMO/exchange/preview.py:90
+#: MaRDMO/exchange/preview.py:91
 msgid "Quantity or quantity kind"
 msgstr "Quantität oder Quantitätsart"
 
-#: MaRDMO/exchange/preview.py:91
+#: MaRDMO/exchange/preview.py:92
 msgid "Research problems"
 msgstr "Forschungsprobleme"
 
-#: MaRDMO/exchange/preview.py:91
+#: MaRDMO/exchange/preview.py:92
 msgid "Computational tasks"
 msgstr "Berechnungsaufgaben"
 
-#: MaRDMO/exchange/preview.py:92
+#: MaRDMO/exchange/preview.py:93
 msgid "Academic disciplines"
 msgstr "Akademische Disziplinen"
 
-#: MaRDMO/exchange/preview.py:92
+#: MaRDMO/exchange/preview.py:93
 msgid "Algorithmic tasks"
 msgstr "Algorithmische Aufgaben"
 
-#: MaRDMO/exchange/preview.py:93 MaRDMO/templates/MaRDMO/preview_algorithm.html:43 MaRDMO/templates/MaRDMO/preview_algorithm.html:75 MaRDMO/templates/MaRDMO/preview_algorithm.html:83
+#: MaRDMO/exchange/preview.py:94 MaRDMO/templates/MaRDMO/preview_algorithm.html:43 MaRDMO/templates/MaRDMO/preview_algorithm.html:75 MaRDMO/templates/MaRDMO/preview_algorithm.html:83
 msgid "Benchmarks"
 msgstr "Benchmarks"
 
-#: MaRDMO/exchange/preview.py:93
+#: MaRDMO/exchange/preview.py:94
 msgid "Input data sets"
 msgstr "Eingabe-Datensätze"
 
-#: MaRDMO/exchange/preview.py:93
+#: MaRDMO/exchange/preview.py:95
 msgid "Output data sets"
 msgstr "Ausgabe-Datensätze"
 
-#: MaRDMO/exchange/preview.py:94
+#: MaRDMO/exchange/preview.py:95
 msgid "Process steps"
 msgstr "Prozessschritte"
 
-#: MaRDMO/exchange/preview.py:94
+#: MaRDMO/exchange/preview.py:95
 msgid "Dependencies"
 msgstr "Abhängigkeiten"
 
-#: MaRDMO/exchange/preview.py:95
+#: MaRDMO/exchange/preview.py:96
 msgid "Programming languages"
 msgstr "Programmiersprachen"
 
-#: MaRDMO/exchange/preview.py:95
+#: MaRDMO/exchange/preview.py:96
 msgid "Research objective"
 msgstr "Forschungsziel"
 
-#: MaRDMO/exchange/preview.py:96
+#: MaRDMO/exchange/preview.py:97
 msgid "File format"
 msgstr "Dateiformat"
 
-#: MaRDMO/exchange/preview.py:96
+#: MaRDMO/exchange/preview.py:97
 msgid "Compute nodes"
 msgstr "Rechenknoten"
 
-#: MaRDMO/exchange/preview.py:96
+#: MaRDMO/exchange/preview.py:97
 msgid "Entry type"
 msgstr "Eintragstyp"
 
-#: MaRDMO/exchange/preview.py:97
+#: MaRDMO/exchange/preview.py:98
 msgid "Title"
 msgstr "Titel"
 
-#: MaRDMO/exchange/preview.py:97
+#: MaRDMO/exchange/preview.py:98
 msgid "Date"
 msgstr "Datum"
 
-#: MaRDMO/exchange/preview.py:97
+#: MaRDMO/exchange/preview.py:98
 msgid "Volume"
 msgstr "Band"
 
-#: MaRDMO/exchange/preview.py:97
+#: MaRDMO/exchange/preview.py:98
 msgid "Issue"
 msgstr "Heft"
 
-#: MaRDMO/exchange/preview.py:97
+#: MaRDMO/exchange/preview.py:98
 msgid "Pages"
 msgstr "Seiten"
 
-#: MaRDMO/exchange/preview.py:98
+#: MaRDMO/exchange/preview.py:99
 msgid "Authors"
 msgstr "Autorinnen und Autoren"
 
-#: MaRDMO/exchange/preview.py:98 MaRDMO/export/success.py:31 MaRDMO/templates/MaRDMO/partials/_publication.html:33
+#: MaRDMO/exchange/preview.py:99 MaRDMO/export/success.py:31 MaRDMO/templates/MaRDMO/partials/_publication.html:33
 msgid "Journal"
 msgstr "Zeitschrift"
 
-#: MaRDMO/exchange/preview.py:98 MaRDMO/templates/MaRDMO/partials/_publication.html:38
+#: MaRDMO/exchange/preview.py:99 MaRDMO/templates/MaRDMO/partials/_publication.html:38
 msgid "Language"
 msgstr "Sprache"
 
-#: MaRDMO/exchange/preview.py:99 MaRDMO/exchange/preview.py:457 MaRDMO/templates/MaRDMO/partials/_document_preview.html:69 MaRDMO/templates/MaRDMO/partials/_in_defining_formula.html:14
+#: MaRDMO/exchange/preview.py:100 MaRDMO/exchange/preview.py:461 MaRDMO/templates/MaRDMO/partials/_document_preview.html:69 MaRDMO/templates/MaRDMO/partials/_in_defining_formula.html:14
 msgid "Symbol"
 msgstr "Symbol"
 
-#: MaRDMO/exchange/preview.py:99 MaRDMO/exchange/preview.py:99 MaRDMO/templates/MaRDMO/preview_model.html:28 MaRDMO/templates/MaRDMO/preview_model.html:64 MaRDMO/templates/MaRDMO/preview_model.html:78 MaRDMO/templates/MaRDMO/preview_model.html:106 MaRDMO/templates/MaRDMO/preview_model_basics.html:22 MaRDMO/templates/MaRDMO/preview_model_basics.html:52 MaRDMO/templates/MaRDMO/preview_model_basics.html:63 MaRDMO/templates/MaRDMO/preview_model_basics.html:89
+#: MaRDMO/exchange/preview.py:100 MaRDMO/exchange/preview.py:100 MaRDMO/templates/MaRDMO/preview_model.html:28 MaRDMO/templates/MaRDMO/preview_model.html:64 MaRDMO/templates/MaRDMO/preview_model.html:78 MaRDMO/templates/MaRDMO/preview_model.html:106 MaRDMO/templates/MaRDMO/preview_model_basics.html:22 MaRDMO/templates/MaRDMO/preview_model_basics.html:52 MaRDMO/templates/MaRDMO/preview_model_basics.html:63 MaRDMO/templates/MaRDMO/preview_model_basics.html:89
 msgid "Formulas"
 msgstr "Formeln"
 
-#: MaRDMO/exchange/preview.py:100 MaRDMO/templates/MaRDMO/preview_model.html:253
+#: MaRDMO/exchange/preview.py:101 MaRDMO/templates/MaRDMO/preview_model.html:252
 msgid "Quantities"
 msgstr "Quantitäten"
 
-#: MaRDMO/exchange/preview.py:100
+#: MaRDMO/exchange/preview.py:101
 msgid "Quantity kinds"
 msgstr "Quantitätsarten"
 
-#: MaRDMO/exchange/preview.py:101
+#: MaRDMO/exchange/preview.py:102
 msgid "Related models"
 msgstr "Verwandte Modelle"
 
-#: MaRDMO/exchange/preview.py:101
+#: MaRDMO/exchange/preview.py:102
 msgid "Related formulas"
 msgstr "Verwandte Formeln"
 
-#: MaRDMO/exchange/preview.py:102
+#: MaRDMO/exchange/preview.py:103
 msgid "Related quantities"
 msgstr "Verwandte Quantitäten"
 
-#: MaRDMO/exchange/preview.py:102
+#: MaRDMO/exchange/preview.py:103
 msgid "Related items"
 msgstr "Verwandte Items"
 
@@ -911,11 +911,11 @@ msgstr "Folgende Punkte haben den Export verhindert:"
 msgid "{section} (Page {tab}): {message}"
 msgstr "{section} (Seite {tab}): {message}"
 
-#: MaRDMO/export/success.py:27 MaRDMO/model/checks.py:176 MaRDMO/model/checks.py:398 MaRDMO/model/checks.py:406 MaRDMO/model/constants.py:73
+#: MaRDMO/export/success.py:27 MaRDMO/model/checks.py:176 MaRDMO/model/checks.py:386 MaRDMO/model/checks.py:394 MaRDMO/model/constants.py:78
 msgid "Research Problem"
 msgstr "Forschungsproblem"
 
-#: MaRDMO/export/success.py:28 MaRDMO/model/checks.py:241 MaRDMO/model/checks.py:357 MaRDMO/model/checks.py:365 MaRDMO/model/checks.py:372 MaRDMO/model/checks.py:378 MaRDMO/templates/MaRDMO/partials/_document_preview.html:69 MaRDMO/templates/MaRDMO/partials/_in_defining_formula.html:15 MaRDMO/data/mathmoddb.json
+#: MaRDMO/export/success.py:28 MaRDMO/model/checks.py:241 MaRDMO/model/checks.py:345 MaRDMO/model/checks.py:353 MaRDMO/model/checks.py:360 MaRDMO/model/checks.py:366 MaRDMO/templates/MaRDMO/partials/_document_preview.html:69 MaRDMO/templates/MaRDMO/partials/_in_defining_formula.html:15 MaRDMO/data/mathmoddb.json
 msgid "Quantity"
 msgstr "Quantität"
 
@@ -1331,55 +1331,47 @@ msgstr "Quantität des Formelsymbols fehlt"
 msgid "Missing Quantity [Kind] Class"
 msgstr "Klasse der Quantität [-sart] fehlt"
 
-#: MaRDMO/model/checks.py:310
+#: MaRDMO/model/checks.py:309
 msgid "QUDT Quantity Kind ID selected, but no ID provided!"
 msgstr "QUDT-Quantitätsart-ID ausgewählt, aber keine ID angegeben!"
 
-#: MaRDMO/model/checks.py:313
+#: MaRDMO/model/checks.py:310
 msgid "Invalid QUDT Quantity Kind ID format: \"{value}\""
 msgstr "Ungültiges Format der QUDT-Quantitätsart-ID: \"{value}\""
 
-#: MaRDMO/model/checks.py:316
+#: MaRDMO/model/checks.py:311
 msgid "QUDT Constant ID selected, but no ID provided!"
 msgstr "QUDT-Konstanten-ID ausgewählt, aber keine ID angegeben!"
 
-#: MaRDMO/model/checks.py:319
+#: MaRDMO/model/checks.py:312
 msgid "Invalid QUDT Constant ID format: \"{value}\""
 msgstr "Ungültiges Format der QUDT-Konstanten-ID: \"{value}\""
 
-#: MaRDMO/model/checks.py:323
-msgid "QUDT Quantity Kind ID limited to Quantity Kinds!"
-msgstr "Die QUDT-Quantitätsart-ID gibt es nur für Quantitätsarten!"
-
-#: MaRDMO/model/checks.py:330
-msgid "QUDT Constant ID limited to Quantities!"
-msgstr "Die QUDT-Konstanten-ID gibt es nur für Quantitäten!"
-
-#: MaRDMO/model/checks.py:338
+#: MaRDMO/model/checks.py:326
 msgid "Inconsistent Quantity Definition (missing \\equiv)"
 msgstr "Widersprüchliche Definition der Quantität (\\equiv fehlt)"
 
-#: MaRDMO/model/checks.py:341
+#: MaRDMO/model/checks.py:329
 msgid "Missing Quantity Definition Element Information"
 msgstr "Angaben zu den Symbolen der Quantitätsdefinition fehlen"
 
-#: MaRDMO/model/checks.py:344
+#: MaRDMO/model/checks.py:332
 msgid "Missing Quantity Definition Symbol"
 msgstr "Symbol der Quantitätsdefinition fehlt"
 
-#: MaRDMO/model/checks.py:347
+#: MaRDMO/model/checks.py:335
 msgid "Missing Quantity Definition Quantity"
 msgstr "Quantität eines Symbols der Quantitätsdefinition fehlt"
 
-#: MaRDMO/model/checks.py:360
+#: MaRDMO/model/checks.py:348
 msgid "Missing Assumption (Quantity Approximation)"
 msgstr "Annahme fehlt (Approximation der Quantität)"
 
-#: MaRDMO/model/checks.py:458
+#: MaRDMO/model/checks.py:446
 msgid "The TeX check of the MaRDI Portal did not answer for some formulas."
 msgstr "Die TeX-Prüfung des MaRDI Portals hat für einige Formeln nicht geantwortet."
 
-#: MaRDMO/model/checks.py:479
+#: MaRDMO/model/checks.py:467
 msgid "Mathematical Model Entity"
 msgstr "Entität des mathematischen Modells"
 
@@ -2435,7 +2427,7 @@ msgstr "KEIN FORSCHUNGSPROBLEM DOKUMENTIERT"
 msgid "Class"
 msgstr "Klasse"
 
-#: MaRDMO/templates/MaRDMO/preview_model.html:214
+#: MaRDMO/templates/MaRDMO/preview_model.html:213
 msgid "QUDT Quantity Kind ID"
 msgstr "QUDT-Quantitätsart-ID"
 
@@ -2443,24 +2435,24 @@ msgstr "QUDT-Quantitätsart-ID"
 msgid "QUDT Constant ID"
 msgstr "QUDT-Konstanten-ID"
 
-#: MaRDMO/templates/MaRDMO/preview_model.html:229
+#: MaRDMO/templates/MaRDMO/preview_model.html:228
 #, python-format
 msgid "Definition of %(kind)s"
 msgstr "Definition von %(kind)s"
 
-#: MaRDMO/templates/MaRDMO/preview_model.html:242
+#: MaRDMO/templates/MaRDMO/preview_model.html:241
 msgid "other Quantities"
 msgstr "andere Quantitäten"
 
-#: MaRDMO/templates/MaRDMO/preview_model.html:245
+#: MaRDMO/templates/MaRDMO/preview_model.html:244
 msgid "Quantity Kinds"
 msgstr "Quantitätsarten"
 
-#: MaRDMO/templates/MaRDMO/preview_model.html:250
+#: MaRDMO/templates/MaRDMO/preview_model.html:249
 msgid "other Quantity Kinds"
 msgstr "andere Quantitätsarten"
 
-#: MaRDMO/templates/MaRDMO/preview_model.html:259
+#: MaRDMO/templates/MaRDMO/preview_model.html:258
 msgid "NO QUANTITY / QUANTITY KIND DOCUMENTED"
 msgstr "KEINE QUANTITÄT / QUANTITÄTSART DOKUMENTIERT"
 

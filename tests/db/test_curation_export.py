@@ -820,7 +820,7 @@ def test_a_changed_kind_is_added_where_the_portal_lost_the_class(si_model, someo
 def test_a_changed_kind_takes_its_qudt_id_off_the_tab(si_model, through):
     '''Before, the ID deleted on the portal stayed in the tab, which was locked again: the next export stopped (#241).'''
     documentation, _ = si_model
-    references = documentation.values.filter(attribute__uri__endswith='/domain/quantity/reference',
+    references = documentation.values.filter(attribute__uri__endswith='/domain/quantity/reference-quantity-kind',
                                              option__uri__endswith='/qudt-quantitykind-id').exclude(text='')
     reference = references.order_by('set_prefix').first()
     page = int(reference.set_prefix)
@@ -838,7 +838,7 @@ def test_a_changed_kind_takes_its_qudt_id_off_the_tab(si_model, through):
     left = references.filter(set_prefix=str(page)).count()
     if through:
         assert left == 0 and not baseline.curate
-        assert not [answer for answer in baseline.answers if answer[0].endswith('/quantity/reference')]
+        assert not [answer for answer in baseline.answers if answer[0].endswith('/quantity/reference-quantity-kind')]
     else:
         assert left == 1 and baseline.curate
 

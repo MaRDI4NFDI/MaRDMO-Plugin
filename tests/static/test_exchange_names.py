@@ -50,8 +50,9 @@ def test_a_name_is_used_once_on_a_page_and_once_in_a_group(section):
     for group in groups:
         names = [question['name'] for question in questions if question.get('group') == group]
         assert len(names) == len(set(names)), group
+    # The references of a quantity and of a quantity kind are one answer: RDMO asks one of the questions (#440)
     plain = [question['name'] for question in questions if 'group' not in question
-             and question['name'] not in ('relation', 'items', 'assumptions') and 'block' not in question]
+             and question['key2'] != 'referenceQuantity' and question['name'] not in ('relation', 'items', 'assumptions') and 'block' not in question]
     assert len(plain) == len(set(plain)) and not groups & set(plain)
 
 

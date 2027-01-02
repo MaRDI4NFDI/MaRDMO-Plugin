@@ -45,6 +45,25 @@ without its value, a documentation entry of a process step without its
 text.  A page without recorded answers (filled before MaRDMO 0.8.0, or
 without MaRDMO's fill-in) keeps the hints.
 
+### QUDT IDs
+
+A quantity kind is asked for its QUDT quantity kind ID
+(`quantity/reference-quantity-kind`), a quantity for its QUDT constant ID
+(`quantity/reference-quantity`); RDMO shows the question of the kind chosen
+in "Quantity or quantity kind?" (#440).
+
+- Choosing the other kind removes the ID of the one before
+  (`model/handlers.py`, `quantity_kind`): its question is hidden, so the user
+  could not remove it.
+- An ID filled in goes to its own question, also if it does not fit: the
+  portal has quantities with a quantity kind ID.  Such an ID is not shown,
+  checked or exported, and the portal keeps it (`PrepareModel.preview`).  The
+  same holds for an item without kind (often from Wikidata) until its kind is
+  chosen, but for the preview, which shows it.
+- A document of the [exchange format](exchange-format.md) with an ID that
+  does not fit the `kind` of its item cannot be imported; the message names
+  the item and the ID.
+
 ### An item related to itself
 
 No item can be related to itself, whatever the relation: the checks report

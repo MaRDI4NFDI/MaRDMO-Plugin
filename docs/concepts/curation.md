@@ -93,7 +93,9 @@ template of a new item (the page then has no baseline, and nothing is locked).
   its baseline says.  After RDMO copied a tab or imported from the parent
   project, the router sets the flags anew (`relock`): a copy that got no
   baseline is not greyed out.  Projects of 0.8.x have baselines but no
-  flags: `python manage.py mardmo_lock` sets them once after updating.
+  flags: `python manage.py mardmo_lock` sets them once after updating.  It
+  also moves answers whose question was replaced, in the baselines too
+  (`MaRDMO.project.moved`).
 - **The safety: MaRDMO's guard.**  RDMO's value API does not enforce
   `disabled`.  Through the questionnaire's value API, the router refuses
   changing a locked answer or making a new one in a locked place (pre-save),
@@ -221,9 +223,10 @@ A page whose curating is switched on sends the user's changes to its item
   class replaced on the portal (the class is a marker, which the export
   otherwise never changes on an existing item) and has only the new class
   afterwards; its relations and QUDT IDs follow the answers as every
-  statement does.  A QUDT ID that does not fit the new kind is deleted on the
-  portal and, once the export is through, also removed from the tab.  The
-  preview shows formulas and symbols as rendered TeX.
+  statement does.  The QUDT ID of the kind before leaves the tab as soon as
+  the other kind is chosen (its question is not shown any more, see
+  [QUDT IDs](validation.md#qudt-ids)), and the export deletes it on the
+  portal.  The preview shows formulas and symbols as rendered TeX.
 - **Markers stay.**  Apart from that class, curating never removes a marker
   (class, community, profile type): the export gives an item the markers of
   its sections, and these can change with the answers of other tabs (a

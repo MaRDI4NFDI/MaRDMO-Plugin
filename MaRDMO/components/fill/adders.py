@@ -535,7 +535,7 @@ def add_relations_flexible(project, data, props, index, statement):
             index['idx'] += 1
 
 
-def add_references(project, data, uri, set_index = 0, set_prefix = None, formats=None):
+def add_references(project, data, uri, set_index = 0, set_prefix = None, formats=None, keys=None):
     '''Write the reference entries from *data.reference* into the questionnaire.
 
     Does nothing when ``data.reference`` is empty.  Each entry in the
@@ -555,6 +555,9 @@ def add_references(project, data, uri, set_index = 0, set_prefix = None, formats
         set_prefix: Set-prefix of the parent entity page (optional).
         formats:    ``{option key: compiled pattern}`` the text of a reference
                     of that option must match (optional).
+        keys:       The option keys of the question, in its order, where the
+                    references of *data* belong to several questions: only
+                    these are written, each at its position here (optional).
     '''
     if not data.reference:
         return
@@ -562,7 +565,12 @@ def add_references(project, data, uri, set_index = 0, set_prefix = None, formats
     options = get_options()
     patterns = {options[key]: pattern for key, pattern in (formats or {}).items() if key in options}
 
-    for key, value in data.reference.items():
+    references = data.reference
+    if keys is not None:
+        positions = {options[key]: position for position, key in enumerate(keys)}
+        references = {positions[value[0]]: value for value in references.values() if value[0] in positions}
+
+    for key, value in references.items():
         option_uri, text = value[0], value[1]
         if option_uri in patterns and not patterns[option_uri].match(text or ''):
             continue

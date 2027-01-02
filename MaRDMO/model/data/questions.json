@@ -399,11 +399,20 @@
             "set_prefix": true,
             "collection_index": true
         },
-        "Reference": {
+        "Reference Quantity Kind": {
             "name": "references",
             "key1": "quantity",
-            "key2": "reference",
-            "uri": "domain/quantity/reference",
+            "key2": "referenceQuantityKind",
+            "uri": "domain/quantity/reference-quantity-kind",
+            "set_prefix": true,
+            "collection_index": true,
+            "option_text": true
+        },
+        "Reference Quantity": {
+            "name": "references",
+            "key1": "quantity",
+            "key2": "referenceQuantity",
+            "uri": "domain/quantity/reference-quantity",
             "set_prefix": true,
             "collection_index": true,
             "option_text": true
