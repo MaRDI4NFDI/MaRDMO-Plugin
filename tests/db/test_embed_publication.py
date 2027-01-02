@@ -108,8 +108,8 @@ def test_a_publication_the_portal_does_not_have(plan, interview, pick, recorded)
     assert found['title'].startswith('Lake Water Temperature Modeling in an Era of Climate Change')
     assert found['journal'] == ['Reviews of Geophysics'] and found['issn'] == ['8755-1209']
     assert found['year'] == '2024'
-    # It has an article number instead of pages
-    assert (found['volume'], found['issue'], found.get('pages')) == ('62', '1', None)
+    # It has an article number instead of pages (#462)
+    assert (found['volume'], found['issue'], found['pages']) == ('62', '1', 'e2023RG000816')
     # As the user typed it
     assert found['identifier'] == LAKES and found['link'] == 'https://doi.org/10.1029/2023RG000816'
     assert 'id' not in found
@@ -268,8 +268,8 @@ def test_what_was_filled_in_goes_with_the_publication(plan, interview, pick, ser
 
 @pytest.mark.parametrize('found, expected', [
     (('62', '1', '269-271'), {'volume': '62', 'issue': '1', 'pages': '269-271'}),
-    ((7, None, '12-'), {'volume': '7', 'pages': '12'}),
-    ((None, None, '-'), {}),
+    ((7, None, 'e217'), {'volume': '7', 'pages': 'e217'}),
+    ((None, None, None), {}),
 ])
 def test_volume_issue_and_pages(plan, interview, pick, services, found, expected):  # noqa: F811
     interview.start(plan)

@@ -92,7 +92,7 @@ The table below shows which field each source provides and how it maps to the Ma
 | Date | `date` | `published.date-parts` | `dates` (Issued) | `year` | `published.date-parts` |
 | Volume | `volume` | `volume` | `relatedItems[0].volume` | `source.series[0].volume` | `volume` |
 | Issue | `issue` | `issue` | `relatedItems[0].issue` | `source.series[0].issue` | `issue` |
-| Page | `page` | `page` | `firstPage`–`lastPage` | `source.page` | `page` |
+| Page | `page` | `page`, else `article-number` | `firstPage`–`lastPage` | `source.page` | `page`, else `article-number` |
 | DOI | `doi` | `DOI` | `doi` | `links[doi].identifier` | `DOI` |
 | Language | `languagelabel` | `language` | `language` | `language.languages` | `language` |
 | Authors | `authorInfos` (SPARQL) | `author[].given` + `family` + ORCiD | `creators[].givenName` + `familyName`, else `name` ("Family, Given" turned round), else `familyName` alone; no organizations; `nameIdentifiers[ORCID]` | `contributors.authors[].name` + `codes[0]` | `author[].given` + `family` + ORCiD |
