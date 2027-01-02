@@ -11,6 +11,8 @@ A document holds what MaRDMO reads of a project: answers that MaRDMO does
 not read (no text and no option, a gap's leftovers) are not in it; the
 pages are numbered anew and get their tab names (:func:`~MaRDMO.core.tabs.tab_name`).
 '''
+from itertools import count, takewhile
+
 from django.db import transaction
 from django.utils import timezone
 from rdmo.domain.models import Attribute
@@ -401,6 +403,41 @@ def record_provenance(project, document):
         recorded += record(project.pk, section_of(section.uri), page,
                            Provenance(own, provenance['producer'], provenance.get('date', ''), claims))
     return recorded
+
+
+def renew_claims(project, section, page):
+    '''Keep the claims on the page whose answers grew when the portal's joined them (#468).
+
+    A claim on a list has the whole list as its value (:func:`_claimed`),
+    and the list holds the portal's entries too now; a row may be the
+    portal's, which says the same and more.
+    '''
+    key = section_of(section.uri)
+    provenance = provenance_of(project, key, page)
+    if provenance is None:
+        return
+    item = next((item for found, index, item in _read_pages(project) if found.uri == section.uri and index == page), None)
+    renewed = False
+    for claim in provenance.claims:
+        if item is None or _still(claim, item, section) is not False:
+            continue
+        rows = [None] if claim.get('row') is None else count(1)
+        for now in takewhile(lambda now: now is not _NOTHING,
+                             (_claimed(claim['key'], row, item, section) for row in rows)):
+            if _includes(now, claim['value']):
+                claim['value'], renewed = now, True
+                break
+    if renewed:
+        record(project.pk, key, page, provenance)
+
+
+def _includes(now, before):
+    '''Whether the plain answer *now* says all that *before* says: a list with its entries, a row with its answers.'''
+    if isinstance(now, list) and isinstance(before, list):
+        return all(entry in now for entry in before)
+    if isinstance(now, dict) and isinstance(before, dict):
+        return all(key in now and _includes(now[key], value) for key, value in before.items())
+    return now == before
 
 
 def _claimed(key, row, item, section):

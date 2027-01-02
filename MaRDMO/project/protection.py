@@ -1,16 +1,21 @@
-'''The protection of what MaRDMO loaded from the MaRDI Portal (#241, step 3).
+'''The protection of the tabs MaRDMO loaded from the MaRDI Portal (#241, step 3; #468).
 
-An answer is *locked* if its page has a baseline
-(:mod:`~MaRDMO.project.baseline`), curating the item is switched off
-(:attr:`Baseline.curate <MaRDMO.project.baseline.Baseline.curate>`), and the
-answer is in a place the baseline has: the same attribute, prefix and indices
-(:func:`~MaRDMO.project.baseline.locked_places`).  A relation row is locked as
-a whole (type, relatant, assumptions, roles: all of them are baseline places).
-The page's own tab and ID answers stay free: choosing another item for the
-page (e.g. a portal item as the template of a new one) changes no statement.
-New places stay free where RDMO's questionnaire offers them, a new row or
-block; inside a question with a locked answer RDMO offers no further entry
-(decided 2026-12-27).
+A page is *locked* if it has a baseline (:mod:`~MaRDMO.project.baseline`) and
+curating its item is switched off
+(:attr:`Baseline.curate <MaRDMO.project.baseline.Baseline.curate>`): nothing on
+it can be changed, deleted or added, whatever the kind of item (decided
+2027-01-02, #468).  What counts is the page the user works on: a relation to a
+locked item can be added on the page of a new or a curated one.  The page's
+own tab and ID answers stay free: choosing another item for the page (e.g. a
+portal item as the template of a new one) changes no statement.
+
+An answer is *locked* if it is in a place the baseline of a locked page has:
+the same attribute, prefix and indices
+(:func:`~MaRDMO.project.baseline.locked_places`).  Any other answer of a locked
+page is an *addition* (:func:`additions`): from an import, or from a project
+made before #468.  It is kept and can be removed.  The export waits until the
+user curates the item or restores what was loaded (:func:`added_pages`), also
+where a loaded answer says something else (MaRDMO 0.8.x locked nothing).
 
 - **The look:** RDMO 3 greys out an answer whose ``disabled`` is set and hides
   its buttons.  The baseline sets ``disabled`` on exactly the locked answers of
@@ -18,12 +23,12 @@ block; inside a question with a locked answer RDMO offers no further entry
   changes; RDMO copies the flag with the answers (copies, imports, snapshots),
   as it copies the baseline.
 - **The safety:** RDMO's value API does not enforce ``disabled``, so the router
-  refuses changing and deleting locked answers through the questionnaire's
-  value API (:func:`refuse_change`, :func:`refuse_deletion`), and keeps the
-  flag as MaRDMO set it (:func:`keep_flag`).
+  refuses changing and deleting locked answers, and adding any, through the
+  questionnaire's value API (:func:`refuse_change`, :func:`refuse_deletion`),
+  and keeps the flag as MaRDMO set it (:func:`keep_flag`).
 - **The switch:** :func:`curate` switches curating an item on or off; switching
-  off after changes is refused unless the user restores the baseline
-  (:func:`changes`, :func:`restore`).
+  off after changes or additions is refused unless the user restores the
+  baseline (:func:`changes`, :func:`restore`).
 - **MaRDMO's own change of a locked tab:** a relation the user removed on a
   curated tab is deleted on the portal, also when the portal stores it on
   another item (#241, PR 4).  A locked tab of that item that still gives it
@@ -45,8 +50,12 @@ from .baseline import STORE, baseline_of, is_own, loaded_pages, locked_places, p
 from .records import DOMAIN, page_of, section_of
 from .writes import get_attribute, internal_write
 
-MESSAGE = _('This answer was loaded from the MaRDI Portal and is protected. To change it, choose "Curate this item '
-            'on the MaRDI Portal" above the questions of this tab.')
+MESSAGE = _('This answer was loaded from the MaRDI Portal and is protected. To change it, choose "Unlock this item '
+            'for editing" above the questions of this tab.')
+
+
+ADD_MESSAGE = _('This tab is an item of the MaRDI Portal and is locked. To add something, choose "Unlock this item '
+                'for editing" above the questions of this tab.')
 
 
 def _place_of(value):
@@ -56,13 +65,26 @@ def _place_of(value):
 
 def is_locked(value):
     '''Whether the answer *value* is locked (see the module).'''
+    places = _places_if_locked(value)
+    return places is not None and _place_of(value) in places
+
+
+def _places_if_locked(value):
+    '''The locked places of the page of *value*; ``None`` if the page is not locked, or *value* is its tab or ID.'''
     if value.snapshot_id or value.attribute is None:
-        return False
+        return None
     section = section_of(value.attribute.uri)
     if not section or is_own(value.attribute.uri, value.set_prefix, section):
-        return False
+        return None
     baseline = baseline_of(value.project_id, section, page_of(value))
-    return _place_of(value) in locked_places(baseline, section)
+    if baseline is None or baseline.curate:
+        return None
+    return locked_places(baseline, section)
+
+
+def _is_empty(value):
+    '''Whether the answer *value* says nothing (RDMO stores an erased answer as an empty one).'''
+    return not ((value.text or '').strip() or value.option_id or value.external_id)
 
 
 def _says(value):
@@ -80,13 +102,17 @@ def keep_flag(value, stored):
 
 
 def refuse_change(value, stored):
-    '''Refuse saving *value* if it changes a locked answer, or makes a new one in a locked place.
+    '''Refuse saving *value* if it changes a locked answer, or adds something to a locked page.
 
-    *stored* is the answer as stored (``None`` for a new answer).
+    *stored* is the answer as stored (``None`` for a new answer).  An
+    addition (:func:`additions`) can be erased, as it can be deleted.
     '''
-    locked = is_locked(stored) and _says(stored) != _says(value) if stored is not None else is_locked(value)
-    if locked:
+    if stored is not None and _says(stored) == _says(value):
+        return
+    if is_locked(stored if stored is not None else value):
         raise ValidationError({'text': [MESSAGE]})
+    if _places_if_locked(value) is not None and not _is_empty(value):
+        raise ValidationError({'text': [ADD_MESSAGE]})
 
 
 def refuse_deletion(value):
@@ -101,7 +127,7 @@ def _content(text, option, external_id):
 
 
 def changes(project, section, page):
-    '''The places of the page's baseline whose answer now says something else, or is gone (sorted).
+    '''The places of the page whose answer is not as loaded: changed, gone or added (sorted).
 
     The page's own tab and ID answers are not changes.  An item is compared
     by its ID: MaRDMO updates the texts of the answers that name it.
@@ -109,18 +135,79 @@ def changes(project, section, page):
     baseline = baseline_of(project, section, page)
     if baseline is None:
         return []
+    answers = list(page_answers(project, section, page).select_related('attribute', 'option'))
     current = {_place_of(value): _content(value.text, value.option.uri if value.option else '', value.external_id)
-               for value in page_answers(project, section, page).select_related('attribute', 'option')}
-    return sorted(tuple(answer[:4]) for answer in baseline.answers
-                  if not is_own(answer[0], answer[1], section) and current.get(tuple(answer[:4])) != _content(*answer[4:]))
+               for value in answers}
+    changed = {tuple(answer[:4]) for answer in baseline.answers
+               if not is_own(answer[0], answer[1], section) and current.get(tuple(answer[:4])) != _content(*answer[4:])}
+    return sorted(changed | {_place_of(value) for value in _added(answers, baseline, section)})
+
+
+def _added(answers, baseline, section):
+    '''Those of the page's *answers* that say something in a place the *baseline* does not have.'''
+    places = {tuple(answer[:4]) for answer in baseline.answers}
+    return [value for value in answers if _place_of(value) not in places and not _is_empty(value)
+            and not is_own(value.attribute.uri, value.set_prefix, section)]
+
+
+def _unloaded(answers, baseline, section):
+    '''Those of the page's *answers* that say something MaRDMO did not load: added, or changed.'''
+    loaded = {tuple(answer[:4]): _content(*answer[4:]) for answer in baseline.answers}
+    return [value for value in answers if not _is_empty(value) and not is_own(value.attribute.uri, value.set_prefix, section)
+            and loaded.get(_place_of(value)) != _content(value.text, value.option.uri if value.option else '',
+                                                         value.external_id)]
+
+
+def additions(project, section, page):
+    '''The answers a page with a baseline has in places MaRDMO loaded nothing for.'''
+    baseline = baseline_of(project, section, page)
+    return _added(page_answers(project, section, page).select_related('attribute', 'option'), baseline,
+                  section) if baseline else []
+
+
+def unloaded(project, section, page):
+    '''The answers of a page with a baseline that say something MaRDMO did not load, in the order of their places.'''
+    baseline = baseline_of(project, section, page)
+    if baseline is None:
+        return []
+    answers = page_answers(project, section, page).select_related('attribute', 'option')
+    return sorted(_unloaded(answers, baseline, section), key=lambda value: (
+        value.set_prefix, value.set_index, value.attribute.uri, value.collection_index))
+
+
+def added_pages(project):
+    '''The locked pages with answers MaRDMO did not load, as :func:`portal_pages` lists them; the export waits for them.
+
+    Each has ``rows`` too: what was added or changed, a text per row of a
+    block or answer of its own (the relation's type, the items and values).
+    '''
+    pages = []
+    for entry in portal_pages(project):
+        if entry['curate'] or not entry['added']:
+            continue
+        rows = {}
+        for value in unloaded(project, entry['section'], entry['page']):
+            # The answers of a block's set are one row; the page's own fields are not (each its own)
+            own_field = value.set_prefix in ('', str(entry['page'])) and not value.set_index
+            key = (value.set_prefix, value.set_index, value.attribute.uri if own_field else '')
+            text = value.text or (value.option.text if value.option else '') or value.external_id
+            rows.setdefault(key, []).append((value.option is None, text))
+        pages.append({**entry, 'rows': [', '.join(text for _, text in sorted(row, key=lambda part: part[0]))
+                                        for row in rows.values()]})
+    return pages
 
 
 def restore(project, section, page):
-    '''Give the page's answers in the baseline's places what the baseline says (MaRDMO's own writes).'''
+    '''Give the page what the baseline says: its answers in the baseline's places, and no additions.
+
+    MaRDMO's own writes.
+    '''
     baseline = baseline_of(project, section, page)
     if baseline is None:
         return
     with internal_write():
+        for value in additions(project, section, page):
+            value.delete()
         for attribute, set_prefix, set_index, collection_index, text, option, external_id in baseline.answers:
             if is_own(attribute, set_prefix, section):
                 continue
@@ -136,8 +223,8 @@ def portal_pages(project):
 
     Each is a dict with ``section``, ``page`` (its index), ``qid``,
     ``curate``, ``locked`` (how many answers are locked), ``changes`` (how
-    many loaded answers say something else now), ``name`` (the tab's name as
-    RDMO shows it), ``label`` (the item's name on the page) and ``rdmo_page``
+    many answers were changed, removed or added since loading), ``added`` (how
+    many say something MaRDMO did not load: added or changed), ``name`` (the tab's name as RDMO shows it), ``label`` (the item's name on the page) and ``rdmo_page``
     (the ID of RDMO's page of the section, ``None`` if the catalog has none).
     '''
     rdmo_pages = {}
@@ -151,6 +238,7 @@ def portal_pages(project):
             | Q(attribute__uri=f'{DOMAIN}{section}/name', set_prefix=str(page))).values_list('attribute__uri', 'text'))
         pages.append({'section': section, 'page': page, 'qid': baseline.qid, 'curate': baseline.curate,
                       'locked': len(locked_places(baseline, section)), 'changes': len(changes(project, section, page)),
+                      'added': len(unloaded(project, section, page)),
                       'name': texts.get(f'{DOMAIN}{section}') or '', 'label': texts.get(f'{DOMAIN}{section}/name') or '',
                       'rdmo_page': rdmo_pages.get(f'{DOMAIN}{section}')})
     return pages

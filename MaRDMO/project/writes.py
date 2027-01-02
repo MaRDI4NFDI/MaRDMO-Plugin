@@ -188,6 +188,6 @@ def value_editor(project, uri, info):
     with internal_write():
         obj, created = Value.objects.update_or_create(**update_fields)
     # MaRDMO's own write to a page is taken into its records, e.g. the baseline of a portal item (#241)
-    follow_internal_write(obj)
+    follow_internal_write(obj, created)
 
     return obj, created

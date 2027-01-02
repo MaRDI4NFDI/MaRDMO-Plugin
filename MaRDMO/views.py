@@ -266,12 +266,12 @@ def show_curation(request, project_id):
 @login_required
 @require_POST
 def switch_curation(request, project_id, section, page, on):
-    '''Switch "Curate this item on the MaRDI Portal" on or off for a page (#241).
+    '''Switch "Unlock this item for editing" on or off for a page (#241).
 
     For those who may change the project's answers, with Django's CSRF
     token.  Switching off after changes needs ``restore`` (form field): the
     loaded answers get what the portal said again; without it the answer is
-    409 with the changed places (the user may keep curating instead).
+    409 with the changed places (the user may keep editing instead).
 
     Returns:
         JSON: the page as :func:`show_curation` lists it; 404 for a page

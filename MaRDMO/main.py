@@ -28,6 +28,7 @@ from .export.ordering import topological_order
 from .project.pages import describe_items_without_page, distinguish_publications, link_to_pages
 from .project.writes import batched_writes
 from .project.baseline import as_loaded, loaded_pages
+from .project.protection import added_pages
 from .project import confirmed_symbols
 from .export.oauth2 import credentials, portal_client, start_upload
 from .project.pages import add_tab_names, interview_urls
@@ -216,7 +217,10 @@ UNCONFIRMED_HINT = _('Answers imported from a source wait for your check. Check 
                      'confirm each tab ("I checked this tab"), then export. Nothing was exported.')
 SYMBOLS_HINT = _('Formulas have symbols that no symbol table connects to a quantity. Add them to a table in the '
                  'questionnaire or confirm them in the preview, then export. Nothing was exported.')
-CURATE_HINT = _('The export changes items of the MaRDI Portal you curate. Confirm the changes in the preview '
+ADDITIONS_HINT = _('Tabs of MaRDI Portal items are locked, but something was added or changed on them. In the questionnaire, choose '
+                   '"Unlock this item for editing" or "Restore the portal\'s state" on each of these tabs, then export. '
+                   'Nothing was exported.')
+CURATE_HINT = _('The export changes items of the MaRDI Portal you unlocked. Confirm the changes in the preview '
                 '("I want to change these items on the MaRDI Portal"), then export. Nothing was exported.')
 UNREACHABLE_HINT = _('The MaRDI Portal is not reachable at the moment, so the documentation could not be '
                      'checked completely. Nothing was exported; please try again shortly.')
@@ -264,6 +268,7 @@ class MaRDMOExportProvider(_Step, Export):
         curated, loaded = curated_answers(self.project)
         gate = pipeline.run(self.project, answers, prepare_class, checks_class,
                             preview=True, duplicates=duplicates, unconfirmed=self._unconfirmed(),
+                            additions=self._additions(),
                             curated=curated, loaded=loaded)
         # The red marks of the pages are these problems (#152), the blue ones the hints (#167)
         attach_problems(answers, gate.problems + gate.hints)
@@ -355,11 +360,16 @@ class MaRDMOExportProvider(_Step, Export):
         answers, __ = self.get_post_data()
         curated, loaded = curated_answers(self.project)
         gate = pipeline.run(self.project, answers, catalog.prepare_class, catalog.checks_class,
-                            unconfirmed=self._unconfirmed(), curated=curated, loaded=loaded)
+                            unconfirmed=self._unconfirmed(), additions=self._additions(), curated=curated,
+                            loaded=loaded)
         if gate.unconfirmed:
             return self.error(_('Imported answers not checked'), UNCONFIRMED_HINT,
                               *[f'{_(page["title"])}, {page["label"]} ({page["name"]})' if page['label']
                                 else f'{_(page["title"])}, {page["name"]}' for page in gate.unconfirmed], back=True)
+        if gate.additions:
+            return self.error(_('Additions to locked portal items'), ADDITIONS_HINT,
+                              *[f'{_(page["title"])}, {page["label"]} ({page["name"]})' if page['label']
+                                else f'{_(page["title"])}, {page["name"]}' for page in gate.additions], back=True)
         if gate.ask_symbols and not (gate.unreachable or gate.problems):
             return self.error(_('Symbols without a quantity'), SYMBOLS_HINT, *map(str, gate.symbols), back=True)
         if gate.unreachable:
@@ -390,6 +400,14 @@ class MaRDMOExportProvider(_Step, Export):
         return [{**page, 'title': names.get(page['section'], page['title']),
                  'url': f"{base}{page['rdmo_page']}/" if page['rdmo_page'] else ''}
                 for page in pending(self.project)]
+
+    def _additions(self):
+        '''The locked tabs of portal items with additions, with the URL of their page (#468, as :meth:`_unconfirmed`).'''
+        base = reverse('project', args=[self.project.pk]) + 'questionnaire/'
+        names = getattr(_documenting(self.project).checks_class, 'section_map', {}) or {}
+        return [{**page, 'title': names.get(page['section'], page['section']),
+                 'url': f"{base}{page['rdmo_page']}/" if page['rdmo_page'] else ''}
+                for page in added_pages(self.project)]
 
     def start_upload(self):
         """After the portal's login (called by RDMO's callback): start the upload of the waiting export.

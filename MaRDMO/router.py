@@ -52,6 +52,7 @@ Provides:
 
 import io
 import json
+from contextlib import nullcontext
 from contextvars import ContextVar
 
 from django.conf import settings
@@ -63,8 +64,9 @@ from django.urls import Resolver404, resolve
 from rdmo.projects.models import Project, Value
 from rdmo.projects.signals import value_created, value_updated
 from .core.catalogs import catalog_of
-from .project.baseline import recording, relock
-from .project.records import copied_tab, copy_records, forget_page
+from .exchange.additions import selected
+from .project.baseline import last_baseline, recording, relock
+from .project.records import copied_tab, copy_records, forget_page, section_of
 from .project import confirmed_symbols, provenance  # noqa: F401 (their records follow the pages, records.forget_page)
 from .project.moved import move
 from .project.protection import keep_flag, refuse_change, refuse_deletion
@@ -327,14 +329,17 @@ def mardmo_router_post_save(sender, instance, update_fields=None, **kwargs):  # 
 
     # A tab is the item: its links follow when its item changes (#186); a page that
     # now holds another item loses the baseline of the one before (#241)
+    filling = nullcontext()
     if is_tab_id(instance):
         follow_tab(instance)
+        # What it loaded for the item before goes, what the user gave stays (#468)
+        filling = selected(instance, last_baseline(instance.project, section_of(attr_uri), instance.set_index))
         forget_page(instance)
 
     handler = HANDLER_MAP.get(catalog_name, {}).get(attr_uri)
     if handler:
         # The pages of portal items the handler fills get their baseline (#241)
-        with batched_writes(), recording():
+        with filling, batched_writes(), recording():
             handler(instance)
 
 

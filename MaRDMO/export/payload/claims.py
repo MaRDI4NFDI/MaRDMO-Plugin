@@ -545,7 +545,7 @@ def check_symbols(dictionary, properties, fetch):
             shown = ', '.join(f'{qid} ({labels[qid]})' if labels.get(qid) else qid for qid in other)
             message = _(
                 '"{label}" ({qid}): on the MaRDI Portal the symbol {symbol} already stands for {other}. '
-                'MaRDMO cannot change this: use that quantity for the symbol, curate the item, or correct it on '
+                'MaRDMO cannot change this: use that quantity for the symbol, unlock the item for editing, or correct it on '
                 'the MaRDI Portal.'
             ).format(label=labels.get(subject) or subject, qid=subject, symbol=symbol, other=shown)
             if _DEFER.get():

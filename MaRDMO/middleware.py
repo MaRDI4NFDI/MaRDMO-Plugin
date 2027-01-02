@@ -99,16 +99,18 @@ def review_url(project):
 def curation_texts():
     '''The texts of the portal line of a tab in the questionnaire (MaRDMO/js/curation.js, #241).'''
     return {
-        'locked': _('This tab is the MaRDI Portal item {qid}. {locked} answers come from the portal and are '
-                    'locked, so that nothing changes on the portal by mistake.'),
-        'curate': _('Curate this item on the MaRDI Portal'),
-        'curating': _('You are curating the MaRDI Portal item {qid}: the export sends your changes of the answers '
-                      'loaded from the portal to it. Changed: {changes}.'),
-        'stop': _('Stop curating'),
-        'ask': _('You changed {changes} of the answers loaded from the MaRDI Portal. Stop curating and give them '
-                 'what the portal says again, or keep curating?'),
+        'locked': _('This tab is the MaRDI Portal item {qid}. It is locked, so that nothing changes on the portal by '
+                    'mistake. To change or add something, unlock it: your changes reach the portal only with the export.'),
+        'added': _('The MaRDI Portal item {qid} is locked, but has {added} answers that do not come from the portal. '
+                   "Unlock the item to export them, or restore the portal's state."),
+        'curate': _('Unlock this item for editing'),
+        'curating': _('The MaRDI Portal item {qid} is unlocked for editing: the export sends your changes and additions '
+                      'to it. Changed or added: {changes}.'),
+        'stop': _('Lock again'),
+        'ask': _('You changed or added {changes} answers. Lock the item again and go back to what was loaded from the MaRDI '
+                 'Portal, or keep editing?'),
         'restore': _("Restore the portal's state"),
-        'keep': _('Keep curating'),
+        'keep': _('Keep editing'),
         'failed': _('The switch could not be saved. Please try again.'),
         'delete notice': _('This tab is an item of the MaRDI Portal. Deleting the tab removes the item from this '
                            'documentation only: MaRDMO deletes nothing on the portal, and the relations of other '

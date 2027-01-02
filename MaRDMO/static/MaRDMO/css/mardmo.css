@@ -139,9 +139,10 @@
     margin-top: 0.4em;
     font-size: 1.4em;
 }
-/* Orange: the user decides (duplicates, imported answers, symbols without a quantity) */
+/* Orange: the user decides (duplicates, imported answers, additions to locked items, symbols without a quantity) */
 .mardmo-before-export__part--duplicates,
 .mardmo-before-export__part--imported,
+.mardmo-before-export__part--additions,
 .mardmo-before-export__part--symbols { border-top-color: #ec971f; }
 .mardmo-before-export__part--problems { border-top-color: #c9302c; }
 .mardmo-before-export__part--hints { border-top-color: #1f6fb2; border-color: #bcd6ec; }

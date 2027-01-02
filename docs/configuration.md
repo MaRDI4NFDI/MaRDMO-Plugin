@@ -69,8 +69,8 @@ project deletes it.  Details: [Curating Portal Items](concepts/curation.md).
 ## Import of MaRDMO documents
 
 The import of a MaRDMO document (JSON) is an entry of `PROJECT_IMPORTS` (see
-the [installation](index.md#installation)); RDMO offers it in the export and
-import area of the project.  A file may
+the [installation](index.md#installation)).  The file is dropped on "Upload" in the
+export and import area of the project.  A file may
 have at most 5 MB; `MARDMO_IMPORT_MAX_SIZE` (in bytes) changes the limit.
 How the import works: [Exchange Format](concepts/exchange-format.md#import).
 

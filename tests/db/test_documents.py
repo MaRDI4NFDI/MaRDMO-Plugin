@@ -126,7 +126,20 @@ def inline(monkeypatch):
     monkeypatch.setattr(documents, 'start', lambda function, *args: function(*args))
 
 
-def test_a_document_is_imported_into_an_empty_project(project, owner, client, inline):
+@pytest.fixture
+def unreachable(monkeypatch):
+    '''The portal does not answer: an item the document describes keeps the document's answers (#468).
+
+    With the portal's answers: tests/db/test_import_additions.py.
+    '''
+    def fail(value):
+        raise requests.ConnectionError('portal down')
+    monkeypatch.setattr(services, 'FILL_WAITS', (0, 0))
+    monkeypatch.setattr(services, 'HANDLER_MAP', {name: dict.fromkeys(handlers, fail)
+                                                  for name, handlers in services.HANDLER_MAP.items()})
+
+
+def test_a_document_is_imported_into_an_empty_project(project, owner, client, inline, unreachable):
     empty = owner(project('mardmo-model-catalog'))
     form = client.get(step(empty))
     assert form.status_code == 200 and 'enctype="multipart/form-data"' in page(form)
@@ -137,14 +150,15 @@ def test_a_document_is_imported_into_an_empty_project(project, owner, client, in
     assert going_on(started).startswith('/services/progress/')
     job = going_on(started).split('/')[-2]
     assert _progress_store[job]['phase'] == 'done'
-    assert _progress_store[job]['redirect'] == f'/projects/{empty.pk}/'
+    # the portal's items could not be compared with the portal: the page after the import names them
+    assert _progress_store[job]['redirect'] == f'/services/import/{job}/'
     assert services.read(empty) == tagged(reference('white_2006'))
     # the progress page speaks of the import, and the session's file is gone
     assert 'Import complete!' in page(client.get(going_on(started)))
     assert documents.SESSION_KEY not in client.session
 
 
-def test_the_empty_values_of_an_opened_interview_are_cleared(project, owner, client, inline):
+def test_the_empty_values_of_an_opened_interview_are_cleared(project, owner, client, inline, unreachable):
     opened = owner(project('mardmo-model-catalog'))
     save(opened, answer('model/id', set_index=0), answer('model/name', set_index=0))
     assert not documents.has_answers(opened)
@@ -300,13 +314,14 @@ def test_the_job_writes_nothing_of_a_document_that_cannot_be_written(project):
     assert not empty.values.exists()
 
 
-def json_round_trip(documentation, project, client, own):
+def json_round_trip(documentation, project, client, own, answered=True):
     '''A new project of the catalog with the documentation's MaRDMO document, downloaded and imported as a user does.
 
     The download of the export menu, then "Import values" of a new empty
-    project: the summary, the import (the job runs at once).  Every item
-    is filled in already, so the import asks the local Wikibase nothing and
-    names no item it could not fill in.  The copy's document is the one
+    project: the summary, the import (the job runs at once).  The import
+    compares the portal items with the portal (the local Wikibase), which
+    says the same.  If it does not answer (*answered*), they are named and
+    keep their answers.  Either way the copy's document is the one
     downloaded.  The end-to-end round trip (tests/e2e/test_round_trip.py)
     does this with a project filled in from a local Wikibase.
     '''
@@ -320,19 +335,20 @@ def json_round_trip(documentation, project, client, own):
     started = client.post(step(copied), {'step': 'import'})
     job = _progress_store[going_on(started).rstrip('/').rsplit('/', 1)[-1]]
     assert job['phase'] == 'done', job.get('error')
-    assert job['unfilled'] == [] and job['redirect'] == f'/projects/{copied.pk}/'
+    described = [] if answered else [entry['id'] for entry in document['items'] if entry['id'].startswith('mardi:')]
+    assert sorted(entry['id'] for entry in job['unfilled']) == sorted(described)
     again = json.loads(client.get(download(copied)).content)
     assert again == tagged(document)
     return copied
 
 
 @pytest.mark.parametrize('name', DOCUMENTATIONS)
-def test_a_downloaded_document_is_imported_unchanged(name, project, owner, client, inline, monkeypatch):
+def test_a_downloaded_document_is_imported_unchanged(name, project, owner, client, inline, unreachable, monkeypatch):
     def no_request(*args, **kwargs):
         raise AssertionError(f'the import asked {args[1:3]}')
     monkeypatch.setattr(requests.Session, 'request', no_request)
     documentation = imported(project, name)
-    copied = json_round_trip(documentation, project, client, owner)
+    copied = json_round_trip(documentation, project, client, owner, answered=False)
     assert services.read(copied) == tagged(services.read(documentation))
 
 
@@ -370,7 +386,7 @@ def announced():
 
 
 @pytest.mark.urls(__name__)
-def test_a_tool_s_document_goes_through_the_summary_and_the_import(project, owner, client, inline, announced):
+def test_a_tool_s_document_goes_through_the_summary_and_the_import(project, owner, client, inline, announced, unreachable):
     empty = owner(project('mardmo-model-catalog'))
     offer = offered(client, empty, reference('white_2006'))
     # the summary is the import's page: a reload (a change of language) shows it again
@@ -435,7 +451,7 @@ def test_only_who_may_import_gets_a_tool_s_summary(project, client, django_user_
     assert offered(client, empty, reference('white_2006')).status_code == 403
 
 
-def test_an_upload_is_announced_without_a_source(project, owner, client, inline, announced):
+def test_an_upload_is_announced_without_a_source(project, owner, client, inline, announced, unreachable):
     empty = owner(project('mardmo-model-catalog'))
     upload(client, empty, reference('white_2006'))
     client.post(step(empty), {'step': 'import'})
@@ -449,7 +465,7 @@ def test_a_document_that_cannot_be_written_is_not_announced(project, announced):
     assert announced == []
 
 
-def test_a_failing_receiver_does_not_stop_the_import(project, owner, client, inline, caplog):
+def test_a_failing_receiver_does_not_stop_the_import(project, owner, client, inline, caplog, unreachable):
     from MaRDMO.signals import document_imported
 
     def broken(sender, **kwargs):

@@ -1,8 +1,8 @@
 '''The portal line of a tab of a MaRDI Portal item in RDMO 3's questionnaire (MaRDMO/js/curation.js, #241).
 
 The SI model selected (tests/db/test_baseline.py): its tab shows below the tab
-bar that it is a portal item and its loaded answers are locked, with "Curate
-this item on the MaRDI Portal".  Switching loads the page again on the same
+bar that it is a portal item and locked, with "Unlock this item for
+editing"; nothing can be added to it (#468).  Switching loads the page again on the same
 tab; stopping after changes asks to restore the portal's state or keep
 curating.  Locked rows have no "Remove block"; RDMO's dialog for deleting the
 tab says that nothing is deleted on the portal.
@@ -14,7 +14,7 @@ from rdmo.questions.models import Page
 
 from MaRDMO.core.constants import BASE_URI
 from tests.browser.conftest import screenshot
-from tests.db.conftest import portal  # noqa: F401 (the recordings)
+from tests.db.conftest import answer, portal, save  # noqa: F401 (the recordings)
 from tests.db.test_baseline import model_page, selected
 
 BAR = '.mardmo-curation-bar'
@@ -50,9 +50,9 @@ def test_a_portal_tab_is_locked_with_the_switch(opened):
     documentation, page = opened
     bar = page.locator(BAR)
     assert 'alert-secondary' in bar.get_attribute('class')
-    assert 'This tab is the MaRDI Portal item Q6675167. 12 answers come from the portal' in bar.inner_text()
+    assert 'This tab is the MaRDI Portal item Q6675167. It is locked' in bar.inner_text()
     assert bar.locator('a').get_attribute('href').endswith('Q6675167')
-    assert bar.locator('button').inner_text() == 'Curate this item on the MaRDI Portal'
+    assert bar.locator('button').inner_text() == 'Unlock this item for editing'
     expect(description(page)).to_be_disabled()
     # The rows of loaded relations have no "Remove block"
     blocks = page.locator('.project-questionnaire-block[data-mardmo-locked]')
@@ -73,18 +73,18 @@ def test_curating_unlocks_and_stopping_after_changes_asks(opened):
     expect(field).to_be_enabled(timeout=10000)
     field.fill('curated by the user')
     field.press('Tab')
-    expect(page.locator(BAR)).to_contain_text('Changed: 1.', timeout=10000)
+    expect(page.locator(BAR)).to_contain_text('Changed or added: 1.', timeout=10000)
     screenshot(page.locator(BAR), 'curation-curating')
 
     page.locator(BAR).locator('button').click()
-    expect(page.locator(BAR)).to_contain_text('You changed 1 of the answers', timeout=10000)
+    expect(page.locator(BAR)).to_contain_text('You changed or added 1 answers', timeout=10000)
     screenshot(page.locator(BAR), 'curation-ask')
-    # Keep curating: nothing changes
-    page.locator(BAR).locator('button', has_text='Keep curating').click()
-    expect(page.locator(BAR)).to_contain_text('Changed: 1.')
+    # Keep editing: nothing changes
+    page.locator(BAR).locator('button', has_text='Keep editing').click()
+    expect(page.locator(BAR)).to_contain_text('Changed or added: 1.')
     assert loaded_description(documentation) == 'curated by the user'
 
-    page.locator(BAR).locator('button', has_text='Stop curating').click()
+    page.locator(BAR).locator('button', has_text='Lock again').click()
     page.locator(BAR).locator('button', has_text="Restore the portal's state").click()
     page.wait_for_selector(f'{BAR}.alert-secondary', timeout=30000)
     expect(description(page)).to_be_disabled(timeout=10000)
@@ -144,3 +144,46 @@ def test_a_portal_tab_with_imported_answers_shows_both_lines(project, portal, in
     })''')
     assert drawn == 0
     screenshot(page.locator('.project-questionnaire-page'), 'curation-with-review')
+
+
+def question(page, text):
+    return page.locator('.project-questionnaire-question', has=page.locator(
+        '.project-questionnaire-question-text', has_text=text)).first
+
+
+def test_nothing_can_be_added_to_a_locked_tab(opened):
+    _, page = opened
+    page.wait_for_selector('.project-questionnaire-page[data-mardmo-locked-tab]')
+    for button in ('.add-set-button', '.question-add-value-button', '.copy-set-button'):
+        found = page.locator(f'.project-questionnaire-page {button}')
+        for index in range(found.count()):
+            expect(found.nth(index)).to_be_hidden()
+    assert page.locator('.project-questionnaire-page .add-set-button').count() > 0
+    # A question without an answer is greyed out and cannot be used; the one that selects the item can
+    tasks = question(page, 'Computational tasks that use the mathematical model')
+    assert tasks.locator('.project-questionnaire-widgets').get_attribute('inert') is not None
+    selects = question(page, 'Select the mathematical model')
+    assert selects.locator('.project-questionnaire-widgets').get_attribute('inert') is None
+    expect(selects.locator('input').first).to_be_enabled()
+    screenshot(page.locator('.project-questionnaire-page'), 'curation-locked-tab')
+
+    page.locator(BAR).locator('button').click()
+    page.wait_for_selector(f'{BAR}.alert-primary', timeout=30000)
+    assert page.locator('[inert], [data-mardmo-locked-tab]').count() == 0
+    expect(page.locator('.project-questionnaire-page .add-set-button').first).to_be_visible()
+
+
+def test_additions_are_named_and_can_be_removed(opened):
+    '''E.g. from an import: they stay until the user curates the item or removes them.'''
+    documentation, page = opened
+    save(documentation, answer('model/alias', 'an imported alias', set_prefix='0', set_index=0, collection_index=7))
+    page.reload()
+    bar = page.locator(f'{BAR}.alert-warning')
+    expect(bar).to_contain_text('has 1 answers that do not come from the portal', timeout=30000)
+    alias = question(page, 'Alias of the mathematical model')
+    assert alias.locator('.project-questionnaire-widgets').get_attribute('inert') is None
+    screenshot(page.locator('.project-questionnaire-page'), 'curation-additions')
+    bar.locator('button', has_text="Restore the portal's state").click()
+    page.wait_for_selector(f'{BAR}.alert-secondary', timeout=30000)
+    assert not documentation.values.filter(text='an imported alias').exists()
+    assert not model_page(documentation)[1].curate

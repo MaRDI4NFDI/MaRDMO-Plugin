@@ -1,10 +1,10 @@
 {% load i18n mardmo_tags %}
 {# Above the preview: what prevents the export, the items already on the MaRDI Portal (#141, see duplicates.py) and what the checks found (#152, see pipeline.py), and what portal items could have (#167, optional); below it, how many locked portal items could be completed (#442) #}
-{% if duplicates.rows or duplicates.failed or gate.unconfirmed or gate.symbols or gate.problems or gate.unreachable or gate.hints %}
-{% with blocked=duplicates.rows|default:duplicates.failed|default:gate.unconfirmed|default:gate.ask_symbols|default:gate.problems|default:gate.unreachable %}
+{% if duplicates.rows or duplicates.failed or gate.unconfirmed or gate.additions or gate.symbols or gate.problems or gate.unreachable or gate.hints %}
+{% with blocked=duplicates.rows|default:duplicates.failed|default:gate.unconfirmed|default:gate.additions|default:gate.ask_symbols|default:gate.problems|default:gate.unreachable %}
 <section class="mardmo-before-export{% if not blocked %} mardmo-before-export--optional{% endif %}" id="before-export" aria-labelledby="before-export-title">
     <h1 id="before-export-title"><span class="mardmo-before-export__icon" aria-hidden="true">{% if blocked %}&#9888;{% else %}&#8505;{% endif %}</span> {% translate "Before you export" %}</h1>
-    {% if duplicates.rows or gate.unconfirmed or gate.symbols or gate.problems or gate.hints %}
+    {% if duplicates.rows or gate.unconfirmed or gate.additions or gate.symbols or gate.problems or gate.hints %}
     <p class="mardmo-before-export__summary">
         {% if not blocked %}{% translate "Nothing prevents the export" %} &middot;{% endif %}
         {% if duplicates.rows %}<a href="#portal-duplicates">{% blocktranslate trimmed count counter=duplicates.rows|length %}
@@ -18,13 +18,19 @@
         {% plural %}
             {{ counter }} tabs with imported answers to check
         {% endblocktranslate %}</a>{% endif %}
-        {% if duplicates.rows or gate.unconfirmed %}{% if gate.symbols %}&middot;{% endif %}{% endif %}
+        {% if duplicates.rows or gate.unconfirmed %}{% if gate.additions %}&middot;{% endif %}{% endif %}
+        {% if gate.additions %}<a href="#locked-additions">{% blocktranslate trimmed count counter=gate.additions|length %}
+            {{ counter }} locked portal item with additions
+        {% plural %}
+            {{ counter }} locked portal items with additions
+        {% endblocktranslate %}</a>{% endif %}
+        {% if duplicates.rows or gate.unconfirmed or gate.additions %}{% if gate.symbols %}&middot;{% endif %}{% endif %}
         {% if gate.symbols %}<a href="#symbols-without-quantity">{% blocktranslate trimmed count counter=gate.symbols|length %}
             {{ counter }} formula with symbols without a quantity
         {% plural %}
             {{ counter }} formulas with symbols without a quantity
         {% endblocktranslate %}</a>{% endif %}
-        {% if duplicates.rows or gate.unconfirmed or gate.symbols %}{% if gate.problems %}&middot;{% endif %}{% endif %}
+        {% if duplicates.rows or gate.unconfirmed or gate.additions or gate.symbols %}{% if gate.problems %}&middot;{% endif %}{% endif %}
         {% if gate.problems %}<a href="#export-problems">{% blocktranslate trimmed count counter=gate.problems|length %}
             {{ counter }} point to fix in the documentation
         {% plural %}
@@ -181,6 +187,33 @@
     </div>
     {% endif %}
 
+    {% if gate.additions %}
+    {# Locked tabs of portal items with more than MaRDMO loaded (#468, project/protection.py): from an import or an earlier version #}
+    <div class="mardmo-before-export__part mardmo-before-export__part--additions" id="locked-additions">
+        <h2>{% translate "Additions to locked portal items" %}</h2>
+        <p>
+            {% blocktranslate trimmed %}
+            These items are on the MaRDI Portal and their tabs are locked, but something was added or changed on
+            them, e.g. by an import. Choose on each tab in the questionnaire: "Unlock this item for editing"
+            to send it to the portal, or "Restore the portal's state". Then open the preview again.
+            {% endblocktranslate %}
+        </p>
+        <ul class="mardmo-problems mardmo-additions">
+            {% for page in gate.additions %}
+            <li>
+                <strong>{% translate page.title %}</strong>, {% if page.label %}{{ page.label }} ({{ page.name }}){% else %}{{ page.name }}{% endif %}{% if page.url %}
+                <a href="{{ page.url }}" target="_blank" rel="noopener" class="mardmo-interview-link">{% translate "To the questionnaire" %}</a>{% endif %}
+                <ul>
+                    {% for row in page.rows %}
+                    <li>{{ row|truncatechars:200 }}</li>
+                    {% endfor %}
+                </ul>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
     {% if gate.symbols %}
     {# Symbols of formulas that no symbol table defines (#367): MaRDMO cannot tell whether a quantity is missing, the user decides #}
     <div class="mardmo-before-export__part mardmo-before-export__part--symbols" id="symbols-without-quantity">
@@ -257,9 +290,8 @@
         <p>
             {% blocktranslate trimmed %}
             These items are on the MaRDI Portal already and lack something, or have a value the portal
-            should not have. The export does not need it: you can export as it is. What you add in the
-            questionnaire is added to the portal item; on a tab whose item you curate, you can also
-            correct a value.
+            should not have. The export does not need it: you can export as it is. On a tab whose item you
+            unlocked, you can add what is missing and correct a value; the export sends it to the portal.
             {% endblocktranslate %}
         </p>
         <ul class="mardmo-problems">
@@ -283,9 +315,9 @@
 {% if gate.locked_items %}
 <p class="mardmo-note" id="locked-portal-items">
     {% blocktranslate trimmed count counter=gate.locked_items %}
-    {{ counter }} portal item could be completed. To see what is missing, choose "Curate this item on the MaRDI Portal" on its tab in the questionnaire.
+    {{ counter }} portal item could be completed. To see what is missing, choose "Unlock this item for editing" on its tab in the questionnaire.
     {% plural %}
-    {{ counter }} portal items could be completed. To see what is missing, choose "Curate this item on the MaRDI Portal" on their tabs in the questionnaire.
+    {{ counter }} portal items could be completed. To see what is missing, choose "Unlock this item for editing" on their tabs in the questionnaire.
     {% endblocktranslate %}
 </p>
 {% endif %}
