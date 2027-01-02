@@ -85,7 +85,7 @@ def template(name, provider, block=False, collection=False):
     if block:
         parent = QuestionSet.objects.create(uri_prefix=PREFIX, uri_path=f'{name}/block', is_collection=True)
         page.questionsets.add(parent, through_defaults={'order': 0})
-    search = question(parent, 'search', 0, widget_type='autocomplete')
+    search = question(parent, 'search', 0, widget_type='select')
     search.optionsets.add(OptionSet.objects.create(uri_prefix=PREFIX, uri_path=f'{name}/portal', provider_key=provider))
     return catalog, parent
 

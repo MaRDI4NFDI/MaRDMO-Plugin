@@ -1,6 +1,6 @@
 '''Publications in a template of one's own (MARDMO_COMPONENTS with 'publication', components/embed.py).
 
-A page with the identifier of a publication (an autocomplete question) and
+A page with the identifier of a publication (a select question) and
 questions for its title, authors, ORCID iDs, journal and so on.  The answers
 of the portal and the citation services were recorded (``quick_lookup``), or are
 prepared here where a service is slow, down or answers something unusual.

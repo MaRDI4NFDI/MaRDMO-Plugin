@@ -101,8 +101,8 @@ MARDMO_COMPONENTS = {
 ```
 
 The key (`PortalSoftware`) is the provider of an option set; the question with
-the search uses this option set and the widget for a live search
-(autocomplete).
+the search uses this option set and the widget *Select drop-down* (or *Select
+drop-down (free)*, if the user may also enter a text of their own).
 
 | Entry | Meaning |
 |---|---|
