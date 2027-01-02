@@ -28,10 +28,12 @@ OPTIONAL {{
 BIND(COALESCE(?descriptionraw_en, ?descriptionraw_mul, "No Description Provided!") As ?description)
 
 # The authors with their series ordinal (P1545), the order of authors on Wikidata (#264)
+# The DOI again in both parts: without it the query service reads the authors of all
+# publications first, which takes about 18 s for the scholarly articles (#458)
 OPTIONAL {{
-  {{ ?idraw p:P50 ?authorstatement. ?authorstatement ps:P50 ?authorraw. }}
+  {{ ?idraw wdt:P356 {doi}. ?idraw p:P50 ?authorstatement. ?authorstatement ps:P50 ?authorraw. }}
   UNION
-  {{ ?idraw p:P2093 ?authorstatement. ?authorstatement ps:P2093 ?authorraw. }}
+  {{ ?idraw wdt:P356 {doi}. ?idraw p:P2093 ?authorstatement. ?authorstatement ps:P2093 ?authorraw. }}
   OPTIONAL {{ ?authorstatement pq:P1545 ?authorordinalraw. }}
 }}
 BIND(COALESCE(?authorraw, "") As ?author)

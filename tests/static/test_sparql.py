@@ -78,3 +78,10 @@ def test_query_parses(path):
     if path.name in FRAGMENTS:
         text = f'SELECT * WHERE {{{{\n{text}\n}}}}'
     parseQuery(fill(text))
+
+
+def test_the_authors_of_a_wikidata_article_are_looked_up_by_its_doi():
+    '''Each part of the UNION names the DOI: else the service reads the authors of all publications, 18 s (#458).'''
+    text = (PACKAGE / 'components/publication/queries/doi_article_wikidata.sparql').read_text(encoding='utf-8')
+    parts = re.findall(r'\{\{ (.*?) \?idraw p:(P\d+) \?authorstatement\.', text)
+    assert parts == [('?idraw wdt:P356 {doi}.', 'P50'), ('?idraw wdt:P356 {doi}.', 'P2093')]
