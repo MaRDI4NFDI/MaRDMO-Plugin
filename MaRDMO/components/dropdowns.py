@@ -250,7 +250,7 @@ def publication_options(search, failed=None, for_template=False):
         return [{**new[0], 'help': new[0]['help'] + _notice(problem)}] if for_template else new
     notice = failed is None
     failed = [] if failed is None else failed
-    mardi, wikidata = find_publications(scheme, value, failed, portal_only=for_template)
+    mardi, wikidata = find_publications(scheme, value, failed, for_template)
     found, other = (mardi, None) if for_template else only_publications(mardi or wikidata)
     if found and for_template:
         options = [{'id': option['id'], 'text': text, 'help': option_help(option['id'], option['text'])}
