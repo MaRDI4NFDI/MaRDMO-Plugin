@@ -199,3 +199,25 @@ def test_authors_are_in_the_order_of_their_series_ordinals():
              'w:Q2 <|> B <|>  <|>  <|>  <|>  <|> 2', 'w:Q10 <|> J <|>  <|>  <|>  <|>  <|> 10']
     assert [info.split(' <|> ')[1] for info in authors_in_order(infos)] == ['A', 'B', 'C', 'J', 'no ordinal',
                                                                            'six fields']
+
+
+# --- Pages (#462)
+
+@pytest.mark.parametrize('record, page', [
+    ({'page': '269-271'}, '269-271'),
+    ({'article-number': 'e2023RG000816'}, 'e2023RG000816'),
+    ({'page': '100872', 'article-number': '100872'}, '100872'),
+    ({'page': '1-10', 'article-number': '7'}, '1-10'),
+    ({}, None),
+])
+def test_the_article_number_of_an_article_without_pages(record, page):
+    record = {'DOI': '10.1000/x', 'type': 'journal-article', **record}
+    assert Publication.from_crossref(Response({**record, 'title': ['T']})).page == page
+    assert Publication.from_doi(DoiResponse({**record, 'title': 'T'})).page == page
+
+
+class DoiResponse(Response):
+    '''doi.org has the record without Crossref's envelope.'''
+
+    def json(self):
+        return super().json()['message']

@@ -192,8 +192,7 @@ def citation_texts(citation):
         'issn': _unless_empty([journal.issn or '' for journal in journals]),
         'volume': single_line(str(citation.volume or '')),
         'issue': single_line(str(citation.issue or '')),
-        # DataCite's first and last page, either of which may be missing ("-", "12-")
-        'pages': single_line(str(citation.page or '')).strip('-'),
+        'pages': single_line(str(citation.page or '')),
         'year': (citation.date or '')[:4],
     }
 

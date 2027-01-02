@@ -167,7 +167,7 @@ reason, and fills in nothing.
 | `author` | the names, one answer for each author | **several answers** |
 | `orcid` | the ORCID iDs, each in the row of its author; an author without one has an empty answer there | **several answers** |
 | `journal`, `issn` | the journal and its ISSN | **several answers** |
-| `volume`, `issue`, `pages` | volume, issue and pages, as the service has them; empty for most preprints, and `pages` for a journal that has article numbers instead | one answer each |
+| `volume`, `issue`, `pages` | volume, issue and pages, as the service has them; the article number if there are no pages; empty for most preprints | one answer each |
 | `year` | the year | one answer |
 | `identifier` | the identifier with its prefix | one answer |
 | `link` | the page at doi.org, arXiv or zbMATH Open | one answer |
