@@ -234,9 +234,9 @@ def test_claims_of_the_provenance_that_name_nothing_are_hints_of_the_summary(pro
     empty = owner(project('mardmo-model-catalog'))
     document = {**reference('white_2006'), 'provenance': {
         'producer': {'name': 'test', 'version': '1'},
-        'claims': [{'item': 'nowhere', 'key': 'Name', 'basis': 'external'}]}}
+        'claims': [{'item': 'nowhere', 'key': 'name', 'basis': 'external'}]}}
     shown = page(upload(client, empty, document))
-    assert 'alert-warning' in shown and 'Claim 1 of the provenance (nowhere, Name)' in shown
+    assert 'alert-warning' in shown and 'Claim 1 of the provenance (nowhere, name)' in shown
 
 
 def test_cancel_forgets_the_document(project, owner, client):
@@ -269,7 +269,7 @@ def test_items_the_portal_does_not_answer_are_tried_again_and_named(project, own
                         dict.fromkeys(services.HANDLER_MAP['mardmo-model-catalog'], unreachable))
     empty = owner(project('mardmo-model-catalog'))
     document = {'format': 'mardmo-documentation/1', 'catalog': 'mardmo-model-catalog',
-                'items': [{'id': 'mardi:Q5', 'section': 'Quantity'}]}
+                'items': [{'id': 'mardi:Q5', 'section': 'quantity'}]}
     upload(client, empty, document)
     started = client.post(step(empty), {'step': 'import'})
     job = going_on(started).split('/')[-2]

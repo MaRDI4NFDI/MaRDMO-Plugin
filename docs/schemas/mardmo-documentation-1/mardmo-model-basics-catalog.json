@@ -30,16 +30,16 @@
         ]
        },
        "section": {
-        "const": "Research Problem"
+        "const": "research-problem"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "description": "Name of the research problem",
           "type": "string"
          },
-         "Description": {
+         "description": {
           "description": "Short description of the research problem",
           "type": "string"
          }
@@ -54,7 +54,7 @@
           "items": {
            "type": "object",
            "properties": {
-            "IntraClassRelation": {
+            "relation": {
              "description": "The research problem...",
              "enum": [
               "specialized-by",
@@ -62,7 +62,7 @@
               "similar-to"
              ]
             },
-            "IntraClassElement": {
+            "items": {
              "description": "...another research problem.",
              "type": "array",
              "items": {
@@ -114,20 +114,20 @@
         ]
        },
        "section": {
-        "const": "Mathematical Model"
+        "const": "mathematical-model"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "description": "Name of the mathematical model",
           "type": "string"
          },
-         "Description": {
+         "description": {
           "description": "Short description of the mathematical model",
           "type": "string"
          },
-         "Properties": {
+         "properties": {
           "description": "Properties of the mathematical model",
           "type": "array",
           "items": {
@@ -147,7 +147,7 @@
            ]
           }
          },
-         "RPRelatant": {
+         "research-problems": {
           "description": "Research problems modelled by the mathematical model",
           "type": "array",
           "items": {
@@ -174,7 +174,7 @@
            ]
           }
          },
-         "TRelatant": {
+         "computational-tasks": {
           "description": "Computational tasks that use the mathematical model",
           "type": "array",
           "items": {
@@ -207,12 +207,12 @@
        "blocks": {
         "type": "object",
         "properties": {
-         "model-to-formulation-basics": {
+         "model-to-formula": {
           "type": "array",
           "items": {
            "type": "object",
            "properties": {
-            "MM2MF": {
+            "relation": {
              "description": "The mathematical model...",
              "enum": [
               "assumes",
@@ -229,7 +229,7 @@
               "contains-weak-formulation"
              ]
             },
-            "MFRelatant": {
+            "items": {
              "description": "...a formula.",
              "type": "array",
              "items": {
@@ -265,7 +265,7 @@
           "items": {
            "type": "object",
            "properties": {
-            "IntraClassRelation": {
+            "relation": {
              "description": "The mathematical model...",
              "enum": [
               "approximates",
@@ -283,7 +283,7 @@
               "specialized-by"
              ]
             },
-            "IntraClassElement": {
+            "items": {
              "description": "...another mathematical model.",
              "type": "array",
              "items": {
@@ -310,7 +310,7 @@
               ]
              }
             },
-            "Assumption": {
+            "assumptions": {
              "description": "Assumption under which the relation holds.",
              "type": "array",
              "items": {
@@ -362,24 +362,24 @@
         ]
        },
        "section": {
-        "const": "Mathematical Formulation"
+        "const": "formula"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "description": "Name of the formula",
           "type": "string"
          },
-         "Description": {
+         "description": {
           "description": "Short description of the formula",
           "type": "string"
          },
-         "Reference": {
+         "reference": {
           "description": "Reference of the formula",
           "type": "string"
          },
-         "Properties": {
+         "properties": {
           "description": "Properties of the formula",
           "type": "array",
           "items": {
@@ -409,12 +409,12 @@
        "blocks": {
         "type": "object",
         "properties": {
-         "formulation-to-formulation": {
+         "formula-to-formula": {
           "type": "array",
           "items": {
            "type": "object",
            "properties": {
-            "IntraClassRelation": {
+            "relation": {
              "description": "The formula...",
              "enum": [
               "assumes",
@@ -439,7 +439,7 @@
               "specializes"
              ]
             },
-            "IntraClassElement": {
+            "items": {
              "description": "...another formula.",
              "type": "array",
              "items": {
@@ -466,7 +466,7 @@
               ]
              }
             },
-            "Assumption": {
+            "assumptions": {
              "description": "Assumption under which the relation holds.",
              "type": "array",
              "items": {
@@ -518,20 +518,20 @@
         ]
        },
        "section": {
-        "const": "Task"
+        "const": "computational-task"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "description": "Name of the computational task",
           "type": "string"
          },
-         "Description": {
+         "description": {
           "description": "Short description of the computational task",
           "type": "string"
          },
-         "Properties": {
+         "properties": {
           "description": "Properties of the computational task",
           "type": "array",
           "items": {
@@ -551,12 +551,12 @@
        "blocks": {
         "type": "object",
         "properties": {
-         "task-to-formulation": {
+         "task-to-formula": {
           "type": "array",
           "items": {
            "type": "object",
            "properties": {
-            "T2MF": {
+            "relation": {
              "description": "The computational task...",
              "enum": [
               "assumes",
@@ -573,7 +573,7 @@
               "contains-weak-formulation"
              ]
             },
-            "MFRelatant": {
+            "items": {
              "description": "...a formula.",
              "type": "array",
              "items": {
@@ -609,7 +609,7 @@
           "items": {
            "type": "object",
            "properties": {
-            "IntraClassRelation": {
+            "relation": {
              "description": "The computational task...",
              "enum": [
               "approximates",
@@ -625,7 +625,7 @@
               "specialized-by"
              ]
             },
-            "IntraClassElement": {
+            "items": {
              "description": "...another computational task.",
              "type": "array",
              "items": {
@@ -652,7 +652,7 @@
               ]
              }
             },
-            "Assumption": {
+            "assumptions": {
              "description": "Assumption under which the relation holds.",
              "type": "array",
              "items": {
@@ -704,18 +704,18 @@
         ]
        },
        "section": {
-        "const": "Publication"
+        "const": "publication"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "type": "string"
          },
-         "Description": {
+         "description": {
           "type": "string"
          },
-         "Reference": {
+         "references": {
           "type": "array",
           "items": {
            "type": "object",
@@ -825,36 +825,36 @@
            "additionalProperties": false
           }
          },
-         "Entrytype": {
+         "entry-type": {
           "type": "string"
          },
-         "Date": {
+         "date": {
           "type": "string"
          },
-         "Volume": {
+         "volume": {
           "type": "string"
          },
-         "Issue": {
+         "issue": {
           "type": "string"
          },
-         "Page": {
+         "pages": {
           "type": "string"
          },
-         "Title": {
+         "title": {
           "type": "string"
          },
-         "language": {
+         "languages": {
           "type": "array",
           "items": {
            "type": "object",
            "properties": {
-            "ID": {
+            "id": {
              "type": "string"
             },
-            "Name": {
+            "name": {
              "type": "string"
             },
-            "Description": {
+            "description": {
              "type": "string"
             }
            },
@@ -866,13 +866,13 @@
           "items": {
            "type": "object",
            "properties": {
-            "ID": {
+            "id": {
              "type": "string"
             },
-            "Name": {
+            "name": {
              "type": "string"
             },
-            "Description": {
+            "description": {
              "type": "string"
             },
             "issn": {
@@ -882,18 +882,18 @@
            "additionalProperties": false
           }
          },
-         "author": {
+         "authors": {
           "type": "array",
           "items": {
            "type": "object",
            "properties": {
-            "ID": {
+            "id": {
              "type": "string"
             },
-            "Name": {
+            "name": {
              "type": "string"
             },
-            "Description": {
+            "description": {
              "type": "string"
             },
             "orcid": {
@@ -915,12 +915,12 @@
        "blocks": {
         "type": "object",
         "properties": {
-         "publication-to-entity": {
+         "publication-to-item": {
           "type": "array",
           "items": {
            "type": "object",
            "properties": {
-            "P2ME": {
+            "relation": {
              "description": "The publication...",
              "enum": [
               "documents",
@@ -930,7 +930,7 @@
               "uses"
              ]
             },
-            "ModelEntityRelatant": {
+            "items": {
              "description": "...an item of this documentation.",
              "type": "array",
              "items": {

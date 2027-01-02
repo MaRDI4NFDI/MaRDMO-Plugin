@@ -57,26 +57,26 @@ def valid(document, catalog=MODEL):
 
 def test_an_item_is_what_the_interview_fills_in(project, portal):
     portal('si_model')
-    document = valid(services.item(MODEL, 'Mathematical Model', SI_MODEL))
+    document = valid(services.item(MODEL, 'mathematical-model', SI_MODEL))
     catalog, qkey, page, external_id, label, description = CASES['si_model']
     selected = project(catalog)
     select(selected, qkey, page, external_id, f'{label} ({description}) [mardi]')
     assert document == read_document(selected)
-    model = next(entry for entry in document['items'] if entry['section'] == 'Mathematical Model')
-    assert model['id'] == SI_MODEL and model['answers']['Name'] == label
+    model = next(entry for entry in document['items'] if entry['section'] == 'mathematical-model')
+    assert model['id'] == SI_MODEL and model['answers']['name'] == label
     assert {entry['section'] for entry in document['items']} == {
-        'Mathematical Model', 'Research Field', 'Research Problem', 'Mathematical Formulation', 'Quantity',
-        'Publication'}
+        'mathematical-model', 'academic-discipline', 'research-problem', 'formula', 'quantity',
+        'publication'}
 
 
 def test_writing_fills_in_portal_items_without_answers(project, portal):
     portal('si_model')
-    document = {'format': FORMAT, 'catalog': MODEL, 'items': [{'id': SI_MODEL, 'section': 'Mathematical Model'}]}
+    document = {'format': FORMAT, 'catalog': MODEL, 'items': [{'id': SI_MODEL, 'section': 'mathematical-model'}]}
     filled, plain = project(MODEL), project(MODEL)
     services.write(filled, document)
     services.write(plain, document, fill=False)
     assert len(services.read(filled)['items']) == 13  # tests/db/test_hydration.py's PAGES
-    assert services.read(plain)['items'] == [{'id': SI_MODEL, 'section': 'Mathematical Model'}]
+    assert services.read(plain)['items'] == [{'id': SI_MODEL, 'section': 'mathematical-model'}]
     # The ID answer as the dropdown stores it, so the interview draws it as a filled dropdown (#226)
     __, __, __, __, label, description = CASES['si_model']
     id_texts = {p.pk: p.values.get(snapshot=None, set_prefix='', set_index=0, external_id=SI_MODEL,
@@ -95,11 +95,11 @@ def test_a_portal_item_with_answers_is_written_as_it_is(project, monkeypatch):
 
 def test_only_portal_items_are_items(db):
     with pytest.raises(ValueError, match='no item of the MaRDI Portal'):
-        services.item(MODEL, 'Mathematical Model', 'user:1')
+        services.item(MODEL, 'mathematical-model', 'user:1')
     with pytest.raises(ValueError, match='no section'):
-        services.item(MODEL, 'Algorithm', SI_MODEL)
+        services.item(MODEL, 'algorithm', SI_MODEL)
     with pytest.raises(ValueError, match='no catalog'):
-        services.item('model', 'Mathematical Model', SI_MODEL)
+        services.item('model', 'mathematical-model', SI_MODEL)
 
 
 def test_the_temporary_project_goes_when_the_fill_in_fails(monkeypatch):
@@ -110,14 +110,14 @@ def test_the_temporary_project_goes_when_the_fill_in_fails(monkeypatch):
             return fail
     monkeypatch.setattr(services, 'HANDLER_MAP', {MODEL: Failing()})
     with pytest.raises(RuntimeError, match='portal'):
-        services.item(MODEL, 'Mathematical Model', SI_MODEL)
+        services.item(MODEL, 'mathematical-model', SI_MODEL)
 
 
 # search, publication
 
 def test_the_search_of_a_section(portal):
     portal('services')
-    found = services.search(MODEL, 'Mathematical Model', 'susceptible infectious model')
+    found = services.search(MODEL, 'mathematical-model', 'susceptible infectious model')
     assert found['failed'] == []
     first = found['items'][0]
     assert first == {'id': SI_MODEL, 'label': 'susceptible infectious model', 'source': 'mardi',
@@ -127,7 +127,7 @@ def test_the_search_of_a_section(portal):
 
 def test_a_typed_id_is_that_item(portal):
     portal('services')
-    assert [entry['id'] for entry in services.search(MODEL, 'Mathematical Model', SI_MODEL)['items']] == [SI_MODEL]
+    assert [entry['id'] for entry in services.search(MODEL, 'mathematical-model', SI_MODEL)['items']] == [SI_MODEL]
 
 
 def test_a_source_that_does_not_answer_is_named(monkeypatch):
@@ -136,14 +136,14 @@ def test_a_source_that_does_not_answer_is_named(monkeypatch):
     monkeypatch.setattr('MaRDMO.components.dropdowns.query_api_per_profile', fails)
     monkeypatch.setattr('MaRDMO.components.dropdowns.query_api_per_class', fails)
     monkeypatch.setattr('MaRDMO.components.dropdowns.query_api', fails)
-    found = services.search(MODEL, 'Mathematical Model', 'susceptible')
+    found = services.search(MODEL, 'mathematical-model', 'susceptible')
     assert found == {'items': [], 'failed': ['mardi', 'wikidata']}
 
 
 @pytest.mark.parametrize(('catalog', 'section', 'key'), [
-    (MODEL, 'Research Problem', 'ResearchProblem'),
-    ('mardmo-model-basics-catalog', 'Research Problem', 'ResearchProblem'),
-    ('mardmo-algorithm-catalog', 'Problem', 'AlgorithmicProblem'),
+    (MODEL, 'research-problem', 'ResearchProblem'),
+    ('mardmo-model-basics-catalog', 'research-problem', 'ResearchProblem'),
+    ('mardmo-algorithm-catalog', 'algorithmic-task', 'AlgorithmicProblem'),
 ])
 def test_a_section_is_searched_as_in_its_catalog(db, catalog, section, key):
     '''Research and algorithmic problems share the ID attribute, not the search.'''
@@ -152,8 +152,8 @@ def test_a_section_is_searched_as_in_its_catalog(db, catalog, section, key):
 
 
 @pytest.mark.parametrize(('catalog', 'section', 'key'), [
-    (MODEL, 'Research Problem', 'ResearchProblem'),
-    ('mardmo-algorithm-catalog', 'Problem', 'AlgorithmicProblem'),
+    (MODEL, 'research-problem', 'ResearchProblem'),
+    ('mardmo-algorithm-catalog', 'algorithmic-task', 'AlgorithmicProblem'),
 ])
 def test_problems_are_searched_as_in_the_interview(db, monkeypatch, catalog, section, key):
     '''Research problems not with the algorithmic problems' Wikidata roots, which leave out
@@ -178,10 +178,10 @@ def test_every_section_is_searched_by_its_own_question(db):
 
 def test_publications_are_searched_by_identifier(portal):
     portal('publication_dropdown')
-    found = services.search(MODEL, 'Publication', f'doi:{DIJKSTRA}')['items']
+    found = services.search(MODEL, 'publication', f'doi:{DIJKSTRA}')['items']
     assert [(entry['id'], entry['source']) for entry in found] == [('mardi:Q78129', 'mardi')]
     assert 'two problems in connexion with graphs' in found[0]['label']
-    assert services.search(MODEL, 'Publication', f'doi:{NOWHERE}')['items'] == [
+    assert services.search(MODEL, 'publication', f'doi:{NOWHERE}')['items'] == [
         {'id': f'new:doi:{NOWHERE}', 'label': f'doi:{NOWHERE}', 'description': '', 'source': 'new'}]
 
 
@@ -190,8 +190,8 @@ def test_a_publication_of_the_portal(portal):
     found = services.publication(f'doi:{DIJKSTRA}')
     document = valid(found['document'])
     publication = document['items'][0]
-    assert publication['id'] == 'mardi:Q78129' and publication['section'] == 'Publication'
-    assert 'two problems in connexion with graphs' in publication['answers']['Name']
+    assert publication['id'] == 'mardi:Q78129' and publication['section'] == 'publication'
+    assert 'two problems in connexion with graphs' in publication['answers']['name']
 
 
 def test_a_new_publication_has_the_citation_of_its_source(portal):
@@ -199,24 +199,24 @@ def test_a_new_publication_has_the_citation_of_its_source(portal):
     document = valid(services.publication(f'doi:{JOSS}')['document'])
     publication = document['items'][0]
     assert publication['id'] == f'new:doi:{JOSS}'
-    assert publication['answers']['Name']
-    assert not any(is_user_id(entry['id']) and entry['section'] == 'Publication' for entry in document['items'])
+    assert publication['answers']['name']
+    assert not any(is_user_id(entry['id']) and entry['section'] == 'publication' for entry in document['items'])
 
 
 def new_publications(*answers):
     '''A document of the new publications JOSS (only Crossref and doi.org know it) and NOWHERE.'''
     return {'format': FORMAT, 'catalog': MODEL, 'items': [
-        {'id': f'new:doi:{JOSS}', 'section': 'Publication', **(answers[0] if answers else {}), 'blocks': {
-            'publication-to-entity': [{'P2ME': 'invents', 'ModelEntityRelatant': [{'id': 'user:model'}]}]}},
-        {'id': f'new:doi:{NOWHERE}', 'section': 'Publication'},
-        {'id': 'user:model', 'section': 'Mathematical Model', 'answers': {'Name': 'model', 'Description': 'a model'}}]}
+        {'id': f'new:doi:{JOSS}', 'section': 'publication', **(answers[0] if answers else {}), 'blocks': {
+            'publication-to-item': [{'relation': 'invents', 'items': [{'id': 'user:model'}]}]}},
+        {'id': f'new:doi:{NOWHERE}', 'section': 'publication'},
+        {'id': 'user:model', 'section': 'mathematical-model', 'answers': {'name': 'model', 'description': 'a model'}}]}
 
 
 def references(document):
     '''``{name or None: [(option, text)]}`` of the publications of *document*.'''
-    return {entry['answers'].get('Name'): [(reference['option'], reference['text'])
-                                           for reference in entry['answers'].get('Reference', [])]
-            for entry in document['items'] if entry['section'] == 'Publication'}
+    return {entry['answers'].get('name'): [(reference['option'], reference['text'])
+                                           for reference in entry['answers'].get('references', [])]
+            for entry in document['items'] if entry['section'] == 'publication'}
 
 
 def test_writing_gives_new_publications_their_identifier_and_citation(project, portal):
@@ -229,8 +229,8 @@ def test_writing_gives_new_publications_their_identifier_and_citation(project, p
     joss = next(name for name in found if name)
     assert joss.startswith('spike: A Tool to Drizzle') and found[joss] == [('doi', JOSS)]
     assert found[None] == [('doi', NOWHERE)]             # no source knows it: its identifier only
-    relation = next(entry for entry in document['items'] if entry['answers'].get('Name') == joss)['blocks']
-    assert relation['publication-to-entity'][0]['ModelEntityRelatant'][0]['id'] == 'user:model'
+    relation = next(entry for entry in document['items'] if entry['answers'].get('name') == joss)['blocks']
+    assert relation['publication-to-item'][0]['items'][0]['id'] == 'user:model'
 
 
 def test_a_portal_publication_with_only_relations_is_filled_in(project, portal):
@@ -242,10 +242,10 @@ def test_a_portal_publication_with_only_relations_is_filled_in(project, portal):
     del document['items'][1]
     services.write(written, document)
     publication = next(entry for entry in read_document(written)['items'] if entry['id'] == 'mardi:Q78129')
-    assert 'two problems in connexion with graphs' in publication['answers']['Name']
-    assert publication['answers']['Description']
-    assert [(row['P2ME'], [item['id'] for item in row['ModelEntityRelatant']])
-            for row in publication['blocks']['publication-to-entity']] == [('invents', ['user:model'])]
+    assert 'two problems in connexion with graphs' in publication['answers']['name']
+    assert publication['answers']['description']
+    assert [(row['relation'], [item['id'] for item in row['items']])
+            for row in publication['blocks']['publication-to-item']] == [('invents', ['user:model'])]
     # Loaded from the portal: its answers, not the relation (it is free, and the export posts it)
     baseline = baseline_of(written, 'publication', 0)
     assert baseline.qid == 'Q78129' and any(answer[0].endswith('/publication/name') for answer in baseline.answers)
@@ -260,16 +260,16 @@ def test_a_new_publication_is_named_by_its_identifier_as_in_the_interview(projec
     texts = set(written.values.filter(external_id__in=[*renamed.values(), 'user:model']).values_list('text', flat=True))
     # the model's page "new item", the publication's relation to it the model's text
     assert texts == {f'doi:{JOSS} [project]', f'doi:{NOWHERE} [project]', 'new item', 'model (a model) [project]'}
-    found = [entry['answers'] for entry in read_document(written)['items'] if entry['section'] == 'Publication']
-    assert found == [{'Reference': [{'option': 'doi', 'text': JOSS}]},     # fill=False: no citation
-                     {'Reference': [{'option': 'doi', 'text': NOWHERE}]}]
+    found = [entry['answers'] for entry in read_document(written)['items'] if entry['section'] == 'publication']
+    assert found == [{'references': [{'option': 'doi', 'text': JOSS}]},     # fill=False: no citation
+                     {'references': [{'option': 'doi', 'text': NOWHERE}]}]
 
 
 def test_a_new_publication_with_answers_is_written_as_it_is(project, monkeypatch):
     looked_up = []
     monkeypatch.setattr(services, 'look_up_citation', lambda project_id, page, typed: looked_up.append(typed))
     written = project(MODEL)
-    services.write(written, new_publications({'answers': {'Name': 'as written', 'Description': 'article'}}))
+    services.write(written, new_publications({'answers': {'name': 'as written', 'description': 'article'}}))
     assert looked_up == [('doi', NOWHERE)]                   # the one without answers
     found = references(read_document(written))
     assert found['as written'] == [('doi', JOSS)] and found[None] == [('doi', NOWHERE)]
@@ -279,7 +279,7 @@ def test_the_references_of_a_new_publication_stay(project, monkeypatch):
     monkeypatch.setattr(services, 'look_up_citation', lambda *args: pytest.fail('looked up'))
     written = project(MODEL)
     own = [{'option': 'doi', 'text': JOSS}, {'option': 'arxiv-id', 'text': '2103.01068'}]
-    services.write(written, new_publications({'answers': {'Name': 'as written', 'Reference': own}}), fill=False)
+    services.write(written, new_publications({'answers': {'name': 'as written', 'references': own}}), fill=False)
     assert references(read_document(written))['as written'] == [('doi', JOSS), ('arxiv-id', '2103.01068')]
 
 
@@ -287,7 +287,7 @@ def test_an_arxiv_paper_gets_its_doi_too(project, monkeypatch):
     monkeypatch.setattr(services, 'look_up_citation', lambda *args: pytest.fail('looked up'))
     written = project(MODEL)
     services.write(written, {'format': FORMAT, 'catalog': MODEL, 'items': [
-        {'id': 'new:arxiv:2103.01068', 'section': 'Publication'}]}, fill=False)
+        {'id': 'new:arxiv:2103.01068', 'section': 'publication'}]}, fill=False)
     assert references(read_document(written)) == {
         None: [('doi', '10.48550/arXiv.2103.01068'), ('arxiv-id', '2103.01068')]}
 
@@ -322,7 +322,7 @@ def test_another_questionnaire_series_is_the_first_hint(project, offline):
     assert result['problems'] == [] and result['hints'][0]['item'] is None
     assert result['hints'][0]['message'].startswith('The document was written for MaRDMO-Questionnaire 1.9.x')
     broken = {**handwritten(), 'questionnaire': '1.9'}
-    broken['items'].append({'id': 'x', 'section': 'Algorithm'})
+    broken['items'].append({'id': 'x', 'section': 'algorithm'})
     result = services.check(broken)
     assert result['problems'] and 'MaRDMO-Questionnaire 1.9.x' in result['hints'][0]['message']
 
@@ -330,10 +330,10 @@ def test_another_questionnaire_series_is_the_first_hint(project, offline):
 def test_claims_of_the_provenance_that_name_nothing_are_hints_after_the_series(project, offline):
     '''The provenance takes nothing from the answers: the check of a document with it is as without (#359).'''
     document = {**services.read(imported(project, 'white_2006')), 'questionnaire': '1.9'}
-    model = next(entry['id'] for entry in document['items'] if entry['section'] == 'Mathematical Model')
+    model = next(entry['id'] for entry in document['items'] if entry['section'] == 'mathematical-model')
     document['provenance'] = {'producer': {'name': 'test', 'version': '1'}, 'claims': [
-        {'item': model, 'key': 'Name', 'basis': 'inferred', 'reason': 'its title'},
-        {'item': 'nowhere', 'key': 'Name', 'basis': 'external'}]}
+        {'item': model, 'key': 'name', 'basis': 'inferred', 'reason': 'its title'},
+        {'item': 'nowhere', 'key': 'name', 'basis': 'external'}]}
     result = services.check(document)
     assert result['problems'] == []
     assert [(hint['item'], hint['message'][:30]) for hint in result['hints'][:2]] == [
@@ -343,8 +343,8 @@ def test_claims_of_the_provenance_that_name_nothing_are_hints_after_the_series(p
 def test_the_problems_name_their_item(project, offline):
     document = services.read(imported(project, 'white_2006'))
     number, formulation = next((number, entry) for number, entry in enumerate(document['items'], 1)
-                               if entry['section'] == 'Mathematical Formulation')
-    del formulation['answers']['Description']
+                               if entry['section'] == 'formula')
+    del formulation['answers']['description']
     problems = services.check(document)['problems']
     assert problems and {(problem['item'], problem['number']) for problem in problems} == {
         (formulation['id'], number)}
@@ -355,17 +355,17 @@ def test_items_without_id_are_named_by_their_number(offline):
     document = handwritten()
     model = document['items'][0]
     model['id'] = None
-    del model['answers']['Description']
+    del model['answers']['description']
     problems = services.check(document, duplicates=False)['problems']
     assert (None, 1, 'Description') in {(problem['item'], problem['number'], problem['field']) for problem in problems}
 
 
 def test_a_document_that_cannot_be_written(db):
     document = handwritten()
-    document['items'].append({'id': 'x', 'section': 'Algorithm'})
+    document['items'].append({'id': 'x', 'section': 'algorithm'})
     assert services.check(document)['problems'] == [
         {'item': None, 'number': None, 'section': None, 'field': None,
-         'message': "item 4 (x): no section 'Algorithm' in the catalog"}]
+         'message': "item 4 (x): no section 'algorithm' in the catalog"}]
     assert 'no catalog' in services.check({**document, 'catalog': 'x'})['problems'][0]['message']
 
 

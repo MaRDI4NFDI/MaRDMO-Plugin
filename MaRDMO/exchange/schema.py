@@ -57,16 +57,16 @@ def _object(properties):
 def _item(section):
     '''The schema of an item of *section*.'''
     answers, groups, blocks = fields_of(section)
-    properties = {title: _answer(item) for title, item in answers.items()}
+    properties = {name: _answer(item) for name, item in answers.items()}
     for group, members in groups.items():
         properties[group] = {'type': 'array',
-                             'items': _object({key3: _single(item) for key3, item in members.items()})}
+                             'items': _object({name: _single(item) for name, item in members.items()})}
     schema = {
         'type': 'object',
         'properties': {
             ID: {'description': 'The ID of the item: mardi:Q…, wikidata:Q…, user:<uuid>, or a name '
                                 'of its own within the document', 'type': ['string', 'null']},
-            SECTION: {'const': section.title},
+            SECTION: {'const': section.name},
             ANSWERS: _object(properties),
         },
         'required': [ID, SECTION],
@@ -74,7 +74,7 @@ def _item(section):
     }
     if blocks:
         schema['properties'][BLOCKS] = _object({
-            name: {'type': 'array', 'items': _object({title: _answer(item) for title, item in members.items()})}
+            name: {'type': 'array', 'items': _object({key: _answer(item) for key, item in members.items()})}
             for name, members in blocks.items()
         })
     return schema

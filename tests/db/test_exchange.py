@@ -81,21 +81,21 @@ def handwritten():
         'format': FORMAT,
         'catalog': 'mardmo-model-catalog',
         'items': [
-            {'id': 'model', 'section': 'Mathematical Model',
-             'answers': {'Name': 'logistic growth model', 'Description': 'model of a growing population',
-                         'Properties': ['is-deterministic']},
-             'blocks': {'model-to-formulation': [
-                 {'MM2MF': 'contains-governing-equation', 'MFRelatant': ['equation']}]}},
-            {'id': 'equation', 'section': 'Mathematical Formulation',
-             'answers': {'Name': 'logistic equation', 'Description': 'growth limited by a capacity',
-                         'Formula': [r'\frac{dN}{dt} = r N \left(1 - \frac{N}{K}\right)']},
-             'blocks': {'element': [
-                 {'Element Symbol': 'N',
-                  'Element Quantity': {'id': 'mardi:Q6673795', 'text': 'total population size (countable quantity)'}},
-                 {'Element Symbol': 'K', 'Element Quantity': 'capacity'}]}},
-            {'id': 'capacity', 'section': 'Quantity',
-             'answers': {'Name': 'carrying capacity', 'Description': 'largest population the environment holds',
-                         'QorQK': 'quantity'}},
+            {'id': 'model', 'section': 'mathematical-model',
+             'answers': {'name': 'logistic growth model', 'description': 'model of a growing population',
+                         'properties': ['is-deterministic']},
+             'blocks': {'model-to-formula': [
+                 {'relation': 'contains-governing-equation', 'items': ['equation']}]}},
+            {'id': 'equation', 'section': 'formula',
+             'answers': {'name': 'logistic equation', 'description': 'growth limited by a capacity',
+                         'defining-formulas': [r'\frac{dN}{dt} = r N \left(1 - \frac{N}{K}\right)']},
+             'blocks': {'symbols': [
+                 {'symbol': 'N',
+                  'quantity': {'id': 'mardi:Q6673795', 'text': 'total population size (countable quantity)'}},
+                 {'symbol': 'K', 'quantity': 'capacity'}]}},
+            {'id': 'capacity', 'section': 'quantity',
+             'answers': {'name': 'carrying capacity', 'description': 'largest population the environment holds',
+                         'kind': 'quantity'}},
         ],
     }
 
@@ -110,11 +110,11 @@ def test_a_handwritten_document_gets_ids_and_texts(project):
     # The page of an item of its own: "new item", as in the interview
     assert set(documentation.values.filter(external_id__in=renamed.values(), attribute__uri__endswith='/id',
                                            set_prefix='').values_list('text', flat=True)) == {'new item'}
-    assert model['id'] == renamed['model'] and model['answers']['Properties'] == ['is-deterministic']
+    assert model['id'] == renamed['model'] and model['answers']['properties'] == ['is-deterministic']
     # A reference without text gets the text of its item
-    assert model['blocks']['model-to-formulation'][0]['MFRelatant'] == [
+    assert model['blocks']['model-to-formula'][0]['items'] == [
         {'id': renamed['equation'], 'text': 'logistic equation (growth limited by a capacity) [project]'}]
-    assert [row['Element Quantity']['id'] for row in equation['blocks']['element']] == [
+    assert [row['quantity']['id'] for row in equation['blocks']['symbols']] == [
         'mardi:Q6673795', renamed['capacity']]
     # The tabs get their names
     tabs = documentation.values.filter(attribute__uri=f'{BASE_URI}domain/quantity', set_prefix='')
@@ -125,17 +125,17 @@ def test_what_keeps_a_document_from_being_written(project):
     documentation = project('mardmo-model-catalog')
     document = handwritten()
     model, equation = document['items'][0], document['items'][1]
-    model['answers'].update({'Name': ['one', 'two'], 'Colour': 'blue', 'Properties': ['is-blue']})
-    model['blocks']['model-to-formulation'][0]['MFRelatant'] = ['nowhere']
-    equation['blocks']['element'][0]['Element Quantity'] = 'mardi:Q6673795'
-    document['items'].append({'id': 'capacity', 'section': 'Algorithm'})
+    model['answers'].update({'name': ['one', 'two'], 'colour': 'blue', 'properties': ['is-blue']})
+    model['blocks']['model-to-formula'][0]['items'] = ['nowhere']
+    equation['blocks']['symbols'][0]['quantity'] = 'mardi:Q6673795'
+    document['items'].append({'id': 'capacity', 'section': 'algorithm'})
     assert check_document(document, documentation.catalog) == [
-        "item 1 (model): Mathematical Model has no question 'Colour'",
-        "item 4 (capacity): no section 'Algorithm' in the catalog",
-        'item model, Name: one answer, not a list',
-        "item model, Properties: no option 'is-blue'",
-        "item model, MFRelatant: 'nowhere' is no item of the document",
-        "item equation, Element Quantity: 'mardi:Q6673795' is no item of the document and has no text",
+        "item 1 (model): mathematical-model has no question 'colour'",
+        "item 4 (capacity): no section 'algorithm' in the catalog",
+        'item model, name: one answer, not a list',
+        "item model, properties: no option 'is-blue'",
+        "item model, items: 'nowhere' is no item of the document",
+        "item equation, quantity: 'mardi:Q6673795' is no item of the document and has no text",
     ]
     with pytest.raises(DocumentError):
         write_document(documentation, document)
@@ -167,10 +167,10 @@ def test_a_document_may_say_where_its_answers_come_from(project):
     '''The provenance is optional and checked for its form; claims that name nothing are hints (#359).'''
     documentation = project('mardmo-model-catalog')
     document = with_provenance([
-        {'item': 'model', 'key': 'Name', 'basis': 'stated',
+        {'item': 'model', 'key': 'name', 'basis': 'stated',
          'evidence': {'page': 1, 'locator': 'Section 2', 'quote': 'the logistic model'}, 'verified': True},
-        {'item': 'model', 'key': 'model-to-formulation', 'row': 1, 'basis': 'inferred', 'reason': 'solved'},
-        {'item': 'equation', 'key': 'element', 'row': 2, 'basis': 'stated', 'evidence': {'locator': 'Eq. (1)'}},
+        {'item': 'model', 'key': 'model-to-formula', 'row': 1, 'basis': 'inferred', 'reason': 'solved'},
+        {'item': 'equation', 'key': 'symbols', 'row': 2, 'basis': 'stated', 'evidence': {'locator': 'Eq. (1)'}},
         {'item': 'capacity', 'key': 'id', 'basis': 'external'},
     ])
     jsonschema.validate(document, json_schema(documentation.catalog))
@@ -182,27 +182,27 @@ def test_a_document_may_say_where_its_answers_come_from(project):
 def test_claims_that_name_no_answer_of_the_document_are_hints(project):
     documentation = project('mardmo-model-catalog')
     document = with_provenance([
-        {'item': 'nowhere', 'key': 'Name', 'basis': 'external'},
-        {'item': 'model', 'key': 'Colour', 'basis': 'external'},
-        {'item': 'model', 'key': 'Name', 'row': 1, 'basis': 'external'},
-        {'item': 'model', 'key': 'model-to-formulation', 'basis': 'external'},
-        {'item': 'equation', 'key': 'element', 'row': 3, 'basis': 'external'},
+        {'item': 'nowhere', 'key': 'name', 'basis': 'external'},
+        {'item': 'model', 'key': 'colour', 'basis': 'external'},
+        {'item': 'model', 'key': 'name', 'row': 1, 'basis': 'external'},
+        {'item': 'model', 'key': 'model-to-formula', 'basis': 'external'},
+        {'item': 'equation', 'key': 'symbols', 'row': 3, 'basis': 'external'},
         {'item': 'capacity', 'key': 'id', 'row': 1, 'basis': 'external'},
     ])
     assert check_document(document, documentation.catalog) == []
     assert provenance_hints(document, documentation.catalog) == [
-        'Claim 1 of the provenance (nowhere, Name) is about no item of the document.',
-        "Claim 2 of the provenance (model, Colour): Mathematical Model has no question or block 'Colour'.",
-        'Claim 3 of the provenance (model, Name): Name has no rows.',
-        'Claim 4 of the provenance (model, model-to-formulation): which row of model-to-formulation is not said.',
-        'Claim 5 of the provenance (equation, element): element has 2 rows, not 3.',
+        'Claim 1 of the provenance (nowhere, name) is about no item of the document.',
+        "Claim 2 of the provenance (model, colour): mathematical-model has no question or block 'colour'.",
+        'Claim 3 of the provenance (model, name): name has no rows.',
+        'Claim 4 of the provenance (model, model-to-formula): which row of model-to-formula is not said.',
+        'Claim 5 of the provenance (equation, symbols): symbols has 2 rows, not 3.',
         'Claim 6 of the provenance (capacity, id): a row of the ID.',
     ]
 
 
 def test_a_provenance_of_the_wrong_form_keeps_a_document_from_being_written(project):
     documentation = project('mardmo-model-catalog')
-    document = with_provenance([{'item': 'model', 'key': 'Name', 'basis': 'guessed'}])
+    document = with_provenance([{'item': 'model', 'key': 'name', 'basis': 'guessed'}])
     assert check_document(document, documentation.catalog) == [
         "provenance, claim 1: basis 'guessed' is not one of stated, inferred, external"]
     assert provenance_hints(document, documentation.catalog) == []

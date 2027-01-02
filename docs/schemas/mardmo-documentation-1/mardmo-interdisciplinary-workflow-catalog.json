@@ -30,31 +30,31 @@
         ]
        },
        "section": {
-        "const": "Workflow"
+        "const": "workflow"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "description": "Name of the interdisciplinary workflow",
           "type": "string"
          },
-         "Description": {
+         "description": {
           "description": "Short description of the interdisciplinary workflow",
           "type": "string"
          },
-         "Objective": {
+         "objective": {
           "description": "Research objective of the interdisciplinary workflow",
           "type": "string"
          },
-         "Long Description": {
+         "detailed-descriptions": {
           "description": "Detailed description of the interdisciplinary workflow",
           "type": "array",
           "items": {
            "type": "string"
           }
          },
-         "PSRelatant": {
+         "process-steps": {
           "description": "Process steps of the interdisciplinary workflow",
           "type": "array",
           "items": {
@@ -81,7 +81,7 @@
            ]
           }
          },
-         "Mathematical": {
+         "reproducible-mathematically": {
           "description": "Mathematically reproducible?",
           "type": "object",
           "properties": {
@@ -101,7 +101,7 @@
           ],
           "additionalProperties": false
          },
-         "Runtime": {
+         "reproducible-runtime": {
           "description": "Runtime reproducible?",
           "type": "object",
           "properties": {
@@ -121,7 +121,7 @@
           ],
           "additionalProperties": false
          },
-         "Result": {
+         "reproducible-results": {
           "description": "Results reproducible?",
           "type": "object",
           "properties": {
@@ -141,7 +141,7 @@
           ],
           "additionalProperties": false
          },
-         "Original Platform": {
+         "reproducible-on-original-platform": {
           "description": "Reproducible on the original hardware or experimental equipment?",
           "type": "object",
           "properties": {
@@ -161,7 +161,7 @@
           ],
           "additionalProperties": false
          },
-         "Other Platform": {
+         "reproducible-on-other-platform": {
           "description": "Reproducible on other hardware or experimental equipment?",
           "type": "object",
           "properties": {
@@ -181,7 +181,7 @@
           ],
           "additionalProperties": false
          },
-         "Transferability": {
+         "transferability": {
           "description": "Transferability to...",
           "type": "array",
           "items": {
@@ -199,7 +199,7 @@
           "items": {
            "type": "object",
            "properties": {
-            "Model": {
+            "model": {
              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
              "anyOf": [
               {
@@ -222,7 +222,7 @@
               }
              ]
             },
-            "Task": {
+            "computational-tasks": {
              "description": "Computational tasks relevant for the interdisciplinary workflow",
              "type": "array",
              "items": {
@@ -258,14 +258,14 @@
           "items": {
            "type": "object",
            "properties": {
-            "IntraClassRelation": {
+            "relation": {
              "description": "The interdisciplinary workflow...",
              "enum": [
               "contains",
               "contained-in"
              ]
             },
-            "IntraClassElement": {
+            "items": {
              "description": "...another interdisciplinary workflow.",
              "type": "array",
              "items": {
@@ -317,20 +317,20 @@
         ]
        },
        "section": {
-        "const": "Software"
+        "const": "software"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "description": "Name of the software",
           "type": "string"
          },
-         "Description": {
+         "description": {
           "description": "Short description of the software",
           "type": "string"
          },
-         "Programming Language": {
+         "programming-languages": {
           "description": "Programming languages of the software",
           "type": "array",
           "items": {
@@ -357,7 +357,7 @@
            ]
           }
          },
-         "Reference": {
+         "references": {
           "description": "References of the software",
           "type": "array",
           "items": {
@@ -381,7 +381,7 @@
            "additionalProperties": false
           }
          },
-         "Dependency": {
+         "dependencies": {
           "description": "Software the software depends on",
           "type": "array",
           "items": {
@@ -429,20 +429,20 @@
         ]
        },
        "section": {
-        "const": "Hardware"
+        "const": "hardware"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "description": "Name of the hardware",
           "type": "string"
          },
-         "Description": {
+         "description": {
           "description": "Short description of the hardware",
           "type": "string"
          },
-         "Nodes": {
+         "nodes": {
           "description": "Number of compute nodes",
           "type": "string"
          }
@@ -452,12 +452,12 @@
        "blocks": {
         "type": "object",
         "properties": {
-         "cpu-specification": {
+         "cpus": {
           "type": "array",
           "items": {
            "type": "object",
            "properties": {
-            "CPU": {
+            "cpu": {
              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
              "anyOf": [
               {
@@ -480,11 +480,11 @@
               }
              ]
             },
-            "Number of CPU": {
+            "number": {
              "description": "Number of these CPUs in the hardware",
              "type": "string"
             },
-            "Cores": {
+            "cores": {
              "description": "Number of cores per CPU",
              "type": "string"
             }
@@ -513,20 +513,20 @@
         ]
        },
        "section": {
-        "const": "Data Set"
+        "const": "data-set"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "description": "Name of the data set",
           "type": "string"
          },
-         "Description": {
+         "description": {
           "description": "Short description of the data set",
           "type": "string"
          },
-         "Size": {
+         "size": {
           "description": "Size",
           "type": "object",
           "properties": {
@@ -548,25 +548,25 @@
           ],
           "additionalProperties": false
          },
-         "File Format": {
+         "file-format": {
           "description": "File format",
           "type": "string"
          },
-         "Binary or Text": {
+         "binary-or-text": {
           "description": "Binary or text?",
           "enum": [
            "binary",
            "text"
           ]
          },
-         "Proprietary": {
+         "proprietary": {
           "description": "Proprietary?",
           "enum": [
            "yes",
            "no"
           ]
          },
-         "To Publish": {
+         "to-publish": {
           "description": "Should the data set be published?",
           "type": "object",
           "properties": {
@@ -585,7 +585,7 @@
           ],
           "additionalProperties": false
          },
-         "To Archive": {
+         "to-archive": {
           "description": "Should the data set be archived?",
           "type": "object",
           "properties": {
@@ -625,20 +625,20 @@
         ]
        },
        "section": {
-        "const": "Process Step"
+        "const": "process-step"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "description": "Name of the process step",
           "type": "string"
          },
-         "Description": {
+         "description": {
           "description": "Short description of the process step",
           "type": "string"
          },
-         "Input": {
+         "inputs": {
           "description": "Input data sets of the process step",
           "type": "array",
           "items": {
@@ -665,7 +665,7 @@
            ]
           }
          },
-         "Output": {
+         "outputs": {
           "description": "Output data sets of the process step",
           "type": "array",
           "items": {
@@ -692,7 +692,7 @@
            ]
           }
          },
-         "RFRelatant": {
+         "academic-disciplines": {
           "description": "Academic disciplines of the process step",
           "type": "array",
           "items": {
@@ -730,7 +730,7 @@
           "items": {
            "type": "object",
            "properties": {
-            "Algorithm": {
+            "algorithms": {
              "description": "Algorithms applied in the process step",
              "type": "array",
              "items": {
@@ -757,14 +757,14 @@
               ]
              }
             },
-            "Algorithm-Parameter": {
+            "algorithm-parameters": {
              "description": "Relevant parameters of the algorithm",
              "type": "array",
              "items": {
               "type": "string"
              }
             },
-            "Software": {
+            "software": {
              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
              "anyOf": [
               {
@@ -787,7 +787,7 @@
               }
              ]
             },
-            "Software-Documentation": {
+            "software-documentation": {
              "description": "Requirements file or container image of the software environment",
              "type": "array",
              "items": {
@@ -809,7 +809,7 @@
               "additionalProperties": false
              }
             },
-            "Hardware": {
+            "hardware": {
              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
              "anyOf": [
               {
@@ -841,7 +841,7 @@
           "items": {
            "type": "object",
            "properties": {
-            "Method": {
+            "methods": {
              "description": "Experimental methods applied in the process step",
              "type": "array",
              "items": {
@@ -868,14 +868,14 @@
               ]
              }
             },
-            "Method-Parameter": {
+            "method-parameters": {
              "description": "Relevant parameters of the experimental method",
              "type": "array",
              "items": {
               "type": "string"
              }
             },
-            "Method-Documentation": {
+            "method-documentation": {
              "description": "Protocol of the experimental method",
              "type": "array",
              "items": {
@@ -897,7 +897,7 @@
               "additionalProperties": false
              }
             },
-            "Instrument": {
+            "instrument": {
              "description": "An item: the ID of an item of the document, of the MaRDI Portal (mardi:Q…) or of Wikidata (wikidata:Q…); its text as \"Label (Description)\".",
              "anyOf": [
               {
@@ -945,20 +945,20 @@
         ]
        },
        "section": {
-        "const": "Algorithm"
+        "const": "algorithm"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "description": "Name of the algorithm",
           "type": "string"
          },
-         "Description": {
+         "description": {
           "description": "Short description of the algorithm",
           "type": "string"
          },
-         "PRelatant": {
+         "algorithmic-tasks": {
           "description": "Algorithmic tasks solved by the algorithm",
           "type": "array",
           "items": {
@@ -985,7 +985,7 @@
            ]
           }
          },
-         "SRelatant": {
+         "software": {
           "description": "Software implementing the algorithm",
           "type": "array",
           "items": {
@@ -1033,18 +1033,18 @@
         ]
        },
        "section": {
-        "const": "Publication"
+        "const": "publication"
        },
        "answers": {
         "type": "object",
         "properties": {
-         "Name": {
+         "name": {
           "type": "string"
          },
-         "Description": {
+         "description": {
           "type": "string"
          },
-         "Reference": {
+         "references": {
           "type": "array",
           "items": {
            "type": "object",
@@ -1154,36 +1154,36 @@
            "additionalProperties": false
           }
          },
-         "Entrytype": {
+         "entry-type": {
           "type": "string"
          },
-         "Date": {
+         "date": {
           "type": "string"
          },
-         "Volume": {
+         "volume": {
           "type": "string"
          },
-         "Issue": {
+         "issue": {
           "type": "string"
          },
-         "Page": {
+         "pages": {
           "type": "string"
          },
-         "Title": {
+         "title": {
           "type": "string"
          },
-         "language": {
+         "languages": {
           "type": "array",
           "items": {
            "type": "object",
            "properties": {
-            "ID": {
+            "id": {
              "type": "string"
             },
-            "Name": {
+            "name": {
              "type": "string"
             },
-            "Description": {
+            "description": {
              "type": "string"
             }
            },
@@ -1195,13 +1195,13 @@
           "items": {
            "type": "object",
            "properties": {
-            "ID": {
+            "id": {
              "type": "string"
             },
-            "Name": {
+            "name": {
              "type": "string"
             },
-            "Description": {
+            "description": {
              "type": "string"
             },
             "issn": {
@@ -1211,18 +1211,18 @@
            "additionalProperties": false
           }
          },
-         "author": {
+         "authors": {
           "type": "array",
           "items": {
            "type": "object",
            "properties": {
-            "ID": {
+            "id": {
              "type": "string"
             },
-            "Name": {
+            "name": {
              "type": "string"
             },
-            "Description": {
+            "description": {
              "type": "string"
             },
             "orcid": {
@@ -1249,7 +1249,7 @@
           "items": {
            "type": "object",
            "properties": {
-            "P2A": {
+            "relation": {
              "description": "The publication...",
              "enum": [
               "analyzes",
@@ -1259,7 +1259,7 @@
               "surveys"
              ]
             },
-            "ARelatant": {
+            "items": {
              "description": "...an algorithm.",
              "type": "array",
              "items": {
@@ -1295,14 +1295,14 @@
           "items": {
            "type": "object",
            "properties": {
-            "P2BS": {
+            "relation": {
              "description": "The publication...",
              "enum": [
               "documents",
               "uses"
              ]
             },
-            "HSRelatant": {
+            "items": {
              "description": "...hardware or software.",
              "type": "array",
              "items": {
@@ -1333,12 +1333,12 @@
            "additionalProperties": false
           }
          },
-         "publication-to-remaining-workflow-entities": {
+         "publication-to-other-item": {
           "type": "array",
           "items": {
            "type": "object",
            "properties": {
-            "P2IWE": {
+            "relation": {
              "description": "The publication...",
              "enum": [
               "analyzes",
@@ -1350,7 +1350,7 @@
               "uses"
              ]
             },
-            "IWERelatant": {
+            "items": {
              "description": "...a workflow, process step or data set.",
              "type": "array",
              "items": {

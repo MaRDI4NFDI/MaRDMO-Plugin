@@ -1,5 +1,6 @@
 {
     "Algorithm": {
+        "name": "algorithm",
         "uri": "domain/algorithm",
         "ID": {
             "key1": "algorithm",
@@ -9,18 +10,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "algorithm",
             "key2": "Name",
             "uri": "domain/algorithm/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "algorithm",
             "key2": "Description",
             "uri": "domain/algorithm/description",
             "set_prefix": true
         },
         "PRelatant": {
+            "name": "algorithmic-tasks",
             "key1": "algorithm",
             "key2": "PRelatant",
             "uri": "domain/algorithm/problem-relatant",
@@ -29,6 +33,7 @@
             "external_id": true
         },
         "SRelatant": {
+            "name": "software",
             "key1": "algorithm",
             "key2": "SRelatant",
             "uri": "domain/algorithm/software-relatant",
@@ -37,6 +42,7 @@
             "external_id": true
         },
         "IntraClassRelation": {
+            "name": "relation",
             "key1": "algorithm",
             "key2": "IntraClassRelation",
             "uri": "domain/algorithm/algorithm-relation",
@@ -44,6 +50,7 @@
             "set_index": true
         },
         "IntraClassElement": {
+            "name": "items",
             "key1": "algorithm",
             "key2": "IntraClassElement",
             "uri": "domain/algorithm/algorithm-relatant",
@@ -54,6 +61,7 @@
         }
     },
     "Problem": {
+        "name": "algorithmic-task",
         "uri": "domain/problem",
         "ID": {
             "key1": "problem",
@@ -63,18 +71,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "problem",
             "key2": "Name",
             "uri": "domain/problem/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "problem",
             "key2": "Description",
             "uri": "domain/problem/description",
             "set_prefix": true
         },
         "BRelatant": {
+            "name": "benchmarks",
             "key1": "problem",
             "key2": "BRelatant",
             "uri": "domain/problem/benchmark-relatant",
@@ -83,6 +94,8 @@
             "external_id": true
         },
         "IntraClassRelation": {
+            "name": "relation",
+            "block": "task-to-task",
             "key1": "problem",
             "key2": "IntraClassRelation",
             "uri": "domain/problem/problem-relation",
@@ -90,6 +103,8 @@
             "set_index": true
         },
         "IntraClassElement": {
+            "name": "items",
+            "block": "task-to-task",
             "key1": "problem",
             "key2": "IntraClassElement",
             "uri": "domain/problem/problem-relatant",
@@ -100,6 +115,7 @@
         }
     },
     "Software": {
+        "name": "software",
         "uri": "domain/software",
         "ID": {
             "key1": "software",
@@ -109,18 +125,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "software",
             "key2": "Name",
             "uri": "domain/software/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "software",
             "key2": "Description",
             "uri": "domain/software/description",
             "set_prefix": true
         },
         "Reference": {
+            "name": "references",
             "key1": "software",
             "key2": "reference",
             "uri": "domain/software/reference",
@@ -129,6 +148,7 @@
             "option_text": true
         },
         "BRelatant": {
+            "name": "benchmarks",
             "key1": "software",
             "key2": "BRelatant",
             "uri": "domain/software/benchmark-relatant",
@@ -137,6 +157,7 @@
             "external_id": true
         },
         "Programming Language": {
+            "name": "programming-languages",
             "key1": "software",
             "key2": "programminglanguage",
             "uri": "domain/software/programming-language-relatant",
@@ -145,6 +166,7 @@
             "external_id": true
         },
         "Dependency": {
+            "name": "dependencies",
             "key1": "software",
             "key2": "dependency",
             "uri": "domain/software/dependency-relatant",
@@ -154,6 +176,7 @@
         }
     },
     "Benchmark": {
+        "name": "benchmark",
         "uri": "domain/benchmark",
         "ID": {
             "key1": "benchmark",
@@ -163,18 +186,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "benchmark",
             "key2": "Name",
             "uri": "domain/benchmark/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "benchmark",
             "key2": "Description",
             "uri": "domain/benchmark/description",
             "set_prefix": true
         },
         "Reference": {
+            "name": "references",
             "key1": "benchmark",
             "key2": "reference",
             "uri": "domain/benchmark/reference",

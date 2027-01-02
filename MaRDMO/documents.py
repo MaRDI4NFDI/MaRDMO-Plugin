@@ -50,7 +50,7 @@ from .core.ids import is_portal_item, new_publication
 from .exchange.document import (
     FORMAT, ID, SECTION, DocumentError, check_document, provenance_hints, version_hint,
 )
-from .exchange.preview import document_graph, document_preview
+from .exchange.preview import CLASSES, document_graph, document_preview
 from .export.success import graph_texts
 from .export.store import _job_belongs_to_session, _progress_store, _register_job_for_session
 from .export.upload import in_language
@@ -479,4 +479,7 @@ def show_import_result(request, job_id):
     project = Project.objects.filter(pk=job['project']).first()
     if project is None:
         raise Http404()
-    return render(request, 'MaRDMO/import_result.html', {'project': project, 'unfilled': job.get('unfilled', [])})
+    # Named as the user knows them: a document calls the section "computational-task"
+    unfilled = [{**item, 'section': gettext(CLASSES.get(item['section'], item['section']))}
+                for item in job.get('unfilled', [])]
+    return render(request, 'MaRDMO/import_result.html', {'project': project, 'unfilled': unfilled})

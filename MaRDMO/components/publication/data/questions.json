@@ -1,5 +1,6 @@
 {
     "Publication": {
+        "name": "publication",
         "uri": "domain/publication",
         "ID": {
             "key1": "publication",
@@ -9,18 +10,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "publication",
             "key2": "Name",
             "uri": "domain/publication/name",
             "set_index": true
         },
         "Description": {
+            "name": "description",
             "key1": "publication",
             "key2": "Description",
             "uri": "domain/publication/description",
             "set_index": true
         },
         "Reference": {
+            "name": "references",
             "key1": "publication",
             "key2": "reference",
             "uri": "domain/publication/reference",
@@ -29,6 +33,7 @@
             "option_text": true
         },
         "P2A": {
+            "name": "relation",
             "key1": "publication",
             "key2": "P2A",
             "uri": "domain/publication/algorithm-relation",
@@ -36,6 +41,7 @@
             "set_index": true
         },
         "ARelatant": {
+            "name": "items",
             "key1": "publication",
             "key2": "ARelatant",
             "uri": "domain/publication/algorithm-relatant",
@@ -45,6 +51,7 @@
             "external_id": true
         },
         "P2BS": {
+            "name": "relation",
             "key1": "publication",
             "key2": "P2BS",
             "uri": "domain/publication/documents-uses-relation",
@@ -52,6 +59,7 @@
             "set_index": true
         },
         "BSRelatant": {
+            "name": "items",
             "key1": "publication",
             "key2": "BSRelatant",
             "uri": "domain/publication/benchmark-or-software-relatant",
@@ -61,6 +69,7 @@
             "external_id": true
         },
         "HSRelatant": {
+            "name": "items",
             "key1": "publication",
             "key2": "HSRelatant",
             "uri": "domain/publication/hardware-or-software-relatant",
@@ -70,6 +79,8 @@
             "external_id": true
         },
         "P2ME": {
+            "name": "relation",
+            "block": "publication-to-item",
             "key1": "publication",
             "key2": "P2E",
             "uri": "domain/publication/entity-relation",
@@ -77,6 +88,8 @@
             "set_index": true
         },
         "ModelEntityRelatant": {
+            "name": "items",
+            "block": "publication-to-item",
             "key1": "publication",
             "key2": "EntityRelatant",
             "uri": "domain/publication/entity-relatant",
@@ -86,6 +99,8 @@
             "external_id": true
         },
         "P2IWE": {
+            "name": "relation",
+            "block": "publication-to-other-item",
             "key1": "publication",
             "key2": "P2E",
             "uri": "domain/publication/remaining-workflow-entity-relation",
@@ -93,6 +108,8 @@
             "set_index": true
         },
         "IWERelatant": {
+            "name": "items",
+            "block": "publication-to-other-item",
             "key1": "publication",
             "key2": "EntityRelatant",
             "uri": "domain/publication/remaining-workflow-entity-relatant",
@@ -102,12 +119,15 @@
             "external_id": true
         },
         "Entrytype": {
+            "name": "entry-type",
             "key1": "publication",
             "key2": "entrytype",
             "uri": "domain/publication/entry-type",
             "set_index": true
         },
         "Language ID": {
+            "name": "id",
+            "group": "languages",
             "key1": "publication",
             "key2": "language",
             "key3": "ID",
@@ -116,6 +136,8 @@
             "collection_index": true
         },
         "Language Name": {
+            "name": "name",
+            "group": "languages",
             "key1": "publication",
             "key2": "language",
             "key3": "Name",
@@ -124,6 +146,8 @@
             "collection_index": true
         },
         "Language Description": {
+            "name": "description",
+            "group": "languages",
             "key1": "publication",
             "key2": "language",
             "key3": "Description",
@@ -132,36 +156,43 @@
             "collection_index": true
         },
         "Date": {
+            "name": "date",
             "key1": "publication",
             "key2": "date",
             "uri": "domain/publication/date",
             "set_index": true
         },
         "Volume": {
+            "name": "volume",
             "key1": "publication",
             "key2": "volume",
             "uri": "domain/publication/volume",
             "set_index": true
         },
         "Issue": {
+            "name": "issue",
             "key1": "publication",
             "key2": "issue",
             "uri": "domain/publication/issue",
             "set_index": true
         },
         "Page": {
+            "name": "pages",
             "key1": "publication",
             "key2": "page",
             "uri": "domain/publication/page",
             "set_index": true
         },
         "Title": {
+            "name": "title",
             "key1": "publication",
             "key2": "title",
             "uri": "domain/publication/title",
             "set_index": true
         },
         "Journal ID": {
+            "name": "id",
+            "group": "journal",
             "key1": "publication",
             "key2": "journal",
             "key3": "ID",
@@ -170,6 +201,8 @@
             "collection_index": true
         },
         "Journal Name": {
+            "name": "name",
+            "group": "journal",
             "key1": "publication",
             "key2": "journal",
             "key3": "Name",
@@ -178,6 +211,8 @@
             "collection_index": true
         },
         "Journal Description": {
+            "name": "description",
+            "group": "journal",
             "key1": "publication",
             "key2": "journal",
             "key3": "Description",
@@ -186,6 +221,8 @@
             "collection_index": true
         },
         "Journal ISSN": {
+            "name": "issn",
+            "group": "journal",
             "key1": "publication",
             "key2": "journal",
             "key3": "issn",
@@ -194,6 +231,8 @@
             "collection_index": true
         },
         "Author ID": {
+            "name": "id",
+            "group": "authors",
             "key1": "publication",
             "key2": "author",
             "key3": "ID",
@@ -202,6 +241,8 @@
             "collection_index": true
         },
         "Author Name": {
+            "name": "name",
+            "group": "authors",
             "key1": "publication",
             "key2": "author",
             "key3": "Name",
@@ -210,6 +251,8 @@
             "collection_index": true
         },
         "Author Description": {
+            "name": "description",
+            "group": "authors",
             "key1": "publication",
             "key2": "author",
             "key3": "Description",
@@ -218,6 +261,8 @@
             "collection_index": true
         },
         "Author ORCID": {
+            "name": "orcid",
+            "group": "authors",
             "key1": "publication",
             "key2": "author",
             "key3": "orcid",
@@ -226,6 +271,8 @@
             "collection_index": true
         },
         "Author ZBMath": {
+            "name": "zbmath",
+            "group": "authors",
             "key1": "publication",
             "key2": "author",
             "key3": "zbmath",
@@ -234,6 +281,8 @@
             "collection_index": true
         },
         "Author Wikidata": {
+            "name": "wikidata",
+            "group": "authors",
             "key1": "publication",
             "key2": "author",
             "key3": "wikidata",

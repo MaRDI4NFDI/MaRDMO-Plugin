@@ -42,7 +42,7 @@ from ..core.catalogs import catalog_of
 from ..core.config import get_item_url, get_items, get_properties
 from ..core.ids import is_portal_item
 from ..core.values import extract_parts
-from .document import ANSWERS, BLOCKS, ID, SECTION, fields_of
+from .document import ANSWERS, BLOCKS, DESCRIPTION, ID, NAME, SECTION, fields_of
 from .provenance import PROVENANCE, check_provenance
 from .layout import _questions, layout
 
@@ -59,49 +59,53 @@ ORDER = ('model', 'formulation', 'quantity', 'task', 'problem', 'field', 'public
 '''The order of the sections in the preview of a model documentation; others follow in the catalog's order.'''
 
 CLASSES = {
-    'Mathematical Model': 'Mathematical Model', 'Mathematical Formulation': 'Formula', 'Quantity': 'Quantity',
-    'Task': 'Computational Task', 'Research Problem': 'Research Problem', 'Research Field': 'Academic Discipline',
-    'Publication': 'Publication', 'Algorithm': 'Algorithm', 'Problem': 'Algorithmic Task', 'Software': 'Software',
-    'Benchmark': 'Benchmark', 'Workflow': 'Workflow', 'Process Step': 'Process Step', 'Hardware': 'Hardware',
-    'Data Set': 'Dataset',
+    'mathematical-model': 'Mathematical Model', 'formula': 'Formula', 'quantity': 'Quantity',
+    'computational-task': 'Computational Task', 'research-problem': 'Research Problem',
+    'academic-discipline': 'Academic Discipline', 'publication': 'Publication', 'algorithm': 'Algorithm',
+    'algorithmic-task': 'Algorithmic Task', 'software': 'Software', 'benchmark': 'Benchmark',
+    'workflow': 'Workflow', 'process-step': 'Process Step', 'hardware': 'Hardware', 'data-set': 'Dataset',
 }
-'''The classes of the result page's graph (export/success.py: CLASS_ORDER, its colours), by section title.'''
+'''The classes of the result page's graph (export/success.py: CLASS_ORDER, its colours), by section name.'''
 
 SINGLE_RELATIONS = {
-    ('Research Problem', 'RFRelatant'): ('contains', True),
-    ('Mathematical Model', 'RPRelatant'): ('modelled by', True),
-    ('Mathematical Model', 'TRelatant'): ('used by', False),
-    ('Algorithm', 'PRelatant'): ('solved by', True),
-    ('Algorithm', 'SRelatant'): ('implemented by', False),
-    ('Software', 'BRelatant'): ('tested by', True),
-    ('Problem', 'BRelatant'): ('manifestation of', True),
-    ('Workflow', 'PSRelatant'): ('contains', False),
-    ('Process Step', 'IDSRelatant'): ('input data set', False),
-    ('Process Step', 'ODSRelatant'): ('output data set', False),
-    ('Process Step', 'RFRelatant'): ('field of work', False),
+    ('research-problem', 'academic-disciplines'): ('contains', True),
+    ('mathematical-model', 'research-problems'): ('modelled by', True),
+    ('mathematical-model', 'computational-tasks'): ('used by', False),
+    ('algorithm', 'algorithmic-tasks'): ('solved by', True),
+    ('algorithm', 'software'): ('implemented by', False),
+    ('software', 'benchmarks'): ('tested by', True),
+    ('algorithmic-task', 'benchmarks'): ('manifestation of', True),
+    ('workflow', 'process-steps'): ('contains', False),
+    ('process-step', 'inputs'): ('input data set', False),
+    ('process-step', 'outputs'): ('output data set', False),
+    ('process-step', 'academic-disciplines'): ('field of work', False),
 }
-'''The statements the export writes for answers that name items, by section title and key:
+'''The statements the export writes for answers that name items, by section and answer:
 ``(property, backward)``, as the workers' ``add_single_relation`` (model, algorithm, workflow
 and export/worker.py).  Others keep the question's text in the graph.'''
 
 LABELS = {
-    'Name': N_('Name'), 'Description': N_('Description'), 'Alias': N_('Alias'),
-    'Long Description': N_('Detailed description'), 'Reference': N_('Reference'), 'Formula': N_('Defining formula'),
-    'Properties': N_('Properties'), 'QorQK': N_('Quantity or quantity kind'),
-    'RPRelatant': N_('Research problems'), 'TRelatant': N_('Computational tasks'),
-    'RFRelatant': N_('Academic disciplines'), 'PRelatant': N_('Algorithmic tasks'), 'SRelatant': N_('Software'),
-    'BRelatant': N_('Benchmarks'), 'Input': N_('Input data sets'), 'Output': N_('Output data sets'),
-    'PSRelatant': N_('Process steps'), 'Dependency': N_('Dependencies'),
-    'Programming Language': N_('Programming languages'), 'Objective': N_('Research objective'),
-    'File Format': N_('File format'), 'Nodes': N_('Compute nodes'), 'Entrytype': N_('Entry type'),
-    'Title': N_('Title'), 'Date': N_('Date'), 'Volume': N_('Volume'), 'Issue': N_('Issue'), 'Page': N_('Pages'),
-    'author': N_('Authors'), 'journal': N_('Journal'), 'language': N_('Language'),
-    'element': N_('Symbol'), 'model-to-formulation': N_('Formulas'), 'task-to-formulation': N_('Formulas'),
+    'name': N_('Name'), 'description': N_('Description'), 'aliases': N_('Alias'),
+    'detailed-descriptions': N_('Detailed description'), 'reference': N_('Reference'),
+    'references': N_('Reference'), 'defining-formulas': N_('Defining formula'),
+    'properties': N_('Properties'), 'kind': N_('Quantity or quantity kind'),
+    'research-problems': N_('Research problems'), 'computational-tasks': N_('Computational tasks'),
+    'academic-disciplines': N_('Academic disciplines'), 'algorithmic-tasks': N_('Algorithmic tasks'),
+    'software': N_('Software'), 'benchmarks': N_('Benchmarks'), 'inputs': N_('Input data sets'),
+    'outputs': N_('Output data sets'), 'process-steps': N_('Process steps'), 'dependencies': N_('Dependencies'),
+    'programming-languages': N_('Programming languages'), 'objective': N_('Research objective'),
+    'file-format': N_('File format'), 'nodes': N_('Compute nodes'), 'entry-type': N_('Entry type'),
+    'title': N_('Title'), 'date': N_('Date'), 'volume': N_('Volume'), 'issue': N_('Issue'), 'pages': N_('Pages'),
+    'authors': N_('Authors'), 'journal': N_('Journal'), 'languages': N_('Language'),
+    'symbols': N_('Symbol'), 'model-to-formula': N_('Formulas'), 'task-to-formula': N_('Formulas'),
     'task-to-quantity': N_('Quantities'), 'quantity-to-quantity-kind': N_('Quantity kinds'),
-    'model-to-model': N_('Related models'), 'formulation-to-formulation': N_('Related formulas'),
-    'quantity-to-quantity': N_('Related quantities'), 'publication-to-entity': N_('Related items'),
+    'model-to-model': N_('Related models'), 'formula-to-formula': N_('Related formulas'),
+    'quantity-to-quantity': N_('Related quantities'), 'publication-to-item': N_('Related items'),
 }
-'''Short names of answers, groups and blocks, by their key in the document; others keep their question's text.'''
+'''Short names of answers, groups and blocks, by their name in the document; others keep their question's text.'''
+
+FORMULAS, ASSUMPTIONS = 'defining-formulas', 'assumptions'
+'''The answers the preview shows in a way of their own.'''
 
 LABEL_CACHE = 60 * 60 * 24
 '''Seconds a label of the portal or Wikidata is kept.'''
@@ -204,7 +208,7 @@ class Part:
     heading: str
     entries: list
     cls: str = ''
-    title: str = ''
+    title: str = ''             # the section's name in the document
 
 
 def anchor(identifier):
@@ -289,8 +293,8 @@ class _Names:
             identifier = item.get(ID) or ''
             self.in_document.add(identifier)
             answers = item.get(ANSWERS) or {}
-            if answers.get('Name'):
-                self.names[identifier] = (str(answers['Name']), str(answers.get('Description') or ''))
+            if answers.get(NAME):
+                self.names[identifier] = (str(answers[NAME]), str(answers.get(DESCRIPTION) or ''))
         for item in document.get('items', []):
             for identifier, text in self._referred(item, sections):
                 if identifier not in self.names and text:
@@ -390,15 +394,15 @@ def _entry(item, section, names, options, questions, notes):
     entry = Entry(item=names.item(item.get(ID) or ''))
     for key, value in (item.get(ANSWERS) or {}).items():
         field_ = answers.get(key)
-        if field_ is None or key in ('Name', 'Description'):
+        if field_ is None or key in (NAME, DESCRIPTION):
             continue
         if field_.external_id:
             targets = [names.item(identifier) for identifier, __ in _references(value)]
             if targets:
-                single = SINGLE_RELATIONS.get((section.title, key))
+                single = SINGLE_RELATIONS.get((section.name, key))
                 entry.relations.append(Relation(label_of(key, questions.get(field_.uri) or field_.text), targets,
                                                 portal=(single[0], None, None, single[1]) if single else None))
-        elif key == 'Formula':
+        elif key == FORMULAS:
             entry.formulas += _texts(value)
         elif field_.options and not field_.option_text:
             values = value if isinstance(value, list) else [value]
@@ -412,7 +416,7 @@ def _entry(item, section, names, options, questions, notes):
                 entry.add_text(label_of(key, questions.get(field_.uri)), _short(text))
     for key, rows in (item.get(ANSWERS) or {}).items():
         if key in groups:
-            name_key = next((key3 for key3 in groups[key] if 'name' in key3.lower()), next(iter(groups[key])))
+            name_key = next((key3 for key3 in groups[key] if key3 == NAME), next(iter(groups[key])))
             names_of_rows = [row.get(name_key, '') for row in rows or [] if isinstance(row, dict)]
             names_of_rows = [str(name) for name in names_of_rows if name]
             for name in names_of_rows:
@@ -440,8 +444,8 @@ def _block_row(entry, row, fields, names, options):
     texts = [(key, item) for key, item in fields.items()
              if not item.external_id and not item.options and key in row]
     if kind is not None:
-        main = [key for key, __ in references if 'Assumption' not in key]
-        assumed = [key for key, __ in references if 'Assumption' in key]
+        main = [key for key, __ in references if key != ASSUMPTIONS]
+        assumed = [key for key, __ in references if key == ASSUMPTIONS]
         targets = [names.item(identifier) for key in main for identifier, __ in _references(row[key])]
         assumptions = [names.item(identifier) for key in assumed for identifier, __ in _references(row[key])]
         if targets:
@@ -522,7 +526,7 @@ def document_preview(document, catalog=None, notes=None, lookup=True):
             continue
         if section.key not in parts:
             parts[section.key] = Part(section.key, _(HEADINGS.get(section.key, section.title)), [],
-                                      CLASSES.get(section.title, section.title), item.get(SECTION))
+                                      CLASSES.get(section.name, section.title), item.get(SECTION))
         parts[section.key].entries.append(_entry(item, section, names, options, questions,
                                                  notes.get(item.get(ID) or '', [])))
     keys = [key for key in ORDER if key in parts] + [key for key in parts if key not in ORDER]

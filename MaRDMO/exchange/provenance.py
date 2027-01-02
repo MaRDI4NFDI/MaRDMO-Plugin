@@ -8,9 +8,9 @@ are::
       "producer": {"name": "mardmo-llm", "version": "0.3.0", "model": "…", "guide": "0.5.0"},
       "date": "2026-12-23T18:30:00Z",
       "claims": [
-        {"item": "m1", "key": "Name", "basis": "stated",
+        {"item": "m1", "key": "name", "basis": "stated",
          "evidence": {"page": 1, "locator": "Abstract", "quote": "…"}, "verified": true},
-        {"item": "m1", "key": "model-to-formulation", "row": 2, "basis": "inferred", "reason": "…"},
+        {"item": "m1", "key": "model-to-formula", "row": 2, "basis": "inferred", "reason": "…"},
         {"item": "q4", "key": "id", "basis": "external"}
       ]
     }

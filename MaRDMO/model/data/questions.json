@@ -1,5 +1,6 @@
 {
     "Research Field": {
+        "name": "academic-discipline",
         "uri": "domain/field",
         "ID": {
             "key1": "field",
@@ -9,18 +10,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "field",
             "key2": "Name",
             "uri": "domain/field/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "field",
             "key2": "Description",
             "uri": "domain/field/description",
             "set_prefix": true
         },
         "Alias": {
+            "name": "aliases",
             "key1": "field",
             "key2": "Alias",
             "uri": "domain/field/alias",
@@ -28,6 +32,7 @@
             "collection_index": true
         },
         "Long Description": {
+            "name": "detailed-descriptions",
             "key1": "field",
             "key2": "descriptionLong",
             "uri": "domain/field/long-description",
@@ -35,6 +40,8 @@
             "collection_index": true
         },
         "IntraClassRelation": {
+            "name": "relation",
+            "block": "discipline-to-discipline",
             "key1": "field",
             "key2": "IntraClassRelation",
             "uri": "domain/field/field-relation",
@@ -42,6 +49,8 @@
             "set_index": true
         },
         "IntraClassElement": {
+            "name": "items",
+            "block": "discipline-to-discipline",
             "key1": "field",
             "key2": "IntraClassElement",
             "uri": "domain/field/field-relatant",
@@ -52,6 +61,7 @@
         }
     },
     "Research Problem": {
+        "name": "research-problem",
         "uri": "domain/problem",
         "ID": {
             "key1": "problem",
@@ -61,18 +71,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "problem",
             "key2": "Name",
             "uri": "domain/problem/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "problem",
             "key2": "Description",
             "uri": "domain/problem/description",
             "set_prefix": true
         },
         "Alias": {
+            "name": "aliases",
             "key1": "problem",
             "key2": "Alias",
             "uri": "domain/problem/alias",
@@ -80,6 +93,7 @@
             "collection_index": true
         },
         "Long Description": {
+            "name": "detailed-descriptions",
             "key1": "problem",
             "key2": "descriptionLong",
             "uri": "domain/problem/long-description",
@@ -87,6 +101,7 @@
             "collection_index": true
         },
         "RFRelatant": {
+            "name": "academic-disciplines",
             "key1": "problem",
             "key2": "RFRelatant",
             "uri": "domain/problem/field-relatant",
@@ -95,6 +110,7 @@
             "external_id": true
         },
         "IntraClassRelation": {
+            "name": "relation",
             "key1": "problem",
             "key2": "IntraClassRelation",
             "uri": "domain/problem/problem-relation",
@@ -102,6 +118,7 @@
             "set_index": true
         },
         "IntraClassElement": {
+            "name": "items",
             "key1": "problem",
             "key2": "IntraClassElement",
             "uri": "domain/problem/problem-relatant",
@@ -112,6 +129,7 @@
         }
     },
     "Mathematical Model": {
+        "name": "mathematical-model",
         "uri": "domain/model",
         "ID": {
             "key1": "model",
@@ -121,18 +139,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "model",
             "key2": "Name",
             "uri": "domain/model/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "model",
             "key2": "Description",
             "uri": "domain/model/description",
             "set_prefix": true
         },
         "Alias": {
+            "name": "aliases",
             "key1": "model",
             "key2": "Alias",
             "uri": "domain/model/alias",
@@ -140,6 +161,7 @@
             "collection_index": true
         },
         "Long Description": {
+            "name": "detailed-descriptions",
             "key1": "model",
             "key2": "descriptionLong",
             "uri": "domain/model/long-description",
@@ -147,6 +169,7 @@
             "collection_index": true
         },
         "Properties": {
+            "name": "properties",
             "key1": "model",
             "key2": "Properties",
             "uri": "domain/model/properties",
@@ -154,6 +177,7 @@
             "collection_index": true
         },
         "RPRelatant": {
+            "name": "research-problems",
             "key1": "model",
             "key2": "RPRelatant",
             "uri": "domain/model/problem-relatant",
@@ -162,6 +186,8 @@
             "external_id": true
         },
         "MM2MF": {
+            "name": "relation",
+            "block": "model-to-formula",
             "key1": "model",
             "key2": "MM2MF",
             "uri": "domain/model/formulation-relation",
@@ -169,6 +195,8 @@
             "set_index": true
         },
         "MFRelatant": {
+            "name": "items",
+            "block": "model-to-formula",
             "key1": "model",
             "key2": "MFRelatant",
             "uri": "domain/model/formulation-relatant",
@@ -178,6 +206,7 @@
             "external_id": true
         },
         "TRelatant": {
+            "name": "computational-tasks",
             "key1": "model",
             "key2": "TRelatant",
             "uri": "domain/model/task-relatant",
@@ -186,6 +215,7 @@
             "external_id": true
         },
         "IntraClassRelation": {
+            "name": "relation",
             "key1": "model",
             "key2": "IntraClassRelation",
             "uri": "domain/model/model-relation",
@@ -193,6 +223,7 @@
             "set_index": true
         },
         "IntraClassElement": {
+            "name": "items",
             "key1": "model",
             "key2": "IntraClassElement",
             "uri": "domain/model/model-relatant",
@@ -202,6 +233,7 @@
             "external_id": true
         },
         "Assumption": {
+            "name": "assumptions",
             "key1": "model",
             "key2": "assumption",
             "uri": "domain/model/model-assumption",
@@ -212,6 +244,7 @@
         }
     },
     "Mathematical Formulation": {
+        "name": "formula",
         "uri": "domain/formulation",
         "ID": {
             "key1": "formulation",
@@ -221,18 +254,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "formulation",
             "key2": "Name",
             "uri": "domain/formulation/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "formulation",
             "key2": "Description",
             "uri": "domain/formulation/description",
             "set_prefix": true
         },
         "Alias": {
+            "name": "aliases",
             "key1": "formulation",
             "key2": "Alias",
             "uri": "domain/formulation/alias",
@@ -240,6 +276,7 @@
             "collection_index": true
         },
         "Long Description": {
+            "name": "detailed-descriptions",
             "key1": "formulation",
             "key2": "descriptionLong",
             "uri": "domain/formulation/long-description",
@@ -247,12 +284,14 @@
             "collection_index": true
         },
         "Reference": {
+            "name": "reference",
             "key1": "formulation",
             "key2": "reference",
             "uri": "domain/formulation/reference",
             "set_prefix": true
         },
         "Properties": {
+            "name": "properties",
             "key1": "formulation",
             "key2": "Properties",
             "uri": "domain/formulation/properties",
@@ -260,6 +299,7 @@
             "collection_index": true
         },
         "Formula": {
+            "name": "defining-formulas",
             "key1": "formulation",
             "key2": "Formula",
             "uri": "domain/formulation/formula",
@@ -267,6 +307,8 @@
             "collection_index": true
         },
         "Element Symbol": {
+            "name": "symbol",
+            "block": "symbols",
             "key1": "formulation",
             "key2": "element",
             "key3": "symbol",
@@ -275,6 +317,8 @@
             "set_index": true
         },
         "Element Quantity": {
+            "name": "quantity",
+            "block": "symbols",
             "key1": "formulation",
             "key2": "element",
             "key3": "quantity",
@@ -284,6 +328,8 @@
             "external_id": true
         },
         "IntraClassRelation": {
+            "name": "relation",
+            "block": "formula-to-formula",
             "key1": "formulation",
             "key2": "IntraClassRelation",
             "uri": "domain/formulation/formulation-relation",
@@ -291,6 +337,8 @@
             "set_index": true
         },
         "IntraClassElement": {
+            "name": "items",
+            "block": "formula-to-formula",
             "key1": "formulation",
             "key2": "IntraClassElement",
             "uri": "domain/formulation/formulation-relatant",
@@ -300,6 +348,8 @@
             "external_id": true
         },
         "Assumption": {
+            "name": "assumptions",
+            "block": "formula-to-formula",
             "key1": "formulation",
             "key2": "assumption",
             "uri": "domain/formulation/formulation-assumption",
@@ -310,6 +360,7 @@
         }
     },
     "Quantity": {
+        "name": "quantity",
         "uri": "domain/quantity",
         "ID": {
             "key1": "quantity",
@@ -319,18 +370,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "quantity",
             "key2": "Name",
             "uri": "domain/quantity/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "quantity",
             "key2": "Description",
             "uri": "domain/quantity/description",
             "set_prefix": true
         },
         "Alias": {
+            "name": "aliases",
             "key1": "quantity",
             "key2": "Alias",
             "uri": "domain/quantity/alias",
@@ -338,6 +392,7 @@
             "collection_index": true
         },
         "Long Description": {
+            "name": "detailed-descriptions",
             "key1": "quantity",
             "key2": "descriptionLong",
             "uri": "domain/quantity/long-description",
@@ -345,6 +400,7 @@
             "collection_index": true
         },
         "Reference": {
+            "name": "references",
             "key1": "quantity",
             "key2": "reference",
             "uri": "domain/quantity/reference",
@@ -353,12 +409,14 @@
             "option_text": true
         },
         "QorQK": {
+            "name": "kind",
             "key1": "quantity",
             "key2": "QorQK",
             "uri": "domain/quantity/is-quantity-or-quantity-kind",
             "set_index": true
         },
         "Properties": {
+            "name": "properties",
             "key1": "quantity",
             "key2": "Properties",
             "uri": "domain/quantity/properties",
@@ -366,6 +424,7 @@
             "collection_index": true
         },
         "Formula": {
+            "name": "defining-formulas",
             "key1": "quantity",
             "key2": "Formula",
             "uri": "domain/quantity/formula",
@@ -373,6 +432,8 @@
             "collection_index": true
         },
         "Element Symbol": {
+            "name": "symbol",
+            "block": "symbols",
             "key1": "quantity",
             "key2": "element",
             "key3": "symbol",
@@ -381,6 +442,8 @@
             "set_index": true
         },
         "Element Quantity": {
+            "name": "quantity",
+            "block": "symbols",
             "key1": "quantity",
             "key2": "element",
             "key3": "quantity",
@@ -390,6 +453,7 @@
             "external_id": true
         },
         "Q2Q": {
+            "name": "relation",
             "key1": "quantity",
             "key2": "Q2Q",
             "uri": "domain/quantity/quantity-to-quantity/relation",
@@ -397,6 +461,7 @@
             "set_index": true
         },
         "QQRelatant": {
+            "name": "items",
             "key1": "quantity",
             "key2": "QRelatant-Q",
             "uri": "domain/quantity/quantity-to-quantity/relatant",
@@ -406,6 +471,7 @@
             "external_id": true
         },
         "QQAssumption": {
+            "name": "assumptions",
             "key1": "quantity",
             "key2": "assumption",
             "uri": "domain/quantity/quantity-to-quantity/assumption",
@@ -415,6 +481,7 @@
             "external_id": true
         },
         "QK2QK": {
+            "name": "relation",
             "key1": "quantity",
             "key2": "QK2QK",
             "uri": "domain/quantity/quantity-kind-to-quantity-kind/relation",
@@ -422,6 +489,7 @@
             "set_index": true
         },
         "QKQKRelatant": {
+            "name": "items",
             "key1": "quantity",
             "key2": "QKRelatant-QK",
             "uri": "domain/quantity/quantity-kind-to-quantity-kind/relatant",
@@ -431,6 +499,7 @@
             "external_id": true
         },
         "Q2QK": {
+            "name": "relation",
             "key1": "quantity",
             "key2": "Q2QK",
             "uri": "domain/quantity/quantity-to-quantity-kind/relation",
@@ -438,6 +507,7 @@
             "set_index": true
         },
         "QQKRelatant": {
+            "name": "items",
             "key1": "quantity",
             "key2": "QKRelatant-Q",
             "uri": "domain/quantity/quantity-to-quantity-kind/relatant",
@@ -447,6 +517,7 @@
             "external_id": true
         },
         "QK2Q": {
+            "name": "relation",
             "key1": "quantity",
             "key2": "QK2Q",
             "uri": "domain/quantity/quantity-kind-to-quantity/relation",
@@ -454,6 +525,7 @@
             "set_index": true
         },
         "QKQRelatant": {
+            "name": "items",
             "key1": "quantity",
             "key2": "QRelatant-QK",
             "uri": "domain/quantity/quantity-kind-to-quantity/relatant",
@@ -464,6 +536,7 @@
         }
     },
     "Task": {
+        "name": "computational-task",
         "uri": "domain/task",
         "ID": {
             "key1": "task",
@@ -473,18 +546,21 @@
             "external_id": true
         },
         "Name": {
+            "name": "name",
             "key1": "task",
             "key2": "Name",
             "uri": "domain/task/name",
             "set_prefix": true
         },
         "Description": {
+            "name": "description",
             "key1": "task",
             "key2": "Description",
             "uri": "domain/task/description",
             "set_prefix": true
         },
         "Alias": {
+            "name": "aliases",
             "key1": "task",
             "key2": "Alias",
             "uri": "domain/task/alias",
@@ -492,6 +568,7 @@
             "collection_index": true
         },
         "Long Description": {
+            "name": "detailed-descriptions",
             "key1": "task",
             "key2": "descriptionLong",
             "uri": "domain/task/long-description",
@@ -499,6 +576,7 @@
             "collection_index": true
         },
         "Properties": {
+            "name": "properties",
             "key1": "task",
             "key2": "Properties",
             "uri": "domain/task/properties",
@@ -506,6 +584,8 @@
             "collection_index": true
         },
         "T2MF": {
+            "name": "relation",
+            "block": "task-to-formula",
             "key1": "task",
             "key2": "T2MF",
             "uri": "domain/task/formulation-relation",
@@ -513,6 +593,8 @@
             "set_index": true
         },
         "MFRelatant": {
+            "name": "items",
+            "block": "task-to-formula",
             "key1": "task",
             "key2": "MFRelatant",
             "uri": "domain/task/formulation-relatant",
@@ -522,6 +604,7 @@
             "external_id": true
         },
         "T2Q": {
+            "name": "relation",
             "key1": "task",
             "key2": "T2Q",
             "uri": "domain/task/quantity-relation",
@@ -529,6 +612,7 @@
             "set_index": true
         },
         "QRelatant": {
+            "name": "items",
             "key1": "task",
             "key2": "QRelatant",
             "uri": "domain/task/quantity-relatant",
@@ -538,6 +622,7 @@
             "external_id": true
         },
         "IntraClassRelation": {
+            "name": "relation",
             "key1": "task",
             "key2": "IntraClassRelation",
             "uri": "domain/task/task-relation",
@@ -545,6 +630,7 @@
             "set_index": true
         },
         "IntraClassElement": {
+            "name": "items",
             "key1": "task",
             "key2": "IntraClassElement",
             "uri": "domain/task/task-relatant",
@@ -554,6 +640,7 @@
             "external_id": true
         },
         "Assumption": {
+            "name": "assumptions",
             "key1": "task",
             "key2": "assumption",
             "uri": "domain/task/task-assumption",

@@ -74,11 +74,17 @@ def test_a_reference_document_is_written_and_comes_back_unchanged(project, name)
 
 
 def _keys(section):
-    '''The keys of an item of *section* in a document: answers, ``group.key3`` and ``block.title``.'''
+    '''The keys of an item of *section* in a document: answers, ``group.name`` and ``block.name``.'''
     answers, groups, blocks = fields_of(section)
     return ({('answers', title) for title in answers}
             | {('answers', f'{group}.{key3}') for group, members in groups.items() for key3 in members}
             | {('blocks', f'{block}.{title}') for block, members in blocks.items() for title in members})
+
+
+@pytest.mark.parametrize('name', CATALOGS)
+def test_no_two_questions_of_a_section_share_a_place_in_the_document(db, name):
+    for section in layout(Catalog.objects.get(uri__endswith=f'/{name}')).values():
+        assert len(_keys(section)) == len([field for field in section.fields if not field.is_id]), section.name
 
 
 def _used(item):
@@ -86,7 +92,8 @@ def _used(item):
     used = set()
     for title, answer in item.get('answers', {}).items():
         rows = answer if isinstance(answer, list) else [answer]
-        if rows and all(isinstance(row, dict) and 'id' not in row and 'option' not in row for row in rows):
+        if rows and all(isinstance(row, dict) and not set(row) <= {'id', 'text'} and 'option' not in row
+                        for row in rows):
             used |= {('answers', f'{title}.{key3}') for row in rows for key3 in row}
         else:
             used.add(('answers', title))
@@ -103,7 +110,7 @@ def test_the_reference_documents_use_every_answer_and_block_of_the_catalog(db, n
         if document['catalog'] == name:
             for item in document['items']:
                 used.setdefault(item['section'], set()).update(_used(item))
-    unused = {section.title: sorted(f'{kind} {key}' for kind, key in _keys(section) - used.get(section.title, set()))
+    unused = {section.name: sorted(f'{kind} {key}' for kind, key in _keys(section) - used.get(section.name, set()))
               for section in layout(catalog).values()}
     unused = {title: keys for title, keys in unused.items() if keys}
     assert not unused, f'{name}: no reference document uses ' + json.dumps(unused, indent=1)

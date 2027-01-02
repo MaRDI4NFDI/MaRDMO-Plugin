@@ -57,7 +57,7 @@ KNOWN = {
     'core/properties.py': 2,
     'core/searches.py': 143,
     'core/tabs.py': 17,
-    'exchange/preview.py': 56,
+    'exchange/preview.py': 55,
     'export/checks.py': 47,
     'export/curation.py': 11,
     'export/success.py': 18,
@@ -81,7 +81,8 @@ def words(source, datatype=False):
             text = node.value.lower()
             if datatype and text == 'quantity':
                 continue
-            if text in SECTIONS | CLASSES or PATH.search(text):
+            # A name of the exchange format (``mathematical-model``) is the same word
+            if text in SECTIONS | CLASSES or text.replace('-', ' ') in CLASSES or PATH.search(text):
                 found.append((node.lineno, node.value))
         named = []
         if isinstance(node, (ast.FunctionDef, ast.ClassDef)):

@@ -34,11 +34,11 @@ from MaRDMO.project.provenance import ATTRIBUTE, Provenance, provenance_of
 from tests.db.test_exchange import handwritten
 
 CLAIMS = [
-    {'item': 'model', 'key': 'Name', 'basis': 'stated',
+    {'item': 'model', 'key': 'name', 'basis': 'stated',
      'evidence': {'page': 1, 'locator': 'Section 2', 'quote': 'the logistic model'}, 'verified': True},
-    {'item': 'model', 'key': 'model-to-formulation', 'row': 1, 'basis': 'inferred', 'reason': 'solved'},
-    {'item': 'equation', 'key': 'element', 'row': 2, 'basis': 'stated', 'evidence': {'locator': 'Eq. (1)'}},
-    {'item': 'equation', 'key': 'Formula', 'basis': 'stated', 'evidence': {'page': 2, 'locator': 'Eq. (1)'}},
+    {'item': 'model', 'key': 'model-to-formula', 'row': 1, 'basis': 'inferred', 'reason': 'solved'},
+    {'item': 'equation', 'key': 'symbols', 'row': 2, 'basis': 'stated', 'evidence': {'locator': 'Eq. (1)'}},
+    {'item': 'equation', 'key': 'defining-formulas', 'basis': 'stated', 'evidence': {'page': 2, 'locator': 'Eq. (1)'}},
 ]
 
 
@@ -85,7 +85,7 @@ def test_a_record_holds_the_value_at_the_import_and_the_item_as_guard(project):
     assert record.item == renamed['model']
     assert [claim['value'] for claim in record.claims] == [
         'logistic growth model',
-        {'MM2MF': 'contains-governing-equation', 'MFRelatant': [{'id': renamed['equation']}]}]
+        {'relation': 'contains-governing-equation', 'items': [{'id': renamed['equation']}]}]
 
 
 def test_a_document_without_provenance_leaves_no_record(project):
@@ -97,10 +97,10 @@ def test_a_document_without_provenance_leaves_no_record(project):
 
 def test_claims_that_name_no_answer_are_not_kept(project):
     documentation, renamed = written(project, [
-        {'item': 'nowhere', 'key': 'Name', 'basis': 'external'},
-        {'item': 'model', 'key': 'Colour', 'basis': 'external'},
-        {'item': 'capacity', 'key': 'Formula', 'basis': 'external'},
-        {'item': 'equation', 'key': 'element', 'row': 3, 'basis': 'external'},
+        {'item': 'nowhere', 'key': 'name', 'basis': 'external'},
+        {'item': 'model', 'key': 'colour', 'basis': 'external'},
+        {'item': 'capacity', 'key': 'defining-formulas', 'basis': 'external'},
+        {'item': 'equation', 'key': 'symbols', 'row': 3, 'basis': 'external'},
         {'item': 'capacity', 'key': 'id', 'basis': 'external'},
     ])
     assert entries(documentation) == ['provenance:quantity:0']
@@ -208,7 +208,7 @@ def test_a_record_of_another_shape_counts_as_none(text):
 
 def test_a_record_reads_back_as_written():
     record = Provenance('user:a', {'name': 'x', 'version': '1'}, '2026-12-23T18:30',
-                        [{'key': 'Name', 'basis': 'external', 'value': 'a'}])
+                        [{'key': 'name', 'basis': 'external', 'value': 'a'}])
     assert Provenance.loads(record.dumps()) == record
 
 

@@ -17,9 +17,9 @@ def provenance():
         'producer': {'name': 'mardmo-llm', 'version': '0.3.0', 'model': 'zib/konrad-1x', 'guide': '0.5.0'},
         'date': '2026-12-23T18:30:00Z',
         'claims': [
-            {'item': 'm1', 'key': 'Name', 'basis': 'stated',
+            {'item': 'm1', 'key': 'name', 'basis': 'stated',
              'evidence': {'page': 1, 'locator': 'Abstract', 'quote': 'a logistic model'}, 'verified': True},
-            {'item': 'm1', 'key': 'model-to-formulation', 'row': 1, 'basis': 'inferred',
+            {'item': 'm1', 'key': 'model-to-formula', 'row': 1, 'basis': 'inferred',
              'reason': 'the paper solves this equation for the model'},
             {'item': 'q1', 'key': 'id', 'basis': 'external'},
         ],

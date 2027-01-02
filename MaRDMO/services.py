@@ -39,8 +39,8 @@ from .core.ids import NOT_FOUND, is_portal_item, item_text, new_publication, pub
 from .core.searches import PROVIDERS
 from .core.values import extract_parts
 from .exchange.document import (
-    ANSWERS, BLOCKS, FORMAT, ID, SECTION, DocumentError, check_document, fields_of, provenance_hints, read_document,
-    record_provenance, version_hint, write_document,
+    ANSWERS, BLOCKS, DESCRIPTION, FORMAT, ID, NAME, PUBLICATION, REFERENCES, SECTION, DocumentError, check_document,
+    fields_of, provenance_hints, read_document, record_provenance, version_hint, write_document,
 )
 from .exchange.layout import layout
 from .exchange.schema import json_schema
@@ -58,8 +58,6 @@ __all__ = ['DocumentError', 'check', 'check_tex', 'item', 'publication', 'read',
 
 SCRATCH_TITLE = 'MaRDMO service (temporary)'
 '''The title of the temporary projects of :func:`item`, :func:`publication` and :func:`check`.'''
-
-PUBLICATION = 'Publication'
 
 FILL_WAITS = (5, 15)
 '''Seconds to wait before each new attempt of a fill-in that the MaRDI Portal or Wikidata did not answer.'''
@@ -130,7 +128,7 @@ def search(catalog, section, text, project=None):
 
     Args:
         catalog: The catalog's name (``mardmo-model-catalog``).
-        section: The section (``Mathematical Model``).
+        section: The section (``mathematical-model``).
         text:    The search text.
         project: An RDMO project whose items of its own are offered too,
                  where the dropdown offers them (``None``: none).
@@ -226,7 +224,7 @@ def _name_item(project, section, value):
     '''
     answers, __, __ = fields_of(section)
     found = {}
-    for key in ('Name', 'Description'):
+    for key in (NAME, DESCRIPTION):
         question = answers.get(key)
         if question is None:
             continue
@@ -234,9 +232,9 @@ def _name_item(project, section, value):
         stored = project.values.filter(snapshot=None, attribute__uri=question.uri, set_prefix=set_prefix,
                                        set_index=set_index).first()
         found[key] = stored.text if stored else ''
-    if not found.get('Name'):
+    if not found.get(NAME):
         return
-    text = item_text(found['Name'], found.get('Description', ''), value.external_id)
+    text = item_text(found[NAME], found.get(DESCRIPTION, ''), value.external_id)
     project.values.filter(snapshot=None, external_id=value.external_id, text=value.text).update(text=text)
 
 
@@ -258,7 +256,7 @@ def _publications(project, document, fill, failed=None):
             continue
         answers = entry.get(ANSWERS) or {}
         with batched_writes():
-            if not answers.get('Reference'):
+            if not answers.get(REFERENCES):
                 write_identifiers(project, page, typed_identifiers(*typed))
             if fill and not answers:
                 _attempts(lambda page=page, typed=typed: look_up_citation(project.pk, page, typed), failed,
@@ -521,7 +519,7 @@ def _known(documents):
     twins = {f'wikidata:{qid}': f'mardi:{twin}' for qid, twin in (found.by_wikidata if found else {}).items() if twin}
     bare = sorted({twins.get(item.get('id'), item.get('id')) for document in documents
                    for item in document.get('items', [])
-                   if not (item.get('answers') or {}).get('Name')
+                   if not (item.get('answers') or {}).get(NAME)
                    and twins.get(item.get('id'), item.get('id') or '').startswith('mardi:')})
     labels = portal_labels([identifier.split(':', 1)[1] for identifier in bare]) if bare else {}
     names = {f'mardi:{qid}': label for qid, (label, _) in (labels or {}).items() if label}
