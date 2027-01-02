@@ -21,7 +21,7 @@ project of the catalog, which is deleted when they return: they run what
 the interview and the preview run, without a project of the user's.
 '''
 import time
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 
 import requests
 
@@ -38,9 +38,11 @@ from .core.catalogs import catalog_of, catalogs
 from .core.ids import NOT_FOUND, is_portal_item, item_text, new_publication, publication_identifier
 from .core.searches import PROVIDERS
 from .core.values import extract_parts
+from .exchange import additions
 from .exchange.document import (
     ANSWERS, BLOCKS, DESCRIPTION, FORMAT, ID, NAME, PUBLICATION, REFERENCES, SECTION, DocumentError, check_document,
-    fields_of, provenance_hints, read_document, record_provenance, version_hint, write_document,
+    fields_of, provenance_hints, read_document, record_provenance, renew_claims, version_hint,
+    write_document,
 )
 from .exchange.layout import layout
 from .exchange.schema import json_schema
@@ -177,7 +179,7 @@ def _attempts(work, failed, entry):
             time.sleep(wait)
 
 
-def _fill(project, document, progress=None, failed=None):
+def _fill(project, document, progress=None, failed=None, compare=False):
     '''Fill in the items of the MaRDI Portal and Wikidata of *document* (written into *project*) without answers.
 
     As the interview does when such an item is selected: its handler
@@ -189,29 +191,36 @@ def _fill(project, document, progress=None, failed=None):
 
     A publication is filled in also with relations of its own: a tool links
     the paper to its models and leaves the rest to MaRDMO.  They stay, as the
-    user's: they are not part of what was loaded from the portal.
+    user's: they are not part of what was loaded from the portal.  With
+    *compare*, an item of the MaRDI Portal with answers is filled in as well,
+    and keeps what it says beyond the portal (:mod:`~MaRDMO.exchange.additions`).
     '''
     handlers = HANDLER_MAP.get(catalog_of(project).name, {})
     sections = layout(project.catalog)
-    bare = [entry for entry in document.get('items', [])
-            if is_portal_item(entry.get(ID)) and not entry.get(ANSWERS)
+    items = [entry for entry in document.get('items', []) if is_portal_item(entry.get(ID))]
+    bare = [entry for entry in items if not entry.get(ANSWERS)
             and (entry.get(SECTION) == PUBLICATION or not entry.get(BLOCKS))]
-    for done, entry in enumerate(bare, 1):
+    described = [entry for entry in items if compare and entry not in bare and entry[ID].startswith('mardi:')]
+    todo = [*((entry, False) for entry in bare), *((entry, True) for entry in described)]
+    for done, (entry, keep) in enumerate(todo, 1):
         identifier = entry[ID]
         uri = sections[entry[SECTION]].id_field.uri
         handler = handlers.get(uri)
         value = project.values.filter(snapshot=None, attribute__uri=uri, set_prefix='',
                                       external_id=identifier).first()
         if handler and value:
-            own = places(project, section_of(uri), value.set_index) if entry.get(BLOCKS) else ()
+            own = places(project, section_of(uri), value.set_index) if entry.get(BLOCKS) and not keep else ()
 
-            def fill_in(handler=handler, value=value, section=sections[entry[SECTION]], own=own):
-                with batched_writes(), recording(own):
-                    handler(value)
-                _name_item(project, section, value)
+            def fill_in(handler=handler, value=value, section=sections[entry[SECTION]], own=own, keep=keep):
+                with additions.kept(project, section, value.set_index) if keep else nullcontext():
+                    with batched_writes(), recording(own):
+                        handler(value)
+                    _name_item(project, section, value)
+                if keep:
+                    renew_claims(project, section, value.set_index)
             _attempts(fill_in, failed, {ID: identifier, SECTION: entry[SECTION], 'text': value.text})
         if progress is not None:
-            progress(done, len(bare))
+            progress(done, len(todo))
 
 
 def _name_item(project, section, value):
@@ -263,7 +272,7 @@ def _publications(project, document, fill, failed=None):
                           {ID: entry.get(ID), SECTION: PUBLICATION, 'text': entry.get(ID).split(':', 1)[1]})
 
 
-def write(project, document, fill=True, progress=None, failed=None):
+def write(project, document, fill=True, progress=None, failed=None, compare=False):
     '''Write *document* into *project*, an empty project of its catalog, as the interview would have it.
 
     :func:`~MaRDMO.exchange.document.write_document`; the claims of its
@@ -281,6 +290,11 @@ def write(project, document, fill=True, progress=None, failed=None):
         failed:   A list: an item whose fill-in fails also in its last
             attempt is added to it (``{'id', 'section', 'text'}``) and the
             write goes on.  Without it, the error is raised.
+        compare:  Load the MaRDI Portal items that have answers in the
+            document, too: their tabs are locked, and what the document says
+            beyond the portal is an addition the preview asks about (#468).
+            For a project the user goes on with; without it, a document read
+            from a project is written back without asking the portal.
 
     Returns:
         ``{ID in the document: ID in the project}`` of the items whose ID changed.
@@ -292,7 +306,7 @@ def write(project, document, fill=True, progress=None, failed=None):
     record_provenance(project, document)
     _publications(project, document, fill, failed)
     if fill:
-        _fill(project, document, progress, failed)
+        _fill(project, document, progress, failed, compare)
     return renamed
 
 

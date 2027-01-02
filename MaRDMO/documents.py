@@ -446,7 +446,7 @@ def run_import(job_id, project_id, document, source=None):
         state(progress=5, phase='items')
         clear(project)
         failed = []
-        services.write(project, document, failed=failed,
+        services.write(project, document, failed=failed, compare=True,
                        progress=lambda done, total: state(progress=10 + 90 * done // max(total, 1), phase='relations'))
     except DocumentError as error:
         state(progress=-1, phase='error', done=True,

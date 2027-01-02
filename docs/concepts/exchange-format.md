@@ -263,7 +263,10 @@ every RDMO update.
   of the MaRDI Portal or Wikidata that has no answers in it, as the
   interview does when the item is selected. A document read from a
   project has the answers of its portal items, so writing it back asks
-  the portal nothing.
+  the portal nothing. With `compare=True`, as the import writes, the items of
+  the MaRDI Portal with answers are loaded too, and what the document says
+  beyond the portal is kept as an addition (see
+  [Curation](curation.md#protection)).
 - The ID question of an item's page holds what the interview stores
   there: the item's text for an item of the MaRDI Portal or Wikidata,
   "new item" for an item of the project's own, and for a publication of
@@ -325,9 +328,11 @@ because the catalog decides what is documented:
    after a change of the page's language.
 4. **Import** writes the document with `services.write` in the background;
    the progress page is the one of the export. Items of the portal and
-   Wikidata are filled in as the questionnaire fills them in. An item that
-   cannot be filled in (the portal does not answer three times) keeps its ID,
-   and a page after the import names it: selecting it again in the
+   Wikidata are filled in as the questionnaire fills them in, also the portal's
+   items the document describes: their pages are locked, and what the document
+   says beyond the portal is an addition the user decides about. An item that
+   cannot be filled in (the portal does not answer three times) keeps its ID
+   and the document's answers, and a page after the import names it: selecting it again in the
    questionnaire fills it in.
    A publication may have relations, but no answers: it is filled in too,
    and its relations stay the user's.
@@ -405,7 +410,7 @@ match the JSON Schema. The copy exports exactly as the documentation
 (`tests/db/test_exchange.py`).
 
 The same goes through RDMO's menus: every documentation is downloaded,
-imported into an empty project (asking the MaRDI Portal nothing) and
+imported into an empty project (the MaRDI Portal not answering) and
 downloaded again, unchanged (`tests/db/test_documents.py`). The end-to-end
 round trip does this with a project filled in from a local Wikibase, and
 exporting the copy creates nothing (`tests/e2e/test_round_trip.py`).

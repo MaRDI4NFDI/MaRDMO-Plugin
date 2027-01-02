@@ -21,7 +21,7 @@ class Notes(records.PageRecords):
     def forget(self, entry, value, deleted):
         return deleted or value.external_id != 'user:a'
 
-    def follow(self, entry, value):
+    def follow(self, entry, value, created=False):
         entry.text = f'{entry.text}+{value.text}'
         entry.save()
 

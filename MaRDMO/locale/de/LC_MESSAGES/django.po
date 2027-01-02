@@ -1786,8 +1786,8 @@ msgid "Item"
 msgstr "Eintrag"
 
 #: MaRDMO/templates/MaRDMO/import_result.html:29
-msgid "Their IDs are in the project. To fill them in, select them again in the questionnaire."
-msgstr "Ihre IDs sind im Projekt. Um sie auszufüllen, wählen Sie sie im Fragebogen erneut aus."
+msgid "Their IDs, and what the document says about them, are in the project. To fill them in, select them again in the questionnaire."
+msgstr "Ihre IDs und was das Dokument über sie sagt, sind im Projekt. Um sie auszufüllen, wählen Sie sie im Fragebogen erneut aus."
 
 #: MaRDMO/templates/MaRDMO/import_result.html:32
 msgid "Go to the project"

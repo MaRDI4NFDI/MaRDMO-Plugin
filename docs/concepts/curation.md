@@ -93,10 +93,19 @@ An answer is *locked* if it is in a place the baseline of a locked page has
 of a locked page is an *addition*: brought by an import, or given in an earlier
 version.  It is kept, and the user can remove it.
 
+**An imported document may describe a portal item** with answers of its own, as
+a language model does.  The import loads the item from the portal too, so its
+page has a baseline and is locked as any other (`services.write(…,
+compare=True)`, `MaRDMO.exchange.additions`).  Then it puts back what the
+document says beyond the portal: an entry of a list or a row of a block the
+portal does not have joins at the end, and another value of a single answer (a
+different description) takes the place of the portal's.  Nothing of the
+document is lost, and all of it is listed as additions or changes.
+
 Not locked are the pages of portal items **without baseline**: "Use this item"
-in the preview, items an imported document describes with answers of its own,
-and projects made before the baseline.  They cannot be curated; selecting the
-item again gives a baseline.
+in the preview, imported items the portal did not answer for, and projects made
+before the baseline.  They cannot be curated; selecting the item again gives a
+baseline.
 
 - **The look: RDMO's `disabled`.**  RDMO 3 greys out an answer whose
   `disabled` is set and hides its ✕, erase, copy and reuse buttons.  The
